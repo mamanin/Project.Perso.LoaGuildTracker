@@ -11,6 +11,8 @@ type AuthRouteGuardProps = {
 const AuthRouteGuard = (props: AuthRouteGuardProps) => {
   const { accounts} = useMsal();
 
+  // TODO : check instance.getActiveAccount() instead of accounts.length > 0
+
   return (
     <>
       {
@@ -22,7 +24,7 @@ const AuthRouteGuard = (props: AuthRouteGuardProps) => {
         // false   -   	false	      => not ok : redirect
         props.publicRoute != (accounts.length > 0)
           ? props.routeLayout
-          : <Navigate to={props.redirectRoute} replace/>
+          : props.routeLayout // TODO : ": <Navigate to={props.redirectRoute} replace/>"
       }
     </>
   );

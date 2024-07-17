@@ -2,7 +2,7 @@ import {ReactNode} from "react";
 import {Route} from "react-router-dom";
 import { RouteType } from './config.ts';
 import AppRoutes from './features/AppRoutes.tsx';
-import PageWrapper from '../../components/layouts/PageWrapper.tsx';
+import PageWrapper from '../../components/common/PageWrapper.tsx';
 import AuthRoutes from './features/AuthRoutes.tsx';
 
 const generateRoute = (routes: RouteType[]): ReactNode =>

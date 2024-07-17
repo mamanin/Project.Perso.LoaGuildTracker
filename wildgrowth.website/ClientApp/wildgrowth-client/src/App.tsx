@@ -1,12 +1,15 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import MainLayout from "./components/layouts/MainLayout";
-import AuthLayout from './components/layouts/AuthLayout.tsx';
+import MainLayout from "./components/common/MainLayout";
+import AuthLayout from './components/common/AuthLayout.tsx';
 import { appRoutes, authRoutes } from './core/routes';
-import AuthRouteGuard from './components/layouts/AuthRouteGuard.tsx';
+import AuthRouteGuard from './components/common/AuthRouteGuard.tsx';
+import snackbarUtil from './core/utils/snackbarUtil.ts';
 
 function App() {
   const AUTH_ROUTE = '/auth/login';
   const HOME_ROUTE = '/app/tracker';
+
+  snackbarUtil.snackbarSuccess('Welcome to the app !')
 
   return (
     <BrowserRouter>
