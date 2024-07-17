@@ -16,7 +16,7 @@ const b2cPolicies = {
   authorityDomain: "wildgrowth.b2clogin.com"
 };
 
-export const msalConfig: Configuration = {
+const config: Configuration = {
   auth: {
     clientId: "5ec96e86-7ab8-4280-aa41-780e645c9391",
     authority: b2cPolicies.authorities.signUpSignIn.authority,
@@ -29,11 +29,16 @@ export const msalConfig: Configuration = {
   },
   system: {
     loggerOptions: {
-      logLevel: LogLevel.info,
+      logLevel: LogLevel.Info,
     },
   }
 };
 
-export const loginRequest = {
-  scopes: ["openid", "profile"]
+const loginRequest = {
+  scopes: ["openid"]
 };
+
+export default {
+  config,
+  loginRequest
+}
