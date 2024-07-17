@@ -3,7 +3,6 @@ import MainLayout from "./components/layouts/MainLayout";
 import AuthLayout from './components/layouts/AuthLayout.tsx';
 import { appRoutes, authRoutes } from './core/routes';
 import AuthRouteGuard from './components/layouts/AuthRouteGuard.tsx';
-import { Button } from '@mui/material';
 
 function App() {
   const AUTH_ROUTE = '/auth/login';

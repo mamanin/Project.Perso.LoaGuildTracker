@@ -11,9 +11,6 @@ type AuthRouteGuardProps = {
 const AuthRouteGuard = (props: AuthRouteGuardProps) => {
   const { accounts} = useMsal();
 
-  // TODO : only check if account is for this app instance.getActiveAccount()
-  console.log("accounts AuthRouteGuard", accounts);
-
   return (
     <>
       {

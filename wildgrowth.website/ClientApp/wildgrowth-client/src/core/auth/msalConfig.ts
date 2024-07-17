@@ -3,25 +3,22 @@ import { Configuration, LogLevel } from "@azure/msal-browser";
 const b2cPolicies = {
   names: {
     signUpSignIn: "B2C_1_SignUpSignIn",
-    forgotPassword: "B2C_1_passwordreset",
   },
   authorities: {
     signUpSignIn: {
       authority: "https://wildgrowth.b2clogin.com/wildgrowth.onmicrosoft.com/B2C_1_SignUpSignIn",
-    },
-    forgotPassword: {
-      authority: "https://wildgrowth.b2clogin.com/wildgrowth.onmicrosoft.com/B2C_1_passwordreset",
-    },
+    }
   },
   authorityDomain: "wildgrowth.b2clogin.com"
 };
 
 const config: Configuration = {
   auth: {
-    clientId: "5ec96e86-7ab8-4280-aa41-780e645c9391",
+    clientId: "5b10ef28-303d-4890-8263-8bc7f19e7be3",
     authority: b2cPolicies.authorities.signUpSignIn.authority,
     knownAuthorities: [b2cPolicies.authorityDomain],
-    redirectUri: "http://localhost:5173"
+    redirectUri: "http://localhost:5173",
+    postLogoutRedirectUri: "http://localhost:5173/app/tracker",
   },
   cache: {
     cacheLocation: "localStorage",
@@ -35,7 +32,7 @@ const config: Configuration = {
 };
 
 const loginRequest = {
-  scopes: ["openid"]
+  scopes: []
 };
 
 export default {
