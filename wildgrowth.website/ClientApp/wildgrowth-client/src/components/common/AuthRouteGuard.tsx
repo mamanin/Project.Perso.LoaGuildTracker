@@ -1,5 +1,4 @@
-import {Navigate} from 'react-router-dom';
-import * as React from "react";
+import * as React from 'react';
 import { useMsal } from '@azure/msal-react';
 
 type AuthRouteGuardProps = {
@@ -9,7 +8,7 @@ type AuthRouteGuardProps = {
 }
 
 const AuthRouteGuard = (props: AuthRouteGuardProps) => {
-  const { accounts} = useMsal();
+  const { accounts } = useMsal();
 
   // TODO : check instance.getActiveAccount() instead of accounts.length > 0
 

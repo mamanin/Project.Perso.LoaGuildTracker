@@ -2,18 +2,19 @@ import { Box, Button } from '@mui/material';
 import { useMsal } from '@azure/msal-react';
 
 const LoginPage = () => {
-  const { instance, accounts} = useMsal();
+  const { instance, accounts } = useMsal();
 
-  console.log("accounts LoginPage", accounts);
+  console.log('accounts LoginPage', accounts);
 
   const auth = () => {
-    instance.loginRedirect().then(() => {
-      console.log("loginRedirect success");
-    });
-  }
+    instance.loginRedirect()
+      .then(() => {
+        console.log('loginRedirect success');
+      });
+  };
 
   return (
-    <Box className={"w-full h-full"}>
+    <Box className={'w-full h-full'}>
       <Button onClick={() => auth()}>Login</Button>
     </Box>
   );

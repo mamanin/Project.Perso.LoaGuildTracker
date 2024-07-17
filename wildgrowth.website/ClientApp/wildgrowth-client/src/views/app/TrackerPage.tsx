@@ -1,8 +1,8 @@
-import {Box} from "@mui/material";
+import { Box } from '@mui/material';
 
 const TrackerPage = () => {
   return (
-    <Box className={"w-full h-full"}>
+    <Box className={'w-full h-full'}>
       test
     </Box>
   );
