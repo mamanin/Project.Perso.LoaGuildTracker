@@ -1,7 +1,8 @@
 const colorConfig = {
+  primary: "#1b61a0",
+  secondary: "#63666d",
   app: {
-    primary: "#3c3c3c",
-    secondary: "#f50057"
+    backgroundColor: "#081c2e",
   }
 };
 

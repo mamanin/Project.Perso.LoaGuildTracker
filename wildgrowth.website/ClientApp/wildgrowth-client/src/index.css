@@ -1,3 +1,45 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* App style */
+body, html, #root {
+    margin: 0;
+    height: 100vh;
+    background-color: #081c2e;
+    color: white;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 10px;
+}
+::-webkit-scrollbar-track {
+    background: inherit;
+}
+::-webkit-scrollbar-thumb {
+    background: #1b61a0;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #1b61a0;
+}
+
+/* Class tooltip */
+.clickable {
+    cursor: pointer;
+}
+
+.disable {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.unClickable {
+    pointer-events: none;
+}
+
+.border-1 {
+    border-width: 1px !important;
+}

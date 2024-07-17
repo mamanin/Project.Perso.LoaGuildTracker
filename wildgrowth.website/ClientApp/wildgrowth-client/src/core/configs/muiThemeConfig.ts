@@ -4,10 +4,10 @@ import colorConfig from "./colorConfig";
 const muiThemeConfig = createTheme({
     palette: {
         primary: {
-            main: colorConfig.app.primary,
+            main: colorConfig.primary,
         },
         secondary: {
-            main: colorConfig.app.secondary,
+            main: colorConfig.secondary,
         },
     },
     typography: {
