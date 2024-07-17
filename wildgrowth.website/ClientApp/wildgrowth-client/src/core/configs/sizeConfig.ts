@@ -1,7 +1,7 @@
 const sizeConfig = {
   sidebar: {
     collapsed: {
-      width: '65px'
+      width: '45px'
     },
     width: '200px'
   }

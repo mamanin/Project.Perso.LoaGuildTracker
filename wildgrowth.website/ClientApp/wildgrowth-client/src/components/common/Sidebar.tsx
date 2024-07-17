@@ -21,7 +21,7 @@ const Sidebar = () => {
   return (
     <Drawer
       variant="permanent"
-      className="relative expand"
+      className="expand"
       sx={{
         width: !isSidebarCollapsed ? sizeConfig.sidebar.width : sizeConfig.sidebar.collapsed.width,
         transitionProperty: 'width',
@@ -37,14 +37,8 @@ const Sidebar = () => {
         }
       }}>
       <Box
-        className="absolute clickable"
-        onClick={SwapSidebarCollapsed}
-        sx={{
-          right: 0,
-          transitionProperty: 'left',
-          transitionDuration: '0.2s',
-          zIndex: 9999
-        }}>
+        className="clickable"
+        onClick={SwapSidebarCollapsed}>
         <Menu sx={{ color: colorConfig.colors.white }}/>
       </Box>
 
