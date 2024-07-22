@@ -1,4 +1,4 @@
-import { ListItemButton, ListItemIcon, Typography } from '@mui/material';
+import { Box, ListItemButton, ListItemIcon, Typography } from '@mui/material';
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import colorConfig from '../../core/configs/colorConfig';
@@ -20,16 +20,17 @@ const SidebarItem = ({ item }: SidebarItemProps) => {
         className={!isSidebarCollapsed ? '' : 'flex justify-center'}
         sx={{
           '&: hover': {
-            backgroundColor: colorConfig.sidebar.hoverBg
+            backgroundColor: colorConfig.app.hoverBackgroundColor
           },
-          backgroundColor: pageView === item.state ? colorConfig.sidebar.activeBg : 'unset',
+          backgroundColor: pageView === item.state ? colorConfig.app.selectedBackgroundColor : 'unset',
           paddingY: '8px',
-          paddingX: !isSidebarCollapsed ? '16px' : ''
+          paddingX: !isSidebarCollapsed ? '16px' : '',
+          borderRadius: '10px'
         }}
       >
         {
           !isSidebarCollapsed ? (
-            <>
+            <Box className={'flex gap-3'}>
               <ListItemIcon sx={{
                 color: colorConfig.colors.white,
                 minWidth: '35px'
@@ -39,7 +40,7 @@ const SidebarItem = ({ item }: SidebarItemProps) => {
               <Typography variant="body1">
                 {item.sidebarProps.displayText}
               </Typography>
-            </>
+            </Box>
           ) : (
             <ListItemIcon
               className={'min-w-0'}

@@ -5,13 +5,13 @@ import TrackerPage from '../../../views/app/TrackerPage.tsx';
 const AppRoutes: RouteType[] = [
   {
     index: true,
-    path: "/app/tracker",
+    path: '/app/tracker',
     element: <TrackerPage/>,
-    state: "tracker",
+    state: 'tracker',
     sidebarProps: {
-      displayText: "Tracker",
-      icon: <TrackChangesOutlinedIcon />,
-      iconSelected: <TrackChangesOutlinedIcon />
+      displayText: 'Tracker',
+      icon: <TrackChangesOutlinedIcon/>,
+      iconSelected: <TrackChangesOutlinedIcon/>
     }
   }
 ];

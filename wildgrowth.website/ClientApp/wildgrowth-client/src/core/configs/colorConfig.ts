@@ -2,7 +2,9 @@ const colorConfig = {
   primary: '#1b61a0',
   secondary: '#63666d',
   app: {
-    backgroundColor: '#081c2e'
+    backgroundColor: '#0f0f0f',
+    selectedBackgroundColor: '#272727',
+    hoverBackgroundColor: '#3d3d3d'
   },
   colors: {
     white: '#ffffff'

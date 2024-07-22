@@ -6,7 +6,7 @@
 body, html, #root {
     margin: 0;
     height: 100vh;
-    background-color: #081c2e;
+    background-color: #0f0f0f;
     color: white;
 }
 
@@ -15,15 +15,18 @@ body, html, #root {
     width: 6px;
     height: 10px;
 }
+
 ::-webkit-scrollbar-track {
     background: inherit;
 }
+
 ::-webkit-scrollbar-thumb {
-    background: #1b61a0;
+    background: #ffffff;
     border-radius: 4px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-    background: #1b61a0;
+    background: #ffffff;
 }
 
 /* Class tooltip */

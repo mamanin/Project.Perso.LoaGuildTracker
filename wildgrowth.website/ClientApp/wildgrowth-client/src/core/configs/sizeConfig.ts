@@ -1,9 +1,12 @@
 const sizeConfig = {
+  navbar: {
+    height: '56px'
+  },
   sidebar: {
     collapsed: {
-      width: '45px'
+      width: '66px'
     },
-    width: '200px'
+    width: '220px'
   }
 };
 

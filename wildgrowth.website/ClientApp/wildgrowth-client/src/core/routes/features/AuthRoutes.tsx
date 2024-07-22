@@ -4,9 +4,9 @@ import LoginPage from '../../../views/auth/LoginPage.tsx';
 const AuthRoutes: RouteType[] = [
   {
     index: true,
-    path: "/auth/login",
+    path: '/auth/login',
     element: <LoginPage/>,
-    state: "login"
+    state: 'login'
   }
 ];
 
