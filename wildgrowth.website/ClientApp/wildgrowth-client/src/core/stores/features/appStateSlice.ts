@@ -8,7 +8,7 @@ type appState = {
 };
 
 const initialState: appState = {
-  pageView: "/app/tracker",
+  pageView: '/app/tracker',
   isSidebarCollapsed: true,
   snackbarState: {
     isOpen: false
@@ -16,7 +16,7 @@ const initialState: appState = {
 };
 
 export const appStateSlice = createSlice({
-  name: "appState",
+  name: 'appState',
   initialState,
   reducers: {
     setPageView: (state, action: PayloadAction<string>) => {
