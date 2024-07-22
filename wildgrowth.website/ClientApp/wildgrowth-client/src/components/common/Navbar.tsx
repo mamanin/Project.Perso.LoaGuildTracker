@@ -23,9 +23,10 @@ const Navbar = () => {
         backgroundColor: colorConfig.app.backgroundColor
       }}>
       <Box
-        className="clickable"
+        className="clickable icon-hover-shadow"
         onClick={SwapSidebarCollapsed}>
-        <Menu sx={{ color: colorConfig.colors.white }}/>
+        <Menu
+          sx={{ color: colorConfig.colors.white }}/>
       </Box>
 
       <img
