@@ -21,7 +21,6 @@ const Navbar = () => {
       sx={{
         height: sizeConfig.navbar.height,
         backgroundColor: colorConfig.app.backgroundColor
-
       }}>
       <Box
         className="clickable"
