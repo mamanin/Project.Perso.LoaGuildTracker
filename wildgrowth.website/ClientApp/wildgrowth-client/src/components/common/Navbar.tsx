@@ -29,7 +29,7 @@ const Navbar = () => {
       </Box>
 
       <img
-        src={assets.app.loa_icon as string}
+        src={assets.app.loa_icon}
         className={'object-contain'}
         alt={'loa_icon'}
         style={{ height: `calc(${sizeConfig.navbar.height} - 25px)` }}
