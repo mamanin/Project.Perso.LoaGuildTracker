@@ -5,6 +5,7 @@ import { Menu } from '@mui/icons-material';
 import * as React from 'react';
 import { useDispatch } from 'react-redux';
 import { setIsSidebarCollapsed } from '../../core/stores/features/appStateSlice.ts';
+import assets from '../../core/assets';
 
 const Navbar = () => {
   const dispatch = useDispatch();
@@ -16,7 +17,7 @@ const Navbar = () => {
   return (
     <AppBar
       position="fixed"
-      className={'flex flex-row items-center px-5 gap-4'}
+      className={'flex flex-row items-center px-5 gap-8'}
       sx={{
         height: sizeConfig.navbar.height,
         backgroundColor: colorConfig.app.backgroundColor
@@ -27,7 +28,15 @@ const Navbar = () => {
         onClick={SwapSidebarCollapsed}>
         <Menu sx={{ color: colorConfig.colors.white }}/>
       </Box>
-      Test
+
+      <img
+        src={assets.app.loa_icon as string}
+        className={'object-contain'}
+        alt={'loa_icon'}
+        style={{ height: `calc(${sizeConfig.navbar.height} - 25px)` }}
+      />
+
+      {/* TODO : dropdown */}
     </AppBar>
   );
 };

@@ -12,6 +12,9 @@ const muiThemeConfig = createTheme({
   },
   typography: {
     fontFamily: '',
+    allVariants: {
+      color: colorConfig.colors.white
+    },
     h1: {},
     h2: {},
     h3: {},
@@ -20,6 +23,8 @@ const muiThemeConfig = createTheme({
     h6: {},
     subtitle1: {
       // text buttons
+      fontWeight: 'bold',
+      textDecoration: 'underline'
     },
     subtitle2: {},
     body1: {},
