@@ -1,5 +1,6 @@
 import * as React from 'react';
-import { useMsal } from '@azure/msal-react';
+import { useIsAuthenticated, useMsal } from '@azure/msal-react';
+import { Navigate } from 'react-router-dom';
 
 type AuthRouteGuardProps = {
   redirectRoute: string;
@@ -8,7 +9,34 @@ type AuthRouteGuardProps = {
 }
 
 const AuthRouteGuard = (props: AuthRouteGuardProps) => {
-  const { accounts } = useMsal();
+  const { instance, accounts } = useMsal();
+  const isAuthenticated = useIsAuthenticated();
+
+  console.log("window.location.href");
+  console.log(window.location.href);
+  console.log(window.location.href);
+  console.log(window.location.href);
+  console.log(instance);
+  console.log(instance.getActiveAccount());
+  console.log(accounts);
+  console.log(isAuthenticated);
+
+  // instance.acquireTokenSilent({
+  //     account: accounts[0],
+  //     forceRefresh: false,
+  //     scopes: ['openid', 'profile']
+  //   })
+  //   .then((response) => {
+  //     console.log(response);
+  //   });
+
+  instance.handleRedirectPromise().then(res => {
+    console.log(res);
+  })
+
+  instance.addEventCallback((event) => {
+    console.log(event);
+  });
 
   // TODO : check instance.getActiveAccount() instead of accounts.length > 0
 
@@ -21,9 +49,9 @@ const AuthRouteGuard = (props: AuthRouteGuardProps) => {
         // false   -    true	      => ok
         // true    -   	false	      => ok
         // false   -   	false	      => not ok : redirect
-        props.publicRoute != (accounts.length > 0)
+        props.publicRoute != isAuthenticated
           ? props.routeLayout
-          : props.routeLayout // TODO : ": <Navigate to={props.redirectRoute} replace/>"
+          : <Navigate to={props.redirectRoute} replace/>
       }
     </>
   );

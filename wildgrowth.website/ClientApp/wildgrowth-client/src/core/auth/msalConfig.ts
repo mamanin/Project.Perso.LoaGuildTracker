@@ -18,7 +18,6 @@ const config: Configuration = {
     authority: b2cPolicies.authorities.signUpSignIn.authority,
     knownAuthorities: [b2cPolicies.authorityDomain],
     redirectUri: 'http://localhost:5173',
-    postLogoutRedirectUri: 'http://localhost:5173/app/tracker'
   },
   cache: {
     cacheLocation: 'localStorage',
