@@ -1,14 +1,14 @@
-import { Drawer, List } from '@mui/material';
+import {Drawer, List} from '@mui/material';
 import * as React from 'react';
 import sizeConfig from '../../core/configs/sizeConfig';
 import colorConfig from '../../core/configs/colorConfig';
 import SidebarItem from './SidebarItem';
-import { useSelector } from 'react-redux';
-import { RootState } from '../../core/stores/store';
+import {useSelector} from 'react-redux';
+import {RootState} from '../../core/stores/store';
 import AppRoutes from '../../core/routes/features/AppRoutes.tsx';
 
 const Sidebar = () => {
-  const { isSidebarCollapsed } = useSelector((state: RootState) => state.appState);
+  const {isSidebarCollapsed} = useSelector((state: RootState) => state.appState);
 
   return (
     <Drawer

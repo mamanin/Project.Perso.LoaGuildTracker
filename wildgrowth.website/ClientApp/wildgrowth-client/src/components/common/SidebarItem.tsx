@@ -1,16 +1,16 @@
-import { Box, ListItemButton, ListItemIcon, Typography } from '@mui/material';
-import { useSelector } from 'react-redux';
-import { Link } from 'react-router-dom';
+import {Box, ListItemButton, ListItemIcon, Typography} from '@mui/material';
+import {useSelector} from 'react-redux';
+import {Link} from 'react-router-dom';
 import colorConfig from '../../core/configs/colorConfig';
-import { RootState } from '../../core/stores/store';
-import { RouteType } from '../../core/routes/config';
+import {RootState} from '../../core/stores/store';
+import {RouteType} from '../../core/routes/config';
 
 type SidebarItemProps = {
   item: RouteType;
 };
 
-const SidebarItem = ({ item }: SidebarItemProps) => {
-  const { pageView, isSidebarCollapsed } = useSelector((state: RootState) => state.appState);
+const SidebarItem = ({item}: SidebarItemProps) => {
+  const {pageView, isSidebarCollapsed} = useSelector((state: RootState) => state.appState);
 
   return (
     item.sidebarProps && item.path ? (

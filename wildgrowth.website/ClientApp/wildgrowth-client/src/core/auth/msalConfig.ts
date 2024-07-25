@@ -1,4 +1,4 @@
-import { Configuration, LogLevel } from '@azure/msal-browser';
+import {Configuration, LogLevel} from '@azure/msal-browser';
 
 const b2cPolicies = {
   names: {
