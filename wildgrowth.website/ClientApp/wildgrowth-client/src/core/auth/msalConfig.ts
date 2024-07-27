@@ -30,11 +30,7 @@ const config: Configuration = {
   }
 };
 
-const loginRequest = {
-  scopes: []
-};
-
 export default {
-  config,
-  loginRequest
+  b2cPolicies,
+  config
 };

@@ -1,5 +1,4 @@
 import {Drawer, List} from '@mui/material';
-import * as React from 'react';
 import sizeConfig from '../../core/configs/sizeConfig';
 import colorConfig from '../../core/configs/colorConfig';
 import SidebarItem from './SidebarItem';

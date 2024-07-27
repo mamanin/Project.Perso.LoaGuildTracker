@@ -17,7 +17,7 @@ const Navbar = () => {
 
   const InstanceLogOut = () => {
     const logoutRequest = {
-      account: instance.getAccountByHomeId("b43d2b13-073d-42b5-b66d-47cf6ea3868f-b2c_1_signupsignin.58b1001c-421e-4f18-904c-c00c066f4f7a"),
+      account: instance.getAccountByHomeId(instance.getActiveAccount()!.homeAccountId),
       postLogoutRedirectUri: "http://localhost:5173",
     };
     instance.logoutRedirect(logoutRequest);
@@ -45,14 +45,16 @@ const Navbar = () => {
         style={{height: `calc(${sizeConfig.navbar.height} - 25px)`}}
       />
 
-      {/* TODO : dropdown */}
-
-      <Box
-        className="clickable icon-hover-shadow"
-        onClick={InstanceLogOut}>
-        <Logout
-          sx={{color: colorConfig.colors.white}}/>
-      </Box>
+      {
+        instance.getActiveAccount() && (
+          <Box
+            className="clickable icon-hover-shadow"
+            onClick={InstanceLogOut}>
+            <Logout
+              sx={{color: colorConfig.colors.white}}/>
+          </Box>
+        )
+      }
     </AppBar>
   );
 };
