@@ -1,7 +1,7 @@
 import TrackChangesOutlinedIcon from '@mui/icons-material/TrackChangesOutlined';
-import {RouteType} from '../config.ts';
+import { RouteType } from '../config.ts';
 import TrackerPage from '../../../views/app/TrackerPage.tsx';
-import {Navigate} from "react-router-dom";
+import { Navigate } from 'react-router-dom';
 
 const APP_BASE_ROUTE = '/app/tracker';
 

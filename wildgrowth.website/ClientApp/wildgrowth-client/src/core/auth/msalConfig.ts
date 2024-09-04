@@ -1,4 +1,4 @@
-import {Configuration, LogLevel} from '@azure/msal-browser';
+import { Configuration, LogLevel } from '@azure/msal-browser';
 
 const b2cPolicies = {
   names: {
@@ -17,7 +17,7 @@ const config: Configuration = {
     clientId: '5b10ef28-303d-4890-8263-8bc7f19e7be3',
     authority: b2cPolicies.authorities.signUpSignIn.authority,
     knownAuthorities: [b2cPolicies.authorityDomain],
-    redirectUri: 'http://localhost:5173',
+    redirectUri: 'http://localhost:5173'
   },
   cache: {
     cacheLocation: 'localStorage',

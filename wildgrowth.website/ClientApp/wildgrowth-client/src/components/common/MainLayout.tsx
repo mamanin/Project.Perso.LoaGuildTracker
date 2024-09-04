@@ -1,14 +1,14 @@
-import {Box} from '@mui/material';
-import {Outlet} from 'react-router-dom';
+import { Box } from '@mui/material';
+import { Outlet } from 'react-router-dom';
 import Sidebar from './Sidebar.tsx';
-import {useSelector} from 'react-redux';
-import {RootState} from '../../core/stores/store';
+import { useSelector } from 'react-redux';
+import { RootState } from '../../core/stores/store';
 import sizeConfig from '../../core/configs/sizeConfig.ts';
 import colorConfig from '../../core/configs/colorConfig.ts';
 import Navbar from './Navbar.tsx';
 
 const MainLayout = () => {
-  const {isSidebarCollapsed} = useSelector((state: RootState) => state.appState);
+  const { isSidebarCollapsed } = useSelector((state: RootState) => state.appState);
 
   return (
     <Box
