@@ -1,61 +1,63 @@
 import * as React from 'react';
 import { Box, Typography } from '@mui/material';
+import colorConfig from '../../core/configs/colorConfig.ts';
 
 const PieSelector = () => {
   const itemsmMock = [
-    // ['1', '2', '3'],
-    ['4', '5', '6', '7', '8'],
-    ['8', '9']
+    ['Solo', 'Prog', 'To do', 'Done', 'Jailed', 'No']
   ];
 
   return (
     <Box
-      className={"relative'"}>
+      className={'relative'}>
       {
         itemsmMock[0].map((item, index) => (
           <Box
             key={index}
-            className={'absolute w-[150px] h-[150px]'}
+            className={'absolute w-[200px] h-[200px]'}
             sx={{
+              pointerEvents: 'none',
               borderRadius: '100%',
               clipPath: 'rect(0 100% 100% 50%)',
-              transform: `rotate(${(index) * (360 / itemsmMock[0].length)}deg)`,
-              pointerEvents: 'none'
+              transform: `rotate(${(index) * (360 / itemsmMock[0].length)}deg)`
             }}>
             <Box
               onClick={() => console.log('clicked', index)}
-              className="absolute w-[100%] h-[100%]"
+              className='absolute w-[100%] h-[100%]'
               sx={{
+                pointerEvents: 'auto',
                 borderRadius: '100%',
                 clipPath: 'rect(0 50% 100% 0)',
                 transform: `rotate(${(360 / itemsmMock[0].length)}deg)`,
-                pointerEvents: 'auto',
-                backgroundColor: 'red',
+                backgroundColor: colorConfig.app.selectedBackgroundColor,
                 '&:hover': {
-                  backgroundColor: 'blue'
-                },
-                display: 'block',
+                  backgroundColor: colorConfig.app.hoverBackgroundColor
+                }
               }}>
             </Box>
             <Box
-              className="absolute w-[80%] h-[80%]"
+              className='absolute w-[88%] h-[88%]'
               sx={{
-                top: '10%',
-                left: '10%',
+                top: '7%',
+                left: '7%',
                 width: 'fit-content',
                 textAlign: 'center',
-                transform: `rotate(${(360 / itemsmMock[0].length) - ((360 / itemsmMock[0].length) / 2)}deg)`,
+                transform: `rotate(${(360 / itemsmMock[0].length) - ((360 / itemsmMock[0].length) / 2)}deg)`
               }}>
               <Typography
                 sx={{
                   transform: `rotate(-${(360 / itemsmMock[0].length) - ((360 / itemsmMock[0].length) / 2) + (index) * (360 / itemsmMock[0].length)}deg)`,
                 }}>
-                G{ item }
+                { item }
               </Typography>
             </Box>
           </Box>
         ))
       }
+
+      <Box className={'test'}>
+
+      </Box>
     </Box>
   );
 };
