@@ -2,13 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
-
 /* App style */
 body, html, #root {
     margin: 0;
     height: 100vh;
     background-color: #0f0f0f;
     color: white;
+}
+
+/* Fonts */
+@font-face {
+    font-family: RobotoBold;
+    font-weight: bold;
+    src: url(./core/assets/fonts/Roboto-Bold.ttf);
+}
+
+@font-face {
+    font-family: RobotoRegular;
+    font-weight: normal;
+    src: url(./core/assets/fonts/Roboto-Regular.ttf);
 }
 
 /* Scrollbar */

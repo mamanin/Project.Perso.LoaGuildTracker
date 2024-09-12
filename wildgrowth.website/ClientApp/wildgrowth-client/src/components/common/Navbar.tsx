@@ -4,7 +4,6 @@ import colorConfig from '../../core/configs/colorConfig.ts';
 import { Logout, Menu } from '@mui/icons-material';
 import { useDispatch } from 'react-redux';
 import { setIsSidebarCollapsed } from '../../core/stores/features/appStateSlice.ts';
-import assets from '../../core/assets';
 import { useMsal } from '@azure/msal-react';
 
 const Navbar = () => {

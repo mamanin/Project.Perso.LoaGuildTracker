@@ -11,25 +11,38 @@ const muiThemeConfig = createTheme({
     }
   },
   typography: {
-    fontFamily: '',
+    fontFamily: 'RobotoRegular',
     allVariants: {
       color: colorConfig.colors.white
     },
-    h1: {},
-    h2: {},
-    h3: {},
-    h4: {},
-    h5: {},
-    h6: {},
-    subtitle1: {
-      // text buttons
+    h1: {
+      fontFamily: 'RobotoBold'
+    },
+    h2: {
+      fontFamily: 'RobotoBold'
+    },
+    h3: {
+      fontFamily: 'RobotoBold'
+    },
+    h4: {
+      fontFamily: 'RobotoBold'
+    },
+    h5: {
+      fontFamily: 'RobotoBold'
+    },
+    h6: {
+      fontFamily: 'RobotoBold'
+    },
+    subtitle1: { // Text light buttons
       fontWeight: 'bold',
       textDecoration: 'underline'
     },
     subtitle2: {},
     body1: {},
     body2: {},
-    button: {},
+    button: {
+      fontFamily: 'RobotoBold'
+    },
     caption: {},
     overline: {}
   },

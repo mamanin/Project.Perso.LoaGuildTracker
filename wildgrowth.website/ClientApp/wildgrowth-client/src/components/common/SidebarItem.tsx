@@ -13,7 +13,7 @@ const SidebarItem = ({ item }: SidebarItemProps) => {
   const { pageView, isSidebarCollapsed } = useSelector((state: RootState) => state.appState);
 
   return (
-    item.sidebarProps && item.path ? (
+    item.sidebarProps && item.path && (
       <ListItemButton
         component={Link}
         to={item.path}
@@ -52,7 +52,7 @@ const SidebarItem = ({ item }: SidebarItemProps) => {
           )
         }
       </ListItemButton>
-    ) : null
+    )
   );
 };
 

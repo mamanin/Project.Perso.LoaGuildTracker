@@ -1,17 +1,24 @@
 import * as React from 'react';
 import { Box, Typography } from '@mui/material';
 import colorConfig from '../../core/configs/colorConfig.ts';
+import { useState } from 'react';
 
 const PieSelector = () => {
   const itemsmMock = [
     ['Solo', 'Prog', 'To do', 'Done', 'Jailed', 'No']
   ];
 
+  const [editMode, setEditMode] = useState<boolean>(false);
+
   return (
     <Box
       className={'relative'}>
+      <Box>
+
+      </Box>
+
       {
-        itemsmMock[0].map((item, index) => (
+        editMode && itemsmMock[0].map((item, index) => (
           <Box
             key={index}
             className={'absolute w-[200px] h-[200px]'}
@@ -19,7 +26,7 @@ const PieSelector = () => {
               pointerEvents: 'none',
               borderRadius: '100%',
               clipPath: 'rect(0 100% 100% 50%)',
-              transform: `rotate(${(index) * (360 / itemsmMock[0].length)}deg)`
+              transform: `rotate(${(index) * (360 / itemsmMock[0].length)}deg)` // translate(-50%, -50%)
             }}>
             <Box
               onClick={() => console.log('clicked', index)}
@@ -54,10 +61,6 @@ const PieSelector = () => {
           </Box>
         ))
       }
-
-      <Box className={'test'}>
-
-      </Box>
     </Box>
   );
 };
