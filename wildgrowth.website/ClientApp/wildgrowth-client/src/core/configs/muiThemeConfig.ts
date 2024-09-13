@@ -39,7 +39,9 @@ const muiThemeConfig = createTheme({
     },
     subtitle2: {},
     body1: {},
-    body2: {},
+    body2: {
+      fontSize: '0.8125rem'
+    },
     button: {
       fontFamily: 'RobotoBold'
     },

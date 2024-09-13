@@ -1,37 +1,35 @@
 import AdvancementOptionModel from '../models/tracker/AdvancementOptionModel.ts';
 import AdvancementEnum from '../models/tracker/AdvancementEnum.ts';
 
-const AdvancementOption: Array<AdvancementOptionModel> = [
-  {
-    label: 'Solo',
-    value: AdvancementEnum.SOLO,
-    color: '#FFF',
-  },
+const advancementOptions: Array<AdvancementOptionModel> = [
   {
     label: 'Prog',
     value: AdvancementEnum.PROG,
-    color: '#FFF',
+    color: '#bfe1f6',
+    isAdvanced: true
   },
   {
     label: 'To do',
     value: AdvancementEnum.TO_DO,
-    color: '#FFF',
+    color: '#e6cff2',
   },
   {
     label: 'Done',
     value: AdvancementEnum.DONE,
-    color: '#FFF',
-  },
-  {
-    label: 'Jailed',
-    value: AdvancementEnum.JAILED,
-    color: '#FFF',
+    color: '#a6f1ab',
   },
   {
     label: 'No',
     value: AdvancementEnum.NO,
-    color: '#FFF',
+    color: '#ececec',
+    isIgnored: true
+  },
+  {
+    label: 'Jailed',
+    value: AdvancementEnum.JAILED,
+    color: '#ffcfc9',
+    isAdvanced: true
   }
 ];
 
-export default AdvancementOption;
+export default advancementOptions;

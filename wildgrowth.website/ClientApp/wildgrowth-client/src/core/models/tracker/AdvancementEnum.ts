@@ -1,5 +1,4 @@
 enum AdvancementEnum {
-  SOLO,
   PROG,
   TO_DO,
   DONE,
