@@ -12,7 +12,8 @@ const TrackerPage = () => {
   return (
     <Box className={'w-full h-full flex justify-center items-center'}>
       <PieSelector
-        advancement={advancementTest}/>
+        advancement={advancementTest}
+        saveChanges={setAdvancementTest}/>
     </Box>
   );
 };
