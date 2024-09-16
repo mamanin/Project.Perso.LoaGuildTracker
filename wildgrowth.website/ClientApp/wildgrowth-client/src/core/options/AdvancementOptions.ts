@@ -5,18 +5,19 @@ const advancementOptions: Array<AdvancementOptionModel> = [
   {
     label: 'Prog',
     value: AdvancementEnum.PROG,
-    color: '#bfe1f6',
-    isAdvanced: true
+    color: '#bfe1f6'
   },
   {
-    label: 'To do',
+    label: 'To Do',
     value: AdvancementEnum.TO_DO,
     color: '#e6cff2',
+    isStopped: true
   },
   {
     label: 'Done',
     value: AdvancementEnum.DONE,
     color: '#a6f1ab',
+    isStopped: true
   },
   {
     label: 'No',
@@ -27,8 +28,7 @@ const advancementOptions: Array<AdvancementOptionModel> = [
   {
     label: 'Jailed',
     value: AdvancementEnum.JAILED,
-    color: '#ffcfc9',
-    isAdvanced: true
+    color: '#ffcfc9'
   }
 ];
 

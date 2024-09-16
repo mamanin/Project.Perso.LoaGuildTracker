@@ -1,7 +1,10 @@
 const zIndexConfig = {
   pieSelector: {
     zIndex: 2000,
-    clickHandler: {
+    button: {
+      zIndex: 2500
+    },
+    outsideClickHandler: {
       zIndex: 1500
     }
   }

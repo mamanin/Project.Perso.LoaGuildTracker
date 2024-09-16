@@ -1,7 +1,8 @@
 enum PieSelectorStepsEnum {
   ADVANCEMENT = 0,
   MODE,
-  GATE
+  GATE,
+  SAVE
 }
 
 export default PieSelectorStepsEnum;

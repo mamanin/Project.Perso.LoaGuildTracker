@@ -4,7 +4,7 @@ type AdvancementOptionModel = {
   label: string;
   value: AdvancementEnum;
   color: string;
-  isAdvanced?: boolean;
+  isStopped?: boolean;
   isIgnored?: boolean;
 }
 

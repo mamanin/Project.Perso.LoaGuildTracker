@@ -62,10 +62,10 @@ const testBoss =  JSON.parse(`{
 }`);
 
 // TODO : retreive this from store
-const modes = Object.keys(testBoss.Gates).map((mode, index) => {
+const modes = Object.keys(testBoss.Gates).map((mode) => {
   return {
     label: mode,
-    value: index
+    value: mode
   }
 });
 
@@ -78,53 +78,86 @@ const PieSelector = (props: PieSelectorProps) => {
 
   useEffect(() => {
     setAdvancementOption(advancementOptions.find((item) => item.value === raidTrackerSetup.advancement));
+
+    switch (pieStep) {
+      case PieSelectorStepsEnum.MODE:
+        goToModes();
+        break;
+      case PieSelectorStepsEnum.GATE:
+        goToGates(raidTrackerSetup.mode);
+        break;
+      case PieSelectorStepsEnum.SAVE:
+        saveChanges();
+        break;
+      default:
+        break;
+    }
   }, [raidTrackerSetup]);
 
-  const handleRaidTrackerChange = (currentStep: PieSelectorStepsEnum, value: number) => {
+  const handleRaidTrackerChange = (currentStep: PieSelectorStepsEnum, value) => {
+    setPieStep((prevState) => {
+      if (currentStep === PieSelectorStepsEnum.ADVANCEMENT && (advancementOptions.find((item) => item.value === value)!.isIgnored ?? false))
+        return PieSelectorStepsEnum.SAVE;
+
+      if (currentStep === PieSelectorStepsEnum.MODE && (advancementOptions.find((item) => item.value === raidTrackerSetup.advancement)!.isStopped ?? false))
+        return PieSelectorStepsEnum.SAVE;
+
+      return  prevState + 1;
+    });
+
     setRaidTrackerSetup((prevState) => ({
       ...prevState,
       [PieSelectorStepsEnum[pieStep].toLowerCase()]: value
     }));
+  }
 
-    if (currentStep === PieSelectorStepsEnum.ADVANCEMENT)
-      setPieOption(modes);
+  const goToModes = () =>
+    setPieOption(modes);
 
-    else if (currentStep === PieSelectorStepsEnum.MODE)
-      setPieOption(testBoss.Gates[modes[value].label].map((item, index) => {
-          return {
-            label: `Gate ${item.Number}`,
-            value: index
-          };
-        }
-      ));
+  const goToGates = (value) =>
+    setPieOption(testBoss.Gates[value].map((item) =>({
+      label: `Gate ${item.Number}`,
+      value: item.Number
+    })));
 
-    else if (currentStep === PieSelectorStepsEnum.GATE) {
-      props.saveChanges(raidTrackerSetup);
-      resetSelector();
-      return;
-    }
-
-    setPieStep((prevState) => (prevState + 1));
+  const saveChanges = () => {
+    props.saveChanges(raidTrackerSetup);
+    resetSelector();
   }
 
   const resetSelector = () => {
     setEditMode(false);
     setPieOption(advancementOptions);
-    setRaidTrackerSetup({ ...props.advancement });
+    setPieStep(PieSelectorStepsEnum.ADVANCEMENT)
   }
 
-  const outsideClickHandler = () =>
+  const initEditModeHandler = () => {
+    setRaidTrackerSetup({
+      advancement: props.advancement.advancement,
+      mode: undefined,
+      gate: undefined
+    });
+    setEditMode(true);
+  }
+
+  const outsideClickHandler = () => {
+    setRaidTrackerSetup({ ...props.advancement });
     resetSelector();
+  }
 
   return raidTrackerSetup && advancementOption && (
     <>
       <Box
-        className={'relative w-fit'} sx={{zIndex: 99999999}}>
+        className={'relative w-fit'}
+        sx={{
+          zIndex: zIndexConfig.pieSelector.zIndex
+        }}>
 
         <Box
-          className={'relative clickable whitespace-nowrap px-3 py-0.5 rounded-xl z-[1400]'}
-          onClick={() => setEditMode(!editMode)}
+          className={'relative whitespace-nowrap px-2 py-0.5 rounded-xl z-[1400] min-w-[4.5rem] flex justify-center ' + (!editMode ? 'clickable' : 'max-w-[5rem]')}
+          onClick={() => !editMode ? initEditModeHandler() : undefined}
           sx={{
+            zIndex: zIndexConfig.pieSelector.button.zIndex,
             backgroundColor: advancementOption.color
           }}>
           <Typography
@@ -133,7 +166,7 @@ const PieSelector = (props: PieSelectorProps) => {
             sx={{
               color: colorUtil.pickTextColorBasedOnBgColor(advancementOption.color, '#fff', '#000')
             }}>
-            { advancementOption.label }
+            { raidTrackerSetup.mode ?? '' } { advancementOption.label } { raidTrackerSetup.gate ? 'G' + raidTrackerSetup.gate : '' }
           </Typography>
         </Box>
 
@@ -168,7 +201,7 @@ const PieSelector = (props: PieSelectorProps) => {
                 <Typography
                   variant='body2'
                   sx={{
-                    transform: `rotate(-${(360 / pieOption.length) - ((360 / pieOption.length) / 2) + (index) * (360 / pieOption.length)}deg)`,
+                    transform: `rotate(-${(360 / pieOption.length) - ((360 / pieOption.length) / 2) + (index * (360 / pieOption.length))}deg)`,
                   }}>
                   { item.label }
                 </Typography>
@@ -182,7 +215,7 @@ const PieSelector = (props: PieSelectorProps) => {
       {
         editMode && (
           <ClickHandler
-            zIndex={zIndexConfig.pieSelector.clickHandler.zIndex}
+            zIndex={zIndexConfig.pieSelector.outsideClickHandler.zIndex}
             handleClick={outsideClickHandler} />
         )
       }

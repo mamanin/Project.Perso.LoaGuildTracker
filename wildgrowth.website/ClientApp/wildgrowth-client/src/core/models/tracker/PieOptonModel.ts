@@ -1,6 +1,6 @@
 type PieOptionModel = {
   label: string,
-  value: number
+  value: string | number,
 }
 
 export default PieOptionModel;
