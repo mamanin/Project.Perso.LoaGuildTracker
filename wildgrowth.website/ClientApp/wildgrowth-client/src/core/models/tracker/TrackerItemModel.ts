@@ -1,9 +1,9 @@
 import AdvancementEnum from './AdvancementEnum.ts';
 
-type RaidTrackerModel = {
+type TrackerItemModel = {
   advancement: AdvancementEnum;
   mode?: string;
   gate?: string;
 }
 
-export default RaidTrackerModel;
+export default TrackerItemModel;

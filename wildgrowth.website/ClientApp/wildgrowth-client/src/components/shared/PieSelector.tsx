@@ -2,8 +2,8 @@ import * as React from 'react';
 import { useEffect, useState } from 'react';
 import { Box, Typography } from '@mui/material';
 import colorConfig from '../../core/configs/colorConfig.ts';
-import advancementOptions from '../../core/options/AdvancementOptions.ts';
-import RaidTrackerModel from '../../core/models/tracker/RaidTrackerModel.ts';
+import advancementOptions from '../../core/options/advancementOptions.ts';
+import TrackerItemModel from '../../core/models/tracker/TrackerItemModel.ts';
 import AdvancementOptionModel from '../../core/models/tracker/AdvancementOptionModel.ts';
 import PieSelectorStepsEnum from '../../core/models/tracker/PieSelectorStepsEnum.ts';
 import colorUtil from '../../core/utils/colorUtil.ts';
@@ -12,79 +12,34 @@ import zIndexConfig from '../../core/configs/zIndexConfig.ts';
 import PieOptionModel from '../../core/models/tracker/PieOptonModel.ts';
 
 type PieSelectorProps = {
-  advancement: RaidTrackerModel;
-  saveChanges: (value: RaidTrackerModel) => void;
+  raidDetails: any; // TODO : create a model
+  trackerItem: TrackerItemModel;
+  saveChanges: (value: TrackerItemModel) => void;
 };
-
-// TODO : API call && create a model && save in store && add prop for filter
-const testBoss =  JSON.parse(`{
-  "Name": "Valtan",
-  "Type": "ValtanBoss",
-  "ImagePath": "",
-  "Gates": {
-    "Solo": [
-      {
-        "Number": 1,
-        "Gold": 240,
-        "IlvlMin": 1415
-      },
-      {
-        "Number": 2,
-        "Gold": 360,
-        "IlvlMin": 1415
-      }
-    ],
-    "NM": [
-      {
-        "Number": 1,
-        "Gold": 300,
-        "IlvlMin": 1415
-      },
-      {
-        "Number": 2,
-        "Gold": 450,
-        "IlvlMin": 1415
-      }
-    ],
-    "HM": [
-      {
-        "Number": 1,
-        "Gold": 400,
-        "IlvlMin": 1445
-      },
-      {
-        "Number": 2,
-        "Gold": 700,
-        "IlvlMin": 1445
-      }
-    ]
-  }
-}`);
-
-// TODO : retreive this from store
-const modes = Object.keys(testBoss.Gates).map((mode) => {
-  return {
-    label: mode,
-    value: mode
-  }
-});
 
 const PieSelector = (props: PieSelectorProps) => {
   const [editMode, setEditMode] = useState<boolean>(false);
   const [pieStep, setPieStep] = useState<PieSelectorStepsEnum>(PieSelectorStepsEnum.ADVANCEMENT);
-  const [raidTrackerSetup, setRaidTrackerSetup] = useState<RaidTrackerModel>({ ...props.advancement });
+  const [trackerItemSetup, setTrackerItemSetup] = useState<TrackerItemModel>({ ...props.trackerItem });
   const [pieOption, setPieOption] = useState<Array<PieOptionModel>>(advancementOptions);
   const [advancementOption, setAdvancementOption] = useState<AdvancementOptionModel | undefined>(undefined);
 
+  const modes = Object.keys(props.raidDetails.Gates).map((mode) => {
+    return {
+      label: mode,
+      value: mode
+    }
+  });
+
   useEffect(() => {
-    setAdvancementOption(advancementOptions.find((item) => item.value === raidTrackerSetup.advancement));
+    setAdvancementOption(advancementOptions.find((item) => item.value === trackerItemSetup.advancement));
 
     switch (pieStep) {
       case PieSelectorStepsEnum.MODE:
         goToModes();
         break;
       case PieSelectorStepsEnum.GATE:
-        goToGates(raidTrackerSetup.mode);
+        goToGates(trackerItemSetup.mode);
         break;
       case PieSelectorStepsEnum.SAVE:
         saveChanges();
@@ -92,20 +47,20 @@ const PieSelector = (props: PieSelectorProps) => {
       default:
         break;
     }
-  }, [raidTrackerSetup]);
+  }, [trackerItemSetup]);
 
   const handleRaidTrackerChange = (currentStep: PieSelectorStepsEnum, value) => {
     setPieStep((prevState) => {
       if (currentStep === PieSelectorStepsEnum.ADVANCEMENT && (advancementOptions.find((item) => item.value === value)!.isIgnored ?? false))
         return PieSelectorStepsEnum.SAVE;
 
-      if (currentStep === PieSelectorStepsEnum.MODE && (advancementOptions.find((item) => item.value === raidTrackerSetup.advancement)!.isStopped ?? false))
+      if (currentStep === PieSelectorStepsEnum.MODE && (advancementOptions.find((item) => item.value === trackerItemSetup.advancement)!.isStopped ?? false))
         return PieSelectorStepsEnum.SAVE;
 
       return  prevState + 1;
     });
 
-    setRaidTrackerSetup((prevState) => ({
+    setTrackerItemSetup((prevState) => ({
       ...prevState,
       [PieSelectorStepsEnum[pieStep].toLowerCase()]: value
     }));
@@ -115,13 +70,13 @@ const PieSelector = (props: PieSelectorProps) => {
     setPieOption(modes);
 
   const goToGates = (value) =>
-    setPieOption(testBoss.Gates[value].map((item) =>({
+    setPieOption(props.raidDetails.Gates[value].map((item) =>({
       label: `Gate ${item.Number}`,
       value: item.Number
     })));
 
   const saveChanges = () => {
-    props.saveChanges(raidTrackerSetup);
+    props.saveChanges(trackerItemSetup);
     resetSelector();
   }
 
@@ -132,8 +87,8 @@ const PieSelector = (props: PieSelectorProps) => {
   }
 
   const initEditModeHandler = () => {
-    setRaidTrackerSetup({
-      advancement: props.advancement.advancement,
+    setTrackerItemSetup({
+      advancement: props.trackerItem.advancement,
       mode: undefined,
       gate: undefined
     });
@@ -141,11 +96,11 @@ const PieSelector = (props: PieSelectorProps) => {
   }
 
   const outsideClickHandler = () => {
-    setRaidTrackerSetup({ ...props.advancement });
+    setTrackerItemSetup({ ...props.trackerItem });
     resetSelector();
   }
 
-  return raidTrackerSetup && advancementOption && (
+  return trackerItemSetup && advancementOption && (
     <>
       <Box
         className={'relative w-fit'}
@@ -166,7 +121,7 @@ const PieSelector = (props: PieSelectorProps) => {
             sx={{
               color: colorUtil.pickTextColorBasedOnBgColor(advancementOption.color, '#fff', '#000')
             }}>
-            { raidTrackerSetup.mode ?? '' } { advancementOption.label } { raidTrackerSetup.gate ? 'G' + raidTrackerSetup.gate : '' }
+            { trackerItemSetup.mode ?? '' } { advancementOption.label } { trackerItemSetup.gate ? 'G' + trackerItemSetup.gate : '' }
           </Typography>
         </Box>
 
