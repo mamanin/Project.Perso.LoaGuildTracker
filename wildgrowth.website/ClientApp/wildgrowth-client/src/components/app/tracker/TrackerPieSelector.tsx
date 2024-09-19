@@ -118,7 +118,7 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
         }}>
 
         <Box
-          className={'relative whitespace-nowrap px-2 py-0.5 rounded-xl z-[1400] min-w-[4.5rem] flex justify-center ' + (!editMode ? 'clickable' : 'max-w-[5rem]')}
+          className={'relative whitespace-nowrap px-2 py-0.5 rounded-xl min-w-[4.5rem] flex justify-center ' + (!editMode ? 'clickable' : 'max-w-[5rem]')}
           onClick={() => !editMode ? initEditModeHandler() : undefined}
           sx={{
             zIndex: zIndexConfig.pieSelector.button.zIndex,
@@ -138,7 +138,7 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
           editMode && pieOption.map((item, index) => (
             <Box
               key={index}
-              className={'absolute pointer-events-none w-[180px] h-[180px] top-[50%] left-[50%] z-[1300]'}
+              className={'absolute pointer-events-none w-[180px] h-[180px] top-[50%] left-[50%]'}
               sx={{
                 borderRadius: '100%',
                 clipPath: 'rect(0 100% 100% 50%)',
@@ -146,7 +146,7 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
               }}>
               <Box
                 onClick={() => handleRaidTrackerChange(pieStep, item.value)}
-                className='test absolute pointer-events-auto w-[100%] h-[100%]'
+                className='absolute pointer-events-auto w-[100%] h-[100%]'
                 sx={{
                   borderRadius: '100%',
                   clipPath: 'rect(0 50% 100% 0)',
