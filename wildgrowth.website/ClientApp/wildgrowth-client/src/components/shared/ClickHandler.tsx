@@ -10,7 +10,7 @@ const ClickHandler = (props: ClickHandlerProps) => {
   return (
     <Box
       onClick={() => props.handleClick()}
-      className={'fixed h-screen w-screen top-0 left-0 opacity-30'}
+      className={'fixed h-screen w-screen top-0 left-0 opacity-50'}
       sx={{
         backgroundColor: colorConfig.app.backgroundColor,
         zIndex: props.zIndex

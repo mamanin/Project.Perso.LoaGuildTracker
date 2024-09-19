@@ -1,9 +1,9 @@
 import TrackerItemModel from '../models/tracker/TrackerItemModel.ts';
 import { createElement } from 'react';
-import PieSelectorManager from '../../components/shared/PieSelectorManager.tsx';
+import TrackerPieSelectorManager from '../../components/app/tracker/TrackerPieSelectorManager.tsx';
 
 const build = (trackerItem: TrackerItemModel) =>
-  createElement(PieSelectorManager, {
+  createElement(TrackerPieSelectorManager, {
     trackerItem: trackerItem
   });
 

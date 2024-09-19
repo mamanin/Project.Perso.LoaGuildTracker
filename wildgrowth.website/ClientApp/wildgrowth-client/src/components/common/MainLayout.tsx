@@ -27,7 +27,7 @@ const MainLayout = () => {
 
       <Box
         component="main"
-        className={'overflow-auto p-3 flex-grow-1'}
+        className={'flex-grow-1'}
         sx={{
           marginTop: sizeConfig.navbar.height,
           height: `calc(100% - ${sizeConfig.navbar.height})`,

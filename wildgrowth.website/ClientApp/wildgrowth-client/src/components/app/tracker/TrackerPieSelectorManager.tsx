@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import TrackerItemModel from '../../core/models/tracker/TrackerItemModel.ts';
-import AdvancementEnum from '../../core/models/tracker/AdvancementEnum.ts';
-import PieSelector from './PieSelector.tsx';
+import TrackerItemModel from '../../../core/models/tracker/TrackerItemModel.ts';
+import AdvancementEnum from '../../../core/models/tracker/AdvancementEnum.ts';
+import TrackerPieSelector from './TrackerPieSelector.tsx';
 
 
 
@@ -50,28 +50,21 @@ const testBoss =  JSON.parse(`{
   }
 }`);
 
-type PieSelectorManagerProps = {
+type TrackerPieSelectorManagerProps = {
   trackerItem?: TrackerItemModel
 };
 
-const PieSelectorManager = (props: PieSelectorManagerProps) => {
+const TrackerPieSelectorManager = (props: TrackerPieSelectorManagerProps) => {
   const [trackerItem, setTrackerItem] = useState<TrackerItemModel>(props.trackerItem ?? {
     advancement: AdvancementEnum.NO
   });
 
-  console.log(props.trackerItem);
-
-  useEffect(() => {
-    // TODO : SAVE API CALL
-    console.log(trackerItem);
-  }, [trackerItem]);
-
   return (
-    <PieSelector
+    <TrackerPieSelector
       raidDetails={testBoss}
       trackerItem={trackerItem}
       saveChanges={setTrackerItem}/>
   )
 }
 
-export default PieSelectorManager;
+export default TrackerPieSelectorManager;

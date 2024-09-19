@@ -37,18 +37,49 @@ const muiThemeConfig = createTheme({
       fontWeight: 'bold',
       textDecoration: 'underline'
     },
-    subtitle2: {},
-    body1: {},
-    body2: {
-      fontSize: '0.8125rem'
+    subtitle2: {
+      fontSize: '0.8125rem',
+      fontFamily: 'RobotoMedium'
     },
+    body1: {},
+    body2: {},
     button: {
       fontFamily: 'RobotoBold'
     },
     caption: {},
     overline: {}
   },
-  components: {},
+  components: {
+    MuiTableContainer: {
+      styleOverrides: {
+        root: {
+          position: 'relative',
+        }
+      }
+    },
+    MuiTable: {},
+    MuiTableHead: {
+      defaultProps: {
+        color: 'primary',
+      },
+      styleOverrides: {
+        root: {
+          fontWeight: 'bold'
+        }
+      }
+    },
+    MuiTableBody: {},
+    MuiTableRow: {},
+    MuiTableCell: {
+      styleOverrides: {
+        root: {
+          minWidth: '125px',
+          border: 'none',
+          padding: '4px 12px'
+        }
+      }
+    }
+  },
   breakpoints: {},
   zIndex: {},
   transitions: {}

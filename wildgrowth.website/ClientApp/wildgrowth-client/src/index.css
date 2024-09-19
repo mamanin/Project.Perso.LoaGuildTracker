@@ -18,6 +18,12 @@ body, html, #root {
 }
 
 @font-face {
+    font-family: RobotoMedium;
+    font-weight: 500;
+    src: url(./core/assets/fonts/Roboto-Medium.ttf);
+}
+
+@font-face {
     font-family: RobotoRegular;
     font-weight: normal;
     src: url(./core/assets/fonts/Roboto-Regular.ttf);

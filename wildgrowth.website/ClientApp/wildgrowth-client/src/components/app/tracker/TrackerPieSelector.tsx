@@ -1,25 +1,29 @@
 import * as React from 'react';
 import { useEffect, useState } from 'react';
 import { Box, Typography } from '@mui/material';
-import colorConfig from '../../core/configs/colorConfig.ts';
-import advancementOptions from '../../core/options/advancementOptions.ts';
-import TrackerItemModel from '../../core/models/tracker/TrackerItemModel.ts';
-import AdvancementOptionModel from '../../core/models/tracker/AdvancementOptionModel.ts';
-import PieSelectorStepsEnum from '../../core/models/tracker/PieSelectorStepsEnum.ts';
-import colorUtil from '../../core/utils/colorUtil.ts';
-import ClickHandler from './ClickHandler.tsx';
-import zIndexConfig from '../../core/configs/zIndexConfig.ts';
-import PieOptionModel from '../../core/models/tracker/PieOptonModel.ts';
+import colorConfig from '../../../core/configs/colorConfig.ts';
+import advancementOptions from '../../../core/options/advancementOptions.ts';
+import TrackerItemModel from '../../../core/models/tracker/TrackerItemModel.ts';
+import AdvancementOptionModel from '../../../core/models/tracker/AdvancementOptionModel.ts';
+import TrackerPieSelectorStepsEnum from '../../../core/models/tracker/TrackerPieSelectorStepsEnum.ts';
+import colorUtil from '../../../core/utils/colorUtil.ts';
+import ClickHandler from '../../shared/ClickHandler.tsx';
+import zIndexConfig from '../../../core/configs/zIndexConfig.ts';
+import PieOptionModel from '../../../core/models/tracker/PieOptonModel.ts';
+import { useDispatch } from 'react-redux';
+import { setOpenSelector } from '../../../core/stores/features/trackerStateSlice.ts';
 
-type PieSelectorProps = {
+type TrackerPieSelectorProps = {
   raidDetails: any; // TODO : create a model
   trackerItem: TrackerItemModel;
   saveChanges: (value: TrackerItemModel) => void;
 };
 
-const PieSelector = (props: PieSelectorProps) => {
+const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
+  const dispatch = useDispatch();
+
   const [editMode, setEditMode] = useState<boolean>(false);
-  const [pieStep, setPieStep] = useState<PieSelectorStepsEnum>(PieSelectorStepsEnum.ADVANCEMENT);
+  const [pieStep, setPieStep] = useState<TrackerPieSelectorStepsEnum>(TrackerPieSelectorStepsEnum.ADVANCEMENT);
   const [trackerItemSetup, setTrackerItemSetup] = useState<TrackerItemModel>({ ...props.trackerItem });
   const [pieOption, setPieOption] = useState<Array<PieOptionModel>>(advancementOptions);
   const [advancementOption, setAdvancementOption] = useState<AdvancementOptionModel | undefined>(undefined);
@@ -35,13 +39,13 @@ const PieSelector = (props: PieSelectorProps) => {
     setAdvancementOption(advancementOptions.find((item) => item.value === trackerItemSetup.advancement));
 
     switch (pieStep) {
-      case PieSelectorStepsEnum.MODE:
+      case TrackerPieSelectorStepsEnum.MODE:
         goToModes();
         break;
-      case PieSelectorStepsEnum.GATE:
+      case TrackerPieSelectorStepsEnum.GATE:
         goToGates(trackerItemSetup.mode);
         break;
-      case PieSelectorStepsEnum.SAVE:
+      case TrackerPieSelectorStepsEnum.SAVE:
         saveChanges();
         break;
       default:
@@ -49,20 +53,20 @@ const PieSelector = (props: PieSelectorProps) => {
     }
   }, [trackerItemSetup]);
 
-  const handleRaidTrackerChange = (currentStep: PieSelectorStepsEnum, value) => {
+  const handleRaidTrackerChange = (currentStep: TrackerPieSelectorStepsEnum, value) => {
     setPieStep((prevState) => {
-      if (currentStep === PieSelectorStepsEnum.ADVANCEMENT && (advancementOptions.find((item) => item.value === value)!.isIgnored ?? false))
-        return PieSelectorStepsEnum.SAVE;
+      if (currentStep === TrackerPieSelectorStepsEnum.ADVANCEMENT && (advancementOptions.find((item) => item.value === value)!.isIgnored ?? false))
+        return TrackerPieSelectorStepsEnum.SAVE;
 
-      if (currentStep === PieSelectorStepsEnum.MODE && (advancementOptions.find((item) => item.value === trackerItemSetup.advancement)!.isStopped ?? false))
-        return PieSelectorStepsEnum.SAVE;
+      if (currentStep === TrackerPieSelectorStepsEnum.MODE && (advancementOptions.find((item) => item.value === trackerItemSetup.advancement)!.isStopped ?? false))
+        return TrackerPieSelectorStepsEnum.SAVE;
 
       return  prevState + 1;
     });
 
     setTrackerItemSetup((prevState) => ({
       ...prevState,
-      [PieSelectorStepsEnum[pieStep].toLowerCase()]: value
+      [TrackerPieSelectorStepsEnum[pieStep].toLowerCase()]: value
     }));
   }
 
@@ -71,7 +75,7 @@ const PieSelector = (props: PieSelectorProps) => {
 
   const goToGates = (value) =>
     setPieOption(props.raidDetails.Gates[value].map((item) =>({
-      label: `Gate ${item.Number}`,
+      label: `G${item.Number}`,
       value: item.Number
     })));
 
@@ -81,9 +85,14 @@ const PieSelector = (props: PieSelectorProps) => {
   }
 
   const resetSelector = () => {
-    setEditMode(false);
+    setEditModeHandler(false);
     setPieOption(advancementOptions);
-    setPieStep(PieSelectorStepsEnum.ADVANCEMENT)
+    setPieStep(TrackerPieSelectorStepsEnum.ADVANCEMENT)
+  }
+
+  const setEditModeHandler = (value: boolean) => {
+    dispatch(setOpenSelector(value));
+    setEditMode(value);
   }
 
   const initEditModeHandler = () => {
@@ -92,7 +101,7 @@ const PieSelector = (props: PieSelectorProps) => {
       mode: undefined,
       gate: undefined
     });
-    setEditMode(true);
+    setEditModeHandler(true);
   }
 
   const outsideClickHandler = () => {
@@ -116,7 +125,7 @@ const PieSelector = (props: PieSelectorProps) => {
             backgroundColor: advancementOption.color
           }}>
           <Typography
-            variant='body2'
+            variant='subtitle2'
             className={'overflow-hidden text-ellipsis'}
             sx={{
               color: colorUtil.pickTextColorBasedOnBgColor(advancementOption.color, '#fff', '#000')
@@ -154,7 +163,7 @@ const PieSelector = (props: PieSelectorProps) => {
                   transform: `rotate(${(360 / pieOption.length) - ((360 / pieOption.length) / 2)}deg)`
                 }}>
                 <Typography
-                  variant='body2'
+                  variant='subtitle2'
                   sx={{
                     transform: `rotate(-${(360 / pieOption.length) - ((360 / pieOption.length) / 2) + (index * (360 / pieOption.length))}deg)`,
                   }}>
@@ -178,4 +187,4 @@ const PieSelector = (props: PieSelectorProps) => {
   );
 };
 
-export default PieSelector;
+export default TrackerPieSelector;
