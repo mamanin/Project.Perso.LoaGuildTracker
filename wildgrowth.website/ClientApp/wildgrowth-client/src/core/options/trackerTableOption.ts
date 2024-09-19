@@ -9,21 +9,7 @@ const cols = [
   new TableColumnModel<TrackerItemModel>("KakulBoss", "Kakul", trackerPieSelectorBuilder.build),
   new TableColumnModel<TrackerItemModel>("BrelshazaBoss", "Brelshaza", trackerPieSelectorBuilder.build),
   new TableColumnModel<TrackerItemModel>("KayangelBoss", "Kayangel", trackerPieSelectorBuilder.build),
-  new TableColumnModel<TrackerItemModel>("AkkanBoss", "Akkan", trackerPieSelectorBuilder.build),
-  new TableColumnModel<TrackerItemModel>("AkkanBoss2", "Akkan", trackerPieSelectorBuilder.build),
-  new TableColumnModel<TrackerItemModel>("AkkanBoss3", "Akkan", trackerPieSelectorBuilder.build),
-  new TableColumnModel<TrackerItemModel>("AkkanBoss3", "Akkan", trackerPieSelectorBuilder.build),
-  new TableColumnModel<TrackerItemModel>("AkkanBoss3", "Akkan", trackerPieSelectorBuilder.build),
-  new TableColumnModel<TrackerItemModel>("AkkanBoss3", "Akkan", trackerPieSelectorBuilder.build),
-  new TableColumnModel<TrackerItemModel>("AkkanBoss3", "Akkan", trackerPieSelectorBuilder.build),
-  new TableColumnModel<TrackerItemModel>("AkkanBoss3", "Akkan", trackerPieSelectorBuilder.build),
-  new TableColumnModel<TrackerItemModel>("AkkanBoss3", "Akkan", trackerPieSelectorBuilder.build),
-  new TableColumnModel<TrackerItemModel>("AkkanBoss3", "Akkan", trackerPieSelectorBuilder.build),
-  new TableColumnModel<TrackerItemModel>("AkkanBoss3", "Akkan", trackerPieSelectorBuilder.build),
-  new TableColumnModel<TrackerItemModel>("AkkanBoss3", "Akkan", trackerPieSelectorBuilder.build),
-  new TableColumnModel<TrackerItemModel>("AkkanBoss3", "Akkan", trackerPieSelectorBuilder.build),
-  new TableColumnModel<TrackerItemModel>("AkkanBoss3", "Akkan", trackerPieSelectorBuilder.build),
-  new TableColumnModel<TrackerItemModel>("AkkanBoss3", "Akkan", trackerPieSelectorBuilder.build),
+  new TableColumnModel<TrackerItemModel>("AkkanBoss", "Akkan", trackerPieSelectorBuilder.build)
 ];
 
 const adminManagerTableOptions = new TableOptionModel(
