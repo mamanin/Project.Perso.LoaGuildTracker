@@ -1,9 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import TrackerItemModel from '../../../core/models/tracker/TrackerItemModel.ts';
 import AdvancementEnum from '../../../core/models/tracker/AdvancementEnum.ts';
 import TrackerPieSelector from './TrackerPieSelector.tsx';
-
-
 
 // TODO : API call && create a model && save in store && add prop for filter
 const testBoss =  JSON.parse(`{

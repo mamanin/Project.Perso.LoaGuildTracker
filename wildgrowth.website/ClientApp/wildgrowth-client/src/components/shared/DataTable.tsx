@@ -23,12 +23,13 @@ const DataTable = (props: DataTableProps) => {
               key="options-header"
               className={"sticky left-0 bg-white"}
               sx={{
-                zIndex: 10000,
+                zIndex: 1,
                 width: '200px',
                 minWidth: '200px',
                 backgroundColor: colorConfig.app.hoverBackgroundColor
               }}>
             </TableCell>
+
             {
               props.options.columns.map((col) => (
                 col._isDisplay && (
@@ -50,19 +51,17 @@ const DataTable = (props: DataTableProps) => {
         <TableBody>
           {
             props.data.map((row) => (
-              <TableRow key={row[props.options.idRow]}>
+              <TableRow key={row}>
+              {/*<TableRow key={row[props.options.idRow]}>*/}
                 {
                   props.options.columns.map((col) => (
                     col._isDisplay && (
                       <TableCell key={`${col._key}-${row[props.options.idRow]}`}>
-                        <Typography
-                          variant="body2">
-                          {
-                            props.options.columns[0]._layoutBuilder({
-                              advancement: AdvancementEnum.NO
-                            })
-                          }
-                        </Typography>
+                        {
+                          props.options.columns[0]._layoutBuilder({
+                            advancement: AdvancementEnum.NO
+                          })
+                        }
                       </TableCell>
                     )
                   ))
