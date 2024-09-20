@@ -24,7 +24,7 @@ const Sidebar = () => {
           backgroundColor: colorConfig.app.backgroundColor
         }
       }}>
-      <List className={'px-2'}>
+      <List className={'flex flex-col px-2 gap-1.5'}>
         {
           AppRoutes.map((route, index) => (
             !route.isHidden &&
