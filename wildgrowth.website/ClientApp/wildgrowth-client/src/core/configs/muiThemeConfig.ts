@@ -27,13 +27,13 @@ const muiThemeConfig = createTheme({
     },
     h3: {
       width: 'fit-content',
-      fontFamily: 'RobotoBlack',
-      fontSize: '1.2rem',
-      textShadow: '0 0 8px black'
+      fontFamily: 'RobotoBlack'
     },
     h4: {
       width: 'fit-content',
-      fontFamily: 'RobotoBold'
+      fontFamily: 'RobotoBold',
+      fontSize: '1.1rem',
+      textShadow: '0 0 8px black'
     },
     h5: {
       width: 'fit-content',

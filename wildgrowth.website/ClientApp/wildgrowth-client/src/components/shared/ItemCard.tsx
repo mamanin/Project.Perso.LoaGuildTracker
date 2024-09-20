@@ -20,7 +20,7 @@ const ItemCard = () => {
         Ekalypso
       </Typography>
       <Typography
-        variant="h3"
+        variant="h4"
         className={'ellipsis'}>
         Reaper
       </Typography>
