@@ -16,21 +16,33 @@ const muiThemeConfig = createTheme({
       color: colorConfig.colors.white
     },
     h1: {
-      fontFamily: 'RobotoBold'
+      width: 'fit-content',
+      fontFamily: 'RobotoBlack',
+      fontSize: '1.7rem',
+      textShadow: '0 0 10px black'
     },
     h2: {
-      fontFamily: 'RobotoBold'
+      width: 'fit-content',
+      fontFamily: 'RobotoBlack'
     },
     h3: {
-      fontFamily: 'RobotoBold'
+      width: 'fit-content',
+      fontFamily: 'RobotoBlack',
+      fontSize: '1.2rem',
+      textShadow: '0 0 8px black'
     },
     h4: {
+      width: 'fit-content',
       fontFamily: 'RobotoBold'
     },
     h5: {
-      fontFamily: 'RobotoBold'
+      width: 'fit-content',
+      fontFamily: 'RobotoBold',
+      fontSize: '0.9rem',
+      textShadow: '0 0 6px black'
     },
     h6: {
+      width: 'fit-content',
       fontFamily: 'RobotoBold'
     },
     subtitle1: { // Text light buttons
