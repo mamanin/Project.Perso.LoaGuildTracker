@@ -14,8 +14,8 @@ const ClickHandler = (props: ClickHandlerProps) => {
       sx={{
         backgroundColor: colorConfig.app.backgroundColor,
         zIndex: props.zIndex
-      }} />
+      }}/>
   );
-}
+};
 
 export default ClickHandler;

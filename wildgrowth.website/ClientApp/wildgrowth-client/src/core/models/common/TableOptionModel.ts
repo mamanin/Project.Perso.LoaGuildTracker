@@ -6,7 +6,7 @@ class TableOptionModel<T> {
 
   constructor(
     idRow: string,
-    columns: Array<TableColumnModel<T>>,
+    columns: Array<TableColumnModel<T>>
   ) {
     this.idRow = idRow;
     this.columns = columns;

@@ -53,14 +53,14 @@ const muiThemeConfig = createTheme({
     MuiTableContainer: {
       styleOverrides: {
         root: {
-          position: 'relative',
+          position: 'relative'
         }
       }
     },
     MuiTable: {},
     MuiTableHead: {
       defaultProps: {
-        color: 'primary',
+        color: 'primary'
       },
       styleOverrides: {
         root: {

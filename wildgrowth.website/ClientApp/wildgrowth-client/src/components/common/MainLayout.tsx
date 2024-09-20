@@ -20,7 +20,7 @@ const MainLayout = () => {
         className={'flex-shrink-0'}
         sx={{
           marginTop: sizeConfig.navbar.height,
-          width: !isSidebarCollapsed ? sizeConfig.sidebar.width : sizeConfig.sidebar.collapsed.width,
+          width: !isSidebarCollapsed ? sizeConfig.sidebar.width : sizeConfig.sidebar.collapsed.width
         }}>
         <Sidebar/>
       </Box>

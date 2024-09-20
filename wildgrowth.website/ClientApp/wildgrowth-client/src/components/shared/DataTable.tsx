@@ -12,16 +12,16 @@ type DataTableProps = {
 const DataTable = (props: DataTableProps) => {
   return props.data.length && (
     <TableContainer
-      className='w-full h-fit'
+      className="w-full h-fit"
       sx={{
-        backgroundColor: colorConfig.app.hoverBackgroundColor,
+        backgroundColor: colorConfig.app.hoverBackgroundColor
       }}>
       <Table stickyHeader>
         <TableHead>
           <TableRow>
             <TableCell
               key="options-header"
-              className={"sticky left-0 bg-white"}
+              className={'sticky left-0 bg-white'}
               sx={{
                 zIndex: 1,
                 width: '200px',
@@ -39,7 +39,7 @@ const DataTable = (props: DataTableProps) => {
                       backgroundColor: colorConfig.app.hoverBackgroundColor
                     }}>
                     <Typography
-                      variant='subtitle2'>
+                      variant="subtitle2">
                       {col._label}
                     </Typography>
                   </TableCell>
@@ -52,7 +52,7 @@ const DataTable = (props: DataTableProps) => {
           {
             props.data.map((row) => (
               <TableRow key={row}>
-              {/*<TableRow key={row[props.options.idRow]}>*/}
+                {/*<TableRow key={row[props.options.idRow]}>*/}
                 {
                   props.options.columns.map((col) => (
                     col._isDisplay && (
@@ -72,7 +72,7 @@ const DataTable = (props: DataTableProps) => {
         </TableBody>
       </Table>
     </TableContainer>
-  )
-}
+  );
+};
 
 export default DataTable;

@@ -6,17 +6,16 @@ const pickTextColorBasedOnBgColor = (bgColor: string, lightColor: string, darkCo
   const b = parseInt(color.substring(4, 6), 16); // hexToB
 
 
-  const c = [r/255, g/255, b/255].map((col) => {
-    if (col <= 0.03928)
-      return col/12.92;
-    return Math.pow((col + 0.055) / 1.055, 2.4);
-  });
+  const c = [r / 255, g / 255, b / 255].map((col) =>
+    col <= 0.03928
+      ? col / 12.92
+      : Math.pow((col + 0.055) / 1.055, 2.4));
 
   return ((0.2126 * c[0]) + (0.7152 * c[1]) + (0.0722 * c[2]) > 0.179)
     ? darkColor
     : lightColor;
-}
+};
 
 export default {
   pickTextColorBasedOnBgColor
-}
+};

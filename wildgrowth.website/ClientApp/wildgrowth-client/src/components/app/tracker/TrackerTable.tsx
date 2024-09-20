@@ -18,7 +18,7 @@ const TrackerTable = (props: TrackerTableProps) => {
         options={trackerTableOption}
         hideOverflow={isSelecting.payload}/>
     </>
-  )
-}
+  );
+};
 
 export default TrackerTable;

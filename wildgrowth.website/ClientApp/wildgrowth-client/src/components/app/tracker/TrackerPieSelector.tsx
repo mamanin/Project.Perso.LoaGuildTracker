@@ -30,19 +30,20 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
   const [pieOption, setPieOption] = useState<Array<PieOptionModel>>(advancementOptions);
   const [advancementOption, setAdvancementOption] = useState<AdvancementOptionModel | undefined>(undefined);
 
-  const modes = Object.keys(props.raidDetails.Gates).map((mode) => {
-    return {
-      label: mode,
-      value: mode
-    }
-  });
+  const modes = Object.keys(props.raidDetails.Gates)
+    .map((mode) => {
+      return {
+        label: mode,
+        value: mode
+      };
+    });
 
   useEffect(() => {
     if (pieBtnRef.current) {
       const rect = pieBtnRef.current!.getBoundingClientRect();
       setPieBtnCenterPoint({
         top: `${rect.top + rect.height / 2}px`,
-        left: `${rect.left + rect.width / 2}px`,
+        left: `${rect.left + rect.width / 2}px`
       });
     }
   }, [editMode]);
@@ -51,35 +52,44 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
     setAdvancementOption(advancementOptions.find((item) => item.value === trackerItemSetup.advancement));
 
     switch (pieStep) {
-      case TrackerPieSelectorStepsEnum.MODE: goToModes(); break;
-      case TrackerPieSelectorStepsEnum.GATE: goToGates(trackerItemSetup.mode); break;
-      case TrackerPieSelectorStepsEnum.SAVE: saveChanges(); break;
-      default: break;
+      case TrackerPieSelectorStepsEnum.MODE:
+        goToModes();
+        break;
+      case TrackerPieSelectorStepsEnum.GATE:
+        goToGates(trackerItemSetup.mode);
+        break;
+      case TrackerPieSelectorStepsEnum.SAVE:
+        saveChanges();
+        break;
+      default:
+        break;
     }
   }, [trackerItemSetup]);
 
   const handleRaidTrackerChange = (currentStep: TrackerPieSelectorStepsEnum, value) => {
     setPieStep((prevState) => {
-      if (currentStep === TrackerPieSelectorStepsEnum.ADVANCEMENT && (advancementOptions.find((item) => item.value === value)!.isIgnored ?? false))
+      if (currentStep === TrackerPieSelectorStepsEnum.ADVANCEMENT && (advancementOptions.find((item) => item.value === value)!.isIgnored ?? false)) {
         return TrackerPieSelectorStepsEnum.SAVE;
+      }
 
-      if (currentStep === TrackerPieSelectorStepsEnum.MODE && (advancementOptions.find((item) => item.value === trackerItemSetup.advancement)!.isStopped ?? false))
+      if (currentStep === TrackerPieSelectorStepsEnum.MODE && (advancementOptions.find((item) => item.value === trackerItemSetup.advancement)!.isStopped ?? false)) {
         return TrackerPieSelectorStepsEnum.SAVE;
+      }
 
-      return  prevState + 1;
+      return prevState + 1;
     });
 
     setTrackerItemSetup((prevState) => ({
       ...prevState,
       [TrackerPieSelectorStepsEnum[pieStep].toLowerCase()]: value
     }));
-  }
+  };
 
   const goToModes = () =>
     setPieOption(modes);
 
   const goToGates = (value) =>
-    setPieOption(props.raidDetails.Gates[value].map((item) =>({
+    setPieOption(props.raidDetails.Gates[value].map((item) => ({
       label: `G${item.Number}`,
       value: item.Number
     })));
@@ -87,18 +97,18 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
   const saveChanges = () => {
     props.saveChanges(trackerItemSetup);
     resetSelector();
-  }
+  };
 
   const resetSelector = () => {
     setEditModeHandler(false);
     setPieOption(advancementOptions);
-    setPieStep(TrackerPieSelectorStepsEnum.ADVANCEMENT)
-  }
+    setPieStep(TrackerPieSelectorStepsEnum.ADVANCEMENT);
+  };
 
   const setEditModeHandler = (value: boolean) => {
     dispatch(setOpenSelector(value));
     setEditMode(value);
-  }
+  };
 
   const initEditModeHandler = () => {
     setTrackerItemSetup({
@@ -107,12 +117,12 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
       gate: undefined
     });
     setEditModeHandler(true);
-  }
+  };
 
   const outsideClickHandler = () => {
     setTrackerItemSetup({ ...props.trackerItem });
     resetSelector();
-  }
+  };
 
   return trackerItemSetup && advancementOption && (
     <>
@@ -125,12 +135,12 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
           backgroundColor: advancementOption.color
         }}>
         <Typography
-          variant='subtitle2'
+          variant="subtitle2"
           className={'overflow-hidden text-ellipsis'}
           sx={{
             color: colorUtil.pickTextColorBasedOnBgColor(advancementOption.color, '#fff', '#000')
           }}>
-          { trackerItemSetup.mode ?? '' } { advancementOption.label } { trackerItemSetup.gate ? 'G' + trackerItemSetup.gate : '' }
+          {trackerItemSetup.mode ?? ''} {advancementOption.label} {trackerItemSetup.gate ? 'G' + trackerItemSetup.gate : ''}
         </Typography>
       </Box>
 
@@ -144,11 +154,11 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
               zIndex: zIndexConfig.pieSelector.zIndex,
               borderRadius: '100%',
               clipPath: 'rect(0 100% 100% 50%)',
-              transform: `translate(-50%, -50%) rotate(${(index) * (360 / pieOption.length)}deg)`,
+              transform: `translate(-50%, -50%) rotate(${(index) * (360 / pieOption.length)}deg)`
             }}>
             <Box
               onClick={() => handleRaidTrackerChange(pieStep, item.value)}
-              className='absolute pointer-events-auto w-[100%] h-[100%]'
+              className="absolute pointer-events-auto w-[100%] h-[100%]"
               sx={{
                 borderRadius: '100%',
                 clipPath: 'rect(0 50% 100% 0)',
@@ -160,16 +170,16 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
               }}>
             </Box>
             <Box
-              className='absolute w-[80%] h-[80%] top-[10%] left-[10%] text-center'
+              className="absolute w-[80%] h-[80%] top-[10%] left-[10%] text-center"
               sx={{
                 transform: `rotate(${(360 / pieOption.length) - ((360 / pieOption.length) / 2)}deg)`
               }}>
               <Typography
-                variant='subtitle2'
+                variant="subtitle2"
                 sx={{
-                  transform: `rotate(-${(360 / pieOption.length) - ((360 / pieOption.length) / 2) + (index * (360 / pieOption.length))}deg)`,
+                  transform: `rotate(-${(360 / pieOption.length) - ((360 / pieOption.length) / 2) + (index * (360 / pieOption.length))}deg)`
                 }}>
-                { item.label }
+                {item.label}
               </Typography>
             </Box>
           </Box>
@@ -180,7 +190,7 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
         editMode && (
           <ClickHandler
             zIndex={zIndexConfig.pieSelector.outsideClickHandler.zIndex}
-            handleClick={outsideClickHandler} />
+            handleClick={outsideClickHandler}/>
         )
       }
     </>
