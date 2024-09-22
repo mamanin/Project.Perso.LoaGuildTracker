@@ -5,7 +5,7 @@ import AdvancementEnum from '../../core/models/tracker/AdvancementEnum.ts';
 
 type DataTableProps = {
   data: Array<any>;
-  options: TableOptionModel;
+  options: TableOptionModel<any>;
   hideOverflow?: boolean;
 }
 

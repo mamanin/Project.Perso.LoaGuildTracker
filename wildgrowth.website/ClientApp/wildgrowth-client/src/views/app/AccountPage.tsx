@@ -1,5 +1,5 @@
 import { Box } from '@mui/material';
-import ItemCard from '../../components/shared/ItemCard.tsx';
+import CharacterCard from '../../components/app/account/CharacterCard.tsx';
 
 const AccountPage = () => {
   return (
@@ -7,7 +7,7 @@ const AccountPage = () => {
       className={'w-full h-full p-3'}>
       <Box
         className={'w-[300px] h-full'}>
-        <ItemCard/>
+        <CharacterCard/>
 
       </Box>
     </Box>
