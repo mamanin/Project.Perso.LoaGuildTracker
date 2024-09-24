@@ -14,6 +14,11 @@ type ItemCardProps = {
 const ItemCard = (props: ItemCardProps) => {
   const [isEditing, setIsEditing] = useState<boolean>(false);
 
+  const enableEditModeHandler = () => {
+    setIsEditing(true);
+    setTimeout(() => document.getElementsByTagName('input')[0]?.focus(), 200);
+  }
+
   const outsideClickHandler = () =>
     setIsEditing(false);
 
@@ -21,7 +26,7 @@ const ItemCard = (props: ItemCardProps) => {
   return (
     <>
       <Box
-        onClick={() => setIsEditing(!isEditing)}
+        onClick={() => enableEditModeHandler()}
         className={'flex flex-col justify-end clickable relative w-full px-3 py-2 bg-cover bg-center bg-no-repeat rounded-xl'}
         sx={{
           zIndex: zIndexConfig.itemCard.zIndex,

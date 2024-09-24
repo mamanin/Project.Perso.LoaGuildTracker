@@ -1,6 +1,6 @@
-import { Box, Typography } from '@mui/material';
+import { Typography } from '@mui/material';
 import assets from '../../../core/assets';
-import EditableAutoSaveTypography from '../../shared/EditableAutoSaveTypography.tsx';
+import EditableTypography from '../../shared/EditableTypography.tsx';
 import * as React from 'react';
 import ItemCard from '../../shared/ItemCard.tsx';
 
@@ -25,18 +25,13 @@ const CharacterCard = () => {
             Ekalypso
           </Typography>
 
-          <EditableAutoSaveTypography
+          <EditableTypography
             isEditing={isEditing}
             value={"1621"}
             setValueAction={saveChangesHandler}
-            placeholder={"Ilvl"}
-            containerClasses={'w-[80%]'}>
-            <Typography
-              variant="h5"
-              className={'ellipsis'}>
-              1621
-            </Typography>
-          </EditableAutoSaveTypography>
+            placeholder="Ilvl"
+            variant="h5"
+          />
         </>
       )}
     </ItemCard>

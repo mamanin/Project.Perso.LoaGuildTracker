@@ -1,6 +1,7 @@
 import { ChangeEvent, ReactNode, useState } from 'react';
-import { Box, TextField } from '@mui/material';
+import { Box, TextField, Typography } from '@mui/material';
 import * as React from 'react';
+import { Variant } from '@mui/material/styles/createTypography';
 
 type EditableTypographyProps = {
   value: string;
@@ -8,11 +9,10 @@ type EditableTypographyProps = {
   isEditing?: boolean;
   placeholder?: string;
   disabled?: boolean;
-  containerClasses?: string;
-  children: ReactNode;
+  variant?: Variant;
 }
 
-const EditableAutoSaveTypography = (props: EditableTypographyProps) => {
+const EditableTypography = (props: EditableTypographyProps) => {
   const [editValue, setEditValue] = useState<string>(props.value ?? "");
   let typeTimeout: ReturnType<typeof setTimeout> | undefined;
 
@@ -33,25 +33,32 @@ const EditableAutoSaveTypography = (props: EditableTypographyProps) => {
   };
 
   return props.isEditing ? (
-    <Box
-      className={props.containerClasses}
-      onClick={e => e.stopPropagation()}>
+    <Box onClick={e => e.stopPropagation()}>
       <TextField
         placeholder={props.placeholder ?? "Edit..."}
         size="small"
-        fullWidth
         disabled={props.disabled}
         value={editValue}
         onChange={handleChange}
         onKeyUp={setTypeTimeout}
         onKeyDown={clearTypeTimeout}
+        sx={{
+          maxWidth: '100%',
+          minWidth: '30px',
+          width: `calc(1ch + ${(editValue.length != '' ? editValue.length : props.placeholder?.length)}ch) !important`,
+        }}
+        InputProps={{
+          className: `${props.variant ? `MuiInputBase-input-${props.variant}` : ''}`,
+        }}
       />
     </Box>
   ): (
-    <>
-      { props.children }
-    </>
+    <Typography
+      variant={props.variant}
+      className={'ellipsis'}>
+      { props.value }
+    </Typography>
   );
 }
 
-export default EditableAutoSaveTypography;
+export default EditableTypography;

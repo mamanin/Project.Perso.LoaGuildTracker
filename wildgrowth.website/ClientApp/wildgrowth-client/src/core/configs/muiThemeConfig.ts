@@ -90,6 +90,49 @@ const muiThemeConfig = createTheme({
           padding: '4px 12px'
         }
       }
+    },
+    MuiFormControl: {
+      styleOverrides: {
+        root: {
+          '& .MuiInputBase-input-h1': {
+            fontFamily: 'RobotoBlack',
+            fontSize: '1.7rem',
+            textShadow: '0 0 10px black'
+          },
+
+          '& .MuiInputBase-input-h4': {
+            fontFamily: 'RobotoBold',
+            fontSize: '1.1rem',
+            textShadow: '0 0 8px black'
+          },
+
+          '& .MuiInputBase-input-h5': {
+            fontFamily: 'RobotoBold',
+            fontSize: '0.9rem',
+            textShadow: '0 0 6px black'
+          }
+        }
+      }
+    },
+    MuiFormLabel: {},
+    MuiInputBase: {
+      styleOverrides: {
+        root: {
+          color: colorConfig.colors.white,
+
+          '& .MuiInputBase-inputSizeSmall': {
+            padding: '0',
+            borderBottom: '1px solid ' + colorConfig.colors.white,
+            '&:focus': {
+              borderBottom: '2px solid ' + colorConfig.colors.white,
+            }
+          },
+
+          '& .MuiOutlinedInput-notchedOutline': {
+            border: 'none',
+          }
+        }
+      }
     }
   },
   breakpoints: {},
