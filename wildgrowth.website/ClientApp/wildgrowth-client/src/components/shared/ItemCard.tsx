@@ -1,13 +1,16 @@
 import zIndexConfig from '../../core/configs/zIndexConfig.ts';
-import assets from '../../core/assets';
 import { useState } from 'react';
 import { Box } from '@mui/material';
 import ClickHandler from './ClickHandler.tsx';
 import * as React from 'react';
 import EditIcon from '@mui/icons-material/Edit';
+import CheckIcon from '@mui/icons-material/Check';
+import CloseIcon from '@mui/icons-material/Close';
 
 type ItemCardProps = {
   bgImage: string;
+  saveChanges: () => void;
+  cancelChanges: () => void;
   children: (isEditing: boolean) => React.JSX.Element;
 }
 
@@ -19,19 +22,28 @@ const ItemCard = (props: ItemCardProps) => {
     setTimeout(() => document.getElementsByTagName('input')[0]?.focus(), 200);
   }
 
-  const outsideClickHandler = () =>
+  const disableEditModeHandler = () =>
     setIsEditing(false);
 
+  const saveChangesHandler = () => {
+    disableEditModeHandler();
+    props.saveChanges();
+  }
+
+  const cancelChangesHandler = () => {
+    disableEditModeHandler();
+    props.cancelChanges();
+  }
 
   return (
     <>
       <Box
-        onClick={() => enableEditModeHandler()}
-        className={'flex flex-col justify-end clickable relative w-full px-3 py-2 bg-cover bg-center bg-no-repeat rounded-xl'}
+        onClick={() => !isEditing ? enableEditModeHandler() : undefined}
+        className={'flex flex-col justify-end relative w-full px-3 py-2 bg-cover bg-center bg-no-repeat rounded-xl' + (!isEditing ? ' clickable' : '')}
         sx={{
-          zIndex: zIndexConfig.itemCard.zIndex,
+          zIndex: isEditing ? zIndexConfig.itemCard.zIndex : 1,
           aspectRatio: '2/1',
-          backgroundImage: `url(${assets.tmp.loa_class})`,
+          backgroundImage: `url(${props.bgImage})`,
           '& .hidden-child' : {
             visibility: 'hidden'
           },
@@ -44,7 +56,17 @@ const ItemCard = (props: ItemCardProps) => {
         </>
 
         {
-          !isEditing && (
+          isEditing ? (
+            <Box className="absolute right-3 bottom-2 flex flex-row gap-1">
+              <CloseIcon
+                className={'clickable'}
+                onClick={cancelChangesHandler}/>
+
+              <CheckIcon
+                className={'clickable'}
+                onClick={saveChangesHandler}/>
+            </Box>
+            ) : (
             <EditIcon
               className="hidden-child absolute right-3 bottom-2"
               fontSize="small" />
@@ -56,7 +78,7 @@ const ItemCard = (props: ItemCardProps) => {
         isEditing && (
           <ClickHandler
             zIndex={zIndexConfig.itemCard.outsideClickHandler.zIndex}
-            handleClick={outsideClickHandler}/>
+            handleClick={cancelChangesHandler}/>
         )
       }
     </>

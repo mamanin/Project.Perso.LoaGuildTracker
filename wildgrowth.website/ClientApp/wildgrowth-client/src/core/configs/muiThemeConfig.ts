@@ -94,18 +94,27 @@ const muiThemeConfig = createTheme({
     MuiFormControl: {
       styleOverrides: {
         root: {
+          '&:has(.MuiInputBase-input-h1)': {
+            fontSize: '1.7rem',
+          },
           '& .MuiInputBase-input-h1': {
             fontFamily: 'RobotoBlack',
             fontSize: '1.7rem',
             textShadow: '0 0 10px black'
           },
 
+          '&:has(.MuiInputBase-input-h4)': {
+            fontSize: '1.1rem',
+          },
           '& .MuiInputBase-input-h4': {
             fontFamily: 'RobotoBold',
             fontSize: '1.1rem',
             textShadow: '0 0 8px black'
           },
 
+          '&:has(.MuiInputBase-input-h5)': {
+            fontSize: '0.9rem',
+          },
           '& .MuiInputBase-input-h5': {
             fontFamily: 'RobotoBold',
             fontSize: '0.9rem',

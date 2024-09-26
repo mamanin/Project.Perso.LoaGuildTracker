@@ -4,7 +4,7 @@ import ManageAccountsOutlinedIcon from '@mui/icons-material/ManageAccountsOutlin
 import { RouteType } from '../config.ts';
 import { Navigate } from 'react-router-dom';
 import TrackerPage from '../../../views/app/TrackerPage.tsx';
-import AccountPage from '../../../views/app/AccountPage.tsx';
+import RosterPage from '../../../views/app/RosterPage.tsx';
 
 const APP_BASE_ROUTE = '/app/tracker';
 
@@ -21,11 +21,11 @@ const AppRoutes: RouteType[] = [
     }
   },
   {
-    path: '/app/account',
-    element: <AccountPage/>,
-    state: 'account',
+    path: '/app/roster',
+    element: <RosterPage/>,
+    state: 'roster',
     sidebarProps: {
-      displayText: 'Account',
+      displayText: 'Roster',
       icon: <ManageAccountsOutlinedIcon/>,
       iconSelected: <ManageAccountsIcon/>
     }

@@ -1,4 +1,3 @@
-import { ChangeEvent, ReactNode, useState } from 'react';
 import { Box, TextField, Typography } from '@mui/material';
 import * as React from 'react';
 import { Variant } from '@mui/material/styles/createTypography';
@@ -13,39 +12,20 @@ type EditableTypographyProps = {
 }
 
 const EditableTypography = (props: EditableTypographyProps) => {
-  const [editValue, setEditValue] = useState<string>(props.value ?? "");
-  let typeTimeout: ReturnType<typeof setTimeout> | undefined;
-
-  const handleChange = (event: ChangeEvent<HTMLTextAreaElement|HTMLInputElement>) => {
-    setEditValue(event.target.value);
-  };
-
-  const setTypeTimeout = () => {
-    clearTypeTimeout();
-
-    typeTimeout = setTimeout(() => {
-      props.setValueAction(editValue);
-    }, 500);
-  };
-
-  const clearTypeTimeout = () => {
-    clearTimeout(typeTimeout);
-  };
-
   return props.isEditing ? (
-    <Box onClick={e => e.stopPropagation()}>
+    <Box
+      className={'mt-0.5'}
+      onClick={e => e.stopPropagation()}>
       <TextField
         placeholder={props.placeholder ?? "Edit..."}
         size="small"
         disabled={props.disabled}
-        value={editValue}
-        onChange={handleChange}
-        onKeyUp={setTypeTimeout}
-        onKeyDown={clearTypeTimeout}
+        value={props.value}
+        onChange={e => props.setValueAction(e.target.value)}
         sx={{
           maxWidth: '100%',
           minWidth: '30px',
-          width: `calc(1ch + ${(editValue.length != '' ? editValue.length : props.placeholder?.length)}ch) !important`,
+          width: `calc(1ch + ${(props.value.length != '' ? props.value.length : props.placeholder?.length)}ch) !important`,
         }}
         InputProps={{
           className: `${props.variant ? `MuiInputBase-input-${props.variant}` : ''}`,
