@@ -18,7 +18,7 @@ const classesOptions: Array<SelectOptions<string>> = [
   },
   {
     value: "2",
-    label: "2L"
+    label: "2Ldjyskuhqjkdqmosidloksqmldsq"
   },
   {
     value: "3",

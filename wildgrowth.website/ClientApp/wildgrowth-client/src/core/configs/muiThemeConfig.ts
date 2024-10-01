@@ -132,8 +132,10 @@ const muiThemeConfig = createTheme({
 
           '& .MuiInputBase-inputSizeSmall': {
             padding: '0',
+            borderRadius: '0',
             borderBottom: '1px solid ' + colorConfig.colors.white,
             '&:focus': {
+              borderRadius: '0',
               borderBottom: '2px solid ' + colorConfig.colors.white,
             }
           },
