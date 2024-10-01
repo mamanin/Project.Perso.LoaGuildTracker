@@ -43,7 +43,8 @@ const ItemCard = (props: ItemCardProps) => {
         sx={{
           zIndex: isEditing ? zIndexConfig.itemCard.zIndex : 1,
           aspectRatio: '2/1',
-          backgroundImage: `url(${props.bgImage})`,
+          // backgroundImage: `url(${props.bgImage})`,
+          backgroundColor: `grey`,
           '& .hidden-child' : {
             visibility: 'hidden'
           },

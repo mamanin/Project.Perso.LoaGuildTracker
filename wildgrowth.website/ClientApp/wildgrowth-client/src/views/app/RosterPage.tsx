@@ -21,46 +21,6 @@ const RosterPage = () => {
       <Box  className={'h-fit'} sx={{
         width: 'calc(20% - 1rem)',
       }}>
-        <UpsertCharacterCard characterDetails={character}/>
-      </Box>
-      <Box  className={'h-fit'} sx={{
-        width: 'calc(20% - 1rem)',
-      }}>
-        <UpsertCharacterCard characterDetails={character}/>
-      </Box>
-      <Box  className={'h-fit'} sx={{
-        width: 'calc(20% - 1rem)',
-      }}>
-        <UpsertCharacterCard characterDetails={character}/>
-      </Box>
-      <Box  className={'h-fit'} sx={{
-        width: 'calc(20% - 1rem)',
-      }}>
-        <UpsertCharacterCard characterDetails={character}/>
-      </Box>
-      <Box  className={'h-fit'} sx={{
-        width: 'calc(20% - 1rem)',
-      }}>
-        <UpsertCharacterCard characterDetails={character}/>
-      </Box>
-      <Box  className={'h-fit'} sx={{
-        width: 'calc(20% - 1rem)',
-      }}>
-        <UpsertCharacterCard characterDetails={character}/>
-      </Box>
-      <Box  className={'h-fit'} sx={{
-        width: 'calc(20% - 1rem)',
-      }}>
-        <UpsertCharacterCard characterDetails={character}/>
-      </Box>
-      <Box  className={'h-fit'} sx={{
-        width: 'calc(20% - 1rem)',
-      }}>
-        <UpsertCharacterCard characterDetails={character}/>
-      </Box>
-      <Box  className={'h-fit'} sx={{
-        width: 'calc(20% - 1rem)',
-      }}>
         <UpsertCharacterCard/>
       </Box>
     </Box>

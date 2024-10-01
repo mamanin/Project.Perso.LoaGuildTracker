@@ -1,12 +1,30 @@
-import { Box, Typography } from '@mui/material';
+import { Box } from '@mui/material';
 import assets from '../../../core/assets';
 import EditableTypography from '../../shared/EditableTypography.tsx';
+import EditableSelect from '../../shared/EditableSelect.tsx';
 import * as React from 'react';
 import ItemCard from '../../shared/ItemCard.tsx';
 import { useState } from 'react';
 import CharacterDetailsModel from '../../../core/models/roster/CharacterDetailsModel.ts';
 import { nameof } from 'ts-simple-nameof';
 import upsertCharacterOptions from '../../../core/options/upsertCharacterOptions.ts';
+import SelectOptions from '../../../core/models/common/SelectOptions.ts';
+
+// TODO : store call to get classes
+const classesOptions: Array<SelectOptions<string>> = [
+  {
+    value: "Reaper",
+    label: "ReaperL"
+  },
+  {
+    value: "2",
+    label: "2L"
+  },
+  {
+    value: "3",
+    label: "3L"
+  }
+];
 
 type UpsertCharacterCardProps = {
   characterDetails?: CharacterDetailsModel;
@@ -47,9 +65,10 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
       cancelChanges={cancelChangesHandler}>
       {(isEditing: boolean) => (
         <>
-          <EditableTypography
+          <EditableSelect<string>
             isEditing={options.isClassEditable && isEditing}
             value={characterDetails.class}
+            options={classesOptions}
             setValueAction={v =>
               handleChange(nameof<CharacterDetailsModel>(x => x.class), v)}
             placeholder="Class"

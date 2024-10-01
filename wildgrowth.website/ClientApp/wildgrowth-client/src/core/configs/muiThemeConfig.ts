@@ -1,5 +1,6 @@
 import { createTheme } from '@mui/material/styles';
 import colorConfig from './colorConfig';
+import zIndexConfig from './zIndexConfig.ts';
 
 const muiThemeConfig = createTheme({
   palette: {
@@ -139,6 +140,29 @@ const muiThemeConfig = createTheme({
 
           '& .MuiOutlinedInput-notchedOutline': {
             border: 'none',
+          }
+        }
+      }
+    },
+    MuiMenu: {
+      styleOverrides: {
+        root: {
+          zIndex: zIndexConfig.frontChild
+        }
+      }
+    },
+    MuiList: {
+      styleOverrides: {
+        root: {
+          backgroundColor: colorConfig.app.backgroundColor,
+        }
+      }
+    },
+    MuiMenuItem: {
+      styleOverrides: {
+        root: {
+          '&:hover': {
+            backgroundColor: colorConfig.app.hoverBackgroundColor,
           }
         }
       }

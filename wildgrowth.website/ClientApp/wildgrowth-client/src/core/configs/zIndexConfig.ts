@@ -13,7 +13,8 @@ const zIndexConfig = {
     outsideClickHandler: {
       zIndex: 1500
     }
-  }
+  },
+  frontChild: 10000
 };
 
 export default zIndexConfig;
