@@ -30,18 +30,24 @@ const EditableSelect = <T,>(props: EditableSelectProps<T>) => {
         size="small"
         sx={{
           maxWidth: '100%',
-          minWidth: '65px',
-          width: `calc(35px + 1ch + ${(valueLabel.length != '' ? valueLabel.length : props.placeholder?.length)}ch) !important`
+          minWidth: '59px',
+          width: `calc(29px + 1ch + ${(valueLabel.length != '' ? valueLabel.length : props.placeholder?.length)}ch) !important`
         }}>
         <Select
           displayEmpty
           disabled={props.disabled}
           value={props.options}
           onChange={e => props.setValueAction(e.target.value as T)}
-          renderValue={() => valueLabel == '' ? props.placeholder : valueLabel}
-          InputProps={{
-            className: `${props.variant ? `MuiInputBase-input-${props.variant}` : ''}`,
-          }}>
+          SelectDisplayProps={{
+            className: `${props.variant ? `MuiInputBase-input-${props.variant}` : ''}`
+          }}
+          renderValue={() =>(
+            <Typography
+              variant={props.variant}
+              className={'ellipsis mt-[0.25rem]'}>
+              { valueLabel == '' ? props.placeholder : valueLabel }
+            </Typography>
+          )}>
           {
             props.options.map((option) => (
               <MenuItem
@@ -49,7 +55,7 @@ const EditableSelect = <T,>(props: EditableSelectProps<T>) => {
                 sx={{
                   zIndex: zIndexConfig.frontChild
                 }}>
-                {option.label}
+                { option.label }
               </MenuItem>
             ))
           }

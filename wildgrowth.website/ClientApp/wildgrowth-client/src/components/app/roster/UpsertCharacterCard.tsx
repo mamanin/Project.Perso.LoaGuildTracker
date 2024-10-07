@@ -4,25 +4,26 @@ import EditableTypography from '../../shared/EditableTypography.tsx';
 import EditableSelect from '../../shared/EditableSelect.tsx';
 import * as React from 'react';
 import ItemCard from '../../shared/ItemCard.tsx';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import CharacterDetailsModel from '../../../core/models/roster/CharacterDetailsModel.ts';
 import { nameof } from 'ts-simple-nameof';
 import upsertCharacterOptions from '../../../core/options/upsertCharacterOptions.ts';
 import SelectOptions from '../../../core/models/common/SelectOptions.ts';
+import UpsertCharacterOptionsModel from '../../../core/models/roster/UpsertCharacterOptionsModel.ts';
 
 // TODO : store call to get classes
 const classesOptions: Array<SelectOptions<string>> = [
   {
-    value: "Reaper",
-    label: "ReaperL"
+    value: "ReaperClass",
+    label: "Reaper"
   },
   {
-    value: "2",
-    label: "2Ldjyskuhqjkdqmosidloksqmldsq"
+    value: "GunlancerClass",
+    label: "Gunlancer"
   },
   {
-    value: "3",
-    label: "3L"
+    value: "ArtistClass",
+    label: "Artist"
   }
 ];
 
@@ -31,15 +32,21 @@ type UpsertCharacterCardProps = {
 }
 
 const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
-  const options = props.characterDetails
-    ? upsertCharacterOptions.updateCharacterOptions
-    : upsertCharacterOptions.createCharacterOptions;
-
+  const [optionsDetail, setOptionsDetail] = useState<{isUpdate: boolean, options: UpsertCharacterOptionsModel}|undefined>(undefined);
   const [characterDetails, setCharacterDetails] = useState<CharacterDetailsModel>(props.characterDetails ?? {
     class: "",
     name: "",
     ilvl: ""
   });
+
+  useEffect(() => {
+    setOptionsDetail({
+        isUpdate: !(props.characterDetails),
+        options: props.characterDetails
+          ? upsertCharacterOptions.updateCharacterOptions
+          : upsertCharacterOptions.createCharacterOptions
+  });
+  }, [props.characterDetails]);
 
   const handleChange = (name: string, value: any) =>
     setCharacterDetails((prevState) => ({
@@ -58,15 +65,16 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
       ilvl: ""
     })
 
-  return (
+  return optionsDetail && (
     <ItemCard
+      isCreateMode={optionsDetail.isUpdate}
       bgImage={assets.tmp.loa_class}
       saveChanges={saveChangesHandler}
       cancelChanges={cancelChangesHandler}>
-      {(isEditing: boolean) => (
+      {(isEditing: boolean) => optionsDetail && (
         <>
           <EditableSelect<string>
-            isEditing={options.isClassEditable && isEditing}
+            isEditing={optionsDetail.options.isClassEditable && isEditing}
             value={characterDetails.class}
             options={classesOptions}
             setValueAction={v =>
@@ -76,7 +84,7 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
           />
 
           <EditableTypography
-            isEditing={options.isNameEditable && isEditing}
+            isEditing={optionsDetail.options.isNameEditable && isEditing}
             value={characterDetails.name}
             setValueAction={v =>
               handleChange(nameof<CharacterDetailsModel>(x => x.name), v)}
@@ -86,7 +94,7 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
 
           <Box className={"w-3/5"}>
             <EditableTypography
-              isEditing={options.isIlvlEditable && isEditing}
+              isEditing={optionsDetail.options.isIlvlEditable && isEditing}
               value={characterDetails.ilvl}
               setValueAction={v =>
                 handleChange(nameof<CharacterDetailsModel>(x => x.ilvl), v)}

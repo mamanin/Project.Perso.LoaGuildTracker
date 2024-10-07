@@ -20,7 +20,6 @@ const muiThemeConfig = createTheme({
       width: 'fit-content',
       fontFamily: 'RobotoBlack',
       fontSize: '1.7rem',
-      textShadow: '0 0 10px black'
     },
     h2: {
       width: 'fit-content',
@@ -34,13 +33,11 @@ const muiThemeConfig = createTheme({
       width: 'fit-content',
       fontFamily: 'RobotoBold',
       fontSize: '1.1rem',
-      textShadow: '0 0 8px black'
     },
     h5: {
       width: 'fit-content',
       fontFamily: 'RobotoBold',
       fontSize: '0.9rem',
-      textShadow: '0 0 6px black'
     },
     h6: {
       width: 'fit-content',
@@ -96,21 +93,19 @@ const muiThemeConfig = createTheme({
       styleOverrides: {
         root: {
           '&:has(.MuiInputBase-input-h1)': {
-            fontSize: '1.7rem',
+            fontSize: '1.7rem'
           },
           '& .MuiInputBase-input-h1': {
             fontFamily: 'RobotoBlack',
             fontSize: '1.7rem',
-            textShadow: '0 0 10px black'
           },
 
           '&:has(.MuiInputBase-input-h4)': {
-            fontSize: '1.1rem',
+            fontSize: '1.1rem'
           },
           '& .MuiInputBase-input-h4': {
             fontFamily: 'RobotoBold',
-            fontSize: '1.1rem',
-            textShadow: '0 0 8px black'
+            fontSize: '1.1rem'
           },
 
           '&:has(.MuiInputBase-input-h5)': {
@@ -118,8 +113,7 @@ const muiThemeConfig = createTheme({
           },
           '& .MuiInputBase-input-h5': {
             fontFamily: 'RobotoBold',
-            fontSize: '0.9rem',
-            textShadow: '0 0 6px black'
+            fontSize: '0.9rem'
           }
         }
       }
@@ -142,6 +136,17 @@ const muiThemeConfig = createTheme({
 
           '& .MuiOutlinedInput-notchedOutline': {
             border: 'none',
+          },
+
+          // Select component
+          '& > .MuiSelect-select': {
+            paddingRight: '26px !important',
+          },
+          '& > .MuiSelect-icon': {
+            top: '50%',
+            right: '1px',
+            color: colorConfig.colors.white,
+            transform: 'translateY(-50%)'
           }
         }
       }
@@ -156,6 +161,8 @@ const muiThemeConfig = createTheme({
     MuiList: {
       styleOverrides: {
         root: {
+          paddingTop: '0.25rem',
+          paddingBottom: '0.25rem',
           backgroundColor: colorConfig.app.backgroundColor,
         }
       }

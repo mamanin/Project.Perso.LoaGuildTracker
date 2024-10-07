@@ -29,8 +29,7 @@ const EditableTypography = (props: EditableTypographyProps) => {
         }}
         InputProps={{
           className: `${props.variant ? `MuiInputBase-input-${props.variant}` : ''}`,
-        }}
-      />
+        }}/>
     </Box>
   ): (
     <Typography

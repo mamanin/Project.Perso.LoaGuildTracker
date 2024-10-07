@@ -8,10 +8,11 @@ import CheckIcon from '@mui/icons-material/Check';
 import CloseIcon from '@mui/icons-material/Close';
 
 type ItemCardProps = {
+  isCreateMode?: boolean;
   bgImage: string;
   saveChanges: () => void;
   cancelChanges: () => void;
-  children: (isEditing: boolean) => React.JSX.Element;
+  children: (isEditing: boolean) => React.JSX.Element|undefined;
 }
 
 const ItemCard = (props: ItemCardProps) => {
@@ -43,8 +44,8 @@ const ItemCard = (props: ItemCardProps) => {
         sx={{
           zIndex: isEditing ? zIndexConfig.itemCard.zIndex : 1,
           aspectRatio: '2/1',
-          // backgroundImage: `url(${props.bgImage})`,
-          backgroundColor: `grey`,
+          backgroundImage: `url(${props.bgImage})`,
+          backgroundColor: 'inhert',
           '& .hidden-child' : {
             visibility: 'hidden'
           },
@@ -60,16 +61,16 @@ const ItemCard = (props: ItemCardProps) => {
           isEditing ? (
             <Box className="absolute right-3 bottom-2 flex flex-row gap-1">
               <CloseIcon
-                className={'clickable'}
-                onClick={cancelChangesHandler}/>
+                className={'clickable svg-shadow'}
+                onClick={cancelChangesHandler} />
 
               <CheckIcon
-                className={'clickable'}
-                onClick={saveChangesHandler}/>
+                className={'clickable svg-shadow'}
+                onClick={saveChangesHandler} />
             </Box>
-            ) : (
+            ) : !props.isCreateMode && (
             <EditIcon
-              className="hidden-child absolute right-3 bottom-2"
+              className="hidden-child absolute right-3 bottom-2 svg-shadow"
               fontSize="small" />
           )
         }

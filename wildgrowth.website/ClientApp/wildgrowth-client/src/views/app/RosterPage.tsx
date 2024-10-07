@@ -5,7 +5,7 @@ import CharacterDetailsModel from '../../core/models/roster/CharacterDetailsMode
 const RosterPage = () => {
   const character: CharacterDetailsModel = {
     id: "id",
-    class: "Reaper",
+    class: "ReaperClass",
     name: "Ekalypso",
     ilvl: "1621",
   };
