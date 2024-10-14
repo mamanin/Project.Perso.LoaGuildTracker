@@ -8,6 +8,7 @@ type EditableTypographyProps = {
   isEditing?: boolean;
   placeholder?: string;
   disabled?: boolean;
+  isDefaultFocus?: boolean;
   variant?: Variant;
 }
 
@@ -17,6 +18,7 @@ const EditableTypography = (props: EditableTypographyProps) => {
       className={'mt-0.5'}
       onClick={e => e.stopPropagation()}>
       <TextField
+        id={props.isDefaultFocus ? 'focus-on-update' : undefined}
         placeholder={props.placeholder ?? "Edit..."}
         size="small"
         disabled={props.disabled}

@@ -37,6 +37,7 @@ const EditableSelect = <T,>(props: EditableSelectProps<T>) => {
           displayEmpty
           disabled={props.disabled}
           value={props.options}
+          defaultValue=""
           onChange={e => props.setValueAction(e.target.value as T)}
           SelectDisplayProps={{
             className: `${props.variant ? `MuiInputBase-input-${props.variant}` : ''}`
@@ -51,6 +52,7 @@ const EditableSelect = <T,>(props: EditableSelectProps<T>) => {
           {
             props.options.map((option) => (
               <MenuItem
+                key={option.value as string | number}
                 value={option.value as string | number}
                 sx={{
                   zIndex: zIndexConfig.frontChild

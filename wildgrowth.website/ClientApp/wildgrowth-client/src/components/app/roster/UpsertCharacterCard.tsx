@@ -68,7 +68,7 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
   return optionsDetail && (
     <ItemCard
       isCreateMode={optionsDetail.isUpdate}
-      bgImage={assets.tmp.loa_class}
+      bgImage={characterDetails.img}
       saveChanges={saveChangesHandler}
       cancelChanges={cancelChangesHandler}>
       {(isEditing: boolean) => optionsDetail && (
@@ -89,6 +89,7 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
             setValueAction={v =>
               handleChange(nameof<CharacterDetailsModel>(x => x.name), v)}
             placeholder="Name"
+            isDefaultFocus={optionsDetail.isUpdate}
             variant="h1"
           />
 
@@ -99,6 +100,7 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
               setValueAction={v =>
                 handleChange(nameof<CharacterDetailsModel>(x => x.ilvl), v)}
               placeholder="Ilvl"
+              isDefaultFocus={!optionsDetail.isUpdate}
               variant="h5"
             />
           </Box>

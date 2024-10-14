@@ -6,10 +6,12 @@ import * as React from 'react';
 import EditIcon from '@mui/icons-material/Edit';
 import CheckIcon from '@mui/icons-material/Check';
 import CloseIcon from '@mui/icons-material/Close';
+import ControlPointIcon from '@mui/icons-material/ControlPoint';
+import colorConfig from '../../core/configs/colorConfig.ts';
 
 type ItemCardProps = {
   isCreateMode?: boolean;
-  bgImage: string;
+  bgImage?: string;
   saveChanges: () => void;
   cancelChanges: () => void;
   children: (isEditing: boolean) => React.JSX.Element|undefined;
@@ -20,7 +22,7 @@ const ItemCard = (props: ItemCardProps) => {
 
   const enableEditModeHandler = () => {
     setIsEditing(true);
-    setTimeout(() => document.getElementsByTagName('input')[0]?.focus(), 200);
+    setTimeout(() => document.getElementById('focus-on-update')?.focus(), 200);
   }
 
   const disableEditModeHandler = () =>
@@ -44,8 +46,9 @@ const ItemCard = (props: ItemCardProps) => {
         sx={{
           zIndex: isEditing ? zIndexConfig.itemCard.zIndex : 1,
           aspectRatio: '2/1',
-          backgroundImage: `url(${props.bgImage})`,
-          backgroundColor: 'inhert',
+          backgroundImage: props.bgImage ? `url(${props.bgImage})` : undefined,
+          border: props.isCreateMode ? `5px solid ${colorConfig.app.selectedBackgroundColor}` : undefined,
+
           '& .hidden-child' : {
             visibility: 'hidden'
           },
@@ -53,9 +56,19 @@ const ItemCard = (props: ItemCardProps) => {
             visibility: 'visible !important'
           }
         }}>
-        <>
-          { props.children(isEditing) }
-        </>
+        {
+          props.isCreateMode && (
+            <ControlPointIcon
+              className={"absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2"}
+              sx={{
+                color: colorConfig.app.selectedBackgroundColor,
+                fontSize: 55
+              }}/>
+          )
+        }
+        {
+          props.children(isEditing)
+        }
 
         {
           isEditing ? (
@@ -68,7 +81,7 @@ const ItemCard = (props: ItemCardProps) => {
                 className={'clickable svg-shadow'}
                 onClick={saveChangesHandler} />
             </Box>
-            ) : !props.isCreateMode && (
+          ) : !props.isCreateMode && (
             <EditIcon
               className="hidden-child absolute right-3 bottom-2 svg-shadow"
               fontSize="small" />
