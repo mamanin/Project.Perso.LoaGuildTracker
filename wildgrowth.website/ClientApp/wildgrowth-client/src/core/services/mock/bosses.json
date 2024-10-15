@@ -1,0 +1,426 @@
+{
+  "Id": "GUID",
+  "Type": "BossesDetailsDocument",
+  "Details": [
+    {
+      "Name": "Valtan",
+      "Type": "ValtanBoss",
+      "ImagePath": "",
+      "Gates": {
+        "Solo": [
+          {
+            "Number": 1,
+            "Gold": 240,
+            "IlvlMin": 1415
+          },
+          {
+            "Number": 2,
+            "Gold": 360,
+            "IlvlMin": 1415
+          }
+        ],
+        "NM": [
+          {
+            "Number": 1,
+            "Gold": 300,
+            "IlvlMin": 1415
+          },
+          {
+            "Number": 2,
+            "Gold": 450,
+            "IlvlMin": 1415
+          }
+        ],
+        "HM": [
+          {
+            "Number": 1,
+            "Gold": 400,
+            "IlvlMin": 1445
+          },
+          {
+            "Number": 2,
+            "Gold": 700,
+            "IlvlMin": 1445
+          }
+        ]
+      }
+    },
+    {
+      "Name": "Vykas",
+      "Type": "VykasBoss",
+      "ImagePath": "",
+      "Gates": {
+        "Solo": [
+          {
+            "Number": 1,
+            "Gold": 280,
+            "IlvlMin": 1430
+          },
+          {
+            "Number": 2,
+            "Gold": 520,
+            "IlvlMin": 1430
+          }
+        ],
+        "NM": [
+          {
+            "Number": 1,
+            "Gold": 350,
+            "IlvlMin": 1430
+          },
+          {
+            "Number": 2,
+            "Gold": 650,
+            "IlvlMin": 1430
+          }
+        ],
+        "HM": [
+          {
+            "Number": 1,
+            "Gold": 500,
+            "IlvlMin": 1460
+          },
+          {
+            "Number": 2,
+            "Gold": 1000,
+            "IlvlMin": 1460
+          }
+        ]
+      }
+    },
+    {
+      "Name": "Kakul",
+      "Type": "KakulBoss",
+      "ImagePath": "",
+      "Gates": {
+        "Solo": [
+          {
+            "Number": 1,
+            "Gold": 320,
+            "IlvlMin": 1475
+          },
+          {
+            "Number": 2,
+            "Gold": 480,
+            "IlvlMin": 1475
+          },
+          {
+            "Number": 3,
+            "Gold": 800,
+            "IlvlMin": 1475
+          }
+        ],
+        "NM": [
+          {
+            "Number": 1,
+            "Gold": 400,
+            "IlvlMin": 1475
+          },
+          {
+            "Number": 2,
+            "Gold": 600,
+            "IlvlMin": 1475
+          },
+          {
+            "Number": 3,
+            "Gold": 1000,
+            "IlvlMin": 1475
+          }
+        ]
+      }
+    },
+    {
+      "Name": "Brelshaza",
+      "Type": "BrelshazaBoss",
+      "ImagePath": "",
+      "Gates": {
+        "Solo": [
+          {
+            "Number": 1,
+            "Gold": 800,
+            "IlvlMin": 1490
+          },
+          {
+            "Number": 2,
+            "Gold": 800,
+            "IlvlMin": 1490
+          },
+          {
+            "Number": 3,
+            "Gold": 800,
+            "IlvlMin": 1500
+          },
+          {
+            "Number": 4,
+            "Gold": 1280,
+            "IlvlMin": 1520
+          }
+        ],
+        "NM": [
+          {
+            "Number": 1,
+            "Gold": 1000,
+            "IlvlMin": 1490
+          },
+          {
+            "Number": 2,
+            "Gold": 1000,
+            "IlvlMin": 1490
+          },
+          {
+            "Number": 3,
+            "Gold": 1000,
+            "IlvlMin": 1500
+          },
+          {
+            "Number": 4,
+            "Gold": 1600,
+            "IlvlMin": 1520
+          }
+        ],
+        "HM": [
+          {
+            "Number": 1,
+            "Gold": 1200,
+            "IlvlMin": 1540
+          },
+          {
+            "Number": 2,
+            "Gold": 1200,
+            "IlvlMin": 1540
+          },
+          {
+            "Number": 3,
+            "Gold": 1200,
+            "IlvlMin": 1550
+          },
+          {
+            "Number": 4,
+            "Gold": 2000,
+            "IlvlMin": 1560
+          }
+        ]
+      }
+    },
+    {
+      "Name": "Kayangel",
+      "Type": "Boss",
+      "ImagePath": "",
+      "Gates": {
+        "Solo": [
+          {
+            "Number": 1,
+            "Gold": 640,
+            "IlvlMin": 1540
+          },
+          {
+            "Number": 2,
+            "Gold": 960,
+            "IlvlMin": 1540
+          },
+          {
+            "Number": 3,
+            "Gold": 1280,
+            "IlvlMin": 1540
+          }
+        ],
+        "NM": [
+          {
+            "Number": 1,
+            "Gold": 800,
+            "IlvlMin": 1540
+          },
+          {
+            "Number": 2,
+            "Gold": 1200,
+            "IlvlMin": 1540
+          },
+          {
+            "Number": 3,
+            "Gold": 1600,
+            "IlvlMin": 1540
+          }
+        ],
+        "HM": [
+          {
+            "Number": 1,
+            "Gold": 1000,
+            "IlvlMin": 1580
+          },
+          {
+            "Number": 2,
+            "Gold": 1600,
+            "IlvlMin": 1580
+          },
+          {
+            "Number": 3,
+            "Gold": 2200,
+            "IlvlMin": 1580
+          }
+        ]
+      }
+    },
+    {
+      "Name": "Akkan",
+      "Type": "AkkanBoss",
+      "ImagePath": "",
+      "Gates": {
+        "Solo": [
+          {
+            "Number": 1,
+            "Gold": 1400,
+            "IlvlMin": 1580
+          },
+          {
+            "Number": 2,
+            "Gold": 1800,
+            "IlvlMin": 1580
+          },
+          {
+            "Number": 3,
+            "Gold": 3600,
+            "IlvlMin": 1580
+          }
+        ],
+        "NM": [
+          {
+            "Number": 1,
+            "Gold": 1750,
+            "IlvlMin": 1580
+          },
+          {
+            "Number": 2,
+            "Gold": 2250,
+            "IlvlMin": 1580
+          },
+          {
+            "Number": 3,
+            "Gold": 4500,
+            "IlvlMin": 1580
+          }
+        ],
+        "HM": [
+          {
+            "Number": 1,
+            "Gold": 2250,
+            "IlvlMin": 1600
+          },
+          {
+            "Number": 2,
+            "Gold": 2750,
+            "IlvlMin": 1600
+          },
+          {
+            "Number": 3,
+            "Gold": 6000,
+            "IlvlMin": 1600
+          }
+        ]
+      }
+    },
+    {
+      "Name": "Ivory Tower",
+      "Type": "IvoryTowerBoss",
+      "ImagePath": "",
+      "Gates": {
+        "Solo": [
+          {
+            "Number": 1,
+            "Gold": 1600,
+            "IlvlMin": 1600
+          },
+          {
+            "Number": 2,
+            "Gold": 2400,
+            "IlvlMin": 1600
+          },
+          {
+            "Number": 3,
+            "Gold": 3200,
+            "IlvlMin": 1600
+          }
+        ],
+        "NM": [
+          {
+            "Number": 1,
+            "Gold": 2000,
+            "IlvlMin": 1600
+          },
+          {
+            "Number": 2,
+            "Gold": 3000,
+            "IlvlMin": 1600
+          },
+          {
+            "Number": 3,
+            "Gold": 4000,
+            "IlvlMin": 1600
+          }
+        ],
+        "HM": [
+          {
+            "Number": 1,
+            "Gold": 3500,
+            "IlvlMin": 1620
+          },
+          {
+            "Number": 2,
+            "Gold": 4500,
+            "IlvlMin": 1620
+          },
+          {
+            "Number": 3,
+            "Gold": 6500,
+            "IlvlMin": 1620
+          }
+        ]
+      }
+    },
+    {
+      "Name": "Thaemine",
+      "Type": "ThaemineBoss",
+      "ImagePath": "",
+      "Gates": {
+        "NM": [
+          {
+            "Number": 1,
+            "Gold": 3500,
+            "IlvlMin": 1610
+          },
+          {
+            "Number": 2,
+            "Gold": 4000,
+            "IlvlMin": 1610
+          },
+          {
+            "Number": 3,
+            "Gold": 5500,
+            "IlvlMin": 1610
+          }
+        ],
+        "HM": [
+          {
+            "Number": 1,
+            "Gold": 5000,
+            "IlvlMin": 1630
+          },
+          {
+            "Number": 2,
+            "Gold": 6000,
+            "IlvlMin": 1630
+          },
+          {
+            "Number": 3,
+            "Gold": 9000,
+            "IlvlMin": 1630
+          },
+          {
+            "Number": 4,
+            "Gold": 21000,
+            "IlvlMin": 1630
+          }
+        ]
+      }
+    }
+  ]
+}

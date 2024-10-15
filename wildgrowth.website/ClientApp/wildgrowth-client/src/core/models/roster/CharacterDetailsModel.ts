@@ -4,7 +4,8 @@ type CharacterDetailsModel = {
   class: string;
   name: string;
   ilvl: string;
-  img?: string;
+  image?: string;
+  icon?: string;
 }
 
 export default CharacterDetailsModel;

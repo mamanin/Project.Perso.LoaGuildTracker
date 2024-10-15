@@ -1,7 +1,6 @@
 import { Box } from '@mui/material';
 import UpsertCharacterCard from '../../components/app/roster/UpsertCharacterCard.tsx';
 import CharacterDetailsModel from '../../core/models/roster/CharacterDetailsModel.ts';
-import assets from '../../core/assets';
 
 const RosterPage = () => {
   const character: CharacterDetailsModel = {
@@ -9,7 +8,8 @@ const RosterPage = () => {
     class: "ReaperClass",
     name: "Ekalypso",
     ilvl: "1621",
-    img: assets.tmp.loa_class
+    image: "https://maxmaninsto00.blob.core.windows.net/loa-img/reaper.jpg",
+    icon: ""
   };
 
   return (

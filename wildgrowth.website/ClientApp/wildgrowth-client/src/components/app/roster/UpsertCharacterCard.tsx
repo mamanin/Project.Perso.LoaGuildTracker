@@ -1,5 +1,4 @@
-import { Box } from '@mui/material';
-import assets from '../../../core/assets';
+import { Box, createSvgIcon, SvgIconTypeMap } from '@mui/material';
 import EditableTypography from '../../shared/EditableTypography.tsx';
 import EditableSelect from '../../shared/EditableSelect.tsx';
 import * as React from 'react';
@@ -10,6 +9,8 @@ import { nameof } from 'ts-simple-nameof';
 import upsertCharacterOptions from '../../../core/options/upsertCharacterOptions.ts';
 import SelectOptions from '../../../core/models/common/SelectOptions.ts';
 import UpsertCharacterOptionsModel from '../../../core/models/roster/UpsertCharacterOptionsModel.ts';
+import { svgUtil } from '../../../core/utils/svgUtil.ts';
+import { OverridableComponent } from '@mui/material/OverridableComponent';
 
 // TODO : store call to get classes
 const classesOptions: Array<SelectOptions<string>> = [
@@ -38,14 +39,22 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
     name: "",
     ilvl: ""
   });
+  const [ClassIcon, setClassIcon] = useState<OverridableComponent<SvgIconTypeMap> & {muiName: string}|undefined>(undefined);
+
+  // TODO : get icon + img from class
+  // Implement mock in store
+  useEffect(() => {
+    svgUtil.getSvgFromUrl('https://maxmaninsto00.blob.core.windows.net/loa-img/reaper.svg')
+      .then(svg => setClassIcon(createSvgIcon(svg, 'ReaperClassSvg')));
+  }, [characterDetails]);
 
   useEffect(() => {
     setOptionsDetail({
-        isUpdate: !(props.characterDetails),
-        options: props.characterDetails
-          ? upsertCharacterOptions.updateCharacterOptions
-          : upsertCharacterOptions.createCharacterOptions
-  });
+      isUpdate: !(props.characterDetails),
+      options: props.characterDetails
+        ? upsertCharacterOptions.updateCharacterOptions
+        : upsertCharacterOptions.createCharacterOptions
+    });
   }, [props.characterDetails]);
 
   const handleChange = (name: string, value: any) =>
@@ -53,13 +62,13 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
       ...prevState,
       [name]: value
     }));
-  
+
   const saveChangesHandler = () => {
     console.log(characterDetails);
   }
 
   const cancelChangesHandler = () =>
-    setCharacterDetails (props.characterDetails ?? {
+    setCharacterDetails(props.characterDetails ?? {
       class: "",
       name: "",
       ilvl: ""
@@ -68,11 +77,19 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
   return optionsDetail && (
     <ItemCard
       isCreateMode={optionsDetail.isUpdate}
-      bgImage={characterDetails.img}
+      bgImage={characterDetails.image}
       saveChanges={saveChangesHandler}
       cancelChanges={cancelChangesHandler}>
       {(isEditing: boolean) => optionsDetail && (
         <>
+          {
+            ClassIcon && (
+              <ClassIcon
+                color="primary"/>
+            )
+          }
+
+
           <EditableSelect<string>
             isEditing={optionsDetail.options.isClassEditable && isEditing}
             value={characterDetails.class}

@@ -66,6 +66,7 @@ const ItemCard = (props: ItemCardProps) => {
               }}/>
           )
         }
+
         {
           props.children(isEditing)
         }
