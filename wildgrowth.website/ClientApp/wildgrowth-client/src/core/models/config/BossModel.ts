@@ -1,4 +1,4 @@
-type BossesModel = {
+type BossModel = {
   name: string;
   type: string;
   imageUrl: string;
@@ -11,4 +11,4 @@ type BossesModel = {
   }
 }
 
-export default BossesModel;
+export default BossModel;

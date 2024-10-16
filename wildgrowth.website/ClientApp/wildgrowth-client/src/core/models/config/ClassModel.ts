@@ -1,4 +1,4 @@
-type ClassesModel = {
+type ClassModel = {
   name: string;
   group: string;
   role: string;
@@ -11,4 +11,4 @@ type ClassesModel = {
   }[];
 }
 
-export default ClassesModel;
+export default ClassModel;

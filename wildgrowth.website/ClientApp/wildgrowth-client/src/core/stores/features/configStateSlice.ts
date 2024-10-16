@@ -1,10 +1,10 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import ClassesModel from '../../models/config/ClassesModel.ts';
-import BossesModel from '../../models/config/BossesModel.ts';
+import ClassModel from '../../models/config/ClassModel.ts';
+import BossModel from '../../models/config/BossModel.ts';
 
 type configState = {
-  classes: ClassesModel[];
-  bosses: BossesModel[];
+  classes: ClassModel[];
+  bosses: BossModel[];
 };
 
 const initialState: configState = {
@@ -16,10 +16,10 @@ export const configStateSlice = createSlice({
   name: 'configState',
   initialState,
   reducers: {
-    setClasses: (state, action: PayloadAction<ClassesModel[]>) => {
+    setClasses: (state, action: PayloadAction<ClassModel[]>) => {
       state.classes = action.payload;
     },
-    setBosses: (state, action: PayloadAction<BossesModel[]>) => {
+    setBosses: (state, action: PayloadAction<BossModel[]>) => {
       state.bosses = action.payload
     }
   }

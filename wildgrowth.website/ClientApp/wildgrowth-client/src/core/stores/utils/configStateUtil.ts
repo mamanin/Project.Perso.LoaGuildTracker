@@ -1,5 +1,5 @@
 import { store } from '../store.ts';
-import ClassesModel from '../../models/config/ClassesModel.ts';
+import ClassModel from '../../models/config/ClassModel.ts';
 import SelectOptions from '../../models/common/SelectOptions.ts';
 
 const getClassesOptions = () : SelectOptions<string>[] =>
@@ -11,7 +11,7 @@ const getClassesOptions = () : SelectOptions<string>[] =>
     .sort((a, b) =>
       a.label.localeCompare(b.label, undefined, { sensitivity: 'base'}));
 
-const getClassDetails = (className: string) : ClassesModel =>
+const getClassDetails = (className: string) : ClassModel =>
   store.getState().configState.classes.find((c) => c.type === className);
 
 export const configStateUtil = {

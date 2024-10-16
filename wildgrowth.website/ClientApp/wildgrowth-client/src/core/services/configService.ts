@@ -1,5 +1,5 @@
-import BossesModel from '../models/config/BossesModel.ts';
-import ClassesModel from '../models/config/ClassesModel.ts';
+import BossModel from '../models/config/BossModel.ts';
+import ClassModel from '../models/config/ClassModel.ts';
 
 const getClasses = () => {
   return firstLetterToLowerCase(JSON.parse(`[
@@ -471,7 +471,7 @@ const getClasses = () => {
         }
       ]
     }
-  ]`)) as ClassesModel[];
+  ]`)) as ClassModel[];
 }
 
 const getBosses = () => {
@@ -896,7 +896,7 @@ const getBosses = () => {
         ]
       }
     }
-  ]`)) as BossesModel[];
+  ]`)) as BossModel[];
 }
 
 function firstLetterToLowerCase(item) {
