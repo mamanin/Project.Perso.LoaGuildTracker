@@ -9,3 +9,11 @@ type CharacterDetailsModel = {
 }
 
 export default CharacterDetailsModel;
+
+export const initialCharacterDetailsModel :CharacterDetailsModel = {
+  class: "",
+  name: "",
+  ilvl: "",
+  image: undefined,
+  icon: undefined
+}

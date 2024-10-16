@@ -27,7 +27,7 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
   const [pieBtnCenterPoint, setPieBtnCenterPoint] = useState<CSSProperties | undefined>(undefined);
   const [pieStep, setPieStep] = useState<TrackerPieSelectorStepsEnum>(TrackerPieSelectorStepsEnum.ADVANCEMENT);
   const [trackerItemSetup, setTrackerItemSetup] = useState<TrackerItemModel>({ ...props.trackerItem });
-  const [pieOption, setPieOption] = useState<Array<PieOptionModel>>(advancementOptions);
+  const [pieOption, setPieOption] = useState<PieOptionModel[]>(advancementOptions);
   const [advancementOption, setAdvancementOption] = useState<AdvancementOptionModel | undefined>(undefined);
 
   const modes = Object.keys(props.raidDetails.Gates)

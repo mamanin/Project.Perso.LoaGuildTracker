@@ -7,7 +7,7 @@ import zIndexConfig from '../../core/configs/zIndexConfig.ts';
 
 type EditableSelectProps<T> = {
   value: T;
-  options: Array<SelectOptions<T>>;
+  options: SelectOptions<T>[];
   setValueAction: (value: string) => void;
   isEditing?: boolean;
   placeholder?: string;
@@ -36,7 +36,7 @@ const EditableSelect = <T,>(props: EditableSelectProps<T>) => {
         <Select
           displayEmpty
           disabled={props.disabled}
-          value={props.options}
+          value={props.value}
           defaultValue=""
           onChange={e => props.setValueAction(e.target.value as T)}
           SelectDisplayProps={{
@@ -49,6 +49,7 @@ const EditableSelect = <T,>(props: EditableSelectProps<T>) => {
               { valueLabel == '' ? props.placeholder : valueLabel }
             </Typography>
           )}>
+          <MenuItem value="" disabled/>
           {
             props.options.map((option) => (
               <MenuItem

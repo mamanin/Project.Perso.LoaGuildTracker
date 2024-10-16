@@ -9,7 +9,7 @@ const RosterPage = () => {
     name: "Ekalypso",
     ilvl: "1621",
     image: "https://maxmaninsto00.blob.core.windows.net/loa-img/reaper.jpg",
-    icon: ""
+    icon: "https://maxmaninsto00.blob.core.windows.net/loa-img/reaper.svg"
   };
 
   return (

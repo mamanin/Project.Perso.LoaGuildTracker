@@ -1,9 +1,915 @@
-const getClasses = () => {
+import BossesModel from '../models/config/BossesModel.ts';
+import ClassesModel from '../models/config/ClassesModel.ts';
 
+const getClasses = () => {
+  return firstLetterToLowerCase(JSON.parse(`[
+    {
+      "Name": "Berserker",
+      "Group": "Warriors",
+      "Role": "DamageDealer",
+      "Type": "BerserkerClass",
+      "ImageUrl": "",
+      "IconUrl": "",
+      "Links": [
+        {
+          "Site": "Maxroll",
+          "Url": ""
+        },
+        {
+          "Site": "Nexus",
+          "Url": "https://docs.google.com/document/d/1QpdFMV-y0tEyxg4GlDxwKprD9li3sgEV3fnSyH_kCqk/edit"
+        }
+      ]
+    },
+    {
+      "Name": "Destroyer",
+      "Group": "Warriors",
+      "Role": "DamageDealer",
+      "Type": "DestroyerClass",
+      "ImageUrl": "",
+      "IconUrl": "",
+      "Links": [
+        {
+          "Site": "Maxroll",
+          "Url": ""
+        },
+        {
+          "Site": "Nexus",
+          "Url": "https://docs.google.com/document/d/1lh3uX7-3n6rI7uiMFk032dot1fAIu5DVxQKz99X9vX0/edit"
+        }
+      ]
+    },
+    {
+      "Name": "Gunlancer",
+      "Group": "Warriors",
+      "Role": "DamageDealer",
+      "Type": "GunlancerClass",
+      "ImageUrl": "",
+      "IconUrl": "",
+      "Links": [
+        {
+          "Site": "Maxroll",
+          "Url": ""
+        },
+        {
+          "Site": "Nexus",
+          "Url": "https://docs.google.com/document/d/1EPVvtqL_5URvU6H6RP89pWi_0qmo7RJJAsqA4rGuGac/edit"
+        }
+      ]
+    },
+    {
+      "Name": "Paladin",
+      "Group": "Warriors",
+      "Role": "Support",
+      "Type": "PaladinClass",
+      "ImageUrl": "",
+      "IconUrl": "",
+      "Links": [
+        {
+          "Site": "Maxroll",
+          "Url": ""
+        },
+        {
+          "Site": "Nexus",
+          "Url": "https://docs.google.com/document/d/13q48wuWMMJ8bTJHf1ro_xOECS_OOzaEv0y47msJxt4g/edit"
+        }
+      ]
+    },
+    {
+      "Name": "Slayer",
+      "Group": "Warriors",
+      "Role": "DamageDealer",
+      "Type": "SlayerClass",
+      "ImageUrl": "",
+      "IconUrl": "",
+      "Links": [
+        {
+          "Site": "Maxroll",
+          "Url": ""
+        },
+        {
+          "Site": "Nexus",
+          "Url": "https://docs.google.com/document/d/1hZuP7TRwvaNDBnt7QKZJB-TdJLKvgtRdxhQr104l5Qg/edit"
+        }
+      ]
+    },
+    {
+      "Name": "Arcanist",
+      "Group": "Mages",
+      "Role": "DamageDealer",
+      "Type": "ArcanistClass",
+      "ImageUrl": "",
+      "IconUrl": "",
+      "Links": [
+        {
+          "Site": "Maxroll",
+          "Url": ""
+        },
+        {
+          "Site": "Nexus",
+          "Url": "https://docs.google.com/document/d/1MWWgdrTIJBj0WXmAqE4DspVobgMlDx4aaI7ZwCj1-AM/edit"
+        }
+      ]
+    },
+    {
+      "Name": "Bard",
+      "Group": "Mages",
+      "Role": "Support",
+      "Type": "BardClass",
+      "ImageUrl": "",
+      "IconUrl": "",
+      "Links": [
+        {
+          "Site": "Maxroll",
+          "Url": ""
+        },
+        {
+          "Site": "Nexus",
+          "Url": "https://docs.google.com/document/d/1hgR9_xMPaB95NUPgEx0hwgE9vjAQQCeVK6S74ZDnR58/edit"
+        }
+      ]
+    },
+    {
+      "Name": "Sorceress",
+      "Group": "Mages",
+      "Role": "DamageDealer",
+      "Type": "SorceressClass",
+      "ImageUrl": "",
+      "IconUrl": "",
+      "Links": [
+        {
+          "Site": "Maxroll",
+          "Url": ""
+        },
+        {
+          "Site": "Nexus",
+          "Url": "https://docs.google.com/document/d/1Nmia4tXicFJb6aiErXfFDeRSI9NAthvU23A8d038_m4/edit"
+        }
+      ]
+    },
+    {
+      "Name": "Summoner",
+      "Group": "Mages",
+      "Role": "DamageDealer",
+      "Type": "SummonerClass",
+      "ImageUrl": "",
+      "IconUrl": "",
+      "Links": [
+        {
+          "Site": "Maxroll",
+          "Url": ""
+        },
+        {
+          "Site": "Nexus",
+          "Url": "https://docs.google.com/document/d/13a6tgsxCBJNXvTpaW86AvtpK4BA6Z4c7OFLxG5ymA5s/edit"
+        }
+      ]
+    },
+    {
+      "Name": "Glaivier",
+      "Group": "Fighters",
+      "Role": "DamageDealer",
+      "Type": "GlaivierClass",
+      "ImageUrl": "",
+      "IconUrl": "",
+      "Links": [
+        {
+          "Site": "Maxroll",
+          "Url": ""
+        },
+        {
+          "Site": "Nexus",
+          "Url": "https://docs.google.com/document/d/1X6zj1AJBUiYpADNKCIaeJsQYT1IZc8V_2YeXFz-KuYc/edit"
+        }
+      ]
+    },
+    {
+      "Name": "Scrapper",
+      "Group": "Fighters",
+      "Role": "DamageDealer",
+      "Type": "ScrapperClass",
+      "ImageUrl": "",
+      "IconUrl": "",
+      "Links": [
+        {
+          "Site": "Maxroll",
+          "Url": ""
+        },
+        {
+          "Site": "Nexus",
+          "Url": "https://docs.google.com/document/d/1AQ300Di03divMVbRimnp0LmFN7VBQMSBqQaXZP2sDEo/edit"
+        }
+      ]
+    },
+    {
+      "Name": "Soulfist",
+      "Group": "Fighters",
+      "Role": "DamageDealer",
+      "Type": "SoulfistClass",
+      "ImageUrl": "",
+      "IconUrl": "",
+      "Links": [
+        {
+          "Site": "Maxroll",
+          "Url": ""
+        },
+        {
+          "Site": "Nexus",
+          "Url": "https://docs.google.com/document/d/12IcR8HrywQQhhThnGZxz-Gsq4KryrT5aKggGcgkX9bA/edit"
+        }
+      ]
+    },
+    {
+      "Name": "Wardancer",
+      "Group": "Fighters",
+      "Role": "DamageDealer",
+      "Type": "WardancerClass",
+      "ImageUrl": "",
+      "IconUrl": "",
+      "Links": [
+        {
+          "Site": "Maxroll",
+          "Url": ""
+        },
+        {
+          "Site": "Nexus",
+          "Url": "https://docs.google.com/document/d/1EQD2Rt7XTDBDJMMz2zFK9Swcc1io4ycbicbEwauUaFg/edit"
+        }
+      ]
+    },
+    {
+      "Name": "Striker",
+      "Group": "Fighters",
+      "Role": "DamageDealer",
+      "Type": "StrikerClass",
+      "ImageUrl": "",
+      "IconUrl": "",
+      "Links": [
+        {
+          "Site": "Maxroll",
+          "Url": ""
+        },
+        {
+          "Site": "Nexus",
+          "Url": "https://docs.google.com/document/d/1jwN-92AAbPhXSEeUcD_92Gj10KVJKnex7qq77V-wsG0/edit"
+        }
+      ]
+    },
+    {
+      "Name": "Breaker",
+      "Group": "Fighters",
+      "Role": "DamageDealer",
+      "Type": "BreakerClass",
+      "ImageUrl": "",
+      "IconUrl": "",
+      "Links": [
+        {
+          "Site": "Maxroll",
+          "Url": ""
+        },
+        {
+          "Site": "Nexus",
+          "Url": "https://docs.google.com/document/d/1OJQfnS3yd8sxNLI8gpxmrzW5fLoTt0Rl8AuP2adw9RU/edit"
+        }
+      ]
+    },
+    {
+      "Name": "Artillerist",
+      "Group": "Gunners",
+      "Role": "DamageDealer",
+      "Type": "ArtilleristClass",
+      "ImageUrl": "",
+      "IconUrl": "",
+      "Links": [
+        {
+          "Site": "Maxroll",
+          "Url": ""
+        },
+        {
+          "Site": "Nexus",
+          "Url": "https://docs.google.com/document/d/1tCijlx-0S31CBUS_at69RBtzYwu-2rMfXT2A6TbJzh8/edit"
+        }
+      ]
+    },
+    {
+      "Name": "Deadeye",
+      "Group": "Gunners",
+      "Role": "DamageDealer",
+      "Type": "DeadeyeClass",
+      "ImageUrl": "",
+      "IconUrl": "",
+      "Links": [
+        {
+          "Site": "Maxroll",
+          "Url": ""
+        },
+        {
+          "Site": "Nexus",
+          "Url": "https://docs.google.com/document/d/11UgBa19HP7-BZv09tNJTBTIbvx7oQvSWFcBsGGIUXd8/edit"
+        }
+      ]
+    },
+    {
+      "Name": "Gunslinger",
+      "Group": "Gunners",
+      "Role": "DamageDealer",
+      "Type": "GunslingerClass",
+      "ImageUrl": "",
+      "IconUrl": "",
+      "Links": [
+        {
+          "Site": "Maxroll",
+          "Url": ""
+        },
+        {
+          "Site": "Nexus",
+          "Url": "https://docs.google.com/document/d/1Dr4egW6_YR7JGkukK-pbPXg3ckbfE31iuMxOSSudD64/edit"
+        }
+      ]
+    },
+    {
+      "Name": "Machinist",
+      "Group": "Gunners",
+      "Role": "DamageDealer",
+      "Type": "MachinistClass",
+      "ImageUrl": "",
+      "IconUrl": "",
+      "Links": [
+        {
+          "Site": "Maxroll",
+          "Url": ""
+        },
+        {
+          "Site": "Nexus",
+          "Url": "https://docs.google.com/document/d/1Nkd1R14ZNVHsyfHCiyw_nd2stA-5PDseNM58dC5gVK0/edit"
+        }
+      ]
+    },
+    {
+      "Name": "Sharpshooter",
+      "Group": "Gunners",
+      "Role": "DamageDealer",
+      "Type": "SharpshooterClass",
+      "ImageUrl": "",
+      "IconUrl": "",
+      "Links": [
+        {
+          "Site": "Maxroll",
+          "Url": ""
+        },
+        {
+          "Site": "Nexus",
+          "Url": "https://docs.google.com/document/d/1K3l9Uvgcb6QpJ-A5qccGEhhMRfps8FmU2Ean-lbC5sc/edit"
+        }
+      ]
+    },
+    {
+      "Name": "Deathblade",
+      "Group": "Assassins",
+      "Role": "DamageDealer",
+      "Type": "DeathbladeClass",
+      "ImageUrl": "",
+      "IconUrl": "",
+      "Links": [
+        {
+          "Site": "Maxroll",
+          "Url": ""
+        },
+        {
+          "Site": "Nexus",
+          "Url": "https://docs.google.com/document/d/1ZLOhLB9bb9AN_Q7_eKukUnqI5E5w5Fb1oqryIA1ml8A/edit"
+        }
+      ]
+    },
+    {
+      "Name": "Reaper",
+      "Group": "Assassins",
+      "Role": "DamageDealer",
+      "Type": "ReaperClass",
+      "ImageUrl": "https://maxmaninsto00.blob.core.windows.net/loa-img/reaper.jpg",
+      "IconUrl": "https://maxmaninsto00.blob.core.windows.net/loa-img/reaper.svg",
+      "Links": [
+        {
+          "Site": "Maxroll",
+          "Url": ""
+        },
+        {
+          "Site": "Nexus",
+          "Url": "https://docs.google.com/document/d/1EsAOOw-QXbq5NiPxeAISsII3zE6ZSgyq1WIVgZ8-q7U/edit"
+        }
+      ]
+    },
+    {
+      "Name": "Shadowhunter",
+      "Group": "Assassins",
+      "Role": "DamageDealer",
+      "Type": "ShadowhunterClass",
+      "ImageUrl": "",
+      "IconUrl": "",
+      "Links": [
+        {
+          "Site": "Maxroll",
+          "Url": ""
+        },
+        {
+          "Site": "Nexus",
+          "Url": "https://docs.google.com/document/d/1WMZP4Gj-zAsPGUfJWR382uBNN7m4JHULMpN9tn6bCtA/edit"
+        }
+      ]
+    },
+    {
+      "Name": "Souleater",
+      "Group": "Assassins",
+      "Role": "DamageDealer",
+      "Type": "SouleaterClass",
+      "ImageUrl": "",
+      "IconUrl": "",
+      "Links": [
+        {
+          "Site": "Maxroll",
+          "Url": ""
+        },
+        {
+          "Site": "Nexus",
+          "Url": "https://docs.google.com/document/d/1Da0MFsuencYbmcFMo6cUPBEGubavgsebeYtR7iCtaoQ/edit"
+        }
+      ]
+    },
+    {
+      "Name": "Aeromancer",
+      "Group": "Specialists",
+      "Role": "DamageDealer",
+      "Type": "AeromancerClass",
+      "ImageUrl": "",
+      "IconUrl": "",
+      "Links": [
+        {
+          "Site": "Maxroll",
+          "Url": ""
+        },
+        {
+          "Site": "Nexus",
+          "Url": "https://docs.google.com/document/d/1AiPHCB1oa56fM-l0B8ao-11-JYAdiA3qFtS339Dg3dQ/edit"
+        }
+      ]
+    },
+    {
+      "Name": "Artist",
+      "Group": "Specialists",
+      "Role": "Support",
+      "Type": "ArtistClass",
+      "ImageUrl": "",
+      "IconUrl": "",
+      "Links": [
+        {
+          "Site": "Maxroll",
+          "Url": ""
+        },
+        {
+          "Site": "Nexus",
+          "Url": "https://docs.google.com/document/d/1OlCBWkiQRt0odr6BoOotxTpzhDcoEAicv8vJdzJIViI/edit"
+        }
+      ]
+    }
+  ]`)) as ClassesModel[];
 }
 
 const getBosses = () => {
+  return firstLetterToLowerCase(JSON.parse(`[
+    {
+      "Name": "Valtan",
+      "Type": "ValtanBoss",
+      "ImageUrl": "",
+      "Gates": {
+        "Solo": [
+          {
+            "Number": 1,
+            "Gold": 240,
+            "ILvlMin": 1415
+          },
+          {
+            "Number": 2,
+            "Gold": 360,
+            "ILvlMin": 1415
+          }
+        ],
+        "NM": [
+          {
+            "Number": 1,
+            "Gold": 300,
+            "ILvlMin": 1415
+          },
+          {
+            "Number": 2,
+            "Gold": 450,
+            "ILvlMin": 1415
+          }
+        ],
+        "HM": [
+          {
+            "Number": 1,
+            "Gold": 400,
+            "ILvlMin": 1445
+          },
+          {
+            "Number": 2,
+            "Gold": 700,
+            "ILvlMin": 1445
+          }
+        ]
+      }
+    },
+    {
+      "Name": "Vykas",
+      "Type": "VykasBoss",
+      "ImageUrl": "",
+      "Gates": {
+        "Solo": [
+          {
+            "Number": 1,
+            "Gold": 280,
+            "ILvlMin": 1430
+          },
+          {
+            "Number": 2,
+            "Gold": 520,
+            "ILvlMin": 1430
+          }
+        ],
+        "NM": [
+          {
+            "Number": 1,
+            "Gold": 350,
+            "ILvlMin": 1430
+          },
+          {
+            "Number": 2,
+            "Gold": 650,
+            "ILvlMin": 1430
+          }
+        ],
+        "HM": [
+          {
+            "Number": 1,
+            "Gold": 500,
+            "ILvlMin": 1460
+          },
+          {
+            "Number": 2,
+            "Gold": 1000,
+            "ILvlMin": 1460
+          }
+        ]
+      }
+    },
+    {
+      "Name": "Kakul",
+      "Type": "KakulBoss",
+      "ImageUrl": "",
+      "Gates": {
+        "Solo": [
+          {
+            "Number": 1,
+            "Gold": 320,
+            "ILvlMin": 1475
+          },
+          {
+            "Number": 2,
+            "Gold": 480,
+            "ILvlMin": 1475
+          },
+          {
+            "Number": 3,
+            "Gold": 800,
+            "ILvlMin": 1475
+          }
+        ],
+        "NM": [
+          {
+            "Number": 1,
+            "Gold": 400,
+            "ILvlMin": 1475
+          },
+          {
+            "Number": 2,
+            "Gold": 600,
+            "ILvlMin": 1475
+          },
+          {
+            "Number": 3,
+            "Gold": 1000,
+            "ILvlMin": 1475
+          }
+        ]
+      }
+    },
+    {
+      "Name": "Brelshaza",
+      "Type": "BrelshazaBoss",
+      "ImageUrl": "",
+      "Gates": {
+        "Solo": [
+          {
+            "Number": 1,
+            "Gold": 800,
+            "ILvlMin": 1490
+          },
+          {
+            "Number": 2,
+            "Gold": 800,
+            "ILvlMin": 1490
+          },
+          {
+            "Number": 3,
+            "Gold": 800,
+            "ILvlMin": 1500
+          },
+          {
+            "Number": 4,
+            "Gold": 1280,
+            "ILvlMin": 1520
+          }
+        ],
+        "NM": [
+          {
+            "Number": 1,
+            "Gold": 1000,
+            "ILvlMin": 1490
+          },
+          {
+            "Number": 2,
+            "Gold": 1000,
+            "ILvlMin": 1490
+          },
+          {
+            "Number": 3,
+            "Gold": 1000,
+            "ILvlMin": 1500
+          },
+          {
+            "Number": 4,
+            "Gold": 1600,
+            "ILvlMin": 1520
+          }
+        ],
+        "HM": [
+          {
+            "Number": 1,
+            "Gold": 1200,
+            "ILvlMin": 1540
+          },
+          {
+            "Number": 2,
+            "Gold": 1200,
+            "ILvlMin": 1540
+          },
+          {
+            "Number": 3,
+            "Gold": 1200,
+            "ILvlMin": 1550
+          },
+          {
+            "Number": 4,
+            "Gold": 2000,
+            "ILvlMin": 1560
+          }
+        ]
+      }
+    },
+    {
+      "Name": "Kayangel",
+      "Type": "Boss",
+      "ImageUrl": "",
+      "Gates": {
+        "Solo": [
+          {
+            "Number": 1,
+            "Gold": 640,
+            "ILvlMin": 1540
+          },
+          {
+            "Number": 2,
+            "Gold": 960,
+            "ILvlMin": 1540
+          },
+          {
+            "Number": 3,
+            "Gold": 1280,
+            "ILvlMin": 1540
+          }
+        ],
+        "NM": [
+          {
+            "Number": 1,
+            "Gold": 800,
+            "ILvlMin": 1540
+          },
+          {
+            "Number": 2,
+            "Gold": 1200,
+            "ILvlMin": 1540
+          },
+          {
+            "Number": 3,
+            "Gold": 1600,
+            "ILvlMin": 1540
+          }
+        ],
+        "HM": [
+          {
+            "Number": 1,
+            "Gold": 1000,
+            "ILvlMin": 1580
+          },
+          {
+            "Number": 2,
+            "Gold": 1600,
+            "ILvlMin": 1580
+          },
+          {
+            "Number": 3,
+            "Gold": 2200,
+            "ILvlMin": 1580
+          }
+        ]
+      }
+    },
+    {
+      "Name": "Akkan",
+      "Type": "AkkanBoss",
+      "ImageUrl": "",
+      "Gates": {
+        "Solo": [
+          {
+            "Number": 1,
+            "Gold": 1400,
+            "ILvlMin": 1580
+          },
+          {
+            "Number": 2,
+            "Gold": 1800,
+            "ILvlMin": 1580
+          },
+          {
+            "Number": 3,
+            "Gold": 3600,
+            "ILvlMin": 1580
+          }
+        ],
+        "NM": [
+          {
+            "Number": 1,
+            "Gold": 1750,
+            "ILvlMin": 1580
+          },
+          {
+            "Number": 2,
+            "Gold": 2250,
+            "ILvlMin": 1580
+          },
+          {
+            "Number": 3,
+            "Gold": 4500,
+            "ILvlMin": 1580
+          }
+        ],
+        "HM": [
+          {
+            "Number": 1,
+            "Gold": 2250,
+            "ILvlMin": 1600
+          },
+          {
+            "Number": 2,
+            "Gold": 2750,
+            "ILvlMin": 1600
+          },
+          {
+            "Number": 3,
+            "Gold": 6000,
+            "ILvlMin": 1600
+          }
+        ]
+      }
+    },
+    {
+      "Name": "Ivory Tower",
+      "Type": "IvoryTowerBoss",
+      "ImageUrl": "",
+      "Gates": {
+        "Solo": [
+          {
+            "Number": 1,
+            "Gold": 1600,
+            "ILvlMin": 1600
+          },
+          {
+            "Number": 2,
+            "Gold": 2400,
+            "ILvlMin": 1600
+          },
+          {
+            "Number": 3,
+            "Gold": 3200,
+            "ILvlMin": 1600
+          }
+        ],
+        "NM": [
+          {
+            "Number": 1,
+            "Gold": 2000,
+            "ILvlMin": 1600
+          },
+          {
+            "Number": 2,
+            "Gold": 3000,
+            "ILvlMin": 1600
+          },
+          {
+            "Number": 3,
+            "Gold": 4000,
+            "ILvlMin": 1600
+          }
+        ],
+        "HM": [
+          {
+            "Number": 1,
+            "Gold": 3500,
+            "ILvlMin": 1620
+          },
+          {
+            "Number": 2,
+            "Gold": 4500,
+            "ILvlMin": 1620
+          },
+          {
+            "Number": 3,
+            "Gold": 6500,
+            "ILvlMin": 1620
+          }
+        ]
+      }
+    },
+    {
+      "Name": "Thaemine",
+      "Type": "ThaemineBoss",
+      "ImageUrl": "",
+      "Gates": {
+        "NM": [
+          {
+            "Number": 1,
+            "Gold": 3500,
+            "ILvlMin": 1610
+          },
+          {
+            "Number": 2,
+            "Gold": 4000,
+            "ILvlMin": 1610
+          },
+          {
+            "Number": 3,
+            "Gold": 5500,
+            "ILvlMin": 1610
+          }
+        ],
+        "HM": [
+          {
+            "Number": 1,
+            "Gold": 5000,
+            "ILvlMin": 1630
+          },
+          {
+            "Number": 2,
+            "Gold": 6000,
+            "ILvlMin": 1630
+          },
+          {
+            "Number": 3,
+            "Gold": 9000,
+            "ILvlMin": 1630
+          },
+          {
+            "Number": 4,
+            "Gold": 21000,
+            "ILvlMin": 1630
+          }
+        ]
+      }
+    }
+  ]`)) as BossesModel[];
+}
 
+function firstLetterToLowerCase(item) {
+  if (Array.isArray(item)) {
+    return item.map(firstLetterToLowerCase);
+  } else if (item !== null && typeof item === 'object') {
+    return Object.keys(item).reduce((acc, key) => {
+      const newKey = key.charAt(0).toLowerCase() + key.slice(1); // Convert first letter to lowercase
+      acc[newKey] = firstLetterToLowerCase(item[key]);
+      return acc;
+    }, {});
+  }
+  return item;
 }
 
 

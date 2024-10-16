@@ -4,7 +4,7 @@ import colorConfig from '../../core/configs/colorConfig.ts';
 import AdvancementEnum from '../../core/models/tracker/AdvancementEnum.ts';
 
 type DataTableProps = {
-  data: Array<any>;
+  data: any[];
   options: TableOptionModel<any>;
   hideOverflow?: boolean;
 }

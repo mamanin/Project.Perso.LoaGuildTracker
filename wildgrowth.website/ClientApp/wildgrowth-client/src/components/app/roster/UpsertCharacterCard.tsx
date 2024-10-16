@@ -4,29 +4,15 @@ import EditableSelect from '../../shared/EditableSelect.tsx';
 import * as React from 'react';
 import ItemCard from '../../shared/ItemCard.tsx';
 import { useEffect, useState } from 'react';
-import CharacterDetailsModel from '../../../core/models/roster/CharacterDetailsModel.ts';
+import CharacterDetailsModel, {
+  initialCharacterDetailsModel
+} from '../../../core/models/roster/CharacterDetailsModel.ts';
 import { nameof } from 'ts-simple-nameof';
 import upsertCharacterOptions from '../../../core/options/upsertCharacterOptions.ts';
-import SelectOptions from '../../../core/models/common/SelectOptions.ts';
 import UpsertCharacterOptionsModel from '../../../core/models/roster/UpsertCharacterOptionsModel.ts';
 import { svgUtil } from '../../../core/utils/svgUtil.ts';
 import { OverridableComponent } from '@mui/material/OverridableComponent';
-
-// TODO : store call to get classes
-const classesOptions: Array<SelectOptions<string>> = [
-  {
-    value: "ReaperClass",
-    label: "Reaper"
-  },
-  {
-    value: "GunlancerClass",
-    label: "Gunlancer"
-  },
-  {
-    value: "ArtistClass",
-    label: "Artist"
-  }
-];
+import { configStateUtil } from '../../../core/stores/utils/configStateUtil.ts';
 
 type UpsertCharacterCardProps = {
   characterDetails?: CharacterDetailsModel;
@@ -34,18 +20,17 @@ type UpsertCharacterCardProps = {
 
 const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
   const [optionsDetail, setOptionsDetail] = useState<{isUpdate: boolean, options: UpsertCharacterOptionsModel}|undefined>(undefined);
-  const [characterDetails, setCharacterDetails] = useState<CharacterDetailsModel>(props.characterDetails ?? {
-    class: "",
-    name: "",
-    ilvl: ""
-  });
+  const [characterDetails, setCharacterDetails] = useState<CharacterDetailsModel>(props.characterDetails ?? initialCharacterDetailsModel);
   const [ClassIcon, setClassIcon] = useState<OverridableComponent<SvgIconTypeMap> & {muiName: string}|undefined>(undefined);
 
   // TODO : get icon + img from class
   // Implement mock in store
   useEffect(() => {
-    svgUtil.getSvgFromUrl('https://maxmaninsto00.blob.core.windows.net/loa-img/reaper.svg')
-      .then(svg => setClassIcon(createSvgIcon(svg, 'ReaperClassSvg')));
+    if (!characterDetails.class)
+      return;
+
+    svgUtil.getSvgFromUrl(characterDetails.icon!)
+      .then(svg => setClassIcon(createSvgIcon(svg, 'ClassSvg')));
   }, [characterDetails]);
 
   useEffect(() => {
@@ -60,19 +45,22 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
   const handleChange = (name: string, value: any) =>
     setCharacterDetails((prevState) => ({
       ...prevState,
-      [name]: value
+      [name]: value,
+      ...(name == nameof<CharacterDetailsModel>(x => x.class)
+        && {
+          image: configStateUtil.getClassDetails(value).imageUrl,
+          icon: configStateUtil.getClassDetails(value).iconUrl
+        })
     }));
 
   const saveChangesHandler = () => {
     console.log(characterDetails);
   }
 
-  const cancelChangesHandler = () =>
-    setCharacterDetails(props.characterDetails ?? {
-      class: "",
-      name: "",
-      ilvl: ""
-    })
+  const cancelChangesHandler = () => {
+    setClassIcon(undefined);
+    setCharacterDetails(props.characterDetails ?? initialCharacterDetailsModel);
+  }
 
   return optionsDetail && (
     <ItemCard
@@ -93,7 +81,7 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
           <EditableSelect<string>
             isEditing={optionsDetail.options.isClassEditable && isEditing}
             value={characterDetails.class}
-            options={classesOptions}
+            options={configStateUtil.getClassesOptions()}
             setValueAction={v =>
               handleChange(nameof<CharacterDetailsModel>(x => x.class), v)}
             placeholder="Class"

@@ -48,7 +48,6 @@ const ItemCard = (props: ItemCardProps) => {
           aspectRatio: '2/1',
           backgroundImage: props.bgImage ? `url(${props.bgImage})` : undefined,
           border: props.isCreateMode ? `5px solid ${colorConfig.app.selectedBackgroundColor}` : undefined,
-
           '& .hidden-child' : {
             visibility: 'hidden'
           },
@@ -57,7 +56,7 @@ const ItemCard = (props: ItemCardProps) => {
           }
         }}>
         {
-          props.isCreateMode && (
+          props.isCreateMode && !props.bgImage && (
             <ControlPointIcon
               className={"absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2"}
               sx={{

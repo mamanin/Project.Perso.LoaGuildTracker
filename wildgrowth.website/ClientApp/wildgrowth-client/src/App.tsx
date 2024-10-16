@@ -4,12 +4,16 @@ import { appRoutes } from './core/routes';
 import { InteractionType } from '@azure/msal-browser';
 import { MsalAuthenticationTemplate, useIsAuthenticated, useMsal } from '@azure/msal-react';
 import msalConfig from './core/auth/msalConfig.ts';
+import { useDispatch } from 'react-redux';
+import { setBosses, setClasses } from './core/stores/features/configStateSlice.ts';
+import { configSerivce } from './core/services/configService.ts';
 
 function App() {
   const APP_ROUTE = '/app/tracker';
 
   const { accounts, instance } = useMsal();
   const isAuthenticated = useIsAuthenticated();
+  const dispatch = useDispatch();
 
   instance.setActiveAccount(
     accounts.find((u) => u.environment === msalConfig.b2cPolicies.authorityDomain) ?? null);
@@ -17,6 +21,9 @@ function App() {
   console.log(isAuthenticated);
   console.log(accounts);
   console.log(instance.getActiveAccount());
+
+  dispatch(setClasses(configSerivce.getClasses()));
+  dispatch(setBosses(configSerivce.getBosses()));
 
   return (
     <MsalAuthenticationTemplate interactionType={InteractionType.Redirect}>

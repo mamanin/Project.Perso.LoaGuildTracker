@@ -1,7 +1,7 @@
 import AdvancementOptionModel from '../models/tracker/AdvancementOptionModel.ts';
 import AdvancementEnum from '../models/tracker/AdvancementEnum.ts';
 
-const advancementOptions: Array<AdvancementOptionModel> = [
+const advancementOptions: AdvancementOptionModel[] = [
   {
     label: 'Prog',
     value: AdvancementEnum.PROG,
