@@ -23,8 +23,6 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
   const [characterDetails, setCharacterDetails] = useState<CharacterDetailsModel>(props.characterDetails ?? initialCharacterDetailsModel);
   const [ClassIcon, setClassIcon] = useState<OverridableComponent<SvgIconTypeMap> & {muiName: string}|undefined>(undefined);
 
-  // TODO : get icon + img from class
-  // Implement mock in store
   useEffect(() => {
     if (!characterDetails.class)
       return;
@@ -58,7 +56,8 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
   }
 
   const cancelChangesHandler = () => {
-    setClassIcon(undefined);
+    if (!props.characterDetails)
+      setClassIcon(undefined);
     setCharacterDetails(props.characterDetails ?? initialCharacterDetailsModel);
   }
 
@@ -69,11 +68,14 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
       saveChanges={saveChangesHandler}
       cancelChanges={cancelChangesHandler}>
       {(isEditing: boolean) => optionsDetail && (
-        <>
+        <Box className={"flex flex-col justify-end h-full"}>
           {
             ClassIcon && (
-              <ClassIcon
-                color="primary"/>
+              <Box
+                className={"flex-1 p-1.5"}>
+                <ClassIcon
+                  color="primary"/>
+              </Box>
             )
           }
 
@@ -109,7 +111,7 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
               variant="h5"
             />
           </Box>
-        </>
+        </Box>
       )}
     </ItemCard>
   );
