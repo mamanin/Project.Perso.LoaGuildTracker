@@ -7,6 +7,6 @@ const build = (trackerItem: TrackerItemModel) =>
     trackerItem: trackerItem
   });
 
-export default {
+export const trackerPieSelectorBuilder = {
   build
 };

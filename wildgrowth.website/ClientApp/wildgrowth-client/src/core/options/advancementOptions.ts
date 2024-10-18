@@ -11,19 +11,19 @@ const advancementOptions: AdvancementOptionModel[] = [
     label: 'To Do',
     value: AdvancementEnum.TO_DO,
     color: '#e6cff2',
-    isStopped: true
+    withoutGateOption: true
   },
   {
     label: 'Done',
     value: AdvancementEnum.DONE,
     color: '#a6f1ab',
-    isStopped: true
+    withoutGateOption: true
   },
   {
     label: 'No',
     value: AdvancementEnum.NO,
     color: '#ececec',
-    isIgnored: true
+    withoutModeOption: true
   },
   {
     label: 'Jailed',

@@ -24,7 +24,7 @@ const snackbarInformation = (label: string) =>
 const snackbarWarning = (label: string) =>
   snackbarDisplay(label, SnackbarTypeEnum.Warning);
 
-export default {
+export const snackbarUtil = {
   snackbarSuccess,
   snackbarError,
   snackbarInformation,

@@ -6,7 +6,7 @@ import advancementOptions from '../../../core/options/advancementOptions.ts';
 import TrackerItemModel from '../../../core/models/tracker/TrackerItemModel.ts';
 import AdvancementOptionModel from '../../../core/models/tracker/AdvancementOptionModel.ts';
 import TrackerPieSelectorStepsEnum from '../../../core/models/tracker/TrackerPieSelectorStepsEnum.ts';
-import colorUtil from '../../../core/utils/colorUtil.ts';
+import { colorUtil } from '../../../core/utils/colorUtil.ts';
 import ClickHandler from '../../shared/ClickHandler.tsx';
 import zIndexConfig from '../../../core/configs/zIndexConfig.ts';
 import PieOptionModel from '../../../core/models/tracker/PieOptonModel.ts';
@@ -68,11 +68,13 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
 
   const handleRaidTrackerChange = (currentStep: TrackerPieSelectorStepsEnum, value) => {
     setPieStep((prevState) => {
-      if (currentStep === TrackerPieSelectorStepsEnum.ADVANCEMENT && (advancementOptions.find((item) => item.value === value)!.isIgnored ?? false)) {
+      if (currentStep === TrackerPieSelectorStepsEnum.ADVANCEMENT
+        && (advancementOptions.find((item) => item.value === value)!.withoutModeOption ?? false)) {
         return TrackerPieSelectorStepsEnum.SAVE;
       }
 
-      if (currentStep === TrackerPieSelectorStepsEnum.MODE && (advancementOptions.find((item) => item.value === trackerItemSetup.advancement)!.isStopped ?? false)) {
+      if (currentStep === TrackerPieSelectorStepsEnum.MODE
+        && (advancementOptions.find((item) => item.value === trackerItemSetup.advancement)!.withoutGateOption ?? false)) {
         return TrackerPieSelectorStepsEnum.SAVE;
       }
 

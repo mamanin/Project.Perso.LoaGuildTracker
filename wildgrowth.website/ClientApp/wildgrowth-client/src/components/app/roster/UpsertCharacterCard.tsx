@@ -8,17 +8,21 @@ import CharacterDetailsModel, {
   initialCharacterDetailsModel
 } from '../../../core/models/roster/CharacterDetailsModel.ts';
 import { nameof } from 'ts-simple-nameof';
-import upsertCharacterOptions from '../../../core/options/upsertCharacterOptions.ts';
+import { upsertCharacterOptions } from '../../../core/options/upsertCharacterOptions.ts';
 import UpsertCharacterOptionsModel from '../../../core/models/roster/UpsertCharacterOptionsModel.ts';
 import { svgUtil } from '../../../core/utils/svgUtil.ts';
 import { OverridableComponent } from '@mui/material/OverridableComponent';
 import { configStateUtil } from '../../../core/stores/utils/configStateUtil.ts';
+import { useSelector } from 'react-redux';
+import { RootState } from '../../../core/stores/store.ts';
 
 type UpsertCharacterCardProps = {
   characterDetails?: CharacterDetailsModel;
 }
 
 const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
+  const { classes } = useSelector((state: RootState) => state.configState);
+
   const [optionsDetail, setOptionsDetail] = useState<{isUpdate: boolean, options: UpsertCharacterOptionsModel}|undefined>(undefined);
   const [characterDetails, setCharacterDetails] = useState<CharacterDetailsModel>(props.characterDetails ?? initialCharacterDetailsModel);
   const [ClassIcon, setClassIcon] = useState<OverridableComponent<SvgIconTypeMap> & {muiName: string}|undefined>(undefined);
@@ -46,8 +50,8 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
       [name]: value,
       ...(name == nameof<CharacterDetailsModel>(x => x.class)
         && {
-          image: configStateUtil.getClassDetails(value).imageUrl,
-          icon: configStateUtil.getClassDetails(value).iconUrl
+          image: configStateUtil.getClassDetails(classes, value).imageUrl,
+          icon: configStateUtil.getClassDetails(classes, value).iconUrl
         })
     }));
 
@@ -79,11 +83,10 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
             )
           }
 
-
           <EditableSelect<string>
             isEditing={optionsDetail.options.isClassEditable && isEditing}
             value={characterDetails.class}
-            options={configStateUtil.getClassesOptions()}
+            options={configStateUtil.getClassesOptions(classes)}
             setValueAction={v =>
               handleChange(nameof<CharacterDetailsModel>(x => x.class), v)}
             placeholder="Class"

@@ -1,18 +1,18 @@
-import { store } from '../store.ts';
 import ClassModel from '../../models/config/ClassModel.ts';
 import SelectOptions from '../../models/common/SelectOptions.ts';
 
-const getClassesOptions = () : SelectOptions<string>[] =>
-  store.getState().configState.classes
+const getClassesOptions = (classes: ClassModel[]) : SelectOptions<string>[] =>
+  classes
     .map((c) => ({
       label: c.name,
       value: c.type
     }))
     .sort((a, b) =>
-      a.label.localeCompare(b.label, undefined, { sensitivity: 'base'}));
+      a.label.localeCompare(b.label));
 
-const getClassDetails = (className: string) : ClassModel =>
-  store.getState().configState.classes.find((c) => c.type === className);
+const getClassDetails = (classes: ClassModel[], className: string) : ClassModel =>
+  classes
+    .find((c) => c.type === className);
 
 export const configStateUtil = {
   getClassesOptions,

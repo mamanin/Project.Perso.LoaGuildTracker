@@ -12,7 +12,7 @@ const updateCharacterOptions: UpsertCharacterOptionsModel = {
   isIlvlEditable: true,
 };
 
-export default {
+export const upsertCharacterOptions = {
   createCharacterOptions,
   updateCharacterOptions,
 };

@@ -4,8 +4,8 @@ type AdvancementOptionModel = {
   label: string;
   value: AdvancementEnum;
   color: string;
-  isStopped?: boolean;
-  isIgnored?: boolean;
+  withoutGateOption?: boolean;
+  withoutModeOption?: boolean;
 }
 
 export default AdvancementOptionModel;

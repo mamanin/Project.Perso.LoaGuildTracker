@@ -6,7 +6,7 @@ import { Provider } from 'react-redux';
 import { store } from './core/stores/store.ts';
 import { MsalProvider } from '@azure/msal-react';
 import { PublicClientApplication } from '@azure/msal-browser';
-import msalConfig from './core/auth/msalConfig.ts';
+import { msalConfig } from './core/auth/msalConfig.ts';
 import { CssBaseline, ThemeProvider } from '@mui/material';
 import muiThemeConfig from './core/configs/muiThemeConfig.ts';
 import SnackBar from './components/shared/SnackBar.tsx';

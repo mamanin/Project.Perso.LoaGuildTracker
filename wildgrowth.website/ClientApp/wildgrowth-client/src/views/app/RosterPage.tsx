@@ -13,6 +13,8 @@ const character: CharacterDetailsModel = {
 };
 
 const RosterPage = () => {
+  // const { rosterCharacters } = useSelector((state: RootState) => state.rosterState);
+
   const [itemsPerRow, setItemsPerRow] = useState<number>(5);
 
   useLayoutEffect(() => {

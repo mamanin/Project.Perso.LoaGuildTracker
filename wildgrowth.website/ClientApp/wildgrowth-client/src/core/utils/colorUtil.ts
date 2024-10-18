@@ -16,6 +16,6 @@ const pickTextColorBasedOnBgColor = (bgColor: string, lightColor: string, darkCo
     : lightColor;
 };
 
-export default {
+export const colorUtil = {
   pickTextColorBasedOnBgColor
 };

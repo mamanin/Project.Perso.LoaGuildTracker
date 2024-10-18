@@ -1,6 +1,6 @@
 import TableColumnModel from '../models/common/TableColumnModel.ts';
 import TableOptionModel from '../models/common/TableOptionModel.ts';
-import trackerPieSelectorBuilder from '../builders/TrackerPieSelectorBuilder.ts';
+import { trackerPieSelectorBuilder } from '../builders/trackerPieSelectorBuilder.ts';
 import TrackerItemModel from '../models/tracker/TrackerItemModel.ts';
 
 const cols = [

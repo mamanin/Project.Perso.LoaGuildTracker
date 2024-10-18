@@ -30,7 +30,7 @@ const config: Configuration = {
   }
 };
 
-export default {
+export const msalConfig = {
   b2cPolicies,
   config
 };

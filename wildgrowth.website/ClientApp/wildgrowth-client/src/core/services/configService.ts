@@ -1,6 +1,8 @@
 import BossModel from '../models/config/BossModel.ts';
 import ClassModel from '../models/config/ClassModel.ts';
 
+// TODO : replace with api calls
+
 const getClasses = () => {
   return firstLetterToLowerCase(JSON.parse(`[
     {
