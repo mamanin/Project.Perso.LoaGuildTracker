@@ -15,6 +15,7 @@ import { OverridableComponent } from '@mui/material/OverridableComponent';
 import { configStateUtil } from '../../../core/stores/utils/configStateUtil.ts';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../core/stores/store.ts';
+import ClassModel from '../../../core/models/config/ClassModel.ts';
 
 type UpsertCharacterCardProps = {
   characterDetails?: CharacterDetailsModel;
@@ -50,8 +51,8 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
       [name]: value,
       ...(name == nameof<CharacterDetailsModel>(x => x.class)
         && {
-          image: configStateUtil.getClassDetails(classes, value).imageUrl,
-          icon: configStateUtil.getClassDetails(classes, value).iconUrl
+          image: configStateUtil.getClassDetails({ classes, className: value })!.imageUrl,
+          icon: configStateUtil.getClassDetails({ classes, className: value })!.iconUrl
         })
     }));
 

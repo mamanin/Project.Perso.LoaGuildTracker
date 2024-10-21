@@ -1,20 +1,26 @@
-import ClassModel from '../../models/config/ClassModel.ts';
 import SelectOptions from '../../models/common/SelectOptions.ts';
+import ClassModel from '../../models/config/ClassModel.ts';
+import { createSelector } from '@reduxjs/toolkit';
 
-const getClassesOptions = (classes: ClassModel[]) : SelectOptions<string>[] =>
-  classes
-    .map((c) => ({
-      label: c.name,
-      value: c.type
-    }))
-    .sort((a, b) =>
-      a.label.localeCompare(b.label));
+const getClassDetails = createSelector(
+  [(state: { classes: ClassModel[], className: string }) => state],
+  ({ classes, className }) : ClassModel | undefined =>
+    classes
+      .find(c => c.type === className));
 
-const getClassDetails = (classes: ClassModel[], className: string) : ClassModel =>
-  classes
-    .find((c) => c.type === className);
+const getClassesOptions = createSelector(
+  [(classes: ClassModel[]) => classes],
+  (classes) : SelectOptions<string>[] =>
+    classes
+      .map((c) => ({
+        label: c.name,
+        value: c.type
+      }))
+      .sort((a, b) =>
+        a.label.localeCompare(b.label))
+);
 
 export const configStateUtil = {
-  getClassesOptions,
-  getClassDetails
+  getClassDetails,
+  getClassesOptions
 }
