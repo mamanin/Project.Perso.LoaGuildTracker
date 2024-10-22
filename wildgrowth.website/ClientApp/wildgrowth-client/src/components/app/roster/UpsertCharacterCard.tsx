@@ -87,7 +87,7 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
           <EditableSelect<string>
             isEditing={optionsDetail.options.isClassEditable && isEditing}
             value={characterDetails.class}
-            options={configStateUtil.getClassesOptions(classes)}
+            options={configStateUtil.getClassesOptions({ classes })}
             setValueAction={v =>
               handleChange(nameof<CharacterDetailsModel>(x => x.class), v)}
             placeholder="Class"

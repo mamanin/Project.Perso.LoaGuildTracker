@@ -9,8 +9,8 @@ const getClassDetails = createSelector(
       .find(c => c.type === className));
 
 const getClassesOptions = createSelector(
-  [(classes: ClassModel[]) => classes],
-  (classes) : SelectOptions<string>[] =>
+  [(state: { classes: ClassModel[] }) => state],
+  ({ classes }) : SelectOptions<string>[] =>
     classes
       .map((c) => ({
         label: c.name,
