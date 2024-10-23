@@ -2,6 +2,9 @@ import { Box } from '@mui/material';
 import UpsertCharacterCard from '../../components/app/roster/UpsertCharacterCard.tsx';
 import CharacterDetailsModel from '../../core/models/roster/CharacterDetailsModel.ts';
 import { useLayoutEffect, useState } from 'react';
+import sizeConfig from '../../core/configs/sizeConfig.ts';
+import { useSelector } from 'react-redux';
+import { RootState } from '@reduxjs/toolkit/query';
 
 const character: CharacterDetailsModel = {
   id: "id",
@@ -13,7 +16,7 @@ const character: CharacterDetailsModel = {
 };
 
 const RosterPage = () => {
-  // const { rosterCharacters } = useSelector((state: RootState) => state.rosterState);
+  const { rosterCharacters } = useSelector((state: RootState) => state.rosterState);
 
   const [itemsPerRow, setItemsPerRow] = useState<number>(5);
 
@@ -26,7 +29,7 @@ const RosterPage = () => {
 
   const renderItemsPerRow = () => {
     const containerWidth = document.getElementById("roster-container").clientWidth;
-    setItemsPerRow(Math.floor(containerWidth/250));
+    setItemsPerRow(Math.floor(containerWidth/(sizeConfig.itemCard.minWidth)));
   }
 
   return (

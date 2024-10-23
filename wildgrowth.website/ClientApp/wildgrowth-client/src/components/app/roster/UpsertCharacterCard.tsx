@@ -15,7 +15,6 @@ import { OverridableComponent } from '@mui/material/OverridableComponent';
 import { configStateUtil } from '../../../core/stores/utils/configStateUtil.ts';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../core/stores/store.ts';
-import ClassModel from '../../../core/models/config/ClassModel.ts';
 
 type UpsertCharacterCardProps = {
   characterDetails?: CharacterDetailsModel;
@@ -77,7 +76,10 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
           {
             ClassIcon && (
               <Box
-                className={"flex-1 p-1.5"}>
+                sx={{
+                  paddingTop: !isEditing ? "0.375rem" : 0
+                }}
+                className={"flex-1 pl-1.5"}>
                 <ClassIcon
                   color="primary"/>
               </Box>

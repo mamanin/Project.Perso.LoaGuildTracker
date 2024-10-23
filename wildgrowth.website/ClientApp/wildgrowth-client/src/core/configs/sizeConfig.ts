@@ -7,6 +7,11 @@ const sizeConfig = {
       width: '66px'
     },
     width: '220px'
+  },
+  itemCard: {
+    aspectRatio: '2/1',
+    minHeight: '135px',
+    minWidth: 270
   }
 };
 

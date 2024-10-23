@@ -8,6 +8,7 @@ import CheckIcon from '@mui/icons-material/Check';
 import CloseIcon from '@mui/icons-material/Close';
 import ControlPointIcon from '@mui/icons-material/ControlPoint';
 import colorConfig from '../../core/configs/colorConfig.ts';
+import sizeConfig from '../../core/configs/sizeConfig.ts';
 
 type ItemCardProps = {
   isCreateMode?: boolean;
@@ -44,9 +45,9 @@ const ItemCard = (props: ItemCardProps) => {
         onClick={() => !isEditing ? enableEditModeHandler() : undefined}
         className={'item-card relative px-3 py-2 bg-cover bg-center bg-no-repeat rounded-xl' + (!isEditing ? ' clickable' : '')}
         sx={{
-          minHeight: '125px',
+          minHeight: sizeConfig.itemCard.minHeight,
           zIndex: isEditing ? zIndexConfig.itemCard.zIndex : 1,
-          aspectRatio: '2/1',
+          aspectRatio: sizeConfig.itemCard.aspectRatio,
           backgroundImage: props.bgImage ? `url(${props.bgImage})` : undefined,
           border: props.isCreateMode ? `5px solid ${colorConfig.app.selectedBackgroundColor}` : undefined,
           '& .hidden-child' : {
