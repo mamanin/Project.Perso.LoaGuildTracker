@@ -50,8 +50,8 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
       [name]: value,
       ...(name == nameof<CharacterDetailsModel>(x => x.class)
         && {
-          image: configStateUtil.getClassDetails({ classes, className: value })!.imageUrl,
-          icon: configStateUtil.getClassDetails({ classes, className: value })!.iconUrl
+          image: configStateUtil.getClassDetails({ classes: classes, className: value })!.imageUrl,
+          icon: configStateUtil.getClassDetails({ classes: classes, className: value })!.iconUrl
         })
     }));
 
@@ -108,11 +108,11 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
 
           <Box className={"w-3/5"}>
             <EditableTypography
-              isEditing={optionsDetail.options.isIlvlEditable && isEditing}
-              value={characterDetails.ilvl}
+              isEditing={optionsDetail.options.isiLvlEditable && isEditing}
+              value={characterDetails.iLvl}
               setValueAction={v =>
-                handleChange(nameof<CharacterDetailsModel>(x => x.ilvl), v)}
-              placeholder="Ilvl"
+                handleChange(nameof<CharacterDetailsModel>(x => x.iLvl), v)}
+              placeholder="iLvl"
               isDefaultFocus={!optionsDetail.isUpdate}
               variant="h5"
             />

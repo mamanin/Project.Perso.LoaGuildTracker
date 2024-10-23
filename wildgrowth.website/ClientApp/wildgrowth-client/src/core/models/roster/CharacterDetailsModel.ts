@@ -3,7 +3,7 @@ type CharacterDetailsModel = {
   id?: string;
   class: string;
   name: string;
-  ilvl: string;
+  iLvl: string;
   image?: string;
   icon?: string;
 }
@@ -13,7 +13,7 @@ export default CharacterDetailsModel;
 export const initialCharacterDetailsModel :CharacterDetailsModel = {
   class: "",
   name: "",
-  ilvl: "",
+  iLvl: "",
   image: undefined,
   icon: undefined
 }

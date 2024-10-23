@@ -11,36 +11,36 @@
           {
             "Number": 1,
             "Gold": 240,
-            "ILvlMin": 1415
+            "iLvlMin": 1415
           },
           {
             "Number": 2,
             "Gold": 360,
-            "ILvlMin": 1415
+            "iLvlMin": 1415
           }
         ],
         "NM": [
           {
             "Number": 1,
             "Gold": 300,
-            "ILvlMin": 1415
+            "iLvlMin": 1415
           },
           {
             "Number": 2,
             "Gold": 450,
-            "ILvlMin": 1415
+            "iLvlMin": 1415
           }
         ],
         "HM": [
           {
             "Number": 1,
             "Gold": 400,
-            "ILvlMin": 1445
+            "iLvlMin": 1445
           },
           {
             "Number": 2,
             "Gold": 700,
-            "ILvlMin": 1445
+            "iLvlMin": 1445
           }
         ]
       }
@@ -54,36 +54,36 @@
           {
             "Number": 1,
             "Gold": 280,
-            "ILvlMin": 1430
+            "iLvlMin": 1430
           },
           {
             "Number": 2,
             "Gold": 520,
-            "ILvlMin": 1430
+            "iLvlMin": 1430
           }
         ],
         "NM": [
           {
             "Number": 1,
             "Gold": 350,
-            "ILvlMin": 1430
+            "iLvlMin": 1430
           },
           {
             "Number": 2,
             "Gold": 650,
-            "ILvlMin": 1430
+            "iLvlMin": 1430
           }
         ],
         "HM": [
           {
             "Number": 1,
             "Gold": 500,
-            "ILvlMin": 1460
+            "iLvlMin": 1460
           },
           {
             "Number": 2,
             "Gold": 1000,
-            "ILvlMin": 1460
+            "iLvlMin": 1460
           }
         ]
       }
@@ -97,34 +97,34 @@
           {
             "Number": 1,
             "Gold": 320,
-            "ILvlMin": 1475
+            "iLvlMin": 1475
           },
           {
             "Number": 2,
             "Gold": 480,
-            "ILvlMin": 1475
+            "iLvlMin": 1475
           },
           {
             "Number": 3,
             "Gold": 800,
-            "ILvlMin": 1475
+            "iLvlMin": 1475
           }
         ],
         "NM": [
           {
             "Number": 1,
             "Gold": 400,
-            "ILvlMin": 1475
+            "iLvlMin": 1475
           },
           {
             "Number": 2,
             "Gold": 600,
-            "ILvlMin": 1475
+            "iLvlMin": 1475
           },
           {
             "Number": 3,
             "Gold": 1000,
-            "ILvlMin": 1475
+            "iLvlMin": 1475
           }
         ]
       }
@@ -138,66 +138,66 @@
           {
             "Number": 1,
             "Gold": 800,
-            "ILvlMin": 1490
+            "iLvlMin": 1490
           },
           {
             "Number": 2,
             "Gold": 800,
-            "ILvlMin": 1490
+            "iLvlMin": 1490
           },
           {
             "Number": 3,
             "Gold": 800,
-            "ILvlMin": 1500
+            "iLvlMin": 1500
           },
           {
             "Number": 4,
             "Gold": 1280,
-            "ILvlMin": 1520
+            "iLvlMin": 1520
           }
         ],
         "NM": [
           {
             "Number": 1,
             "Gold": 1000,
-            "ILvlMin": 1490
+            "iLvlMin": 1490
           },
           {
             "Number": 2,
             "Gold": 1000,
-            "ILvlMin": 1490
+            "iLvlMin": 1490
           },
           {
             "Number": 3,
             "Gold": 1000,
-            "ILvlMin": 1500
+            "iLvlMin": 1500
           },
           {
             "Number": 4,
             "Gold": 1600,
-            "ILvlMin": 1520
+            "iLvlMin": 1520
           }
         ],
         "HM": [
           {
             "Number": 1,
             "Gold": 1200,
-            "ILvlMin": 1540
+            "iLvlMin": 1540
           },
           {
             "Number": 2,
             "Gold": 1200,
-            "ILvlMin": 1540
+            "iLvlMin": 1540
           },
           {
             "Number": 3,
             "Gold": 1200,
-            "ILvlMin": 1550
+            "iLvlMin": 1550
           },
           {
             "Number": 4,
             "Gold": 2000,
-            "ILvlMin": 1560
+            "iLvlMin": 1560
           }
         ]
       }
@@ -211,51 +211,51 @@
           {
             "Number": 1,
             "Gold": 640,
-            "ILvlMin": 1540
+            "iLvlMin": 1540
           },
           {
             "Number": 2,
             "Gold": 960,
-            "ILvlMin": 1540
+            "iLvlMin": 1540
           },
           {
             "Number": 3,
             "Gold": 1280,
-            "ILvlMin": 1540
+            "iLvlMin": 1540
           }
         ],
         "NM": [
           {
             "Number": 1,
             "Gold": 800,
-            "ILvlMin": 1540
+            "iLvlMin": 1540
           },
           {
             "Number": 2,
             "Gold": 1200,
-            "ILvlMin": 1540
+            "iLvlMin": 1540
           },
           {
             "Number": 3,
             "Gold": 1600,
-            "ILvlMin": 1540
+            "iLvlMin": 1540
           }
         ],
         "HM": [
           {
             "Number": 1,
             "Gold": 1000,
-            "ILvlMin": 1580
+            "iLvlMin": 1580
           },
           {
             "Number": 2,
             "Gold": 1600,
-            "ILvlMin": 1580
+            "iLvlMin": 1580
           },
           {
             "Number": 3,
             "Gold": 2200,
-            "ILvlMin": 1580
+            "iLvlMin": 1580
           }
         ]
       }
@@ -269,51 +269,51 @@
           {
             "Number": 1,
             "Gold": 1400,
-            "ILvlMin": 1580
+            "iLvlMin": 1580
           },
           {
             "Number": 2,
             "Gold": 1800,
-            "ILvlMin": 1580
+            "iLvlMin": 1580
           },
           {
             "Number": 3,
             "Gold": 3600,
-            "ILvlMin": 1580
+            "iLvlMin": 1580
           }
         ],
         "NM": [
           {
             "Number": 1,
             "Gold": 1750,
-            "ILvlMin": 1580
+            "iLvlMin": 1580
           },
           {
             "Number": 2,
             "Gold": 2250,
-            "ILvlMin": 1580
+            "iLvlMin": 1580
           },
           {
             "Number": 3,
             "Gold": 4500,
-            "ILvlMin": 1580
+            "iLvlMin": 1580
           }
         ],
         "HM": [
           {
             "Number": 1,
             "Gold": 2250,
-            "ILvlMin": 1600
+            "iLvlMin": 1600
           },
           {
             "Number": 2,
             "Gold": 2750,
-            "ILvlMin": 1600
+            "iLvlMin": 1600
           },
           {
             "Number": 3,
             "Gold": 6000,
-            "ILvlMin": 1600
+            "iLvlMin": 1600
           }
         ]
       }
@@ -327,51 +327,51 @@
           {
             "Number": 1,
             "Gold": 1600,
-            "ILvlMin": 1600
+            "iLvlMin": 1600
           },
           {
             "Number": 2,
             "Gold": 2400,
-            "ILvlMin": 1600
+            "iLvlMin": 1600
           },
           {
             "Number": 3,
             "Gold": 3200,
-            "ILvlMin": 1600
+            "iLvlMin": 1600
           }
         ],
         "NM": [
           {
             "Number": 1,
             "Gold": 2000,
-            "ILvlMin": 1600
+            "iLvlMin": 1600
           },
           {
             "Number": 2,
             "Gold": 3000,
-            "ILvlMin": 1600
+            "iLvlMin": 1600
           },
           {
             "Number": 3,
             "Gold": 4000,
-            "ILvlMin": 1600
+            "iLvlMin": 1600
           }
         ],
         "HM": [
           {
             "Number": 1,
             "Gold": 3500,
-            "ILvlMin": 1620
+            "iLvlMin": 1620
           },
           {
             "Number": 2,
             "Gold": 4500,
-            "ILvlMin": 1620
+            "iLvlMin": 1620
           },
           {
             "Number": 3,
             "Gold": 6500,
-            "ILvlMin": 1620
+            "iLvlMin": 1620
           }
         ]
       }
@@ -385,39 +385,39 @@
           {
             "Number": 1,
             "Gold": 3500,
-            "ILvlMin": 1610
+            "iLvlMin": 1610
           },
           {
             "Number": 2,
             "Gold": 4000,
-            "ILvlMin": 1610
+            "iLvlMin": 1610
           },
           {
             "Number": 3,
             "Gold": 5500,
-            "ILvlMin": 1610
+            "iLvlMin": 1610
           }
         ],
         "HM": [
           {
             "Number": 1,
             "Gold": 5000,
-            "ILvlMin": 1630
+            "iLvlMin": 1630
           },
           {
             "Number": 2,
             "Gold": 6000,
-            "ILvlMin": 1630
+            "iLvlMin": 1630
           },
           {
             "Number": 3,
             "Gold": 9000,
-            "ILvlMin": 1630
+            "iLvlMin": 1630
           },
           {
             "Number": 4,
             "Gold": 21000,
-            "ILvlMin": 1630
+            "iLvlMin": 1630
           }
         ]
       }

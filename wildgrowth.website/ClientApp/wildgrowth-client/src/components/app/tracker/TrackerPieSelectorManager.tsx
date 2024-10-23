@@ -13,36 +13,36 @@ const testBoss = JSON.parse(`{
       {
         "Number": 1,
         "Gold": 240,
-        "IlvlMin": 1415
+        "iLvlMin": 1415
       },
       {
         "Number": 2,
         "Gold": 360,
-        "IlvlMin": 1415
+        "iLvlMin": 1415
       }
     ],
     "NM": [
       {
         "Number": 1,
         "Gold": 300,
-        "IlvlMin": 1415
+        "iLvlMin": 1415
       },
       {
         "Number": 2,
         "Gold": 450,
-        "IlvlMin": 1415
+        "iLvlMin": 1415
       }
     ],
     "HM": [
       {
         "Number": 1,
         "Gold": 400,
-        "IlvlMin": 1445
+        "iLvlMin": 1445
       },
       {
         "Number": 2,
         "Gold": 700,
-        "IlvlMin": 1445
+        "iLvlMin": 1445
       }
     ]
   }

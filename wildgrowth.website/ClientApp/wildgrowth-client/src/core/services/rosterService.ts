@@ -6,7 +6,7 @@ const getRosterCharacters = () => {
       "id": "id0",
       "class": "ReaperClass",
       "name": "Ekalypso",
-      "ilvl": "1650",
+      "iLvl": "1650",
       "raidTracker": [
         {
           "type": "ValtanBoss",
@@ -29,7 +29,7 @@ const getRosterCharacters = () => {
       "id": "id1",
       "class": "SlayerClass",
       "name": "TestCharacter1",
-      "ilvl": "1615",
+      "iLvl": "1615",
       "raidTracker": [
         {
           "type": "ValtanBoss",
@@ -52,7 +52,7 @@ const getRosterCharacters = () => {
       "id": "id2",
       "class": "BardClass",
       "name": "TestCharacter2",
-      "ilvl": "1641",
+      "iLvl": "1641",
       "raidTracker": [
         {
           "type": "ValtanBoss",
@@ -75,7 +75,7 @@ const getRosterCharacters = () => {
       "id": "id3",
       "class": "BerserkerClass",
       "name": "TestCharacter3",
-      "ilvl": "1620",
+      "iLvl": "1620",
       "raidTracker": [
         {
           "type": "ValtanBoss",

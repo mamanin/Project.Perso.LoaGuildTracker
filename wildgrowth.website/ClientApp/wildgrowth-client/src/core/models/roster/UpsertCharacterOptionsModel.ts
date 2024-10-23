@@ -1,7 +1,7 @@
 type UpsertCharacterOptionsModel = {
   isClassEditable: boolean;
   isNameEditable: boolean;
-  isIlvlEditable: boolean;
+  isiLvlEditable: boolean;
 }
 
 export default UpsertCharacterOptionsModel;

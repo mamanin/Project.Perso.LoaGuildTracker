@@ -14,7 +14,7 @@ export const rosterStateSlice = createSlice({
   initialState,
   reducers: {
     setRosterCharacters: (state, action: PayloadAction<RosterCharacterModel[]>) => {
-      state.bosses = action.payload
+      state.rosterCharacters = action.payload
     }
   }
 });

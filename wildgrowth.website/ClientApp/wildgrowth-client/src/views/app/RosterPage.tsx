@@ -1,22 +1,16 @@
 import { Box } from '@mui/material';
 import UpsertCharacterCard from '../../components/app/roster/UpsertCharacterCard.tsx';
-import CharacterDetailsModel from '../../core/models/roster/CharacterDetailsModel.ts';
 import { useLayoutEffect, useState } from 'react';
 import sizeConfig from '../../core/configs/sizeConfig.ts';
 import { useSelector } from 'react-redux';
-import { RootState } from '@reduxjs/toolkit/query';
-
-const character: CharacterDetailsModel = {
-  id: "id",
-  class: "ReaperClass",
-  name: "Ekalypso",
-  ilvl: "1621",
-  image: "https://maxmaninsto00.blob.core.windows.net/loa-img/reaper.jpg",
-  icon: "https://maxmaninsto00.blob.core.windows.net/loa-img/reaper.svg"
-};
+import { RootState } from '../../core/stores/store.ts';
+import { rosterStateUtil } from '../../core/stores/utils/rosterStateUtil.ts';
 
 const RosterPage = () => {
-  const { rosterCharacters } = useSelector((state: RootState) => state.rosterState);
+  const rosterCharactersDetails = useSelector((state: RootState) => rosterStateUtil.getRosterCharacters({
+    classes: state.configState.classes,
+    rosterCharacters: state.rosterState.rosterCharacters
+  }));
 
   const [itemsPerRow, setItemsPerRow] = useState<number>(5);
 
@@ -42,7 +36,11 @@ const RosterPage = () => {
             width: `calc((100%/${itemsPerRow}) - 0.5rem)`
           }
         }}>
-        <UpsertCharacterCard characterDetails={character}/>
+        {
+          rosterCharactersDetails.map((character) => (
+            <UpsertCharacterCard characterDetails={character}/>
+          ))
+        }
         <UpsertCharacterCard/>
       </Box>
     </Box>
