@@ -20,7 +20,7 @@ const getClassesOptions = createSelector(
         a.label.localeCompare(b.label))
 );
 
-export const configStateUtil = {
+export const configStateSelector = {
   getClassDetails,
   getClassesOptions
 }

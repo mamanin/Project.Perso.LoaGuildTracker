@@ -4,13 +4,10 @@ import { useLayoutEffect, useState } from 'react';
 import sizeConfig from '../../core/configs/sizeConfig.ts';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../core/stores/store.ts';
-import { rosterStateUtil } from '../../core/stores/utils/rosterStateUtil.ts';
+import { rosterStateSelector } from '../../core/stores/selectors/rosterStateSelector.ts';
 
 const RosterPage = () => {
-  const rosterCharactersDetails = useSelector((state: RootState) => rosterStateUtil.getRosterCharacters({
-    classes: state.configState.classes,
-    rosterCharacters: state.rosterState.rosterCharacters
-  }));
+  const rosterCharactersDetails = useSelector((state: RootState) => rosterStateSelector.getRosterCharacters(state));
 
   const [itemsPerRow, setItemsPerRow] = useState<number>(5);
 

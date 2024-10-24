@@ -12,7 +12,7 @@ import { upsertCharacterOptions } from '../../../core/options/upsertCharacterOpt
 import UpsertCharacterOptionsModel from '../../../core/models/roster/UpsertCharacterOptionsModel.ts';
 import { svgUtil } from '../../../core/utils/svgUtil.ts';
 import { OverridableComponent } from '@mui/material/OverridableComponent';
-import { configStateUtil } from '../../../core/stores/utils/configStateUtil.ts';
+import { configStateSelector } from '../../../core/stores/selectors/configStateSelector.ts';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../core/stores/store.ts';
 
@@ -50,8 +50,8 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
       [name]: value,
       ...(name == nameof<CharacterDetailsModel>(x => x.class)
         && {
-          image: configStateUtil.getClassDetails({ classes: classes, className: value })!.imageUrl,
-          icon: configStateUtil.getClassDetails({ classes: classes, className: value })!.iconUrl
+          image: configStateSelector.getClassDetails({ classes: classes, className: value })!.imageUrl,
+          icon: configStateSelector.getClassDetails({ classes: classes, className: value })!.iconUrl
         })
     }));
 
@@ -89,7 +89,7 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
           <EditableSelect<string>
             isEditing={optionsDetail.options.isClassEditable && isEditing}
             value={characterDetails.class}
-            options={configStateUtil.getClassesOptions({ classes })}
+            options={configStateSelector.getClassesOptions({ classes })}
             setValueAction={v =>
               handleChange(nameof<CharacterDetailsModel>(x => x.class), v)}
             placeholder="Class"
