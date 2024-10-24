@@ -35,7 +35,9 @@ const RosterPage = () => {
         }}>
         {
           rosterCharactersDetails.map((character) => (
-            <UpsertCharacterCard characterDetails={character}/>
+            <UpsertCharacterCard
+              key={character.id}
+              characterDetails={character}/>
           ))
         }
         <UpsertCharacterCard/>

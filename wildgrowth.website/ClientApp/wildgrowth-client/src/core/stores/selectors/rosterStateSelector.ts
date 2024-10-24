@@ -8,7 +8,7 @@ const getRosterCharacters = createSelector(
     (state: RootState) => state.configState.classes,
     (state: RootState) => state.rosterState.rosterCharacters
   ],
-  ([classes, rosterCharacters]) : CharacterDetailsModel[] =>
+  (classes, rosterCharacters) : CharacterDetailsModel[] =>
     rosterCharacters.map(c => ({
       id: c.id,
       class: c.class,
