@@ -3,7 +3,6 @@ import CharacterDetailsModel from '../../models/roster/CharacterDetailsModel.ts'
 import { configStateSelector } from './configStateSelector.ts';
 import { RootState } from '../store.ts';
 import CharacterTrackerModel from '../../models/tracker/CharacterTrackerModel.ts';
-import RosterCharacterModel from '../../models/config/RosterCharacterModel.ts';
 
 const getRosterCharactersDetails = createSelector(
   [
@@ -16,8 +15,8 @@ const getRosterCharactersDetails = createSelector(
       class: c.class,
       name: c.name,
       iLvl: c.iLvl,
-      image: configStateSelector.getClassDetails({ classes: classes, className: c.class })?.imageUrl ?? "",
-      icon: configStateSelector.getClassDetails({ classes: classes, className: c.class })?.iconUrl ?? ""
+      image: configStateSelector.getClassImage({ classes: classes, className: c.class }),
+      icon: configStateSelector.getClassIcon({ classes: classes, className: c.class })
     }))
 );
 
@@ -31,7 +30,7 @@ const getCharacterTrackerDetails = createSelector(
       id: c.id,
       name: c.name,
       iLvl: c.iLvl,
-      classIcon: configStateSelector.getClassDetails({ classes: classes, className: c.class })?.iconUrl ?? "",
+      classIcon: configStateSelector.getClassIcon({ classes: classes, className: c.class }),
       tracker: c.tracker
     }))
 );

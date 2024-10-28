@@ -1,5 +1,6 @@
 import { FunctionComponentElement } from 'react';
 import TableCellModel from './TableCellModel.ts';
+import { SvgIcon } from '@mui/material';
 
 class TableColumnModel<T> {
   readonly _key: string;

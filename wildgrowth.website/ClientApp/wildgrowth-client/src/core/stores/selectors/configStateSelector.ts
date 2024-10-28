@@ -8,6 +8,16 @@ const getClassDetails = createSelector(
     classes
       .find(c => c.type === className));
 
+const getClassImage = createSelector(
+  [(state: { classes: ClassModel[], className: string }) => getClassDetails(state)],
+  (item) : string =>
+    item?.imageUrl ?? "");
+
+const getClassIcon = createSelector(
+  [(state: { classes: ClassModel[], className: string }) => getClassDetails(state)],
+  (item) : string =>
+    item?.iconUrl ?? "");
+
 const getClassesOptions = createSelector(
   [(state: { classes: ClassModel[] }) => state],
   ({ classes }) : SelectOptions<string>[] =>
@@ -22,5 +32,7 @@ const getClassesOptions = createSelector(
 
 export const configStateSelector = {
   getClassDetails,
+  getClassImage,
+  getClassIcon,
   getClassesOptions
 }

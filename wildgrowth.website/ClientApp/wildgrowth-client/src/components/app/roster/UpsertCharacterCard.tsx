@@ -15,6 +15,7 @@ import { OverridableComponent } from '@mui/material/OverridableComponent';
 import { configStateSelector } from '../../../core/stores/selectors/configStateSelector.ts';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../core/stores/store.ts';
+import CustomSvgIcon from '../../shared/CustomSvgIcon.tsx';
 
 type UpsertCharacterCardProps = {
   characterDetails?: CharacterDetailsModel;
@@ -25,15 +26,6 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
 
   const [optionsDetail, setOptionsDetail] = useState<{isUpdate: boolean, options: UpsertCharacterOptionsModel}|undefined>(undefined);
   const [characterDetails, setCharacterDetails] = useState<CharacterDetailsModel>(props.characterDetails ?? initialCharacterDetailsModel);
-  const [ClassIcon, setClassIcon] = useState<OverridableComponent<SvgIconTypeMap> & {muiName: string}|undefined>(undefined);
-
-  useEffect(() => {
-    if (!characterDetails.class)
-      return;
-
-    svgUtil.getSvgFromUrl(characterDetails.icon!)
-      .then(svg => setClassIcon(createSvgIcon(svg, 'ClassSvg')));
-  }, [characterDetails]);
 
   useEffect(() => {
     setOptionsDetail({
@@ -50,8 +42,8 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
       [name]: value,
       ...(name == nameof<CharacterDetailsModel>(x => x.class)
         && {
-          image: configStateSelector.getClassDetails({ classes: classes, className: value })!.imageUrl,
-          icon: configStateSelector.getClassDetails({ classes: classes, className: value })!.iconUrl
+          image: configStateSelector.getClassImage({ classes: classes, className: value }),
+          icon: configStateSelector.getClassIcon({ classes: classes, className: value })
         })
     }));
 
@@ -60,8 +52,6 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
   }
 
   const cancelChangesHandler = () => {
-    if (!props.characterDetails)
-      setClassIcon(undefined);
     setCharacterDetails(props.characterDetails ?? initialCharacterDetailsModel);
   }
 
@@ -74,13 +64,14 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
       {(isEditing: boolean) => optionsDetail && (
         <Box className={"flex flex-col justify-end h-full"}>
           {
-            ClassIcon && (
+            characterDetails.icon && (
               <Box
                 sx={{
                   paddingTop: !isEditing ? "0.375rem" : 0
                 }}
                 className={"flex-1 pl-1.5"}>
-                <ClassIcon
+                <CustomSvgIcon
+                  url={characterDetails.icon}
                   color="primary"/>
               </Box>
             )
