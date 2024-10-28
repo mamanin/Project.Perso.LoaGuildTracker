@@ -1,4 +1,3 @@
-
 type CharacterDetailsModel = {
   id?: string;
   class: string;
@@ -10,10 +9,10 @@ type CharacterDetailsModel = {
 
 export default CharacterDetailsModel;
 
-export const initialCharacterDetailsModel :CharacterDetailsModel = {
-  class: "",
-  name: "",
-  iLvl: "",
+export const initialCharacterDetailsModel: CharacterDetailsModel = {
+  class: '',
+  name: '',
+  iLvl: '',
   image: undefined,
   icon: undefined
-}
+};

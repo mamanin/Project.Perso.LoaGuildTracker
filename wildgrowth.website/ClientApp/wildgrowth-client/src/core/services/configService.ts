@@ -474,7 +474,7 @@ const getClasses = () => {
       ]
     }
   ]`)) as ClassModel[];
-}
+};
 
 const getBosses = () => {
   return firstLetterToLowerCase(JSON.parse(`[
@@ -899,17 +899,20 @@ const getBosses = () => {
       }
     }
   ]`)) as BossModel[];
-}
+};
 
 function firstLetterToLowerCase(item) {
   if (Array.isArray(item)) {
     return item.map(firstLetterToLowerCase);
-  } else if (item !== null && typeof item === 'object') {
-    return Object.keys(item).reduce((acc, key) => {
-      const newKey = key.charAt(0).toLowerCase() + key.slice(1); // Convert first letter to lowercase
-      acc[newKey] = firstLetterToLowerCase(item[key]);
-      return acc;
-    }, {});
+  }
+  else if (item !== null && typeof item === 'object') {
+    return Object.keys(item)
+      .reduce((acc, key) => {
+        const newKey = key.charAt(0)
+          .toLowerCase() + key.slice(1); // Convert first letter to lowercase
+        acc[newKey] = firstLetterToLowerCase(item[key]);
+        return acc;
+      }, {});
   }
   return item;
 }
@@ -918,4 +921,4 @@ function firstLetterToLowerCase(item) {
 export const configSerivce = {
   getClasses,
   getBosses
-}
+};

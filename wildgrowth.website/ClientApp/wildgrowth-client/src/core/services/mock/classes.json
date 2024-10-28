@@ -1,6 +1,6 @@
 {
   "Id": "GUID",
-  "Type" : "ClassesDetailsDocument",
+  "Type": "ClassesDetailsDocument",
   "Details": [
     {
       "Name": "Berserker",

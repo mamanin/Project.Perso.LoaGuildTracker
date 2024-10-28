@@ -4,23 +4,23 @@ import { createSelector } from '@reduxjs/toolkit';
 
 const getClassDetails = createSelector(
   [(state: { classes: ClassModel[], className: string }) => state],
-  ({ classes, className }) : ClassModel | undefined =>
+  ({ classes, className }): ClassModel | undefined =>
     classes
       .find(c => c.type === className));
 
 const getClassImage = createSelector(
   [(state: { classes: ClassModel[], className: string }) => getClassDetails(state)],
-  (item) : string =>
-    item?.imageUrl ?? "");
+  (item): string =>
+    item?.imageUrl ?? '');
 
 const getClassIcon = createSelector(
   [(state: { classes: ClassModel[], className: string }) => getClassDetails(state)],
-  (item) : string =>
-    item?.iconUrl ?? "");
+  (item): string =>
+    item?.iconUrl ?? '');
 
 const getClassesOptions = createSelector(
   [(state: { classes: ClassModel[] }) => state],
-  ({ classes }) : SelectOptions<string>[] =>
+  ({ classes }): SelectOptions<string>[] =>
     classes
       .map((c) => ({
         label: c.name,
@@ -35,4 +35,4 @@ export const configStateSelector = {
   getClassImage,
   getClassIcon,
   getClassesOptions
-}
+};

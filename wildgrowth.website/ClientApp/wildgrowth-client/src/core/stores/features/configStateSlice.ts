@@ -20,7 +20,7 @@ export const configStateSlice = createSlice({
       state.classes = action.payload;
     },
     setBosses: (state, action: PayloadAction<BossModel[]>) => {
-      state.bosses = action.payload
+      state.bosses = action.payload;
     }
   }
 });

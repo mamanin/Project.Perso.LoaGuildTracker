@@ -9,7 +9,7 @@ export const store = configureStore({
     appState: appStateSlice,
     configState: configStateSlice,
     rosterState: rosterStateSlice,
-    trackerState: trackerStateSlice,
+    trackerState: trackerStateSlice
   }
 });
 

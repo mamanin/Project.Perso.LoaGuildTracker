@@ -1,7 +1,6 @@
 import TableOptionModel from '../../core/models/common/TableOptionModel.ts';
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
 import colorConfig from '../../core/configs/colorConfig.ts';
-import AdvancementEnum from '../../core/models/tracker/AdvancementEnum.ts';
 
 type DataTableProps = {
   data: any[];
@@ -50,7 +49,7 @@ const DataTable = (props: DataTableProps) => {
                       <TableCell key={`${col._key}-${row[props.options.idRow]}`}>
                         {
                           col._layoutBuilder({
-                            key: col._key, 
+                            key: col._key,
                             item: row
                           })
                         }

@@ -1,8 +1,8 @@
 import zIndexConfig from '../../core/configs/zIndexConfig.ts';
+import * as React from 'react';
 import { useState } from 'react';
 import { Box } from '@mui/material';
 import ClickHandler from './ClickHandler.tsx';
-import * as React from 'react';
 import EditIcon from '@mui/icons-material/Edit';
 import CheckIcon from '@mui/icons-material/Check';
 import CloseIcon from '@mui/icons-material/Close';
@@ -15,7 +15,7 @@ type ItemCardProps = {
   bgImage?: string;
   saveChanges: () => void;
   cancelChanges: () => void;
-  children: (isEditing: boolean) => React.JSX.Element|undefined;
+  children: (isEditing: boolean) => React.JSX.Element | undefined;
 }
 
 const ItemCard = (props: ItemCardProps) => {
@@ -23,8 +23,9 @@ const ItemCard = (props: ItemCardProps) => {
 
   const enableEditModeHandler = () => {
     setIsEditing(true);
-    setTimeout(() => document.getElementById('focus-on-update')?.focus(), 200);
-  }
+    setTimeout(() => document.getElementById('focus-on-update')
+      ?.focus(), 200);
+  };
 
   const disableEditModeHandler = () =>
     setIsEditing(false);
@@ -32,12 +33,12 @@ const ItemCard = (props: ItemCardProps) => {
   const saveChangesHandler = () => {
     disableEditModeHandler();
     props.saveChanges();
-  }
+  };
 
   const cancelChangesHandler = () => {
     disableEditModeHandler();
     props.cancelChanges();
-  }
+  };
 
   return (
     <>
@@ -50,7 +51,7 @@ const ItemCard = (props: ItemCardProps) => {
           aspectRatio: sizeConfig.itemCard.aspectRatio,
           backgroundImage: props.bgImage ? `url(${props.bgImage})` : undefined,
           border: props.isCreateMode ? `5px solid ${colorConfig.app.selectedBackgroundColor}` : undefined,
-          '& .hidden-child' : {
+          '& .hidden-child': {
             visibility: 'hidden'
           },
           '&:hover .hidden-child': {
@@ -60,7 +61,7 @@ const ItemCard = (props: ItemCardProps) => {
         {
           props.isCreateMode && !props.bgImage && (
             <ControlPointIcon
-              className={"absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2"}
+              className={'absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2'}
               sx={{
                 color: colorConfig.app.selectedBackgroundColor,
                 fontSize: 55
@@ -77,16 +78,16 @@ const ItemCard = (props: ItemCardProps) => {
             <Box className="absolute right-3 bottom-2 flex flex-row gap-1">
               <CloseIcon
                 className={'clickable svg-shadow'}
-                onClick={cancelChangesHandler} />
+                onClick={cancelChangesHandler}/>
 
               <CheckIcon
                 className={'clickable svg-shadow'}
-                onClick={saveChangesHandler} />
+                onClick={saveChangesHandler}/>
             </Box>
           ) : !props.isCreateMode && (
             <EditIcon
               className="hidden-child absolute right-3 bottom-2 svg-shadow"
-              fontSize="small" />
+              fontSize="small"/>
           )
         }
       </Box>
@@ -100,6 +101,6 @@ const ItemCard = (props: ItemCardProps) => {
       }
     </>
   );
-}
+};
 
 export default ItemCard;

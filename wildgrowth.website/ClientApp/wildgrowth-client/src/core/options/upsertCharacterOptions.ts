@@ -3,16 +3,16 @@ import UpsertCharacterOptionsModel from '../models/roster/UpsertCharacterOptions
 const createCharacterOptions: UpsertCharacterOptionsModel = {
   isClassEditable: true,
   isNameEditable: true,
-  isiLvlEditable: true,
+  isiLvlEditable: true
 };
 
 const updateCharacterOptions: UpsertCharacterOptionsModel = {
   isClassEditable: false,
   isNameEditable: false,
-  isiLvlEditable: true,
+  isiLvlEditable: true
 };
 
 export const upsertCharacterOptions = {
   createCharacterOptions,
-  updateCharacterOptions,
+  updateCharacterOptions
 };

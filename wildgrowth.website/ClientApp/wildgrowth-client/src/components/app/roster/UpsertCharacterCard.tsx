@@ -1,17 +1,15 @@
-import { Box, createSvgIcon, SvgIconTypeMap } from '@mui/material';
+import { Box } from '@mui/material';
 import EditableTypography from '../../shared/EditableTypography.tsx';
 import EditableSelect from '../../shared/EditableSelect.tsx';
 import * as React from 'react';
-import ItemCard from '../../shared/ItemCard.tsx';
 import { useEffect, useState } from 'react';
+import ItemCard from '../../shared/ItemCard.tsx';
 import CharacterDetailsModel, {
   initialCharacterDetailsModel
 } from '../../../core/models/roster/CharacterDetailsModel.ts';
 import { nameof } from 'ts-simple-nameof';
 import { upsertCharacterOptions } from '../../../core/options/upsertCharacterOptions.ts';
 import UpsertCharacterOptionsModel from '../../../core/models/roster/UpsertCharacterOptionsModel.ts';
-import { svgUtil } from '../../../core/utils/svgUtil.ts';
-import { OverridableComponent } from '@mui/material/OverridableComponent';
 import { configStateSelector } from '../../../core/stores/selectors/configStateSelector.ts';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../core/stores/store.ts';
@@ -24,7 +22,10 @@ type UpsertCharacterCardProps = {
 const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
   const { classes } = useSelector((state: RootState) => state.configState);
 
-  const [optionsDetail, setOptionsDetail] = useState<{isUpdate: boolean, options: UpsertCharacterOptionsModel}|undefined>(undefined);
+  const [optionsDetail, setOptionsDetail] = useState<{
+    isUpdate: boolean,
+    options: UpsertCharacterOptionsModel
+  } | undefined>(undefined);
   const [characterDetails, setCharacterDetails] = useState<CharacterDetailsModel>(props.characterDetails ?? initialCharacterDetailsModel);
 
   useEffect(() => {
@@ -49,11 +50,11 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
 
   const saveChangesHandler = () => {
     console.log(characterDetails);
-  }
+  };
 
   const cancelChangesHandler = () => {
     setCharacterDetails(props.characterDetails ?? initialCharacterDetailsModel);
-  }
+  };
 
   return optionsDetail && (
     <ItemCard
@@ -62,14 +63,14 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
       saveChanges={saveChangesHandler}
       cancelChanges={cancelChangesHandler}>
       {(isEditing: boolean) => optionsDetail && (
-        <Box className={"flex flex-col justify-end h-full"}>
+        <Box className={'flex flex-col justify-end h-full'}>
           {
             characterDetails.icon && (
               <Box
                 sx={{
-                  paddingTop: !isEditing ? "0.375rem" : 0
+                  paddingTop: !isEditing ? '0.375rem' : 0
                 }}
-                className={"flex-1 pl-1.5"}>
+                className={'flex-1 pl-1.5'}>
                 <CustomSvgIcon
                   url={characterDetails.icon}
                   color="primary"/>
@@ -97,7 +98,7 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
             variant="h1"
           />
 
-          <Box className={"w-3/5"}>
+          <Box className={'w-3/5'}>
             <EditableTypography
               isEditing={optionsDetail.options.isiLvlEditable && isEditing}
               value={characterDetails.iLvl}

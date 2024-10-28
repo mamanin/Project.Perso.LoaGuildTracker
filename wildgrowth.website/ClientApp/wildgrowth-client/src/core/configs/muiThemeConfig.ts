@@ -109,7 +109,7 @@ const muiThemeConfig = createTheme({
           },
 
           '&:has(.MuiInputBase-input-h5)': {
-            fontSize: '0.8rem',
+            fontSize: '0.8rem'
           },
           '& .MuiInputBase-input-h5': {
             fontFamily: 'RobotoBold',
@@ -135,12 +135,12 @@ const muiThemeConfig = createTheme({
           },
 
           '& .MuiOutlinedInput-notchedOutline': {
-            border: 'none',
+            border: 'none'
           },
 
           // Select component
           '& > .MuiSelect-select': {
-            paddingRight: '26px !important',
+            paddingRight: '26px !important'
           },
           '& > .MuiSelect-icon': {
             top: '50%',

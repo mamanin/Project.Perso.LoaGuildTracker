@@ -14,13 +14,13 @@ export const rosterStateSlice = createSlice({
   initialState,
   reducers: {
     setRosterCharacters: (state, action: PayloadAction<RosterCharacterModel[]>) => {
-      state.rosterCharacters = action.payload
+      state.rosterCharacters = action.payload;
     }
   }
 });
 
 export const {
-  setRosterCharacters,
+  setRosterCharacters
 } = rosterStateSlice.actions;
 
 export default rosterStateSlice.reducer;

@@ -9,7 +9,9 @@ type CustomSvgIconProps = {
 }
 
 const CustomSvgIcon = (props: CustomSvgIconProps) => {
-  const [ClassIcon, setClassIcon] = useState<OverridableComponent<SvgIconTypeMap> & {muiName: string}|undefined>(undefined);
+  const [ClassIcon, setClassIcon] = useState<OverridableComponent<SvgIconTypeMap> & {
+    muiName: string
+  } | undefined>(undefined);
 
   useEffect(() => {
     svgUtil.getSvgFromUrl(props.url)
@@ -17,11 +19,11 @@ const CustomSvgIcon = (props: CustomSvgIconProps) => {
   }, [props]);
 
   return ClassIcon ? (
-      <ClassIcon
-        color={props.color}/>
-    ) : (
-      <></>
-    );
-}
+    <ClassIcon
+      color={props.color}/>
+  ) : (
+    <></>
+  );
+};
 
 export default CustomSvgIcon;

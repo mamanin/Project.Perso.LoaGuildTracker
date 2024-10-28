@@ -9,7 +9,7 @@ const getRosterCharactersDetails = createSelector(
     (state: RootState) => state.configState.classes,
     (state: RootState) => state.rosterState.rosterCharacters
   ],
-  (classes, rosterCharacters) : CharacterDetailsModel[] =>
+  (classes, rosterCharacters): CharacterDetailsModel[] =>
     rosterCharacters.map(c => ({
       id: c.id,
       class: c.class,
@@ -25,7 +25,7 @@ const getCharacterTrackerDetails = createSelector(
     (state: RootState) => state.configState.classes,
     (state: RootState) => state.rosterState.rosterCharacters
   ],
-  (classes, rosterCharacters) : CharacterTrackerModel[] =>
+  (classes, rosterCharacters): CharacterTrackerModel[] =>
     rosterCharacters.map(c => ({
       id: c.id,
       name: c.name,
@@ -38,4 +38,4 @@ const getCharacterTrackerDetails = createSelector(
 export const rosterStateSelector = {
   getRosterCharactersDetails,
   getCharacterTrackerDetails
-}
+};

@@ -19,9 +19,9 @@ const RosterPage = () => {
   }, []);
 
   const renderItemsPerRow = () => {
-    const containerWidth = document.getElementById("roster-container").clientWidth;
-    setItemsPerRow(Math.floor(containerWidth/(sizeConfig.itemCard.minWidth)));
-  }
+    const containerWidth = document.getElementById('roster-container').clientWidth;
+    setItemsPerRow(Math.floor(containerWidth / (sizeConfig.itemCard.minWidth)));
+  };
 
   return (
     <Box className={'h-full overflow-auto'}>
@@ -29,7 +29,7 @@ const RosterPage = () => {
         id={'roster-container'}
         className={'w-full h-fit p-3 flex flex-row flex-wrap gap-2'}
         sx={{
-          "& > .item-card": {
+          '& > .item-card': {
             width: `calc((100%/${itemsPerRow}) - 0.5rem)`
           }
         }}>

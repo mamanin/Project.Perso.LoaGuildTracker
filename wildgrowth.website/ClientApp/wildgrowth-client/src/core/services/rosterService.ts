@@ -82,9 +82,9 @@ const getRosterCharacters = () => {
       ]
     }
   ]`) as RosterCharacterModel[];
-}
+};
 
 
 export const rosterService = {
   getRosterCharacters
-}
+};
