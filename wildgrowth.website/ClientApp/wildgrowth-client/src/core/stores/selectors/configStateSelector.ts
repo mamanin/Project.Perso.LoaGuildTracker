@@ -1,6 +1,11 @@
 import SelectOptions from '../../models/common/SelectOptions.ts';
 import ClassModel from '../../models/config/ClassModel.ts';
 import { createSelector } from '@reduxjs/toolkit';
+import { RootState } from '../store.ts';
+import TableColumnModel from '../../models/common/TableColumnModel.ts';
+import CharacterTrackerModel from '../../models/tracker/CharacterTrackerModel.ts';
+import { trackerPieSelectorBuilder } from '../../builders/trackerPieSelectorBuilder.ts';
+import BossModel from '../../models/config/BossModel.ts';
 
 const getClassDetails = createSelector(
   [(state: { classes: ClassModel[], className: string }) => state],
@@ -30,9 +35,20 @@ const getClassesOptions = createSelector(
         a.label.localeCompare(b.label))
 );
 
+const getTrackerBossesColumns = createSelector(
+  [(state: RootState) => state.configState.bosses],
+  (bosses): TableColumnModel<CharacterTrackerModel>[] =>
+    bosses
+      .map((boss: BossModel) =>
+        new TableColumnModel(boss.type, boss.name, trackerPieSelectorBuilder.build, { order: boss.order }))
+      .sort((a, b) =>
+        a._order - b._order)
+);
+
 export const configStateSelector = {
   getClassDetails,
   getClassImage,
   getClassIcon,
-  getClassesOptions
+  getClassesOptions,
+  getTrackerBossesColumns
 };

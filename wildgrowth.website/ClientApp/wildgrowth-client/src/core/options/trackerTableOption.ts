@@ -1,28 +1,26 @@
 import TableColumnModel from '../models/common/TableColumnModel.ts';
 import TableOptionModel from '../models/common/TableOptionModel.ts';
-import { trackerPieSelectorBuilder } from '../builders/trackerPieSelectorBuilder.ts';
 import { IconBuilderItem, svgIconBuilder } from '../builders/svgIconBuilder.ts';
 import CharacterTrackerModel from '../models/tracker/CharacterTrackerModel.ts';
 import { labelBuilder, LabelBuilderItem } from '../builders/labelBuilder.ts';
 
-const cols = [
-  new TableColumnModel<CharacterTrackerModel>(
+const cols : TableColumnModel<CharacterTrackerModel>[] = [
+  new TableColumnModel(
     'name', '', (ct) => labelBuilder.build(ct as LabelBuilderItem), { isFixed: true }),
-  new TableColumnModel<CharacterTrackerModel>(
+  new TableColumnModel(
     'classIcon', '', (ct) => svgIconBuilder.build(ct as IconBuilderItem), { isFixed: true }),
-  new TableColumnModel<CharacterTrackerModel>(
-    'iLvl', '', (ct) => labelBuilder.build(ct as LabelBuilderItem), { isFixed: true }),
-  new TableColumnModel<CharacterTrackerModel>('ValtanBoss', 'Valtan', trackerPieSelectorBuilder.build),
-  new TableColumnModel<CharacterTrackerModel>('VykasBoss', 'Vykas', trackerPieSelectorBuilder.build),
-  new TableColumnModel<CharacterTrackerModel>('KakulBoss', 'Kakul', trackerPieSelectorBuilder.build),
-  new TableColumnModel<CharacterTrackerModel>('BrelshazaBoss', 'Brelshaza', trackerPieSelectorBuilder.build),
-  new TableColumnModel<CharacterTrackerModel>('KayangelBoss', 'Kayangel', trackerPieSelectorBuilder.build),
-  new TableColumnModel<CharacterTrackerModel>('AkkanBoss', 'Akkan', trackerPieSelectorBuilder.build)
+  new TableColumnModel(
+    'iLvl', '', (ct) => labelBuilder.build(ct as LabelBuilderItem), { isFixed: true })
 ];
 
-const adminManagerTableOptions = new TableOptionModel(
-  'id',
-  cols
-);
+const trackerTableOption = (bossesColumns: TableColumnModel<CharacterTrackerModel>[]) =>
+  new TableOptionModel(
+    'id',
+    [
+      ...cols,
+      ...bossesColumns
+    ]
+  );
 
-export default adminManagerTableOptions;
+
+export default trackerTableOption;

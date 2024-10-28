@@ -7,6 +7,7 @@ class TableColumnModel<T> {
   readonly _layoutBuilder: (cell: TableCellModel<T>) => FunctionComponentElement<any>;
   readonly _isDisplay: boolean;
   readonly _isFixed: boolean;
+  readonly _order?: number;
 
   constructor(
     key: string,
@@ -14,13 +15,15 @@ class TableColumnModel<T> {
     layoutBuilder: (cell: TableCellModel<T>) => FunctionComponentElement<any>,
     options?: {
       isFixed?: boolean,
-      isDisplay?: boolean
+      isDisplay?: boolean,
+      order?: number
     }) {
     this._key = key;
     this._label = label;
     this._layoutBuilder = layoutBuilder;
     this._isFixed = options?.isFixed ?? false;
     this._isDisplay = options?.isDisplay ?? true;
+    this._order = options?.order;
   }
 }
 

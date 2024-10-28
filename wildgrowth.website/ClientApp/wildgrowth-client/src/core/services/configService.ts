@@ -482,6 +482,7 @@ const getBosses = () => {
       "Name": "Valtan",
       "Type": "ValtanBoss",
       "ImageUrl": "",
+      "Order": 0,
       "Gates": {
         "Solo": [
           {
@@ -525,6 +526,7 @@ const getBosses = () => {
       "Name": "Vykas",
       "Type": "VykasBoss",
       "ImageUrl": "",
+      "Order": 1,
       "Gates": {
         "Solo": [
           {
@@ -568,6 +570,7 @@ const getBosses = () => {
       "Name": "Kakul",
       "Type": "KakulBoss",
       "ImageUrl": "",
+      "Order": 2,
       "Gates": {
         "Solo": [
           {
@@ -609,6 +612,7 @@ const getBosses = () => {
       "Name": "Brelshaza",
       "Type": "BrelshazaBoss",
       "ImageUrl": "",
+      "Order": 3,
       "Gates": {
         "Solo": [
           {
@@ -682,6 +686,7 @@ const getBosses = () => {
       "Name": "Kayangel",
       "Type": "Boss",
       "ImageUrl": "",
+      "Order": 4,
       "Gates": {
         "Solo": [
           {
@@ -740,6 +745,7 @@ const getBosses = () => {
       "Name": "Akkan",
       "Type": "AkkanBoss",
       "ImageUrl": "",
+      "Order": 5,
       "Gates": {
         "Solo": [
           {
@@ -798,6 +804,7 @@ const getBosses = () => {
       "Name": "Ivory Tower",
       "Type": "IvoryTowerBoss",
       "ImageUrl": "",
+      "Order": 6,
       "Gates": {
         "Solo": [
           {
@@ -856,6 +863,7 @@ const getBosses = () => {
       "Name": "Thaemine",
       "Type": "ThaemineBoss",
       "ImageUrl": "",
+      "Order": 7,
       "Gates": {
         "NM": [
           {

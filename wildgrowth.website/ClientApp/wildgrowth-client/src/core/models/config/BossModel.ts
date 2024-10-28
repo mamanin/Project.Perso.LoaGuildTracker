@@ -2,6 +2,7 @@ type BossModel = {
   name: string;
   type: string;
   imageUrl: string;
+  order: number;
   gates: {
     [key: string]: {
       number: number;
