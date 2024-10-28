@@ -26,7 +26,7 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
   const pieBtnRef = useRef<HTMLDivElement | null>(null);
   const [pieBtnCenterPoint, setPieBtnCenterPoint] = useState<CSSProperties | undefined>(undefined);
   const [pieStep, setPieStep] = useState<TrackerPieSelectorStepsEnum>(TrackerPieSelectorStepsEnum.ADVANCEMENT);
-  const [trackerItemSetup, setTrackerItemSetup] = useState<TrackerItemModel>({ ...props.trackerItem });
+  const [trackerItemSetup, setTrackerItemSetup] = useState<TrackerItemModel>(props.trackerItem);
   const [pieOption, setPieOption] = useState<PieOptionModel[]>(advancementOptions);
   const [advancementOption, setAdvancementOption] = useState<AdvancementOptionModel | undefined>(undefined);
 
@@ -66,7 +66,7 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
     }
   }, [trackerItemSetup]);
 
-  const handleRaidTrackerChange = (currentStep: TrackerPieSelectorStepsEnum, value) => {
+  const handleTrackerChange = (currentStep: TrackerPieSelectorStepsEnum, value) => {
     setPieStep((prevState) => {
       if (currentStep === TrackerPieSelectorStepsEnum.ADVANCEMENT
         && (advancementOptions.find((item) => item.value === value)!.withoutModeOption ?? false)) {
@@ -159,7 +159,7 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
               transform: `translate(-50%, -50%) rotate(${(index) * (360 / pieOption.length)}deg)`
             }}>
             <Box
-              onClick={() => handleRaidTrackerChange(pieStep, item.value)}
+              onClick={() => handleTrackerChange(pieStep, item.value)}
               className="absolute pointer-events-auto w-[100%] h-[100%]"
               sx={{
                 borderRadius: '100%',

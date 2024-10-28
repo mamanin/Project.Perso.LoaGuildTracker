@@ -1,14 +1,11 @@
+import TrackerItemModel from '../tracker/TrackerItemModel.ts';
+
 type RosterCharacterModel = {
   id: string;
   class: string;
   name: string;
   iLvl: string;
-  raidTracker: {
-    type: string;
-    advancement?: number;
-    mode?: string;
-    gate?: number;
-  }[];
+  tracker: TrackerItemModel[];
 }
 
 export default RosterCharacterModel;

@@ -2,6 +2,8 @@ import { useState } from 'react';
 import TrackerItemModel from '../../../core/models/tracker/TrackerItemModel.ts';
 import AdvancementEnum from '../../../core/models/tracker/AdvancementEnum.ts';
 import TrackerPieSelector from './TrackerPieSelector.tsx';
+import TableCellModel from '../../../core/models/common/TableCellModel.ts';
+import CharacterTrackerModel from '../../../core/models/tracker/CharacterTrackerModel.ts';
 
 // TODO : API call && create a model && save in store && add prop for filter
 const testBoss = JSON.parse(`{
@@ -49,13 +51,16 @@ const testBoss = JSON.parse(`{
 }`);
 
 type TrackerPieSelectorManagerProps = {
-  trackerItem?: TrackerItemModel
+  cell: TableCellModel<CharacterTrackerModel>;
 };
 
 const TrackerPieSelectorManager = (props: TrackerPieSelectorManagerProps) => {
-  const [trackerItem, setTrackerItem] = useState<TrackerItemModel>(props.trackerItem ?? {
-    advancement: AdvancementEnum.NO
-  });
+  const [trackerItem, setTrackerItem] = useState<TrackerItemModel>(
+    props.cell.item.tracker.find(x => x.type == props.cell.key)
+    ?? {
+      type: props.cell.key,
+      advancement: AdvancementEnum.NO
+    });
 
   return (
     <TrackerPieSelector

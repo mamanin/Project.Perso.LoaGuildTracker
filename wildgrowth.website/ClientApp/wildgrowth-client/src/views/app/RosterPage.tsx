@@ -7,7 +7,7 @@ import { RootState } from '../../core/stores/store.ts';
 import { rosterStateSelector } from '../../core/stores/selectors/rosterStateSelector.ts';
 
 const RosterPage = () => {
-  const rosterCharactersDetails = useSelector((state: RootState) => rosterStateSelector.getRosterCharacters(state));
+  const rosterCharactersDetails = useSelector((state: RootState) => rosterStateSelector.getRosterCharactersDetails(state));
 
   const [itemsPerRow, setItemsPerRow] = useState<number>(5);
 

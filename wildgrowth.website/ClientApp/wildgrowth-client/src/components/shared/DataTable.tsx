@@ -10,6 +10,9 @@ type DataTableProps = {
 }
 
 const DataTable = (props: DataTableProps) => {
+
+  console.log(props.data);
+
   return props.data.length && (
     <TableContainer
       className="w-full h-fit"
@@ -19,17 +22,6 @@ const DataTable = (props: DataTableProps) => {
       <Table stickyHeader>
         <TableHead>
           <TableRow>
-            <TableCell
-              key="options-header"
-              className={'sticky left-0 bg-white'}
-              sx={{
-                zIndex: 1,
-                width: '200px',
-                minWidth: '200px',
-                backgroundColor: colorConfig.app.hoverBackgroundColor
-              }}>
-            </TableCell>
-
             {
               props.options.columns.map((col) => (
                 col._isDisplay && (
@@ -51,15 +43,15 @@ const DataTable = (props: DataTableProps) => {
         <TableBody>
           {
             props.data.map((row) => (
-              <TableRow key={row}>
-                {/*<TableRow key={row[props.options.idRow]}>*/}
+              <TableRow key={row[props.options.idRow]}>
                 {
                   props.options.columns.map((col) => (
                     col._isDisplay && (
                       <TableCell key={`${col._key}-${row[props.options.idRow]}`}>
                         {
-                          props.options.columns[0]._layoutBuilder({
-                            advancement: AdvancementEnum.NO
+                          col._layoutBuilder({
+                            key: col._key, 
+                            item: row
                           })
                         }
                       </TableCell>

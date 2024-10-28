@@ -1,15 +1,16 @@
 import { FunctionComponentElement } from 'react';
+import TableCellModel from './TableCellModel.ts';
 
 class TableColumnModel<T> {
   readonly _key: string;
   readonly _label: string;
-  readonly _layoutBuilder: (o: T) => FunctionComponentElement<unknown>;
+  readonly _layoutBuilder: (cell: TableCellModel<T>) => FunctionComponentElement<any>;
   readonly _isDisplay: boolean;
 
   constructor(
     key: string,
     label: string,
-    layoutBuilder: (o: T) => FunctionComponentElement<unknown>,
+    layoutBuilder: (cell: TableCellModel<T>) => FunctionComponentElement<any>,
     isDisplay: boolean = true) {
     this._key = key;
     this._label = label;

@@ -1,10 +1,11 @@
-import TrackerItemModel from '../models/tracker/TrackerItemModel.ts';
 import { createElement } from 'react';
 import TrackerPieSelectorManager from '../../components/app/tracker/TrackerPieSelectorManager.tsx';
+import TableCellModel from '../models/common/TableCellModel.ts';
+import CharacterTrackerModel from '../models/tracker/CharacterTrackerModel.ts';
 
-const build = (trackerItem: TrackerItemModel) =>
+const build = (cell: TableCellModel<CharacterTrackerModel>) =>
   createElement(TrackerPieSelectorManager, {
-    trackerItem: trackerItem
+    cell: cell
   });
 
 export const trackerPieSelectorBuilder = {

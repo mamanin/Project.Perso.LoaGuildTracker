@@ -1,19 +1,20 @@
 import TableColumnModel from '../models/common/TableColumnModel.ts';
 import TableOptionModel from '../models/common/TableOptionModel.ts';
 import { trackerPieSelectorBuilder } from '../builders/trackerPieSelectorBuilder.ts';
-import TrackerItemModel from '../models/tracker/TrackerItemModel.ts';
+import CharacterTrackerModel from '../models/tracker/CharacterTrackerModel.ts';
 
 const cols = [
-  new TableColumnModel<TrackerItemModel>('ValtanBoss', 'Valtan', trackerPieSelectorBuilder.build),
-  new TableColumnModel<TrackerItemModel>('VykasBoss', 'Vykas', trackerPieSelectorBuilder.build),
-  new TableColumnModel<TrackerItemModel>('KakulBoss', 'Kakul', trackerPieSelectorBuilder.build),
-  new TableColumnModel<TrackerItemModel>('BrelshazaBoss', 'Brelshaza', trackerPieSelectorBuilder.build),
-  new TableColumnModel<TrackerItemModel>('KayangelBoss', 'Kayangel', trackerPieSelectorBuilder.build),
-  new TableColumnModel<TrackerItemModel>('AkkanBoss', 'Akkan', trackerPieSelectorBuilder.build)
+  new TableColumnModel<CharacterTrackerModel>('RosterCharacter', '', trackerPieSelectorBuilder.build),
+  new TableColumnModel<CharacterTrackerModel>('ValtanBoss', 'Valtan', trackerPieSelectorBuilder.build),
+  new TableColumnModel<CharacterTrackerModel>('VykasBoss', 'Vykas', trackerPieSelectorBuilder.build),
+  new TableColumnModel<CharacterTrackerModel>('KakulBoss', 'Kakul', trackerPieSelectorBuilder.build),
+  new TableColumnModel<CharacterTrackerModel>('BrelshazaBoss', 'Brelshaza', trackerPieSelectorBuilder.build),
+  new TableColumnModel<CharacterTrackerModel>('KayangelBoss', 'Kayangel', trackerPieSelectorBuilder.build),
+  new TableColumnModel<CharacterTrackerModel>('AkkanBoss', 'Akkan', trackerPieSelectorBuilder.build)
 ];
 
 const adminManagerTableOptions = new TableOptionModel(
-  'characterId',
+  'id',
   cols
 );
 
