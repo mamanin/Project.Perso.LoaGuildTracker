@@ -15,8 +15,8 @@ const getRosterCharactersDetails = createSelector(
       class: c.class,
       name: c.name,
       iLvl: c.iLvl,
-      image: configStateSelector.getClassImage({ classes: classes, className: c.class }),
-      icon: configStateSelector.getClassIcon({ classes: classes, className: c.class })
+      image: configStateSelector.getClassImage({ classes: classes, classType: c.class }),
+      icon: configStateSelector.getClassIcon({ classes: classes, classType: c.class })
     }))
 );
 
@@ -30,7 +30,7 @@ const getCharacterTrackerDetails = createSelector(
       id: c.id,
       name: c.name,
       iLvl: c.iLvl,
-      classIcon: configStateSelector.getClassIcon({ classes: classes, className: c.class }),
+      classIcon: configStateSelector.getClassIcon({ classes: classes, classType: c.class }),
       tracker: c.tracker
     }))
 );

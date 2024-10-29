@@ -9,18 +9,18 @@ import BossModel from '../../models/config/BossModel.ts';
 import tableConfig from '../../configs/tableConfig.ts';
 
 const getClassDetails = createSelector(
-  [(state: { classes: ClassModel[], className: string }) => state],
-  ({ classes, className }): ClassModel | undefined =>
+  [(state: { classes: ClassModel[], classType: string }) => state],
+  ({ classes, classType }): ClassModel | undefined =>
     classes
-      .find(c => c.type === className));
+      .find(c => c.type === classType));
 
 const getClassImage = createSelector(
-  [(state: { classes: ClassModel[], className: string }) => getClassDetails(state)],
+  [(state: { classes: ClassModel[], classType: string }) => getClassDetails(state)],
   (item): string =>
     item?.imageUrl ?? '');
 
 const getClassIcon = createSelector(
-  [(state: { classes: ClassModel[], className: string }) => getClassDetails(state)],
+  [(state: { classes: ClassModel[], classType: string }) => getClassDetails(state)],
   (item): string =>
     item?.iconUrl ?? '');
 
@@ -35,6 +35,12 @@ const getClassesOptions = createSelector(
       .sort((a, b) =>
         a.label.localeCompare(b.label))
 );
+
+const getBossDetails = createSelector(
+  [(state: { bosses: BossModel[], bossType: string }) => state],
+  ({ bosses, bossType }): BossModel | undefined =>
+    bosses
+      .find(c => c.type === bossType));
 
 const getTrackerBossesColumns = createSelector(
   [(state: RootState) => state.configState.bosses],
@@ -58,5 +64,6 @@ export const configStateSelector = {
   getClassImage,
   getClassIcon,
   getClassesOptions,
+  getBossDetails,
   getTrackerBossesColumns
 };

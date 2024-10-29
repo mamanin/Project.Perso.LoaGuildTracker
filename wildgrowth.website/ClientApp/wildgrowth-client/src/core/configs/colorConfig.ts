@@ -19,6 +19,13 @@ const colorConfig = {
     done: '#80ff89',
     todo: '#d380ff',
     jailed: '#ff8e80',
+    label: {
+      default: '#ffffff',
+      prog: '#80d0ff',
+      done: '#80ff89',
+      todo: '#d380ff',
+      jailed: '#ff8e80',
+    }
   }
 };
 

@@ -12,9 +12,10 @@ import zIndexConfig from '../../../core/configs/zIndexConfig.ts';
 import PieOptionModel from '../../../core/models/tracker/PieOptonModel.ts';
 import { useDispatch } from 'react-redux';
 import { setOpenSelector } from '../../../core/stores/features/trackerStateSlice.ts';
+import BossModel from '../../../core/models/config/BossModel.ts';
 
 type TrackerPieSelectorProps = {
-  raidDetails: any; // TODO : create a model
+  raidDetails: BossModel;
   trackerItem: TrackerItemModel;
   saveChanges: (value: TrackerItemModel) => void;
 };
@@ -29,14 +30,6 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
   const [trackerItemSetup, setTrackerItemSetup] = useState<TrackerItemModel>(props.trackerItem);
   const [pieOption, setPieOption] = useState<PieOptionModel[]>(advancementOptions);
   const [advancementOption, setAdvancementOption] = useState<AdvancementOptionModel | undefined>(undefined);
-
-  const modes = Object.keys(props.raidDetails.Gates)
-    .map((mode) => {
-      return {
-        label: mode,
-        value: mode
-      };
-    });
 
   useEffect(() => {
     if (pieBtnRef.current) {
@@ -88,12 +81,17 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
   };
 
   const goToModes = () =>
-    setPieOption(modes);
+    setPieOption(
+      Object.keys(props.raidDetails.gates).map((mode) =>  ({
+        label: mode,
+        value: mode,
+        labelColor: advancementOption?.labelColor ? advancementOption?.labelColor : advancementOption?.color
+      })));
 
   const goToGates = (value) =>
-    setPieOption(props.raidDetails.Gates[value].map((item) => ({
-      label: `G${item.Number}`,
-      value: item.Number
+    setPieOption(props.raidDetails.gates[value].map((item) => ({
+      label: `G${item.number}`,
+      value: item.number
     })));
 
   const saveChanges = () => {
@@ -131,9 +129,10 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
     <>
       <Box
         ref={pieBtnRef}
-        className={'relative whitespace-nowrap px-2 py-[0.031rem] rounded-xl min-w-[4.5rem] flex justify-center ' + (!editMode ? 'clickable' : 'max-w-[5rem]')}
+        className={'relative whitespace-nowrap px-2 py-[0.031rem] rounded-xl w-full min-w-[5rem] flex justify-center ' + (!editMode ? 'clickable' : 'max-w-[5rem]')}
         onClick={() => !editMode ? initEditModeHandler() : undefined}
         sx={{
+          outline: editMode ? `2px solid ${colorConfig.colors.white}` : 'none',
           zIndex: editMode ? zIndexConfig.pieSelector.button.zIndex : 1,
           backgroundColor: advancementOption.color
         }}>
@@ -180,6 +179,7 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
               <Typography
                 variant="subtitle2"
                 sx={{
+                  color: item.labelColor ?? colorConfig.colors.white,
                   transform: `rotate(-${(360 / pieOption.length) - ((360 / pieOption.length) / 2) + (index * (360 / pieOption.length))}deg)`
                 }}>
                 {item.label}

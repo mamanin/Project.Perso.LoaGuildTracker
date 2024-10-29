@@ -43,8 +43,8 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
       [name]: value,
       ...(name == nameof<CharacterDetailsModel>(x => x.class)
         && {
-          image: configStateSelector.getClassImage({ classes: classes, className: value }),
-          icon: configStateSelector.getClassIcon({ classes: classes, className: value })
+          image: configStateSelector.getClassImage({ classes: classes, classType: value }),
+          icon: configStateSelector.getClassIcon({ classes: classes, classType: value })
         })
     }));
 

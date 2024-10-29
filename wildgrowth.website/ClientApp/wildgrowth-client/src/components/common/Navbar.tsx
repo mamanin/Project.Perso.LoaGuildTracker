@@ -5,6 +5,7 @@ import { Logout, Menu } from '@mui/icons-material';
 import { useDispatch } from 'react-redux';
 import { setIsSidebarCollapsed } from '../../core/stores/features/appStateSlice.ts';
 import { useMsal } from '@azure/msal-react';
+import assets from '../../core/assets';
 
 const Navbar = () => {
   const { instance } = useMsal();
@@ -37,12 +38,12 @@ const Navbar = () => {
           sx={{ color: colorConfig.colors.white }}/>
       </Box>
 
-      {/*<img*/}
-      {/*  src={assets.app.loa_icon}*/}
-      {/*  className={'object-contain'}*/}
-      {/*  alt={'loa_icon'}*/}
-      {/*  style={{ height: `calc(${sizeConfig.navbar.height} - 25px)` }}*/}
-      {/*/>*/}
+      <img
+        src={assets.app.loa_icon}
+        classType={'object-contain'}
+        alt={'loa_icon'}
+        style={{ height: `calc(${sizeConfig.navbar.height} - 25px)` }}
+      />
 
       <Box className={'flex-1'}/>
 
