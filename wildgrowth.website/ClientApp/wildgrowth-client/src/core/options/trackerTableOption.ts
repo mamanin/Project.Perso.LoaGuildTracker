@@ -11,16 +11,22 @@ const cols : TableColumnModel<CharacterTrackerModel>[] = [
     '',
     (ct) => labelBuilder.build(tableConfig.cell.label.builder, ct as LabelBuilderItem),
     {
-      ...tableConfig.cell.leftFixed
+      ...tableConfig.cell.leftFixed.style
     }),
   new TableColumnModel(
     'classIcon',
     '',
-    (ct) => svgIconBuilder.build(ct as IconBuilderItem)),
+    (ct) => svgIconBuilder.build(ct as IconBuilderItem),
+    {
+      ...tableConfig.cell.icon.style
+    }),
   new TableColumnModel(
     'iLvl',
     '',
-    (ct) => labelBuilder.build(tableConfig.cell.label.fit.builder, ct as LabelBuilderItem)),
+    (ct) => labelBuilder.build(tableConfig.cell.label.fit.builder, ct as LabelBuilderItem),
+    {
+      ...tableConfig.cell.label.fit.style
+    }),
 ];
 
 const trackerTableOption = (bossesColumns: TableColumnModel<CharacterTrackerModel>[]) =>

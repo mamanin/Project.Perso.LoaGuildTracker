@@ -9,32 +9,48 @@ const tableConfig = {
           display: "none"
         },
         ".MuiTableBody-root .MuiTableRow-root .MuiTableCell-root": {
-          borderTop: '1px solid ' + colorConfig.app.backgroundColorLight,
+          borderTop: `2px solid ${colorConfig.app.backgroundColorLight}`
         }
       }
     }
   },
   cell: {
     leftFixed: {
-      cells: {
-        position: 'sticky',
-        left: 0,
-        zIndex: 10,
-        backgroundColor: colorConfig.app.backgroundColor,
+      style: {
+        cells: {
+          position: 'sticky',
+          left: '-0.25px',
+          zIndex: 10,
+          backgroundColor: `${colorConfig.app.backgroundColor} !important`
+        }
       }
     },
     label: {
       builder: {
         variant: "subtitle2",
         style: {
-          width: '9rem !important'
+          width: '8rem !important'
         }
       } as LabelBuilderOptionsItem,
 
       fit: {
         builder: {
           variant: "subtitle2"
-        } as LabelBuilderOptionsItem
+        } as LabelBuilderOptionsItem,
+        style: {
+          cells: {
+            paddingLeft: '0.65rem',
+            paddingRight: '0.65rem'
+          }
+        }
+      }
+    },
+    icon: {
+      style: {
+        cells: {
+          paddingLeft: '0.65rem',
+          paddingRight: '0.65rem'
+        }
       }
     },
     tracker: {

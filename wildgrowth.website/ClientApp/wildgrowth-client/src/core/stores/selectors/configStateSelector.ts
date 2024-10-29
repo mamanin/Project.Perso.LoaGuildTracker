@@ -1,4 +1,4 @@
-import SelectOptions from '../../models/common/SelectOptions.ts';
+import SelectOptionsModel from '../../models/common/SelectOptionsModel.ts';
 import ClassModel from '../../models/config/ClassModel.ts';
 import { createSelector } from '@reduxjs/toolkit';
 import { RootState } from '../store.ts';
@@ -26,7 +26,7 @@ const getClassIcon = createSelector(
 
 const getClassesOptions = createSelector(
   [(state: { classes: ClassModel[] }) => state],
-  ({ classes }): SelectOptions<string>[] =>
+  ({ classes }): SelectOptionsModel<string>[] =>
     classes
       .map((c) => ({
         label: c.name,

@@ -2,12 +2,12 @@ import { Box, FormControl, MenuItem, Select, Typography } from '@mui/material';
 import * as React from 'react';
 import { useEffect, useState } from 'react';
 import { Variant } from '@mui/material/styles/createTypography';
-import SelectOptions from '../../core/models/common/SelectOptions.ts';
+import SelectOptionsModel from '../../core/models/common/SelectOptionsModel.ts';
 import zIndexConfig from '../../core/configs/zIndexConfig.ts';
 
 type EditableSelectProps<T> = {
   value: T;
-  options: SelectOptions<T>[];
+  options: SelectOptionsModel<T>[];
   setValueAction: (value: string) => void;
   isEditing?: boolean;
   placeholder?: string;

@@ -1,34 +1,35 @@
 import AdvancementOptionModel from '../models/tracker/AdvancementOptionModel.ts';
 import AdvancementEnum from '../models/tracker/AdvancementEnum.ts';
+import colorConfig from '../configs/colorConfig.ts';
 
 const advancementOptions: AdvancementOptionModel[] = [
   {
     label: 'Prog',
     value: AdvancementEnum.PROG,
-    color: '#bfe1f6'
+    color: colorConfig.tracker.prog
   },
   {
     label: 'To Do',
     value: AdvancementEnum.TO_DO,
-    color: '#e6cff2',
+    color: colorConfig.tracker.todo,
     withoutGateOption: true
   },
   {
     label: 'Done',
     value: AdvancementEnum.DONE,
-    color: '#a6f1ab',
+    color: colorConfig.tracker.done,
     withoutGateOption: true
   },
   {
     label: 'No',
     value: AdvancementEnum.NO,
-    color: '#ececec',
+    color: colorConfig.tracker.default,
     withoutModeOption: true
   },
   {
     label: 'Jailed',
     value: AdvancementEnum.JAILED,
-    color: '#ffcfc9'
+    color: colorConfig.tracker.jailed
   }
 ];
 

@@ -12,6 +12,13 @@ const colorConfig = {
   sidebar: {
     hoverBg: '#933979',
     activeBg: '#933909'
+  },
+  tracker: {
+    default: '#272727',
+    prog: '#80d0ff',
+    done: '#80ff89',
+    todo: '#d380ff',
+    jailed: '#ff8e80',
   }
 };
 
