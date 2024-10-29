@@ -1,16 +1,16 @@
 const sizeConfig = {
   navbar: {
-    height: '56px'
+    height: '3.5rem'
   },
   sidebar: {
     collapsed: {
-      width: '66px'
+      width: '4.125rem'
     },
-    width: '220px'
+    width: '13.75rem'
   },
   itemCard: {
     aspectRatio: '2/1',
-    minHeight: '135px',
+    minHeight: '8.438rem',
     minWidth: 270
   }
 };

@@ -20,12 +20,12 @@ const SidebarItem = ({ item }: SidebarItemProps) => {
         className={!isSidebarCollapsed ? '' : 'flex justify-center'}
         sx={{
           '&: hover': {
-            backgroundColor: colorConfig.app.hoverBackgroundColor
+            backgroundColor: colorConfig.app.backgroundColorLight
           },
-          backgroundColor: pageView === item.state ? colorConfig.app.selectedBackgroundColor : 'unset',
-          paddingY: '8px',
-          paddingX: !isSidebarCollapsed ? '16px' : '',
-          borderRadius: '10px'
+          backgroundColor: pageView === item.state ? colorConfig.app.backgroundColorLighter : 'unset',
+          paddingY: '0.5rem',
+          paddingX: !isSidebarCollapsed ? '1rem' : '',
+          borderRadius: '0.625rem'
         }}
       >
         {
@@ -33,7 +33,7 @@ const SidebarItem = ({ item }: SidebarItemProps) => {
             <Box className={'flex gap-3'}>
               <ListItemIcon sx={{
                 color: colorConfig.colors.white,
-                minWidth: '35px'
+                minWidth: '2.188rem'
               }}>
                 {pageView === item.state ? item.sidebarProps.iconSelected : item.sidebarProps.icon}
               </ListItemIcon>

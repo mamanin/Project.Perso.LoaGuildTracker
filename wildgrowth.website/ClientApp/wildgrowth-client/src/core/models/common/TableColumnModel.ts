@@ -1,13 +1,19 @@
 import { FunctionComponentElement } from 'react';
 import TableCellModel from './TableCellModel.ts';
+import { Theme } from '@mui/material';
+import { SxProps } from '@mui/system';
 
 class TableColumnModel<T> {
   readonly _key: string;
   readonly _label: string;
   readonly _layoutBuilder: (cell: TableCellModel<T>) => FunctionComponentElement<any>;
-  readonly _isDisplay: boolean;
-  readonly _isFixed: boolean;
-  readonly _order?: number;
+  readonly _options: {
+    isFixed: boolean,
+    isHidden: boolean,
+    order: number,
+    cells?: SxProps<Theme>,
+    bodyCells?: SxProps<Theme>
+  }
 
   constructor(
     key: string,
@@ -15,15 +21,20 @@ class TableColumnModel<T> {
     layoutBuilder: (cell: TableCellModel<T>) => FunctionComponentElement<any>,
     options?: {
       isFixed?: boolean,
-      isDisplay?: boolean,
-      order?: number
+      isHidden?: boolean,
+      order?: number,
+      cells?: SxProps<Theme>
+      bodyCells?: SxProps<Theme>
     }) {
     this._key = key;
     this._label = label;
     this._layoutBuilder = layoutBuilder;
-    this._isFixed = options?.isFixed ?? false;
-    this._isDisplay = options?.isDisplay ?? true;
-    this._order = options?.order;
+    this._options = {
+      isFixed: false,
+      isHidden: false,
+      order: 0,
+      ...options
+    };
   }
 }
 

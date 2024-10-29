@@ -16,7 +16,7 @@ const SnackBar = () => {
 
   return (
     <Snackbar
-      className={'min-w-[250px]'}
+      className={'min-w-[16rem]'}
       open={snackbarState.isOpen}
       autoHideDuration={5000}
       onClose={handleClose}

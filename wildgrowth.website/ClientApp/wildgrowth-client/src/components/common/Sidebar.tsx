@@ -20,7 +20,7 @@ const Sidebar = () => {
           marginTop: sizeConfig.navbar.height,
           width: !isSidebarCollapsed ? sizeConfig.sidebar.width : sizeConfig.sidebar.collapsed.width,
           boxSizing: 'border-box',
-          borderRight: '0px',
+          borderRight: '0',
           backgroundColor: colorConfig.app.backgroundColor
         }
       }}>

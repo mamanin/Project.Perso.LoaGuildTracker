@@ -30,8 +30,8 @@ const EditableSelect = <T, >(props: EditableSelectProps<T>) => {
         size="small"
         sx={{
           maxWidth: '100%',
-          minWidth: '59px',
-          width: `calc(29px + 1ch + ${(valueLabel.length != '' ? valueLabel.length : props.placeholder?.length)}ch) !important`
+          minWidth: '3.688rem',
+          width: `calc(1.813rem + 1ch + ${(valueLabel.length != '' ? valueLabel.length : props.placeholder?.length)}ch) !important`
         }}>
         <Select
           displayEmpty

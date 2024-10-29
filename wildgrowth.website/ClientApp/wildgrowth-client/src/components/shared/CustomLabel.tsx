@@ -1,21 +1,21 @@
-import { Typography } from '@mui/material';
+import { Theme, Typography } from '@mui/material';
 import { Variant } from '@mui/material/styles/createTypography';
+import { SxProps } from '@mui/system';
 
 type CustomLabelProps = {
   value: string;
-  color?: string;
   variant?: Variant | undefined;
-  fontWeight?: string;
-  fontSize?: string;
+  style?: SxProps<Theme>;
 }
 
 const CustomLabel = (props: CustomLabelProps) => {
   return (
     <Typography
       variant={props.variant}
-      fontSize={props.fontSize}
-      fontWeight={props.fontWeight}
-      className={'overflow-hidden text-ellipsis'}>
+      className={'overflow-hidden text-ellipsis'}
+      sx={{
+        ...props.style
+      }}>
       {props.value}
     </Typography>
   );

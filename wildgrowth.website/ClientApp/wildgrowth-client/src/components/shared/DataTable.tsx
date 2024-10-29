@@ -1,6 +1,5 @@
 import TableOptionModel from '../../core/models/common/TableOptionModel.ts';
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
-import colorConfig from '../../core/configs/colorConfig.ts';
 
 type DataTableProps = {
   data: any[];
@@ -8,26 +7,24 @@ type DataTableProps = {
   hideOverflow?: boolean;
 }
 
-const DataTable = (props: DataTableProps) => {
-
-  console.log(props.data);
-
-  return props.data.length && (
+const DataTable = (props: DataTableProps) =>
+  props.data.length && (
     <TableContainer
-      className="w-full h-fit"
+      className="h-fit w-full"
       sx={{
-        backgroundColor: colorConfig.app.hoverBackgroundColor
+        ...props.options._options.tableContainer
       }}>
       <Table stickyHeader>
         <TableHead>
           <TableRow>
             {
-              props.options.columns.map((col) => (
-                col._isDisplay && (
+              props.options._columns.map((col) => (
+                !col._options.isHidden && (
                   <TableCell
                     key={`${col._key}-header`}
+                    className={"bg-inherit pl-3"}
                     sx={{
-                      backgroundColor: colorConfig.app.hoverBackgroundColor
+                      ...col._options.cells
                     }}>
                     <Typography
                       variant="subtitle2">
@@ -42,11 +39,16 @@ const DataTable = (props: DataTableProps) => {
         <TableBody>
           {
             props.data.map((row) => (
-              <TableRow key={row[props.options.idRow]}>
+              <TableRow key={row[props.options._idRow]}>
                 {
-                  props.options.columns.map((col) => (
-                    col._isDisplay && (
-                      <TableCell key={`${col._key}-${row[props.options.idRow]}`}>
+                  props.options._columns.map((col) => (
+                    !col._options.isHidden && (
+                      <TableCell
+                        key={`${col._key}-${row[props.options._idRow]}`}
+                        sx={{
+                          ...col._options.cells,
+                          ...col._options.bodyCells
+                        }}>
                         {
                           col._layoutBuilder({
                             key: col._key,
@@ -64,6 +66,5 @@ const DataTable = (props: DataTableProps) => {
       </Table>
     </TableContainer>
   );
-};
 
 export default DataTable;

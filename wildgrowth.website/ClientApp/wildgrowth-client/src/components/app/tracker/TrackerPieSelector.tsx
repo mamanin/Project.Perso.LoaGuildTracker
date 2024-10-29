@@ -114,6 +114,7 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
 
   const initEditModeHandler = () => {
     setTrackerItemSetup({
+      type: props.raidDetails.type,
       advancement: props.trackerItem.advancement,
       mode: undefined,
       gate: undefined
@@ -130,14 +131,14 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
     <>
       <Box
         ref={pieBtnRef}
-        className={'relative whitespace-nowrap px-2 py-0.5 rounded-xl min-w-[4.5rem] flex justify-center ' + (!editMode ? 'clickable' : 'max-w-[5rem]')}
+        className={'relative whitespace-nowrap px-2 py-[0.031rem] rounded-xl min-w-[4.5rem] flex justify-center ' + (!editMode ? 'clickable' : 'max-w-[5rem]')}
         onClick={() => !editMode ? initEditModeHandler() : undefined}
         sx={{
           zIndex: editMode ? zIndexConfig.pieSelector.button.zIndex : 1,
           backgroundColor: advancementOption.color
         }}>
         <Typography
-          variant="subtitle2"
+          variant="caption"
           className={'overflow-hidden text-ellipsis'}
           sx={{
             color: colorUtil.pickTextColorBasedOnBgColor(advancementOption.color, '#fff', '#000')
@@ -165,9 +166,9 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
                 borderRadius: '100%',
                 clipPath: 'rect(0 50% 100% 0)',
                 transform: `rotate(${(360 / pieOption.length)}deg)`,
-                backgroundColor: colorConfig.app.selectedBackgroundColor,
+                backgroundColor: colorConfig.app.backgroundColorLighter,
                 '&:hover': {
-                  backgroundColor: colorConfig.app.hoverBackgroundColor
+                  backgroundColor: colorConfig.app.backgroundColorLight
                 }
               }}>
             </Box>

@@ -20,6 +20,7 @@ const CustomSvgIcon = (props: CustomSvgIconProps) => {
 
   return ClassIcon ? (
     <ClassIcon
+      fontSize="small"
       color={props.color}/>
   ) : (
     <></>

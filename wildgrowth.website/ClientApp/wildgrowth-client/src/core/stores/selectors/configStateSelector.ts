@@ -6,6 +6,7 @@ import TableColumnModel from '../../models/common/TableColumnModel.ts';
 import CharacterTrackerModel from '../../models/tracker/CharacterTrackerModel.ts';
 import { trackerPieSelectorBuilder } from '../../builders/trackerPieSelectorBuilder.ts';
 import BossModel from '../../models/config/BossModel.ts';
+import tableConfig from '../../configs/tableConfig.ts';
 
 const getClassDetails = createSelector(
   [(state: { classes: ClassModel[], className: string }) => state],
@@ -40,9 +41,16 @@ const getTrackerBossesColumns = createSelector(
   (bosses): TableColumnModel<CharacterTrackerModel>[] =>
     bosses
       .map((boss: BossModel) =>
-        new TableColumnModel(boss.type, boss.name, trackerPieSelectorBuilder.build, { order: boss.order }))
+        new TableColumnModel(
+          boss.type,
+          boss.name,
+          trackerPieSelectorBuilder.build,
+          {
+            order: boss.order,
+            ...tableConfig.cell.tracker.style
+          }))
       .sort((a, b) =>
-        a._order - b._order)
+        a._options.order - b._options.order)
 );
 
 export const configStateSelector = {

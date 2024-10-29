@@ -3,14 +3,24 @@ import TableOptionModel from '../models/common/TableOptionModel.ts';
 import { IconBuilderItem, svgIconBuilder } from '../builders/svgIconBuilder.ts';
 import CharacterTrackerModel from '../models/tracker/CharacterTrackerModel.ts';
 import { labelBuilder, LabelBuilderItem } from '../builders/labelBuilder.ts';
+import tableConfig from '../configs/tableConfig.ts';
 
 const cols : TableColumnModel<CharacterTrackerModel>[] = [
   new TableColumnModel(
-    'name', '', (ct) => labelBuilder.build(ct as LabelBuilderItem), { isFixed: true }),
+    'name',
+    '',
+    (ct) => labelBuilder.build(tableConfig.cell.label.builder, ct as LabelBuilderItem),
+    {
+      ...tableConfig.cell.leftFixed
+    }),
   new TableColumnModel(
-    'classIcon', '', (ct) => svgIconBuilder.build(ct as IconBuilderItem), { isFixed: true }),
+    'classIcon',
+    '',
+    (ct) => svgIconBuilder.build(ct as IconBuilderItem)),
   new TableColumnModel(
-    'iLvl', '', (ct) => labelBuilder.build(ct as LabelBuilderItem), { isFixed: true })
+    'iLvl',
+    '',
+    (ct) => labelBuilder.build(tableConfig.cell.label.fit.builder, ct as LabelBuilderItem)),
 ];
 
 const trackerTableOption = (bossesColumns: TableColumnModel<CharacterTrackerModel>[]) =>
@@ -19,7 +29,10 @@ const trackerTableOption = (bossesColumns: TableColumnModel<CharacterTrackerMode
     [
       ...cols,
       ...bossesColumns
-    ]
+    ],
+    {
+      ...tableConfig.table.style
+    }
   );
 
 

@@ -83,9 +83,9 @@ const muiThemeConfig = createTheme({
     MuiTableCell: {
       styleOverrides: {
         root: {
-          minWidth: '125px',
-          border: 'none',
-          padding: '4px 12px'
+          width: 'fit-content',
+          padding: '0.25rem 0.313rem',
+          border: 'none'
         }
       }
     },
@@ -127,10 +127,10 @@ const muiThemeConfig = createTheme({
           '& .MuiInputBase-inputSizeSmall': {
             padding: '0',
             borderRadius: '0',
-            borderBottom: '1px solid ' + colorConfig.colors.white,
+            borderBottom: '0.063rem solid ' + colorConfig.colors.white,
             '&:focus': {
               borderRadius: '0',
-              borderBottom: '2px solid ' + colorConfig.colors.white
+              borderBottom: '0.125rem solid ' + colorConfig.colors.white
             }
           },
 
@@ -140,11 +140,11 @@ const muiThemeConfig = createTheme({
 
           // Select component
           '& > .MuiSelect-select': {
-            paddingRight: '26px !important'
+            paddingRight: '1.625rem !important'
           },
           '& > .MuiSelect-icon': {
             top: '50%',
-            right: '1px',
+            right: '0.063rem',
             color: colorConfig.colors.white,
             transform: 'translateY(-50%)'
           }
@@ -171,7 +171,7 @@ const muiThemeConfig = createTheme({
       styleOverrides: {
         root: {
           '&:hover': {
-            backgroundColor: colorConfig.app.hoverBackgroundColor
+            backgroundColor: colorConfig.app.backgroundColorLight
           }
         }
       }

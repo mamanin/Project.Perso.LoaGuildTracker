@@ -50,7 +50,7 @@ const ItemCard = (props: ItemCardProps) => {
           zIndex: isEditing ? zIndexConfig.itemCard.zIndex : 1,
           aspectRatio: sizeConfig.itemCard.aspectRatio,
           backgroundImage: props.bgImage ? `url(${props.bgImage})` : undefined,
-          border: props.isCreateMode ? `5px solid ${colorConfig.app.selectedBackgroundColor}` : undefined,
+          border: props.isCreateMode ? `0.313rem solid ${colorConfig.app.backgroundColorLighter}` : undefined,
           '& .hidden-child': {
             visibility: 'hidden'
           },
@@ -63,7 +63,7 @@ const ItemCard = (props: ItemCardProps) => {
             <ControlPointIcon
               className={'absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2'}
               sx={{
-                color: colorConfig.app.selectedBackgroundColor,
+                color: colorConfig.app.backgroundColorLighter,
                 fontSize: 55
               }}/>
           )

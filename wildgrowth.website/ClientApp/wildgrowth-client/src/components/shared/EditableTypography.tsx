@@ -26,7 +26,7 @@ const EditableTypography = (props: EditableTypographyProps) => {
         onChange={e => props.setValueAction(e.target.value)}
         sx={{
           maxWidth: '100%',
-          minWidth: '30px',
+          minWidth: '1.875rem',
           width: `calc(1ch + ${(props.value.length != '' ? props.value.length : props.placeholder?.length)}ch) !important`
         }}
         InputProps={{
