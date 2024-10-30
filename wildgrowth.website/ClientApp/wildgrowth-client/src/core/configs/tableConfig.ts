@@ -5,11 +5,11 @@ const tableConfig = {
   table: {
     style: {
       tableContainer: {
-        "::-webkit-scrollbar": {
-          display: "none"
+        '::-webkit-scrollbar': {
+          display: 'none'
         },
-        ".MuiTableBody-root .MuiTableRow-root .MuiTableCell-root": {
-          borderTop: `2px solid ${colorConfig.app.backgroundColorLight}`
+        '.MuiTableBody-root .MuiTableRow-root .MuiTableCell-root': {
+          borderTop: `0.125rem solid ${colorConfig.app.backgroundColorLight}`
         }
       }
     }
@@ -27,7 +27,7 @@ const tableConfig = {
     },
     label: {
       builder: {
-        variant: "subtitle2",
+        variant: 'subtitle2',
         style: {
           width: '8rem !important'
         }
@@ -35,7 +35,7 @@ const tableConfig = {
 
       fit: {
         builder: {
-          variant: "subtitle2"
+          variant: 'subtitle2'
         } as LabelBuilderOptionsItem,
         style: {
           cells: {

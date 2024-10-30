@@ -13,7 +13,7 @@ class TableColumnModel<T> {
     order: number,
     cells?: SxProps<Theme>,
     bodyCells?: SxProps<Theme>
-  }
+  };
 
   constructor(
     key: string,

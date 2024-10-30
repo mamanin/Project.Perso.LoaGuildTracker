@@ -24,7 +24,7 @@ const colorConfig = {
       prog: '#80d0ff',
       done: '#80ff89',
       todo: '#d380ff',
-      jailed: '#ff8e80',
+      jailed: '#ff8e80'
     }
   }
 };

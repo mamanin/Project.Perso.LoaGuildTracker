@@ -31,7 +31,7 @@ function App() {
     dispatch(setClasses(configSerivce.getClasses()));
     dispatch(setBosses(configSerivce.getBosses()));
     dispatch(setRosterCharacters(rosterService.getRosterCharacters()));
-    console.log("ready");
+    console.log('ready');
     setCanRender(true);
 
     return () => setCanRender(false);

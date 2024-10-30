@@ -82,11 +82,12 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
 
   const goToModes = () =>
     setPieOption(
-      Object.keys(props.raidDetails.gates).map((mode) =>  ({
-        label: mode,
-        value: mode,
-        labelColor: advancementOption?.labelColor ? advancementOption?.labelColor : advancementOption?.color
-      })));
+      Object.keys(props.raidDetails.gates)
+        .map((mode) => ({
+          label: mode,
+          value: mode,
+          labelColor: advancementOption?.labelColor ? advancementOption?.labelColor : advancementOption?.color
+        })));
 
   const goToGates = (value) =>
     setPieOption(props.raidDetails.gates[value].map((item) => ({
@@ -132,7 +133,7 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
         className={'relative whitespace-nowrap px-2 py-[0.031rem] rounded-xl w-full min-w-[5rem] flex justify-center ' + (!editMode ? 'clickable' : 'max-w-[5rem]')}
         onClick={() => !editMode ? initEditModeHandler() : undefined}
         sx={{
-          outline: editMode ? `2px solid ${colorConfig.colors.white}` : 'none',
+          outline: editMode ? `0.065rem solid ${colorConfig.colors.white}` : 'none',
           zIndex: editMode ? zIndexConfig.pieSelector.button.zIndex : 1,
           backgroundColor: advancementOption.color
         }}>

@@ -5,7 +5,7 @@ import CharacterTrackerModel from '../models/tracker/CharacterTrackerModel.ts';
 import { labelBuilder, LabelBuilderItem } from '../builders/labelBuilder.ts';
 import tableConfig from '../configs/tableConfig.ts';
 
-const cols : TableColumnModel<CharacterTrackerModel>[] = [
+const cols: TableColumnModel<CharacterTrackerModel>[] = [
   new TableColumnModel(
     'name',
     '',
@@ -26,7 +26,7 @@ const cols : TableColumnModel<CharacterTrackerModel>[] = [
     (ct) => labelBuilder.build(tableConfig.cell.label.fit.builder, ct as LabelBuilderItem),
     {
       ...tableConfig.cell.label.fit.style
-    }),
+    })
 ];
 
 const trackerTableOption = (bossesColumns: TableColumnModel<CharacterTrackerModel>[]) =>

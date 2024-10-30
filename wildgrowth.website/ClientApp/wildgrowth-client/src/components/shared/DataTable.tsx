@@ -22,7 +22,7 @@ const DataTable = (props: DataTableProps) =>
                 !col._options.isHidden && (
                   <TableCell
                     key={`${col._key}-header`}
-                    className={"bg-inherit pl-3"}
+                    className={'bg-inherit pl-3'}
                     sx={{
                       ...col._options.cells
                     }}>
