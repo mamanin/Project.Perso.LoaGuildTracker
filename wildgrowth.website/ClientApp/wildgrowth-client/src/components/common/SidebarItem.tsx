@@ -33,7 +33,7 @@ const SidebarItem = ({ item }: SidebarItemProps) => {
             <Box className={'flex gap-3'}>
               <ListItemIcon sx={{
                 color: colorConfig.colors.white,
-                minWidth: '2.188rem'
+                minWidth: '2.2rem'
               }}>
                 {pageView === item.state ? item.sidebarProps.iconSelected : item.sidebarProps.icon}
               </ListItemIcon>

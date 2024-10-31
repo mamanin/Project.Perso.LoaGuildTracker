@@ -84,7 +84,7 @@ const muiThemeConfig = createTheme({
       styleOverrides: {
         root: {
           width: 'fit-content',
-          padding: '0.25rem 0.313rem',
+          padding: '0.25rem 0.3rem',
           border: 'none'
         }
       }
@@ -127,7 +127,7 @@ const muiThemeConfig = createTheme({
           '& .MuiInputBase-inputSizeSmall': {
             padding: '0',
             borderRadius: '0',
-            borderBottom: '0.063rem solid ' + colorConfig.colors.white,
+            borderBottom: '0.06rem solid ' + colorConfig.colors.white,
             '&:focus': {
               borderRadius: '0',
               borderBottom: '0.125rem solid ' + colorConfig.colors.white
@@ -144,7 +144,7 @@ const muiThemeConfig = createTheme({
           },
           '& > .MuiSelect-icon': {
             top: '50%',
-            right: '0.063rem',
+            right: '0.06rem',
             color: colorConfig.colors.white,
             transform: 'translateY(-50%)'
           }

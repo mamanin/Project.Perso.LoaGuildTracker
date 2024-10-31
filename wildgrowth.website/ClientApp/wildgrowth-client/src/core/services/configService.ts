@@ -496,7 +496,7 @@ const getBosses = () => {
             "iLvlMin": 1415
           }
         ],
-        "NM": [
+        "Normal": [
           {
             "Number": 1,
             "Gold": 300,
@@ -508,7 +508,7 @@ const getBosses = () => {
             "iLvlMin": 1415
           }
         ],
-        "HM": [
+        "Hard": [
           {
             "Number": 1,
             "Gold": 400,
@@ -540,7 +540,7 @@ const getBosses = () => {
             "iLvlMin": 1430
           }
         ],
-        "NM": [
+        "Normal": [
           {
             "Number": 1,
             "Gold": 350,
@@ -552,7 +552,7 @@ const getBosses = () => {
             "iLvlMin": 1430
           }
         ],
-        "HM": [
+        "Hard": [
           {
             "Number": 1,
             "Gold": 500,
@@ -589,7 +589,7 @@ const getBosses = () => {
             "iLvlMin": 1475
           }
         ],
-        "NM": [
+        "Normal": [
           {
             "Number": 1,
             "Gold": 400,
@@ -636,7 +636,7 @@ const getBosses = () => {
             "iLvlMin": 1520
           }
         ],
-        "NM": [
+        "Normal": [
           {
             "Number": 1,
             "Gold": 1000,
@@ -658,7 +658,7 @@ const getBosses = () => {
             "iLvlMin": 1520
           }
         ],
-        "HM": [
+        "Hard": [
           {
             "Number": 1,
             "Gold": 1200,
@@ -705,7 +705,7 @@ const getBosses = () => {
             "iLvlMin": 1540
           }
         ],
-        "NM": [
+        "Normal": [
           {
             "Number": 1,
             "Gold": 800,
@@ -722,7 +722,7 @@ const getBosses = () => {
             "iLvlMin": 1540
           }
         ],
-        "HM": [
+        "Hard": [
           {
             "Number": 1,
             "Gold": 1000,
@@ -764,7 +764,7 @@ const getBosses = () => {
             "iLvlMin": 1580
           }
         ],
-        "NM": [
+        "Normal": [
           {
             "Number": 1,
             "Gold": 1750,
@@ -781,7 +781,7 @@ const getBosses = () => {
             "iLvlMin": 1580
           }
         ],
-        "HM": [
+        "Hard": [
           {
             "Number": 1,
             "Gold": 2250,
@@ -823,7 +823,7 @@ const getBosses = () => {
             "iLvlMin": 1600
           }
         ],
-        "NM": [
+        "Normal": [
           {
             "Number": 1,
             "Gold": 2000,
@@ -840,7 +840,7 @@ const getBosses = () => {
             "iLvlMin": 1600
           }
         ],
-        "HM": [
+        "Hard": [
           {
             "Number": 1,
             "Gold": 3500,
@@ -865,7 +865,7 @@ const getBosses = () => {
       "ImageUrl": "",
       "Order": 7,
       "Gates": {
-        "NM": [
+        "Normal": [
           {
             "Number": 1,
             "Gold": 3500,
@@ -882,7 +882,7 @@ const getBosses = () => {
             "iLvlMin": 1610
           }
         ],
-        "HM": [
+        "Hard": [
           {
             "Number": 1,
             "Gold": 5000,

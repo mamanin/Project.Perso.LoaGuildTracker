@@ -19,7 +19,7 @@
             "iLvlMin": 1415
           }
         ],
-        "NM": [
+        "Normal": [
           {
             "Number": 1,
             "Gold": 300,
@@ -31,7 +31,7 @@
             "iLvlMin": 1415
           }
         ],
-        "HM": [
+        "Hard": [
           {
             "Number": 1,
             "Gold": 400,
@@ -62,7 +62,7 @@
             "iLvlMin": 1430
           }
         ],
-        "NM": [
+        "Normal": [
           {
             "Number": 1,
             "Gold": 350,
@@ -74,7 +74,7 @@
             "iLvlMin": 1430
           }
         ],
-        "HM": [
+        "Hard": [
           {
             "Number": 1,
             "Gold": 500,
@@ -110,7 +110,7 @@
             "iLvlMin": 1475
           }
         ],
-        "NM": [
+        "Normal": [
           {
             "Number": 1,
             "Gold": 400,
@@ -156,7 +156,7 @@
             "iLvlMin": 1520
           }
         ],
-        "NM": [
+        "Normal": [
           {
             "Number": 1,
             "Gold": 1000,
@@ -178,7 +178,7 @@
             "iLvlMin": 1520
           }
         ],
-        "HM": [
+        "Hard": [
           {
             "Number": 1,
             "Gold": 1200,
@@ -224,7 +224,7 @@
             "iLvlMin": 1540
           }
         ],
-        "NM": [
+        "Normal": [
           {
             "Number": 1,
             "Gold": 800,
@@ -241,7 +241,7 @@
             "iLvlMin": 1540
           }
         ],
-        "HM": [
+        "Hard": [
           {
             "Number": 1,
             "Gold": 1000,
@@ -282,7 +282,7 @@
             "iLvlMin": 1580
           }
         ],
-        "NM": [
+        "Normal": [
           {
             "Number": 1,
             "Gold": 1750,
@@ -299,7 +299,7 @@
             "iLvlMin": 1580
           }
         ],
-        "HM": [
+        "Hard": [
           {
             "Number": 1,
             "Gold": 2250,
@@ -340,7 +340,7 @@
             "iLvlMin": 1600
           }
         ],
-        "NM": [
+        "Normal": [
           {
             "Number": 1,
             "Gold": 2000,
@@ -357,7 +357,7 @@
             "iLvlMin": 1600
           }
         ],
-        "HM": [
+        "Hard": [
           {
             "Number": 1,
             "Gold": 3500,
@@ -381,7 +381,7 @@
       "Type": "ThaemineBoss",
       "ImageUrl": "",
       "Gates": {
-        "NM": [
+        "Normal": [
           {
             "Number": 1,
             "Gold": 3500,
@@ -398,7 +398,7 @@
             "iLvlMin": 1610
           }
         ],
-        "HM": [
+        "Hard": [
           {
             "Number": 1,
             "Gold": 5000,

@@ -50,7 +50,7 @@ const ItemCard = (props: ItemCardProps) => {
           zIndex: isEditing ? zIndexConfig.itemCard.zIndex : 1,
           aspectRatio: sizeConfig.itemCard.aspectRatio,
           backgroundImage: props.bgImage ? `url(${props.bgImage})` : undefined,
-          border: props.isCreateMode ? `0.313rem solid ${colorConfig.app.backgroundColorLighter}` : undefined,
+          border: props.isCreateMode ? `0.3rem solid ${colorConfig.app.backgroundColorLighter}` : undefined,
           '& .hidden-child': {
             visibility: 'hidden'
           },

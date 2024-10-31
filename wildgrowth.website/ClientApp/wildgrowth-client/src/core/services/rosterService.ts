@@ -6,7 +6,7 @@ const getRosterCharacters = () => {
       "id": "id0",
       "class": "ReaperClass",
       "name": "Ekalypso",
-      "iLvl": "1650",
+      "iLvl": "1650.65",
       "tracker": [
         {
           "type": "ValtanBoss",
@@ -15,12 +15,12 @@ const getRosterCharacters = () => {
         {
           "type": "BrelshazaBoss",
           "advancement": 1,
-          "mode": "HM"
+          "mode": "Hard"
         },
         {
           "type": "AkkanBoss",
           "advancement": 3,
-          "mode": "NM",
+          "mode": "Normal",
           "gate": 2
         }
       ]
@@ -38,12 +38,12 @@ const getRosterCharacters = () => {
         {
           "type": "BrelshazaBoss",
           "advancement": 1,
-          "mode": "HM"
+          "mode": "Hard"
         },
         {
           "type": "AkkanBoss",
           "advancement": 3,
-          "mode": "NM",
+          "mode": "Normal",
           "gate": 2
         }
       ]
@@ -57,12 +57,12 @@ const getRosterCharacters = () => {
         {
           "type": "BrelshazaBoss",
           "advancement": 1,
-          "mode": "HM"
+          "mode": "Hard"
         },
         {
           "type": "AkkanBoss",
           "advancement": 3,
-          "mode": "NM",
+          "mode": "Normal",
           "gate": 2
         }
       ]
@@ -76,7 +76,7 @@ const getRosterCharacters = () => {
         {
           "type": "AkkanBoss",
           "advancement": 3,
-          "mode": "NM",
+          "mode": "Normal",
           "gate": 2
         }
       ]

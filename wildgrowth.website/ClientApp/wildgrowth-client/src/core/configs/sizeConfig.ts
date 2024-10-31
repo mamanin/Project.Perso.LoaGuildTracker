@@ -10,7 +10,7 @@ const sizeConfig = {
   },
   itemCard: {
     aspectRatio: '2/1',
-    minHeight: '8.438rem',
+    minHeight: 135,
     minWidth: 270
   }
 };

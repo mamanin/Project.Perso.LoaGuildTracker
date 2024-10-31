@@ -23,7 +23,7 @@ class TableColumnModel<T> {
       isFixed?: boolean,
       isHidden?: boolean,
       order?: number,
-      cells?: SxProps<Theme>
+      cells?: SxProps<Theme>,
       bodyCells?: SxProps<Theme>
     }) {
     this._key = key;

@@ -32,15 +32,24 @@ const tableConfig = {
           width: '8rem !important'
         }
       } as LabelBuilderOptionsItem,
+      style: {
+        cells: {
+          width: '9rem !important',
+          padding: '0.25rem 0.5rem'
+        }
+      },
 
       fit: {
         builder: {
-          variant: 'subtitle2'
+          variant: 'subtitle2',
+          style: {
+            width: '3rem !important'
+          }
         } as LabelBuilderOptionsItem,
         style: {
           cells: {
-            paddingLeft: '0.65rem',
-            paddingRight: '0.65rem'
+            width: '4rem !important',
+            padding: '0.25rem 0.5rem'
           }
         }
       }
@@ -48,15 +57,16 @@ const tableConfig = {
     icon: {
       style: {
         cells: {
-          paddingLeft: '0.65rem',
-          paddingRight: '0.65rem'
+          width: '2.5rem !important',
+          padding: '0.25rem 0.5rem'
         }
       }
     },
     tracker: {
       style: {
         bodyCells: {
-          width: '8rem'
+          width: '7rem',
+          minWidth: '7rem'
         }
       }
     }

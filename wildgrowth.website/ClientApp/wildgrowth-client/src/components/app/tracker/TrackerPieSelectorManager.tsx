@@ -26,7 +26,7 @@ const TrackerPieSelectorManager = (props: TrackerPieSelectorManagerProps) => {
 
   useEffect(() => {
     setCurrentBoss(configStateSelector.getBossDetails({ bosses: bosses, bossType: props.cell.key }));
-  });
+  }, [props.cell.key]);
 
   return currentBoss && (
     <Box className={'w-full flex justify-center'}>
