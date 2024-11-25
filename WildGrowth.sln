@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.10.35013.160
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WildGrowth.App", "WildGrowth.App\WildGrowth.App.csproj", "{D32B8D72-72B2-4132-96C7-3BA42FB770B4}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WildGrowth.Client", "WildGrowth.Client\WildGrowth.Client.csproj", "{D32B8D72-72B2-4132-96C7-3BA42FB770B4}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

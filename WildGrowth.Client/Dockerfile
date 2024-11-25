@@ -9,17 +9,17 @@ EXPOSE 8081
 FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["WildGrowth.App/WildGrowth.App.csproj", "WildGrowth.App/"]
-RUN dotnet restore "./WildGrowth.App/WildGrowth.App.csproj"
+COPY ["WildGrowth.Client/WildGrowth.Client.csproj", "WildGrowth.Client/"]
+RUN dotnet restore "./WildGrowth.Client/WildGrowth.Client.csproj"
 COPY . .
-WORKDIR "/src/WildGrowth.App"
-RUN dotnet build "./WildGrowth.App.csproj" -c $BUILD_CONFIGURATION -o /app/build
+WORKDIR "/src/WildGrowth.Client"
+RUN dotnet build "./WildGrowth.Client.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "./WildGrowth.App.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "./WildGrowth.Client.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
-ENTRYPOINT ["dotnet", "WildGrowth.App.dll"]
+ENTRYPOINT ["dotnet", "WildGrowth.Client.dll"]

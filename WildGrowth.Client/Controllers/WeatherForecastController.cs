@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace WildGrowth.App.Controllers;
+namespace WildGrowth.Client.Controllers;
 
 [ApiController]
 [Route("[controller]")]

@@ -1,4 +1,4 @@
-namespace WildGrowth.App;
+namespace WildGrowth.Client;
 
 public class WeatherForecast
 {
