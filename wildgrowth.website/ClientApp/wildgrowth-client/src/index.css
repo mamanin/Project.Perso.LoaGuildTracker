@@ -1,3 +1,96 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* App style */
+body, html, #root {
+    margin: 0;
+    height: 100vh;
+    background-color: #0f0f0f;
+    color: white;
+}
+
+/* Fonts */
+@font-face {
+    font-family: RobotoBlack;
+    font-weight: 900;
+    src: url(./core/assets/fonts/Roboto-Black.ttf);
+}
+
+@font-face {
+    font-family: RobotoBold;
+    font-weight: bold;
+    src: url(./core/assets/fonts/Roboto-Bold.ttf);
+}
+
+@font-face {
+    font-family: RobotoMedium;
+    font-weight: 500;
+    src: url(./core/assets/fonts/Roboto-Medium.ttf);
+}
+
+@font-face {
+    font-family: RobotoRegular;
+    font-weight: normal;
+    src: url(./core/assets/fonts/Roboto-Regular.ttf);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 0.375rem;
+    height: 0.625rem;
+}
+
+::-webkit-scrollbar-track {
+    background: inherit;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ffffff;
+    border-radius: 0.25rem;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ffffff;
+}
+
+/* Class tooltip */
+.clickable {
+    cursor: pointer;
+}
+
+.disable {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.unClickable {
+    pointer-events: none;
+}
+
+.border-1 {
+    border-width: 0.063rem !important;
+}
+
+.ellipsis {
+    width: 100% !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.icon-hover-shadow {
+    position: relative;
+}
+
+.icon-hover-shadow:hover::before {
+    position: absolute;
+    content: "";
+    background-color: #3d3d3d;
+    top: -0.375rem;
+    left: -0.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    z-index: -1;
+    border-radius: 50%;
+}

@@ -1,0 +1,12 @@
+{
+  "Id": "GUID",
+  "Type": "RosterDocument",
+  "Roster": [
+    {
+      "Id": "GUID",
+      "Class": "ReaperClass",
+      "Name": "Ekalypso",
+      "iLvl": "1621"
+    }
+  ]
+}

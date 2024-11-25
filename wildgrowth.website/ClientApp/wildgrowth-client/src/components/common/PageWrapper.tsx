@@ -1,9 +1,9 @@
-import {ReactNode, useEffect} from "react";
-import {useDispatch} from "react-redux";
-import {setPageView} from "../../core/stores/features/appStateSlice";
+import { ReactNode, useEffect } from 'react';
+import { useDispatch } from 'react-redux';
+import { setPageView } from '../../core/stores/features/appStateSlice';
 
 type Props = {
-  state?: string,
+  state?: string;
   children: ReactNode;
 };
 
