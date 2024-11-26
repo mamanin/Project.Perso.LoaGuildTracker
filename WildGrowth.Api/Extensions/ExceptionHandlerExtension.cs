@@ -2,10 +2,10 @@ using System.ComponentModel.DataAnnotations;
 using System.Net.Mime;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Http.HttpResults;
+using WildGrowth.Api.Results;
 using WildGrowth.Application.Exceptions;
-using WildGrowth.Client.Results;
 
-namespace WildGrowth.Client.Extensions;
+namespace WildGrowth.Api.Extensions;
 
 /// <summary>
 ///     Exception handler to adapt the HTTP response.

@@ -23,4 +23,20 @@
     <ProjectReference Include="..\WildGrowth.Infrastructure\WildGrowth.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Remove="ClientApp\wildgrowth-client\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Remove="ClientApp\wildgrowth-client\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Remove="ClientApp\wildgrowth-client\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="ClientApp\wildgrowth-client\**" />
+  </ItemGroup>
+
 </Project>

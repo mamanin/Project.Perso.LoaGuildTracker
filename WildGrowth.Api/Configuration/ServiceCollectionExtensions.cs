@@ -1,9 +1,9 @@
 ﻿using FluentValidation;
+using WildGrowth.Api.Extensions;
 using WildGrowth.Application;
-using WildGrowth.Client.Extensions;
 using WildGrowth.Infrastructure.Configurations;
 
-namespace WildGrowth.Client.Configurations;
+namespace WildGrowth.Api.Configurations;
 
 public static class ServiceCollectionExtensions
 {

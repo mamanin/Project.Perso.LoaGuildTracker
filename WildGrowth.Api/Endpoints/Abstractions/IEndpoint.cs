@@ -1,6 +1,6 @@
 using System.Reflection;
 
-namespace WildGrowth.Client.Endpoints.Abstractions;
+namespace WildGrowth.Api.Endpoints.Abstractions;
 
 /// <summary>
 ///     Interface to define an endpoint.

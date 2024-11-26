@@ -2,7 +2,7 @@ using FluentValidation.Results;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
-namespace WildGrowth.Client.Results;
+namespace WildGrowth.Api.Results;
 
 /// <summary>
 ///     Factory uniformising error results with <see cref="ProblemDetails" /> standard

@@ -1,6 +1,6 @@
-using WildGrowth.Client.Configurations;
-using WildGrowth.Client.Endpoints.Abstractions;
-using WildGrowth.Client.Results;
+using WildGrowth.Api.Configurations;
+using WildGrowth.Api.Endpoints.Abstractions;
+using WildGrowth.Api.Results;
 
 var builder = WebApplication.CreateBuilder(args);
 
