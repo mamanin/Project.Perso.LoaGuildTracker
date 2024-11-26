@@ -15,8 +15,4 @@
       <ProjectReference Include="..\WildGrowth.BusinessEvents\WildGrowth.BusinessEvents.csproj" />
     </ItemGroup>
 
-    <ItemGroup>
-      <Folder Include="Application\" />
-    </ItemGroup>
-
 </Project>

@@ -19,10 +19,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Endpoints\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\WildGrowth.Application\WildGrowth.Application.csproj" />
     <ProjectReference Include="..\WildGrowth.Infrastructure\WildGrowth.Infrastructure.csproj" />
   </ItemGroup>

@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using WildGrowth.Application;
+using WildGrowth.Client.Extensions;
 using WildGrowth.Infrastructure.Configurations;
 
 namespace WildGrowth.Client.Configurations;
@@ -17,11 +18,14 @@ public static class ServiceCollectionExtensions
         services.AddOpenApi("spec");
         services.AddSwaggerGen();
         
-        // Request context for user informations and others
+        // Request context for user information and others
         services.AddHttpContextAccessor();
 
-        // Validators
+        // Add validators
         services.AddValidatorsFromAssembly(applicationAssembly);
+        
+        // Add exception handling
+        services.AddExceptionHandler<ExceptionHandlerExtension>();
         
         // Add handling buses
         services.AddHandlingBuses(applicationAssembly);
