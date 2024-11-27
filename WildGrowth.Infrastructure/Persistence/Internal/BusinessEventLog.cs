@@ -1,4 +1,4 @@
-namespace WildGrowth.Infrastructure.Persistance.Internal;
+namespace WildGrowth.Infrastructure.Persistence.Internal;
 
 /// <summary>
 ///     Represents a business event log

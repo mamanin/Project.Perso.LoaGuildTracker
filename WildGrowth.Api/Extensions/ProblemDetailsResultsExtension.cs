@@ -2,13 +2,13 @@ using FluentValidation.Results;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
-namespace WildGrowth.Api.Results;
+namespace WildGrowth.Api.Extensions;
 
 /// <summary>
 ///     Factory uniformising error results with <see cref="ProblemDetails" /> standard
 ///     https://www.rfc-editor.org/rfc/rfc7807
 /// </summary>
-public static class ProblemDetailsResults
+public static class ProblemDetailsResultsExtension
 {
     /// <summary>
     ///     Build a server error response result

@@ -2,6 +2,6 @@
 
 public class ConfigurationListResponse<T>
 {
-    public IEnumerable<T> Items { get; set; } = [];
-    public int Total => Items.Count();
+    public IReadOnlyCollection<T> Items { get; set; } = [];
+    public int Total => Items.Count;
 }

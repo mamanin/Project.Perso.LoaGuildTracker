@@ -1,6 +1,7 @@
 ﻿using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 using WildGrowth.Application;
+using WildGrowth.Application.Services;
 
 namespace WildGrowth.Infrastructure.Application;
 

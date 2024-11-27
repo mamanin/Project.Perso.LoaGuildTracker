@@ -1,6 +1,6 @@
 using MediatR;
 
-namespace WildGrowth.Domain.Domain.Events;
+namespace WildGrowth.Domain.Entities.Events;
 
 public interface IDomainEvent : INotification { }
 

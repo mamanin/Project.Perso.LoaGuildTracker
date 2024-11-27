@@ -1,6 +1,6 @@
 ﻿namespace WildGrowth.Application.Responses;
 
-public class BossResponse
+public class RaidResponse
 {
     
 }

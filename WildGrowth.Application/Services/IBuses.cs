@@ -1,6 +1,6 @@
 ﻿using MediatR;
 
-namespace WildGrowth.Application;
+namespace WildGrowth.Application.Services;
 
 public interface IQuery<out TResponse> { }
 

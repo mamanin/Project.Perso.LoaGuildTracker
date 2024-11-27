@@ -1,20 +1,20 @@
 using Microsoft.EntityFrameworkCore;
-using WildGrowth.Infrastructure.Persistance.Internal;
+using WildGrowth.Infrastructure.Persistence.Internal;
 
-namespace EDFENR.Cloud.Services.Installations.Application;
+namespace WildGrowth.Infrastructure.Application;
 
 /// <summary>
-///     Interface to define system specific behaviors on DbContext
+///     Interface to define system specific behaviors on DbContext.
 /// </summary>
 public interface ISystemContext
 {
     /// <summary>
-    ///     Integration event logs
+    ///     Integration event logs.
     /// </summary>
     public DbSet<BusinessEventLog> IntegrationEventLogs { get; }
 
     /// <summary>
-    ///     Save changes directly without any oevent handling
+    ///     Save changes directly without any oevent handling.
     /// </summary>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>

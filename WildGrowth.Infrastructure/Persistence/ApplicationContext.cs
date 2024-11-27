@@ -1,17 +1,20 @@
-using System.Data;
-using EDFENR.Cloud.Services.Installations.Application;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.Extensions.Logging;
-using WildGrowth.Application;
-using WildGrowth.Domain.Domain.Abstractions;
+using WildGrowth.Application.Contexts;
+using WildGrowth.Domain.Entities;
+using WildGrowth.Domain.Entities.Abstractions;
+using WildGrowth.Infrastructure.Application;
 using WildGrowth.Infrastructure.Extensions;
 using WildGrowth.Infrastructure.Infrastructure;
-using WildGrowth.Infrastructure.Persistance.Internal;
+using WildGrowth.Infrastructure.Persistence.Internal;
 
-namespace WildGrowth.Infrastructure.Persistance;
+namespace WildGrowth.Infrastructure.Persistence;
 
+/// <summary>
+///     Application context for the current application.
+/// </summary>
 public class ApplicationContext : DbContext, IUnitOfWorkHandler, ITransactionHandler, IApplicationContext, ISystemContext
 {
     private readonly ILogger<ApplicationContext> _logger;
@@ -21,7 +24,7 @@ public class ApplicationContext : DbContext, IUnitOfWorkHandler, ITransactionHan
     private bool _disposed;
 
     /// <summary>
-    ///     Obtain a new instance of <see cref="ApplicationContext" />
+    ///     Obtain a new instance of <see cref="ApplicationContext" />.
     /// </summary>
     /// <param name="options"></param>
     /// <param name="publisher"></param>
@@ -37,10 +40,10 @@ public class ApplicationContext : DbContext, IUnitOfWorkHandler, ITransactionHan
         _logger = logger;
     }
     
-    // TODO Add DBSets like :
-    // public DbSet<Domain.Obj> Objs => Set<Domain.Obj>();
+    /// <inheritdoc />
+    public DbSet<RaidEntity> Raids => Set<RaidEntity>();
     
-    // <inheritdoc />
+    /// <inheritdoc />
     public DbSet<BusinessEventLog> IntegrationEventLogs => Set<BusinessEventLog>();
 
     /// <inheritdoc />
@@ -49,10 +52,10 @@ public class ApplicationContext : DbContext, IUnitOfWorkHandler, ITransactionHan
             true, 
             cancellationToken);
 
-    // <inheritdoc />
+    /// <inheritdoc />
     public bool HasActiveTransaction => _currentTransaction != null;
 
-    // <inheritdoc />
+    /// <inheritdoc />
     public Guid GetTransactionIdentifier()
     {
         if (_currentTransaction is null)
@@ -61,7 +64,7 @@ public class ApplicationContext : DbContext, IUnitOfWorkHandler, ITransactionHan
         return _currentTransaction.TransactionId;
     }
 
-    // <inheritdoc />
+    /// <inheritdoc />
     public async Task<IDbContextTransaction> BeginTransactionAsync(CancellationToken cancellationToken)
     {
         if (_currentTransaction is not null)
@@ -72,7 +75,7 @@ public class ApplicationContext : DbContext, IUnitOfWorkHandler, ITransactionHan
 
     }
 
-    // <inheritdoc />
+    /// <inheritdoc />
     public async Task CommitTransactionAsync(IDbContextTransaction transaction, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(transaction, nameof(transaction));
@@ -103,7 +106,7 @@ public class ApplicationContext : DbContext, IUnitOfWorkHandler, ITransactionHan
         }
     }
 
-    // <inheritdoc />
+    /// <inheritdoc />
     public async Task RollbackTransactionAsync(CancellationToken cancellationToken)
     {
         try
@@ -127,7 +130,7 @@ public class ApplicationContext : DbContext, IUnitOfWorkHandler, ITransactionHan
         }
     }
 
-    // <inheritdoc />
+    /// <inheritdoc />
     public IExecutionStrategy CreateExecutionStrategy()
     {
         return Database.CreateExecutionStrategy();
@@ -139,7 +142,7 @@ public class ApplicationContext : DbContext, IUnitOfWorkHandler, ITransactionHan
         GC.SuppressFinalize(this);
     }
 
-    // <inheritdoc />
+    /// <inheritdoc />
     public async Task<int> SaveChangesAndPublishEventsAsync(CancellationToken cancellationToken)
     {
         var domainEntities = ChangeTracker

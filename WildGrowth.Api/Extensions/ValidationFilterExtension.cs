@@ -1,5 +1,4 @@
 ﻿using FluentValidation;
-using WildGrowth.Api.Results;
 
 namespace WildGrowth.Api.Extensions;
 
@@ -26,13 +25,29 @@ public class ValidationFilterExtension<T> : IEndpointFilter where T : class
         EndpointFilterDelegate next)
     {
         if (context.Arguments.SingleOrDefault(a => a?.GetType() == typeof(T)) is not T objectToValidate)
-            return ProblemDetailsResults.BadRequest("Unable to validate the parameters.");
+            return ProblemDetailsResultsExtension.BadRequest("Unable to validate the parameters.");
 
         var validationResult = await _validator.ValidateAsync(objectToValidate);
         
         if (!validationResult.IsValid) 
-            return ProblemDetailsResults.BadRequest(validationResult);
+            return ProblemDetailsResultsExtension.BadRequest(validationResult);
 
         return await next(context);
+    }
+}
+
+/// <summary>
+///     Validator extensions for <see cref="RouteHandlerBuilder" />.
+/// </summary>
+public static class ValidationRouteHandlerBuilderExtensions
+{
+    /// <summary>
+    ///     Register a validator for the given type and annotate the endpoint to produce a validation result (HTTP 400).
+    /// </summary>
+    public static RouteHandlerBuilder Validate<T>(this RouteHandlerBuilder builder) where T : class
+    {
+        builder.AddEndpointFilter<ValidationFilterExtension<T>>();
+        builder.ProducesValidationProblem();
+        return builder;
     }
 }

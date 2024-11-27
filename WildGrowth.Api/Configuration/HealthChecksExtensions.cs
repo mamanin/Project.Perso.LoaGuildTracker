@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
-using WildGrowth.Infrastructure.Persistance;
+using WildGrowth.Infrastructure.Persistence;
 
-namespace WildGrowth.Api.Configurations;
+namespace WildGrowth.Api.Configuration;
 
 /// <summary>
 ///     Various health checks extensions
@@ -35,11 +35,12 @@ public static class HealthChecksExtensions
                 failureStatus: HealthStatus.Unhealthy,
                 tags: TagsDbContext
             );
+        
         return services;
     }
 
     /// <summary>
-    ///     Use health checks endpoints to setup application states
+    ///     Use health checks endpoints to set up application states
     ///     - healtz/startup : Determine if the application has started
     ///     - healtz/readiness : Determine if the application is ready to receive requests
     ///     - healtz/liveness : Determine if the application is up and running

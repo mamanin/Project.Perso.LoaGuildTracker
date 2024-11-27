@@ -2,7 +2,6 @@ using System.ComponentModel.DataAnnotations;
 using System.Net.Mime;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Http.HttpResults;
-using WildGrowth.Api.Results;
 using WildGrowth.Application.Exceptions;
 
 namespace WildGrowth.Api.Extensions;
@@ -67,9 +66,9 @@ public class ExceptionHandlerExtension : IExceptionHandler
     private ProblemHttpResult BuildResponse(Exception ex)
         => ex switch 
         {
-            NotFoundException nfe => ProblemDetailsResults.NotFound(nfe.Message),
-            ValidationException ve => ProblemDetailsResults.BadRequest(ve.Message),
-            BadHttpRequestException bre => ProblemDetailsResults.BadGatewayResponse(bre.Message),
-            _ => ProblemDetailsResults.ServerError("Something unexpected prevent the application to handle your request.")
+            NotFoundException nfe => ProblemDetailsResultsExtension.NotFound(nfe.Message),
+            ValidationException ve => ProblemDetailsResultsExtension.BadRequest(ve.Message),
+            BadHttpRequestException bre => ProblemDetailsResultsExtension.BadGatewayResponse(bre.Message),
+            _ => ProblemDetailsResultsExtension.ServerError("Something unexpected prevent the application to handle your request.")
         };
 }
