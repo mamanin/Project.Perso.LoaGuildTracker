@@ -5,17 +5,18 @@ namespace WildGrowth.Api.Options;
 /// <summary>
 ///     Options for the authorization.
 /// </summary>
-public class Adb2cAuthenticationOptions
+public class Adb2cOptions
 {
     /// <summary>
     ///		The options key.
     /// </summary>
-    public const string OptionsKey = "ADB2cAuthentication";
+    public const string OptionsKey = "B2CAuthentication";
 
     /// <summary>
     ///     Gets or sets the instance.
     /// </summary>
     [Required]
+    [RegularExpression(@"^https:\/\/.*.b2clogin.com$", ErrorMessage = $"{nameof(TenantId)} must be a valid instance.")]
     public string? Instance { get; set; }
     
     /// <summary>

@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Identity.Web;
+using WildGrowth.Api.Options;
 
 namespace WildGrowth.Api.Configuration;
 
@@ -18,7 +19,7 @@ public static class AuthenticationExtensions
     {
         services
             .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-            .AddMicrosoftIdentityWebApi(configuration.GetSection("Adb2cOptions.OptionsKey"));
+            .AddMicrosoftIdentityWebApi(configuration.GetSection(Adb2cOptions.OptionsKey));
 
         services.AddAuthorization();
 

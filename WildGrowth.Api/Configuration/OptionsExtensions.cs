@@ -19,12 +19,14 @@ public static class OptionsExtensions
         services
             .AddOptions<CosmosOptions>()
             .Bind(configuration.GetSection(CosmosOptions.OptionsKey))
-            .ValidateDataAnnotations();
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
         
         services
-            .AddOptions<Adb2cAuthenticationOptions>()
-            .Bind(configuration.GetSection(Adb2cAuthenticationOptions.OptionsKey))
-            .ValidateDataAnnotations();
+            .AddOptions<Adb2cOptions>()
+            .Bind(configuration.GetSection(Adb2cOptions.OptionsKey))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
         
         return services;
     }
