@@ -2,7 +2,7 @@
 
 namespace WildGrowth.Application.Services;
 
-public interface IQuery<out TResponse> { }
+public interface IQuery<out TResponse>;
 
 /// <summary>
 ///     Query handler interface for handling request in to <see cref="IQuery{TResponse}" />
