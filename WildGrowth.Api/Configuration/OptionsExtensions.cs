@@ -13,21 +13,22 @@ public static class OptionsExtensions
     /// </summary>
     /// <param name="services">Service collection for registering services.</param>
     /// <param name="configuration">Configuration properties.</param>
-    public static IServiceCollection AddApplicationOptions(this IServiceCollection services, IConfiguration configuration)
+    public static IServiceCollection AddApplicationOptions(
+        this IServiceCollection services,
+        IConfiguration configuration)
     {
-
         services
             .AddOptions<CosmosOptions>()
             .Bind(configuration.GetSection(CosmosOptions.OptionsKey))
             .ValidateDataAnnotations()
             .ValidateOnStart();
-        
+
         services
             .AddOptions<Adb2cOptions>()
             .Bind(configuration.GetSection(Adb2cOptions.OptionsKey))
             .ValidateDataAnnotations()
             .ValidateOnStart();
-        
+
         return services;
     }
 }

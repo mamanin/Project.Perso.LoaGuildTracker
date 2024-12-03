@@ -16,8 +16,8 @@ public class ConfigurationEndpoint : IEndpoint
     {
         var config = endpoints
             .MapGroup("/config");
-            // TODO : enable authentication
-            // .RequireAuthorization();
+        // TODO : enable authentication
+        // .RequireAuthorization();
 
         config
             .MapGet(
@@ -28,11 +28,12 @@ public class ConfigurationEndpoint : IEndpoint
                     CancellationToken cancellationToken
                 ) =>
                 {
-                    var result = await bus.SendQueryAsync<GetRaidsConfigurationQuery, ConfigurationListResponse<RaidResponse>>(
-                        query,
-                        cancellationToken
-                    );
-                    
+                    var result =
+                        await bus.SendQueryAsync<GetRaidsConfigurationQuery, ConfigurationListResponse<RaidResponse>>(
+                            query,
+                            cancellationToken
+                        );
+
                     return Results.Ok(result);
                 })
             .Validate<GetRaidsConfigurationQuery>()

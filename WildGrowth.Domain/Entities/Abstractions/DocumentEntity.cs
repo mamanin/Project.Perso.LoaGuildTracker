@@ -13,17 +13,17 @@ public abstract class DocumentEntity : DomainEntity
     /// </summary>
     [JsonPropertyName("id")]
     public string Id => $"{DocumentType}|{DocumentId}";
-    
+
     /// <summary>
     ///     Type of the document.
     /// </summary>
     public Guid DocumentId { get; set; }
-    
+
     /// <summary>
     ///     Type of the document.
     /// </summary>
     public abstract DocumentType DocumentType { get; set; }
-    
+
     /// <summary>
     ///     Timestamp of the document.
     /// </summary>

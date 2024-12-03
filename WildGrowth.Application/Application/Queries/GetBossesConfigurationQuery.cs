@@ -18,13 +18,15 @@ public class GetRaidsConfigurationQueryValidator : AbstractValidator<GetRaidsCon
 /// <summary>
 ///    Handler for <see cref="GetRaidsConfigurationQuery" />.
 /// </summary>
-public class GetRaidsConfigurationQueryHandler : IQueryHandler<GetRaidsConfigurationQuery, ConfigurationListResponse<RaidResponse>>
+public class
+    GetRaidsConfigurationQueryHandler : IQueryHandler<GetRaidsConfigurationQuery,
+    ConfigurationListResponse<RaidResponse>>
 {
-    public GetRaidsConfigurationQueryHandler()
-    {
-    }
+    public GetRaidsConfigurationQueryHandler() { }
 
-    public async Task<ConfigurationListResponse<RaidResponse>> HandleAsync(GetRaidsConfigurationQuery query, CancellationToken cancellationToken)
+    public async Task<ConfigurationListResponse<RaidResponse>> HandleAsync(
+        GetRaidsConfigurationQuery query,
+        CancellationToken cancellationToken)
     {
         await Task.Delay(1, cancellationToken);
         return new ConfigurationListResponse<RaidResponse>();

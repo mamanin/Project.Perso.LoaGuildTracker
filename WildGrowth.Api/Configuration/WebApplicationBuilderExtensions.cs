@@ -16,10 +16,10 @@ public static class WebApplicationBuilderExtensions
     {
         // Add console output to support default logging solution at container level
         builder.Logging.AddConsole();
-        
-		// Add options
-		builder.Services.AddApplicationOptions(builder.Configuration);
-        
+
+        // Add options
+        builder.Services.AddApplicationOptions(builder.Configuration);
+
         // TODO : Uncomment the following line to add logging through Application Insights
         // // Add monitoring through OpenTelemetry
         // builder.AddOpenTelemetry(builder.Configuration);

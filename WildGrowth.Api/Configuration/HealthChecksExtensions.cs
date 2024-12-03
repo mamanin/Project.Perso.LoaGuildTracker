@@ -15,7 +15,7 @@ public static class HealthChecksExtensions
     private const string HealthCheckStartupName = "startup";
     private const string HealthCheckReadinessName = "readiness";
     private const string HealthCheckLivenessName = "liveness";
-    
+
     private static readonly string[] TagsDbContext = [ServicesName];
 
     /// <summary>
@@ -35,7 +35,7 @@ public static class HealthChecksExtensions
                 failureStatus: HealthStatus.Unhealthy,
                 tags: TagsDbContext
             );
-        
+
         return services;
     }
 
@@ -82,14 +82,16 @@ public static class HealthChecksExtensions
                 healthCheckGroup
                     .MapHealthChecks(
                         HealthCheckReadinessName,
-                        new HealthCheckOptions { ResultStatusCodes = resultStatusCodes, Predicate = r => r.Tags.Contains(ServicesName) }
+                        new HealthCheckOptions
+                            { ResultStatusCodes = resultStatusCodes, Predicate = r => r.Tags.Contains(ServicesName) }
                     )
                     .AllowAnonymous();
 
                 healthCheckGroup
                     .MapHealthChecks(
                         HealthCheckLivenessName,
-                        new HealthCheckOptions { ResultStatusCodes = resultStatusCodes, Predicate = r => r.Tags.Contains(ServicesName) }
+                        new HealthCheckOptions
+                            { ResultStatusCodes = resultStatusCodes, Predicate = r => r.Tags.Contains(ServicesName) }
                     )
                     .AllowAnonymous();
             }

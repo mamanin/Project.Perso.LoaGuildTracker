@@ -38,7 +38,8 @@ public static class ConfigurationExtensions
     )
     {
         var value = configuration.GetValue<string>(key);
-        if (value is not null) return value.ToUri();
+        if (value is not null)
+            return value.ToUri();
 
         throw new ArgumentException($"The parameter \"{key}\" was not in the expected uri format");
     }
@@ -129,9 +130,11 @@ public static class ConfigurationExtensions
         string key
     )
     {
-        var entries = configuration.GetRequiredString(key)
+        var entries = configuration
+            .GetRequiredString(key)
             .Split(splitCharacter);
-        if (index < entries.Length) return entries[index];
+        if (index < entries.Length)
+            return entries[index];
 
         throw new ArgumentException(
             $"The index \"{index.ToString(CultureInfo.InvariantCulture)}\" does not math the parameter \"{key}\" array length."
@@ -152,7 +155,8 @@ public static class ConfigurationExtensions
     )
     {
         var value = configuration.GetValue<TType>(key);
-        if (value is null) throw new ArgumentException($"The parameter \"{key}\" is missing.");
+        if (value is null)
+            throw new ArgumentException($"The parameter \"{key}\" is missing.");
 
         return value;
     }

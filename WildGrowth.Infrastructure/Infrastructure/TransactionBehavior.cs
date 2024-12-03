@@ -73,13 +73,17 @@ public class TransactionBehaviour<TRequest, TResponse>
         _logger = logger ?? throw new ArgumentException(nameof(ILogger));
     }
 
-    public async Task<TResponse> Handle(TRequest request, RequestHandlerDelegate<TResponse> next, CancellationToken cancellationToken)
+    public async Task<TResponse> Handle(
+        TRequest request,
+        RequestHandlerDelegate<TResponse> next,
+        CancellationToken cancellationToken)
     {
         var typeName = request.GetType().Name;
         var result = new TransactionExecutionResult<TResponse>();
 
         // Rollforward if a pre-existring transaction is active
-        if (_transactionHandler.HasActiveTransaction) return await next();
+        if (_transactionHandler.HasActiveTransaction)
+            return await next();
 
         // Embbed transaction processing into the EF execution strategy
         // https://learn.microsoft.com/en-us/dotnet/architecture/microservices/implement-resilient-applications/implement-resilient-entity-framework-core-sql-connections

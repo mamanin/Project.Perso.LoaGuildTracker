@@ -14,12 +14,12 @@ public class RaidEntity : ConfigurationDocumentEntity
     ///     Identifier of the raid.
     /// </summary>
     public override DocumentType DocumentType { get; set; } = DocumentType.RaidDocument;
-    
+
     /// <summary>
     ///     Image url of the raid.
     /// </summary>
     public required string ImageUrl { get; set; }
-    
+
     /// <summary>
     ///     Order of the raid.
     /// </summary>

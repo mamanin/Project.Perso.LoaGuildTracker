@@ -48,7 +48,10 @@ public static partial class LoggerExtension
         "Begin transaction with identifier \"{TransactionIdentifier}\" to handle command \"{CommandName}\".",
         EventName = nameof(DebugBeginTransaction)
     )]
-    public static partial void DebugBeginTransaction(this ILogger logger, Guid transactionIdentifier, string commandName);
+    public static partial void DebugBeginTransaction(
+        this ILogger logger,
+        Guid transactionIdentifier,
+        string commandName);
 
     [LoggerMessage(
         101304,
@@ -56,7 +59,10 @@ public static partial class LoggerExtension
         "Commit transaction with identifier \"{TransactionIdentifier}\" to handle command \"{CommandName}\".",
         EventName = nameof(DebugCommitTransaction)
     )]
-    public static partial void DebugCommitTransaction(this ILogger logger, Guid transactionIdentifier, string commandName);
+    public static partial void DebugCommitTransaction(
+        this ILogger logger,
+        Guid transactionIdentifier,
+        string commandName);
 
     [LoggerMessage(
         101305,
@@ -64,7 +70,10 @@ public static partial class LoggerExtension
         "Rollback transaction with identifier \"{TransactionIdentifier}\" to handle command \"{CommandName}\".",
         EventName = nameof(DebugRollbackTransaction)
     )]
-    public static partial void DebugRollbackTransaction(this ILogger logger, Guid transactionIdentifier, string commandName);
+    public static partial void DebugRollbackTransaction(
+        this ILogger logger,
+        Guid transactionIdentifier,
+        string commandName);
 
     [LoggerMessage(
         301300,

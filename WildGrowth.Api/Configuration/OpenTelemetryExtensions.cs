@@ -43,7 +43,8 @@ public static class OpenTelemetryExtensions
                 c =>
                 {
                     c.SetResourceBuilder(resourceBuilder);
-                    c.AddAzureMonitorLogExporter(config => config.ConnectionString = applicationInsightsConnectionString);
+                    c.AddAzureMonitorLogExporter(
+                        config => config.ConnectionString = applicationInsightsConnectionString);
                 }
             );
 
@@ -71,7 +72,8 @@ public static class OpenTelemetryExtensions
                             );
                         }
                     );
-                    c.AddAzureMonitorMetricExporter(config => config.ConnectionString = applicationInsightsConnectionString);
+                    c.AddAzureMonitorMetricExporter(config
+                        => config.ConnectionString = applicationInsightsConnectionString);
                 }
             )
             .WithTracing(
@@ -85,7 +87,8 @@ public static class OpenTelemetryExtensions
                     c.AddAspNetCoreInstrumentation();
                     c.AddHttpClientInstrumentation();
                     c.AddEntityFrameworkCoreInstrumentation();
-                    c.AddAzureMonitorTraceExporter(config => config.ConnectionString = applicationInsightsConnectionString);
+                    c.AddAzureMonitorTraceExporter(config
+                        => config.ConnectionString = applicationInsightsConnectionString);
                 }
             );
 

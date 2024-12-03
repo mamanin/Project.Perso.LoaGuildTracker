@@ -25,36 +25,38 @@ public static class ServiceCollectionExtensions
     /// <param name="services"></param>
     /// <param name="configuration"></param>
     /// <returns></returns>
-    public static IServiceCollection AddApplicationServices(this IServiceCollection services, IConfiguration configuration)
+    public static IServiceCollection AddApplicationServices(
+        this IServiceCollection services,
+        IConfiguration configuration)
     {
         var applicationAssembly = typeof(ApplicationTargetAssembly).Assembly;
-        
+
         // Add endpoints API explorer
         services.AddEndpointsApiExplorer();
 
         // Add API documentation
         services.AddOpenApi("spec");
         services.AddSwaggerGen();
-        
+
         // Request context for user information and others
         services.AddHttpContextAccessor();
 
         // Add validators
         services.AddValidatorsFromAssembly(applicationAssembly);
-        
+
         // Add handling buses
         services.AddHandlingBuses(applicationAssembly);
-        
+
         // TODO
         // Add authentication
         // services.AddAuthentication(configuration);
-        
+
         // Add database related services and application context
         services.AddDbContext<ApplicationContext>(
             (serviceProvider, contextOptions) =>
             {
                 var cosmosOptions = serviceProvider.GetRequiredService<IOptions<CosmosOptions>>().Value;
-                
+
                 contextOptions.UseCosmos(
                     cosmosOptions.ConnectionString,
                     cosmosOptions.DatabaseName,
@@ -74,7 +76,7 @@ public static class ServiceCollectionExtensions
 
         // Integration event service
         services.AddScoped<IBusinessEventService, BusinessEventService>();
-        
+
         // Add Health checks
         services.AddApplicationHealthChecks();
 

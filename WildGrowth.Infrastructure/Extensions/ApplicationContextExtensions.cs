@@ -15,9 +15,11 @@ public static class ApplicationContextExtensions
     public static ModelBuilder SetEntityContainer(this ModelBuilder modelBuilder, string containerName)
     {
         // ⚠️ Add the model in the correct container to map the entities to the correct container
-        var entityTypes = modelBuilder.Model
+        var entityTypes = modelBuilder
+            .Model
             .GetEntityTypes()
-            .Where(e => e.ClrType.Namespace != null && e.ClrType.Namespace.Contains($"{_baseNamespace}.{containerName}"))
+            .Where(e => e.ClrType.Namespace != null
+                        && e.ClrType.Namespace.Contains($"{_baseNamespace}.{containerName}"))
             .ToList();
 
         foreach (var entityType in entityTypes)

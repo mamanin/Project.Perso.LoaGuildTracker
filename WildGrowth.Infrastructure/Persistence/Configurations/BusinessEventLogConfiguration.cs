@@ -16,7 +16,7 @@ public class BusinessEventLogConfiguration : IEntityTypeConfiguration<BusinessEv
 
         builder
             .HasIndex(l => l.TransactionId);
-        
+
         builder
             .Property(e => e.TransactionId)
             .HasMaxLength(100);
@@ -24,7 +24,7 @@ public class BusinessEventLogConfiguration : IEntityTypeConfiguration<BusinessEv
         builder
             .Property(e => e.EventName)
             .HasMaxLength(100);
-        
+
         builder
             .Property(e => e.Content)
             .HasMaxLength(1000);

@@ -62,7 +62,8 @@ public static class ServiceCollectionExtensions
             .Where(
                 t =>
                     t is { IsClass: true, IsAbstract: false } &&
-                    t.GetInterfaces()
+                    t
+                        .GetInterfaces()
                         .Any(
                             i =>
                                 i.IsGenericType &&

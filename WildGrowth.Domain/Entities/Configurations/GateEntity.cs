@@ -9,12 +9,12 @@ public class GateEntity
     ///     Number of the gate.
     /// </summary>
     public int Number { get; set; }
-    
+
     /// <summary>
     ///     Type of the gate.
     /// </summary>
     public int Gold { get; set; }
-    
+
     /// <summary>
     ///     Minimum item level of the gate.
     /// </summary>

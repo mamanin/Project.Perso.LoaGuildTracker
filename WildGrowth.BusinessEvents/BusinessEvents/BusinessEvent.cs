@@ -17,7 +17,6 @@ public abstract record BusinessEvent
     public DateTime CreationDate { get; private init; } = DateTime.UtcNow;
 }
 
-
 /// <summary>
 ///     Contains the names of the business events.
 /// </summary>

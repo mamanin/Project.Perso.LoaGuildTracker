@@ -22,6 +22,6 @@ public interface IBusinessEventService
     /// <param name="cancellationToken"></param>
     /// <typeparam name="TBusinessEvent"></typeparam>
     /// <returns></returns>
-    Task EnqueueAsync<TBusinessEvent>(TBusinessEvent integrationEvent, CancellationToken cancellationToken) 
+    Task EnqueueAsync<TBusinessEvent>(TBusinessEvent integrationEvent, CancellationToken cancellationToken)
         where TBusinessEvent : BusinessEvent;
 }

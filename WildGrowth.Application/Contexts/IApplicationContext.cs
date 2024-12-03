@@ -8,7 +8,7 @@ namespace WildGrowth.Application.Contexts;
 ///     Application context for the current application.
 /// </summary>
 public interface IApplicationContext
-{ 
+{
     /// <summary>
     ///     Raids DbSet.
     /// </summary>

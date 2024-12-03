@@ -28,8 +28,8 @@ public class ValidationFilterExtension<T> : IEndpointFilter where T : class
             return ProblemDetailsResultsExtension.BadRequest("Unable to validate the parameters.");
 
         var validationResult = await _validator.ValidateAsync(objectToValidate);
-        
-        if (!validationResult.IsValid) 
+
+        if (!validationResult.IsValid)
             return ProblemDetailsResultsExtension.BadRequest(validationResult);
 
         return await next(context);

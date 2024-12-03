@@ -17,7 +17,8 @@ namespace WildGrowth.Infrastructure.Persistence;
 /// <summary>
 ///     Application context for the current application.
 /// </summary>
-public class ApplicationContext : DbContext, IUnitOfWorkHandler, ITransactionHandler, IApplicationContext, ISystemContext
+public class ApplicationContext : DbContext, IUnitOfWorkHandler, ITransactionHandler, IApplicationContext,
+    ISystemContext
 {
     private readonly ILogger<ApplicationContext> _logger;
     private readonly IPublisher _publisher;
@@ -44,17 +45,17 @@ public class ApplicationContext : DbContext, IUnitOfWorkHandler, ITransactionHan
         _logger = logger;
         _cosmosOptions = cosmosOptions.Value;
     }
-    
+
     /// <inheritdoc />
     public DbSet<RaidEntity> Raids => Set<RaidEntity>();
-    
+
     /// <inheritdoc />
     public DbSet<BusinessEventLog> IntegrationEventLogs => Set<BusinessEventLog>();
 
     /// <inheritdoc />
     public Task<int> SaveChangesDirectAsync(CancellationToken cancellationToken)
         => base.SaveChangesAsync(
-            true, 
+            true,
             cancellationToken);
 
     /// <inheritdoc />
@@ -73,11 +74,11 @@ public class ApplicationContext : DbContext, IUnitOfWorkHandler, ITransactionHan
     public async Task<IDbContextTransaction> BeginTransactionAsync(CancellationToken cancellationToken)
     {
         if (_currentTransaction is not null)
-            throw new InvalidOperationException("A new transaction could not be created while another one is available.");
-        
+            throw new InvalidOperationException(
+                "A new transaction could not be created while another one is available.");
+
         _currentTransaction = await Database.BeginTransactionAsync(cancellationToken);
         return _currentTransaction;
-
     }
 
     /// <inheritdoc />
@@ -177,8 +178,10 @@ public class ApplicationContext : DbContext, IUnitOfWorkHandler, ITransactionHan
     protected virtual void Dispose(bool disposing)
     {
         base.Dispose();
-        if (_disposed) return;
-        if (disposing) _currentTransaction?.Dispose();
+        if (_disposed)
+            return;
+        if (disposing)
+            _currentTransaction?.Dispose();
 
         _disposed = true;
     }

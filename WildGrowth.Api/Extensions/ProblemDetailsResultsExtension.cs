@@ -68,7 +68,7 @@ public static class ProblemDetailsResultsExtension
     public static ProblemHttpResult Forbidden()
         => TypedResults.Problem(
             BuildProblemDetails(
-                StatusCodes.Status403Forbidden, 
+                StatusCodes.Status403Forbidden,
                 "https://www.rfc-editor.org/rfc/rfc7231#section-6.5.3",
                 "Forbidden",
                 "You must provide authentication to perform this action."));
@@ -113,9 +113,9 @@ public static class ProblemDetailsResultsExtension
     /// <returns></returns>
     private static ProblemDetails BuildBadRequestResponse(string message)
         => BuildProblemDetails(
-            StatusCodes.Status400BadRequest, 
-            "https://datatracker.ietf.org/html/rfc7231#section-6.5.1", 
-            "BadRequest", 
+            StatusCodes.Status400BadRequest,
+            "https://datatracker.ietf.org/html/rfc7231#section-6.5.1",
+            "BadRequest",
             message);
 
     /// <summary>
@@ -126,11 +126,12 @@ public static class ProblemDetailsResultsExtension
     /// <param name="tittle"></param>
     /// <param name="detail"></param>
     /// <returns></returns>
-    private static ProblemDetails BuildProblemDetails(int status, string type, string tittle, string detail) 
-        => new() { 
+    private static ProblemDetails BuildProblemDetails(int status, string type, string tittle, string detail)
+        => new()
+        {
             Status = status,
             Type = type,
             Title = tittle,
-            Detail = detail 
+            Detail = detail
         };
 }

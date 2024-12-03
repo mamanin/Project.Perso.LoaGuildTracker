@@ -23,7 +23,8 @@ public interface IUnitOfWorkHandler : IDisposable
 /// </summary>
 /// <typeparam name="TRequest"></typeparam>
 /// <typeparam name="TResponse"></typeparam>
-public class UnitOfWorkBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse> where TRequest : IRequest<TResponse>
+public class UnitOfWorkBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse>
+    where TRequest : IRequest<TResponse>
 {
     private readonly ILogger<UnitOfWorkBehavior<TRequest, TResponse>> _logger;
     private readonly IUnitOfWorkHandler _unitOfWork;

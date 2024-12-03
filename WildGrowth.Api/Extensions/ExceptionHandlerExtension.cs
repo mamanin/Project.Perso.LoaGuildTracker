@@ -29,14 +29,17 @@ public class ExceptionHandlerExtension : IExceptionHandler
     /// <param name="exception"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    public async ValueTask<bool> TryHandleAsync(HttpContext httpContext, Exception exception, CancellationToken cancellationToken)
+    public async ValueTask<bool> TryHandleAsync(
+        HttpContext httpContext,
+        Exception exception,
+        CancellationToken cancellationToken)
     {
         await SetContextResponseAsync(
             httpContext,
             BuildResponse(exception),
             cancellationToken
         );
-        
+
         return true;
     }
 
@@ -47,12 +50,15 @@ public class ExceptionHandlerExtension : IExceptionHandler
     /// <param name="response"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    private static Task SetContextResponseAsync(HttpContext context, ProblemHttpResult response, CancellationToken cancellationToken)
+    private static Task SetContextResponseAsync(
+        HttpContext context,
+        ProblemHttpResult response,
+        CancellationToken cancellationToken)
     {
         context.Response.Clear();
         context.Response.StatusCode = response.StatusCode;
         context.Response.ContentType = MediaTypeNames.Application.Json;
-        
+
         return context.Response.WriteAsJsonAsync(
             response.ProblemDetails,
             cancellationToken);
@@ -64,11 +70,12 @@ public class ExceptionHandlerExtension : IExceptionHandler
     /// <param name="ex"></param>
     /// <returns></returns>
     private ProblemHttpResult BuildResponse(Exception ex)
-        => ex switch 
+        => ex switch
         {
             NotFoundException nfe => ProblemDetailsResultsExtension.NotFound(nfe.Message),
             ValidationException ve => ProblemDetailsResultsExtension.BadRequest(ve.Message),
             BadHttpRequestException bre => ProblemDetailsResultsExtension.BadGatewayResponse(bre.Message),
-            _ => ProblemDetailsResultsExtension.ServerError("Something unexpected prevent the application to handle your request.")
+            _ => ProblemDetailsResultsExtension.ServerError(
+                "Something unexpected prevent the application to handle your request.")
         };
 }

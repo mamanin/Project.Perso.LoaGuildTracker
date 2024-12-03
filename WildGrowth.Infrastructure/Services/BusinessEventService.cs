@@ -38,14 +38,14 @@ public class BusinessEventService : IBusinessEventService
     ) where TBusinessEvent : BusinessEvent
     {
         var integrationEventType = typeof(TBusinessEvent);
-        
+
         _logger.DebugEnqueuingBusinessEvent(
             integrationEventType.Name,
             integrationEvent.Id
         );
-        
+
         var transactionIdentifier = _transactionHandler.GetTransactionIdentifier();
-        
+
         var eventBody = JsonSerializer.Serialize(
             integrationEvent,
             integrationEventType,
@@ -59,7 +59,7 @@ public class BusinessEventService : IBusinessEventService
             eventBody,
             transactionIdentifier
         );
-        
+
         await _systemContext.IntegrationEventLogs.AddAsync(
             eventLogEntry,
             cancellationToken
@@ -72,7 +72,7 @@ public class BusinessEventService : IBusinessEventService
             .IntegrationEventLogs
             .Where(e => e.TransactionId == transactionId)
             .ToListAsync(cancellationToken);
-        
+
         foreach (var integrationEvent in pendingEvents)
         {
             _logger.DebugPublishingBusinessEvent(integrationEvent.EventName, integrationEvent.EventId);
