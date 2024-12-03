@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Identity.Web;
-using WildGrowth.Api.Options;
+using WildGrowth.Infrastructure.Options;
 
 namespace WildGrowth.Api.Configuration;
 

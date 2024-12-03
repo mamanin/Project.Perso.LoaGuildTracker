@@ -1,4 +1,4 @@
-﻿namespace WildGrowth.Domain.Entities;
+﻿namespace WildGrowth.Domain.Entities.Configurations;
 
 /// <summary>
 ///     Represents a gate entity in the cosmos db.

@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using WildGrowth.Domain.Entities;
+using WildGrowth.Domain.Entities.Configurations;
 
 namespace WildGrowth.Application.Contexts;
 

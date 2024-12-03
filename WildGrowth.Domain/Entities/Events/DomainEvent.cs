@@ -2,7 +2,7 @@ using MediatR;
 
 namespace WildGrowth.Domain.Entities.Events;
 
-public interface IDomainEvent : INotification { }
+public interface IDomainEvent : INotification;
 
 public abstract class DomainEvent : IDomainEvent
 {

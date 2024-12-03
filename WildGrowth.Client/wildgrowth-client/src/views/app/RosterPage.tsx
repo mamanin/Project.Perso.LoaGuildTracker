@@ -40,6 +40,20 @@ const RosterPage = () => {
               characterDetails={character}/>
           ))
         }
+        {
+          rosterCharactersDetails.map((character) => (
+            <UpsertCharacterCard
+              key={character.id}
+              characterDetails={character}/>
+          ))
+        }
+        {
+          rosterCharactersDetails.map((character) => (
+            <UpsertCharacterCard
+              key={character.id}
+              characterDetails={character}/>
+          ))
+        }
         <UpsertCharacterCard/>
       </Box>
     </Box>

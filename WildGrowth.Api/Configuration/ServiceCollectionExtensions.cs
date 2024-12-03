@@ -2,13 +2,13 @@
 using Microsoft.Azure.Cosmos;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
-using WildGrowth.Api.Options;
 using WildGrowth.Application;
 using WildGrowth.Application.Contexts;
 using WildGrowth.Application.Services;
 using WildGrowth.Infrastructure.Application;
 using WildGrowth.Infrastructure.Configuration;
 using WildGrowth.Infrastructure.Infrastructure;
+using WildGrowth.Infrastructure.Options;
 using WildGrowth.Infrastructure.Persistence;
 using WildGrowth.Infrastructure.Services;
 
@@ -56,8 +56,8 @@ public static class ServiceCollectionExtensions
                 var cosmosOptions = serviceProvider.GetRequiredService<IOptions<CosmosOptions>>().Value;
                 
                 contextOptions.UseCosmos(
-                    cosmosOptions.ConnectionString!,
-                    cosmosOptions.DatabaseName!,
+                    cosmosOptions.ConnectionString,
+                    cosmosOptions.DatabaseName,
                     options =>
                     {
                         options.ConnectionMode(ConnectionMode.Direct);

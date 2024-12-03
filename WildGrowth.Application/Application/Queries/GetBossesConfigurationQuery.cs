@@ -20,10 +20,8 @@ public class GetRaidsConfigurationQueryValidator : AbstractValidator<GetRaidsCon
 /// </summary>
 public class GetRaidsConfigurationQueryHandler : IQueryHandler<GetRaidsConfigurationQuery, ConfigurationListResponse<RaidResponse>>
 {
-    public GetRaidsConfigurationQueryHandler(IApplicationContext applicationContext)
+    public GetRaidsConfigurationQueryHandler()
     {
-        var t = applicationContext.Raids;
-        var l = t;
     }
 
     public async Task<ConfigurationListResponse<RaidResponse>> HandleAsync(GetRaidsConfigurationQuery query, CancellationToken cancellationToken)

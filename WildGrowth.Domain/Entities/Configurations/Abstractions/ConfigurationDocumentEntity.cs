@@ -1,0 +1,19 @@
+﻿using WildGrowth.Domain.Entities.Abstractions;
+
+namespace WildGrowth.Domain.Entities.Configurations.Abstractions;
+
+/// <summary>
+///     Represents a configuration document entity in the cosmos db.
+/// </summary>
+public abstract class ConfigurationDocumentEntity : DocumentEntity
+{
+    /// <summary>
+    ///     Name of the entity.
+    /// </summary>
+    public required string Name { get; set; }
+
+    /// <summary>
+    ///     Type of the entity.
+    /// </summary>
+    public required string Type { get; set; }
+}

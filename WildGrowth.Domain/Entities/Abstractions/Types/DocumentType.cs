@@ -1,8 +1,7 @@
-﻿namespace WildGrowth.Domain.Entities.Types;
+﻿namespace WildGrowth.Domain.Entities.Abstractions.Types;
 
 public enum DocumentType
 {
     RaidDocument,
     ClassDocument,
-    
 }

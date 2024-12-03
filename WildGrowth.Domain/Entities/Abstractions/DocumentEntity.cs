@@ -1,5 +1,5 @@
 ﻿using System.Text.Json.Serialization;
-using WildGrowth.Domain.Entities.Types;
+using WildGrowth.Domain.Entities.Abstractions.Types;
 
 namespace WildGrowth.Domain.Entities.Abstractions;
 
@@ -11,7 +11,13 @@ public abstract class DocumentEntity : DomainEntity
     /// <summary>
     ///     Identifier of the document.
     /// </summary>
-    public Guid Id { get; set; }
+    [JsonPropertyName("id")]
+    public string Id => $"{DocumentType}|{DocumentId}";
+    
+    /// <summary>
+    ///     Type of the document.
+    /// </summary>
+    public Guid DocumentId { get; set; }
     
     /// <summary>
     ///     Type of the document.

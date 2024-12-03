@@ -2,12 +2,14 @@ using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using WildGrowth.Application.Contexts;
-using WildGrowth.Domain.Entities;
 using WildGrowth.Domain.Entities.Abstractions;
+using WildGrowth.Domain.Entities.Configurations;
 using WildGrowth.Infrastructure.Application;
 using WildGrowth.Infrastructure.Extensions;
 using WildGrowth.Infrastructure.Infrastructure;
+using WildGrowth.Infrastructure.Options;
 using WildGrowth.Infrastructure.Persistence.Internal;
 
 namespace WildGrowth.Infrastructure.Persistence;
@@ -19,6 +21,7 @@ public class ApplicationContext : DbContext, IUnitOfWorkHandler, ITransactionHan
 {
     private readonly ILogger<ApplicationContext> _logger;
     private readonly IPublisher _publisher;
+    private readonly CosmosOptions _cosmosOptions;
 
     private IDbContextTransaction? _currentTransaction;
     private bool _disposed;
@@ -29,15 +32,17 @@ public class ApplicationContext : DbContext, IUnitOfWorkHandler, ITransactionHan
     /// <param name="options"></param>
     /// <param name="publisher"></param>
     /// <param name="logger"></param>
+    /// <param name="cosmosOptions"></param>
     public ApplicationContext(
         DbContextOptions<ApplicationContext> options,
         IPublisher publisher,
-        ILogger<ApplicationContext> logger
-    )
+        ILogger<ApplicationContext> logger,
+        IOptions<CosmosOptions> cosmosOptions)
         : base(options)
     {
         _publisher = publisher;
         _logger = logger;
+        _cosmosOptions = cosmosOptions.Value;
     }
     
     /// <inheritdoc />
@@ -182,7 +187,16 @@ public class ApplicationContext : DbContext, IUnitOfWorkHandler, ITransactionHan
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         // Retrieve all IEntityTypeConfiguration implemented types in the current assembly
-        modelBuilder.ApplyConfigurationsFromAssembly(typeof(InfrastructureTargetAssembly).Assembly);
+        modelBuilder
+            .ApplyConfigurationsFromAssembly(typeof(InfrastructureTargetAssembly).Assembly);
+
+        modelBuilder
+            .SetEntityContainer(_cosmosOptions.DataContainerName);
+        modelBuilder
+            .SetEntityContainer(_cosmosOptions.ConfigurationContainerName);
+        modelBuilder
+            .SetEntityContainer(_cosmosOptions.EventContainerName);
+
         base.OnModelCreating(modelBuilder);
     }
 

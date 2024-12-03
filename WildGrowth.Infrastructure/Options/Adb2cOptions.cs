@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace WildGrowth.Api.Options;
+namespace WildGrowth.Infrastructure.Options;
 
 /// <summary>
 ///     Options for the authorization.

@@ -1,28 +1,19 @@
 ﻿using System.Collections.Frozen;
-using WildGrowth.Domain.Entities.Abstractions;
-using WildGrowth.Domain.Entities.Types;
+using WildGrowth.Domain.Entities.Abstractions.Types;
+using WildGrowth.Domain.Entities.Configurations.Abstractions;
+using WildGrowth.Domain.Entities.Configurations.Types;
 
-namespace WildGrowth.Domain.Entities;
+namespace WildGrowth.Domain.Entities.Configurations;
 
 /// <summary>
 ///     Represents a raid entity in the cosmos db.
 /// </summary>
-public class RaidEntity : DocumentEntity
+public class RaidEntity : ConfigurationDocumentEntity
 {
     /// <summary>
     ///     Identifier of the raid.
     /// </summary>
     public override DocumentType DocumentType { get; set; } = DocumentType.RaidDocument;
-
-    /// <summary>
-    ///     Name of the raid.
-    /// </summary>
-    public required string Name { get; set; }
-
-    /// <summary>
-    ///     Type of the raid.
-    /// </summary>
-    public required string Type { get; set; }
     
     /// <summary>
     ///     Image url of the raid.
@@ -32,10 +23,10 @@ public class RaidEntity : DocumentEntity
     /// <summary>
     ///     Order of the raid.
     /// </summary>
-    public int Order { get; set; }
+    public required int Order { get; set; }
 
     /// <summary>
     ///     Gates of the raid.
     /// </summary>
-    public required FrozenDictionary<GateType, List<GateEntity>> Gates { get; set; }
+    public required FrozenDictionary<GateType, List<GateEntity>> Gates { get; init; }
 }
