@@ -11,6 +11,10 @@ public class RaidConfiguration : IEntityTypeConfiguration<Raid>
         builder
             .HasPartitionKey(e => e.Type)
             .HasKey(e => e.Id);
+        
+        builder
+            .Property(e => e.DocumentType)
+            .HasConversion<string>();
 
         builder
             .Ignore(e => e.Gates);
