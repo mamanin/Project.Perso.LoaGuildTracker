@@ -1,5 +1,6 @@
 using MediatR;
 using Microsoft.Extensions.Logging;
+using WildGrowth.Domain.Entities.Abstractions;
 using WildGrowth.Infrastructure.Extensions;
 
 namespace WildGrowth.Infrastructure.Infrastructure;

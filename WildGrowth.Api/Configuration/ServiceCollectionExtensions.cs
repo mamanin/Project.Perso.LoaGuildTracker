@@ -4,13 +4,13 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using WildGrowth.Application;
 using WildGrowth.Application.Contexts;
-using WildGrowth.Application.Services;
+using WildGrowth.Application.Repositories.Cosmos.Configurations;
 using WildGrowth.Infrastructure.Application;
 using WildGrowth.Infrastructure.Configuration;
 using WildGrowth.Infrastructure.Infrastructure;
 using WildGrowth.Infrastructure.Options;
 using WildGrowth.Infrastructure.Persistence;
-using WildGrowth.Infrastructure.Services;
+using WildGrowth.Infrastructure.Repositories.Cosmos.Configurations;
 
 namespace WildGrowth.Api.Configuration;
 
@@ -72,10 +72,9 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IApplicationContext>(provider => provider.GetRequiredService<ApplicationContext>());
         services.AddScoped<ISystemContext>(provider => provider.GetRequiredService<ApplicationContext>());
         services.AddScoped<IUnitOfWorkHandler>(provider => provider.GetRequiredService<ApplicationContext>());
-        services.AddScoped<ITransactionHandler>(provider => provider.GetRequiredService<ApplicationContext>());
-
-        // Integration event service
-        services.AddScoped<IBusinessEventService, BusinessEventService>();
+        
+        // Add repositories
+        services.AddScoped<IRaidRepository, RaidRepository>();
 
         // Add Health checks
         services.AddApplicationHealthChecks();

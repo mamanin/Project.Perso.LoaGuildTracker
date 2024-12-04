@@ -1,6 +1,3 @@
-using Microsoft.EntityFrameworkCore;
-using WildGrowth.Infrastructure.Persistence.Internal;
-
 namespace WildGrowth.Infrastructure.Application;
 
 /// <summary>
@@ -8,11 +5,6 @@ namespace WildGrowth.Infrastructure.Application;
 /// </summary>
 public interface ISystemContext
 {
-    /// <summary>
-    ///     Integration event logs.
-    /// </summary>
-    public DbSet<BusinessEventLog> IntegrationEventLogs { get; }
-
     /// <summary>
     ///     Save changes directly without any oevent handling.
     /// </summary>

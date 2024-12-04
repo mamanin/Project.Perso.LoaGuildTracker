@@ -28,7 +28,6 @@ public static class ServiceCollectionExtensions
             c => c.RegisterServicesFromAssembly(targetAssembly)
         );
 
-        services.AddTransient(typeof(IPipelineBehavior<,>), typeof(TransactionBehaviour<,>));
         services.AddTransient(typeof(IPipelineBehavior<,>), typeof(UnitOfWorkBehavior<,>));
 
         // Add command and query buses

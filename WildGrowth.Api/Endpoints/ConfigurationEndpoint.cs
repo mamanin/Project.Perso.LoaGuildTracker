@@ -40,7 +40,6 @@ public class ConfigurationEndpoint : IEndpoint
             // TODO : enable ADB2C scopes
             // .RequireScope(WildGrowthScopes.ReadConfig)
             .Produces(StatusCodes.Status200OK)
-            .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .WithName(nameof(GetRaidsConfigurationQuery))

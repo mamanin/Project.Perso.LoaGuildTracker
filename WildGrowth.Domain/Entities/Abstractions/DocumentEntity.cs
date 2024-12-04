@@ -12,7 +12,13 @@ public abstract class DocumentEntity : DomainEntity
     ///     Identifier of the document.
     /// </summary>
     [JsonPropertyName("id")]
-    public string Id => $"{DocumentType}|{DocumentId}";
+    public string? Id
+    {
+        get => $"{DocumentType}|{DocumentId}";
+        // EF Core private setter
+        private set => _id = value;
+    }
+    private string? _id { get; set; }
 
     /// <summary>
     ///     Type of the document.

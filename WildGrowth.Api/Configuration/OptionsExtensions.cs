@@ -1,5 +1,4 @@
-﻿using Microsoft.Extensions.Options;
-using WildGrowth.Infrastructure.Options;
+﻿using WildGrowth.Infrastructure.Options;
 
 namespace WildGrowth.Api.Configuration;
 

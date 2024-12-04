@@ -10,7 +10,7 @@ public abstract class ConfigurationDocumentEntity : DocumentEntity
     /// <summary>
     ///     Name of the entity.
     /// </summary>
-    public required string Name { get; set; }
+    public required string Label { get; set; }
 
     /// <summary>
     ///     Type of the entity.

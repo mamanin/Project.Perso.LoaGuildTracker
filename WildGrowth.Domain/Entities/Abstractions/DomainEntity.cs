@@ -1,5 +1,4 @@
 using System.Collections;
-using WildGrowth.Domain.Entities.Events;
 
 namespace WildGrowth.Domain.Entities.Abstractions;
 

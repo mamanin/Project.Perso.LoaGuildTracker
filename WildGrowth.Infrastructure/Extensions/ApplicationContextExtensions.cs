@@ -19,7 +19,8 @@ public static class ApplicationContextExtensions
             .Model
             .GetEntityTypes()
             .Where(e => e.ClrType.Namespace != null
-                        && e.ClrType.Namespace.Contains($"{_baseNamespace}.{containerName}"))
+                        && e.ClrType.Namespace.Equals($"{_baseNamespace}.{containerName}")
+                        && !e.IsOwned())
             .ToList();
 
         foreach (var entityType in entityTypes)

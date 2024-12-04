@@ -1,9 +1,9 @@
-﻿namespace WildGrowth.Domain.Entities.Configurations;
+﻿namespace WildGrowth.Domain.Entities.Configurations.Objects;
 
 /// <summary>
 ///     Represents a gate entity in the cosmos db.
 /// </summary>
-public class GateEntity
+public class Gate
 {
     /// <summary>
     ///     Number of the gate.
@@ -18,5 +18,5 @@ public class GateEntity
     /// <summary>
     ///     Minimum item level of the gate.
     /// </summary>
-    public required string iLvlMin { get; set; }
+    public required string ILvlMin { get; set; }
 }
