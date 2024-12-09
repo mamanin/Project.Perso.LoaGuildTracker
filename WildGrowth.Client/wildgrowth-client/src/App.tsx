@@ -9,21 +9,21 @@ import { rosterService } from './core/services/rosterService.ts';
 import { setRosterCharacters } from './core/stores/features/rosterStateSlice.ts';
 import { useEffect, useState } from 'react';
 import AuthLayout from './components/common/AuthLayout.tsx';
-import { AUTH_BASE_PATH } from "./core/routes/features/AuthRoutes.tsx";
-import { APP_BASE_PATH, APP_MAIN_PATH } from "./core/routes/features/AppRoutes.tsx";
-import { msalConfig } from "./core/auth/msalConfig.ts";
-import { InteractionStatus } from "@azure/msal-browser";
+import { AUTH_BASE_PATH } from './core/routes/features/AuthRoutes.tsx';
+import { APP_BASE_PATH, APP_MAIN_PATH } from './core/routes/features/AppRoutes.tsx';
+import { msalConfig } from './core/auth/msalConfig.ts';
+import { InteractionStatus } from '@azure/msal-browser';
 
 function App() {
   const [canRender, setCanRender] = useState<boolean>(false);
 
-  const {accounts, instance, inProgress} = useMsal();
+  const { accounts, instance, inProgress } = useMsal();
   const isAuthenticated = useIsAuthenticated();
   const dispatch = useDispatch();
 
   useEffect(() => {
     if (inProgress !== InteractionStatus.None) {
-      console.log("Waiting for authentication...");
+      console.log('Waiting for authentication...');
       return;
     }
 
@@ -48,7 +48,7 @@ function App() {
   };
 
   const initializeApp = () => {
-    console.log("Loading configuration...");
+    console.log('Loading configuration...');
 
     instance.setActiveAccount(
       accounts.find((u) => u.environment === msalConfig.b2cPolicies.authorityDomain) ?? null);
@@ -62,12 +62,12 @@ function App() {
     dispatch(setRosterCharacters(rosterService.getRosterCharacters()));
 
     renderApp();
-  }
+  };
 
   const renderApp = () => {
-    console.log("Ready for rendering...");
+    console.log('Ready for rendering...');
     setCanRender(true);
-  }
+  };
 
   return canRender && (
     <BrowserRouter>

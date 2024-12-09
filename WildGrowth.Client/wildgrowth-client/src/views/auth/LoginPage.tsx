@@ -1,10 +1,10 @@
-﻿import { useMsal } from "@azure/msal-react";
+﻿import { useMsal } from '@azure/msal-react';
 
 const LoginPage = () => {
-  const {instance} = useMsal();
+  const { instance } = useMsal();
 
   const initializeSignIn = () => {
-    instance.loginRedirect()
+    instance.loginRedirect();
   };
 
   return (

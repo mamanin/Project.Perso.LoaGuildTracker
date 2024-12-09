@@ -1,5 +1,5 @@
 ﻿import { RouteType } from '../config.ts';
-import LoginPage from "../../../views/auth/LoginPage.tsx";
+import LoginPage from '../../../views/auth/LoginPage.tsx';
 
 export const AUTH_BASE_PATH = '/auth';
 

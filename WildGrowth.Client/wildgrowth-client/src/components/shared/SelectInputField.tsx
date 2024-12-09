@@ -55,6 +55,6 @@ const SelectInputField = <T, >(props: SelectInputField<T>) => {
       }
     </Select>
   );
-}
+};
 
 export default SelectInputField;
