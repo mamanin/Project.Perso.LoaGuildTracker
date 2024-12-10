@@ -6,10 +6,10 @@ namespace WildGrowth.Domain.Entities.Abstractions;
 /// <summary>
 ///     Represents a document entity in the cosmos db.
 /// </summary>
-public abstract class DocumentEntity : DomainEntity
+public abstract record DocumentEntity : DomainEntity
 {
     /// <summary>
-    ///     Identifier of the document.
+    ///     Primary key of the document.
     /// </summary>
     [JsonPropertyName("id")]
     public string? Id
@@ -21,7 +21,7 @@ public abstract class DocumentEntity : DomainEntity
     private string? _id { get; set; }
 
     /// <summary>
-    ///     Type of the document.
+    ///     Identifier of the document.
     /// </summary>
     public Guid DocumentId { get; set; }
 

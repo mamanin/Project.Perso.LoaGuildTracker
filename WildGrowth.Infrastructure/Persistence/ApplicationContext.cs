@@ -79,8 +79,6 @@ public class ApplicationContext : DbContext, IUnitOfWorkHandler, IApplicationCon
         //     .SetEntityContainer(_cosmosOptions.DataContainerName);
         modelBuilder
             .SetEntityContainer(_cosmosOptions.ConfigurationContainerName);
-        modelBuilder
-            .SetEntityContainer(_cosmosOptions.EventContainerName);
 
         base.OnModelCreating(modelBuilder);
     }

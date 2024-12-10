@@ -35,10 +35,4 @@ public class CosmosOptions
     /// </summary>
     [Required]
     public required string DataContainerName { get; set; }
-
-    /// <summary>
-    ///		 Container name for the data.
-    /// </summary>
-    [Required]
-    public required string EventContainerName { get; set; }
 }

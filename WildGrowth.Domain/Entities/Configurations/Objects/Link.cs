@@ -3,7 +3,7 @@
 /// <summary>
 ///     Represents a link entity in the cosmos db.
 /// </summary>
-public class Link
+public record Link
 {
     /// <summary>
     ///     Site of the link.

@@ -6,7 +6,7 @@ namespace WildGrowth.Infrastructure.Application;
 public interface ISystemContext
 {
     /// <summary>
-    ///     Save changes directly without any oevent handling.
+    ///     Save changes directly without any event handling.
     /// </summary>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>

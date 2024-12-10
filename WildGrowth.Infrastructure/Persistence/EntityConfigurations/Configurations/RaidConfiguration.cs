@@ -17,19 +17,16 @@ public class RaidConfiguration : IEntityTypeConfiguration<Raid>
             .HasConversion<string>();
 
         builder
-            .Ignore(e => e.Gates);
-        
-        builder
-            .OwnsMany(e => e.GatesPersistence, kv =>
+            .OwnsMany(e => e.GatesPersistence, kvBuilder =>
             {
-                kv
+                kvBuilder
                     .Property(e => e.Key)
                     .HasConversion<string>();
                 
-                kv
-                    .OwnsMany(e => e.Values, gate =>
+                kvBuilder
+                    .OwnsMany(e => e.Value, gateBuilder =>
                     {
-                        gate
+                        gateBuilder
                             .Property(e => e.ILvlMin)
                             .HasMaxLength(10);
                     });
