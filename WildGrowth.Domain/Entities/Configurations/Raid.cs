@@ -3,7 +3,6 @@ using WildGrowth.Domain.Entities.Abstractions.Types;
 using WildGrowth.Domain.Entities.Configurations.Abstractions;
 using WildGrowth.Domain.Entities.Configurations.Objects;
 using WildGrowth.Domain.Entities.Configurations.Types;
-using static WildGrowth.Domain.Erreurs.ErrorsConstants;
 
 namespace WildGrowth.Domain.Entities.Configurations;
 

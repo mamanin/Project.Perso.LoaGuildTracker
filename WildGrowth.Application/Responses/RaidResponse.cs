@@ -1,4 +1,5 @@
-﻿using WildGrowth.Domain.Entities.Configurations.Objects;
+﻿using WildGrowth.Domain.Entities.Abstractions;
+using WildGrowth.Domain.Entities.Configurations.Objects;
 using WildGrowth.Domain.Entities.Configurations.Types;
 
 namespace WildGrowth.Application.Responses;

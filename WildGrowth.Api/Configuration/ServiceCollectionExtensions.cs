@@ -1,6 +1,4 @@
 ﻿using FluentValidation;
-using Mapster;
-using MapsterMapper;
 using Microsoft.Azure.Cosmos;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
@@ -80,12 +78,6 @@ public static class ServiceCollectionExtensions
 
         // Add Health checks
         services.AddApplicationHealthChecks();
-        
-        // Register mapper configuration
-        var config = TypeAdapterConfig.GlobalSettings;
-        config.Scan(applicationAssembly);
-        
-        services.AddSingleton(config);
 
         return services;
     }
