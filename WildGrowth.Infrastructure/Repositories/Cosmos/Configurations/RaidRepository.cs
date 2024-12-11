@@ -4,6 +4,7 @@ using WildGrowth.Application.Mappers.Configurations;
 using WildGrowth.Application.Repositories.Cosmos.Configurations;
 using WildGrowth.Application.Responses;
 using WildGrowth.Domain.Entities.Configurations;
+using WildGrowth.Infrastructure.Extensions;
 
 namespace WildGrowth.Infrastructure.Repositories.Cosmos.Configurations;
 
@@ -23,18 +24,8 @@ public class RaidRepository : IRaidRepository
     }
 
     public async Task<ConfigurationListResponse<RaidResponse>> GetAllAsync(CancellationToken cancellationToken = default)
-    {
-        var raidsEntity = await _raids
+        => await _raids
             .AsNoTracking()
-            .Select(x => RaidMapperTest.MapFromRaid(x))
-            .ToListAsync(cancellationToken);
-        //  .ProjectTo<RaidResponse>(RaidMapperly.MapFromRaid)
-        //  .ToConfigurationListResponseAsync(cancellationToken);
-        
-
-        return new ConfigurationListResponse<RaidResponse>
-        {
-            Items = raidsEntity
-        };
-    }
+            .ProjectTo<Raid, RaidResponse>()
+            .ToConfigurationListResponseAsync(cancellationToken);
 }
