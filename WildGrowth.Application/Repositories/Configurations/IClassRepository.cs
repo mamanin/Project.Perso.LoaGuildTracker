@@ -1,3 +1,8 @@
-﻿namespace WildGrowth.Application.Repositories.Configurations;
+﻿using WildGrowth.Application.Responses;
 
-public class IClassRepository { }
+namespace WildGrowth.Application.Repositories.Configurations;
+
+public interface IClassRepository
+{
+    Task<ConfigurationListResponse<ClassResponse>> GetAllAsync(CancellationToken cancellationToken = default);
+}

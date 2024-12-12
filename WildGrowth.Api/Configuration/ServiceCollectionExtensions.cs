@@ -87,6 +87,7 @@ public static class ServiceCollectionExtensions
 
         // Add repositories
         services.AddScoped<IRaidRepository, RaidRepositoryProxy>();
+        services.AddScoped<IClassRepository, ClassRepositoryProxy>();
 
         // Add Health checks
         services.AddApplicationHealthChecks();

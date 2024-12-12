@@ -8,10 +8,10 @@ public record Link
     /// <summary>
     ///     Site of the link.
     /// </summary>
-    public required string Site { get; set; }
+    public required string Site { get; init; }
 
     /// <summary>
     ///     Url of the link.
     /// </summary>
-    public required string Url { get; set; }
+    public required string Url { get; init; }
 }

@@ -60,7 +60,7 @@ public static class IQueryableExtensions
                 .ToList();
         });
 
-        return mapperTypes.Count switch
+        return methods.Count switch
         {
             1 => source.Select(x => (TOut)methods[0]
                 .Invoke(null,
