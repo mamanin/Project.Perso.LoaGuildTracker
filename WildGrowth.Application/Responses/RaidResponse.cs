@@ -1,4 +1,4 @@
-﻿using WildGrowth.Domain.Entities.Abstractions;
+﻿using System.Collections.Frozen;
 using WildGrowth.Domain.Entities.Configurations.Objects;
 using WildGrowth.Domain.Entities.Configurations.Types;
 
@@ -11,5 +11,5 @@ public class RaidResponse
     public required string Type { get; set; }
     public required string ImageUrl { get; init; }
     public required int Order { get; init; }
-    public required IDictionary<GateType, IEnumerable<Gate>> Gates { get; set; }
+    public required FrozenDictionary<GateType, IEnumerable<Gate>> Gates { get; set; }
 }

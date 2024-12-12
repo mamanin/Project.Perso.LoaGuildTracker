@@ -1,11 +1,13 @@
-﻿using Riok.Mapperly.Abstractions;
+﻿using System.Collections.Frozen;
+using Riok.Mapperly.Abstractions;
+using WildGrowth.Application.Mappers;
 using WildGrowth.Application.Responses;
 using WildGrowth.Domain.Entities.Abstractions;
 using WildGrowth.Domain.Entities.Configurations;
 using WildGrowth.Domain.Entities.Configurations.Objects;
 using WildGrowth.Domain.Entities.Configurations.Types;
 
-namespace WildGrowth.Application.Mappers.Configurations;
+namespace WildGrowth.Mappers.Configurations;
 
 [Projectable, Mapper]
 public partial class RaidMapper
@@ -17,6 +19,10 @@ public partial class RaidMapper
     [MapProperty(nameof(Raid.GatesPersistence), nameof(RaidResponse.Gates), Use = nameof(MapGates))]
     public static partial RaidResponse MapFromRaid(Raid raid);
     
-    private static IDictionary<GateType, IEnumerable<Gate>> MapGates(ICollection<KeyValueEntity<GateType, ICollection<Gate>>> gates)
-        => gates.ToDictionary(i => i.Key, i => i.Value.Select(g => g));
+    private static FrozenDictionary<GateType, IEnumerable<Gate>> MapGates(ICollection<KeyValueEntity<GateType, ICollection<Gate>>> gates)
+        => gates
+            .ToDictionary(
+                i => i.Key, 
+                i => i.Value.Cast<Gate>())
+            .ToFrozenDictionary();
 }
