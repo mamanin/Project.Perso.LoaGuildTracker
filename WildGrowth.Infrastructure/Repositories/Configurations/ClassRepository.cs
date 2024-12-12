@@ -15,7 +15,7 @@ public class ClassRepository : IClassRepository
     {
         _classes = context.Classes;
     }
-    
+
     public virtual Task<ConfigurationListResponse<ClassResponse>> GetAllAsync(CancellationToken cancellationToken = default)
         => _classes
             .AsNoTracking()

@@ -15,7 +15,7 @@ public class RaidRepository : IRaidRepository
     {
         _raids = context.Raids;
     }
-    
+
     public virtual Task<ConfigurationListResponse<RaidResponse>> GetAllAsync(CancellationToken cancellationToken = default)
         => _raids
             .AsNoTracking()

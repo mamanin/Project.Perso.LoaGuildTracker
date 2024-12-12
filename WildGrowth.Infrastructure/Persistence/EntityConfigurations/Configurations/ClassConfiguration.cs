@@ -11,7 +11,7 @@ public class ClassConfiguration : IEntityTypeConfiguration<Class>
         builder
             .HasPartitionKey(e => e.Type)
             .HasKey(e => e.Id);
-        
+
         builder
             .Property(e => e.DocumentType)
             .HasConversion<string>();
