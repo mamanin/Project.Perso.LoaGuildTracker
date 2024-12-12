@@ -1,11 +1,11 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using WildGrowth.Application.Contexts;
-using WildGrowth.Application.Repositories.Cosmos.Configurations;
+using WildGrowth.Application.Repositories.Configurations;
 using WildGrowth.Application.Responses;
 using WildGrowth.Domain.Entities.Configurations;
 using WildGrowth.Infrastructure.Extensions;
 
-namespace WildGrowth.Infrastructure.Repositories.Cosmos.Configurations;
+namespace WildGrowth.Infrastructure.Repositories.Configurations;
 
 public class RaidRepository : IRaidRepository
 {

@@ -4,13 +4,13 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using WildGrowth.Application;
 using WildGrowth.Application.Contexts;
-using WildGrowth.Application.Repositories.Cosmos.Configurations;
+using WildGrowth.Application.Repositories.Configurations;
 using WildGrowth.Infrastructure.Application;
 using WildGrowth.Infrastructure.Configuration;
 using WildGrowth.Infrastructure.Infrastructure;
 using WildGrowth.Infrastructure.Options;
 using WildGrowth.Infrastructure.Persistence;
-using WildGrowth.Infrastructure.Repositories.Cosmos.Configurations;
+using WildGrowth.Infrastructure.Repositories.Configurations;
 
 namespace WildGrowth.Api.Configuration;
 
@@ -47,8 +47,13 @@ public static class ServiceCollectionExtensions
         // Add handling buses
         services.AddHandlingBuses(applicationAssembly);
 
-        // TODO
-        // Add authentication
+        // Add caching
+        // TODO: update nugget package when released
+#pragma warning disable EXTEXP0018
+        services.AddHybridCache();
+#pragma warning restore EXTEXP0018
+
+        // TODO: Add authentication
         // services.AddAuthentication(configuration);
 
         // Add database related services and application context

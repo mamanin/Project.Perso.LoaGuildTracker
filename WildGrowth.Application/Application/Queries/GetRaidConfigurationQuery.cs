@@ -1,5 +1,5 @@
 ﻿using FluentValidation;
-using WildGrowth.Application.Repositories.Cosmos.Configurations;
+using WildGrowth.Application.Repositories.Configurations;
 using WildGrowth.Application.Responses;
 using WildGrowth.Application.Services;
 

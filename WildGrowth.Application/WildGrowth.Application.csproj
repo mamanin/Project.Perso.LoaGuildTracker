@@ -24,7 +24,7 @@
     <ItemGroup>
         <Folder Include="Application\Commands\"/>
         <Folder Include="Mappers\AppData\"/>
-        <Folder Include="Repositories\Cosmos\AppData\"/>
+        <Folder Include="Repositories\AppData\" />
     </ItemGroup>
 
 </Project>

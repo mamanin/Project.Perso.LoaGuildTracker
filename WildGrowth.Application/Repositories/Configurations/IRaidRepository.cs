@@ -1,7 +1,7 @@
 ﻿using WildGrowth.Application.Responses;
 using WildGrowth.Domain.Entities.Configurations;
 
-namespace WildGrowth.Application.Repositories.Cosmos.Configurations;
+namespace WildGrowth.Application.Repositories.Configurations;
 
 public interface IRaidRepository
 {
