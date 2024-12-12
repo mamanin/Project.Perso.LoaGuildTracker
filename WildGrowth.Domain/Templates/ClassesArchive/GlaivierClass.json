@@ -1,2 +1,22 @@
 {
+  "id": "ClassDocument|cd828604-2114-49eb-b23a-a2ada7551a5c",
+  "$type": "Class",
+  "DocumentId": "cd828604-2114-49eb-b23a-a2ada7551a5c",
+  "DocumentType": "ClassDocument",
+  "Label": "Glaivier",
+  "Type": "GlaivierClass",
+  "Role": "DamageDealer",
+  "Group": "MartialArtist",
+  "ImageUrl": "https://...",
+  "IconUrl": "https://...",
+  "Links": [
+    {
+      "Label": "Maxroll",
+      "Url": ""
+    },
+    {
+      "Label": "Nexus",
+      "Url": ""
+    }
+  ]
 }

@@ -1,2 +1,22 @@
 {
+  "id": "ClassDocument|ae08a8bc-19de-48ce-96b2-58c93d104a20",
+  "$type": "Class",
+  "DocumentId": "ae08a8bc-19de-48ce-96b2-58c93d104a20",
+  "DocumentType": "ClassDocument",
+  "Label": "Bard",
+  "Type": "BardClass",
+  "Role": "Support",
+  "Group": "Mage",
+  "ImageUrl": "https://...",
+  "IconUrl": "https://...",
+  "Links": [
+    {
+      "Label": "Maxroll",
+      "Url": ""
+    },
+    {
+      "Label": "Nexus",
+      "Url": ""
+    }
+  ]
 }

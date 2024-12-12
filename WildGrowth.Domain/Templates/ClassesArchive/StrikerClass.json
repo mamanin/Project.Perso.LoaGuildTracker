@@ -1,2 +1,22 @@
 ﻿{
+  "id": "ClassDocument|784f79a1-2968-40be-84cd-1bc062162acb",
+  "$type": "Class",
+  "DocumentId": "784f79a1-2968-40be-84cd-1bc062162acb",
+  "DocumentType": "ClassDocument",
+  "Label": "Striker",
+  "Type": "StrikerClass",
+  "Role": "DamageDealer",
+  "Group": "MartialArtist",
+  "ImageUrl": "https://...",
+  "IconUrl": "https://...",
+  "Links": [
+    {
+      "Label": "Maxroll",
+      "Url": ""
+    },
+    {
+      "Label": "Nexus",
+      "Url": ""
+    }
+  ]
 }

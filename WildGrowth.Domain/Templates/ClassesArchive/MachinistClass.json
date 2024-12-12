@@ -1,2 +1,22 @@
 ﻿{
+  "id": "ClassDocument|74e78820-60e3-4c47-b49f-ab2a671c9b8f",
+  "$type": "Class",
+  "DocumentId": "74e78820-60e3-4c47-b49f-ab2a671c9b8f",
+  "DocumentType": "ClassDocument",
+  "Label": "Machinist",
+  "Type": "MachinistClass",
+  "Role": "DamageDealer",
+  "Group": "Gunner",
+  "ImageUrl": "https://...",
+  "IconUrl": "https://...",
+  "Links": [
+    {
+      "Label": "Maxroll",
+      "Url": ""
+    },
+    {
+      "Label": "Nexus",
+      "Url": ""
+    }
+  ]
 }

@@ -2,10 +2,10 @@
 
 public enum ClassGroupType
 {
-    Warriors,
-    Mages,
-    Fighters,
-    Gunners,
-    Assassins,
-    Specialists
+    Warrior,
+    Mage,
+    MartialArtist,
+    Gunner,
+    Assassin,
+    Specialist
 }

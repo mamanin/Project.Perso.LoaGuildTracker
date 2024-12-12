@@ -1,2 +1,22 @@
 {
+  "id": "ClassDocument|df7b4ff0-3421-4561-98fc-92d584f771fc",
+  "$type": "Class",
+  "DocumentId": "df7b4ff0-3421-4561-98fc-92d584f771fc",
+  "DocumentType": "ClassDocument",
+  "Label": "Scrapper",
+  "Type": "ScrapperClass",
+  "Role": "DamageDealer",
+  "Group": "Gunner",
+  "ImageUrl": "https://...",
+  "IconUrl": "https://...",
+  "Links": [
+    {
+      "Label": "Maxroll",
+      "Url": ""
+    },
+    {
+      "Label": "Nexus",
+      "Url": ""
+    }
+  ]
 }

@@ -1,2 +1,22 @@
 ﻿{
+  "id": "ClassDocument|9bde0bf3-9515-47fe-8e2e-1cbf6860d751",
+  "$type": "Class",
+  "DocumentId": "9bde0bf3-9515-47fe-8e2e-1cbf6860d751",
+  "DocumentType": "ClassDocument",
+  "Label": "Breaker",
+  "Type": "BreakerClass",
+  "Role": "DamageDealer",
+  "Group": "MartialArtist",
+  "ImageUrl": "https://...",
+  "IconUrl": "https://...",
+  "Links": [
+    {
+      "Label": "Maxroll",
+      "Url": ""
+    },
+    {
+      "Label": "Nexus",
+      "Url": ""
+    }
+  ]
 }

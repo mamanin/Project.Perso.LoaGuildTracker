@@ -1,2 +1,22 @@
 ﻿{
+  "id": "ClassDocument|4319f1dd-96ce-40ce-bc0f-2d1490a5a9ff",
+  "$type": "Class",
+  "DocumentId": "4319f1dd-96ce-40ce-bc0f-2d1490a5a9ff",
+  "DocumentType": "ClassDocument",
+  "Label": "Aeromancer",
+  "Type": "AeromancerClass",
+  "Role": "DamageDealer",
+  "Group": "Specialist",
+  "ImageUrl": "https://...",
+  "IconUrl": "https://...",
+  "Links": [
+    {
+      "Label": "Maxroll",
+      "Url": ""
+    },
+    {
+      "Label": "Nexus",
+      "Url": ""
+    }
+  ]
 }

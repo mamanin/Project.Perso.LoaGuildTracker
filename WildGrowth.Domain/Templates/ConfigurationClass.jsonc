@@ -13,7 +13,7 @@
   // TODO: Select a class role
   "Role": "Support/DamageDealer",
   // TODO: Select a class group
-  "Group": "Warriors/Mages/Fighters/Gunners/Assassins/Specialists",
+  "Group": "Warrior/Mage/MartialArtist/Gunner/Assassin/Specialist",
   "ImageUrl": "https://...",
   "IconUrl": "https://...",
   "Links": [

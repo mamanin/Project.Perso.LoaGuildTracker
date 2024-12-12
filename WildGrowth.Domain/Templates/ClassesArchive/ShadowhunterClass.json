@@ -1,2 +1,22 @@
 ﻿{
+  "id": "ClassDocument|0e57a0ba-e6bf-428c-9e79-595fb7a805fe",
+  "$type": "Class",
+  "DocumentId": "0e57a0ba-e6bf-428c-9e79-595fb7a805fe",
+  "DocumentType": "ClassDocument",
+  "Label": "Shadowhunter",
+  "Type": "ShadowhunterClass",
+  "Role": "DamageDealer",
+  "Group": "Assassin",
+  "ImageUrl": "https://...",
+  "IconUrl": "https://...",
+  "Links": [
+    {
+      "Label": "Maxroll",
+      "Url": ""
+    },
+    {
+      "Label": "Nexus",
+      "Url": ""
+    }
+  ]
 }

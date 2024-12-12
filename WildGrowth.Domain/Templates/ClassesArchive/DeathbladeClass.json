@@ -1,2 +1,22 @@
 ﻿{
+  "id": "ClassDocument|32d793e0-ca69-4b44-9e9b-235f33d96645",
+  "$type": "Class",
+  "DocumentId": "32d793e0-ca69-4b44-9e9b-235f33d96645",
+  "DocumentType": "ClassDocument",
+  "Label": "Deathblade",
+  "Type": "DeathbladeClass",
+  "Role": "DamageDealer",
+  "Group": "Assassin",
+  "ImageUrl": "https://...",
+  "IconUrl": "https://...",
+  "Links": [
+    {
+      "Label": "Maxroll",
+      "Url": ""
+    },
+    {
+      "Label": "Nexus",
+      "Url": ""
+    }
+  ]
 }

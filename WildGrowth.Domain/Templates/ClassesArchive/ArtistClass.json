@@ -1,2 +1,22 @@
 ﻿{
+  "id": "ClassDocument|229820d4-f8df-4d5b-b76c-f22a8737207b",
+  "$type": "Class",
+  "DocumentId": "229820d4-f8df-4d5b-b76c-f22a8737207b",
+  "DocumentType": "ClassDocument",
+  "Label": "Artist",
+  "Type": "ArtistClass",
+  "Role": "Support",
+  "Group": "Specialist",
+  "ImageUrl": "https://...",
+  "IconUrl": "https://...",
+  "Links": [
+    {
+      "Label": "Maxroll",
+      "Url": ""
+    },
+    {
+      "Label": "Nexus",
+      "Url": ""
+    }
+  ]
 }
