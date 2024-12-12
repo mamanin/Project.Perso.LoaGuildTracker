@@ -29,5 +29,5 @@ public record Raid : ConfigurationDocumentEntity
     /// <summary>
     ///     Gates data of the raid.
     /// </summary>
-    public required ICollection<KeyValueEntity<GateDifficulty, ICollection<Gate>>> GatesPersistence { get; init; } = default!;
+    public required ICollection<KeyValueEntity<GateDifficultyType, ICollection<Gate>>> GatesPersistence { get; init; } = default!;
 }
