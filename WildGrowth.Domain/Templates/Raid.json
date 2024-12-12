@@ -1,0 +1,26 @@
+// ⚠️ Validate the json before uploading ⚠️ https://jsonlint.com/ ⚠️ 
+{
+  "id": "RaidDocument|", // TODO: DocumentType|DocumentId
+  "$type": "Raid",
+  "DocumentId": "", // TODO Set GUID https://www.guidgenerator.com/
+  "DocumentType": "RaidDocument",
+  "GatesPersistence": [
+    {
+      "Key": "Solo/Normal/Hard", // TODO: Select a gate difficulty
+      "Value": [
+        {
+          // TODO: Set gate details
+          "Number": 0,
+          "Gold": 0,
+          "ILvlMin": "0"
+        }
+        // TODO: Add other gates
+      ]
+    }
+    // TODO: Add other difficulties
+  ],
+  "ImageUrl": "https://...",
+  "Label": "", // TODO: Set boss label (ex: Test)
+  "Order": 0, // TODO: Set boss order for the tracker
+  "Type": "" // TODO: Set boss type (ex: TestBoss)
+}
