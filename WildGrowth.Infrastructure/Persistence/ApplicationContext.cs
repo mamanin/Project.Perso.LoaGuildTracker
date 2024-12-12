@@ -1,5 +1,6 @@
 using MediatR;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using WildGrowth.Application.Contexts;
 using WildGrowth.Domain.Entities.Abstractions;
@@ -16,24 +17,25 @@ namespace WildGrowth.Infrastructure.Persistence;
 /// </summary>
 public class ApplicationContext : DbContext, IUnitOfWorkHandler, IApplicationContext, ISystemContext
 {
-    // private readonly ILogger<ApplicationContext> _logger;
+    private readonly ILogger<ApplicationContext> _logger;
     private readonly IPublisher _publisher;
     private readonly CosmosOptions _cosmosOptions;
-
-    private bool _disposed;
 
     /// <summary>
     ///     Obtain a new instance of <see cref="ApplicationContext" />.
     /// </summary>
+    /// <param name="logger"></param>
     /// <param name="options"></param>
     /// <param name="publisher"></param>
     /// <param name="cosmosOptions"></param>
     public ApplicationContext(
+        ILogger<ApplicationContext> logger,
         DbContextOptions<ApplicationContext> options,
         IPublisher publisher,
         IOptions<CosmosOptions> cosmosOptions)
         : base(options)
     {
+        _logger = logger;
         _publisher = publisher;
         _cosmosOptions = cosmosOptions.Value;
     }
@@ -87,20 +89,5 @@ public class ApplicationContext : DbContext, IUnitOfWorkHandler, IApplicationCon
     ~ApplicationContext()
     {
         Dispose();
-    }
-
-    public new void Dispose()
-    {
-        base.Dispose();
-
-        if (_disposed)
-            return;
-
-        _disposed = true;
-    }
-
-    protected virtual void ThrowIfDisposed()
-    {
-        ObjectDisposedException.ThrowIf(_disposed, this);
     }
 }

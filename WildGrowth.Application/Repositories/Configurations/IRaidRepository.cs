@@ -5,7 +5,5 @@ namespace WildGrowth.Application.Repositories.Configurations;
 
 public interface IRaidRepository
 {
-    Task<Raid> GetAsync(string type, CancellationToken cancellationToken = default);
-
     Task<ConfigurationListResponse<RaidResponse>> GetAllAsync(CancellationToken cancellationToken = default);
 }

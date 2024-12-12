@@ -30,10 +30,4 @@ public abstract record DocumentEntity : DomainEntity
     ///     Type of the document.
     /// </summary>
     public abstract DocumentType DocumentType { get; set; }
-
-    /// <summary>
-    ///     Timestamp of the document.
-    /// </summary>
-    [JsonPropertyName("_ts")]
-    public long Timestamp { get; set; }
 }
