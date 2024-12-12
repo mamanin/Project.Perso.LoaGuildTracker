@@ -12,7 +12,7 @@ public interface IApplicationContext
     ///     Raids DbSet.
     /// </summary>
     public DbSet<Raid> Raids { get; }
-    
+
     /// <summary>
     ///     Class DbSet.
     /// </summary>

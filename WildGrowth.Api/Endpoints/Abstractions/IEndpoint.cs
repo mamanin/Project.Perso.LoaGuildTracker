@@ -36,7 +36,10 @@ public static class EndpointServiceCollectionExtensions
                 && t.GetInterfaces().Any(i => i == typeof(IEndpoint)))
             .ToList();
 
-        var registerMethodParameters = new object[] { endpoints };
+        var registerMethodParameters = new object[]
+        {
+            endpoints
+        };
         foreach (var endpointType in endpointTypesToRegister)
         {
             var registerMethod = endpointType.GetMethod(

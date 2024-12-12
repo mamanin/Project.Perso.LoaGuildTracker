@@ -2,7 +2,7 @@ using System.Collections;
 
 namespace WildGrowth.Domain.Entities.Abstractions;
 
-public class DomainEntity
+public record DomainEntity
 {
     public DomainEventCollection DomainEvents { get; } = [];
 }

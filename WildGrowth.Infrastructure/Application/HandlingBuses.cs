@@ -24,7 +24,7 @@ public class QueryBus : IQueryBus
     /// <typeparam name="TQuery"></typeparam>
     /// <typeparam name="TResponse"></typeparam>
     /// <returns></returns>
-    public Task<TResponse> SendQueryAsync<TQuery, TResponse>(TQuery query, CancellationToken cancellationToken)
+    public Task<TResponse> SendQueryAsync<TQuery, TResponse>(TQuery query, CancellationToken cancellationToken = default)
         where TQuery : IQuery<TResponse>
         => _serviceProvider
             .GetRequiredService<IQueryHandler<TQuery, TResponse>>()
@@ -52,7 +52,7 @@ public class CommandBus : ICommandBus
     /// <param name="cancellationToken"></param>
     /// <typeparam name="TCommand"></typeparam>
     /// <returns></returns>
-    public Task SendCommandAsync<TCommand>(TCommand command, CancellationToken cancellationToken)
+    public Task SendCommandAsync<TCommand>(TCommand command, CancellationToken cancellationToken = default)
         where TCommand : IRequest
         => _sender.Send(command, cancellationToken);
 
@@ -63,6 +63,6 @@ public class CommandBus : ICommandBus
     /// <param name="cancellationToken"></param>
     /// <typeparam name="TCommand"></typeparam>
     /// <returns></returns>
-    public Task<TCommand> SendCommandAsync<TCommand>(IRequest<TCommand> command, CancellationToken cancellationToken)
+    public Task<TCommand> SendCommandAsync<TCommand>(IRequest<TCommand> command, CancellationToken cancellationToken = default)
         => _sender.Send(command, cancellationToken);
 }

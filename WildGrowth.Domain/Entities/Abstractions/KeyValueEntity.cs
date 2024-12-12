@@ -3,17 +3,19 @@
 /// <summary>
 ///     Represents a key value entity.
 /// </summary>
-/// <typeparam name="K"></typeparam>
-/// <typeparam name="V"></typeparam>
-public class KeyValueEntity<K, V> where K : Enum where V : class
+/// <typeparam name="TKey"></typeparam>
+/// <typeparam name="TValue"></typeparam>
+public record KeyValueEntity<TKey, TValue>
+    where TKey : Enum
+    where TValue : class
 {
     /// <summary>
     ///     Key of the entity.
     /// </summary>
-    public required K Key { get; init; }
-    
+    public required TKey Key { get; init; }
+
     /// <summary>
     ///     Value of the entity.
     /// </summary>
-    public required ICollection<V> Values { get; init; }
+    public required TValue Value { get; init; }
 }

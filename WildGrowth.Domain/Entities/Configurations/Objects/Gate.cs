@@ -3,7 +3,7 @@
 /// <summary>
 ///     Represents a gate entity in the cosmos db.
 /// </summary>
-public class Gate
+public record Gate
 {
     /// <summary>
     ///     Number of the gate.
