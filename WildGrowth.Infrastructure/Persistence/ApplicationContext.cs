@@ -45,11 +45,11 @@ public class ApplicationContext : DbContext, IUnitOfWorkHandler, IApplicationCon
     public DbSet<Class> Classes => Set<Class>();
 
     /// <inheritdoc />
-    public Task<int> SaveChangesDirectAsync(CancellationToken cancellationToken)
+    public Task<int> SaveChangesDirectAsync(CancellationToken cancellationToken = default)
         => base.SaveChangesAsync(true, cancellationToken);
 
     /// <inheritdoc />
-    public async Task<int> SaveChangesAndPublishEventsAsync(CancellationToken cancellationToken)
+    public async Task<int> SaveChangesAndPublishEventsAsync(CancellationToken cancellationToken = default)
     {
         var domainEntities = ChangeTracker
             .Entries<DomainEntity>()

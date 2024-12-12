@@ -25,7 +25,7 @@ public class ConfigurationEndpoint : IEndpoint
                 async (
                     [AsParameters] GetRaidsConfigurationQuery query,
                     IQueryBus bus,
-                    CancellationToken cancellationToken
+                    CancellationToken cancellationToken = default
                 ) =>
                 {
                     var result =

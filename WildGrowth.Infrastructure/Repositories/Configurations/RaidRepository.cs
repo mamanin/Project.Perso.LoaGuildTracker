@@ -25,7 +25,7 @@ public class RaidRepository : IRaidRepository
     public virtual Task<ConfigurationListResponse<RaidResponse>> GetAllAsync(CancellationToken cancellationToken = default)
         => _raids
             .AsNoTracking()
-            .ProjectTo<Raid, RaidResponse>()
             .OrderBy(x => x.Order)
+            .ProjectTo<Raid, RaidResponse>()
             .ToConfigurationListResponseAsync(cancellationToken);
 }
