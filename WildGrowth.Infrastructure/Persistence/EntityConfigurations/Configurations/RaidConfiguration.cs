@@ -13,22 +13,25 @@ public class RaidConfiguration : IEntityTypeConfiguration<Raid>
             .HasKey(e => e.Id);
 
         builder
-            .Ignore(e => e.Gates);
-        
+            .Property(e => e.DocumentType)
+            .HasConversion<string>();
+
         builder
-            .OwnsMany(e => e.GatesPersistence, kv =>
-            {
-                kv
-                    .Property(e => e.Key)
-                    .HasConversion<string>();
-                
-                kv
-                    .OwnsMany(e => e.Values, gate =>
-                    {
-                        gate
-                            .Property(e => e.ILvlMin)
-                            .HasMaxLength(10);
-                    });
-            });
+            .OwnsMany(e => e.GatesPersistence,
+                kvBuilder =>
+                {
+                    kvBuilder
+                        .Property(e => e.Key)
+                        .HasConversion<string>();
+
+                    kvBuilder
+                        .OwnsMany(e => e.Value,
+                            gateBuilder =>
+                            {
+                                gateBuilder
+                                    .Property(e => e.ILvlMin)
+                                    .HasMaxLength(10);
+                            });
+                });
     }
 }

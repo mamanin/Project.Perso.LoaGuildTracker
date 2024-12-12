@@ -32,7 +32,7 @@ public class ExceptionHandlerExtension : IExceptionHandler
     public async ValueTask<bool> TryHandleAsync(
         HttpContext httpContext,
         Exception exception,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken = default)
     {
         await SetContextResponseAsync(
             httpContext,
@@ -53,7 +53,7 @@ public class ExceptionHandlerExtension : IExceptionHandler
     private static Task SetContextResponseAsync(
         HttpContext context,
         ProblemHttpResult response,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken = default)
     {
         context.Response.Clear();
         context.Response.StatusCode = response.StatusCode;

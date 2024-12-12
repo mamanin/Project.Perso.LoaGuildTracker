@@ -7,7 +7,7 @@ namespace WildGrowth.Domain.Entities.Configurations;
 /// <summary>
 ///     Represents a class entity in the cosmos db.
 /// </summary>
-public class Class : ConfigurationDocumentEntity
+public record Class : ConfigurationDocumentEntity
 {
     /// <summary>
     ///     Identifier of the class.

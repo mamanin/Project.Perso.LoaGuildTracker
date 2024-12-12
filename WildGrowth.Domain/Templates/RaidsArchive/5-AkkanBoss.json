@@ -1,0 +1,72 @@
+{
+  "id": "RaidDocument|3f927832-132e-4941-8506-0877d9779938",
+  "$type": "Raid",
+  "DocumentId": "3f927832-132e-4941-8506-0877d9779938",
+  "DocumentType": "RaidDocument",
+  "Label": "Akkan",
+  "Type": "AkkanBoss",
+  "Order": 5,
+  "ImageUrl": "https://...",
+  "GatesPersistence": [
+    {
+      "Key": "Solo",
+      "Value": [
+        {
+          "Number": 1,
+          "Gold": 0,
+          "ILvlMin": "0"
+        },
+        {
+          "Number": 2,
+          "Gold": 0,
+          "ILvlMin": "0"
+        },
+        {
+          "Number": 3,
+          "Gold": 0,
+          "ILvlMin": "0"
+        }
+      ]
+    },
+    {
+      "Key": "Normal",
+      "Value": [
+        {
+          "Number": 1,
+          "Gold": 0,
+          "ILvlMin": "0"
+        },
+        {
+          "Number": 2,
+          "Gold": 0,
+          "ILvlMin": "0"
+        },
+        {
+          "Number": 3,
+          "Gold": 0,
+          "ILvlMin": "0"
+        }
+      ]
+    },
+    {
+      "Key": "Hard",
+      "Value": [
+        {
+          "Number": 1,
+          "Gold": 0,
+          "ILvlMin": "0"
+        },
+        {
+          "Number": 2,
+          "Gold": 0,
+          "ILvlMin": "0"
+        },
+        {
+          "Number": 3,
+          "Gold": 0,
+          "ILvlMin": "0"
+        }
+      ]
+    }
+  ]
+}

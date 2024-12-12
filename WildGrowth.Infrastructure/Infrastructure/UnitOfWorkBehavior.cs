@@ -15,7 +15,7 @@ public interface IUnitOfWorkHandler : IDisposable
     /// </summary>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<int> SaveChangesAndPublishEventsAsync(CancellationToken cancellationToken);
+    Task<int> SaveChangesAndPublishEventsAsync(CancellationToken cancellationToken = default);
 }
 
 /// <summary>
@@ -56,7 +56,7 @@ public class UnitOfWorkBehavior<TRequest, TResponse> : IPipelineBehavior<TReques
     public async Task<TResponse> Handle(
         TRequest request,
         RequestHandlerDelegate<TResponse> next,
-        CancellationToken cancellationToken
+        CancellationToken cancellationToken = default
     )
     {
         var response = await next();

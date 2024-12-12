@@ -83,7 +83,10 @@ public static class HealthChecksExtensions
                     .MapHealthChecks(
                         HealthCheckReadinessName,
                         new HealthCheckOptions
-                            { ResultStatusCodes = resultStatusCodes, Predicate = r => r.Tags.Contains(ServicesName) }
+                        {
+                            ResultStatusCodes = resultStatusCodes,
+                            Predicate = r => r.Tags.Contains(ServicesName)
+                        }
                     )
                     .AllowAnonymous();
 
@@ -91,7 +94,10 @@ public static class HealthChecksExtensions
                     .MapHealthChecks(
                         HealthCheckLivenessName,
                         new HealthCheckOptions
-                            { ResultStatusCodes = resultStatusCodes, Predicate = r => r.Tags.Contains(ServicesName) }
+                        {
+                            ResultStatusCodes = resultStatusCodes,
+                            Predicate = r => r.Tags.Contains(ServicesName)
+                        }
                     )
                     .AllowAnonymous();
             }
