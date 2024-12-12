@@ -1,13 +1,12 @@
 ﻿using System.Collections.Frozen;
 using Riok.Mapperly.Abstractions;
-using WildGrowth.Application.Mappers;
 using WildGrowth.Application.Responses;
 using WildGrowth.Domain.Entities.Abstractions;
 using WildGrowth.Domain.Entities.Configurations;
 using WildGrowth.Domain.Entities.Configurations.Objects;
 using WildGrowth.Domain.Entities.Configurations.Types;
 
-namespace WildGrowth.Mappers.Configurations;
+namespace WildGrowth.Application.Mappers.Configurations;
 
 [Projectable, Mapper]
 public partial class RaidMapper
