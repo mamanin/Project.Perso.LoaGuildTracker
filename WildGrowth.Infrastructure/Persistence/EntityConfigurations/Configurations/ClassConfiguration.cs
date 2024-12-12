@@ -17,6 +17,14 @@ public class ClassConfiguration : IEntityTypeConfiguration<Class>
             .HasConversion<string>();
 
         builder
+            .Property(e => e.Group)
+            .HasConversion<string>();
+
+        builder
+            .Property(e => e.Role)
+            .HasConversion<string>();
+
+        builder
             .OwnsMany(e => e.Links);
     }
 }

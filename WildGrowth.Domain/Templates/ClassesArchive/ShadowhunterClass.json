@@ -11,12 +11,8 @@
   "IconUrl": "https://...",
   "Links": [
     {
-      "Label": "Maxroll",
-      "Url": ""
-    },
-    {
       "Label": "Nexus",
-      "Url": ""
+      "Url": "https://docs.google.com/document/d/1WMZP4Gj-zAsPGUfJWR382uBNN7m4JHULMpN9tn6bCtA/edit?tab=t.0"
     }
   ]
 }
