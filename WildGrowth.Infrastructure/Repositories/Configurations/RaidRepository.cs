@@ -26,5 +26,6 @@ public class RaidRepository : IRaidRepository
         => _raids
             .AsNoTracking()
             .ProjectTo<Raid, RaidResponse>()
+            .OrderBy(x => x.Order)
             .ToConfigurationListResponseAsync(cancellationToken);
 }
