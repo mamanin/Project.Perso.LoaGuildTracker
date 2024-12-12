@@ -22,8 +22,8 @@ public class RaidRepository : IRaidRepository
         throw new NotImplementedException();
     }
 
-    public async Task<ConfigurationListResponse<RaidResponse>> GetAllAsync(CancellationToken cancellationToken = default)
-        => await _raids
+    public virtual Task<ConfigurationListResponse<RaidResponse>> GetAllAsync(CancellationToken cancellationToken = default)
+        => _raids
             .AsNoTracking()
             .ProjectTo<Raid, RaidResponse>()
             .ToConfigurationListResponseAsync(cancellationToken);

@@ -18,10 +18,9 @@ public partial class RaidMapper
     [MapProperty(nameof(Raid.GatesPersistence), nameof(RaidResponse.Gates), Use = nameof(MapGates))]
     public static partial RaidResponse MapFromRaid(Raid raid);
 
-    private static FrozenDictionary<GateType, IEnumerable<Gate>> MapGates(ICollection<KeyValueEntity<GateType, ICollection<Gate>>> gates)
+    private static IReadOnlyDictionary<GateType, List<Gate>> MapGates(ICollection<KeyValueEntity<GateType, ICollection<Gate>>> gates)
         => gates
             .ToDictionary(
                 i => i.Key,
-                i => i.Value.Cast<Gate>())
-            .ToFrozenDictionary();
+                i => i.Value.ToList());
 }

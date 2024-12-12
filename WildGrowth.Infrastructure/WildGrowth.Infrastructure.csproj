@@ -23,7 +23,6 @@
     <ItemGroup>
         <Folder Include="Persistence\EntityConfigurations\AppData\"/>
         <Folder Include="Repositories\AppData\" />
-        <Folder Include="Repositories\Configurations\Proxys\" />
     </ItemGroup>
 
 </Project>

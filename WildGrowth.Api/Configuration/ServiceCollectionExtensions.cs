@@ -1,6 +1,7 @@
 ﻿using FluentValidation;
 using Microsoft.Azure.Cosmos;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.Options;
 using WildGrowth.Application;
 using WildGrowth.Application.Contexts;
@@ -10,7 +11,7 @@ using WildGrowth.Infrastructure.Configuration;
 using WildGrowth.Infrastructure.Infrastructure;
 using WildGrowth.Infrastructure.Options;
 using WildGrowth.Infrastructure.Persistence;
-using WildGrowth.Infrastructure.Repositories.Configurations;
+using WildGrowth.Infrastructure.Repositories.Configurations.Proxies;
 
 namespace WildGrowth.Api.Configuration;
 
@@ -50,7 +51,13 @@ public static class ServiceCollectionExtensions
         // Add caching
         // TODO: update nugget package when released
 #pragma warning disable EXTEXP0018
-        services.AddHybridCache();
+        services.AddHybridCache(options =>
+        {
+            options.DefaultEntryOptions = new HybridCacheEntryOptions
+            {
+                Expiration = TimeSpan.FromDays(1)
+            };
+        });
 #pragma warning restore EXTEXP0018
 
         // TODO: Add authentication
@@ -79,7 +86,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IUnitOfWorkHandler>(provider => provider.GetRequiredService<ApplicationContext>());
 
         // Add repositories
-        services.AddScoped<IRaidRepository, RaidRepository>();
+        services.AddScoped<IRaidRepository, RaidRepositoryProxy>();
 
         // Add Health checks
         services.AddApplicationHealthChecks();
