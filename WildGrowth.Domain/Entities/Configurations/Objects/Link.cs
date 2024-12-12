@@ -9,7 +9,7 @@ public record Link
     ///     Site of the link.
     /// </summary>
     public required string Site { get; set; }
-    
+
     /// <summary>
     ///     Url of the link.
     /// </summary>

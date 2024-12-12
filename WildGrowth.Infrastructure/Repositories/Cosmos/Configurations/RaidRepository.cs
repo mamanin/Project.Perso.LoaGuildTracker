@@ -1,6 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using WildGrowth.Application.Contexts;
-using WildGrowth.Application.Mappers.Configurations;
 using WildGrowth.Application.Repositories.Cosmos.Configurations;
 using WildGrowth.Application.Responses;
 using WildGrowth.Domain.Entities.Configurations;
@@ -16,7 +15,7 @@ public class RaidRepository : IRaidRepository
     {
         _raids = context.Raids;
     }
-    
+
     public async Task<Raid> GetAsync(string type, CancellationToken cancellationToken = default)
     {
         await Task.Delay(1, cancellationToken);

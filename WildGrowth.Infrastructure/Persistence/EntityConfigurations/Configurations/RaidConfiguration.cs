@@ -11,25 +11,27 @@ public class RaidConfiguration : IEntityTypeConfiguration<Raid>
         builder
             .HasPartitionKey(e => e.Type)
             .HasKey(e => e.Id);
-        
+
         builder
             .Property(e => e.DocumentType)
             .HasConversion<string>();
 
         builder
-            .OwnsMany(e => e.GatesPersistence, kvBuilder =>
-            {
-                kvBuilder
-                    .Property(e => e.Key)
-                    .HasConversion<string>();
-                
-                kvBuilder
-                    .OwnsMany(e => e.Value, gateBuilder =>
-                    {
-                        gateBuilder
-                            .Property(e => e.ILvlMin)
-                            .HasMaxLength(10);
-                    });
-            });
+            .OwnsMany(e => e.GatesPersistence,
+                kvBuilder =>
+                {
+                    kvBuilder
+                        .Property(e => e.Key)
+                        .HasConversion<string>();
+
+                    kvBuilder
+                        .OwnsMany(e => e.Value,
+                            gateBuilder =>
+                            {
+                                gateBuilder
+                                    .Property(e => e.ILvlMin)
+                                    .HasMaxLength(10);
+                            });
+                });
     }
 }

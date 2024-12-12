@@ -2,7 +2,4 @@
 
 namespace WildGrowth.Infrastructure.Repositories.Cosmos.Configurations;
 
-public class ClassRepository : IClassRepository
-{
-    
-}
+public class ClassRepository : IClassRepository { }

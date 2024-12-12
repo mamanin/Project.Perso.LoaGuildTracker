@@ -40,13 +40,14 @@ public class ApplicationContext : DbContext, IUnitOfWorkHandler, IApplicationCon
 
     /// <inheritdoc />
     public DbSet<Raid> Raids => Set<Raid>();
+
     /// <inheritdoc />
     public DbSet<Class> Classes => Set<Class>();
 
     /// <inheritdoc />
     public Task<int> SaveChangesDirectAsync(CancellationToken cancellationToken)
         => base.SaveChangesAsync(true, cancellationToken);
-    
+
     /// <inheritdoc />
     public async Task<int> SaveChangesAndPublishEventsAsync(CancellationToken cancellationToken)
     {
@@ -91,7 +92,7 @@ public class ApplicationContext : DbContext, IUnitOfWorkHandler, IApplicationCon
     public new void Dispose()
     {
         base.Dispose();
-        
+
         if (_disposed)
             return;
 

@@ -72,7 +72,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IApplicationContext>(provider => provider.GetRequiredService<ApplicationContext>());
         services.AddScoped<ISystemContext>(provider => provider.GetRequiredService<ApplicationContext>());
         services.AddScoped<IUnitOfWorkHandler>(provider => provider.GetRequiredService<ApplicationContext>());
-        
+
         // Add repositories
         services.AddScoped<IRaidRepository, RaidRepository>();
 

@@ -25,7 +25,7 @@ public static class IQueryableExtensions
 
         return new ConfigurationListResponse<T>(items);
     }
-    
+
     /// <summary>
     ///     Projects each element of a sequence into a new form by incorporating the specified projection function.
     /// </summary>
@@ -35,17 +35,18 @@ public static class IQueryableExtensions
     /// <returns></returns>
     public static IQueryable<TOut> ProjectTo<TIn, TOut>(this IQueryable<TIn> source)
     {
-        var mapperTypes = typeof(ApplicationTargetAssembly).Assembly
+        var mapperTypes = typeof(ApplicationTargetAssembly)
+            .Assembly
             .GetTypes()
             .Where(t =>
                 t.GetCustomAttributes(typeof(ProjectableAttribute), false).Length != 0)
             .ToList();
-        
+
         if (mapperTypes.Count == 0)
             throw new InvalidOperationException("No mappers found.");
-        
+
         List<MethodInfo> methods = [];
-        
+
         mapperTypes.ForEach(mapperType =>
         {
             methods = methods
@@ -58,10 +59,15 @@ public static class IQueryableExtensions
                             m.ReturnType == typeof(TOut)))
                 .ToList();
         });
-        
+
         return mapperTypes.Count switch
         {
-            1 => source.Select(x => (TOut)methods[0].Invoke(null, new object[] {x!})!),
+            1 => source.Select(x => (TOut)methods[0]
+                .Invoke(null,
+                    new object[]
+                    {
+                        x!
+                    })!),
             0 => throw new InvalidOperationException($"No mapper found, for the mapping from {typeof(TIn).Name} to {typeof(TOut).Name}."),
             _ => throw new InvalidOperationException($"Multiple mappers found, for the mapping from {typeof(TIn).Name} to {typeof(TOut).Name}.")
         };
