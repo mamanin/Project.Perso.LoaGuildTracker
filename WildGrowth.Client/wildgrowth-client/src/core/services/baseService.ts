@@ -6,15 +6,13 @@ const getToken = (): string | null =>
 axios.defaults.baseURL = 'https://todo/';
 
 axios.interceptors.request.use(
-  async (config: AxiosRequestConfig) => {
+  async (config) => {
     const token = getToken();
 
-    return token
-      ? config.headers = {
-        ...config.headers,
-        Authorization: `Bearer ${token}`
-      }
-      : config;
+    if (token)
+        config.headers.Authorization = `Bearer ${token}`
+
+    return config;
   },
   (error) => {
     return Promise.reject(error);
