@@ -13,6 +13,18 @@ public class ClassConfiguration : IEntityTypeConfiguration<Class>
             .HasKey(e => e.Id);
 
         builder
+            .Property(e => e.DocumentType)
+            .HasConversion<string>();
+
+        builder
+            .Property(e => e.Group)
+            .HasConversion<string>();
+
+        builder
+            .Property(e => e.Role)
+            .HasConversion<string>();
+
+        builder
             .OwnsMany(e => e.Links);
     }
 }

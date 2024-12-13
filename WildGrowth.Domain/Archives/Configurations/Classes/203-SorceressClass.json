@@ -1,0 +1,18 @@
+{
+  "id": "ClassDocument|581ebddb-4940-4255-afa0-852586005d69",
+  "$type": "Class",
+  "DocumentId": "581ebddb-4940-4255-afa0-852586005d69",
+  "DocumentType": "ClassDocument",
+  "Label": "Sorceress",
+  "Type": "SorceressClass",
+  "Role": "DamageDealer",
+  "Group": "Mage",
+  "ImageUrl": "https://...",
+  "IconUrl": "https://...",
+  "Links": [
+    {
+      "Label": "Nexus",
+      "Url": "https://docs.google.com/document/d/1Nmia4tXicFJb6aiErXfFDeRSI9NAthvU23A8d038_m4/edit?tab=t.0"
+    }
+  ]
+}

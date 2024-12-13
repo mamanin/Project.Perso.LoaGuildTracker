@@ -1,0 +1,18 @@
+{
+  "id": "ClassDocument|a60e809c-0251-4760-a08e-76757cccfcd8",
+  "$type": "Class",
+  "DocumentId": "a60e809c-0251-4760-a08e-76757cccfcd8",
+  "DocumentType": "ClassDocument",
+  "Label": "Slayer",
+  "Type": "SlayerClass",
+  "Role": "DamageDealer",
+  "Group": "Warrior",
+  "ImageUrl": "https://...",
+  "IconUrl": "https://...",
+  "Links": [
+    {
+      "Label": "Nexus",
+      "Url": "https://docs.google.com/document/d/1hZuP7TRwvaNDBnt7QKZJB-TdJLKvgtRdxhQr104l5Qg/edit?tab=t.0"
+    }
+  ]
+}

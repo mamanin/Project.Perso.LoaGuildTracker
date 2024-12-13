@@ -16,7 +16,7 @@ public partial class RaidMapper
     [MapProperty(nameof(Raid.GatesPersistence), nameof(RaidResponse.Gates), Use = nameof(MapGates))]
     public static partial RaidResponse MapFromRaid(Raid raid);
 
-    private static IReadOnlyDictionary<GateDifficulty, List<Gate>> MapGates(ICollection<KeyValueEntity<GateDifficulty, ICollection<Gate>>> gates)
+    private static IReadOnlyDictionary<GateDifficultyType, List<Gate>> MapGates(ICollection<KeyValueEntity<GateDifficultyType, ICollection<Gate>>> gates)
         => gates
             .ToDictionary(
                 i => i.Key,

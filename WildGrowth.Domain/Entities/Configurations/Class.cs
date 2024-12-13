@@ -1,6 +1,7 @@
 ﻿using WildGrowth.Domain.Entities.Abstractions.Types;
 using WildGrowth.Domain.Entities.Configurations.Abstractions;
 using WildGrowth.Domain.Entities.Configurations.Objects;
+using WildGrowth.Domain.Entities.Configurations.Types;
 
 namespace WildGrowth.Domain.Entities.Configurations;
 
@@ -17,25 +18,25 @@ public record Class : ConfigurationDocumentEntity
     /// <summary>
     ///    Group of the class.
     /// </summary>
-    public required string Group { get; set; }
+    public required ClassGroupType Group { get; init; }
 
     /// <summary>
     ///    Role of the class.
     /// </summary>
-    public required string Role { get; set; }
+    public required ClassRolesType Role { get; init; }
 
     /// <summary>
     ///    ImageUrl of the class.
     /// </summary>
-    public required string ImageUrl { get; set; }
+    public required string ImageUrl { get; init; }
 
     /// <summary>
     ///    IconUrl of the class.
     /// </summary>
-    public required string IconUrl { get; set; }
+    public required string IconUrl { get; init; }
 
     /// <summary>
     ///     Gates of the raid.
     /// </summary>
-    public required ICollection<Link> Links { get; set; }
+    public required ICollection<Link> Links { get; init; } = default!;
 }

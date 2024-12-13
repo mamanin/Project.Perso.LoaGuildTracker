@@ -1,0 +1,18 @@
+{
+  "id": "ClassDocument|31afd848-3bc7-409e-a169-4600b3fdf003",
+  "$type": "Class",
+  "DocumentId": "31afd848-3bc7-409e-a169-4600b3fdf003",
+  "DocumentType": "ClassDocument",
+  "Label": "Paladin",
+  "Type": "PaladinClass",
+  "Role": "Support",
+  "Group": "Warrior",
+  "ImageUrl": "https://...",
+  "IconUrl": "https://...",
+  "Links": [
+    {
+      "Label": "Nexus",
+      "Url": "https://docs.google.com/document/d/13q48wuWMMJ8bTJHf1ro_xOECS_OOzaEv0y47msJxt4g/edit?tab=t.0"
+    }
+  ]
+}

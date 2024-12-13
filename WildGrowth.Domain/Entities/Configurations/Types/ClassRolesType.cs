@@ -1,8 +1,7 @@
 ﻿namespace WildGrowth.Domain.Entities.Configurations.Types;
 
-public enum GateDifficulty
+public enum ClassRolesType
 {
-    Solo,
-    Normal,
-    Hard
+    DamageDealer,
+    Support
 }

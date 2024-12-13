@@ -1,0 +1,18 @@
+﻿{
+  "id": "ClassDocument|4319f1dd-96ce-40ce-bc0f-2d1490a5a9ff",
+  "$type": "Class",
+  "DocumentId": "4319f1dd-96ce-40ce-bc0f-2d1490a5a9ff",
+  "DocumentType": "ClassDocument",
+  "Label": "Aeromancer",
+  "Type": "AeromancerClass",
+  "Role": "DamageDealer",
+  "Group": "Specialist",
+  "ImageUrl": "https://...",
+  "IconUrl": "https://...",
+  "Links": [
+    {
+      "Label": "Nexus",
+      "Url": "https://docs.google.com/document/d/1AiPHCB1oa56fM-l0B8ao-11-JYAdiA3qFtS339Dg3dQ/edit?tab=t.0"
+    }
+  ]
+}
