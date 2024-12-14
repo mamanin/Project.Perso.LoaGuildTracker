@@ -16,23 +16,23 @@ public class CosmosOptions
     ///		Connection string to the cosmos database.
     /// </summary>
     [Required]
-    public required string ConnectionString { get; set; }
+    public required string ConnectionString { get; init; }
 
     /// <summary>
     ///		Databse name.
     /// </summary>
     [Required]
-    public required string DatabaseName { get; set; }
+    public required string DatabaseName { get; init; }
 
     /// <summary>
     ///		 Container name for the configuration.
     /// </summary>
     [Required]
-    public required string ConfigurationContainerName { get; set; }
+    public required string ConfigurationContainerName { get; init; }
 
     /// <summary>
     ///		 Container name for the data.
     /// </summary>
     [Required]
-    public required string DataContainerName { get; set; }
+    public required string DataContainerName { get; init; }
 }

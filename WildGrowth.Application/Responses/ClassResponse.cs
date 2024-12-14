@@ -1,13 +1,13 @@
-﻿using WildGrowth.Domain.Entities.Configurations.Objects;
-using WildGrowth.Domain.Entities.Configurations.Types;
+﻿using WildGrowth.Domain.Entities.Abstractions.Types;
+using WildGrowth.Domain.Entities.Configurations.Objects;
 
 namespace WildGrowth.Application.Responses;
 
 public class ClassResponse
 {
-    public required string Id { get; set; }
-    public required string Label { get; set; }
-    public required string Type { get; set; }
+    public required string Id { get; init; }
+    public required string Label { get; init; }
+    public required string Type { get; init; }
     public required ClassGroupType Group { get; init; }
     public required ClassRolesType Role { get; init; }
     public required string ImageUrl { get; init; }

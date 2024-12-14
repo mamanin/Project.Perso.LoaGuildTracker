@@ -16,18 +16,18 @@ public abstract record DocumentEntity : DomainEntity
     {
         get => $"{DocumentType}|{DocumentId}";
         // EF Core private setter
-        private set => _id = value;
+        private init => _id = value;
     }
 
-    private string? _id { get; set; }
+    private string? _id { get; init; }
 
     /// <summary>
     ///     Identifier of the document.
     /// </summary>
-    public Guid DocumentId { get; set; }
+    public Guid DocumentId { get; init; }
 
     /// <summary>
     ///     Type of the document.
     /// </summary>
-    public abstract DocumentType DocumentType { get; set; }
+    public abstract DocumentType DocumentType { get; }
 }

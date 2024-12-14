@@ -1,4 +1,4 @@
-﻿namespace WildGrowth.Domain.Entities.Configurations.Types;
+﻿namespace WildGrowth.Domain.Entities.Abstractions.Types;
 
 public enum GateDifficultyType
 {

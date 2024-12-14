@@ -81,8 +81,8 @@ Contains all the svg icons of the classes.
     - **Specialist** : 6
 
 ## Raids
-``XXX-{{BossName}}Boss.extension``
-- **XXX** : Represent the order of the boss on the tracker
-    - ⚠️ XXX == ``Archives/Configurations/Raids/XXX-{{BossName}}Boss.json``.``Order``
-- **BossName** : The name of the boss
-    - ⚠️ BossName == ``Archives/Configurations/Raids/XXX-{{BossName}}Boss.json``.``Label``
+``XXX-{{RaidName}}Raid.extension``
+- **XXX** : Represent the order of the raid on the tracker
+    - ⚠️ XXX == ``Archives/Configurations/Raids/XXX-{{RaidName}}Raid.json``.``Order``
+- **RaidName** : The name of the raid
+    - ⚠️ RaidName == ``Archives/Configurations/Raids/XXX-{{RaidName}}Raid.json``.``Label``
