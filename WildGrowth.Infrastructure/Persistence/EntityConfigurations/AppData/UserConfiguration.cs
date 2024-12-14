@@ -4,8 +4,12 @@ using WildGrowth.Domain.Entities.AppData;
 
 namespace WildGrowth.Infrastructure.Persistence.EntityConfigurations.AppData;
 
+/// <summary>
+///     Configuration for the <see cref="User"/> entity.
+/// </summary>
 public class UserConfiguration : IEntityTypeConfiguration<User>
 {
+    /// <inheritdoc />
     public void Configure(EntityTypeBuilder<User> builder)
     {
         builder

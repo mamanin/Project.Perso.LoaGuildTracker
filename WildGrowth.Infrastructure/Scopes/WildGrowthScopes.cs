@@ -2,10 +2,19 @@
 
 namespace WildGrowth.Infrastructure.Scopes;
 
+/// <summary>
+///     Scopes for WildGrowth.
+/// </summary>
 public class WildGrowthScopes
 {
+    /// <summary>
+    ///     Scope for reading the configuration.
+    /// </summary>
     public const string ReadConfig = "WildGrowth.Read.Config";
 
+    /// <summary>
+    ///     All scopes for WildGrowth.
+    /// </summary>
     public static IEnumerable<string> All
         => typeof(WildGrowthScopes)
             .GetFields()

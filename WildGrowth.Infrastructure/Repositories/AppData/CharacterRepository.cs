@@ -7,6 +7,9 @@ using WildGrowth.Domain.Entities.AppData;
 
 namespace WildGrowth.Infrastructure.Repositories.AppData;
 
+/// <summary>
+///     Repository for the <see cref="Character"/> entity.
+/// </summary>
 public class CharacterRepository : ICharacterRepository
 {
     private readonly DbSet<Character> _characters;
@@ -16,7 +19,8 @@ public class CharacterRepository : ICharacterRepository
         _characters = context.Characters;
     }
 
-    public async Task<CharacterResponse> CreateCharacterAsync(Character character, CancellationToken cancellationToken = default)
+    /// <inheritdoc />
+    public async Task<CharacterResponse> AddCharacterAsync(Character character, CancellationToken cancellationToken = default)
     {
         var result = await _characters
             .AddAsync(character, cancellationToken);

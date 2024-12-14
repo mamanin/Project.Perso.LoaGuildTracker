@@ -3,7 +3,16 @@ using WildGrowth.Domain.Entities.AppData;
 
 namespace WildGrowth.Application.Repositories.AppData;
 
+/// <summary>
+///     Interface for the <see cref="Character"/> entity.
+/// </summary>
 public interface ICharacterRepository
 {
-    public Task<CharacterResponse> CreateCharacterAsync(Character character, CancellationToken cancellationToken = default);
+    /// <summary>
+    ///     Add a <see cref="Character"/> entities.
+    /// </summary>
+    /// <param name="character"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    public Task<CharacterResponse> AddCharacterAsync(Character character, CancellationToken cancellationToken = default);
 }

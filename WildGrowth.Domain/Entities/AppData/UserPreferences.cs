@@ -4,15 +4,25 @@ using WildGrowth.Domain.Entities.AppData.Objects;
 
 namespace WildGrowth.Domain.Entities.AppData;
 
+/// <summary>
+///     Represents the user preferences entity.
+/// </summary>
 public record UserPreferences : DocumentEntity
 {
+    /// <inheritdoc />
     public override DocumentType DocumentType => DocumentType.UserPreferencesDocument;
 
+    /// <summary>
+    ///     Identifier of the user.
+    /// </summary>
     public Guid UserId
     {
         get => DocumentId;
         init => DocumentId = value;
     }
 
+    /// <summary>
+    ///     List of characters preferences.
+    /// </summary>
     public required ICollection<CharacterPreferences> CharactersPreferences { get; init; } = default!;
 }

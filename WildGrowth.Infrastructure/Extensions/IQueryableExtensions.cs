@@ -27,6 +27,13 @@ public static class IQueryableExtensions
         return new ConfigurationListResponse<T>(items);
     }
 
+    /// <summary>
+    ///     Project the given queryable data source to the given type.
+    /// </summary>
+    /// <param name="source"></param>
+    /// <typeparam name="TOut"></typeparam>
+    /// <returns></returns>
+    /// <exception cref="InvalidOperationException"></exception>
     public static IQueryable<TOut> ProjectTo<TOut>(this IQueryable<object> source)
     {
         var methods = source.ElementType.RetrieveMapperMethods<TOut>();

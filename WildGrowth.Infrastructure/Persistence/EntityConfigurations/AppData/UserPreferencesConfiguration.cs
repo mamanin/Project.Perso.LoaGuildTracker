@@ -5,8 +5,12 @@ using WildGrowth.Domain.Entities.AppData.Objects;
 
 namespace WildGrowth.Infrastructure.Persistence.EntityConfigurations.AppData;
 
+/// <summary>
+///     Configuration for the <see cref="UserPreferences"/> entity.
+/// </summary>
 public class UserPreferencesConfiguration : IEntityTypeConfiguration<UserPreferences>
 {
+    /// <inheritdoc />
     public void Configure(EntityTypeBuilder<UserPreferences> builder)
     {
         builder

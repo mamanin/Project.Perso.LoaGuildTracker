@@ -4,8 +4,12 @@ using WildGrowth.Domain.Entities.Configurations;
 
 namespace WildGrowth.Infrastructure.Persistence.EntityConfigurations.Configurations;
 
+/// <summary>
+///     Configuration for the <see cref="Class"/> entity.
+/// </summary>
 public class ClassConfiguration : IEntityTypeConfiguration<Class>
 {
+    /// <inheritdoc />
     public void Configure(EntityTypeBuilder<Class> builder)
     {
         builder
