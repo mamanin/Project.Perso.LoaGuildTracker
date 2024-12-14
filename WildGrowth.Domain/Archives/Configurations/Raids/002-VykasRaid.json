@@ -1,13 +1,28 @@
 {
-  "id": "RaidDocument|7e86591b-a539-4aeb-a474-220f9bfc42dd",
+  "id": "RaidDocument|cdefd5b4-9d6a-4bcd-826e-f1151ed593e6",
   "$type": "Raid",
-  "DocumentId": "7e86591b-a539-4aeb-a474-220f9bfc42dd",
+  "DocumentId": "cdefd5b4-9d6a-4bcd-826e-f1151ed593e6",
   "DocumentType": "RaidDocument",
-  "Label": "Aegir",
-  "Type": "AegirBoss",
-  "Order": 10,
+  "Label": "Vykas",
+  "Type": "VykasRaid",
+  "Order": 2,
   "ImageUrl": "https://...",
   "GatesPersistence": [
+    {
+      "Key": "Solo",
+      "Value": [
+        {
+          "Number": 1,
+          "Gold": 0,
+          "ILvlMin": "0"
+        },
+        {
+          "Number": 2,
+          "Gold": 0,
+          "ILvlMin": "0"
+        }
+      ]
+    },
     {
       "Key": "Normal",
       "Value": [

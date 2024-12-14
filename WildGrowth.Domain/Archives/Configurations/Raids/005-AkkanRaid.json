@@ -4,7 +4,7 @@
   "DocumentId": "3f927832-132e-4941-8506-0877d9779938",
   "DocumentType": "RaidDocument",
   "Label": "Akkan",
-  "Type": "AkkanBoss",
+  "Type": "AkkanRaid",
   "Order": 5,
   "ImageUrl": "https://...",
   "GatesPersistence": [

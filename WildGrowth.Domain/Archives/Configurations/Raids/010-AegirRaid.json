@@ -1,11 +1,11 @@
 {
-  "id": "RaidDocument|0f2a3f74-b073-491f-b0df-f6b9b404a5f9",
+  "id": "RaidDocument|7e86591b-a539-4aeb-a474-220f9bfc42dd",
   "$type": "Raid",
-  "DocumentId": "0f2a3f74-b073-491f-b0df-f6b9b404a5f9",
+  "DocumentId": "7e86591b-a539-4aeb-a474-220f9bfc42dd",
   "DocumentType": "RaidDocument",
-  "Label": "Echidna",
-  "Type": "EchidnaBoss",
-  "Order": 8,
+  "Label": "Aegir",
+  "Type": "AegirRaid",
+  "Order": 10,
   "ImageUrl": "https://...",
   "GatesPersistence": [
     {

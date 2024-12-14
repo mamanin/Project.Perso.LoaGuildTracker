@@ -1,28 +1,13 @@
 {
-  "id": "RaidDocument|cdefd5b4-9d6a-4bcd-826e-f1151ed593e6",
+  "id": "RaidDocument|91dc7a5a-1e2f-4597-9e09-511f125e11fe",
   "$type": "Raid",
-  "DocumentId": "cdefd5b4-9d6a-4bcd-826e-f1151ed593e6",
+  "DocumentId": "91dc7a5a-1e2f-4597-9e09-511f125e11fe",
   "DocumentType": "RaidDocument",
-  "Label": "Vykas",
-  "Type": "VykasBoss",
-  "Order": 2,
+  "Label": "Behemoth",
+  "Type": "BehemothRaid",
+  "Order": 9,
   "ImageUrl": "https://...",
   "GatesPersistence": [
-    {
-      "Key": "Solo",
-      "Value": [
-        {
-          "Number": 1,
-          "Gold": 0,
-          "ILvlMin": "0"
-        },
-        {
-          "Number": 2,
-          "Gold": 0,
-          "ILvlMin": "0"
-        }
-      ]
-    },
     {
       "Key": "Normal",
       "Value": [

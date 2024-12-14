@@ -1,11 +1,11 @@
 {
-  "id": "RaidDocument|91dc7a5a-1e2f-4597-9e09-511f125e11fe",
+  "id": "RaidDocument|0f2a3f74-b073-491f-b0df-f6b9b404a5f9",
   "$type": "Raid",
-  "DocumentId": "91dc7a5a-1e2f-4597-9e09-511f125e11fe",
+  "DocumentId": "0f2a3f74-b073-491f-b0df-f6b9b404a5f9",
   "DocumentType": "RaidDocument",
-  "Label": "Behemoth",
-  "Type": "BehemothBoss",
-  "Order": 9,
+  "Label": "Echidna",
+  "Type": "EchidnaRaid",
+  "Order": 8,
   "ImageUrl": "https://...",
   "GatesPersistence": [
     {
