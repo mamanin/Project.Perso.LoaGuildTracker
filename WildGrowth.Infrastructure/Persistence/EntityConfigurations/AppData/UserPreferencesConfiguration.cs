@@ -1,0 +1,40 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using WildGrowth.Domain.Entities.AppData;
+using WildGrowth.Domain.Entities.AppData.Objects;
+
+namespace WildGrowth.Infrastructure.Persistence.EntityConfigurations.AppData;
+
+public class UserPreferencesConfiguration : IEntityTypeConfiguration<UserPreferences>
+{
+    public void Configure(EntityTypeBuilder<UserPreferences> builder)
+    {
+        builder
+            .HasPartitionKey(e => e.DocumentId)
+            .HasKey(e => e.Id);
+
+        builder
+            .Property(e => e.DocumentType)
+            .HasConversion<string>();
+
+        builder
+            .OwnsMany<CharacterPreferences>(
+                e => e.CharactersPreferences,
+                cpBuilder =>
+                {
+                    cpBuilder
+                        .OwnsMany<TrackerItem>(
+                            e => e.TrackerPreferences,
+                            tpBuilder =>
+                            {
+                                tpBuilder
+                                    .Property(e => e.Progress)
+                                    .HasConversion<string>();
+
+                                tpBuilder
+                                    .Property(e => e.Difficulty)
+                                    .HasConversion<string>();
+                            });
+                });
+    }
+}

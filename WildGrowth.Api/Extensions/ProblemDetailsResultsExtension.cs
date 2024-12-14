@@ -5,13 +5,13 @@ using Microsoft.AspNetCore.Mvc;
 namespace WildGrowth.Api.Extensions;
 
 /// <summary>
-///     Factory uniformising error results with <see cref="ProblemDetails" /> standard
+///     Factory uniformising error results with <see cref="ProblemDetails" /> standard.
 ///     https://www.rfc-editor.org/rfc/rfc7807
 /// </summary>
 public static class ProblemDetailsResultsExtension
 {
     /// <summary>
-    ///     Build a server error response result
+    ///     Build a server error response result.
     /// </summary>
     /// <param name="detail"></param>
     /// <returns></returns>
@@ -24,7 +24,7 @@ public static class ProblemDetailsResultsExtension
                 detail));
 
     /// <summary>
-    ///     Build a not found response result
+    ///     Build a not found response result.
     /// </summary>
     /// <param name="detail"></param>
     /// <returns></returns>
@@ -50,7 +50,7 @@ public static class ProblemDetailsResultsExtension
                 message));
 
     /// <summary>
-    ///     Build a unauthorized response result
+    ///     Build a unauthorized response result.
     /// </summary>
     /// <returns></returns>
     public static ProblemHttpResult Unauthorized()
@@ -62,7 +62,7 @@ public static class ProblemDetailsResultsExtension
                 "You are not authorized to perform this action."));
 
     /// <summary>
-    ///     Build a forbidden response result
+    ///     Build a forbidden response result.
     /// </summary>
     /// <returns></returns>
     public static ProblemHttpResult Forbidden()
@@ -74,7 +74,7 @@ public static class ProblemDetailsResultsExtension
                 "You must provide authentication to perform this action."));
 
     /// <summary>
-    ///     Build a bad request response result from the given <see cref="ValidationResult" />
+    ///     Build a bad request response result from the given <see cref="ValidationResult" />.
     /// </summary>
     /// <param name="validationResult"></param>
     /// <returns></returns>
@@ -99,7 +99,7 @@ public static class ProblemDetailsResultsExtension
     }
 
     /// <summary>
-    ///     Build a bad request response result
+    ///     Build a bad request response result.
     /// </summary>
     /// <param name="message"></param>
     /// <returns></returns>

@@ -12,8 +12,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WildGrowth.Application", "W
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WildGrowth.Infrastructure", "WildGrowth.Infrastructure\WildGrowth.Infrastructure.csproj", "{D59A8E9C-D61E-47FC-A316-76F5CADD1E73}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WildGrowth.BusinessEvents", "WildGrowth.BusinessEvents\WildGrowth.BusinessEvents.csproj", "{6951CFDB-A7F9-4BE1-97EB-72AB778F1DAC}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WildGrowth.Domain", "WildGrowth.Domain\WildGrowth.Domain.csproj", "{39AD06F1-FEBB-4A87-BBB7-7BE74AF81DD0}"
 EndProject
 Global
@@ -34,10 +32,6 @@ Global
 		{D59A8E9C-D61E-47FC-A316-76F5CADD1E73}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D59A8E9C-D61E-47FC-A316-76F5CADD1E73}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D59A8E9C-D61E-47FC-A316-76F5CADD1E73}.Release|Any CPU.Build.0 = Release|Any CPU
-		{6951CFDB-A7F9-4BE1-97EB-72AB778F1DAC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{6951CFDB-A7F9-4BE1-97EB-72AB778F1DAC}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{6951CFDB-A7F9-4BE1-97EB-72AB778F1DAC}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{6951CFDB-A7F9-4BE1-97EB-72AB778F1DAC}.Release|Any CPU.Build.0 = Release|Any CPU
 		{39AD06F1-FEBB-4A87-BBB7-7BE74AF81DD0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{39AD06F1-FEBB-4A87-BBB7-7BE74AF81DD0}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{39AD06F1-FEBB-4A87-BBB7-7BE74AF81DD0}.Release|Any CPU.ActiveCfg = Release|Any CPU

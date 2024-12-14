@@ -20,9 +20,4 @@
         <ProjectReference Include="..\WildGrowth.Domain\WildGrowth.Domain.csproj"/>
     </ItemGroup>
 
-    <ItemGroup>
-        <Folder Include="Persistence\EntityConfigurations\AppData\"/>
-        <Folder Include="Repositories\AppData\"/>
-    </ItemGroup>
-
 </Project>

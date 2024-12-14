@@ -12,7 +12,7 @@ public class ValidationFilterExtension<T> : IEndpointFilter where T : class
     private readonly IValidator<T> _validator;
 
     /// <summary>
-    ///     Obtain an instance of <see cref="IValidator{T}" />
+    ///     Obtain an instance of <see cref="IValidator{T}" />.
     /// </summary>
     /// <param name="validator"></param>
     public ValidationFilterExtension(IValidator<T> validator)

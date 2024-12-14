@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using WildGrowth.Application.Application.Models.Responses;
 using WildGrowth.Application.Contexts;
 using WildGrowth.Application.Repositories.Configurations;
-using WildGrowth.Application.Responses;
 using WildGrowth.Domain.Entities.Configurations;
 using WildGrowth.Infrastructure.Extensions;
 
@@ -20,6 +20,6 @@ public class ClassRepository : IClassRepository
         => _classes
             .AsNoTracking()
             .OrderBy(c => c.Type)
-            .ProjectTo<Class, ClassResponse>()
+            .ProjectTo<ClassResponse>()
             .ToConfigurationListResponseAsync(cancellationToken);
 }

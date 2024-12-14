@@ -2,10 +2,14 @@
 
 namespace WildGrowth.Application.Services;
 
+/// <summary>
+///     Interface for handling commands in a decoupled way.
+/// </summary>
+/// <typeparam name="TResponse"></typeparam>
 public interface IQuery<out TResponse>;
 
 /// <summary>
-///     Query handler interface for handling request in to <see cref="IQuery{TResponse}" />
+///     Query handler interface for handling request in to <see cref="IQuery{TResponse}" />.
 /// </summary>
 /// <typeparam name="TQuery">The type of the query.</typeparam>
 /// <typeparam name="TResponse">The type of response expected as a result of its processing.</typeparam>
@@ -25,7 +29,7 @@ public interface IQueryHandler<in TQuery, TResponse>
 }
 
 /// <summary>
-///     Interface for handling queries in a decoupled way
+///     Interface for handling queries in a decoupled way.
 /// </summary>
 public interface IQueryBus
 {
@@ -45,7 +49,7 @@ public interface IQueryBus
 }
 
 /// <summary>
-///     Interface for handling commands in a decoupled way
+///     Interface for handling commands in a decoupled way.
 /// </summary>
 public interface ICommandBus
 {

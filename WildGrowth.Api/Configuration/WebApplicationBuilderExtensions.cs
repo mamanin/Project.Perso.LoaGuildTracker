@@ -8,7 +8,7 @@ namespace WildGrowth.Api.Configuration;
 public static class WebApplicationBuilderExtensions
 {
     /// <summary>
-    ///     Set up the services to let the application running as intended
+    ///     Set up the services to let the application running as intended.
     /// </summary>
     /// <param name="builder">Web application builder.</param>
     /// <returns></returns>

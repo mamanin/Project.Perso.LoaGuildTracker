@@ -3,7 +3,7 @@
 namespace WildGrowth.Api.Configuration;
 
 /// <summary>
-///     Extensions to handle application properties
+///     Extensions to handle application properties.
 /// </summary>
 public static class ConfigurationExtensions
 {
@@ -142,7 +142,7 @@ public static class ConfigurationExtensions
     }
 
     /// <summary>
-    ///     Retrieve the property corresponding to the given key
+    ///     Retrieve the property corresponding to the given key.
     ///     If the key is not found, throw a <see cref="ArgumentException" />.
     /// </summary>
     /// <param name="configuration">Application configuration properties.</param>

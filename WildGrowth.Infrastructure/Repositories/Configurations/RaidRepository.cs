@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using WildGrowth.Application.Application.Models.Responses;
 using WildGrowth.Application.Contexts;
 using WildGrowth.Application.Repositories.Configurations;
-using WildGrowth.Application.Responses;
 using WildGrowth.Domain.Entities.Configurations;
 using WildGrowth.Infrastructure.Extensions;
 
@@ -20,6 +20,6 @@ public class RaidRepository : IRaidRepository
         => _raids
             .AsNoTracking()
             .OrderBy(r => r.Order)
-            .ProjectTo<Raid, RaidResponse>()
+            .ProjectTo<RaidResponse>()
             .ToConfigurationListResponseAsync(cancellationToken);
 }

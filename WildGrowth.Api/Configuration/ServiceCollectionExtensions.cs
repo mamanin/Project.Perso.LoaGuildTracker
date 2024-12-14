@@ -5,23 +5,25 @@ using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.Options;
 using WildGrowth.Application;
 using WildGrowth.Application.Contexts;
+using WildGrowth.Application.Repositories.AppData;
 using WildGrowth.Application.Repositories.Configurations;
 using WildGrowth.Infrastructure.Application;
 using WildGrowth.Infrastructure.Configuration;
 using WildGrowth.Infrastructure.Infrastructure;
 using WildGrowth.Infrastructure.Options;
 using WildGrowth.Infrastructure.Persistence;
+using WildGrowth.Infrastructure.Repositories.AppData;
 using WildGrowth.Infrastructure.Repositories.Configurations.Proxies;
 
 namespace WildGrowth.Api.Configuration;
 
 /// <summary>
-///     Service collection extensions for application purpose
+///     Service collection extensions for application purpose.
 /// </summary>
 public static class ServiceCollectionExtensions
 {
     /// <summary>
-    ///     Set up the services to let the application running as intended
+    ///     Set up the services to let the application running as intended.
     /// </summary>
     /// <param name="services"></param>
     /// <param name="configuration"></param>
@@ -86,6 +88,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IUnitOfWorkHandler>(provider => provider.GetRequiredService<ApplicationContext>());
 
         // Add repositories
+        services.AddScoped<ICharacterRepository, CharacterRepository>();
         services.AddScoped<IRaidRepository, RaidRepositoryProxy>();
         services.AddScoped<IClassRepository, ClassRepositoryProxy>();
 

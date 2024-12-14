@@ -3,7 +3,7 @@
 namespace WildGrowth.Api.Configuration;
 
 /// <summary>
-///     Service collection extensions for application purpose
+///     Service collection extensions for application purpose.
 /// </summary>
 public static class OptionsExtensions
 {

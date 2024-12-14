@@ -2,7 +2,7 @@
 
 namespace WildGrowth.Domain.Entities.AppData.Objects;
 
-public record Tracker
+public record TrackerItem
 {
     public required string RaidType { get; init; }
     public RaidProgress Progress { get; init; }

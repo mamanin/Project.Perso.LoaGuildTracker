@@ -5,7 +5,7 @@ using WildGrowth.Infrastructure.Persistence;
 namespace WildGrowth.Api.Configuration;
 
 /// <summary>
-///     Various health checks extensions
+///     Various health checks extensions.
 /// </summary>
 public static class HealthChecksExtensions
 {
@@ -40,7 +40,7 @@ public static class HealthChecksExtensions
     }
 
     /// <summary>
-    ///     Use health checks endpoints to set up application states
+    ///     Use health checks endpoints to set up application states :
     ///     - healtz/startup : Determine if the application has started
     ///     - healtz/readiness : Determine if the application is ready to receive requests
     ///     - healtz/liveness : Determine if the application is up and running

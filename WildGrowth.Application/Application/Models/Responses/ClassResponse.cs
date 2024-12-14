@@ -1,8 +1,12 @@
 ﻿using WildGrowth.Domain.Entities.Abstractions.Types;
+using WildGrowth.Domain.Entities.Configurations;
 using WildGrowth.Domain.Entities.Configurations.Objects;
 
-namespace WildGrowth.Application.Responses;
+namespace WildGrowth.Application.Application.Models.Responses;
 
+/// <summary>
+///     Response for the <see cref="Class"/> entity.
+/// </summary>
 public class ClassResponse
 {
     public required string Id { get; init; }

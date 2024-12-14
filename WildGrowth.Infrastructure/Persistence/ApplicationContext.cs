@@ -4,6 +4,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using WildGrowth.Application.Contexts;
 using WildGrowth.Domain.Entities.Abstractions;
+using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.Configurations;
 using WildGrowth.Infrastructure.Application;
 using WildGrowth.Infrastructure.Extensions;
@@ -20,6 +21,15 @@ public class ApplicationContext : DbContext, IUnitOfWorkHandler, IApplicationCon
     private readonly ILogger<ApplicationContext> _logger;
     private readonly IPublisher _publisher;
     private readonly CosmosOptions _cosmosOptions;
+
+    /// <inheritdoc />
+    public DbSet<Character> Characters => Set<Character>();
+
+    /// <inheritdoc />
+    public DbSet<Raid> Raids => Set<Raid>();
+
+    /// <inheritdoc />
+    public DbSet<Class> Classes => Set<Class>();
 
     /// <summary>
     ///     Obtain a new instance of <see cref="ApplicationContext" />.
@@ -39,12 +49,6 @@ public class ApplicationContext : DbContext, IUnitOfWorkHandler, IApplicationCon
         _publisher = publisher;
         _cosmosOptions = cosmosOptions.Value;
     }
-
-    /// <inheritdoc />
-    public DbSet<Raid> Raids => Set<Raid>();
-
-    /// <inheritdoc />
-    public DbSet<Class> Classes => Set<Class>();
 
     /// <inheritdoc />
     public Task<int> SaveChangesDirectAsync(CancellationToken cancellationToken = default)
@@ -78,8 +82,8 @@ public class ApplicationContext : DbContext, IUnitOfWorkHandler, IApplicationCon
         modelBuilder
             .ApplyConfigurationsFromAssembly(typeof(InfrastructureTargetAssembly).Assembly);
 
-        // modelBuilder
-        //     .SetEntityContainer(_cosmosOptions.DataContainerName);
+        modelBuilder
+            .SetEntityContainer(_cosmosOptions.DataContainerName);
         modelBuilder
             .SetEntityContainer(_cosmosOptions.ConfigurationContainerName);
 

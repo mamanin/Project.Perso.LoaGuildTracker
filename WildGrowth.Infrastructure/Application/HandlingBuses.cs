@@ -5,7 +5,7 @@ using WildGrowth.Application.Services;
 namespace WildGrowth.Infrastructure.Application;
 
 /// <summary>
-///     Query bus implementation
+///     Query bus implementation.
 /// </summary>
 public class QueryBus : IQueryBus
 {
@@ -17,7 +17,7 @@ public class QueryBus : IQueryBus
     }
 
     /// <summary>
-    ///     Send query to the handler
+    ///     Send query to the handler.
     /// </summary>
     /// <param name="query"></param>
     /// <param name="cancellationToken"></param>
@@ -34,7 +34,7 @@ public class QueryBus : IQueryBus
 }
 
 /// <summary>
-///     Command bus implementation
+///     Command bus implementation.
 /// </summary>
 public class CommandBus : ICommandBus
 {
@@ -46,7 +46,7 @@ public class CommandBus : ICommandBus
     }
 
     /// <summary>
-    ///     Send command to the handler without response
+    ///     Send command to the handler without response.
     /// </summary>
     /// <param name="command"></param>
     /// <param name="cancellationToken"></param>
@@ -57,7 +57,7 @@ public class CommandBus : ICommandBus
         => _sender.Send(command, cancellationToken);
 
     /// <summary>
-    ///     Send command to the handler with response
+    ///     Send command to the handler with response.
     /// </summary>
     /// <param name="command"></param>
     /// <param name="cancellationToken"></param>

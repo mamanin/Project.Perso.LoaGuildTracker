@@ -5,7 +5,7 @@ namespace WildGrowth.Domain.Entities.AppData;
 
 public record Guild : DocumentEntity
 {
-    public override DocumentType DocumentType { get; init; } = DocumentType.GuildDocument;
+    public override DocumentType DocumentType => DocumentType.GuildDocument;
 
     public Guid GuildId
     {
