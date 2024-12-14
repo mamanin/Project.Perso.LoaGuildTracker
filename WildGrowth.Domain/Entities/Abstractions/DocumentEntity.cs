@@ -29,5 +29,5 @@ public abstract record DocumentEntity : DomainEntity
     /// <summary>
     ///     Type of the document.
     /// </summary>
-    public abstract DocumentType DocumentType { get; init;  }
+    public abstract DocumentType DocumentType { get; init; }
 }

@@ -6,7 +6,7 @@ namespace WildGrowth.Domain.Entities.AppData;
 public record Guild : DocumentEntity
 {
     public override DocumentType DocumentType { get; init; } = DocumentType.GuildDocument;
-    
+
     public Guid GuildId
     {
         get => DocumentId;
@@ -14,10 +14,10 @@ public record Guild : DocumentEntity
     }
 
     public required string Name { get; init; }
-    
+
     public Guid GuildMaster { get; init; }
-    
+
     public Guid SharedCode { get; init; }
-    
+
     // TODO: Add other props
 }

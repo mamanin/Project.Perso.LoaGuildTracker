@@ -7,7 +7,7 @@ namespace WildGrowth.Domain.Entities.AppData;
 public record UserPreferences : DocumentEntity
 {
     public override DocumentType DocumentType { get; init; } = DocumentType.UserPreferencesDocument;
-    
+
     public Guid UserId
     {
         get => DocumentId;
