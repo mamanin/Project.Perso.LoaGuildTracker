@@ -9,7 +9,7 @@ namespace WildGrowth.Domain.Entities.Configurations;
 /// </summary>
 public record Class : ConfigurationDocumentEntity
 {
-    public override DocumentType DocumentType => DocumentType.ClassDocument;
+    public override DocumentType DocumentType { get; init; } = DocumentType.ClassDocument;
 
     /// <summary>
     ///    Group of the class.

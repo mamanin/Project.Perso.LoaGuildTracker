@@ -5,7 +5,7 @@ namespace WildGrowth.Domain.Entities.AppData;
 
 public record Character : DocumentEntity
 {
-    public override DocumentType DocumentType => DocumentType.CharacterDocument;
+    public override DocumentType DocumentType { get; init; } = DocumentType.CharacterDocument;
     
     public Guid CharacterId
     {
