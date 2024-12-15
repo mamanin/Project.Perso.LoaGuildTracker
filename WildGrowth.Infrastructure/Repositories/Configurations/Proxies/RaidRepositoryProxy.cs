@@ -1,9 +1,12 @@
 ﻿using Microsoft.Extensions.Caching.Hybrid;
 using WildGrowth.Application.Contexts;
-using WildGrowth.Application.Responses;
+using WildGrowth.Application.Models.Responses;
 
 namespace WildGrowth.Infrastructure.Repositories.Configurations.Proxies;
 
+/// <summary>
+///     Proxy for the <see cref="RaidRepository"/> class.
+/// </summary>
 public class RaidRepositoryProxy : RaidRepository
 {
     private const string RaidsKey = "raids";
@@ -16,6 +19,7 @@ public class RaidRepositoryProxy : RaidRepository
         _hybridCache = hybridCache;
     }
 
+    /// <inheritdoc />
     public override async Task<ConfigurationListResponse<RaidResponse>> GetAllAsync(CancellationToken cancellationToken = default)
         => await _hybridCache
             .GetOrCreateAsync(

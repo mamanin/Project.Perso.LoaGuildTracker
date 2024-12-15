@@ -10,7 +10,7 @@ namespace WildGrowth.Api.Configuration;
 public static class AuthenticationExtensions
 {
     /// <summary>
-    ///     Add authentication using JWT Bearer token and Microsoft Identity Web API
+    ///     Add authentication using JWT Bearer token and Microsoft Identity Web API.
     /// </summary>
     /// <param name="services"></param>
     /// <param name="configuration"></param>

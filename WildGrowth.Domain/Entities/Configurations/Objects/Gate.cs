@@ -8,15 +8,15 @@ public record Gate
     /// <summary>
     ///     Number of the gate.
     /// </summary>
-    public int Number { get; set; }
+    public int Number { get; init; }
 
     /// <summary>
     ///     Type of the gate.
     /// </summary>
-    public int Gold { get; set; }
+    public int Gold { get; init; }
 
     /// <summary>
     ///     Minimum item level of the gate.
     /// </summary>
-    public required string ILvlMin { get; set; }
+    public required string ILvlMin { get; init; }
 }

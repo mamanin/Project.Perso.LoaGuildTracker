@@ -1,22 +1,22 @@
 ﻿using FluentValidation;
+using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Repositories.Configurations;
-using WildGrowth.Application.Responses;
 using WildGrowth.Application.Services;
 
 namespace WildGrowth.Application.Application.Queries;
 
 /// <summary>
-///     Get classes configuration query.
+///     Query to get the configuration of classes.
 /// </summary>
 public class GetClassesConfigurationQuery : IQuery<ConfigurationListResponse<ClassResponse>>;
 
 /// <summary>
-///     Validator for <see cref="GetClassesConfigurationQuery" />.
+///     Validator for the <see cref="GetClassesConfigurationQuery"/>.
 /// </summary>
 public class GetClassesConfigurationQueryValidator : AbstractValidator<GetClassesConfigurationQuery>;
 
 /// <summary>
-///    Handler for <see cref="GetClassesConfigurationQuery" />.
+///     Handler for the <see cref="GetClassesConfigurationQuery"/>.
 /// </summary>
 public class GetClassesConfigurationQueryHandler : IQueryHandler<GetClassesConfigurationQuery, ConfigurationListResponse<ClassResponse>>
 {
@@ -27,6 +27,7 @@ public class GetClassesConfigurationQueryHandler : IQueryHandler<GetClassesConfi
         _classRepository = classRepository;
     }
 
+    /// <inheritdoc />
     public Task<ConfigurationListResponse<ClassResponse>> HandleAsync(GetClassesConfigurationQuery query, CancellationToken cancellationToken = default)
         => _classRepository.GetAllAsync(cancellationToken);
 }

@@ -1,0 +1,57 @@
+{
+  "id": "RaidDocument|cdefd5b4-9d6a-4bcd-826e-f1151ed593e6",
+  "$type": "Raid",
+  "DocumentId": "cdefd5b4-9d6a-4bcd-826e-f1151ed593e6",
+  "DocumentType": "RaidDocument",
+  "Label": "Vykas",
+  "Type": "VykasRaid",
+  "Order": 2,
+  "ImageUrl": "https://...",
+  "GatesPersistence": [
+    {
+      "Key": "Solo",
+      "Value": [
+        {
+          "Number": 1,
+          "Gold": 0,
+          "ILvlMin": "0"
+        },
+        {
+          "Number": 2,
+          "Gold": 0,
+          "ILvlMin": "0"
+        }
+      ]
+    },
+    {
+      "Key": "Normal",
+      "Value": [
+        {
+          "Number": 1,
+          "Gold": 0,
+          "ILvlMin": "0"
+        },
+        {
+          "Number": 2,
+          "Gold": 0,
+          "ILvlMin": "0"
+        }
+      ]
+    },
+    {
+      "Key": "Hard",
+      "Value": [
+        {
+          "Number": 1,
+          "Gold": 0,
+          "ILvlMin": "0"
+        },
+        {
+          "Number": 2,
+          "Gold": 0,
+          "ILvlMin": "0"
+        }
+      ]
+    }
+  ]
+}

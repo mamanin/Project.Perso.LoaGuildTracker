@@ -8,12 +8,12 @@ using WildGrowth.Infrastructure.Infrastructure;
 namespace WildGrowth.Infrastructure.Configuration;
 
 /// <summary>
-///     Service collection extensions
+///     Service collection extensions.
 /// </summary>
 public static class ServiceCollectionExtensions
 {
     /// <summary>
-    ///     Add handling buses to the service collection
+    ///     Add handling buses to the service collection.
     /// </summary>
     /// <param name="services"></param>
     /// <param name="targetAssembly"></param>
@@ -44,7 +44,7 @@ public static class ServiceCollectionExtensions
     }
 
     /// <summary>
-    ///     Register all handler of a given type
+    ///     Register all handler of a given type.
     /// </summary>
     /// <param name="services"></param>
     /// <param name="targetAssembly"></param>

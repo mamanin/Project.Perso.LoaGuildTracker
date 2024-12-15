@@ -1,0 +1,42 @@
+{
+  "id": "RaidDocument|7e86591b-a539-4aeb-a474-220f9bfc42dd",
+  "$type": "Raid",
+  "DocumentId": "7e86591b-a539-4aeb-a474-220f9bfc42dd",
+  "DocumentType": "RaidDocument",
+  "Label": "Aegir",
+  "Type": "AegirRaid",
+  "Order": 10,
+  "ImageUrl": "https://...",
+  "GatesPersistence": [
+    {
+      "Key": "Normal",
+      "Value": [
+        {
+          "Number": 1,
+          "Gold": 0,
+          "ILvlMin": "0"
+        },
+        {
+          "Number": 2,
+          "Gold": 0,
+          "ILvlMin": "0"
+        }
+      ]
+    },
+    {
+      "Key": "Hard",
+      "Value": [
+        {
+          "Number": 1,
+          "Gold": 0,
+          "ILvlMin": "0"
+        },
+        {
+          "Number": 2,
+          "Gold": 0,
+          "ILvlMin": "0"
+        }
+      ]
+    }
+  ]
+}

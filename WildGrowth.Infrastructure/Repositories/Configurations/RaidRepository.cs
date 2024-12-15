@@ -1,12 +1,15 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using WildGrowth.Application.Contexts;
+using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Repositories.Configurations;
-using WildGrowth.Application.Responses;
 using WildGrowth.Domain.Entities.Configurations;
 using WildGrowth.Infrastructure.Extensions;
 
 namespace WildGrowth.Infrastructure.Repositories.Configurations;
 
+/// <summary>
+///     Repository for the <see cref="Raid"/> entity.
+/// </summary>
 public class RaidRepository : IRaidRepository
 {
     private readonly DbSet<Raid> _raids;
@@ -16,10 +19,11 @@ public class RaidRepository : IRaidRepository
         _raids = context.Raids;
     }
 
+    /// <inheritdoc />
     public virtual Task<ConfigurationListResponse<RaidResponse>> GetAllAsync(CancellationToken cancellationToken = default)
         => _raids
             .AsNoTracking()
             .OrderBy(r => r.Order)
-            .ProjectTo<Raid, RaidResponse>()
+            .ProjectTo<RaidResponse>()
             .ToConfigurationListResponseAsync(cancellationToken);
 }

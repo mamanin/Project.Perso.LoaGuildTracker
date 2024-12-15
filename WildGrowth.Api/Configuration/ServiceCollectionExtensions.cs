@@ -1,27 +1,33 @@
-﻿using FluentValidation;
+﻿using Azure.Data.Tables;
+using FluentValidation;
 using Microsoft.Azure.Cosmos;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Azure;
 using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.Options;
 using WildGrowth.Application;
 using WildGrowth.Application.Contexts;
+using WildGrowth.Application.Repositories.AppData;
 using WildGrowth.Application.Repositories.Configurations;
+using WildGrowth.Application.Repositories.Relations;
 using WildGrowth.Infrastructure.Application;
 using WildGrowth.Infrastructure.Configuration;
 using WildGrowth.Infrastructure.Infrastructure;
 using WildGrowth.Infrastructure.Options;
 using WildGrowth.Infrastructure.Persistence;
+using WildGrowth.Infrastructure.Repositories.AppData;
 using WildGrowth.Infrastructure.Repositories.Configurations.Proxies;
+using WildGrowth.Infrastructure.Repositories.Relations;
 
 namespace WildGrowth.Api.Configuration;
 
 /// <summary>
-///     Service collection extensions for application purpose
+///     Service collection extensions for application purpose.
 /// </summary>
 public static class ServiceCollectionExtensions
 {
     /// <summary>
-    ///     Set up the services to let the application running as intended
+    ///     Set up the services to let the application running as intended.
     /// </summary>
     /// <param name="services"></param>
     /// <param name="configuration"></param>
@@ -63,6 +69,17 @@ public static class ServiceCollectionExtensions
         // TODO: Add authentication
         // services.AddAuthentication(configuration);
 
+        // Add Azure services
+        services.AddAzureClients(builder =>
+        {
+            // Add table service client
+            builder.AddTableServiceClient(
+                configuration
+                    .GetSection(TableStorageOptions.OptionsKey)
+                    .Get<TableStorageOptions>()!
+                    .ConnectionString);
+        });
+
         // Add database related services and application context
         services.AddDbContext<ApplicationContext>(
             (serviceProvider, contextOptions) =>
@@ -86,8 +103,10 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IUnitOfWorkHandler>(provider => provider.GetRequiredService<ApplicationContext>());
 
         // Add repositories
+        services.AddScoped<ICharacterRepository, CharacterRepository>();
         services.AddScoped<IRaidRepository, RaidRepositoryProxy>();
         services.AddScoped<IClassRepository, ClassRepositoryProxy>();
+        services.AddScoped<IUserCharacterRelationRepository, UserCharacterRelationRepository>();
 
         // Add Health checks
         services.AddApplicationHealthChecks();

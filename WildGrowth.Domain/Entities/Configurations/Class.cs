@@ -1,7 +1,6 @@
 ﻿using WildGrowth.Domain.Entities.Abstractions.Types;
 using WildGrowth.Domain.Entities.Configurations.Abstractions;
 using WildGrowth.Domain.Entities.Configurations.Objects;
-using WildGrowth.Domain.Entities.Configurations.Types;
 
 namespace WildGrowth.Domain.Entities.Configurations;
 
@@ -10,10 +9,7 @@ namespace WildGrowth.Domain.Entities.Configurations;
 /// </summary>
 public record Class : ConfigurationDocumentEntity
 {
-    /// <summary>
-    ///     Identifier of the class.
-    /// </summary>
-    public override DocumentType DocumentType { get; set; } = DocumentType.ClassDocument;
+    public override DocumentType DocumentType => DocumentType.ClassDocument;
 
     /// <summary>
     ///    Group of the class.

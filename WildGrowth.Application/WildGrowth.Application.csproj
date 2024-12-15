@@ -16,14 +16,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\WildGrowth.BusinessEvents\WildGrowth.BusinessEvents.csproj"/>
         <ProjectReference Include="..\WildGrowth.Domain\WildGrowth.Domain.csproj"/>
-    </ItemGroup>
-
-    <ItemGroup>
-        <Folder Include="Application\Commands\"/>
-        <Folder Include="Mappers\AppData\"/>
-        <Folder Include="Repositories\AppData\"/>
     </ItemGroup>
 
 </Project>

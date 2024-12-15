@@ -1,12 +1,12 @@
 using MediatR;
 using Microsoft.Extensions.Logging;
-using WildGrowth.Domain.Entities.Abstractions;
+using WildGrowth.Domain.Events.Abstractions;
 using WildGrowth.Infrastructure.Extensions;
 
 namespace WildGrowth.Infrastructure.Infrastructure;
 
 /// <summary>
-///     Unit of work interface for flushing to the database all pending changes
+///     Unit of work interface for flushing to the database all pending changes.
 /// </summary>
 public interface IUnitOfWorkHandler : IDisposable
 {

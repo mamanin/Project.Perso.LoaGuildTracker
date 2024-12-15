@@ -6,11 +6,11 @@
   // TODO Set GUID https://www.guidgenerator.com/
   "DocumentId": "",
   "DocumentType": "RaidDocument",
-  // TODO: Set boss label (ex: Test)
+  // TODO: Set raid label (ex: Test)
   "Label": "",
-  // TODO: Set boss type (ex: TestBoss)
+  // TODO: Set raid type (ex: TestRaid)
   "Type": "",
-  // TODO: Set boss order for the tracker
+  // TODO: Set raid order for the tracker
   "Order": 0,
   "ImageUrl": "https://...",
   "GatesPersistence": [

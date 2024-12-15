@@ -1,9 +1,12 @@
 ﻿using Microsoft.Extensions.Caching.Hybrid;
 using WildGrowth.Application.Contexts;
-using WildGrowth.Application.Responses;
+using WildGrowth.Application.Models.Responses;
 
 namespace WildGrowth.Infrastructure.Repositories.Configurations.Proxies;
 
+/// <summary>
+///     Proxy for the <see cref="ClassRepository"/> class.
+/// </summary>
 public class ClassRepositoryProxy : ClassRepository
 {
     private const string ClassesKey = "classes";
@@ -16,6 +19,7 @@ public class ClassRepositoryProxy : ClassRepository
         _hybridCache = hybridCache;
     }
 
+    /// <inheritdoc />
     public override async Task<ConfigurationListResponse<ClassResponse>> GetAllAsync(CancellationToken cancellationToken = default)
         => await _hybridCache
             .GetOrCreateAsync(

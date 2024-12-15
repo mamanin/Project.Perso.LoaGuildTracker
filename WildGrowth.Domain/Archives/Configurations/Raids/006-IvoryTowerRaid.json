@@ -1,0 +1,72 @@
+{
+  "id": "RaidDocument|10301479-e1bc-4512-be53-b3cebe02d445",
+  "$type": "Raid",
+  "DocumentId": "10301479-e1bc-4512-be53-b3cebe02d445",
+  "DocumentType": "RaidDocument",
+  "Label": "Ivory Tower",
+  "Type": "IvoryTowerRaid",
+  "Order": 6,
+  "ImageUrl": "https://...",
+  "GatesPersistence": [
+    {
+      "Key": "Solo",
+      "Value": [
+        {
+          "Number": 1,
+          "Gold": 0,
+          "ILvlMin": "0"
+        },
+        {
+          "Number": 2,
+          "Gold": 0,
+          "ILvlMin": "0"
+        },
+        {
+          "Number": 3,
+          "Gold": 0,
+          "ILvlMin": "0"
+        }
+      ]
+    },
+    {
+      "Key": "Normal",
+      "Value": [
+        {
+          "Number": 1,
+          "Gold": 0,
+          "ILvlMin": "0"
+        },
+        {
+          "Number": 2,
+          "Gold": 0,
+          "ILvlMin": "0"
+        },
+        {
+          "Number": 3,
+          "Gold": 0,
+          "ILvlMin": "0"
+        }
+      ]
+    },
+    {
+      "Key": "Hard",
+      "Value": [
+        {
+          "Number": 1,
+          "Gold": 0,
+          "ILvlMin": "0"
+        },
+        {
+          "Number": 2,
+          "Gold": 0,
+          "ILvlMin": "0"
+        },
+        {
+          "Number": 3,
+          "Gold": 0,
+          "ILvlMin": "0"
+        }
+      ]
+    }
+  ]
+}

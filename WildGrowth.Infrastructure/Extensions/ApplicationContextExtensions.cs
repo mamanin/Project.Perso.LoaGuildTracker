@@ -1,7 +1,11 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using WildGrowth.Infrastructure.Persistence;
 
 namespace WildGrowth.Infrastructure.Extensions;
 
+/// <summary>
+///     Extensions for <see cref="ApplicationContext"/>.
+/// </summary>
 public static class ApplicationContextExtensions
 {
     private const string _baseNamespace = "WildGrowth.Domain.Entities";

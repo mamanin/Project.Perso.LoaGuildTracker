@@ -3,7 +3,7 @@
 namespace WildGrowth.Api.Configuration;
 
 /// <summary>
-///     Service collection extensions for application purpose
+///     Service collection extensions for application purpose.
 /// </summary>
 public static class OptionsExtensions
 {
@@ -25,6 +25,12 @@ public static class OptionsExtensions
         services
             .AddOptions<Adb2cOptions>()
             .Bind(configuration.GetSection(Adb2cOptions.OptionsKey))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
+        services
+            .AddOptions<TableStorageOptions>()
+            .Bind(configuration.GetSection(TableStorageOptions.OptionsKey))
             .ValidateDataAnnotations()
             .ValidateOnStart();
 

@@ -17,23 +17,23 @@ public class Adb2cOptions
     /// </summary>
     [Required]
     [RegularExpression(@"^https:\/\/.*.b2clogin.com$", ErrorMessage = $"{nameof(TenantId)} must be a valid instance.")]
-    public string? Instance { get; set; }
+    public string? Instance { get; init; }
 
     /// <summary>
     ///     Gets or sets the tenant id.
     /// </summary>
     [Required]
-    public string? TenantId { get; set; }
+    public string? TenantId { get; init; }
 
     /// <summary>
     ///     Gets or sets the client id.
     /// </summary>
     [Required]
-    public string? ClientId { get; set; }
+    public string? ClientId { get; init; }
 
     /// <summary>
     ///     Gets or sets the sign-up sign in policy id.
     /// </summary>
     [Required]
-    public string? SignUpSignInPolicyId { get; set; }
+    public string? SignUpSignInPolicyId { get; init; }
 }

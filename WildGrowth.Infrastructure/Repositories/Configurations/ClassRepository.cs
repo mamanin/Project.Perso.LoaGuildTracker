@@ -1,12 +1,15 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using WildGrowth.Application.Contexts;
+using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Repositories.Configurations;
-using WildGrowth.Application.Responses;
 using WildGrowth.Domain.Entities.Configurations;
 using WildGrowth.Infrastructure.Extensions;
 
 namespace WildGrowth.Infrastructure.Repositories.Configurations;
 
+/// <summary>
+///     Repository for the <see cref="Class"/> entity.
+/// </summary>
 public class ClassRepository : IClassRepository
 {
     private readonly DbSet<Class> _classes;
@@ -16,10 +19,11 @@ public class ClassRepository : IClassRepository
         _classes = context.Classes;
     }
 
+    /// <inheritdoc />
     public virtual Task<ConfigurationListResponse<ClassResponse>> GetAllAsync(CancellationToken cancellationToken = default)
         => _classes
             .AsNoTracking()
             .OrderBy(c => c.Type)
-            .ProjectTo<Class, ClassResponse>()
+            .ProjectTo<ClassResponse>()
             .ToConfigurationListResponseAsync(cancellationToken);
 }

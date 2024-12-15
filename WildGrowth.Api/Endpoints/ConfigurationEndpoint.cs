@@ -1,13 +1,13 @@
 ﻿using WildGrowth.Api.Endpoints.Abstractions;
 using WildGrowth.Api.Extensions;
 using WildGrowth.Application.Application.Queries;
-using WildGrowth.Application.Responses;
+using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Services;
 
 namespace WildGrowth.Api.Endpoints;
 
 /// <summary>
-///     Configuration endpoint.
+///     Endpoint for configuration related operations.
 /// </summary>
 public class ConfigurationEndpoint : IEndpoint
 {
@@ -16,7 +16,7 @@ public class ConfigurationEndpoint : IEndpoint
     {
         var config = endpoints
             .MapGroup("/config");
-        // TODO : enable authentication
+        // TODO: enable authentication
         // .RequireAuthorization();
 
         config
@@ -37,8 +37,6 @@ public class ConfigurationEndpoint : IEndpoint
                     return Results.Ok(result);
                 })
             .Validate<GetRaidsConfigurationQuery>()
-            // TODO : enable ADB2C scopes
-            // .RequireScope(WildGrowthScopes.ReadConfig)
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
@@ -64,8 +62,6 @@ public class ConfigurationEndpoint : IEndpoint
                     return Results.Ok(result);
                 })
             .Validate<GetClassesConfigurationQuery>()
-            // TODO : enable ADB2C scopes
-            // .RequireScope(WildGrowthScopes.ReadConfig)
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
