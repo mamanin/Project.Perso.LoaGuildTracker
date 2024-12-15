@@ -10,5 +10,5 @@ public interface ISystemContext
     /// </summary>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    public Task<int> SaveChangesDirectAsync(CancellationToken cancellationToken = default);
+    public Task<int> SaveChangesDirectAsync(CancellationToken cancellationToken);
 }

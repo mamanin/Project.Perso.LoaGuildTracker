@@ -28,6 +28,12 @@ public static class OptionsExtensions
             .ValidateDataAnnotations()
             .ValidateOnStart();
 
+        services
+            .AddOptions<TableStorageOptions>()
+            .Bind(configuration.GetSection(TableStorageOptions.OptionsKey))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
         return services;
     }
 }

@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.Caching.Hybrid;
-using WildGrowth.Application.Application.Models.Responses;
 using WildGrowth.Application.Contexts;
+using WildGrowth.Application.Models.Responses;
 
 namespace WildGrowth.Infrastructure.Repositories.Configurations.Proxies;
 

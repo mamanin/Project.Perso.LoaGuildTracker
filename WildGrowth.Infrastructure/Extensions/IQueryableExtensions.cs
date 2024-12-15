@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using WildGrowth.Application.Application.Models.Responses;
 using WildGrowth.Application.Mappers;
+using WildGrowth.Application.Models.Responses;
 
 namespace WildGrowth.Infrastructure.Extensions;
 
@@ -18,7 +18,7 @@ public static class IQueryableExtensions
     /// <returns></returns>
     public static async Task<ConfigurationListResponse<T>> ToConfigurationListResponseAsync<T>(
         this IQueryable<T> source,
-        CancellationToken cancellationToken = default
+        CancellationToken cancellationToken
     )
     {
         var items = await source
@@ -36,7 +36,9 @@ public static class IQueryableExtensions
     /// <exception cref="InvalidOperationException"></exception>
     public static IQueryable<TOut> ProjectTo<TOut>(this IQueryable<object> source)
     {
-        var methods = source.ElementType.RetrieveMapperMethods<TOut>();
+        var methods = source
+            .ElementType
+            .RetrieveMapperMethods<TOut>();
 
         return methods.Count switch
         {

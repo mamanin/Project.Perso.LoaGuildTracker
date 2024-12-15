@@ -1,8 +1,8 @@
 ﻿using FluentValidation;
 using MediatR;
-using WildGrowth.Application.Application.Models.Requests;
-using WildGrowth.Application.Application.Models.Responses;
 using WildGrowth.Application.Mappers;
+using WildGrowth.Application.Models.Requests;
+using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Repositories.AppData;
 using WildGrowth.Domain.Entities.AppData;
 
@@ -13,7 +13,7 @@ namespace WildGrowth.Application.Application.Commands;
 /// </summary>
 public class CreateCharacterCommand : IRequest<CharacterResponse>
 {
-    public Guid? UserId { get; set; }
+    public Guid UserId => Guid.NewGuid(); // TODO: Fix this
     public required CreateCharacterRequest Character { get; set; }
 }
 
@@ -24,8 +24,8 @@ public class CreateCharacterCommandValidator : AbstractValidator<CreateCharacter
 {
     public CreateCharacterCommandValidator(CreateCharacterRequestValidator characterValidator)
     {
-        RuleFor(x => x.UserId.HasValue)
-            .Equal(false);
+        // RuleFor(x => x.UserId.HasValue)
+        //     .Equal(false);
 
         RuleFor(x => x.Character)
             .SetValidator(characterValidator);
@@ -46,7 +46,7 @@ public class CreateCharacterCommandHandler : IRequestHandler<CreateCharacterComm
 
     /// <inheritdoc />
     public Task<CharacterResponse> Handle(CreateCharacterCommand request, CancellationToken cancellationToken = default)
-        => _characterRepository.AddCharacterAsync(
-            request.Character.MapTo<Character>(),
+        => _characterRepository.CreateCharacterAsync(
+            request.Character.MapTo<Character>([request.UserId]), // TODO: Fix this
             cancellationToken);
 }

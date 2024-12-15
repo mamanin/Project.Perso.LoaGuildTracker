@@ -20,5 +20,10 @@ public record User : DocumentEntity
         init => DocumentId = value;
     }
 
+    /// <summary>
+    ///     Pseudo of the user.
+    /// </summary>
+    public required string Pseudo { get; init; }
+
     // TODO: Add other props
 }

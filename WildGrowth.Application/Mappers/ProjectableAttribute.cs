@@ -43,7 +43,7 @@ public static class ProjectableAttributeExtension
                 mapperType
                     .GetMethods()
                     .Where(m =>
-                        m.GetParameters().Length == 1 &&
+                        m.GetParameters().Length > 0 &&
                         m.GetParameters()[0].ParameterType == tIn &&
                         m.ReturnType == typeof(TOut)))
             .ToList();

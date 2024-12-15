@@ -24,7 +24,7 @@ public interface IQueryHandler<in TQuery, TResponse>
     /// <returns></returns>
     Task<TResponse> HandleAsync(
         TQuery query,
-        CancellationToken cancellationToken = default
+        CancellationToken cancellationToken
     );
 }
 
@@ -43,7 +43,7 @@ public interface IQueryBus
     /// <returns></returns>
     Task<TResponse> SendQueryAsync<TQuery, TResponse>(
         TQuery query,
-        CancellationToken cancellationToken = default
+        CancellationToken cancellationToken
     )
         where TQuery : IQuery<TResponse>;
 }
@@ -60,7 +60,7 @@ public interface ICommandBus
     /// <param name="command"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task SendCommandAsync<TRequest>(TRequest command, CancellationToken cancellationToken = default) where TRequest : IRequest;
+    Task SendCommandAsync<TRequest>(TRequest command, CancellationToken cancellationToken) where TRequest : IRequest;
 
     /// <summary>
     ///     Send a command asynchronously to the handler.
@@ -69,5 +69,5 @@ public interface ICommandBus
     /// <param name="command"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<TResponse> SendCommandAsync<TResponse>(IRequest<TResponse> command, CancellationToken cancellationToken = default);
+    Task<TResponse> SendCommandAsync<TResponse>(IRequest<TResponse> command, CancellationToken cancellationToken);
 }

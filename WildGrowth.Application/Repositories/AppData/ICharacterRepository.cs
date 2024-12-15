@@ -1,4 +1,4 @@
-﻿using WildGrowth.Application.Application.Models.Responses;
+﻿using WildGrowth.Application.Models.Responses;
 using WildGrowth.Domain.Entities.AppData;
 
 namespace WildGrowth.Application.Repositories.AppData;
@@ -14,5 +14,5 @@ public interface ICharacterRepository
     /// <param name="character"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    public Task<CharacterResponse> AddCharacterAsync(Character character, CancellationToken cancellationToken = default);
+    public Task<CharacterResponse> CreateCharacterAsync(Character character, CancellationToken cancellationToken);
 }

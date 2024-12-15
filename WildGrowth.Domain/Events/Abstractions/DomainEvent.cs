@@ -1,6 +1,6 @@
 using MediatR;
 
-namespace WildGrowth.Domain.Entities.Abstractions;
+namespace WildGrowth.Domain.Events.Abstractions;
 
 /// <summary>
 ///     Interface for domain events.

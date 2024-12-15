@@ -20,8 +20,4 @@
         <ProjectReference Include="..\WildGrowth.Domain\WildGrowth.Domain.csproj"/>
     </ItemGroup>
 
-    <ItemGroup>
-      <Folder Include="EventHandlers\" />
-    </ItemGroup>
-
 </Project>

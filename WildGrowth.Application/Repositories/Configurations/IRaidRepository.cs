@@ -1,4 +1,4 @@
-﻿using WildGrowth.Application.Application.Models.Responses;
+﻿using WildGrowth.Application.Models.Responses;
 using WildGrowth.Domain.Entities.Configurations;
 
 namespace WildGrowth.Application.Repositories.Configurations;
@@ -13,5 +13,5 @@ public interface IRaidRepository
     /// </summary>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<ConfigurationListResponse<RaidResponse>> GetAllAsync(CancellationToken cancellationToken = default);
+    Task<ConfigurationListResponse<RaidResponse>> GetAllAsync(CancellationToken cancellationToken);
 }

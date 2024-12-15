@@ -1,5 +1,5 @@
 ﻿using Riok.Mapperly.Abstractions;
-using WildGrowth.Application.Application.Models.Responses;
+using WildGrowth.Application.Models.Responses;
 using WildGrowth.Domain.Entities.Abstractions;
 using WildGrowth.Domain.Entities.Abstractions.Types;
 using WildGrowth.Domain.Entities.Configurations;
@@ -21,7 +21,7 @@ public partial class RaidMapper
     [MapProperty(nameof(Raid.GatesPersistence), nameof(RaidResponse.Gates), Use = nameof(MapGates))]
     public static partial RaidResponse MapFromRaid(Raid raid);
 
-    #region Methods
+    #region ToolMethods
 
     /// <summary>
     ///     Map a <see cref="Raid"/> entity to a <see cref="RaidResponse"/>.

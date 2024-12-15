@@ -1,6 +1,8 @@
 ﻿using WildGrowth.Domain.Entities.Abstractions;
 using WildGrowth.Domain.Entities.Abstractions.Types;
 using WildGrowth.Domain.Entities.AppData.Objects;
+using WildGrowth.Domain.Events;
+using WildGrowth.Domain.Utils;
 
 namespace WildGrowth.Domain.Entities.AppData;
 
@@ -40,4 +42,38 @@ public record Character : DocumentEntity
     ///     Raid tracker items.
     /// </summary>
     public required ICollection<TrackerItem> Tracker { get; init; } = [];
+
+    /// <summary>
+    ///     Private constructor.
+    /// </summary>
+    private Character() { }
+
+    /// <summary>
+    ///     Create a new character.
+    /// </summary>
+    /// <param name="userId"></param>
+    /// <param name="name"></param>
+    /// <param name="classType"></param>
+    /// <param name="iLvl"></param>
+    /// <returns></returns>
+    public static Character Create(Guid userId, string name, string classType, string iLvl)
+    {
+        var character = new Character
+        {
+            CharacterId = Guid.NewGuid(),
+            Name = StringUtil.CapitalizeFirstLetter(name),
+            ClassType = classType,
+            ILvl = iLvl,
+            Tracker = []
+        };
+
+        character.DomainEvents.Add(new CharacterCreatedEvent
+        {
+            UserId = userId,
+            CharacterId = character.CharacterId,
+            CharacterName = character.Name
+        });
+
+        return character;
+    }
 }

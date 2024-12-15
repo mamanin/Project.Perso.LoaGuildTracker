@@ -2,17 +2,19 @@
 using WildGrowth.Domain.Entities.Configurations;
 using WildGrowth.Domain.Entities.Configurations.Objects;
 
-namespace WildGrowth.Application.Application.Models.Responses;
+namespace WildGrowth.Application.Models.Responses;
 
 /// <summary>
-///     Response for the <see cref="Raid"/> entity.
+///     Response for the <see cref="Class"/> entity.
 /// </summary>
-public class RaidResponse
+public class ClassResponse
 {
     public required string Id { get; init; }
     public required string Label { get; init; }
     public required string Type { get; init; }
+    public required ClassGroupType Group { get; init; }
+    public required ClassRolesType Role { get; init; }
     public required string ImageUrl { get; init; }
-    public required int Order { get; init; }
-    public required IReadOnlyDictionary<GateDifficultyType, List<Gate>> Gates { get; set; }
+    public required string IconUrl { get; init; }
+    public required List<Link> Links { get; init; } = default!;
 }
