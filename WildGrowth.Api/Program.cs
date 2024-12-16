@@ -21,7 +21,11 @@ app.UseHttpsRedirection();
 app.UseRouting();
 // app.UseAuthorization();
 app.UseHealthChecks();
-app.MapAllEndpoints();
+
+// Map all endpoints 
+app
+    .MapGroup("api")
+    .MapAllEndpoints();
 
 app.MapFallback(() => ProblemDetailsResultsExtension.NotFound("Bad route"));
 

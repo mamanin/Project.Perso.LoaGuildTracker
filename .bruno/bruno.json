@@ -1,0 +1,16 @@
+{
+  "version": "1",
+  "name": "👹 Wild Growth",
+	"type": "collection",
+	"ignore": [".assets"],
+  "scripts": {
+    "moduleWhitelist": [
+      "fs",
+	    "path",
+	    "form-data"
+    ],
+    "filesystemAccess": {
+      "allow": true
+    }
+  }
+}
