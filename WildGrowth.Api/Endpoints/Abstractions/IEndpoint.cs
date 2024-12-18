@@ -40,6 +40,7 @@ public static class EndpointServiceCollectionExtensions
         {
             endpoints
         };
+        
         foreach (var endpointType in endpointTypesToRegister)
         {
             var registerMethod = endpointType.GetMethod(

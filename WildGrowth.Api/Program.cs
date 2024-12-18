@@ -1,12 +1,18 @@
 using WildGrowth.Api.Configuration;
 using WildGrowth.Api.Endpoints.Abstractions;
 using WildGrowth.Api.Extensions;
+using WildGrowth.Api.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.ConfigureApplication();
 
 var app = builder.Build();
+
+// Map all endpoints 
+app
+    .MapGroup("api")
+    .MapAllEndpoints();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -16,12 +22,15 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-// Configure application middlewares
 app.UseHttpsRedirection();
+app.UseExceptionHandler();
+
+// Configure application middlewares
+app.UseResponseFormatting();
+app.UseAuthentication();
 app.UseRouting();
-// app.UseAuthorization();
+app.UseAuthorization();
 app.UseHealthChecks();
-app.MapAllEndpoints();
 
 app.MapFallback(() => ProblemDetailsResultsExtension.NotFound("Bad route"));
 

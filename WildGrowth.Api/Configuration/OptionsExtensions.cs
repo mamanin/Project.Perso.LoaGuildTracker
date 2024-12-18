@@ -17,6 +17,12 @@ public static class OptionsExtensions
         IConfiguration configuration)
     {
         services
+            .AddOptions<ApplicationOptions>()
+            .Bind(configuration.GetSection(ApplicationOptions.OptionsKey))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+        
+        services
             .AddOptions<CosmosOptions>()
             .Bind(configuration.GetSection(CosmosOptions.OptionsKey))
             .ValidateDataAnnotations()

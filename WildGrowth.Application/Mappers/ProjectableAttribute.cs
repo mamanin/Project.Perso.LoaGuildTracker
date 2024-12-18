@@ -32,7 +32,7 @@ public static class ProjectableAttributeExtension
             .Assembly
             .GetTypes()
             .Where(t =>
-                t.GetCustomAttributes(typeof(ProjectableAttribute), false).Length != 0)
+                t.GetCustomAttributes<ProjectableAttribute>(false).Any())
             .ToList();
 
         if (mapperTypes.Count == 0)
