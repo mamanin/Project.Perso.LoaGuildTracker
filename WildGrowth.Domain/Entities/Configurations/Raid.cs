@@ -26,4 +26,9 @@ public record Raid : ConfigurationDocumentEntity
     ///     Gates data of the raid.
     /// </summary>
     public required ICollection<KeyValueEntity<GateDifficultyType, ICollection<Gate>>> GatesPersistence { get; init; } = default!;
+
+    /// <summary>
+    ///     EF Private constructor.
+    /// </summary>
+    private Raid() { }
 }

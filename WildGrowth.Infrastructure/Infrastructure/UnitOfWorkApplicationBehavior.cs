@@ -6,9 +6,9 @@ using WildGrowth.Infrastructure.Extensions;
 namespace WildGrowth.Infrastructure.Infrastructure;
 
 /// <summary>
-///     Unit of work interface for flushing to the database all pending changes.
+///     Unit of work interface for flushing to the database all pending changes and publishing all the <see cref="IDomainEvent" />.
 /// </summary>
-public interface IUnitOfWorkHandler : IDisposable
+public interface IUnitOfWorkApplicationBehavior : IDisposable
 {
     /// <summary>
     ///     Save all changes tracked by the unit of work context and publish <see cref="IDomainEvent" /> generated in the unit of work scope.
@@ -19,35 +19,35 @@ public interface IUnitOfWorkHandler : IDisposable
 }
 
 /// <summary>
-///     Implementation of the UnitOfWork pattern in top of the MediatR bus pipeline.
+///     Implementation of the UnitOfWork pattern in top of the MediatR bus pipeline handling the application changes.
 ///     https://www.martinfowler.com/eaaCatalog/unitOfWork.html
 /// </summary>
 /// <typeparam name="TRequest"></typeparam>
 /// <typeparam name="TResponse"></typeparam>
-public class UnitOfWorkBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse>
+public class UnitOfWorkApplicationBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse>
     where TRequest : IRequest<TResponse>
 {
-    private readonly ILogger<UnitOfWorkBehavior<TRequest, TResponse>> _logger;
-    private readonly IUnitOfWorkHandler _unitOfWork;
+    private readonly ILogger<UnitOfWorkApplicationBehavior<TRequest, TResponse>> _logger;
+    private readonly IUnitOfWorkApplicationBehavior _iUnitOfWork;
 
     /// <summary>
-    ///     Obtain a new instance of <see cref="UnitOfWorkBehavior{TRequest, TResponse}" />.
+    ///     Obtain a new instance of <see cref="UnitOfWorkApplicationBehavior{TRequest,TResponse}" />.
     /// </summary>
-    /// <param name="unitOfWorkHandler"></param>
+    /// <param name="iUnitOfWorkApplicationBehavior"></param>
     /// <param name="logger"></param>
     /// <exception cref="ArgumentException"></exception>
-    public UnitOfWorkBehavior(
-        IUnitOfWorkHandler unitOfWorkHandler,
-        ILogger<UnitOfWorkBehavior<TRequest, TResponse>> logger
+    public UnitOfWorkApplicationBehavior(
+        IUnitOfWorkApplicationBehavior iUnitOfWorkApplicationBehavior,
+        ILogger<UnitOfWorkApplicationBehavior<TRequest, TResponse>> logger
     )
     {
-        _unitOfWork = unitOfWorkHandler ?? throw new ArgumentException(nameof(IUnitOfWorkHandler));
+        _iUnitOfWork = iUnitOfWorkApplicationBehavior ?? throw new ArgumentException(nameof(IUnitOfWorkApplicationBehavior));
         _logger = logger ?? throw new ArgumentException(nameof(ILogger));
     }
 
     /// <summary>
     ///     Handle the request.
-    ///     Flushing and publishing domain events after the request has been handled in the first place.
+    ///     Flushing and publishing <see cref="DomainEvent"/> after the request has been handled in the first place.
     /// </summary>
     /// <param name="request"></param>
     /// <param name="cancellationToken"></param>
@@ -61,7 +61,8 @@ public class UnitOfWorkBehavior<TRequest, TResponse> : IPipelineBehavior<TReques
     {
         var response = await next();
         _logger.DebugSavingChanges();
-        await _unitOfWork.SaveChangesAndPublishEventsAsync(cancellationToken);
+        _logger.DebugPublishingDomainEvents();
+        await _iUnitOfWork.SaveChangesAndPublishEventsAsync(cancellationToken);
         return response;
     }
 }

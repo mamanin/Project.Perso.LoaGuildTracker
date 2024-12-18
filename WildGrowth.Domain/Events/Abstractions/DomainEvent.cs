@@ -3,12 +3,12 @@ using MediatR;
 namespace WildGrowth.Domain.Events.Abstractions;
 
 /// <summary>
-///     Interface for domain events.
+///     Interface for <see cref="DomainEvent"/>.
 /// </summary>
 public interface IDomainEvent : INotification;
 
 /// <summary>
-///     Abstract class for domain events.
+///     Abstract class for <see cref="DomainEvent"/>.
 /// </summary>
 public abstract class DomainEvent : IDomainEvent
 {

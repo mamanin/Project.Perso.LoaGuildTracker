@@ -1,5 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 using WildGrowth.Domain.Entities.Abstractions.Types;
+using WildGrowth.Domain.Events.Abstractions;
 
 namespace WildGrowth.Domain.Entities.Abstractions;
 

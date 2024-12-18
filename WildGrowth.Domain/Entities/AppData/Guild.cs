@@ -28,12 +28,15 @@ public record Guild : DocumentEntity
     /// <summary>
     ///     Guild master of the guild.
     /// </summary>
-    public Guid GuildMaster { get; init; }
+    public Guid Owner { get; init; }
 
     /// <summary>
     ///     Shared code of the guild.
     /// </summary>
     public Guid SharedCode { get; init; }
 
-    // TODO: Add other props
+    /// <summary>
+    ///     EF Private constructor.
+    /// </summary>
+    private Guild() { }
 }

@@ -1,7 +1,8 @@
-﻿using Azure.Data.Tables;
-using Microsoft.Extensions.Options;
+﻿using Microsoft.Extensions.Options;
+using WildGrowth.Application.Contexts;
 using WildGrowth.Application.Repositories.Relations;
 using WildGrowth.Domain.Entities.Relations;
+using WildGrowth.Infrastructure.Clients;
 using WildGrowth.Infrastructure.Options;
 using WildGrowth.Infrastructure.Repositories.Relations.Abstrations;
 
@@ -12,10 +13,10 @@ namespace WildGrowth.Infrastructure.Repositories.Relations;
 /// </summary>
 public class UserCharacterRelationRepository : TableStorageRepository<UserCharacterRelation>, IUserCharacterRelationRepository
 {
-    public UserCharacterRelationRepository(IOptions<TableStorageOptions> options, TableServiceClient serviceClient)
-        : base(options.Value.UserCharacterTableName, serviceClient) { }
+    public UserCharacterRelationRepository(ITableContext context, NotifyingTableServiceClient serviceClient, IOptions<TableStorageOptions> options)
+        : base(context, serviceClient, options.Value.UserCharacterTableName) { }
 
     /// <inheritdoc />
-    public new async Task CreateAsync(UserCharacterRelation userCharacter, CancellationToken cancellationToken = default)
-        => await base.CreateAsync(userCharacter, cancellationToken);
+    public new Task CreateAsync(UserCharacterRelation userCharacter, CancellationToken cancellationToken = default)
+        => base.CreateAsync(userCharacter, cancellationToken);
 }

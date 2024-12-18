@@ -17,4 +17,12 @@ public static partial class LoggerExtension
         EventName = nameof(DebugSavingChanges)
     )]
     public static partial void DebugSavingChanges(this ILogger logger);
+
+    [LoggerMessage(
+        101301,
+        LogLevel.Debug,
+        "Publishing domain events.",
+        EventName = nameof(DebugPublishingDomainEvents)
+    )]
+    public static partial void DebugPublishingDomainEvents(this ILogger logger);
 }

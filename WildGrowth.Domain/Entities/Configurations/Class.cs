@@ -35,4 +35,9 @@ public record Class : ConfigurationDocumentEntity
     ///     Gates of the raid.
     /// </summary>
     public required ICollection<Link> Links { get; init; } = default!;
+
+    /// <summary>
+    ///     EF Private constructor.
+    /// </summary>
+    private Class() { }
 }

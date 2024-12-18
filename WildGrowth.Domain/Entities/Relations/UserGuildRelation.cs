@@ -1,12 +1,13 @@
 ﻿using Azure;
 using Azure.Data.Tables;
+using WildGrowth.Domain.Events.Abstractions;
 
 namespace WildGrowth.Domain.Entities.Relations;
 
 /// <summary>
 ///     Represents a registration of a user to a guild.
 /// </summary>
-public record UserGuildRelation : ITableEntity
+public record UserGuildRelation : DomainEntity, ITableEntity
 {
     /// <inheritdoc />
     public required string PartitionKey { get; set; }

@@ -5,13 +5,13 @@ namespace WildGrowth.Infrastructure.Options;
 /// <summary>
 ///     Options for the application.
 /// </summary>
-public class ApplicationOptions
+public class AzureOptions
 {
     /// <summary>
     ///		The options key.
     /// </summary>
-    public const string OptionsKey = "Application";
-    
+    public const string OptionsKey = "Azure";
+
     /// <summary>
     ///     The tenant id.
     /// </summary>

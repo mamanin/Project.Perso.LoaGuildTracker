@@ -6,6 +6,7 @@ using WildGrowth.Application.Contexts;
 using WildGrowth.Domain.Entities.Abstractions;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.Configurations;
+using WildGrowth.Domain.Events.Abstractions;
 using WildGrowth.Infrastructure.Application;
 using WildGrowth.Infrastructure.Extensions;
 using WildGrowth.Infrastructure.Infrastructure;
@@ -16,7 +17,7 @@ namespace WildGrowth.Infrastructure.Persistence;
 /// <summary>
 ///     Application context for the current application.
 /// </summary>
-public class ApplicationContext : DbContext, IUnitOfWorkHandler, IApplicationContext, ISystemContext
+public class ApplicationContext : DbContext, IUnitOfWorkApplicationBehavior, IApplicationContext, ISystemContext
 {
     private readonly ILogger<ApplicationContext> _logger;
     private readonly IPublisher _publisher;
@@ -64,6 +65,7 @@ public class ApplicationContext : DbContext, IUnitOfWorkHandler, IApplicationCon
 
         foreach (var domainEvent in domainEntities.SelectMany(de => de.Entity.DomainEvents))
         {
+            // TODO: log event
             await _publisher.Publish(domainEvent, cancellationToken);
         }
 

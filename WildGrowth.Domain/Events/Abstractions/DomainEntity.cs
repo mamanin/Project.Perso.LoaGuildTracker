@@ -1,13 +1,19 @@
 using System.Collections;
-using WildGrowth.Domain.Events.Abstractions;
+using System.Runtime.Serialization;
+using Azure.Data.Tables;
 
-namespace WildGrowth.Domain.Entities.Abstractions;
+namespace WildGrowth.Domain.Events.Abstractions;
 
 /// <summary>
-///     Base class for domain entities.
+///     Base class for entities using <see cref="DomainEvent"/>.
 /// </summary>
 public record DomainEntity
 {
+    /// <summary>
+    ///     Collection of <see cref="DomainEvent"/>.
+    ///     Ignore during serialization added for <see cref="ITableEntity"/>.
+    /// </summary>
+    [IgnoreDataMember]
     public DomainEventCollection DomainEvents { get; } = [];
 }
 

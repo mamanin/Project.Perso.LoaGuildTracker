@@ -1,4 +1,6 @@
 ﻿using Azure.Data.Tables;
+using WildGrowth.Application.Contexts;
+using WildGrowth.Infrastructure.Clients;
 
 namespace WildGrowth.Infrastructure.Repositories.Relations.Abstrations;
 
@@ -12,11 +14,11 @@ public abstract class TableStorageRepository<T>
     /// <summary>
     ///     Client for the table.
     /// </summary>
-    private readonly TableClient _client;
+    private readonly NotifyingTableClient _client;
 
-    protected TableStorageRepository(string tableName, TableServiceClient serviceClient)
+    protected TableStorageRepository(ITableContext context, NotifyingTableServiceClient serviceClient, string tableName)
     {
-        _client = serviceClient.GetTableClient(tableName);
+        _client = serviceClient.GetTableClient(context, tableName);
     }
 
     /// <summary>

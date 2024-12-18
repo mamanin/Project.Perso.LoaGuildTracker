@@ -1,12 +1,13 @@
 ﻿using Azure;
 using Azure.Data.Tables;
+using WildGrowth.Domain.Events.Abstractions;
 
 namespace WildGrowth.Domain.Entities.Relations;
 
 /// <summary>
 ///     Represents a registration of a character to a guild.
 /// </summary>
-public record GuildCharacterRelation : ITableEntity
+public record GuildCharacterRelation : DomainEntity, ITableEntity
 {
     /// <inheritdoc />
     public required string PartitionKey { get; set; }
@@ -52,4 +53,9 @@ public record GuildCharacterRelation : ITableEntity
     ///     Pseudo of the user.
     /// </summary>
     public required string Pseudo { get; init; }
+
+    /// <summary>
+    ///     Order of the user in the guild tracker display.
+    /// </summary>
+    public required int Order { get; init; }
 }
