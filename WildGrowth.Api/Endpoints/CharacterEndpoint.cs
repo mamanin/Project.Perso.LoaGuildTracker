@@ -14,7 +14,8 @@ public class CharacterEndpoint : IEndpoint
     public static void Register(IEndpointRouteBuilder endpoints)
     {
         var config = endpoints
-            .MapGroup("/characters");
+            .MapGroup("/characters")
+            .RequireAuthorization();
 
         //TODO: Add middleware to check userid in token linked to the character
 

@@ -46,6 +46,9 @@
 
     <ItemGroup>
         <Content Remove="ClientApp\wildgrowth-client\**"/>
+        <Content Update="appsettings.Development.json">
+          <DependentUpon>appsettings.json</DependentUpon>
+        </Content>
     </ItemGroup>
 
     <ItemGroup>

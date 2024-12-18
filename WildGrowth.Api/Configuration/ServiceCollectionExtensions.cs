@@ -1,4 +1,5 @@
-﻿using Azure.Data.Tables;
+﻿using Azure.Core;
+using Azure.Data.Tables;
 using FluentValidation;
 using Microsoft.Azure.Cosmos;
 using Microsoft.EntityFrameworkCore;
@@ -31,10 +32,12 @@ public static class ServiceCollectionExtensions
     /// </summary>
     /// <param name="services"></param>
     /// <param name="configuration"></param>
+    /// <param name="credentials"></param>
     /// <returns></returns>
     public static IServiceCollection AddApplicationServices(
         this IServiceCollection services,
-        IConfiguration configuration)
+        IConfiguration configuration,
+        TokenCredential credentials)
     {
         var applicationAssembly = typeof(ApplicationTargetAssembly).Assembly;
 
@@ -54,6 +57,9 @@ public static class ServiceCollectionExtensions
         // Add handling buses
         services.AddHandlingBuses(applicationAssembly);
 
+        // Add authentication
+        services.AddAuthentication(configuration);
+        
         // Add caching
         // TODO: update nugget package when released
 #pragma warning disable EXTEXP0018
@@ -66,12 +72,13 @@ public static class ServiceCollectionExtensions
         });
 #pragma warning restore EXTEXP0018
 
-        // TODO: Add authentication
-        // services.AddAuthentication(configuration);
-
         // Add Azure services
         services.AddAzureClients(builder =>
         {
+            // Define Azure identity credential for all clients
+            builder
+                .UseCredential(credentials);
+                
             // Add table service client
             builder.AddTableServiceClient(
                 configuration

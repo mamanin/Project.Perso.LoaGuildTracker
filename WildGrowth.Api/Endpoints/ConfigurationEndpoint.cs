@@ -15,9 +15,8 @@ public class ConfigurationEndpoint : IEndpoint
     public static void Register(IEndpointRouteBuilder endpoints)
     {
         var config = endpoints
-            .MapGroup("/config");
-        // TODO: enable authentication
-        // .RequireAuthorization();
+            .MapGroup("/config")
+            .RequireAuthorization();
 
         config
             .MapGet(
