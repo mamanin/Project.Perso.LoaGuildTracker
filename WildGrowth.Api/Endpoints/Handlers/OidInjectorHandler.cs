@@ -1,5 +1,4 @@
-﻿using WildGrowth.Application.Models.Requests;
-using WildGrowth.Application.Models.Requests.Abstractions;
+﻿using WildGrowth.Application.Models.Requests.Abstractions;
 
 namespace WildGrowth.Api.Endpoints.Handlers;
 
