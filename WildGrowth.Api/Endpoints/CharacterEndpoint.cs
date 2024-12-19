@@ -41,6 +41,5 @@ public class CharacterEndpoint : IEndpoint
             .WithName(nameof(CreateCharacterCommand))
             .WithSummary("Create a new character for the authenticated user.")
             .WithDescription("Retrieve the list of the known raids with their configuration.");
-        
     }
 }
