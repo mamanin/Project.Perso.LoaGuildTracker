@@ -1,12 +1,13 @@
 ﻿using Azure;
 using Azure.Data.Tables;
+using WildGrowth.Domain.Events.Abstractions;
 
 namespace WildGrowth.Domain.Entities.Relations;
 
 /// <summary>
 ///     Represents a registration of a user to a character.
 /// </summary>
-public class UserCharacterRelation : ITableEntity
+public record UserCharacterRelation : DomainEntity, ITableEntity
 {
     /// <inheritdoc />
     public string PartitionKey { get; set; } = string.Empty;

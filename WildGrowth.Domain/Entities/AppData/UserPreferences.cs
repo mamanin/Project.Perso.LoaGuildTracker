@@ -25,4 +25,9 @@ public record UserPreferences : DocumentEntity
     ///     List of characters preferences.
     /// </summary>
     public required ICollection<CharacterPreferences> CharactersPreferences { get; init; } = default!;
+
+    /// <summary>
+    ///     EF Private constructor.
+    /// </summary>
+    private UserPreferences() { }
 }

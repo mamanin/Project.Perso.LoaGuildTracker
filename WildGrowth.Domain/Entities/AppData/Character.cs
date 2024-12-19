@@ -44,7 +44,7 @@ public record Character : DocumentEntity
     public required ICollection<TrackerItem> Tracker { get; init; } = [];
 
     /// <summary>
-    ///     Private constructor.
+    ///     EF Private constructor.
     /// </summary>
     private Character() { }
 

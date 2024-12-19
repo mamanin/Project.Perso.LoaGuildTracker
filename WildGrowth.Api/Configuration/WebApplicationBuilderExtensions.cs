@@ -19,13 +19,14 @@ public static class WebApplicationBuilderExtensions
         // Create an Azure default identity
         var credentialOptions = new DefaultAzureCredentialOptions
         {
-            TenantId = builder.Configuration
-                .GetSection(ApplicationOptions.OptionsKey)
-                .Get<ApplicationOptions>()!
+            TenantId = builder
+                .Configuration
+                .GetSection(AzureOptions.OptionsKey)
+                .Get<AzureOptions>()!
                 .TenantId
         };
         var credentials = new DefaultAzureCredential(credentialOptions);
-        
+
         // Add console output to support default logging solution at container level
         builder.Logging.AddConsole();
 

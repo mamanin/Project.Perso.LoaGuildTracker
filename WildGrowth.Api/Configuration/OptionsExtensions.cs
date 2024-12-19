@@ -17,11 +17,11 @@ public static class OptionsExtensions
         IConfiguration configuration)
     {
         services
-            .AddOptions<ApplicationOptions>()
-            .Bind(configuration.GetSection(ApplicationOptions.OptionsKey))
+            .AddOptions<AzureOptions>()
+            .Bind(configuration.GetSection(AzureOptions.OptionsKey))
             .ValidateDataAnnotations()
             .ValidateOnStart();
-        
+
         services
             .AddOptions<CosmosOptions>()
             .Bind(configuration.GetSection(CosmosOptions.OptionsKey))

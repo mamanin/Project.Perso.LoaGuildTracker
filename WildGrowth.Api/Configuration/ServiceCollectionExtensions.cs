@@ -13,6 +13,7 @@ using WildGrowth.Application.Repositories.Configurations;
 using WildGrowth.Application.Repositories.Relations;
 using WildGrowth.Infrastructure.Application;
 using WildGrowth.Infrastructure.Configuration;
+using WildGrowth.Infrastructure.Extensions;
 using WildGrowth.Infrastructure.Infrastructure;
 using WildGrowth.Infrastructure.Options;
 using WildGrowth.Infrastructure.Persistence;
@@ -59,7 +60,7 @@ public static class ServiceCollectionExtensions
 
         // Add authentication
         services.AddAuthentication(configuration);
-        
+
         // Add caching
         // TODO: update nugget package when released
 #pragma warning disable EXTEXP0018
@@ -78,14 +79,19 @@ public static class ServiceCollectionExtensions
             // Define Azure identity credential for all clients
             builder
                 .UseCredential(credentials);
-                
+
             // Add table service client
-            builder.AddTableServiceClient(
+            builder.AddNotifyingTableServiceClient(
                 configuration
                     .GetSection(TableStorageOptions.OptionsKey)
                     .Get<TableStorageOptions>()!
                     .ConnectionString);
         });
+
+        // Add table related services and table context
+        services.AddScoped<TableContext>();
+        services.AddScoped<ITableContext>(provider => provider.GetRequiredService<TableContext>());
+        services.AddScoped<IUnitOfWorkTableBehavior>(provider => provider.GetRequiredService<TableContext>());
 
         // Add database related services and application context
         services.AddDbContext<ApplicationContext>(
@@ -107,7 +113,7 @@ public static class ServiceCollectionExtensions
         );
         services.AddScoped<IApplicationContext>(provider => provider.GetRequiredService<ApplicationContext>());
         services.AddScoped<ISystemContext>(provider => provider.GetRequiredService<ApplicationContext>());
-        services.AddScoped<IUnitOfWorkHandler>(provider => provider.GetRequiredService<ApplicationContext>());
+        services.AddScoped<IUnitOfWorkApplicationBehavior>(provider => provider.GetRequiredService<ApplicationContext>());
 
         // Add repositories
         services.AddScoped<ICharacterRepository, CharacterRepository>();
