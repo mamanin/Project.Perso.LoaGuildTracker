@@ -5,7 +5,11 @@ meta {
 }
 
 get {
-  url: {{app-baseUrl}}/characters/0697a2ce-c91f-4eaa-9601-de06ac291e19
+  url: {{app-baseUrl}}/characters/{{characterId}}
   body: none
   auth: inherit
+}
+
+vars:pre-request {
+  characterId: 
 }
