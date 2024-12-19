@@ -69,7 +69,7 @@ public class ExceptionHandlerExtension : IExceptionHandler
     /// </summary>
     /// <param name="ex"></param>
     /// <returns></returns>
-    private ProblemHttpResult BuildResponse(Exception ex)
+    private static ProblemHttpResult BuildResponse(Exception ex)
         => ex switch
         {
             NotFoundException nfe => ProblemDetailsResultsExtension.NotFound(nfe.Message),

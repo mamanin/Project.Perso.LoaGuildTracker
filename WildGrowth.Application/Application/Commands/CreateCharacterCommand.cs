@@ -1,7 +1,7 @@
 ﻿using FluentValidation;
 using MediatR;
-using WildGrowth.Application.Mappers;
 using WildGrowth.Application.Models.Requests;
+using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Repositories.AppData;
 using WildGrowth.Domain.Entities.AppData;
@@ -11,21 +11,22 @@ namespace WildGrowth.Application.Application.Commands;
 /// <summary>
 ///     Command to create a new character.
 /// </summary>
-public class CreateCharacterCommand : IRequest<CharacterResponse>
+public class CreateCharacterCommand : InjectableUserIdRequest, IRequest<CharacterResponse>
 {
-    public Guid UserId => Guid.NewGuid(); // TODO: Fix this
     public required CreateCharacterRequest Character { get; set; }
 }
 
 /// <summary>
-///     Validator for the <see cref="CreateCharacterCommand"/>.
+///     Validator for the <see cref="CreateCharacterCommand" />.
 /// </summary>
 public class CreateCharacterCommandValidator : AbstractValidator<CreateCharacterCommand>
 {
-    public CreateCharacterCommandValidator(CreateCharacterRequestValidator characterValidator)
+    public CreateCharacterCommandValidator(
+        InjectableUserIdRequestValidator injectableUserIdRequestValidator,
+        CreateCharacterRequestValidator characterValidator)
     {
-        // RuleFor(x => x.UserId.HasValue)
-        //     .Equal(false);
+        RuleFor(x => x as InjectableUserIdRequest)
+            .SetValidator(injectableUserIdRequestValidator);
 
         RuleFor(x => x.Character)
             .SetValidator(characterValidator);
@@ -33,7 +34,7 @@ public class CreateCharacterCommandValidator : AbstractValidator<CreateCharacter
 }
 
 /// <summary>
-///     Handler for the <see cref="CreateCharacterCommand"/>.
+///     Handler for the <see cref="CreateCharacterCommand" />.
 /// </summary>
 public class CreateCharacterCommandHandler : IRequestHandler<CreateCharacterCommand, CharacterResponse>
 {
@@ -47,6 +48,10 @@ public class CreateCharacterCommandHandler : IRequestHandler<CreateCharacterComm
     /// <inheritdoc />
     public Task<CharacterResponse> Handle(CreateCharacterCommand request, CancellationToken cancellationToken = default)
         => _characterRepository.CreateCharacterAsync(
-            request.Character.MapTo<Character>([request.UserId]), // TODO: Fix this
+            Character.Create(
+                request.UserId!.Value,
+                request.Character.Name,
+                request.Character.ClassType,
+                request.Character.ILvl),
             cancellationToken);
 }

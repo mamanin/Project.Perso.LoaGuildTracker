@@ -1,5 +1,5 @@
 ﻿using WildGrowth.Api.Endpoints.Abstractions;
-using WildGrowth.Api.Extensions;
+using WildGrowth.Api.Endpoints.Handlers;
 using WildGrowth.Application.Application.Queries;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Services;
@@ -14,11 +14,11 @@ public class ConfigurationEndpoint : IEndpoint
     /// <inheritdoc />
     public static void Register(IEndpointRouteBuilder endpoints)
     {
-        var config = endpoints
-            .MapGroup("/config")
+        var configs = endpoints
+            .MapGroup("/configs")
             .RequireAuthorization();
 
-        config
+        configs
             .MapGet(
                 "/raids",
                 async (
@@ -43,7 +43,7 @@ public class ConfigurationEndpoint : IEndpoint
             .WithSummary("Retrieve raids configuration.")
             .WithDescription("Retrieve the list of the known raids with their configuration.");
 
-        config
+        configs
             .MapGet(
                 "/classes",
                 async (
