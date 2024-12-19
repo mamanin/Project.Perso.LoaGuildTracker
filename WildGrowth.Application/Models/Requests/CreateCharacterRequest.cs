@@ -26,7 +26,7 @@ public class CreateCharacterRequestValidator : AbstractValidator<CreateCharacter
 
         RuleFor(x => x.ClassType)
             .NotNull()
-            .NotEmpty();
+            .NotEmpty(); // TODO: Check if the class type is valid
 
         RuleFor(x => x.ILvl)
             .NotNull()

@@ -1,5 +1,4 @@
 ﻿using Azure.Core;
-using Azure.Data.Tables;
 using FluentValidation;
 using Microsoft.Azure.Cosmos;
 using Microsoft.EntityFrameworkCore;

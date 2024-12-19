@@ -1,5 +1,5 @@
 ﻿using WildGrowth.Api.Endpoints.Abstractions;
-using WildGrowth.Api.Extensions;
+using WildGrowth.Api.Endpoints.Handlers;
 using WildGrowth.Application.Application.Commands;
 using WildGrowth.Application.Services;
 
@@ -13,13 +13,11 @@ public class CharacterEndpoint : IEndpoint
     /// <inheritdoc />
     public static void Register(IEndpointRouteBuilder endpoints)
     {
-        var config = endpoints
+        var characters = endpoints
             .MapGroup("/characters")
             .RequireAuthorization();
 
-        //TODO: Add middleware to check userid in token linked to the character
-
-        config
+        characters
             .MapPost(
                 string.Empty,
                 async (
@@ -35,6 +33,7 @@ public class CharacterEndpoint : IEndpoint
 
                     return Results.Created(string.Empty, result);
                 })
+            .InjectOid()
             .Validate<CreateCharacterCommand>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)

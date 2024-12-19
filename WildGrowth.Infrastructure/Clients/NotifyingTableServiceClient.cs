@@ -12,7 +12,7 @@ public class NotifyingTableServiceClient
     ///     The connection string used to connect to the Azure Table Service.
     /// </summary>
     private readonly string _connectionString;
-    
+
     /// <summary>
     ///     The options used to configure the requests sent to the Azure Table Service.
     /// </summary>

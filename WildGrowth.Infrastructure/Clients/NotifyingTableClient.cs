@@ -44,6 +44,6 @@ public class NotifyingTableClient : TableClient
 
         return response;
     }
-    
+
     // TODO: Implement the update and delete methods.
 }

@@ -10,7 +10,7 @@ public class AzureOptions
     /// <summary>
     ///		The options key.
     /// </summary>
-    public const string OptionsKey = "Azure";
+    public const string OptionsKey = "AzureCommon";
 
     /// <summary>
     ///     The tenant id.
