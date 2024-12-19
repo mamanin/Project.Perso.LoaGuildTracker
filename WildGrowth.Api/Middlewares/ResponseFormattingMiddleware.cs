@@ -48,8 +48,8 @@ public static class ResponseFormattingMiddlewareExtensions
     /// <summary>
     ///     Use the <see cref="ResponseFormattingMiddleware"/>
     /// </summary>
-    /// <param name="builder"></param>
+    /// <param name="app"></param>
     /// <returns></returns>
-    public static IApplicationBuilder UseResponseFormatting(this IApplicationBuilder builder)
-        => builder.UseMiddleware<ResponseFormattingMiddleware>();
+    public static IApplicationBuilder UseResponseFormatting(this IApplicationBuilder app)
+        => app.UseMiddleware<ResponseFormattingMiddleware>();
 }

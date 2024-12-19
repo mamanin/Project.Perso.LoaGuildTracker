@@ -1,4 +1,5 @@
-﻿using WildGrowth.Application.Models.Requests.Abstractions;
+﻿using WildGrowth.Api.Configuration;
+using WildGrowth.Application.Models.Requests.Abstractions;
 
 namespace WildGrowth.Api.Endpoints.Handlers;
 
@@ -7,7 +8,6 @@ namespace WildGrowth.Api.Endpoints.Handlers;
 /// </summary>
 public class OidInjectorHandler : IEndpointFilter
 {
-    private const string OidClaimType = "/objectidentifier";
 
     /// <summary>
     ///     Inject the oid in the request.
@@ -19,14 +19,7 @@ public class OidInjectorHandler : IEndpointFilter
         EndpointFilterInvocationContext context,
         EndpointFilterDelegate next)
     {
-        var oidClaim = context.HttpContext.User.Claims
-            .FirstOrDefault(x => x.Type.Contains(OidClaimType))
-            ?.Value;
-
-        if (string.IsNullOrEmpty(oidClaim) || Guid.TryParse(oidClaim, out var userId) is false)
-            return Results.Problem(
-                "The endpoint requires authorization to be able to inject the oid.",
-                statusCode: StatusCodes.Status500InternalServerError);
+        var userId = context.HttpContext.User.GetUserId();
 
         if (context.Arguments.SingleOrDefault(x => x is InjectableUserIdRequest) is not InjectableUserIdRequest query)
             return Results.Problem(
