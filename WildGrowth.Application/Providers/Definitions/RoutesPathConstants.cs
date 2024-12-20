@@ -9,7 +9,7 @@ public static class RoutesPathConstants
     ///     Api group path.
     /// </summary>
     public const string GroupPath = "/api";
-    
+
     /// <summary>
     ///     Configuration route paths.
     /// </summary>

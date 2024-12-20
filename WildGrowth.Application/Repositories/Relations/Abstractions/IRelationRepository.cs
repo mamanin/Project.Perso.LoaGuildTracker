@@ -3,13 +3,13 @@
 /// <summary>
 ///     Repository for checking agent relations.
 /// </summary>
-public interface IAgentRelationRepository
+public interface IRelationRepository
 {
     /// <summary>
     ///     Check if the user is an agent of the entity.
     /// </summary>
-    /// <param name="userId"></param>
-    /// <param name="targetId"></param>
+    /// <param name="partitionKey"></param>
+    /// <param name="rowKey"></param>
     /// <returns></returns>
-    public Task<bool> IsAgentAsync(Guid userId, Guid targetId);
+    public Task<bool> HasRelationAsync(Guid partitionKey, Guid rowKey);
 }

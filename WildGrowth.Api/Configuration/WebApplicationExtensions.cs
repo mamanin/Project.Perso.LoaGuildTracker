@@ -18,13 +18,13 @@ public static class WebApplicationExtensions
         app.UseHttpsRedirection();
         app.UseExceptionHandler();
         app.UseResponseFormatting();
-        
+
         // Use the authentication and authorization middlewares.
         app.UseAuthentication();
         app.UseRouting();
         app.UseAuthorization();
-        app.UseAgentAuthorization();
-        
+        app.UseRelationAuthorization();
+
         // Use the health checks middlewares.
         app.UseHealthChecks();
 

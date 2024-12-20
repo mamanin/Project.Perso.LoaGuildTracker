@@ -39,7 +39,7 @@ public abstract class TableStorageRepository<T>
     protected async Task<bool> CheckIfExistsAsync(string partitionKey, string rowKey)
     {
         var item = await _client.GetEntityIfExistsAsync<T>(partitionKey, rowKey);
-        
+
         return item.HasValue;
     }
 

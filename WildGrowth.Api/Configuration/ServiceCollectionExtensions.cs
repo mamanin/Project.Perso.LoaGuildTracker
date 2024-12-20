@@ -126,8 +126,8 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IUserCharacterRelationRepository, UserCharacterRelationRepository>();
 
         // Add providers
-        services.AddAssemblyServices(infrastructureAssembly, typeof(IAgentRelationRepository));
-        services.AddScoped<IAgentRelationProvider, AgentRelationProvider>();
+        services.AddAssemblyServices(infrastructureAssembly, typeof(IRelationRepository));
+        services.AddScoped<IRelationRepositoryProvider, RelationRepositoryProvider>();
 
         // Add Health checks
         services.AddApplicationHealthChecks();

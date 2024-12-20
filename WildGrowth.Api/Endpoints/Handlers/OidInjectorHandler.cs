@@ -8,7 +8,6 @@ namespace WildGrowth.Api.Endpoints.Handlers;
 /// </summary>
 public class OidInjectorHandler : IEndpointFilter
 {
-
     /// <summary>
     ///     Inject the oid in the request.
     /// </summary>
@@ -36,7 +35,7 @@ public class OidInjectorHandler : IEndpointFilter
 }
 
 /// <summary>
-///     Extensions for the <see cref="RouteHandlerBuilder"/> to inject the oid in the request.
+///     Extensions for the <see cref="RouteHandlerBuilder" /> to inject the oid in the request.
 /// </summary>
 public static class OidInjectorHandlerRouteHandlerBuilderExtensions
 {

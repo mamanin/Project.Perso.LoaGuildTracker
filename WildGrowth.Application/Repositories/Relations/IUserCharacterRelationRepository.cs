@@ -6,7 +6,7 @@ namespace WildGrowth.Application.Repositories.Relations;
 /// <summary>
 ///     Represents a repository for a <see cref="UserCharacterRelation"/>.
 /// </summary>
-public interface IUserCharacterRelationRepository : IAgentRelationRepository
+public interface IUserCharacterRelationRepository : IRelationRepository
 {
     /// <summary>
     ///     Creates a new <see cref="UserCharacterRelation"/>.

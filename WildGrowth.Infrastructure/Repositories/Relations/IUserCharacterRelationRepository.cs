@@ -15,10 +15,10 @@ public class UserCharacterRelationRepository : TableStorageRepository<UserCharac
 {
     public UserCharacterRelationRepository(ITableContext context, NotifyingTableServiceClient serviceClient, IOptions<TableStorageOptions> options)
         : base(context, serviceClient, options.Value.UserCharacterTableName) { }
-    
+
     /// <inheritdoc />
-    public Task<bool> IsAgentAsync(Guid userId, Guid targetId)
-        => CheckIfExistsAsync(userId.ToString(), targetId.ToString());
+    public Task<bool> HasRelationAsync(Guid partitionKey, Guid rowKey)
+        => CheckIfExistsAsync(partitionKey.ToString(), rowKey.ToString());
 
     /// <inheritdoc />
     public new Task CreateAsync(UserCharacterRelation userCharacter, CancellationToken cancellationToken = default)

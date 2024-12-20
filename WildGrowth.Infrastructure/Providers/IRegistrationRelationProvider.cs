@@ -7,37 +7,32 @@ using WildGrowth.Application.Repositories.Relations.Abstractions;
 namespace WildGrowth.Infrastructure.Providers;
 
 /// <summary>
-///     Provider for the <see cref="IAgentRelationRepository"/>.
+///     Provider for the <see cref="IRelationRepository"/>.
 /// </summary>
-public class AgentRelationProvider : IAgentRelationProvider
+public class RelationRepositoryProvider : IRelationRepositoryProvider
 {
-    private readonly FrozenDictionary<RoutesPathTypes, IAgentRelationRepository> _repositories;
-    
-    public AgentRelationProvider(IEnumerable<IAgentRelationRepository> repositories)
+    private readonly FrozenDictionary<RoutesPathTypes, IRelationRepository> _repositories;
+
+    public RelationRepositoryProvider(IEnumerable<IRelationRepository> repositories)
     {
-        _repositories = RegisterRepositories(repositories);
+        _repositories = repositories.ToFrozenDictionary(RegisterRepositories);
     }
-    
+
     /// <summary>
     ///     Registers the repositories.
     /// </summary>
-    /// <param name="repositories"></param>
+    /// <param name="repository"></param>
     /// <returns></returns>
     /// <exception cref="ArgumentOutOfRangeException"></exception>
-    private static FrozenDictionary<RoutesPathTypes, IAgentRelationRepository> RegisterRepositories(IEnumerable<IAgentRelationRepository> repositories)
-        => repositories
-            .ToDictionary(
-                repository => repository switch
-                {
-                    IUserCharacterRelationRepository => RoutesPathTypes.Characters,
-                    _ => throw new ArgumentOutOfRangeException(nameof(repository))
-                },
-                repository => repository
-            )
-            .ToFrozenDictionary();
-    
+    private static RoutesPathTypes RegisterRepositories(IRelationRepository repository)
+        => repository switch
+        {
+            IUserCharacterRelationRepository => RoutesPathTypes.Characters,
+            _ => throw new ArgumentOutOfRangeException(nameof(repository))
+        };
+
     /// <inheritdoc />
-    public IAgentRelationRepository GetRequiredAgentRelationRepository(RoutesPathTypes type)
+    public IRelationRepository GetRequiredRelationRepository(RoutesPathTypes type)
         => _repositories.TryGetValue(type, out var repository)
             ? repository
             : throw new InvalidOperationException($"No repository found for the type {type}.");

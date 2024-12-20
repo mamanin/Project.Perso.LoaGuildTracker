@@ -14,7 +14,7 @@ public static class AuthenticationExtensions
     ///     Object identifier claim type.
     /// </summary>
     private const string OidClaimType = "/objectidentifier";
-    
+
     /// <summary>
     ///     Get the user id from the <see cref="ClaimsPrincipal"/>.
     /// </summary>
@@ -25,14 +25,14 @@ public static class AuthenticationExtensions
     {
         var oidClaim = claimsPrincipal.Claims
             .FirstOrDefault(x => x.Type.Contains(OidClaimType))
-            ?.Value;;
+            ?.Value;
 
         if (string.IsNullOrEmpty(oidClaim) || Guid.TryParse(oidClaim, out var userId) is false)
             throw new InvalidOperationException("The endpoint requires authorization to be able to retreive the oid.");
 
         return userId;
     }
-    
+
     /// <summary>
     ///     Add authentication using JWT Bearer token and Microsoft Identity Web API.
     /// </summary>
