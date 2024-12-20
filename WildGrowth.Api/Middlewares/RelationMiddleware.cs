@@ -1,7 +1,5 @@
-﻿using System.Text.RegularExpressions;
-using WildGrowth.Api.Configuration;
+﻿using WildGrowth.Api.Utils;
 using WildGrowth.Application.Providers;
-using WildGrowth.Application.Providers.Definitions;
 
 namespace WildGrowth.Api.Middlewares;
 
@@ -26,29 +24,22 @@ public class RelationMiddleware
     public async Task InvokeAsync(HttpContext context)
     {
         var pathValue = context.Request.Path.Value;
-
-        if (pathValue is null)
+        
+        var relationItems = pathValue.ParsePathToDictionary();
+        
+        foreach (var (value, index) in relationItems.Select((value, i) => (value, i)))
         {
-            await _next.Invoke(context);
-            return;
-        }
+            var hasRelation = await _relationRepositoryProvider
+                .GetRequiredRelationRepository(value.Key)
+                .HasRelationAsync(
+                    index == 0
+                        ? context.User.GetUserId()
+                        : relationItems.ElementAt(index - 1).Value,
+                    value.Value);
 
-        var (type, endpointPath) = pathValue.GetRoutesPath();
+            if (hasRelation)
+                continue;
 
-        var match = Regex.Match(pathValue, @$"\{endpointPath}\/([0-9a-fA-F\-]{{36}})");
-
-        if (!match.Success || !Guid.TryParse(match.Groups[1].Value, out var targetId))
-        {
-            await _next.Invoke(context);
-            return;
-        }
-
-        var hasRelation = await _relationRepositoryProvider
-            .GetRequiredRelationRepository(type)
-            .HasRelationAsync(context.User.GetUserId(), targetId);
-
-        if (!hasRelation)
-        {
             context.Response.StatusCode = StatusCodes.Status403Forbidden;
             return;
         }

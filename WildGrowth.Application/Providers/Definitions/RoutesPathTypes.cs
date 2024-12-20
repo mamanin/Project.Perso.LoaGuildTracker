@@ -18,15 +18,14 @@ public static class RoutesPathTypesExtensions
     ///     Get the <see cref="RoutesPathTypes"/> from the given path.
     /// </summary>
     /// <param name="path"></param>
+    /// <param name="routePath"></param>
     /// <returns></returns>
     /// <exception cref="ArgumentOutOfRangeException"></exception>
-    public static (RoutesPathTypes Type, string EndpointPath) GetRoutesPath(this string path)
-        => path switch
+    public static bool TryParse(this string path, out RoutesPathTypes? routePath)
+        => (routePath = path switch
         {
-            _ when path.StartsWith($"{RoutesPathConstants.GroupPath}{RoutesPathConstants.Configuration}")
-                => (RoutesPathTypes.Configuration, RoutesPathConstants.Configuration),
-            _ when path.StartsWith($"{RoutesPathConstants.GroupPath}{RoutesPathConstants.Characters}")
-                => (RoutesPathTypes.Characters, RoutesPathConstants.Characters),
-            _ => throw new ArgumentOutOfRangeException(nameof(path))
-        };
+            RoutesPathConstants.Configuration => RoutesPathTypes.Configuration,
+            RoutesPathConstants.Characters => RoutesPathTypes.Characters,
+            _ => null
+        }) is not null;
 }
