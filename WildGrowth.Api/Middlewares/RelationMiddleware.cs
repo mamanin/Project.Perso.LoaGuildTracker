@@ -23,9 +23,7 @@ public class RelationMiddleware
     /// <param name="context"></param>
     public async Task InvokeAsync(HttpContext context)
     {
-        var pathValue = context.Request.Path.Value;
-        
-        var relationItems = pathValue.ParsePathToDictionary();
+        var relationItems = context.Request.Path.Value.ParsePathToDictionary();
         
         foreach (var (value, index) in relationItems.Select((value, i) => (value, i)))
         {
