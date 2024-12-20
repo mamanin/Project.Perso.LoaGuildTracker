@@ -28,7 +28,7 @@ public class UnitOfWorkTableBehavior<TRequest, TResponse> : IPipelineBehavior<TR
     where TRequest : IRequest<TResponse>
 {
     private readonly ILogger<UnitOfWorkTableBehavior<TRequest, TResponse>> _logger;
-    private readonly IUnitOfWorkTableBehavior _iUnitOfWork;
+    private readonly IUnitOfWorkTableBehavior _unitOfWork;
 
     /// <summary>
     ///     Obtain a new instance of <see cref="UnitOfWorkTableBehavior{TRequest,TResponse}" />.
@@ -41,7 +41,7 @@ public class UnitOfWorkTableBehavior<TRequest, TResponse> : IPipelineBehavior<TR
         ILogger<UnitOfWorkTableBehavior<TRequest, TResponse>> logger
     )
     {
-        _iUnitOfWork = iUnitOfWorkTableBehavior ?? throw new ArgumentException(nameof(IUnitOfWorkTableBehavior));
+        _unitOfWork = iUnitOfWorkTableBehavior ?? throw new ArgumentException(nameof(IUnitOfWorkTableBehavior));
         _logger = logger ?? throw new ArgumentException(nameof(ILogger));
     }
 
@@ -57,7 +57,7 @@ public class UnitOfWorkTableBehavior<TRequest, TResponse> : IPipelineBehavior<TR
     {
         var response = await next();
         _logger.DebugPublishingDomainEvents();
-        await _iUnitOfWork.PublishEventsAsync(cancellationToken);
+        await _unitOfWork.PublishEventsAsync(cancellationToken);
         return response;
     }
 }

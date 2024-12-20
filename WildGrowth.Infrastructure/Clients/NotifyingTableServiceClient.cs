@@ -25,7 +25,7 @@ public class NotifyingTableServiceClient
     /// <param name="options"></param>
     public NotifyingTableServiceClient(string connectionString, TableClientOptions options = null!)
     {
-        // Todo: check if connectionString is null or empty
+        ArgumentNullException.ThrowIfNull(connectionString);
 
         _connectionString = connectionString;
         _options = options;

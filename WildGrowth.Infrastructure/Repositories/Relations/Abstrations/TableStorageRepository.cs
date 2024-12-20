@@ -9,7 +9,7 @@ namespace WildGrowth.Infrastructure.Repositories.Relations.Abstrations;
 /// </summary>
 /// <typeparam name="T"></typeparam>
 public abstract class TableStorageRepository<T>
-    where T : ITableEntity
+    where T : class, ITableEntity
 {
     /// <summary>
     ///     Client for the table.
@@ -19,6 +19,28 @@ public abstract class TableStorageRepository<T>
     protected TableStorageRepository(ITableContext context, NotifyingTableServiceClient serviceClient, string tableName)
     {
         _client = serviceClient.GetTableClient(context, tableName);
+    }
+
+    /// <summary>
+    ///     Gets an entity.
+    /// </summary>
+    /// <param name="partitionKey"></param>
+    /// <param name="rowKey"></param>
+    /// <returns></returns>
+    protected async Task<T?> GetAsync(string partitionKey, string rowKey)
+        => await _client.GetEntityAsync<T?>(partitionKey, rowKey);
+
+    /// <summary>
+    ///     Checks if an entity exists.
+    /// </summary>
+    /// <param name="partitionKey"></param>
+    /// <param name="rowKey"></param>
+    /// <returns></returns>
+    protected async Task<bool> CheckIfExistsAsync(string partitionKey, string rowKey)
+    {
+        var item = await _client.GetEntityIfExistsAsync<T>(partitionKey, rowKey);
+
+        return item.HasValue;
     }
 
     /// <summary>

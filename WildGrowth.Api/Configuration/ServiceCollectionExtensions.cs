@@ -7,15 +7,19 @@ using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.Options;
 using WildGrowth.Application;
 using WildGrowth.Application.Contexts;
+using WildGrowth.Application.Providers;
 using WildGrowth.Application.Repositories.AppData;
 using WildGrowth.Application.Repositories.Configurations;
 using WildGrowth.Application.Repositories.Relations;
+using WildGrowth.Application.Repositories.Relations.Abstractions;
+using WildGrowth.Infrastructure;
 using WildGrowth.Infrastructure.Application;
 using WildGrowth.Infrastructure.Configuration;
 using WildGrowth.Infrastructure.Extensions;
 using WildGrowth.Infrastructure.Infrastructure;
 using WildGrowth.Infrastructure.Options;
 using WildGrowth.Infrastructure.Persistence;
+using WildGrowth.Infrastructure.Providers;
 using WildGrowth.Infrastructure.Repositories.AppData;
 using WildGrowth.Infrastructure.Repositories.Configurations.Proxies;
 using WildGrowth.Infrastructure.Repositories.Relations;
@@ -40,6 +44,7 @@ public static class ServiceCollectionExtensions
         TokenCredential credentials)
     {
         var applicationAssembly = typeof(ApplicationTargetAssembly).Assembly;
+        var infrastructureAssembly = typeof(InfrastructureTargetAssembly).Assembly;
 
         // Add endpoints API explorer
         services.AddEndpointsApiExplorer();
@@ -119,6 +124,10 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IRaidRepository, RaidRepositoryProxy>();
         services.AddScoped<IClassRepository, ClassRepositoryProxy>();
         services.AddScoped<IUserCharacterRelationRepository, UserCharacterRelationRepository>();
+
+        // Add providers
+        services.AddAssemblyServices(infrastructureAssembly, typeof(IRelationRepository));
+        services.AddScoped<IRelationRepositoryProvider, RelationRepositoryProvider>();
 
         // Add Health checks
         services.AddApplicationHealthChecks();

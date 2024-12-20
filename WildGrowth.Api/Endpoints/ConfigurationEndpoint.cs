@@ -2,6 +2,7 @@
 using WildGrowth.Api.Endpoints.Handlers;
 using WildGrowth.Application.Application.Queries;
 using WildGrowth.Application.Models.Responses;
+using WildGrowth.Application.Providers.Definitions;
 using WildGrowth.Application.Services;
 
 namespace WildGrowth.Api.Endpoints;
@@ -15,7 +16,7 @@ public class ConfigurationEndpoint : IEndpoint
     public static void Register(IEndpointRouteBuilder endpoints)
     {
         var configs = endpoints
-            .MapGroup("/configs")
+            .MapGroup(RoutesPathConstants.Configuration)
             .RequireAuthorization();
 
         configs

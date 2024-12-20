@@ -1,6 +1,7 @@
 ﻿using WildGrowth.Api.Endpoints.Abstractions;
 using WildGrowth.Api.Endpoints.Handlers;
 using WildGrowth.Application.Application.Commands;
+using WildGrowth.Application.Providers.Definitions;
 using WildGrowth.Application.Services;
 
 namespace WildGrowth.Api.Endpoints;
@@ -14,8 +15,26 @@ public class CharacterEndpoint : IEndpoint
     public static void Register(IEndpointRouteBuilder endpoints)
     {
         var characters = endpoints
-            .MapGroup("/characters")
+            .MapGroup(RoutesPathConstants.Characters)
             .RequireAuthorization();
+
+        characters
+            .MapGet(
+                "/{characterId:guid}",
+                async (
+                    [AsParameters] Guid characterId,
+                    CancellationToken cancellationToken = default
+                ) =>
+                {
+                    await Task.Delay(1, cancellationToken);
+                    return Task.CompletedTask;
+                })
+            .Produces(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .WithName("Test")
+            .WithSummary("Test")
+            .WithDescription("Test");
 
         characters
             .MapPost(
