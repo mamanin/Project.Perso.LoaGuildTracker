@@ -30,7 +30,7 @@ public class RelationMiddleware
             var hasRelation = await _relationRepositoryProvider
                 .GetRequiredRelationRepository(value.Key)
                 .HasRelationAsync(
-                    index == 0
+                    index is 0
                         ? context.User.GetUserId()
                         : relationItems.ElementAt(index - 1).Value,
                     value.Value);
