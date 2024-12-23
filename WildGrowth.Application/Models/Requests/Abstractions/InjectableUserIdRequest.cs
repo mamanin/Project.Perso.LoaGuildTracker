@@ -27,5 +27,8 @@ public class InjectableUserIdRequestValidator : AbstractValidator<InjectableUser
     {
         RuleFor(x => x.UserId.HasValue)
             .Equal(true);
+
+        RuleFor(x => x.UserId!.Value)
+            .NotEqual(Guid.Empty);
     }
 }

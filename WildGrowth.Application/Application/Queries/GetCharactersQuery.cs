@@ -1,15 +1,16 @@
-﻿using System.Collections;
-using FluentValidation;
+﻿using FluentValidation;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Repositories.AppData;
 using WildGrowth.Application.Repositories.Relations;
 using WildGrowth.Application.Services;
 using WildGrowth.Domain.Entities.Abstractions.Types;
-using WildGrowth.Domain.Entities.Relations;
 
 namespace WildGrowth.Application.Application.Queries;
 
+/// <summary>
+///     Query to get the user characters
+/// </summary>
 public class GetCharactersQuery : InjectableUserIdRequest, IQuery<IEnumerable<CharacterResponse>>;
 
 /// <summary>

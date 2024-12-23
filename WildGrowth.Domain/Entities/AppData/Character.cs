@@ -36,7 +36,7 @@ public record Character : DocumentEntity
     /// <summary>
     ///     ILvl of the character.
     /// </summary>
-    public required string ILvl { get; init; }
+    public required string ILvl { get; set; }
 
     /// <summary>
     ///     Raid tracker items.
@@ -75,5 +75,12 @@ public record Character : DocumentEntity
         });
 
         return character;
+    }
+
+    public void Update(string iLvl)
+    {
+        ILvl = iLvl;
+        
+        // TODO: send event
     }
 }

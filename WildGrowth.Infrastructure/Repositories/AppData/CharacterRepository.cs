@@ -3,6 +3,7 @@ using WildGrowth.Application.Contexts;
 using WildGrowth.Application.Mappers;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Repositories.AppData;
+using WildGrowth.Domain.Entities.Abstractions.Types;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Infrastructure.Extensions;
 
@@ -21,8 +22,12 @@ public class CharacterRepository : ICharacterRepository
     }
 
     /// <inheritdoc />
-    public async Task<IEnumerable<CharacterResponse>> GetAllInAsync(IEnumerable<string> ids, CancellationToken cancellationToken) =>
-        await _characters
+    public async Task<Character?> GetById(Guid characterId)
+        => await _characters.FindAsync($"{DocumentType.CharacterDocument}|{characterId}");
+
+    /// <inheritdoc />
+    public async Task<IEnumerable<CharacterResponse>> GetAllInAsync(IEnumerable<string> ids, CancellationToken cancellationToken) 
+        => await _characters
             .AsNoTracking()
             .Where(x => ids.Contains(x.Id))
             .ProjectTo<CharacterResponse>()

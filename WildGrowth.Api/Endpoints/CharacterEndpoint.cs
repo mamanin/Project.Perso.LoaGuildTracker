@@ -22,24 +22,6 @@ public class CharacterEndpoint : IEndpoint
 
         characters
             .MapGet(
-                "/{characterId:guid}",
-                async (
-                    [AsParameters] Guid characterId,
-                    CancellationToken cancellationToken = default
-                ) =>
-                {
-                    await Task.Delay(1, cancellationToken);
-                    return Task.CompletedTask;
-                })
-            .Produces(StatusCodes.Status200OK)
-            .ProducesProblem(StatusCodes.Status403Forbidden)
-            .ProducesProblem(StatusCodes.Status401Unauthorized)
-            .WithName("Test")
-            .WithSummary("Test")
-            .WithDescription("Test");
-
-        characters
-            .MapGet(
                 string.Empty,
                 async (
                     [AsParameters] GetCharactersQuery query,
@@ -88,5 +70,29 @@ public class CharacterEndpoint : IEndpoint
             .WithName(nameof(CreateCharacterCommand))
             .WithSummary("Create character.")
             .WithDescription("Create a new character for the authenticated user.");
+        
+        characters
+            .MapPut(
+                "/{CharacterId:guid}",
+                async (
+                    [AsParameters] UpdateCharacterCommand command,
+                    ICommandBus bus,
+                    CancellationToken cancellationToken = default
+                ) =>
+                {
+                    var result = await bus.SendCommandAsync(
+                        command,
+                        cancellationToken
+                    );
+
+                    return Results.Ok(result);
+                })
+            .Validate<UpdateCharacterCommand>()
+            .Produces(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .WithName(nameof(UpdateCharacterCommand))
+            .WithSummary("Update character.")
+            .WithDescription("Update a character of the authenticated user.");
     }
 }
