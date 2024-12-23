@@ -34,7 +34,7 @@ public class CharacterRepository : ICharacterRepository
             .ToListAsync(cancellationToken);
 
     /// <inheritdoc />
-    public async Task<CharacterResponse> CreateCharacterAsync(Character character, CancellationToken cancellationToken = default)
+    public async Task<CharacterResponse> CreateAsync(Character character, CancellationToken cancellationToken = default)
     {
         var result = await _characters
             .AddAsync(character, cancellationToken);

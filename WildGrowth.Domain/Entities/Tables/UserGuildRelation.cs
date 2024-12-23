@@ -2,7 +2,7 @@
 using Azure.Data.Tables;
 using WildGrowth.Domain.Events.Abstractions;
 
-namespace WildGrowth.Domain.Entities.Relations;
+namespace WildGrowth.Domain.Entities.Tables;
 
 /// <summary>
 ///     Represents a registration of a user to a guild.

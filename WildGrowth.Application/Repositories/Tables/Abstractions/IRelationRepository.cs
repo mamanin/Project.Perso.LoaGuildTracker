@@ -1,4 +1,4 @@
-﻿namespace WildGrowth.Application.Repositories.Relations.Abstractions;
+﻿namespace WildGrowth.Application.Repositories.Tables.Abstractions;
 
 /// <summary>
 ///     Repository for checking agent relations.

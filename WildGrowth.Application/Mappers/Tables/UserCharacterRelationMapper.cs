@@ -1,8 +1,8 @@
 ﻿using Riok.Mapperly.Abstractions;
-using WildGrowth.Domain.Entities.Relations;
+using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Domain.Events;
 
-namespace WildGrowth.Application.Mappers.Relations;
+namespace WildGrowth.Application.Mappers.Tables;
 
 /// <summary>
 ///     Mapper for the <see cref="UserCharacterRelation"/> entity.

@@ -2,7 +2,7 @@
 using Azure.Data.Tables;
 using WildGrowth.Domain.Events.Abstractions;
 
-namespace WildGrowth.Domain.Entities.Relations;
+namespace WildGrowth.Domain.Entities.Tables;
 
 /// <summary>
 ///     Represents a registration of a character to a guild.
@@ -22,7 +22,7 @@ public record GuildCharacterRelation : DomainEntity, ITableEntity
     public ETag ETag { get; set; }
 
     /// <summary>
-    ///     Identifies the guild.
+    ///     Identifier of the guild.
     /// </summary>
     public Guid GuildId
     {
@@ -31,7 +31,7 @@ public record GuildCharacterRelation : DomainEntity, ITableEntity
     }
 
     /// <summary>
-    ///     Identifies the character.
+    ///     Identifier of the character.
     /// </summary>
     public Guid CharacterId
     {
@@ -45,7 +45,7 @@ public record GuildCharacterRelation : DomainEntity, ITableEntity
     public required string CharacterName { get; init; }
 
     /// <summary>
-    ///     Identifies the user.
+    ///     Identifier of the user.
     /// </summary>
     public Guid UserId { get; init; }
 

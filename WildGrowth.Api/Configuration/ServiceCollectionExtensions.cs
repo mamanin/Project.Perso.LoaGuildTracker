@@ -10,8 +10,8 @@ using WildGrowth.Application.Contexts;
 using WildGrowth.Application.Providers;
 using WildGrowth.Application.Repositories.AppData;
 using WildGrowth.Application.Repositories.Configurations;
-using WildGrowth.Application.Repositories.Relations;
-using WildGrowth.Application.Repositories.Relations.Abstractions;
+using WildGrowth.Application.Repositories.Tables;
+using WildGrowth.Application.Repositories.Tables.Abstractions;
 using WildGrowth.Infrastructure;
 using WildGrowth.Infrastructure.Application;
 using WildGrowth.Infrastructure.Configuration;
@@ -22,7 +22,7 @@ using WildGrowth.Infrastructure.Persistence;
 using WildGrowth.Infrastructure.Providers;
 using WildGrowth.Infrastructure.Repositories.AppData;
 using WildGrowth.Infrastructure.Repositories.Configurations.Proxies;
-using WildGrowth.Infrastructure.Repositories.Relations;
+using WildGrowth.Infrastructure.Repositories.Tables;
 
 namespace WildGrowth.Api.Configuration;
 
@@ -121,9 +121,11 @@ public static class ServiceCollectionExtensions
 
         // Add repositories
         services.AddScoped<ICharacterRepository, CharacterRepository>();
+        services.AddScoped<IGuildRepository, GuildRepository>();
         services.AddScoped<IRaidRepository, RaidRepositoryProxy>();
         services.AddScoped<IClassRepository, ClassRepositoryProxy>();
         services.AddScoped<IUserCharacterRelationRepository, UserCharacterRelationRepository>();
+        services.AddScoped<IGuildSharedCodeRepository, GuildSharedCodeRepository>();
 
         // Add providers
         services.AddAssemblyServices(infrastructureAssembly, typeof(IRelationRepository));

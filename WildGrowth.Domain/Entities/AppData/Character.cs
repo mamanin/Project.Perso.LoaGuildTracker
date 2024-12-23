@@ -49,7 +49,7 @@ public record Character : DocumentEntity
     private Character() { }
 
     /// <summary>
-    ///     Create a new character.
+    ///     Create a new <see cref="Character"/>.
     /// </summary>
     /// <param name="userId"></param>
     /// <param name="name"></param>

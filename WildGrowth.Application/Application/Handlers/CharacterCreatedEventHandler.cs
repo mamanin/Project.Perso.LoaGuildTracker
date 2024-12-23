@@ -1,8 +1,7 @@
 ﻿using MediatR;
-using WildGrowth.Application.Mappers;
-using WildGrowth.Application.Repositories.Relations;
+using WildGrowth.Application.Repositories.Tables;
 using WildGrowth.Domain.Entities.AppData;
-using WildGrowth.Domain.Entities.Relations;
+using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Domain.Events;
 
 namespace WildGrowth.Application.Application.Handlers;
@@ -22,6 +21,9 @@ public class CharacterCreatedEventHandler : INotificationHandler<CharacterCreate
     /// <inheritdoc />
     public Task Handle(CharacterCreatedEvent notification, CancellationToken cancellationToken = default)
         => _userCharacterRelationRepository.CreateAsync(
-            notification.MapTo<UserCharacterRelation>(),
+            UserCharacterRelation.Create(
+                notification.UserId,
+                notification.CharacterId,
+                notification.CharacterName),
             cancellationToken);
 }

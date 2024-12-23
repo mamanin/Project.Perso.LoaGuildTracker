@@ -7,9 +7,9 @@ namespace WildGrowth.Application.Models.Requests;
 /// </summary>
 public class CreateCharacterRequest
 {
-    public required string Name { get; set; }
+    public required string Name { get; init; }
     public required string ClassType { get; init; }
-    public required string ILvl { get; set; }
+    public required string ILvl { get; init; }
 }
 
 /// <summary>

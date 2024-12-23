@@ -47,7 +47,7 @@ public class CreateCharacterCommandHandler : IRequestHandler<CreateCharacterComm
 
     /// <inheritdoc />
     public Task<CharacterResponse> Handle(CreateCharacterCommand request, CancellationToken cancellationToken = default)
-        => _characterRepository.CreateCharacterAsync(
+        => _characterRepository.CreateAsync(
             Character.Create(
                 request.UserId!.Value,
                 request.Character.Name,

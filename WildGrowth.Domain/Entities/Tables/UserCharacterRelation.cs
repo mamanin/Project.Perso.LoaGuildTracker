@@ -2,7 +2,7 @@
 using Azure.Data.Tables;
 using WildGrowth.Domain.Events.Abstractions;
 
-namespace WildGrowth.Domain.Entities.Relations;
+namespace WildGrowth.Domain.Entities.Tables;
 
 /// <summary>
 ///     Represents a registration of a user to a character.
@@ -22,18 +22,18 @@ public record UserCharacterRelation : DomainEntity, ITableEntity
     public ETag ETag { get; set; }
 
     /// <summary>
-    ///     Identifies the user.
+    ///     Identifier of the user.
     /// </summary>
-    public Guid UserId
+    public required Guid UserId
     {
         get => Guid.Parse(PartitionKey);
         init => PartitionKey = value.ToString();
     }
 
     /// <summary>
-    ///     Identifies the character.
+    ///     Identifier of the character.
     /// </summary>
-    public Guid CharacterId
+    public required Guid CharacterId
     {
         get => Guid.Parse(RowKey);
         init => RowKey = value.ToString();
@@ -43,4 +43,19 @@ public record UserCharacterRelation : DomainEntity, ITableEntity
     ///     Name of the character.
     /// </summary>
     public required string CharacterName { get; init; }
+
+    /// <summary>
+    ///     Create a new <see cref="UserCharacterRelation"/>.
+    /// </summary>
+    /// <param name="userId"></param>
+    /// <param name="characterId"></param>
+    /// <param name="characterName"></param>
+    /// <returns></returns>
+    public static UserCharacterRelation Create(Guid userId, Guid characterId, string characterName)
+        => new()
+        {
+            UserId = userId,
+            CharacterId = characterId,
+            CharacterName = characterName
+        };
 }

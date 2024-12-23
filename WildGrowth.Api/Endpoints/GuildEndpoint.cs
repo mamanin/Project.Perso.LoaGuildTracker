@@ -1,0 +1,46 @@
+﻿using WildGrowth.Api.Endpoints.Abstractions;
+using WildGrowth.Api.Endpoints.Handlers;
+using WildGrowth.Application.Application.Commands;
+using WildGrowth.Application.Providers.Definitions;
+using WildGrowth.Application.Services;
+
+namespace WildGrowth.Api.Endpoints;
+
+/// <summary>
+///     Endpoint for character related operations.
+/// </summary>
+public class GuildEndpoint : IEndpoint
+{
+    /// <inheritdoc />
+    public static void Register(IEndpointRouteBuilder endpoints)
+    {
+        var guilds = endpoints
+            .MapGroup(RoutesPathConstants.Guild)
+            .RequireAuthorization();
+
+        guilds
+            .MapPost(
+                string.Empty,
+                async (
+                    [AsParameters] CreateGuildCommand command,
+                    ICommandBus bus,
+                    CancellationToken cancellationToken = default
+                ) =>
+                {
+                    var result = await bus.SendCommandAsync(
+                        command,
+                        cancellationToken
+                    );
+
+                    return Results.Created(string.Empty, result);
+                })
+            .InjectOid()
+            .Validate<CreateGuildCommand>()
+            .Produces(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .WithName(nameof(CreateGuildCommand))
+            .WithSummary("Create guild.")
+            .WithDescription("Create a new guild.");
+    }
+}

@@ -1,7 +1,7 @@
-﻿using WildGrowth.Application.Repositories.Relations.Abstractions;
-using WildGrowth.Domain.Entities.Relations;
+﻿using WildGrowth.Application.Repositories.Tables.Abstractions;
+using WildGrowth.Domain.Entities.Tables;
 
-namespace WildGrowth.Application.Repositories.Relations;
+namespace WildGrowth.Application.Repositories.Tables;
 
 /// <summary>
 ///     Represents a repository for a <see cref="UserCharacterRelation"/>.

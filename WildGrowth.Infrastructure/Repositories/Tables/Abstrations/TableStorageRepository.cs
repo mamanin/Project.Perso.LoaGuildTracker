@@ -3,7 +3,7 @@ using Azure.Data.Tables;
 using WildGrowth.Application.Contexts;
 using WildGrowth.Infrastructure.Clients;
 
-namespace WildGrowth.Infrastructure.Repositories.Relations.Abstrations;
+namespace WildGrowth.Infrastructure.Repositories.Tables.Abstrations;
 
 /// <summary>
 ///     Represents a repository for a <see cref="ITableEntity"/>.

@@ -29,5 +29,5 @@ public interface ICharacterRepository
     /// <param name="character"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<CharacterResponse> CreateCharacterAsync(Character character, CancellationToken cancellationToken);
+    Task<CharacterResponse> CreateAsync(Character character, CancellationToken cancellationToken);
 }
