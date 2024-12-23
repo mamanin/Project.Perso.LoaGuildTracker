@@ -15,7 +15,7 @@ public class GuildEndpoint : IEndpoint
     public static void Register(IEndpointRouteBuilder endpoints)
     {
         var guilds = endpoints
-            .MapGroup(RoutesPathConstants.Guild)
+            .MapGroup(RoutesPathConstants.Guilds)
             .RequireAuthorization();
 
         guilds

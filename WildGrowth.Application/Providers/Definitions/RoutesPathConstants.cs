@@ -18,7 +18,7 @@ public static class RoutesPathConstants
     /// <summary>
     ///     Guild route paths.
     /// </summary>
-    public const string Guild = "guild";
+    public const string Guilds = "guilds";
 
     /// <summary>
     ///     Character route paths.
