@@ -9,6 +9,14 @@ namespace WildGrowth.Application.Repositories.AppData;
 public interface ICharacterRepository
 {
     /// <summary>
+    ///     Get all <see cref="Character"/> where the <see cref="Character.CharacterId"/> is contains in the given list.
+    /// </summary>
+    /// <param name="ids"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    Task<IEnumerable<CharacterResponse>> GetAllInAsync(IEnumerable<string> ids, CancellationToken cancellationToken);
+    
+    /// <summary>
     ///     Add a <see cref="Character"/> entities.
     /// </summary>
     /// <param name="character"></param>

@@ -1,6 +1,8 @@
 ﻿using WildGrowth.Api.Endpoints.Abstractions;
 using WildGrowth.Api.Endpoints.Handlers;
 using WildGrowth.Application.Application.Commands;
+using WildGrowth.Application.Application.Queries;
+using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Providers.Definitions;
 using WildGrowth.Application.Services;
 
@@ -37,6 +39,32 @@ public class CharacterEndpoint : IEndpoint
             .WithDescription("Test");
 
         characters
+            .MapGet(
+                string.Empty,
+                async (
+                    [AsParameters] GetCharactersQuery query,
+                    IQueryBus bus,
+                    CancellationToken cancellationToken = default
+                ) =>
+                {
+                    var result =
+                        await bus.SendQueryAsync<GetCharactersQuery, IEnumerable<CharacterResponse>>(
+                            query,
+                            cancellationToken
+                        );
+
+                    return Results.Ok(result);
+                })
+            .InjectOid()
+            .Validate<GetCharactersQuery>()
+            .Produces(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .WithName(nameof(GetCharactersQuery))
+            .WithSummary("Get all characters.")
+            .WithDescription("Get all the characters of the authenticated user.");
+
+        characters
             .MapPost(
                 string.Empty,
                 async (
@@ -58,7 +86,7 @@ public class CharacterEndpoint : IEndpoint
             .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .WithName(nameof(CreateCharacterCommand))
-            .WithSummary("Create a new character for the authenticated user.")
-            .WithDescription("Retrieve the list of the known raids with their configuration.");
+            .WithSummary("Create character.")
+            .WithDescription("Create a new character for the authenticated user.");
     }
 }

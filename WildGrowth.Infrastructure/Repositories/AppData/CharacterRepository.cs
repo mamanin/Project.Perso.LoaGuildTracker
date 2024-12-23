@@ -4,6 +4,7 @@ using WildGrowth.Application.Mappers;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Repositories.AppData;
 using WildGrowth.Domain.Entities.AppData;
+using WildGrowth.Infrastructure.Extensions;
 
 namespace WildGrowth.Infrastructure.Repositories.AppData;
 
@@ -18,6 +19,14 @@ public class CharacterRepository : ICharacterRepository
     {
         _characters = context.Characters;
     }
+
+    /// <inheritdoc />
+    public async Task<IEnumerable<CharacterResponse>> GetAllInAsync(IEnumerable<string> ids, CancellationToken cancellationToken) =>
+        await _characters
+            .AsNoTracking()
+            .Where(x => ids.Contains(x.Id))
+            .ProjectTo<CharacterResponse>()
+            .ToListAsync(cancellationToken);
 
     /// <inheritdoc />
     public async Task<CharacterResponse> CreateCharacterAsync(Character character, CancellationToken cancellationToken = default)

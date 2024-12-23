@@ -1,4 +1,5 @@
-﻿using Azure.Data.Tables;
+﻿using System.Runtime.CompilerServices;
+using Azure.Data.Tables;
 using WildGrowth.Application.Contexts;
 using WildGrowth.Infrastructure.Clients;
 
@@ -26,19 +27,37 @@ public abstract class TableStorageRepository<T>
     /// </summary>
     /// <param name="partitionKey"></param>
     /// <param name="rowKey"></param>
+    /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    protected async Task<T?> GetAsync(string partitionKey, string rowKey)
-        => await _client.GetEntityAsync<T?>(partitionKey, rowKey);
+    protected async Task<T?> GetAsync(string partitionKey, string rowKey, CancellationToken cancellationToken = default!)
+        => await _client.GetEntityAsync<T?>(partitionKey, rowKey, cancellationToken: cancellationToken);
+    
+    /// <summary>
+    ///     Get all entities with given partition key.
+    /// </summary>
+    /// <param name="partitionKey"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    protected async IAsyncEnumerable<T> GetByPartitionAsync(string partitionKey, [EnumeratorCancellation] CancellationToken cancellationToken = default)
+    {
+        var query =  _client.QueryAsync<T>(x => x.PartitionKey == partitionKey, cancellationToken: cancellationToken);
+
+        await foreach (var row in query)
+        {
+            yield return row;
+        }
+    }
 
     /// <summary>
     ///     Checks if an entity exists.
     /// </summary>
     /// <param name="partitionKey"></param>
     /// <param name="rowKey"></param>
+    /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    protected async Task<bool> CheckIfExistsAsync(string partitionKey, string rowKey)
+    protected async Task<bool> CheckIfExistsAsync(string partitionKey, string rowKey, CancellationToken cancellationToken = default!)
     {
-        var item = await _client.GetEntityIfExistsAsync<T>(partitionKey, rowKey);
+        var item = await _client.GetEntityIfExistsAsync<T>(partitionKey, rowKey, cancellationToken: cancellationToken);
 
         return item.HasValue;
     }
