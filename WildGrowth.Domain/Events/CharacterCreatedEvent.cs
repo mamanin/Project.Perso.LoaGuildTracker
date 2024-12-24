@@ -11,15 +11,15 @@ public class CharacterCreatedEvent : DomainEvent
     /// <summary>
     ///     Identifier of the user.
     /// </summary>
-    public Guid UserId { get; set; }
+    public required Guid UserId { get; init; }
 
     /// <summary>
     ///     Identifier of the character.
     /// </summary>
-    public Guid CharacterId { get; set; }
+    public required Guid CharacterId { get; init; }
 
     /// <summary>
     ///     Name of the character.
     /// </summary>
-    public required string CharacterName { get; set; }
+    public required string CharacterName { get; init; }
 }

@@ -28,6 +28,7 @@ public class RelationRepositoryProvider : IRelationRepositoryProvider
         => repository switch
         {
             IUserCharacterRelationRepository => RoutesPathTypes.Characters,
+            IUserGuildRelationRepository => RoutesPathTypes.Guilds,
             _ => throw new ArgumentOutOfRangeException(nameof(repository))
         };
 

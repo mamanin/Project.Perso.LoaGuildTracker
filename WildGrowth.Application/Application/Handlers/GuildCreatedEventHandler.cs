@@ -11,18 +11,33 @@ namespace WildGrowth.Application.Application.Handlers;
 /// </summary>
 public class GuildCreatedEventHandler : INotificationHandler<GuildCreatedEvent>
 {
+    private readonly IUserGuildRelationRepository _userGuildRelationRepository;
     private readonly IGuildSharedCodeRepository _guildSharedCodeRepository;
     
-    public GuildCreatedEventHandler(IGuildSharedCodeRepository guildSharedCodeRepository)
+    public GuildCreatedEventHandler(
+        IUserGuildRelationRepository userGuildRelationRepository,
+        IGuildSharedCodeRepository guildSharedCodeRepository)
     {
+        _userGuildRelationRepository = userGuildRelationRepository;
         _guildSharedCodeRepository = guildSharedCodeRepository;
     }
 
     /// <inheritdoc />
-    public Task Handle(GuildCreatedEvent notification, CancellationToken cancellationToken = default)
-        => _guildSharedCodeRepository.CreateAsync(
+    public async Task Handle(GuildCreatedEvent notification, CancellationToken cancellationToken = default)
+    {
+        var userGuildRelationTask = _userGuildRelationRepository.CreateAsync(
+            UserGuildRelation.Create(
+                notification.UserId,
+                notification.GuildId,
+                notification.GuildName),
+            cancellationToken);
+        
+        var guildSharedCodeTask = _guildSharedCodeRepository.CreateAsync(
             GuildSharedCode.Create(
                 notification.GuildId,
                 notification.GuildName),
             cancellationToken);
+        
+        await Task.WhenAll(userGuildRelationTask, guildSharedCodeTask);
+    }
 }

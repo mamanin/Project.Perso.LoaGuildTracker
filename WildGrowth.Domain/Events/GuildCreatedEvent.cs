@@ -9,12 +9,17 @@ namespace WildGrowth.Domain.Events;
 public class GuildCreatedEvent : DomainEvent
 {
     /// <summary>
+    ///     Identifier of the user.
+    /// </summary>
+    public required Guid UserId { get; init; }
+    
+    /// <summary>
     ///     Identifier of the guild.
     /// </summary>
-    public Guid GuildId { get; set; }
+    public required Guid GuildId { get; init; }
 
     /// <summary>
     ///     Name of the guild.
     /// </summary>
-    public required string GuildName { get; set; }
+    public required string GuildName { get; init; }
 }

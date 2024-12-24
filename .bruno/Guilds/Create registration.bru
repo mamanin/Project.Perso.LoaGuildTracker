@@ -1,0 +1,17 @@
+meta {
+  name: Create registration
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{app-baseUrl}}/guilds/register
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "Id": "3cf6138b-f639-47d3-9017-aa995422b94c"
+  }
+}

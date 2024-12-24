@@ -10,10 +10,10 @@ namespace WildGrowth.Domain.Entities.Tables;
 public record UserGuildRelation : DomainEntity, ITableEntity
 {
     /// <inheritdoc />
-    public required string PartitionKey { get; set; }
+    public string PartitionKey { get; set; } = string.Empty;
 
     /// <inheritdoc />
-    public required string RowKey { get; set; }
+    public string RowKey { get; set; } = string.Empty;
 
     /// <inheritdoc />
     public DateTimeOffset? Timestamp { get; set; }
@@ -43,4 +43,19 @@ public record UserGuildRelation : DomainEntity, ITableEntity
     ///     Name of the guild.
     /// </summary>
     public required string GuildName { get; init; }
+
+    /// <summary>
+    ///     Create a new <see cref="GuildSharedCode"/>.
+    /// </summary>
+    /// <param name="userId"></param>
+    /// <param name="guildId"></param>
+    /// <param name="guildName"></param>
+    /// <returns></returns>
+    public static UserGuildRelation Create(Guid userId, Guid guildId, string guildName)
+        => new()
+        {
+            UserId = userId,
+            GuildId = guildId,
+            GuildName = guildName
+        };
 }

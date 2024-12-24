@@ -125,6 +125,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IRaidRepository, RaidRepositoryProxy>();
         services.AddScoped<IClassRepository, ClassRepositoryProxy>();
         services.AddScoped<IUserCharacterRelationRepository, UserCharacterRelationRepository>();
+        services.AddScoped<IUserGuildRelationRepository, UserGuildRelationRepository>();
         services.AddScoped<IGuildSharedCodeRepository, GuildSharedCodeRepository>();
 
         // Add providers

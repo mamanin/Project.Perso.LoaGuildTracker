@@ -53,6 +53,7 @@ public record Guild : DocumentEntity
 
         guild.DomainEvents.Add(new GuildCreatedEvent
         {
+            UserId = guild.Owner,
             GuildId = guild.GuildId,
             GuildName = guild.Name
         });

@@ -8,6 +8,7 @@ namespace WildGrowth.Application.Models.Responses;
 public class GuildResponse
 {
     public required string Id { get; init; }
+    public Guid GuildId { get; init; }
     public required string Name { get; init; }
     public Guid Owner { get; init; }
 }

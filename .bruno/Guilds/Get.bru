@@ -1,0 +1,21 @@
+meta {
+  name: Get
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{app-baseUrl}}/guilds/{{guildId}}
+  body: none
+  auth: inherit
+}
+
+body:json {
+  {
+    "Name": ""
+  }
+}
+
+vars:pre-request {
+  guildId: 
+}
