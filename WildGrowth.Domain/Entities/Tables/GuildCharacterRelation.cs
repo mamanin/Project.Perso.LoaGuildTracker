@@ -10,10 +10,10 @@ namespace WildGrowth.Domain.Entities.Tables;
 public record GuildCharacterRelation : DomainEntity, ITableEntity
 {
     /// <inheritdoc />
-    public required string PartitionKey { get; set; }
+    public string PartitionKey { get; set; } = string.Empty;
 
     /// <inheritdoc />
-    public required string RowKey { get; set; }
+    public string RowKey { get; set; } = string.Empty;
 
     /// <inheritdoc />
     public DateTimeOffset? Timestamp { get; set; }
@@ -24,7 +24,7 @@ public record GuildCharacterRelation : DomainEntity, ITableEntity
     /// <summary>
     ///     Identifier of the guild.
     /// </summary>
-    public Guid GuildId
+    public required Guid GuildId
     {
         get => Guid.Parse(PartitionKey);
         init => PartitionKey = value.ToString();
@@ -33,7 +33,7 @@ public record GuildCharacterRelation : DomainEntity, ITableEntity
     /// <summary>
     ///     Identifier of the character.
     /// </summary>
-    public Guid CharacterId
+    public required Guid CharacterId
     {
         get => Guid.Parse(RowKey);
         init => RowKey = value.ToString();
@@ -47,7 +47,7 @@ public record GuildCharacterRelation : DomainEntity, ITableEntity
     /// <summary>
     ///     Identifier of the user.
     /// </summary>
-    public Guid UserId { get; init; }
+    public required Guid UserId { get; init; }
 
     /// <summary>
     ///     Pseudo of the user.
@@ -58,4 +58,31 @@ public record GuildCharacterRelation : DomainEntity, ITableEntity
     ///     Order of the user in the guild tracker display.
     /// </summary>
     public required int Order { get; init; }
+
+    /// <summary>
+    ///     Create a new <see cref="GuildCharacterRelation"/>.
+    /// </summary>
+    /// <param name="guildId"></param>
+    /// <param name="characterId"></param>
+    /// <param name="characterName"></param>
+    /// <param name="userId"></param>
+    /// <param name="userPseudo"></param>
+    /// <param name="order"></param>
+    /// <returns></returns>
+    public static GuildCharacterRelation Create(
+        Guid guildId,
+        Guid characterId,
+        string characterName,
+        Guid userId,
+        string userPseudo,
+        int order)
+        => new()
+        {
+            GuildId = guildId,
+            CharacterId = characterId,
+            CharacterName = characterName,
+            UserId = userId,
+            Pseudo = userPseudo,
+            Order = order
+        };
 }

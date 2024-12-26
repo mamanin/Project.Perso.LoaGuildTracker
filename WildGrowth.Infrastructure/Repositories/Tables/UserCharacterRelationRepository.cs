@@ -9,7 +9,7 @@ using WildGrowth.Infrastructure.Repositories.Tables.Abstrations;
 namespace WildGrowth.Infrastructure.Repositories.Tables;
 
 /// <summary>
-///     Represents a repository for a <see cref="UserCharacterRelation"/>.
+///     Repository for the <see cref="UserCharacterRelation"/> entity.
 /// </summary>
 public class UserCharacterRelationRepository : TableStorageRepository<UserCharacterRelation>, IUserCharacterRelationRepository
 {
@@ -21,7 +21,11 @@ public class UserCharacterRelationRepository : TableStorageRepository<UserCharac
         => CheckIfExistsAsync(partitionKey.ToString(), rowKey.ToString());
 
     /// <inheritdoc />
-    public async Task<UserCharacterRelation[]> GetByUserId(Guid userId, CancellationToken cancellationToken)
+    public Task<UserCharacterRelation?> GetAsync(Guid partitionKey, Guid rowKey, CancellationToken cancellationToken = default)
+        => base.GetAsync(partitionKey.ToString(), rowKey.ToString(), cancellationToken);
+
+    /// <inheritdoc />
+    public async Task<UserCharacterRelation[]> GetByUserIdAsync(Guid userId, CancellationToken cancellationToken = default)
         => await GetByPartitionAsync(userId.ToString(), cancellationToken)
             .ToArrayAsync(cancellationToken);
 

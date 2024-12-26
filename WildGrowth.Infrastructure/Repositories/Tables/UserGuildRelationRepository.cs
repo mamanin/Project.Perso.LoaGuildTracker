@@ -9,7 +9,7 @@ using WildGrowth.Infrastructure.Repositories.Tables.Abstrations;
 namespace WildGrowth.Infrastructure.Repositories.Tables;
 
 /// <summary>
-///     Represents a repository for a <see cref="UserGuildRelation"/>.
+///     Repository for the <see cref="UserGuildRelation"/> entity.
 /// </summary>
 public class UserGuildRelationRepository : TableStorageRepository<UserGuildRelation>, IUserGuildRelationRepository
 {

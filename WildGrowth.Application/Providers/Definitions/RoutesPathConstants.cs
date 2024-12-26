@@ -16,6 +16,11 @@ public static class RoutesPathConstants
     public const string Configuration = "configs";
 
     /// <summary>
+    ///     User route paths.
+    /// </summary>
+    public const string Users = "users";
+
+    /// <summary>
     ///     Guild route paths.
     /// </summary>
     public const string Guilds = "guilds";

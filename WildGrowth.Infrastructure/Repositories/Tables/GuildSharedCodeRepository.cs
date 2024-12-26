@@ -9,7 +9,7 @@ using WildGrowth.Infrastructure.Repositories.Tables.Abstrations;
 namespace WildGrowth.Infrastructure.Repositories.Tables;
 
 /// <summary>
-///     Represents a repository for a <see cref="GuildSharedCode"/>.
+///     Repository for the <see cref="GuildSharedCode"/> entity.
 /// </summary>
 public class GuildSharedCodeRepository : TableStorageRepository<GuildSharedCode>, IGuildSharedCodeRepository
 {

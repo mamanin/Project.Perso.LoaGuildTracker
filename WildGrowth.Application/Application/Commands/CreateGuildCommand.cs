@@ -9,7 +9,7 @@ using WildGrowth.Domain.Entities.AppData;
 namespace WildGrowth.Application.Application.Commands;
 
 /// <summary>
-///     Command to update a guild.
+///     Command to create a guild.
 /// </summary>
 public class CreateGuildCommand : InjectableUserIdRequest, IRequest<GuildResponse>
 {

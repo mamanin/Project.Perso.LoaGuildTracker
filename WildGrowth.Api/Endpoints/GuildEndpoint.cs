@@ -96,5 +96,31 @@ public class GuildEndpoint : IEndpoint
             .WithName(nameof(RegisterToGuildCommand))
             .WithSummary("Register to guild.")
             .WithDescription("Register the authenticated user to the given guild.");
+
+        guilds
+            .MapPost(
+                "{guildId:guid}/register/{characterId:guid}",
+                async (
+                    RegisterCharacterToGuildCommand command,
+                    ICommandBus bus,
+                    CancellationToken cancellationToken = default
+                ) =>
+                {
+                    var result = await bus.SendCommandAsync(
+                        command,
+                        cancellationToken
+                    );
+
+                    return Results.Created(string.Empty, result);
+                })
+            .InjectOid()
+            .Validate<RegisterCharacterToGuildCommand>()
+            .Produces(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .WithName(nameof(RegisterCharacterToGuildCommand))
+            .WithSummary("Register character to guild.")
+            .WithDescription("Register the given character to the given guild.");
     }
 }

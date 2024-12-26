@@ -29,4 +29,18 @@ public record User : DocumentEntity
     ///     EF Private constructor.
     /// </summary>
     private User() { }
+    
+    /// <summary>
+    ///     Create a new <see cref="User"/>.
+    /// </summary>
+    /// <param name="userId"></param>
+    /// <returns></returns>
+    public static User Create(Guid userId)
+    {
+        return new User
+        {
+            UserId = userId,
+            Pseudo = string.Empty
+        };
+    }
 }

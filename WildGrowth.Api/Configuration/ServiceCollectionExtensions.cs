@@ -23,6 +23,7 @@ using WildGrowth.Infrastructure.Providers;
 using WildGrowth.Infrastructure.Repositories.AppData;
 using WildGrowth.Infrastructure.Repositories.Configurations.Proxies;
 using WildGrowth.Infrastructure.Repositories.Tables;
+using UserResponse = WildGrowth.Application.Models.Responses.UserResponse;
 
 namespace WildGrowth.Api.Configuration;
 
@@ -120,6 +121,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IUnitOfWorkApplicationBehavior>(provider => provider.GetRequiredService<ApplicationContext>());
 
         // Add repositories
+        services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<ICharacterRepository, CharacterRepository>();
         services.AddScoped<IGuildRepository, GuildRepository>();
         services.AddScoped<IRaidRepository, RaidRepositoryProxy>();

@@ -73,6 +73,7 @@ public class ExceptionHandlerExtension : IExceptionHandler
         => ex switch
         {
             NotFoundException nfe => ProblemDetailsResultsExtension.NotFound(nfe.Message),
+            ForbiddenException fe => ProblemDetailsResultsExtension.Forbidden(),
             ValidationException ve => ProblemDetailsResultsExtension.BadRequest(ve.Message),
             BadHttpRequestException bre => ProblemDetailsResultsExtension.BadGatewayResponse(bre.Message),
             _ => ProblemDetailsResultsExtension.ServerError(

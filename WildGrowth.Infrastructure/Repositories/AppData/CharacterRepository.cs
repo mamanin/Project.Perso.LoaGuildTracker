@@ -22,11 +22,11 @@ public class CharacterRepository : ICharacterRepository
     }
 
     /// <inheritdoc />
-    public async Task<Character?> GetById(Guid characterId)
-        => await _characters.FindAsync($"{DocumentType.CharacterDocument}|{characterId}");
+    public async Task<Character?> GetEntityByIdAsync(Guid characterId, CancellationToken cancellationToken = default)
+        => await _characters.FindAsync([$"{DocumentType.CharacterDocument}|{characterId}"], cancellationToken: cancellationToken);
 
     /// <inheritdoc />
-    public async Task<IEnumerable<CharacterResponse>> GetAllInAsync(IEnumerable<string> ids, CancellationToken cancellationToken) 
+    public async Task<IEnumerable<CharacterResponse>> GetAllInAsync(IEnumerable<string> ids, CancellationToken cancellationToken = default) 
         => await _characters
             .AsNoTracking()
             .Where(x => ids.Contains(x.Id))
