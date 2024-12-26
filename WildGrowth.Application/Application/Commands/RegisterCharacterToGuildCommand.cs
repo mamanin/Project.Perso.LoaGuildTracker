@@ -1,5 +1,7 @@
 ﻿using FluentValidation;
 using MediatR;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Exceptions;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Repositories.AppData;
@@ -13,7 +15,10 @@ namespace WildGrowth.Application.Application.Commands;
 /// </summary>
 public class RegisterCharacterToGuildCommand : InjectableObjectIdRequest, IRequest
 {
+    [FromQuery(Name = nameof(GuildId))]
     public required Guid GuildId { get; init; }
+    
+    [FromBody]
     public required Guid CharacterId { get; init; }
 }
 

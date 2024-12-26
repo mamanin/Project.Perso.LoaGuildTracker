@@ -5,18 +5,17 @@ meta {
 }
 
 post {
-  url: {{app-baseUrl}}/guilds/{{guildId}}/register/{{characterId}}
+  url: {{app-baseUrl}}/guilds/{{guildId}}/register
   body: json
   auth: inherit
 }
 
 body:json {
   {
-    "Id": "3cf6138b-f639-47d3-9017-aa995422b94c"
+    "CharacterId": "b234a5b3-7bba-4fc1-8c7b-1cd481c08dde"
   }
 }
 
 vars:pre-request {
-  guildId: 
-  characterId: 
+  guildId: b234a5b3-7bba-4fc1-8c7b-1cd481c08dde
 }

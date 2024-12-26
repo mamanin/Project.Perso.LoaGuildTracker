@@ -99,7 +99,7 @@ public class GuildEndpoint : IEndpoint
 
         guilds
             .MapPost(
-                "{guildId:guid}/register/{characterId:guid}",
+                "{guildId:guid}/register",
                 async (
                     [AsParameters] RegisterCharacterToGuildCommand command,
                     ICommandBus bus,
