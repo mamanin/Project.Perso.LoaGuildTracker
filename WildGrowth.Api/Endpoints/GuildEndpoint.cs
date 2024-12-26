@@ -101,17 +101,17 @@ public class GuildEndpoint : IEndpoint
             .MapPost(
                 "{guildId:guid}/register/{characterId:guid}",
                 async (
-                    RegisterCharacterToGuildCommand command,
+                    [AsParameters] RegisterCharacterToGuildCommand command,
                     ICommandBus bus,
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result = await bus.SendCommandAsync(
+                    await bus.SendCommandAsync(
                         command,
                         cancellationToken
                     );
-
-                    return Results.Created(string.Empty, result);
+                    
+                    return Results.Created();
                 })
             .InjectOid()
             .Validate<RegisterCharacterToGuildCommand>()

@@ -1,12 +1,9 @@
 ﻿using FluentValidation;
 using MediatR;
 using WildGrowth.Application.Exceptions;
-using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Requests.Abstractions;
-using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Repositories.AppData;
 using WildGrowth.Application.Repositories.Tables;
-using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.Tables;
 
 namespace WildGrowth.Application.Application.Commands;
@@ -65,7 +62,6 @@ public class RegisterCharacterToGuildCommandHandler : IRequestHandler<RegisterCh
     {
         var user = await _userRepository.GetAsync(request.UserId!.Value, cancellationToken);
         
-        // TODO: implement
         var relation = await _userCharacterRelationRepository.GetAsync(user.UserId, request.CharacterId, cancellationToken);
 
         if (relation is null) 

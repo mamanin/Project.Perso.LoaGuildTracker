@@ -29,4 +29,9 @@ public static class RoutesPathConstants
     ///     Character route paths.
     /// </summary>
     public const string Characters = "characters";
+
+    /// <summary>
+    ///     Guild-Character route paths.
+    /// </summary>
+    public const string GuildCharacter = "character-registration";
 }
