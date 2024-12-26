@@ -11,7 +11,7 @@ namespace WildGrowth.Application.Application.Commands;
 /// <summary>
 ///     Command to create a guild.
 /// </summary>
-public class CreateGuildCommand : InjectableUserIdRequest, IRequest<GuildResponse>
+public class CreateGuildCommand : InjectableObjectIdRequest, IRequest<GuildResponse>
 {
     public required CreateGuildRequest Guild { get; set; }
 }
@@ -25,7 +25,7 @@ public class CreateGuildCommandValidator : AbstractValidator<CreateGuildCommand>
         InjectableUserIdRequestValidator injectableUserIdRequestValidator,
         CreateGuildRequestValidator guildValidator)
     {
-        RuleFor(x => x as InjectableUserIdRequest)
+        RuleFor(x => x as InjectableObjectIdRequest)
             .SetValidator(injectableUserIdRequestValidator);
 
         RuleFor(x => x.Guild)
@@ -49,7 +49,7 @@ public class CreateGuildCommandHandler : IRequestHandler<CreateGuildCommand, Gui
     public Task<GuildResponse> Handle(CreateGuildCommand request, CancellationToken cancellationToken = default)
         => _guildRepository.CreateAsync(
             Guild.Create(
-                request.UserId!.Value,
+                request.ObjectId!.Value,
                 request.Guild.Name),
             cancellationToken);
 }

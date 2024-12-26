@@ -37,7 +37,7 @@ public class CharacterEndpoint : IEndpoint
 
                     return Results.Ok(result);
                 })
-            .InjectOid()
+            .InjectObjectId()
             .Validate<GetCharactersQuery>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -62,7 +62,7 @@ public class CharacterEndpoint : IEndpoint
 
                     return Results.Created(string.Empty, result);
                 })
-            .InjectOid()
+            .InjectObjectId()
             .Validate<CreateCharacterCommand>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)

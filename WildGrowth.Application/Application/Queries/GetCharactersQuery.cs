@@ -11,7 +11,7 @@ namespace WildGrowth.Application.Application.Queries;
 /// <summary>
 ///     Query to get the user characters
 /// </summary>
-public class GetCharactersQuery : InjectableUserIdRequest, IQuery<IEnumerable<CharacterResponse>>;
+public class GetCharactersQuery : InjectableObjectIdRequest, IQuery<IEnumerable<CharacterResponse>>;
 
 /// <summary>
 ///     Validator for the <see cref="GetCharactersQuery"/>.
@@ -20,7 +20,7 @@ public class GetCharactersQueryValidator : AbstractValidator<GetCharactersQuery>
 {
     public GetCharactersQueryValidator(InjectableUserIdRequestValidator injectableUserIdRequestValidator)
     {
-        RuleFor(x => x as InjectableUserIdRequest)
+        RuleFor(x => x as InjectableObjectIdRequest)
             .SetValidator(injectableUserIdRequestValidator);
     }
 }
@@ -44,7 +44,7 @@ public class GetCharactersQueryHandler : IQueryHandler<GetCharactersQuery, IEnum
     /// <inheritdoc />
     public async Task<IEnumerable<CharacterResponse>> HandleAsync(GetCharactersQuery query, CancellationToken cancellationToken = default)
     {
-        var relations = await _userCharacterRepository.GetByUserIdAsync(query.UserId!.Value, cancellationToken);
+        var relations = await _userCharacterRepository.GetByUserIdAsync(query.ObjectId!.Value, cancellationToken);
 
         return relations.Length is not 0
             ? await _characterRepository.GetAllInAsync(relations.Select(x => $"{DocumentType.CharacterDocument}|{x.CharacterId}"), cancellationToken)

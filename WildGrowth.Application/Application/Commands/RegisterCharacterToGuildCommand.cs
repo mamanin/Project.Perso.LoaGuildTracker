@@ -11,7 +11,7 @@ namespace WildGrowth.Application.Application.Commands;
 /// <summary>
 ///     Command to register a character to a guild.
 /// </summary>
-public class RegisterCharacterToGuildCommand : InjectableUserIdRequest, IRequest
+public class RegisterCharacterToGuildCommand : InjectableObjectIdRequest, IRequest
 {
     public required Guid GuildId { get; init; }
     public required Guid CharacterId { get; init; }
@@ -25,7 +25,7 @@ public class RegisterCharacterToGuildCommandValidator : AbstractValidator<Regist
     public RegisterCharacterToGuildCommandValidator(
         InjectableUserIdRequestValidator injectableUserIdRequestValidator)
     {
-        RuleFor(x => x as InjectableUserIdRequest)
+        RuleFor(x => x as InjectableObjectIdRequest)
             .SetValidator(injectableUserIdRequestValidator);
 
         RuleFor(x => x.GuildId)
@@ -60,7 +60,7 @@ public class RegisterCharacterToGuildCommandHandler : IRequestHandler<RegisterCh
     /// <inheritdoc />
     public async Task Handle(RegisterCharacterToGuildCommand request, CancellationToken cancellationToken = default)
     {
-        var user = await _userRepository.GetAsync(request.UserId!.Value, cancellationToken);
+        var user = await _userRepository.GetAsync(request.ObjectId!.Value, cancellationToken);
         
         var relation = await _userCharacterRelationRepository.GetAsync(user.UserId, request.CharacterId, cancellationToken);
 

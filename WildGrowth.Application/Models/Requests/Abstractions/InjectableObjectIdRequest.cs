@@ -7,28 +7,28 @@ namespace WildGrowth.Application.Models.Requests.Abstractions;
 /// <summary>
 ///     Enable the <see cref="IQuery{TResponse}"/> or the <see cref="IRequest{TResponse}"/> to be able to inject the user id.
 ///     <see>
-///         <cref>OidInjectorHandlerRouteHandlerBuilderExtensions.InjectOid</cref>
+///         <cref>OidInjectorHandlerRouteHandlerBuilderExtensions.InjectObjectId</cref>
 ///     </see>
 /// </summary>
-public abstract class InjectableUserIdRequest
+public abstract class InjectableObjectIdRequest
 {
     /// <summary>
     ///     The user id to inject.
     /// </summary>
-    public Guid? UserId { get; set; }
+    public Guid? ObjectId { get; set; }
 }
 
 /// <summary>
-///     Validator for the <see cref="InjectableUserIdRequest"/>.
+///     Validator for the <see cref="InjectableObjectIdRequest"/>.
 /// </summary>
-public class InjectableUserIdRequestValidator : AbstractValidator<InjectableUserIdRequest>
+public class InjectableUserIdRequestValidator : AbstractValidator<InjectableObjectIdRequest>
 {
     public InjectableUserIdRequestValidator()
     {
-        RuleFor(x => x.UserId.HasValue)
+        RuleFor(x => x.ObjectId.HasValue)
             .Equal(true);
 
-        RuleFor(x => x.UserId!.Value)
+        RuleFor(x => x.ObjectId!.Value)
             .NotEqual(Guid.Empty);
     }
 }

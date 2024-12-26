@@ -62,7 +62,7 @@ public class GuildEndpoint : IEndpoint
 
                     return Results.Created(string.Empty, result);
                 })
-            .InjectOid()
+            .InjectObjectId()
             .Validate<CreateGuildCommand>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -87,7 +87,7 @@ public class GuildEndpoint : IEndpoint
 
                     return Results.Created(string.Empty, result);
                 })
-            .InjectOid()
+            .InjectObjectId()
             .Validate<RegisterToGuildCommand>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -113,7 +113,7 @@ public class GuildEndpoint : IEndpoint
                     
                     return Results.Created();
                 })
-            .InjectOid()
+            .InjectObjectId()
             .Validate<RegisterCharacterToGuildCommand>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)

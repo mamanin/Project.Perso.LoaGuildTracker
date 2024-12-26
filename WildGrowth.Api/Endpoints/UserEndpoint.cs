@@ -20,26 +20,26 @@ public class UserEndpoint : IEndpoint
             .MapGet(
                 string.Empty,
                 async (
-                    [AsParameters] GetUserQuery query,
+                    [AsParameters] GetObjectQuery query,
                     IQueryBus bus,
                     CancellationToken cancellationToken = default
                 ) =>
                 {
                     var result =
-                        await bus.SendQueryAsync<GetUserQuery, UserResponse>(
+                        await bus.SendQueryAsync<GetObjectQuery, UserResponse>(
                             query,
                             cancellationToken
                         );
 
                     return Results.Ok(result);
                 })
-            .InjectOid()
-            .Validate<GetUserQuery>()
+            .InjectObjectId()
+            .Validate<GetObjectQuery>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status404NotFound)
-            .WithName(nameof(GetUserQuery))
+            .WithName(nameof(GetObjectQuery))
             .WithSummary("Get user.")
             .WithDescription("Get the authenticated user.");
         
@@ -47,7 +47,7 @@ public class UserEndpoint : IEndpoint
             .MapPost(
                 string.Empty,
                 async (
-                    [AsParameters] CreateUserCommand command,
+                    [AsParameters] CreateObjectCommand command,
                     ICommandBus bus,
                     CancellationToken cancellationToken = default
                 ) =>
@@ -60,12 +60,12 @@ public class UserEndpoint : IEndpoint
                     
                     return Results.Ok(result);
                 })
-            .InjectOid()
-            .Validate<CreateUserCommand>()
+            .InjectObjectId()
+            .Validate<CreateObjectCommand>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
-            .WithName(nameof(CreateUserCommand))
+            .WithName(nameof(CreateObjectCommand))
             .WithSummary("Create user.")
             .WithDescription("Create the authenticated user.");
     }

@@ -4,7 +4,7 @@ using WildGrowth.Application.Providers;
 namespace WildGrowth.Api.Middlewares;
 
 /// <summary>
-///     Middleware to format the response based on the status code
+///     Middleware to check if the user has the required relations.
 /// </summary>
 public class RelationMiddleware
 {

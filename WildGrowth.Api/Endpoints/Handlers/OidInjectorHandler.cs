@@ -20,15 +20,15 @@ public class OidInjectorHandler : IEndpointFilter
     {
         var userId = context.HttpContext.User.GetUserId();
 
-        if (context.Arguments.SingleOrDefault(x => x is InjectableUserIdRequest) is not InjectableUserIdRequest query)
+        if (context.Arguments.SingleOrDefault(x => x is InjectableObjectIdRequest) is not InjectableObjectIdRequest query)
             return Results.Problem(
-                $"The query must implement {nameof(InjectableUserIdRequest)} to be able to inject the oid.",
+                $"The query must implement {nameof(InjectableObjectIdRequest)} to be able to inject the oid.",
                 statusCode: StatusCodes.Status500InternalServerError);
 
-        if (query.UserId is not null)
+        if (query.ObjectId is not null)
             return Results.Problem(statusCode: StatusCodes.Status418ImATeapot);
 
-        query.UserId = userId;
+        query.ObjectId = userId;
 
         return await next(context);
     }
@@ -44,7 +44,7 @@ public static class OidInjectorHandlerRouteHandlerBuilderExtensions
     /// </summary>
     /// <param name="builder"></param>
     /// <returns></returns>
-    public static RouteHandlerBuilder InjectOid(this RouteHandlerBuilder builder)
+    public static RouteHandlerBuilder InjectObjectId(this RouteHandlerBuilder builder)
     {
         builder.AddEndpointFilter<OidInjectorHandler>();
         builder.ProducesValidationProblem();

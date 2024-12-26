@@ -9,24 +9,24 @@ namespace WildGrowth.Application.Application.Queries;
 /// <summary>
 ///     Query to get a quild
 /// </summary>
-public class GetUserQuery : InjectableUserIdRequest, IQuery<UserResponse>;
+public class GetObjectQuery : InjectableObjectIdRequest, IQuery<UserResponse>;
 
 /// <summary>
-///     Validator for the <see cref="GetUserQuery"/>.
+///     Validator for the <see cref="GetObjectQuery"/>.
 /// </summary>
-public class GetUserQueryValidator : AbstractValidator<GetUserQuery>
+public class GetUserQueryValidator : AbstractValidator<GetObjectQuery>
 {
     public GetUserQueryValidator(InjectableUserIdRequestValidator injectableUserIdRequestValidator)
     {
-        RuleFor(x => x as InjectableUserIdRequest)
+        RuleFor(x => x as InjectableObjectIdRequest)
             .SetValidator(injectableUserIdRequestValidator);
     }
 }
 
 /// <summary>
-///     Handler for the <see cref="GetUserQuery"/>.
+///     Handler for the <see cref="GetObjectQuery"/>.
 /// </summary>
-public class GetUserQueryHandler : IQueryHandler<GetUserQuery, UserResponse>
+public class GetUserQueryHandler : IQueryHandler<GetObjectQuery, UserResponse>
 {
     private readonly IUserRepository _userRepository;
     
@@ -36,6 +36,6 @@ public class GetUserQueryHandler : IQueryHandler<GetUserQuery, UserResponse>
     }
 
     /// <inheritdoc />
-    public Task<UserResponse> HandleAsync(GetUserQuery query, CancellationToken cancellationToken = default)
-        => _userRepository.GetAsync(query.UserId!.Value, cancellationToken);
+    public Task<UserResponse> HandleAsync(GetObjectQuery query, CancellationToken cancellationToken = default)
+        => _userRepository.GetAsync(query.ObjectId!.Value, cancellationToken);
 }
