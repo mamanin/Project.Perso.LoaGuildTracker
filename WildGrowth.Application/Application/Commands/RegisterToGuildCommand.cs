@@ -1,7 +1,6 @@
 ﻿using FluentValidation;
 using MediatR;
 using WildGrowth.Application.Exceptions;
-using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Repositories.AppData;

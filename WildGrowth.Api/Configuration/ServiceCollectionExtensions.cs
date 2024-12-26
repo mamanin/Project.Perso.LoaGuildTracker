@@ -23,7 +23,6 @@ using WildGrowth.Infrastructure.Providers;
 using WildGrowth.Infrastructure.Repositories.AppData;
 using WildGrowth.Infrastructure.Repositories.Configurations.Proxies;
 using WildGrowth.Infrastructure.Repositories.Tables;
-using UserResponse = WildGrowth.Application.Models.Responses.UserResponse;
 
 namespace WildGrowth.Api.Configuration;
 
