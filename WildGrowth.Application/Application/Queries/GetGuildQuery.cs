@@ -37,7 +37,7 @@ public class GetGuildQueryValidator : AbstractValidator<GetGuildQuery>
 public class GetGuildQueryHandler : IQueryHandler<GetGuildQuery, GuildResponse>
 {
     private readonly IGuildRepository _guildRepository;
-    
+
     public GetGuildQueryHandler(IGuildRepository guildRepository)
     {
         _guildRepository = guildRepository;
@@ -47,7 +47,7 @@ public class GetGuildQueryHandler : IQueryHandler<GetGuildQuery, GuildResponse>
     public async Task<GuildResponse> HandleAsync(GetGuildQuery query, CancellationToken cancellationToken = default)
     {
         var result = await _guildRepository.GetAsync(query.GuildId, cancellationToken);
-        
+
         return result ?? throw new NotFoundException(nameof(Guild), query.GuildId);
     }
 }

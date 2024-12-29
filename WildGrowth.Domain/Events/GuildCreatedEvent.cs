@@ -12,7 +12,7 @@ public class GuildCreatedEvent : DomainEvent
     ///     Identifier of the user.
     /// </summary>
     public required Guid UserId { get; init; }
-    
+
     /// <summary>
     ///     Identifier of the guild.
     /// </summary>

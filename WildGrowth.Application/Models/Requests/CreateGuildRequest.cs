@@ -10,7 +10,6 @@ public class CreateGuildRequest
     public required string Name { get; init; }
 }
 
-
 /// <summary>
 ///     Represents the validator for the <see cref="CreateGuildRequest"/>.
 /// </summary>

@@ -28,7 +28,7 @@ public class UpdateCharacterCommandValidator : AbstractValidator<UpdateCharacter
         RuleFor(x => x.CharacterId)
             .NotNull()
             .NotEqual(Guid.Empty);
-        
+
         RuleFor(x => x.Character)
             .SetValidator(updateCharacterRequestValidator);
     }
@@ -50,12 +50,12 @@ public class UpdateCharacterCommandHandler : IRequestHandler<UpdateCharacterComm
     public async Task<CharacterResponse> Handle(UpdateCharacterCommand request, CancellationToken cancellationToken = default)
     {
         var character = await _characterRepository.GetEntityByIdAsync(request.CharacterId, cancellationToken);
-        
+
         if (character is null)
             throw new NotFoundException(nameof(Character), request.CharacterId);
-        
+
         character.Update(request.Character.ILvl);
-        
+
         return character.MapTo<CharacterResponse>();
     }
 }

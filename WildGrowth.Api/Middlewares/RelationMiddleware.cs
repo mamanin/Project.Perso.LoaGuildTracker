@@ -24,7 +24,7 @@ public class RelationMiddleware
     public async Task InvokeAsync(HttpContext context)
     {
         var relationItems = context.Request.Path.Value.ParsePathToDictionary();
-        
+
         foreach (var (value, index) in relationItems.Select((value, i) => (value, i)))
         {
             var hasRelation = await _relationRepositoryProvider

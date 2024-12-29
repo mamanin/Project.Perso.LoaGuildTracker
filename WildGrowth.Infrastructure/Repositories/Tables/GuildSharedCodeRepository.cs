@@ -15,7 +15,7 @@ public class GuildSharedCodeRepository : TableStorageRepository<GuildSharedCode>
 {
     public GuildSharedCodeRepository(ITableContext context, NotifyingTableServiceClient serviceClient, IOptions<TableStorageOptions> options)
         : base(context, serviceClient, options.Value.GuildSharedCodeTableName) { }
-    
+
     /// <inheritdoc />
     public new Task CreateAsync(GuildSharedCode guildSharedCode, CancellationToken cancellationToken = default)
         => base.CreateAsync(guildSharedCode, cancellationToken);

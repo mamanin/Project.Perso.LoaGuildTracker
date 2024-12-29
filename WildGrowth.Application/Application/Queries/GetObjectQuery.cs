@@ -29,7 +29,7 @@ public class GetUserQueryValidator : AbstractValidator<GetObjectQuery>
 public class GetUserQueryHandler : IQueryHandler<GetObjectQuery, UserResponse>
 {
     private readonly IUserRepository _userRepository;
-    
+
     public GetUserQueryHandler(IUserRepository userRepository)
     {
         _userRepository = userRepository;

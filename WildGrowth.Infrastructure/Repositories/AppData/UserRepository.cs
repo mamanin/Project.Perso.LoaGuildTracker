@@ -26,7 +26,7 @@ public class UserRepository : IUserRepository
     {
         var user = await _users
             .FindAsync([$"{DocumentType.UserDocument}|{userId}"], cancellationToken: cancellationToken);
-        
+
         return user?.MapTo<UserResponse>() ?? throw new NotFoundException(nameof(User), userId);
     }
 

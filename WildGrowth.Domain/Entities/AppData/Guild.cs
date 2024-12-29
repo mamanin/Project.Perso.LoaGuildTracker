@@ -57,7 +57,7 @@ public record Guild : DocumentEntity
             GuildId = guild.GuildId,
             GuildName = guild.Name
         });
-        
+
         return guild;
     }
 }

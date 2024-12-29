@@ -80,7 +80,7 @@ public record Character : DocumentEntity
     public void Update(string iLvl)
     {
         ILvl = iLvl;
-        
+
         // TODO: send event
     }
 }

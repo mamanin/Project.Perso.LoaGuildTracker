@@ -110,7 +110,7 @@ public class GuildEndpoint : IEndpoint
                         command,
                         cancellationToken
                     );
-                    
+
                     return Results.Created();
                 })
             .InjectObjectId()

@@ -31,7 +31,7 @@ public abstract class TableStorageRepository<T>
     /// <returns></returns>
     protected async Task<T?> GetAsync(string partitionKey, string rowKey, CancellationToken cancellationToken = default!)
         => await _client.GetEntityAsync<T?>(partitionKey, rowKey, cancellationToken: cancellationToken);
-    
+
     /// <summary>
     ///     Get all entities with given partition key.
     /// </summary>
@@ -40,7 +40,7 @@ public abstract class TableStorageRepository<T>
     /// <returns></returns>
     protected async IAsyncEnumerable<T> GetByPartitionAsync(string partitionKey, [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
-        var query =  _client.QueryAsync<T>(x => x.PartitionKey == partitionKey, cancellationToken: cancellationToken);
+        var query = _client.QueryAsync<T>(x => x.PartitionKey == partitionKey, cancellationToken: cancellationToken);
 
         await foreach (var row in query)
         {

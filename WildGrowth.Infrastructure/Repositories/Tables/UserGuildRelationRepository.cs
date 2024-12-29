@@ -15,7 +15,7 @@ public class UserGuildRelationRepository : TableStorageRepository<UserGuildRelat
 {
     public UserGuildRelationRepository(ITableContext context, NotifyingTableServiceClient serviceClient, IOptions<TableStorageOptions> options)
         : base(context, serviceClient, options.Value.UserGuildTableName) { }
-    
+
     /// <inheritdoc />
     public Task<bool> HasRelationAsync(Guid partitionKey, Guid rowKey)
         => CheckIfExistsAsync(partitionKey.ToString(), rowKey.ToString());

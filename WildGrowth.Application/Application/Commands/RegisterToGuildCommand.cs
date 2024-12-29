@@ -44,7 +44,7 @@ public class RegisterToGuildCommandHandler : IRequestHandler<RegisterToGuildComm
     private readonly IUserGuildRelationRepository _userGuildRelationRepository;
 
     public RegisterToGuildCommandHandler(
-        IGuildRepository guildRepository, 
+        IGuildRepository guildRepository,
         IUserGuildRelationRepository userGuildRelationRepository)
     {
         _guildRepository = guildRepository;
@@ -55,7 +55,7 @@ public class RegisterToGuildCommandHandler : IRequestHandler<RegisterToGuildComm
     public async Task<GuildResponse> Handle(RegisterToGuildCommand request, CancellationToken cancellationToken = default)
     {
         var result = await _guildRepository.GetAsync(request.GuildId, cancellationToken);
-        
+
         if (result is null)
             throw new NotFoundException(nameof(Guild), request.GuildId);
 
@@ -63,7 +63,7 @@ public class RegisterToGuildCommandHandler : IRequestHandler<RegisterToGuildComm
             UserGuildRelation.Create(
                 request.ObjectId!.Value,
                 result.GuildId,
-                result.Name), 
+                result.Name),
             cancellationToken);
 
         return result;

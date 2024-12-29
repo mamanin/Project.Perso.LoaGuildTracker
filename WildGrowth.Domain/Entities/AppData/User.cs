@@ -29,7 +29,7 @@ public record User : DocumentEntity
     ///     EF Private constructor.
     /// </summary>
     private User() { }
-    
+
     /// <summary>
     ///     Create a new <see cref="User"/>.
     /// </summary>

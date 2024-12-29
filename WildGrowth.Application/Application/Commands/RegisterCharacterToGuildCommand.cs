@@ -17,7 +17,7 @@ public class RegisterCharacterToGuildCommand : InjectableObjectIdRequest, IReque
 {
     [FromQuery(Name = nameof(GuildId))]
     public required Guid GuildId { get; init; }
-    
+
     [FromBody]
     public required Guid CharacterId { get; init; }
 }
@@ -51,10 +51,10 @@ public class RegisterCharacterToGuildCommandHandler : IRequestHandler<RegisterCh
     private readonly IUserRepository _userRepository;
     private readonly IUserCharacterRelationRepository _userCharacterRelationRepository;
     private readonly IGuildCharacterRelationRepository _guildCharacterRelationRepository;
-    
+
     public RegisterCharacterToGuildCommandHandler(
-        IUserRepository userRepository, 
-        IUserCharacterRelationRepository userCharacterRelationRepository, 
+        IUserRepository userRepository,
+        IUserCharacterRelationRepository userCharacterRelationRepository,
         IGuildCharacterRelationRepository guildCharacterRelationRepository)
     {
         _userRepository = userRepository;
@@ -66,15 +66,15 @@ public class RegisterCharacterToGuildCommandHandler : IRequestHandler<RegisterCh
     public async Task Handle(RegisterCharacterToGuildCommand request, CancellationToken cancellationToken = default)
     {
         var user = await _userRepository.GetAsync(request.ObjectId!.Value, cancellationToken);
-        
+
         var relation = await _userCharacterRelationRepository.GetAsync(user.UserId, request.CharacterId, cancellationToken);
 
-        if (relation is null) 
+        if (relation is null)
             throw new ForbiddenException();
-        
+
         await _guildCharacterRelationRepository.CreateAsync(
             GuildCharacterRelation.Create(
-                request.GuildId, 
+                request.GuildId,
                 request.CharacterId,
                 relation.CharacterName,
                 user.UserId,

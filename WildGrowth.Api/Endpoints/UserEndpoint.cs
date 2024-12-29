@@ -15,7 +15,7 @@ public class UserEndpoint : IEndpoint
         var users = endpoints
             .MapGroup(RoutesPathConstants.Users)
             .RequireAuthorization();
-        
+
         users
             .MapGet(
                 string.Empty,
@@ -42,7 +42,7 @@ public class UserEndpoint : IEndpoint
             .WithName(nameof(GetObjectQuery))
             .WithSummary("Get user.")
             .WithDescription("Get the authenticated user.");
-        
+
         users
             .MapPost(
                 string.Empty,
@@ -57,7 +57,7 @@ public class UserEndpoint : IEndpoint
                             command,
                             cancellationToken
                         );
-                    
+
                     return Results.Ok(result);
                 })
             .InjectObjectId()

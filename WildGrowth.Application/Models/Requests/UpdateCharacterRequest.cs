@@ -10,7 +10,6 @@ public class UpdateCharacterRequest
     public required string ILvl { get; init; }
 }
 
-
 /// <summary>
 ///     Represents the validator for the <see cref="UpdateCharacterRequest"/>.
 /// </summary>

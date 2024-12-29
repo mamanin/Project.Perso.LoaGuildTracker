@@ -15,7 +15,7 @@ public interface ICharacterRepository
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
     Task<Character?> GetEntityByIdAsync(Guid characterId, CancellationToken cancellationToken);
-    
+
     /// <summary>
     ///     Get all <see cref="Character"/> where the <see cref="Character.CharacterId"/> is contains in the given list.
     /// </summary>
@@ -23,7 +23,7 @@ public interface ICharacterRepository
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
     Task<IEnumerable<CharacterResponse>> GetAllInAsync(IEnumerable<string> ids, CancellationToken cancellationToken);
-    
+
     /// <summary>
     ///     Add a <see cref="Character"/> entities.
     /// </summary>

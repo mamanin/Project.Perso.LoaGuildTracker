@@ -13,11 +13,12 @@ public interface IApplicationContext
     ///     <see cref="User"/> DbSet.
     /// </summary>
     public DbSet<User> Users { get; }
+
     /// <summary>
     ///     <see cref="Character"/> DbSet.
     /// </summary>
     public DbSet<Character> Characters { get; }
-    
+
     /// <summary>
     ///     <see cref="Guild"/> DbSet.
     /// </summary>

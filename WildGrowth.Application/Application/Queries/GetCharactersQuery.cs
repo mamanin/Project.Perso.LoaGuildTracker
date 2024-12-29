@@ -34,7 +34,7 @@ public class GetCharactersQueryHandler : IQueryHandler<GetCharactersQuery, IEnum
     private readonly ICharacterRepository _characterRepository;
 
     public GetCharactersQueryHandler(
-        IUserCharacterRelationRepository userCharacterRepository, 
+        IUserCharacterRelationRepository userCharacterRepository,
         ICharacterRepository characterRepository)
     {
         _userCharacterRepository = userCharacterRepository;

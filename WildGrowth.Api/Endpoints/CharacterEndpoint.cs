@@ -70,7 +70,7 @@ public class CharacterEndpoint : IEndpoint
             .WithName(nameof(CreateCharacterCommand))
             .WithSummary("Create character.")
             .WithDescription("Create a new character for the authenticated user.");
-        
+
         characters
             .MapPut(
                 "/{characterId:guid}",

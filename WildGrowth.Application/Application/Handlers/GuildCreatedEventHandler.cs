@@ -13,7 +13,7 @@ public class GuildCreatedEventHandler : INotificationHandler<GuildCreatedEvent>
 {
     private readonly IUserGuildRelationRepository _userGuildRelationRepository;
     private readonly IGuildSharedCodeRepository _guildSharedCodeRepository;
-    
+
     public GuildCreatedEventHandler(
         IUserGuildRelationRepository userGuildRelationRepository,
         IGuildSharedCodeRepository guildSharedCodeRepository)
@@ -31,13 +31,13 @@ public class GuildCreatedEventHandler : INotificationHandler<GuildCreatedEvent>
                 notification.GuildId,
                 notification.GuildName),
             cancellationToken);
-        
+
         var guildSharedCodeTask = _guildSharedCodeRepository.CreateAsync(
             GuildSharedCode.Create(
                 notification.GuildId,
                 notification.GuildName),
             cancellationToken);
-        
+
         await Task.WhenAll(userGuildRelationTask, guildSharedCodeTask);
     }
 }

@@ -20,7 +20,7 @@ public interface IUserCharacterRelationRepository : IRelationRepository
         Guid rowKey,
         CancellationToken cancellationToken = default);
 
-    
+
     /// <summary>
     ///     Get all <see cref="UserCharacterRelation"/> for a given user.
     /// </summary>
