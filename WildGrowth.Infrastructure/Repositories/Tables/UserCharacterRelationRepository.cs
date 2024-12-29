@@ -4,7 +4,7 @@ using WildGrowth.Application.Repositories.Tables;
 using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Infrastructure.Clients;
 using WildGrowth.Infrastructure.Options;
-using WildGrowth.Infrastructure.Repositories.Tables.Abstrations;
+using WildGrowth.Infrastructure.Repositories.Tables.Abstractions;
 
 namespace WildGrowth.Infrastructure.Repositories.Tables;
 
@@ -21,8 +21,8 @@ public class UserCharacterRelationRepository : TableStorageRepository<UserCharac
         => CheckIfExistsAsync(partitionKey.ToString(), rowKey.ToString());
 
     /// <inheritdoc />
-    public Task<UserCharacterRelation?> GetAsync(Guid partitionKey, Guid rowKey, CancellationToken cancellationToken = default)
-        => base.GetAsync(partitionKey.ToString(), rowKey.ToString(), cancellationToken);
+    public async Task<UserCharacterRelation?> GetAsync(Guid partitionKey, Guid rowKey, CancellationToken cancellationToken = default)
+        => await base.GetAsync(partitionKey.ToString(), rowKey.ToString(), cancellationToken);
 
     /// <inheritdoc />
     public async Task<UserCharacterRelation[]> GetByUserIdAsync(Guid userId, CancellationToken cancellationToken = default)

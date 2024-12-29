@@ -3,6 +3,7 @@ using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Exceptions;
+using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Repositories.AppData;
 using WildGrowth.Application.Repositories.Tables;
@@ -15,11 +16,11 @@ namespace WildGrowth.Application.Application.Commands;
 /// </summary>
 public class RegisterCharacterToGuildCommand : InjectableObjectIdRequest, IRequest
 {
-    [FromQuery(Name = nameof(GuildId))]
+    [FromRoute(Name = nameof(GuildId))]
     public required Guid GuildId { get; init; }
 
     [FromBody]
-    public required Guid CharacterId { get; init; }
+    public required RegisterCharacterToGuildRequest Body { get; init; }
 }
 
 /// <summary>
@@ -28,7 +29,8 @@ public class RegisterCharacterToGuildCommand : InjectableObjectIdRequest, IReque
 public class RegisterCharacterToGuildCommandValidator : AbstractValidator<RegisterCharacterToGuildCommand>
 {
     public RegisterCharacterToGuildCommandValidator(
-        InjectableUserIdRequestValidator injectableUserIdRequestValidator)
+        InjectableUserIdRequestValidator injectableUserIdRequestValidator,
+        RegisterCharacterToGuildRequestValidator registerCharacterToGuildRequestValidator)
     {
         RuleFor(x => x as InjectableObjectIdRequest)
             .SetValidator(injectableUserIdRequestValidator);
@@ -37,9 +39,8 @@ public class RegisterCharacterToGuildCommandValidator : AbstractValidator<Regist
             .NotNull()
             .NotEqual(Guid.Empty);
 
-        RuleFor(x => x.CharacterId)
-            .NotNull()
-            .NotEqual(Guid.Empty);
+        RuleFor(x => x.Body)
+            .SetValidator(registerCharacterToGuildRequestValidator);
     }
 }
 
@@ -67,7 +68,7 @@ public class RegisterCharacterToGuildCommandHandler : IRequestHandler<RegisterCh
     {
         var user = await _userRepository.GetAsync(request.ObjectId!.Value, cancellationToken);
 
-        var relation = await _userCharacterRelationRepository.GetAsync(user.UserId, request.CharacterId, cancellationToken);
+        var relation = await _userCharacterRelationRepository.GetAsync(user.UserId, request.Body.CharacterId, cancellationToken);
 
         if (relation is null)
             throw new ForbiddenException();
@@ -75,7 +76,7 @@ public class RegisterCharacterToGuildCommandHandler : IRequestHandler<RegisterCh
         await _guildCharacterRelationRepository.CreateAsync(
             GuildCharacterRelation.Create(
                 request.GuildId,
-                request.CharacterId,
+                request.Body.CharacterId,
                 relation.CharacterName,
                 user.UserId,
                 user.Pseudo,

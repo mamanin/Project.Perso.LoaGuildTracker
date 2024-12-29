@@ -22,7 +22,7 @@ public class GuildEndpoint : IEndpoint
 
         guilds
             .MapGet(
-                "{guildId:guid}",
+                "{GuildId:guid}",
                 async (
                     [AsParameters] GetGuildQuery query,
                     IQueryBus bus,
@@ -75,7 +75,7 @@ public class GuildEndpoint : IEndpoint
             .MapPost(
                 "/register",
                 async (
-                    RegisterToGuildCommand command,
+                    [AsParameters] RegisterToGuildCommand command,
                     ICommandBus bus,
                     CancellationToken cancellationToken = default
                 ) =>
@@ -99,7 +99,7 @@ public class GuildEndpoint : IEndpoint
 
         guilds
             .MapPost(
-                "{guildId:guid}/register",
+                "{GuildId:guid}/register",
                 async (
                     [AsParameters] RegisterCharacterToGuildCommand command,
                     ICommandBus bus,

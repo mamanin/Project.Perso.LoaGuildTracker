@@ -1,4 +1,5 @@
 ﻿using FluentValidation;
+using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Exceptions;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Repositories.AppData;
@@ -12,9 +13,7 @@ namespace WildGrowth.Application.Application.Queries;
 /// </summary>
 public class GetGuildQuery : IQuery<GuildResponse>
 {
-    /// <summary>
-    ///     The <see cref="Guild"/> id.
-    /// </summary>
+    [FromRoute(Name = nameof(GuildId))]
     public required Guid GuildId { get; init; }
 }
 

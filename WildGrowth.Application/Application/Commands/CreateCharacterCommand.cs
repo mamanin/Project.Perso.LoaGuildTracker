@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
@@ -13,7 +14,8 @@ namespace WildGrowth.Application.Application.Commands;
 /// </summary>
 public class CreateCharacterCommand : InjectableObjectIdRequest, IRequest<CharacterResponse>
 {
-    public required CreateCharacterRequest Character { get; set; }
+    [FromBody]
+    public required CreateCharacterRequest Body { get; init; }
 }
 
 /// <summary>
@@ -28,7 +30,7 @@ public class CreateCharacterCommandValidator : AbstractValidator<CreateCharacter
         RuleFor(x => x as InjectableObjectIdRequest)
             .SetValidator(injectableUserIdRequestValidator);
 
-        RuleFor(x => x.Character)
+        RuleFor(x => x.Body)
             .SetValidator(characterValidator);
     }
 }
@@ -50,8 +52,8 @@ public class CreateCharacterCommandHandler : IRequestHandler<CreateCharacterComm
         => _characterRepository.CreateAsync(
             Character.Create(
                 request.ObjectId!.Value,
-                request.Character.Name,
-                request.Character.ClassType,
-                request.Character.ILvl),
+                request.Body.Name,
+                request.Body.ClassType,
+                request.Body.ILvl),
             cancellationToken);
 }

@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Exceptions;
 using WildGrowth.Application.Mappers;
 using WildGrowth.Application.Models.Requests;
@@ -14,8 +15,11 @@ namespace WildGrowth.Application.Application.Commands;
 /// </summary>
 public class UpdateCharacterCommand : IRequest<CharacterResponse>
 {
-    public required Guid CharacterId { get; set; }
-    public required UpdateCharacterRequest Character { get; set; }
+    [FromRoute(Name = nameof(CharacterId))]
+    public required Guid CharacterId { get; init; }
+    
+    [FromBody]
+    public required UpdateCharacterRequest Character { get; init; }
 }
 
 /// <summary>

@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
@@ -13,7 +14,8 @@ namespace WildGrowth.Application.Application.Commands;
 /// </summary>
 public class CreateGuildCommand : InjectableObjectIdRequest, IRequest<GuildResponse>
 {
-    public required CreateGuildRequest Guild { get; set; }
+    [FromBody]
+    public required CreateGuildRequest Body { get; init; }
 }
 
 /// <summary>
@@ -28,7 +30,7 @@ public class CreateGuildCommandValidator : AbstractValidator<CreateGuildCommand>
         RuleFor(x => x as InjectableObjectIdRequest)
             .SetValidator(injectableUserIdRequestValidator);
 
-        RuleFor(x => x.Guild)
+        RuleFor(x => x.Body)
             .SetValidator(guildValidator);
     }
 }
@@ -50,6 +52,6 @@ public class CreateGuildCommandHandler : IRequestHandler<CreateGuildCommand, Gui
         => _guildRepository.CreateAsync(
             Guild.Create(
                 request.ObjectId!.Value,
-                request.Guild.Name),
+                request.Body.Name),
             cancellationToken);
 }

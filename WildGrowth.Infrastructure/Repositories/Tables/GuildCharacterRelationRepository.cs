@@ -4,7 +4,7 @@ using WildGrowth.Application.Repositories.Tables;
 using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Infrastructure.Clients;
 using WildGrowth.Infrastructure.Options;
-using WildGrowth.Infrastructure.Repositories.Tables.Abstrations;
+using WildGrowth.Infrastructure.Repositories.Tables.Abstractions;
 
 namespace WildGrowth.Infrastructure.Repositories.Tables;
 

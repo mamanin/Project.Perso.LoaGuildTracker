@@ -1,6 +1,8 @@
 ﻿using FluentValidation;
 using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Exceptions;
+using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Repositories.AppData;
@@ -15,7 +17,8 @@ namespace WildGrowth.Application.Application.Commands;
 /// </summary>
 public class RegisterToGuildCommand : InjectableObjectIdRequest, IRequest<GuildResponse>
 {
-    public required Guid GuildId { get; set; }
+    [FromBody]
+    public required RegisterToGuildRequest Body { get; init; }
 }
 
 /// <summary>
@@ -24,14 +27,14 @@ public class RegisterToGuildCommand : InjectableObjectIdRequest, IRequest<GuildR
 public class RegisterToGuildCommandValidator : AbstractValidator<RegisterToGuildCommand>
 {
     public RegisterToGuildCommandValidator(
-        InjectableUserIdRequestValidator injectableUserIdRequestValidator)
+        InjectableUserIdRequestValidator injectableUserIdRequestValidator,
+        RegisterToGuildRequestValidator registerToGuildRequestValidator)
     {
         RuleFor(x => x as InjectableObjectIdRequest)
             .SetValidator(injectableUserIdRequestValidator);
 
-        RuleFor(x => x.GuildId)
-            .NotNull()
-            .NotEqual(Guid.Empty);
+        RuleFor(x => x.Body)
+            .SetValidator(registerToGuildRequestValidator);
     }
 }
 
@@ -54,10 +57,10 @@ public class RegisterToGuildCommandHandler : IRequestHandler<RegisterToGuildComm
     /// <inheritdoc />
     public async Task<GuildResponse> Handle(RegisterToGuildCommand request, CancellationToken cancellationToken = default)
     {
-        var result = await _guildRepository.GetAsync(request.GuildId, cancellationToken);
+        var result = await _guildRepository.GetAsync(request.Body.GuildId, cancellationToken);
 
         if (result is null)
-            throw new NotFoundException(nameof(Guild), request.GuildId);
+            throw new NotFoundException(nameof(Guild), request.Body.GuildId);
 
         await _userGuildRelationRepository.CreateAsync(
             UserGuildRelation.Create(
