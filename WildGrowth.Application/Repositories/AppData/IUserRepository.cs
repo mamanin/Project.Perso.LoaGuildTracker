@@ -14,7 +14,7 @@ public interface IUserRepository
     /// <param name="userId"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<UserResponse> GetAsync(Guid userId, CancellationToken cancellationToken);
+    Task<UserResponse?> GetAsync(Guid userId, CancellationToken cancellationToken);
 
     /// <summary>
     ///     Create a new <see cref="User"/> entity.

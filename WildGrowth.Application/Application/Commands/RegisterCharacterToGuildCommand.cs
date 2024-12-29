@@ -49,16 +49,13 @@ public class RegisterCharacterToGuildCommandValidator : AbstractValidator<Regist
 /// </summary>
 public class RegisterCharacterToGuildCommandHandler : IRequestHandler<RegisterCharacterToGuildCommand>
 {
-    private readonly IUserRepository _userRepository;
     private readonly IUserCharacterRelationRepository _userCharacterRelationRepository;
     private readonly IGuildCharacterRelationRepository _guildCharacterRelationRepository;
 
     public RegisterCharacterToGuildCommandHandler(
-        IUserRepository userRepository,
         IUserCharacterRelationRepository userCharacterRelationRepository,
         IGuildCharacterRelationRepository guildCharacterRelationRepository)
     {
-        _userRepository = userRepository;
         _userCharacterRelationRepository = userCharacterRelationRepository;
         _guildCharacterRelationRepository = guildCharacterRelationRepository;
     }
@@ -66,9 +63,7 @@ public class RegisterCharacterToGuildCommandHandler : IRequestHandler<RegisterCh
     /// <inheritdoc />
     public async Task Handle(RegisterCharacterToGuildCommand request, CancellationToken cancellationToken = default)
     {
-        var user = await _userRepository.GetAsync(request.ObjectId!.Value, cancellationToken);
-
-        var relation = await _userCharacterRelationRepository.GetAsync(user.UserId, request.Body.CharacterId, cancellationToken);
+        var relation = await _userCharacterRelationRepository.GetAsync(request.ObjectId!.Value, request.Body.CharacterId, cancellationToken);
 
         if (relation is null)
             throw new ForbiddenException();
@@ -78,8 +73,7 @@ public class RegisterCharacterToGuildCommandHandler : IRequestHandler<RegisterCh
                 request.GuildId,
                 request.Body.CharacterId,
                 relation.CharacterName,
-                user.UserId,
-                user.Pseudo,
+                request.ObjectId.Value,
                 0),
             cancellationToken);
     }

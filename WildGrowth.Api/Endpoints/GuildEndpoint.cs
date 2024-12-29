@@ -22,6 +22,33 @@ public class GuildEndpoint : IEndpoint
 
         guilds
             .MapGet(
+                string.Empty,
+                async (
+                    [AsParameters] GetGuildsQuery query,
+                    IQueryBus bus,
+                    CancellationToken cancellationToken = default
+                ) =>
+                {
+                    var result =
+                        await bus.SendQueryAsync<GetGuildsQuery, Dictionary<Guid, string>>(
+                            query,
+                            cancellationToken
+                        );
+
+                    return Results.Ok(result);
+                })
+            .InjectObjectId()
+            .Validate<GetGuildsQuery>()
+            .Produces(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .WithName(nameof(GetGuildsQuery))
+            .WithSummary("Get all guilds.")
+            .WithDescription("Get all the guilds of the authenticated user.");
+        
+        guilds
+            .MapGet(
                 "{GuildId:guid}",
                 async (
                     [AsParameters] GetGuildQuery query,
@@ -45,6 +72,31 @@ public class GuildEndpoint : IEndpoint
             .WithName(nameof(GetGuildQuery))
             .WithSummary("Get guild.")
             .WithDescription("Get a guild with the given identifier.");
+
+        guilds
+            .MapGet(
+                "{GuildId:guid}/trackers",
+                async (
+                    [AsParameters] GetTrackersByGuildQuery query,
+                    IQueryBus bus,
+                    CancellationToken cancellationToken = default
+                ) =>
+                {
+                    var result =
+                        await bus.SendQueryAsync<GetTrackersByGuildQuery, IEnumerable<UserTrackerResponse>>(
+                            query,
+                            cancellationToken
+                        );
+
+                    return Results.Ok(result);
+                })
+            .Validate<GetTrackersByGuildQuery>()
+            .Produces(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .WithName(nameof(GetTrackersByGuildQuery))
+            .WithSummary("Get trackers.")
+            .WithDescription("Get characters tracker with the given guild identifier.");
 
         guilds
             .MapPost(
@@ -80,6 +132,8 @@ public class GuildEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
+                    // TODO: register by shared code
+                    
                     var result = await bus.SendCommandAsync(
                         command,
                         cancellationToken

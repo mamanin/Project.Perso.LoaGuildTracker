@@ -17,6 +17,11 @@ public class GuildCreatedEvent : DomainEvent
     ///     Identifier of the guild.
     /// </summary>
     public required Guid GuildId { get; init; }
+    
+    /// <summary>
+    ///     Pseudo of the user.
+    /// </summary>
+    public required string Pseudo { get; init; }
 
     /// <summary>
     ///     Name of the guild.

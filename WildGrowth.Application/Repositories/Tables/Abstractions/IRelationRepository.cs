@@ -10,6 +10,7 @@ public interface IRelationRepository
     /// </summary>
     /// <param name="partitionKey"></param>
     /// <param name="rowKey"></param>
+    /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    public Task<bool> HasRelationAsync(Guid partitionKey, Guid rowKey);
+    public Task<bool> HasRelationAsync(Guid partitionKey, Guid rowKey, CancellationToken cancellationToken = default);
 }

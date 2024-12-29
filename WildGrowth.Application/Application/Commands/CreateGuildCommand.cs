@@ -1,6 +1,7 @@
 ﻿using FluentValidation;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using WildGrowth.Application.Exceptions;
 using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
@@ -40,18 +41,28 @@ public class CreateGuildCommandValidator : AbstractValidator<CreateGuildCommand>
 /// </summary>
 public class CreateGuildCommandHandler : IRequestHandler<CreateGuildCommand, GuildResponse>
 {
+    private readonly IUserRepository _userRepository;
     private readonly IGuildRepository _guildRepository;
 
-    public CreateGuildCommandHandler(IGuildRepository guildRepository)
+    public CreateGuildCommandHandler(IUserRepository userRepository, IGuildRepository guildRepository)
     {
+        _userRepository = userRepository;
         _guildRepository = guildRepository;
     }
 
     /// <inheritdoc />
-    public Task<GuildResponse> Handle(CreateGuildCommand request, CancellationToken cancellationToken = default)
-        => _guildRepository.CreateAsync(
+    public async Task<GuildResponse> Handle(CreateGuildCommand request, CancellationToken cancellationToken = default)
+    {
+        var user = await _userRepository.GetAsync(request.ObjectId!.Value, cancellationToken);
+
+        if (user is null)
+            throw new NotFoundException(nameof(User), request.ObjectId.Value);
+        
+        return await _guildRepository.CreateAsync(
             Guild.Create(
-                request.ObjectId!.Value,
+                user.UserId,
+                user.Pseudo,
                 request.Body.Name),
             cancellationToken);
+    }
 }

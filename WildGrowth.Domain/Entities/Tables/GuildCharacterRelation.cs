@@ -50,12 +50,7 @@ public record GuildCharacterRelation : DomainEntity, ITableEntity
     public required Guid UserId { get; init; }
 
     /// <summary>
-    ///     Pseudo of the user.
-    /// </summary>
-    public required string Pseudo { get; init; }
-
-    /// <summary>
-    ///     Order of the user in the guild tracker display.
+    ///     Order of the character in the guild tracker display.
     /// </summary>
     public required int Order { get; init; }
 
@@ -66,7 +61,6 @@ public record GuildCharacterRelation : DomainEntity, ITableEntity
     /// <param name="characterId"></param>
     /// <param name="characterName"></param>
     /// <param name="userId"></param>
-    /// <param name="userPseudo"></param>
     /// <param name="order"></param>
     /// <returns></returns>
     public static GuildCharacterRelation Create(
@@ -74,7 +68,6 @@ public record GuildCharacterRelation : DomainEntity, ITableEntity
         Guid characterId,
         string characterName,
         Guid userId,
-        string userPseudo,
         int order)
         => new()
         {
@@ -82,7 +75,6 @@ public record GuildCharacterRelation : DomainEntity, ITableEntity
             CharacterId = characterId,
             CharacterName = characterName,
             UserId = userId,
-            Pseudo = userPseudo,
             Order = order
         };
 }

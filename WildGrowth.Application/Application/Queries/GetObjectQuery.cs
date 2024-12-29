@@ -1,8 +1,10 @@
 ﻿using FluentValidation;
+using WildGrowth.Application.Exceptions;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Repositories.AppData;
 using WildGrowth.Application.Services;
+using WildGrowth.Domain.Entities.AppData;
 
 namespace WildGrowth.Application.Application.Queries;
 
@@ -36,6 +38,10 @@ public class GetUserQueryHandler : IQueryHandler<GetObjectQuery, UserResponse>
     }
 
     /// <inheritdoc />
-    public Task<UserResponse> HandleAsync(GetObjectQuery query, CancellationToken cancellationToken = default)
-        => _userRepository.GetAsync(query.ObjectId!.Value, cancellationToken);
+    public async Task<UserResponse> HandleAsync(GetObjectQuery query, CancellationToken cancellationToken = default)
+    {
+        var user = await _userRepository.GetAsync(query.ObjectId!.Value, cancellationToken);
+        
+        return user ?? throw new NotFoundException(nameof(User), query.ObjectId.Value);
+    }
 }

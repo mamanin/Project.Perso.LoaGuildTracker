@@ -40,9 +40,10 @@ public record Guild : DocumentEntity
     ///     Create a new <see cref="Guild"/>.
     /// </summary>
     /// <param name="userId"></param>
+    /// <param name="pseudo"></param>
     /// <param name="name"></param>
     /// <returns></returns>
-    public static Guild Create(Guid userId, string name)
+    public static Guild Create(Guid userId, string pseudo, string name)
     {
         var guild = new Guild
         {
@@ -55,6 +56,7 @@ public record Guild : DocumentEntity
         {
             UserId = guild.Owner,
             GuildId = guild.GuildId,
+            Pseudo = pseudo,
             GuildName = guild.Name
         });
 

@@ -43,13 +43,16 @@ public class RegisterToGuildCommandValidator : AbstractValidator<RegisterToGuild
 /// </summary>
 public class RegisterToGuildCommandHandler : IRequestHandler<RegisterToGuildCommand, GuildResponse>
 {
+    private readonly IUserRepository _userRepository;
     private readonly IGuildRepository _guildRepository;
     private readonly IUserGuildRelationRepository _userGuildRelationRepository;
 
     public RegisterToGuildCommandHandler(
+        IUserRepository userRepository,
         IGuildRepository guildRepository,
         IUserGuildRelationRepository userGuildRelationRepository)
     {
+        _userRepository = userRepository;
         _guildRepository = guildRepository;
         _userGuildRelationRepository = userGuildRelationRepository;
     }
@@ -57,18 +60,25 @@ public class RegisterToGuildCommandHandler : IRequestHandler<RegisterToGuildComm
     /// <inheritdoc />
     public async Task<GuildResponse> Handle(RegisterToGuildCommand request, CancellationToken cancellationToken = default)
     {
-        var result = await _guildRepository.GetAsync(request.Body.GuildId, cancellationToken);
+        var user = await _userRepository.GetAsync(request.ObjectId!.Value, cancellationToken);
 
-        if (result is null)
+        if (user is null)
+            throw new NotFoundException(nameof(User), request.ObjectId.Value);
+        
+        var guild = await _guildRepository.GetAsync(request.Body.GuildId, cancellationToken);
+
+        if (guild is null)
             throw new NotFoundException(nameof(Guild), request.Body.GuildId);
 
         await _userGuildRelationRepository.CreateAsync(
             UserGuildRelation.Create(
-                request.ObjectId!.Value,
-                result.GuildId,
-                result.Name),
+                user.UserId,
+                guild.GuildId,
+                user.Pseudo,
+                guild.Name,
+                0),
             cancellationToken);
 
-        return result;
+        return guild;
     }
 }

@@ -22,7 +22,7 @@ public class CharacterRepository : ICharacterRepository
     }
 
     /// <inheritdoc />
-    public async Task<Character?> GetEntityByIdAsync(Guid characterId, CancellationToken cancellationToken = default)
+    public async Task<Character?> GetEntityAsync(Guid characterId, CancellationToken cancellationToken = default)
         => await _characters.FindAsync([$"{DocumentType.CharacterDocument}|{characterId}"], cancellationToken: cancellationToken);
 
     /// <inheritdoc />

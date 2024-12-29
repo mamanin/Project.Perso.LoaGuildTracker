@@ -13,5 +13,4 @@ public class CharacterResponse
     public required string Name { get; init; }
     public required string ClassType { get; init; }
     public required string ILvl { get; init; }
-    public required List<TrackerItem> Tracker { get; init; } = default!;
 }

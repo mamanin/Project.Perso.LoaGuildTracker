@@ -6,6 +6,7 @@ using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Repositories.AppData;
 using WildGrowth.Domain.Entities.Abstractions.Types;
 using WildGrowth.Domain.Entities.AppData;
+using WildGrowth.Infrastructure.Extensions;
 
 namespace WildGrowth.Infrastructure.Repositories.AppData;
 
@@ -20,15 +21,13 @@ public class UserRepository : IUserRepository
     {
         _users = context.Users;
     }
-
+    
     /// <inheritdoc />
-    public async Task<UserResponse> GetAsync(Guid userId, CancellationToken cancellationToken)
-    {
-        var user = await _users
-            .FindAsync([$"{DocumentType.UserDocument}|{userId}"], cancellationToken: cancellationToken);
-
-        return user?.MapTo<UserResponse>() ?? throw new NotFoundException(nameof(User), userId);
-    }
+    public Task<UserResponse?> GetAsync(Guid userId, CancellationToken cancellationToken)
+        => _users
+            .Where(x => x.Id == $"{DocumentType.UserDocument}|{userId}")
+            .ProjectTo<UserResponse>()
+            .SingleOrDefaultAsync(cancellationToken);
 
     /// <inheritdoc />
     public async Task<UserResponse> CreateAsync(User user, CancellationToken cancellationToken)

@@ -26,7 +26,7 @@ public class GuildRepository : IGuildRepository
         => _guilds
             .Where(x => x.Id == $"{DocumentType.GuildDocument}|{guildId}")
             .ProjectTo<GuildResponse>()
-            .FirstOrDefaultAsync(cancellationToken);
+            .SingleOrDefaultAsync(cancellationToken);
 
     /// <inheritdoc />
     public async Task<GuildResponse> CreateAsync(Guild guild, CancellationToken cancellationToken)

@@ -38,6 +38,11 @@ public record UserGuildRelation : DomainEntity, ITableEntity
         get => Guid.Parse(RowKey);
         init => RowKey = value.ToString();
     }
+    
+    /// <summary>
+    ///     Pseudo of the user.
+    /// </summary>
+    public required string Pseudo { get; init; }
 
     /// <summary>
     ///     Name of the guild.
@@ -45,17 +50,26 @@ public record UserGuildRelation : DomainEntity, ITableEntity
     public required string GuildName { get; init; }
 
     /// <summary>
+    ///     Order of the user in the guild tracker display.
+    /// </summary>
+    public required int Order { get; init; }
+
+    /// <summary>
     ///     Create a new <see cref="GuildSharedCode"/>.
     /// </summary>
     /// <param name="userId"></param>
     /// <param name="guildId"></param>
+    /// <param name="pseudo"></param>
     /// <param name="guildName"></param>
+    /// <param name="order"></param>
     /// <returns></returns>
-    public static UserGuildRelation Create(Guid userId, Guid guildId, string guildName)
+    public static UserGuildRelation Create(Guid userId, Guid guildId, string pseudo, string guildName, int order)
         => new()
         {
             UserId = userId,
             GuildId = guildId,
-            GuildName = guildName
+            Pseudo = pseudo,
+            GuildName = guildName,
+            Order = order
         };
 }
