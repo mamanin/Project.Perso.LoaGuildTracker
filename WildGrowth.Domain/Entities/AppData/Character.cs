@@ -12,7 +12,7 @@ namespace WildGrowth.Domain.Entities.AppData;
 public record Character : DocumentEntity
 {
     /// <inheritdoc />
-    public override DocumentType DocumentType => DocumentType.CharacterDocument;
+    public override DocumentType DocumentType { get; protected init; } = DocumentType.CharacterDocument;
 
     /// <summary>
     ///     Identifier of the character.

@@ -9,7 +9,7 @@ namespace WildGrowth.Domain.Entities.AppData;
 public record User : DocumentEntity
 {
     /// <inheritdoc />
-    public override DocumentType DocumentType => DocumentType.UserDocument;
+    public override DocumentType DocumentType { get; protected init; } = DocumentType.UserDocument;
 
     /// <summary>
     ///     Identifier of the user.
