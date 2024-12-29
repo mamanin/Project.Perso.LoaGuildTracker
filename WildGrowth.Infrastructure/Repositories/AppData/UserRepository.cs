@@ -1,6 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using WildGrowth.Application.Contexts;
-using WildGrowth.Application.Exceptions;
 using WildGrowth.Application.Mappers;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Repositories.AppData;
@@ -21,7 +20,7 @@ public class UserRepository : IUserRepository
     {
         _users = context.Users;
     }
-    
+
     /// <inheritdoc />
     public Task<UserResponse?> GetAsync(Guid userId, CancellationToken cancellationToken)
         => _users

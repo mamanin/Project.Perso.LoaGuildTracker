@@ -68,7 +68,7 @@ public abstract class TableStorageRepository<T> where T : class, ITableEntity
     /// <param name="partitionKey"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    protected async IAsyncEnumerable<T> GetByPartitionAsync(string partitionKey, [EnumeratorCancellation] CancellationToken cancellationToken = default)
+    protected async IAsyncEnumerable<T> GetByPartitionKeyAsync(string partitionKey, [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
         var query = _client.QueryAsync<T>(x => x.PartitionKey == partitionKey, cancellationToken: cancellationToken);
 
@@ -79,15 +79,42 @@ public abstract class TableStorageRepository<T> where T : class, ITableEntity
     }
 
     /// <summary>
-    ///     Gets an entity by a property.
+    ///     Get all entities with given row key.
+    /// </summary>
+    /// <param name="rowKey"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    protected async IAsyncEnumerable<T> GetByRowKeyAsync(string rowKey, [EnumeratorCancellation] CancellationToken cancellationToken = default)
+    {
+        var query = _client.QueryAsync<T>(x => x.RowKey == rowKey, cancellationToken: cancellationToken);
+
+        await foreach (var row in query)
+        {
+            yield return row;
+        }
+    }
+
+    /// <summary>
+    ///     Gets an entity with filter.
     /// </summary>
     /// <param name="filter"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    protected async Task<T?> GetByPropertyAsync(string filter, CancellationToken cancellationToken = default!)
+    protected async Task<T?> GetOneWithFilterAsync(string filter, CancellationToken cancellationToken = default!)
         => await _client
             .QueryAsync<T>(filter, cancellationToken: cancellationToken)
             .SingleOrDefaultAsync(cancellationToken: cancellationToken);
+
+    /// <summary>
+    ///     Gets entities with filter.
+    /// </summary>
+    /// <param name="filter"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    protected async Task<IEnumerable<T>> GetWithFilterAsync(string filter, CancellationToken cancellationToken = default!)
+        => await _client
+            .QueryAsync<T>(filter, cancellationToken: cancellationToken)
+            .ToArrayAsync(cancellationToken: cancellationToken);
 
     /// <summary>
     ///     Creates a new entity.

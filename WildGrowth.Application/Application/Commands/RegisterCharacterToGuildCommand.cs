@@ -1,11 +1,9 @@
 ﻿using FluentValidation;
 using MediatR;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Exceptions;
 using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Requests.Abstractions;
-using WildGrowth.Application.Repositories.AppData;
 using WildGrowth.Application.Repositories.Tables;
 using WildGrowth.Domain.Entities.Tables;
 
@@ -73,8 +71,7 @@ public class RegisterCharacterToGuildCommandHandler : IRequestHandler<RegisterCh
                 request.GuildId,
                 request.Body.CharacterId,
                 relation.CharacterName,
-                request.ObjectId.Value,
-                0),
+                request.ObjectId.Value),
             cancellationToken);
     }
 }

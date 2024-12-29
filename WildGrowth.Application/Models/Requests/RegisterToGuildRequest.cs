@@ -1,5 +1,4 @@
 ﻿using FluentValidation;
-using WildGrowth.Application.Models.Requests.Abstractions;
 
 namespace WildGrowth.Application.Models.Requests;
 

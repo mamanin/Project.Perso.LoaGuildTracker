@@ -57,7 +57,7 @@ public class CreateGuildCommandHandler : IRequestHandler<CreateGuildCommand, Gui
 
         if (user is null)
             throw new NotFoundException(nameof(User), request.ObjectId.Value);
-        
+
         return await _guildRepository.CreateAsync(
             Guild.Create(
                 user.UserId,

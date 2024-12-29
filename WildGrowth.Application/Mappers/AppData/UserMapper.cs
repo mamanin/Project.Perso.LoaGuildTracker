@@ -12,5 +12,5 @@ public partial class UserMapper
     /// </summary>
     /// <param name="request"></param>
     /// <returns></returns>
-    public static partial UserResponse MapFromUser(User request);
+    public static partial UserResponse MapToUserResponse(User request);
 }

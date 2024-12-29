@@ -26,11 +26,11 @@ public class CharacterRepository : ICharacterRepository
         => await _characters.FindAsync([$"{DocumentType.CharacterDocument}|{characterId}"], cancellationToken: cancellationToken);
 
     /// <inheritdoc />
-    public async Task<IEnumerable<CharacterResponse>> GetAllInAsync(IEnumerable<string> ids, CancellationToken cancellationToken = default)
+    public async Task<IEnumerable<T>> GetCharactersInAsync<T>(IEnumerable<string> ids, CancellationToken cancellationToken = default)
         => await _characters
             .AsNoTracking()
             .Where(x => ids.Contains(x.Id))
-            .ProjectTo<CharacterResponse>()
+            .ProjectTo<T>()
             .ToListAsync(cancellationToken);
 
     /// <inheritdoc />

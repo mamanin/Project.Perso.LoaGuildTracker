@@ -41,7 +41,7 @@ public class GetUserQueryHandler : IQueryHandler<GetObjectQuery, UserResponse>
     public async Task<UserResponse> HandleAsync(GetObjectQuery query, CancellationToken cancellationToken = default)
     {
         var user = await _userRepository.GetAsync(query.ObjectId!.Value, cancellationToken);
-        
+
         return user ?? throw new NotFoundException(nameof(User), query.ObjectId.Value);
     }
 }

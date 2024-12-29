@@ -14,7 +14,7 @@ public interface IGuildSharedCodeRepository
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
     Task<GuildSharedCode?> GetByCodeAsync(Guid sharedCode, CancellationToken cancellationToken = default);
-    
+
     /// <summary>
     ///     Creates a new <see cref="GuildSharedCode"/>.
     /// </summary>

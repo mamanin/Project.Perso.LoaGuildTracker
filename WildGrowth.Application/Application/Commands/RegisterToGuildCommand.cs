@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Exceptions;
 using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Requests.Abstractions;
-using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Repositories.AppData;
 using WildGrowth.Application.Repositories.Tables;
 using WildGrowth.Domain.Entities.AppData;
@@ -64,7 +63,7 @@ public class RegisterToGuildCommandHandler : IRequestHandler<RegisterToGuildComm
 
         if (guild is null)
             throw new NotFoundException($"Unable to find a {nameof(Guild)} with the code {request.Body.Code}");
-        
+
         var user = await _userRepository.GetAsync(request.ObjectId!.Value, cancellationToken);
 
         if (user is null)

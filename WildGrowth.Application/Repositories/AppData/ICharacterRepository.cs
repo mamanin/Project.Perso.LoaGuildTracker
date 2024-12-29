@@ -22,7 +22,7 @@ public interface ICharacterRepository
     /// <param name="ids"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<IEnumerable<CharacterResponse>> GetAllInAsync(IEnumerable<string> ids, CancellationToken cancellationToken);
+    Task<IEnumerable<T>> GetCharactersInAsync<T>(IEnumerable<string> ids, CancellationToken cancellationToken = default);
 
     /// <summary>
     ///     Add a <see cref="Character"/> entities.

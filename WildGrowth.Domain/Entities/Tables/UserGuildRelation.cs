@@ -38,7 +38,7 @@ public record UserGuildRelation : DomainEntity, ITableEntity
         get => Guid.Parse(RowKey);
         init => RowKey = value.ToString();
     }
-    
+
     /// <summary>
     ///     Pseudo of the user.
     /// </summary>
@@ -55,6 +55,11 @@ public record UserGuildRelation : DomainEntity, ITableEntity
     public required int Order { get; init; }
 
     /// <summary>
+    ///     Is the user an administrator of the guild.
+    /// </summary>
+    public required bool IsAdministrator { get; init; }
+
+    /// <summary>
     ///     Create a new <see cref="GuildSharedCode"/>.
     /// </summary>
     /// <param name="userId"></param>
@@ -62,14 +67,16 @@ public record UserGuildRelation : DomainEntity, ITableEntity
     /// <param name="pseudo"></param>
     /// <param name="guildName"></param>
     /// <param name="order"></param>
+    /// <param name="isAdmin"></param>
     /// <returns></returns>
-    public static UserGuildRelation Create(Guid userId, Guid guildId, string pseudo, string guildName, int order)
+    public static UserGuildRelation Create(Guid userId, Guid guildId, string pseudo, string guildName, int order, bool isAdmin = false)
         => new()
         {
             UserId = userId,
             GuildId = guildId,
             Pseudo = pseudo,
             GuildName = guildName,
-            Order = order
+            Order = order,
+            IsAdministrator = isAdmin
         };
 }

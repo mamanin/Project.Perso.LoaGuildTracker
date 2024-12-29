@@ -50,31 +50,23 @@ public record GuildCharacterRelation : DomainEntity, ITableEntity
     public required Guid UserId { get; init; }
 
     /// <summary>
-    ///     Order of the character in the guild tracker display.
-    /// </summary>
-    public required int Order { get; init; }
-
-    /// <summary>
     ///     Create a new <see cref="GuildCharacterRelation"/>.
     /// </summary>
     /// <param name="guildId"></param>
     /// <param name="characterId"></param>
     /// <param name="characterName"></param>
     /// <param name="userId"></param>
-    /// <param name="order"></param>
     /// <returns></returns>
     public static GuildCharacterRelation Create(
         Guid guildId,
         Guid characterId,
         string characterName,
-        Guid userId,
-        int order)
+        Guid userId)
         => new()
         {
             GuildId = guildId,
             CharacterId = characterId,
             CharacterName = characterName,
-            UserId = userId,
-            Order = order
+            UserId = userId
         };
 }

@@ -9,6 +9,14 @@ namespace WildGrowth.Application.Repositories.Tables;
 public interface IGuildCharacterRelationRepository : IRelationRepository
 {
     /// <summary>
+    ///     Get all <see cref="GuildCharacterRelation"/> for a given guild.
+    /// </summary>
+    /// <param name="guildId"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    Task<GuildCharacterRelation[]> GetPartitionAsync(Guid guildId, CancellationToken cancellationToken = default);
+
+    /// <summary>
     ///     Create a new <see cref="GuildCharacterRelation"/>.
     /// </summary>
     /// <param name="guildCharacter"></param>

@@ -15,5 +15,5 @@ public partial class ClassMapper
     /// </summary>
     /// <param name="class"></param>
     /// <returns></returns>
-    public static partial ClassResponse MapFromClass(Class @class);
+    public static partial ClassResponse MapToClassResponse(Class @class);
 }

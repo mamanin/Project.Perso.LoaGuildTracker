@@ -15,5 +15,5 @@ public partial class GuildMapper
     /// </summary>
     /// <param name="request"></param>
     /// <returns></returns>
-    public static partial GuildResponse MapFromGuild(Guild request);
+    public static partial GuildResponse MapToGuildResponse(Guild request);
 }

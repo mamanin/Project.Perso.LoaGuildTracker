@@ -1,0 +1,15 @@
+meta {
+  name: Get tracker
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{app-baseUrl}}/guilds/{{guildId}}/trackers
+  body: none
+  auth: inherit
+}
+
+vars:pre-request {
+  guildId: 
+}

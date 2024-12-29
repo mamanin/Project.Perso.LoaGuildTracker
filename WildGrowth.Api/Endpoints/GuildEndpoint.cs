@@ -46,7 +46,7 @@ public class GuildEndpoint : IEndpoint
             .WithName(nameof(GetGuildsQuery))
             .WithSummary("Get all guilds.")
             .WithDescription("Get all the guilds of the authenticated user.");
-        
+
         guilds
             .MapGet(
                 "{GuildId:guid}",

@@ -31,7 +31,8 @@ public class GuildCreatedEventHandler : INotificationHandler<GuildCreatedEvent>
                 notification.GuildId,
                 notification.Pseudo,
                 notification.GuildName,
-                0),
+                0,
+                true),
             cancellationToken);
 
         var guildSharedCodeTask = _guildSharedCodeRepository.CreateAsync(
