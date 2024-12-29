@@ -15,7 +15,7 @@ namespace WildGrowth.Application.Application.Commands;
 /// <summary>
 ///     Command to register to a guild.
 /// </summary>
-public class RegisterToGuildCommand : InjectableObjectIdRequest, IRequest<GuildResponse>
+public class RegisterToGuildCommand : InjectableObjectIdRequest, IRequest<KeyValuePair<Guid, string>>
 {
     [FromBody]
     public required RegisterToGuildRequest Body { get; init; }
@@ -41,44 +41,45 @@ public class RegisterToGuildCommandValidator : AbstractValidator<RegisterToGuild
 /// <summary>
 ///     Handler for the <see cref="RegisterToGuildCommand" />.
 /// </summary>
-public class RegisterToGuildCommandHandler : IRequestHandler<RegisterToGuildCommand, GuildResponse>
+public class RegisterToGuildCommandHandler : IRequestHandler<RegisterToGuildCommand, KeyValuePair<Guid, string>>
 {
+    private readonly IGuildSharedCodeRepository _guildSharedCodeRepository;
     private readonly IUserRepository _userRepository;
-    private readonly IGuildRepository _guildRepository;
     private readonly IUserGuildRelationRepository _userGuildRelationRepository;
 
     public RegisterToGuildCommandHandler(
+        IGuildSharedCodeRepository guildSharedCodeRepository,
         IUserRepository userRepository,
-        IGuildRepository guildRepository,
         IUserGuildRelationRepository userGuildRelationRepository)
     {
+        _guildSharedCodeRepository = guildSharedCodeRepository;
         _userRepository = userRepository;
-        _guildRepository = guildRepository;
         _userGuildRelationRepository = userGuildRelationRepository;
     }
 
     /// <inheritdoc />
-    public async Task<GuildResponse> Handle(RegisterToGuildCommand request, CancellationToken cancellationToken = default)
+    public async Task<KeyValuePair<Guid, string>> Handle(RegisterToGuildCommand request, CancellationToken cancellationToken = default)
     {
+        var guild = await _guildSharedCodeRepository.GetByCodeAsync(request.Body.Code, cancellationToken);
+
+        if (guild is null)
+            throw new NotFoundException($"Unable to find a {nameof(Guild)} with the code {request.Body.Code}");
+        
         var user = await _userRepository.GetAsync(request.ObjectId!.Value, cancellationToken);
 
         if (user is null)
             throw new NotFoundException(nameof(User), request.ObjectId.Value);
-        
-        var guild = await _guildRepository.GetAsync(request.Body.GuildId, cancellationToken);
-
-        if (guild is null)
-            throw new NotFoundException(nameof(Guild), request.Body.GuildId);
 
         await _userGuildRelationRepository.CreateAsync(
             UserGuildRelation.Create(
                 user.UserId,
                 guild.GuildId,
                 user.Pseudo,
-                guild.Name,
+                guild.GuildName,
                 0),
             cancellationToken);
 
-        return guild;
+        return KeyValuePair
+            .Create(guild.GuildId, guild.GuildName);
     }
 }

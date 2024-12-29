@@ -19,9 +19,6 @@ public class CharacterIdRequestValidator : AbstractValidator<CharacterIdRequest>
     {
         RuleFor(x => x.CharacterId)
             .NotNull()
-            .NotEmpty()
-            .WithMessage("1")
-            .NotEqual(Guid.Empty)
-            .WithMessage("2");
+            .NotEmpty();
     }
 }

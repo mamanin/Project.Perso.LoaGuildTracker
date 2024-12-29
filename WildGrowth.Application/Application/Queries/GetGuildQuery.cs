@@ -26,7 +26,7 @@ public class GetGuildQueryValidator : AbstractValidator<GetGuildQuery>
     {
         RuleFor(x => x.GuildId)
             .NotNull()
-            .NotEqual(Guid.Empty);
+            .NotEmpty();
     }
 }
 

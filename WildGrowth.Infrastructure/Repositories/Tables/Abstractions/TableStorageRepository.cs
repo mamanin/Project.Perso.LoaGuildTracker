@@ -79,6 +79,17 @@ public abstract class TableStorageRepository<T> where T : class, ITableEntity
     }
 
     /// <summary>
+    ///     Gets an entity by a property.
+    /// </summary>
+    /// <param name="filter"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    protected async Task<T?> GetByPropertyAsync(string filter, CancellationToken cancellationToken = default!)
+        => await _client
+            .QueryAsync<T>(filter, cancellationToken: cancellationToken)
+            .SingleOrDefaultAsync(cancellationToken: cancellationToken);
+
+    /// <summary>
     ///     Creates a new entity.
     /// </summary>
     /// <param name="entity"></param>

@@ -132,8 +132,6 @@ public class GuildEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    // TODO: register by shared code
-                    
                     var result = await bus.SendCommandAsync(
                         command,
                         cancellationToken
