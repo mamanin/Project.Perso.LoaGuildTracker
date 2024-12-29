@@ -17,7 +17,7 @@ public class UpdateCharacterCommand : IRequest<CharacterResponse>
 {
     [FromRoute(Name = nameof(CharacterId))]
     public required Guid CharacterId { get; init; }
-    
+
     [FromBody]
     public required UpdateCharacterRequest Character { get; init; }
 }

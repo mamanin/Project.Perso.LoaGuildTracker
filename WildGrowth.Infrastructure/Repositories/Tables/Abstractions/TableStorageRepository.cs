@@ -21,7 +21,7 @@ public abstract class TableStorageRepository<T> where T : class, ITableEntity
     {
         _client = serviceClient.GetTableClient(context, tableName);
     }
-    
+
     /// <summary>
     ///     Gets an entity if it exists.
     /// </summary>
@@ -56,9 +56,9 @@ public abstract class TableStorageRepository<T> where T : class, ITableEntity
     protected async Task<T?> GetAsync(string partitionKey, string rowKey, CancellationToken cancellationToken = default!)
     {
         var result = await GetEntityIfExistsAsync(partitionKey, rowKey, cancellationToken);
-        
+
         return result.HasValue
-            ? result.Value 
+            ? result.Value
             : null;
     }
 
