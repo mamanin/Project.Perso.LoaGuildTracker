@@ -14,7 +14,7 @@ const b2cPolicies = {
 
 const config: Configuration = {
   auth: {
-    clientId: '1a59f498-e485-4049-bbd5-7ba2f0ccc827',
+    clientId: '7e668233-1099-4c23-8a32-9482e54dfd63',
     authority: b2cPolicies.authorities.signUpSignIn.authority,
     knownAuthorities: [b2cPolicies.authorityDomain],
     redirectUri: 'http://localhost:5173'

@@ -4,7 +4,7 @@ const LoginPage = () => {
   const { instance } = useMsal();
 
   const initializeSignIn = () => {
-    instance.loginRedirect();
+    instance.loginRedirect().then();
   };
 
   return (
