@@ -1,9 +1,8 @@
-import { Box, FormControl, MenuItem, Select, Typography } from '@mui/material';
+import { Box, FormControl, Typography } from '@mui/material';
 import * as React from 'react';
 import { useEffect, useState } from 'react';
 import { Variant } from '@mui/material/styles/createTypography';
 import SelectOptionsModel from '../../core/models/common/SelectOptionsModel.ts';
-import zIndexConfig from '../../core/configs/zIndexConfig.ts';
 import SelectInputField from './SelectInputField.tsx';
 
 type EditableSelectProps<T> = {
@@ -40,7 +39,7 @@ const EditableSelect = <T, >(props: EditableSelectProps<T>) => {
           size="small"
           placeholder={props.placeholder}
           disabled={props.disabled}
-          variant={props.variant} />
+          variant={props.variant}/>
       </FormControl>
     </Box>
   ) : (

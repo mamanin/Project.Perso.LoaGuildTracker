@@ -8,8 +8,8 @@ import { rosterStateSelector } from '../../core/stores/selectors/rosterStateSele
 
 const RosterPage = () => {
   const rosterCharactersDetails = useSelector((state: RootState) => rosterStateSelector.getRosterCharactersDetails(state));
-
   const [itemsPerRow, setItemsPerRow] = useState<number>(5);
+  const rosterContainerId = 'roster-container';
 
   useLayoutEffect(() => {
     renderItemsPerRow();
@@ -19,34 +19,20 @@ const RosterPage = () => {
   }, []);
 
   const renderItemsPerRow = () => {
-    const containerWidth = document.getElementById('roster-container').clientWidth;
+    const containerWidth = document.getElementById(rosterContainerId)!.clientWidth;
     setItemsPerRow(Math.floor(containerWidth / (sizeConfig.itemCard.minWidth)));
   };
 
   return (
     <Box className={'h-full overflow-auto'}>
       <Box
-        id={'roster-container'}
+        id={rosterContainerId}
         className={'w-full h-fit p-3 flex flex-row flex-wrap gap-2'}
         sx={{
           '& > .item-card': {
             width: `calc((100%/${itemsPerRow}) - 0.5rem)`
           }
         }}>
-        {
-          rosterCharactersDetails.map((character) => (
-            <UpsertCharacterCard
-              key={character.id}
-              characterDetails={character}/>
-          ))
-        }
-        {
-          rosterCharactersDetails.map((character) => (
-            <UpsertCharacterCard
-              key={character.id}
-              characterDetails={character}/>
-          ))
-        }
         {
           rosterCharactersDetails.map((character) => (
             <UpsertCharacterCard

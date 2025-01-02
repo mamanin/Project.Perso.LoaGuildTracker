@@ -6,12 +6,13 @@ import { Navigate } from 'react-router-dom';
 import TrackerPage from '../../../views/app/TrackerPage.tsx';
 import RosterPage from '../../../views/app/RosterPage.tsx';
 
-const APP_BASE_ROUTE = '/app/tracker';
+export const APP_BASE_PATH = '/app';
+export const APP_MAIN_PATH = `${APP_BASE_PATH}/tracker`;
 
 const AppRoutes: RouteType[] = [
   {
     index: true,
-    path: APP_BASE_ROUTE,
+    path: APP_MAIN_PATH,
     element: <TrackerPage/>,
     state: 'tracker',
     sidebarProps: {
@@ -32,7 +33,7 @@ const AppRoutes: RouteType[] = [
   },
   {
     path: '/app',
-    element: <Navigate to={APP_BASE_ROUTE} replace/>,
+    element: <Navigate to={APP_MAIN_PATH} replace/>,
     state: 'app'
   }
 ];
