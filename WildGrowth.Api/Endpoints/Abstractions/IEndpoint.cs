@@ -20,7 +20,7 @@ public interface IEndpoint
 public static class EndpointServiceCollectionExtensions
 {
     /// <summary>
-    ///     Retrieves all endpoints defined by <see cref="IEndpoint" /> in the current executing assembly and register them automatically to the given
+    ///     Retrieves all endpoints defined by <see cref="IEndpoint" /> in the current executing assembly and register them automatically to the given.
     ///     <see cref="IEndpointRouteBuilder" />.
     /// </summary>
     /// <param name="endpoints">The endpoint route builder to register endpoints in.</param>
@@ -40,6 +40,7 @@ public static class EndpointServiceCollectionExtensions
         {
             endpoints
         };
+
         foreach (var endpointType in endpointTypesToRegister)
         {
             var registerMethod = endpointType.GetMethod(

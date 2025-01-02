@@ -2,7 +2,6 @@
 using WildGrowth.Domain.Entities.Abstractions.Types;
 using WildGrowth.Domain.Entities.Configurations.Abstractions;
 using WildGrowth.Domain.Entities.Configurations.Objects;
-using WildGrowth.Domain.Entities.Configurations.Types;
 
 namespace WildGrowth.Domain.Entities.Configurations;
 
@@ -11,10 +10,8 @@ namespace WildGrowth.Domain.Entities.Configurations;
 /// </summary>
 public record Raid : ConfigurationDocumentEntity
 {
-    /// <summary>
-    ///     Identifier of the raid.
-    /// </summary>
-    public override DocumentType DocumentType { get; set; } = DocumentType.RaidDocument;
+    /// <inheritdoc />
+    public override DocumentType DocumentType { get; protected init; } = DocumentType.RaidDocument;
 
     /// <summary>
     ///     Image url of the raid.
@@ -29,5 +26,10 @@ public record Raid : ConfigurationDocumentEntity
     /// <summary>
     ///     Gates data of the raid.
     /// </summary>
-    public required ICollection<KeyValueEntity<GateDifficulty, ICollection<Gate>>> GatesPersistence { get; init; } = default!;
+    public required ICollection<KeyValueEntity<GateDifficultyType, ICollection<Gate>>> GatesPersistence { get; init; } = default!;
+
+    /// <summary>
+    ///     EF Private constructor.
+    /// </summary>
+    private Raid() { }
 }

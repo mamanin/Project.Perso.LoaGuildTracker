@@ -23,7 +23,7 @@ public class ExceptionHandlerExtension : IExceptionHandler
     }
 
     /// <summary>
-    ///     Handle the request catching any non-catched exception
+    ///     Handle the request catching any non-catched exception.
     /// </summary>
     /// <param name="httpContext"></param>
     /// <param name="exception"></param>
@@ -44,7 +44,7 @@ public class ExceptionHandlerExtension : IExceptionHandler
     }
 
     /// <summary>
-    ///     Clear and set the current response with new status and description fields
+    ///     Clear and set the current response with new status and description fields.
     /// </summary>
     /// <param name="context">Current HTTP context</param>
     /// <param name="response"></param>
@@ -69,10 +69,11 @@ public class ExceptionHandlerExtension : IExceptionHandler
     /// </summary>
     /// <param name="ex"></param>
     /// <returns></returns>
-    private ProblemHttpResult BuildResponse(Exception ex)
+    private static ProblemHttpResult BuildResponse(Exception ex)
         => ex switch
         {
             NotFoundException nfe => ProblemDetailsResultsExtension.NotFound(nfe.Message),
+            ForbiddenException fe => ProblemDetailsResultsExtension.Forbidden(),
             ValidationException ve => ProblemDetailsResultsExtension.BadRequest(ve.Message),
             BadHttpRequestException bre => ProblemDetailsResultsExtension.BadGatewayResponse(bre.Message),
             _ => ProblemDetailsResultsExtension.ServerError(

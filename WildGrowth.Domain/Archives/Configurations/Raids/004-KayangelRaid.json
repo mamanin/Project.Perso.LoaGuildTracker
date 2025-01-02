@@ -1,0 +1,72 @@
+{
+  "id": "RaidDocument|2a94117f-430a-4fec-b725-1dd9e0ebc64b",
+  "$type": "Raid",
+  "DocumentId": "2a94117f-430a-4fec-b725-1dd9e0ebc64b",
+  "DocumentType": "RaidDocument",
+  "Label": "Kayangel",
+  "Type": "KayangelRaid",
+  "Order": 4,
+  "ImageUrl": "https://...",
+  "GatesPersistence": [
+    {
+      "Key": "Solo",
+      "Value": [
+        {
+          "Number": 1,
+          "Gold": 0,
+          "ILvlMin": "0"
+        },
+        {
+          "Number": 2,
+          "Gold": 0,
+          "ILvlMin": "0"
+        },
+        {
+          "Number": 3,
+          "Gold": 0,
+          "ILvlMin": "0"
+        }
+      ]
+    },
+    {
+      "Key": "Normal",
+      "Value": [
+        {
+          "Number": 1,
+          "Gold": 0,
+          "ILvlMin": "0"
+        },
+        {
+          "Number": 2,
+          "Gold": 0,
+          "ILvlMin": "0"
+        },
+        {
+          "Number": 3,
+          "Gold": 0,
+          "ILvlMin": "0"
+        }
+      ]
+    },
+    {
+      "Key": "Hard",
+      "Value": [
+        {
+          "Number": 1,
+          "Gold": 0,
+          "ILvlMin": "0"
+        },
+        {
+          "Number": 2,
+          "Gold": 0,
+          "ILvlMin": "0"
+        },
+        {
+          "Number": 3,
+          "Gold": 0,
+          "ILvlMin": "0"
+        }
+      ]
+    }
+  ]
+}

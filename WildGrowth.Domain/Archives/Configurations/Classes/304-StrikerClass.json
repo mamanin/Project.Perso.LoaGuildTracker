@@ -1,0 +1,18 @@
+﻿{
+  "id": "ClassDocument|784f79a1-2968-40be-84cd-1bc062162acb",
+  "$type": "Class",
+  "DocumentId": "784f79a1-2968-40be-84cd-1bc062162acb",
+  "DocumentType": "ClassDocument",
+  "Label": "Striker",
+  "Type": "StrikerClass",
+  "Role": "DamageDealer",
+  "Group": "MartialArtist",
+  "ImageUrl": "https://...",
+  "IconUrl": "https://...",
+  "Links": [
+    {
+      "Label": "Nexus",
+      "Url": "https://docs.google.com/document/d/1jwN-92AAbPhXSEeUcD_92Gj10KVJKnex7qq77V-wsG0/edit?tab=t.0"
+    }
+  ]
+}

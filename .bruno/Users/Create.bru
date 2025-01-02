@@ -1,0 +1,17 @@
+meta {
+  name: Create
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{app-baseUrl}}/users
+  body: none
+  auth: inherit
+}
+
+body:json {
+  {
+    "Name": ""
+  }
+}

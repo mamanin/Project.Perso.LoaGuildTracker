@@ -1,0 +1,27 @@
+// ⚠️ Validate the json before uploading ⚠️ https://jsonlint.com/ ⚠️ 
+{
+  // TODO: DocumentType|DocumentId
+  "id": "ClassDocument|",
+  "$type": "Class",
+  // TODO Set GUID https://www.guidgenerator.com/
+  "DocumentId": "",
+  "DocumentType": "ClassDocument",
+  // TODO: Set class label (ex: Test)
+  "Label": "",
+  // TODO: Set class type (ex: TestClass)
+  "Type": "",
+  // TODO: Select a class role
+  "Role": "Support/DamageDealer",
+  // TODO: Select a class group
+  "Group": "Warrior/Mage/MartialArtist/Gunner/Assassin/Specialist",
+  "ImageUrl": "https://...",
+  "IconUrl": "https://...",
+  "Links": [
+    {
+      // TODO: Set link details
+      "Label": "",
+      "Url": "https://..."
+    }
+    // TODO: Add other links
+  ]
+}

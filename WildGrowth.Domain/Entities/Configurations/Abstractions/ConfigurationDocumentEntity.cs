@@ -10,10 +10,10 @@ public abstract record ConfigurationDocumentEntity : DocumentEntity
     /// <summary>
     ///     Name of the entity.
     /// </summary>
-    public required string Label { get; set; }
+    public required string Label { get; init; }
 
     /// <summary>
     ///     Type of the entity.
     /// </summary>
-    public required string Type { get; set; }
+    public required string Type { get; init; }
 }

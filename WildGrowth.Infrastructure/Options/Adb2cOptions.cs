@@ -10,30 +10,37 @@ public class Adb2cOptions
     /// <summary>
     ///		The options key.
     /// </summary>
-    public const string OptionsKey = "B2CAuthentication";
+    public const string OptionsKey = "B2cAuthentication";
 
     /// <summary>
-    ///     Gets or sets the instance.
+    ///     ADB2c instance.
     /// </summary>
     [Required]
-    [RegularExpression(@"^https:\/\/.*.b2clogin.com$", ErrorMessage = $"{nameof(TenantId)} must be a valid instance.")]
-    public string? Instance { get; set; }
+    [RegularExpression(@"^https:\/\/.[a-zA-Z]+.b2clogin.com$", ErrorMessage = $"{nameof(TenantId)} must be a valid instance.")]
+    public string? Instance { get; init; }
 
     /// <summary>
-    ///     Gets or sets the tenant id.
+    ///     ADB2c tenant id.
     /// </summary>
     [Required]
-    public string? TenantId { get; set; }
+    public string? TenantId { get; init; }
 
     /// <summary>
-    ///     Gets or sets the client id.
+    ///     ADB2c domain.
     /// </summary>
     [Required]
-    public string? ClientId { get; set; }
+    [RegularExpression("^[a-zA-Z]+.onmicrosoft.com$", ErrorMessage = $"{nameof(Domain)} must be a valid domain.")]
+    public string? Domain { get; init; }
 
     /// <summary>
-    ///     Gets or sets the sign-up sign in policy id.
+    ///     ADB2c sign up sign in policy id.
     /// </summary>
     [Required]
-    public string? SignUpSignInPolicyId { get; set; }
+    public string? SignUpSignInPolicyId { get; init; }
+
+    /// <summary>
+    ///     ADB2c client id.
+    /// </summary>
+    [Required]
+    public string? ClientId { get; init; }
 }

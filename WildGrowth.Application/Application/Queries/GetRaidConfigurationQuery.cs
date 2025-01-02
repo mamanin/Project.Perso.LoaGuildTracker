@@ -1,22 +1,22 @@
 ﻿using FluentValidation;
+using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Repositories.Configurations;
-using WildGrowth.Application.Responses;
 using WildGrowth.Application.Services;
 
 namespace WildGrowth.Application.Application.Queries;
 
 /// <summary>
-///     Get raids configuration query.
+///     Query to get the configuration of raids.
 /// </summary>
 public class GetRaidsConfigurationQuery : IQuery<ConfigurationListResponse<RaidResponse>>;
 
 /// <summary>
-///     Validator for <see cref="GetRaidsConfigurationQuery" />.
+///     Validator for the <see cref="GetRaidsConfigurationQuery"/>.
 /// </summary>
 public class GetRaidsConfigurationQueryValidator : AbstractValidator<GetRaidsConfigurationQuery>;
 
 /// <summary>
-///    Handler for <see cref="GetRaidsConfigurationQuery" />.
+///     Handler for the <see cref="GetRaidsConfigurationQuery"/>.
 /// </summary>
 public class GetRaidsConfigurationQueryHandler : IQueryHandler<GetRaidsConfigurationQuery, ConfigurationListResponse<RaidResponse>>
 {
@@ -27,6 +27,7 @@ public class GetRaidsConfigurationQueryHandler : IQueryHandler<GetRaidsConfigura
         _raidRepository = raidRepository;
     }
 
+    /// <inheritdoc />
     public Task<ConfigurationListResponse<RaidResponse>> HandleAsync(GetRaidsConfigurationQuery query, CancellationToken cancellationToken = default)
         => _raidRepository.GetAllAsync(cancellationToken);
 }

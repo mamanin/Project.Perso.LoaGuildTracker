@@ -7,11 +7,8 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <PackageReference Include="Azure.Data.Tables" Version="12.9.1"/>
         <PackageReference Include="MediatR.Contracts" Version="2.0.1"/>
-    </ItemGroup>
-
-    <ItemGroup>
-        <Folder Include="Entities\AppData\"/>
     </ItemGroup>
 
 </Project>

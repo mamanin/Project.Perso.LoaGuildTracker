@@ -3,8 +3,9 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using WildGrowth.Application.Contexts;
-using WildGrowth.Domain.Entities.Abstractions;
+using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.Configurations;
+using WildGrowth.Domain.Events.Abstractions;
 using WildGrowth.Infrastructure.Application;
 using WildGrowth.Infrastructure.Extensions;
 using WildGrowth.Infrastructure.Infrastructure;
@@ -15,11 +16,26 @@ namespace WildGrowth.Infrastructure.Persistence;
 /// <summary>
 ///     Application context for the current application.
 /// </summary>
-public class ApplicationContext : DbContext, IUnitOfWorkHandler, IApplicationContext, ISystemContext
+public class ApplicationContext : DbContext, IUnitOfWorkApplicationBehavior, IApplicationContext, ISystemContext
 {
     private readonly ILogger<ApplicationContext> _logger;
     private readonly IPublisher _publisher;
     private readonly CosmosOptions _cosmosOptions;
+
+    /// <inheritdoc />
+    public DbSet<Character> Characters => Set<Character>();
+
+    /// <inheritdoc />
+    public DbSet<User> Users => Set<User>();
+
+    /// <inheritdoc />
+    public DbSet<Guild> Guilds => Set<Guild>();
+
+    /// <inheritdoc />
+    public DbSet<Raid> Raids => Set<Raid>();
+
+    /// <inheritdoc />
+    public DbSet<Class> Classes => Set<Class>();
 
     /// <summary>
     ///     Obtain a new instance of <see cref="ApplicationContext" />.
@@ -41,12 +57,6 @@ public class ApplicationContext : DbContext, IUnitOfWorkHandler, IApplicationCon
     }
 
     /// <inheritdoc />
-    public DbSet<Raid> Raids => Set<Raid>();
-
-    /// <inheritdoc />
-    public DbSet<Class> Classes => Set<Class>();
-
-    /// <inheritdoc />
     public Task<int> SaveChangesDirectAsync(CancellationToken cancellationToken = default)
         => base.SaveChangesAsync(true, cancellationToken);
 
@@ -60,6 +70,7 @@ public class ApplicationContext : DbContext, IUnitOfWorkHandler, IApplicationCon
 
         foreach (var domainEvent in domainEntities.SelectMany(de => de.Entity.DomainEvents))
         {
+            // TODO: log event
             await _publisher.Publish(domainEvent, cancellationToken);
         }
 
@@ -78,8 +89,8 @@ public class ApplicationContext : DbContext, IUnitOfWorkHandler, IApplicationCon
         modelBuilder
             .ApplyConfigurationsFromAssembly(typeof(InfrastructureTargetAssembly).Assembly);
 
-        // modelBuilder
-        //     .SetEntityContainer(_cosmosOptions.DataContainerName);
+        modelBuilder
+            .SetEntityContainer(_cosmosOptions.DataContainerName);
         modelBuilder
             .SetEntityContainer(_cosmosOptions.ConfigurationContainerName);
 

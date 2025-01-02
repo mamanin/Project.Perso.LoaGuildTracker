@@ -4,8 +4,12 @@ using WildGrowth.Domain.Entities.Configurations;
 
 namespace WildGrowth.Infrastructure.Persistence.EntityConfigurations.Configurations;
 
+/// <summary>
+///     Configuration for the <see cref="Raid"/> entity.
+/// </summary>
 public class RaidConfiguration : IEntityTypeConfiguration<Raid>
 {
+    /// <inheritdoc />
     public void Configure(EntityTypeBuilder<Raid> builder)
     {
         builder

@@ -1,0 +1,18 @@
+{
+  "id": "ClassDocument|f28a702b-9542-47a6-a454-552aa1b589b3",
+  "$type": "Class",
+  "DocumentId": "f28a702b-9542-47a6-a454-552aa1b589b3",
+  "DocumentType": "ClassDocument",
+  "Label": "Arcanist",
+  "Type": "ArcanistClass",
+  "Role": "DamageDealer",
+  "Group": "Mage",
+  "ImageUrl": "https://...",
+  "IconUrl": "https://...",
+  "Links": [
+    {
+      "Label": "Nexus",
+      "Url": "https://docs.google.com/document/d/1MWWgdrTIJBj0WXmAqE4DspVobgMlDx4aaI7ZwCj1-AM/edit?tab=t.0"
+    }
+  ]
+}

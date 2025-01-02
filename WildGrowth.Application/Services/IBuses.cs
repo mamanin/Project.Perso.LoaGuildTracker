@@ -2,10 +2,14 @@
 
 namespace WildGrowth.Application.Services;
 
+/// <summary>
+///     Interface for handling commands in a decoupled way.
+/// </summary>
+/// <typeparam name="TResponse"></typeparam>
 public interface IQuery<out TResponse>;
 
 /// <summary>
-///     Query handler interface for handling request in to <see cref="IQuery{TResponse}" />
+///     Query handler interface for handling request in to <see cref="IQuery{TResponse}" />.
 /// </summary>
 /// <typeparam name="TQuery">The type of the query.</typeparam>
 /// <typeparam name="TResponse">The type of response expected as a result of its processing.</typeparam>
@@ -20,12 +24,12 @@ public interface IQueryHandler<in TQuery, TResponse>
     /// <returns></returns>
     Task<TResponse> HandleAsync(
         TQuery query,
-        CancellationToken cancellationToken = default
+        CancellationToken cancellationToken
     );
 }
 
 /// <summary>
-///     Interface for handling queries in a decoupled way
+///     Interface for handling queries in a decoupled way.
 /// </summary>
 public interface IQueryBus
 {
@@ -39,13 +43,13 @@ public interface IQueryBus
     /// <returns></returns>
     Task<TResponse> SendQueryAsync<TQuery, TResponse>(
         TQuery query,
-        CancellationToken cancellationToken = default
+        CancellationToken cancellationToken
     )
         where TQuery : IQuery<TResponse>;
 }
 
 /// <summary>
-///     Interface for handling commands in a decoupled way
+///     Interface for handling commands in a decoupled way.
 /// </summary>
 public interface ICommandBus
 {
@@ -56,7 +60,7 @@ public interface ICommandBus
     /// <param name="command"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task SendCommandAsync<TRequest>(TRequest command, CancellationToken cancellationToken = default) where TRequest : IRequest;
+    Task SendCommandAsync<TRequest>(TRequest command, CancellationToken cancellationToken) where TRequest : IRequest;
 
     /// <summary>
     ///     Send a command asynchronously to the handler.
@@ -65,5 +69,5 @@ public interface ICommandBus
     /// <param name="command"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<TResponse> SendCommandAsync<TResponse>(IRequest<TResponse> command, CancellationToken cancellationToken = default);
+    Task<TResponse> SendCommandAsync<TResponse>(IRequest<TResponse> command, CancellationToken cancellationToken);
 }

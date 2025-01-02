@@ -11,13 +11,12 @@ namespace WildGrowth.Api.Configuration;
 public static class OpenTelemetryExtensions
 {
     /// <summary>
-    ///     Configures logging, distributed tracing, and metrics
+    ///     Configures logging, distributed tracing, and metrics.
     ///     <list type="bullet">
     ///         <item><term>Distributed tracing</term> uses the OTLP Exporter, which can be viewed with Jaeger</item>
     ///         <item><term>Metrics</term> uses the Prometheus Exporter</item>
     ///         <item>
-    ///             <term>Logging</term> can use the OTLP Exporter, but due to limited vendor support it is not enabled by
-    ///             default
+    ///             <term>Logging</term> can use the OTLP Exporter, but due to limited vendor support it is not enabled by default.
     ///         </item>
     ///     </list>
     /// </summary>

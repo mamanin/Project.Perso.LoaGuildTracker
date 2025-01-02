@@ -8,8 +8,8 @@
 
     <ItemGroup>
         <PackageReference Include="FluentValidation" Version="11.11.0"/>
-        <PackageReference Include="Mapster" Version="7.4.0"/>
         <PackageReference Include="MediatR" Version="12.4.1"/>
+        <PackageReference Include="Microsoft.AspNetCore.Mvc.Core" Version="2.2.5"/>
         <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.0"/>
         <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="9.0.0"/>
         <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.0"/>
@@ -17,14 +17,16 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\WildGrowth.BusinessEvents\WildGrowth.BusinessEvents.csproj"/>
         <ProjectReference Include="..\WildGrowth.Domain\WildGrowth.Domain.csproj"/>
     </ItemGroup>
 
     <ItemGroup>
-        <Folder Include="Application\Commands\"/>
-        <Folder Include="Mappers\AppData\"/>
-        <Folder Include="Repositories\AppData\" />
+        <Reference Include="Microsoft.AspNetCore.Http.Abstractions">
+            <HintPath>..\..\..\..\Users\maxma\.dotnet\shared\Microsoft.AspNetCore.App\9.0.0\Microsoft.AspNetCore.Http.Abstractions.dll</HintPath>
+        </Reference>
+        <Reference Include="Microsoft.AspNetCore.Mvc.Core">
+            <HintPath>..\..\..\..\Users\maxma\.dotnet\shared\Microsoft.AspNetCore.App\9.0.0\Microsoft.AspNetCore.Mvc.Core.dll</HintPath>
+        </Reference>
     </ItemGroup>
 
 </Project>

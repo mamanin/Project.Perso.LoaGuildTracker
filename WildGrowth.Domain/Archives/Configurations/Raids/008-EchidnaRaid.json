@@ -1,0 +1,42 @@
+{
+  "id": "RaidDocument|0f2a3f74-b073-491f-b0df-f6b9b404a5f9",
+  "$type": "Raid",
+  "DocumentId": "0f2a3f74-b073-491f-b0df-f6b9b404a5f9",
+  "DocumentType": "RaidDocument",
+  "Label": "Echidna",
+  "Type": "EchidnaRaid",
+  "Order": 8,
+  "ImageUrl": "https://...",
+  "GatesPersistence": [
+    {
+      "Key": "Normal",
+      "Value": [
+        {
+          "Number": 1,
+          "Gold": 0,
+          "ILvlMin": "0"
+        },
+        {
+          "Number": 2,
+          "Gold": 0,
+          "ILvlMin": "0"
+        }
+      ]
+    },
+    {
+      "Key": "Hard",
+      "Value": [
+        {
+          "Number": 1,
+          "Gold": 0,
+          "ILvlMin": "0"
+        },
+        {
+          "Number": 2,
+          "Gold": 0,
+          "ILvlMin": "0"
+        }
+      ]
+    }
+  ]
+}
