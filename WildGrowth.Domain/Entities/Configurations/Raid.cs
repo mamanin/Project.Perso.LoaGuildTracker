@@ -10,7 +10,8 @@ namespace WildGrowth.Domain.Entities.Configurations;
 /// </summary>
 public record Raid : ConfigurationDocumentEntity
 {
-    public override DocumentType DocumentType => DocumentType.RaidDocument;
+    /// <inheritdoc />
+    public override DocumentType DocumentType { get; protected init; } = DocumentType.RaidDocument;
 
     /// <summary>
     ///     Image url of the raid.

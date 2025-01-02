@@ -1,0 +1,21 @@
+meta {
+  name: Update
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{app-baseUrl}}/characters/{{characterId}}
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "ILvl": ""
+  }
+}
+
+vars:pre-request {
+  characterId: 
+}

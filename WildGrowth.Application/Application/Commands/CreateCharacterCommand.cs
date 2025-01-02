@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
@@ -11,9 +12,10 @@ namespace WildGrowth.Application.Application.Commands;
 /// <summary>
 ///     Command to create a new character.
 /// </summary>
-public class CreateCharacterCommand : InjectableUserIdRequest, IRequest<CharacterResponse>
+public class CreateCharacterCommand : InjectableObjectIdRequest, IRequest<CharacterResponse>
 {
-    public required CreateCharacterRequest Character { get; set; }
+    [FromBody]
+    public required CreateCharacterRequest Body { get; init; }
 }
 
 /// <summary>
@@ -25,10 +27,10 @@ public class CreateCharacterCommandValidator : AbstractValidator<CreateCharacter
         InjectableUserIdRequestValidator injectableUserIdRequestValidator,
         CreateCharacterRequestValidator characterValidator)
     {
-        RuleFor(x => x as InjectableUserIdRequest)
+        RuleFor(x => x as InjectableObjectIdRequest)
             .SetValidator(injectableUserIdRequestValidator);
 
-        RuleFor(x => x.Character)
+        RuleFor(x => x.Body)
             .SetValidator(characterValidator);
     }
 }
@@ -47,11 +49,11 @@ public class CreateCharacterCommandHandler : IRequestHandler<CreateCharacterComm
 
     /// <inheritdoc />
     public Task<CharacterResponse> Handle(CreateCharacterCommand request, CancellationToken cancellationToken = default)
-        => _characterRepository.CreateCharacterAsync(
+        => _characterRepository.CreateAsync(
             Character.Create(
-                request.UserId!.Value,
-                request.Character.Name,
-                request.Character.ClassType,
-                request.Character.ILvl),
+                request.ObjectId!.Value,
+                request.Body.Name,
+                request.Body.ClassType,
+                request.Body.ILvl),
             cancellationToken);
 }

@@ -10,9 +10,19 @@ namespace WildGrowth.Application.Contexts;
 public interface IApplicationContext
 {
     /// <summary>
+    ///     <see cref="User"/> DbSet.
+    /// </summary>
+    public DbSet<User> Users { get; }
+
+    /// <summary>
     ///     <see cref="Character"/> DbSet.
     /// </summary>
     public DbSet<Character> Characters { get; }
+
+    /// <summary>
+    ///     <see cref="Guild"/> DbSet.
+    /// </summary>
+    public DbSet<Guild> Guilds { get; }
 
 
     /// <summary>

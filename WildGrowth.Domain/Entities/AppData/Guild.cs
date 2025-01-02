@@ -1,5 +1,6 @@
 ﻿using WildGrowth.Domain.Entities.Abstractions;
 using WildGrowth.Domain.Entities.Abstractions.Types;
+using WildGrowth.Domain.Events;
 
 namespace WildGrowth.Domain.Entities.AppData;
 
@@ -9,7 +10,7 @@ namespace WildGrowth.Domain.Entities.AppData;
 public record Guild : DocumentEntity
 {
     /// <inheritdoc />
-    public override DocumentType DocumentType => DocumentType.GuildDocument;
+    public override DocumentType DocumentType { get; protected init; } = DocumentType.GuildDocument;
 
     /// <summary>
     ///     Identifier of the guild.
@@ -31,12 +32,34 @@ public record Guild : DocumentEntity
     public Guid Owner { get; init; }
 
     /// <summary>
-    ///     Shared code of the guild.
-    /// </summary>
-    public Guid SharedCode { get; init; }
-
-    /// <summary>
     ///     EF Private constructor.
     /// </summary>
     private Guild() { }
+
+    /// <summary>
+    ///     Create a new <see cref="Guild"/>.
+    /// </summary>
+    /// <param name="userId"></param>
+    /// <param name="pseudo"></param>
+    /// <param name="name"></param>
+    /// <returns></returns>
+    public static Guild Create(Guid userId, string pseudo, string name)
+    {
+        var guild = new Guild
+        {
+            GuildId = Guid.NewGuid(),
+            Name = name,
+            Owner = userId
+        };
+
+        guild.DomainEvents.Add(new GuildCreatedEvent
+        {
+            UserId = guild.Owner,
+            GuildId = guild.GuildId,
+            Pseudo = pseudo,
+            GuildName = guild.Name
+        });
+
+        return guild;
+    }
 }

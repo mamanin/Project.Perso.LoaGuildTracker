@@ -26,6 +26,12 @@ public class ApplicationContext : DbContext, IUnitOfWorkApplicationBehavior, IAp
     public DbSet<Character> Characters => Set<Character>();
 
     /// <inheritdoc />
+    public DbSet<User> Users => Set<User>();
+
+    /// <inheritdoc />
+    public DbSet<Guild> Guilds => Set<Guild>();
+
+    /// <inheritdoc />
     public DbSet<Raid> Raids => Set<Raid>();
 
     /// <inheritdoc />

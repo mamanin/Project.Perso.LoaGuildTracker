@@ -19,7 +19,7 @@ public partial class RaidMapper
     /// <param name="raid"></param>
     /// <returns></returns>
     [MapProperty(nameof(Raid.GatesPersistence), nameof(RaidResponse.Gates), Use = nameof(MapGates))]
-    public static partial RaidResponse MapFromRaid(Raid raid);
+    public static partial RaidResponse MapToRaidResponse(Raid raid);
 
     #region ToolMethods
 

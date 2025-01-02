@@ -15,5 +15,12 @@ public partial class CharacterMapper
     /// </summary>
     /// <param name="request"></param>
     /// <returns></returns>
-    public static partial CharacterResponse MapFromCharacter(Character request);
+    public static partial CharacterResponse MapToCharacterResponse(Character request);
+
+    /// <summary>
+    ///     Map a <see cref="Character"/> to a <see cref="CharacterDetailsResponse"/>.
+    /// </summary>
+    /// <param name="request"></param>
+    /// <returns></returns>
+    public static partial CharacterDetailsResponse MapToCharacterDetailsResponse(Character request);
 }

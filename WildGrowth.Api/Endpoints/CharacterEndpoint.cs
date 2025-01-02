@@ -1,6 +1,8 @@
 ﻿using WildGrowth.Api.Endpoints.Abstractions;
 using WildGrowth.Api.Endpoints.Handlers;
 using WildGrowth.Application.Application.Commands;
+using WildGrowth.Application.Application.Queries;
+using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Providers.Definitions;
 using WildGrowth.Application.Services;
 
@@ -20,21 +22,29 @@ public class CharacterEndpoint : IEndpoint
 
         characters
             .MapGet(
-                "/{characterId:guid}",
+                string.Empty,
                 async (
-                    [AsParameters] Guid characterId,
+                    [AsParameters] GetCharactersQuery query,
+                    IQueryBus bus,
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    await Task.Delay(1, cancellationToken);
-                    return Task.CompletedTask;
+                    var result =
+                        await bus.SendQueryAsync<GetCharactersQuery, IEnumerable<CharacterResponse>>(
+                            query,
+                            cancellationToken
+                        );
+
+                    return Results.Ok(result);
                 })
+            .InjectObjectId()
+            .Validate<GetCharactersQuery>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
-            .WithName("Test")
-            .WithSummary("Test")
-            .WithDescription("Test");
+            .WithName(nameof(GetCharactersQuery))
+            .WithSummary("Get all characters.")
+            .WithDescription("Get all the characters of the authenticated user.");
 
         characters
             .MapPost(
@@ -52,13 +62,38 @@ public class CharacterEndpoint : IEndpoint
 
                     return Results.Created(string.Empty, result);
                 })
-            .InjectOid()
+            .InjectObjectId()
             .Validate<CreateCharacterCommand>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .WithName(nameof(CreateCharacterCommand))
-            .WithSummary("Create a new character for the authenticated user.")
-            .WithDescription("Retrieve the list of the known raids with their configuration.");
+            .WithSummary("Create character.")
+            .WithDescription("Create a new character for the authenticated user.");
+
+        characters
+            .MapPut(
+                "/{CharacterId:guid}",
+                async (
+                    [AsParameters] UpdateCharacterCommand command,
+                    ICommandBus bus,
+                    CancellationToken cancellationToken = default
+                ) =>
+                {
+                    var result = await bus.SendCommandAsync(
+                        command,
+                        cancellationToken
+                    );
+
+                    return Results.Ok(result);
+                })
+            .Validate<UpdateCharacterCommand>()
+            .Produces(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .WithName(nameof(UpdateCharacterCommand))
+            .WithSummary("Update character.")
+            .WithDescription("Update a character of the authenticated user.");
     }
 }

@@ -8,7 +8,7 @@ namespace WildGrowth.Api.Configuration;
 public static class OptionsExtensions
 {
     /// <summary>
-    /// Setups the azure services configuration to let the application running as intended.
+    ///     Setups the azure services configuration to let the application running as intended.
     /// </summary>
     /// <param name="services">Service collection for registering services.</param>
     /// <param name="configuration">Configuration properties.</param>

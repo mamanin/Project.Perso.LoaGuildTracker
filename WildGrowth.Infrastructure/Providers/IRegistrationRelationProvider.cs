@@ -1,8 +1,8 @@
 ﻿using System.Collections.Frozen;
 using WildGrowth.Application.Providers;
 using WildGrowth.Application.Providers.Definitions;
-using WildGrowth.Application.Repositories.Relations;
-using WildGrowth.Application.Repositories.Relations.Abstractions;
+using WildGrowth.Application.Repositories.Tables;
+using WildGrowth.Application.Repositories.Tables.Abstractions;
 
 namespace WildGrowth.Infrastructure.Providers;
 
@@ -28,6 +28,8 @@ public class RelationRepositoryProvider : IRelationRepositoryProvider
         => repository switch
         {
             IUserCharacterRelationRepository => RoutesPathTypes.Characters,
+            IUserGuildRelationRepository => RoutesPathTypes.Guilds,
+            IGuildCharacterRelationRepository => RoutesPathTypes.GuildCharacter,
             _ => throw new ArgumentOutOfRangeException(nameof(repository))
         };
 

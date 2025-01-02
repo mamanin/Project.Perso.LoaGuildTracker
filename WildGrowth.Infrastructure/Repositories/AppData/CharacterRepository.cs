@@ -3,7 +3,9 @@ using WildGrowth.Application.Contexts;
 using WildGrowth.Application.Mappers;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Repositories.AppData;
+using WildGrowth.Domain.Entities.Abstractions.Types;
 using WildGrowth.Domain.Entities.AppData;
+using WildGrowth.Infrastructure.Extensions;
 
 namespace WildGrowth.Infrastructure.Repositories.AppData;
 
@@ -20,7 +22,19 @@ public class CharacterRepository : ICharacterRepository
     }
 
     /// <inheritdoc />
-    public async Task<CharacterResponse> CreateCharacterAsync(Character character, CancellationToken cancellationToken = default)
+    public async Task<Character?> GetEntityAsync(Guid characterId, CancellationToken cancellationToken = default)
+        => await _characters.FindAsync([$"{DocumentType.CharacterDocument}|{characterId}"], cancellationToken: cancellationToken);
+
+    /// <inheritdoc />
+    public async Task<IEnumerable<T>> GetCharactersInAsync<T>(IEnumerable<string> ids, CancellationToken cancellationToken = default)
+        => await _characters
+            .AsNoTracking()
+            .Where(x => ids.Contains(x.Id))
+            .ProjectTo<T>()
+            .ToListAsync(cancellationToken);
+
+    /// <inheritdoc />
+    public async Task<CharacterResponse> CreateAsync(Character character, CancellationToken cancellationToken = default)
     {
         var result = await _characters
             .AddAsync(character, cancellationToken);

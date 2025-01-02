@@ -15,15 +15,15 @@ public static class PathUtil
     public static Dictionary<RoutesPathTypes, Guid> ParsePathToDictionary(this string? path)
     {
         var dictionary = new Dictionary<RoutesPathTypes, Guid>();
-        
-        if (string.IsNullOrWhiteSpace(path)) 
+
+        if (string.IsNullOrWhiteSpace(path))
             return dictionary;
 
         var parts = path.Trim('/').Split('/');
-        
+
         for (var i = 1; i < parts.Length; i += 2)
         {
-            if (i + 1 < parts.Length 
+            if (i + 1 < parts.Length
                 && parts[i].TryParse(out var routePath)
                 && routePath.HasValue
                 && Guid.TryParse(parts[i + 1], out var guid))

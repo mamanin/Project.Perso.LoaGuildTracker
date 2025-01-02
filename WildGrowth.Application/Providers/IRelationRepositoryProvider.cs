@@ -1,5 +1,5 @@
 ﻿using WildGrowth.Application.Providers.Definitions;
-using WildGrowth.Application.Repositories.Relations.Abstractions;
+using WildGrowth.Application.Repositories.Tables.Abstractions;
 
 namespace WildGrowth.Application.Providers;
 

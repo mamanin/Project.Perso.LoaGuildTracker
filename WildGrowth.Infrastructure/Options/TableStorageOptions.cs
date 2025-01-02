@@ -1,5 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using WildGrowth.Domain.Entities.Relations;
+using WildGrowth.Domain.Entities.Tables;
 
 namespace WildGrowth.Infrastructure.Options;
 
@@ -33,4 +33,10 @@ public class TableStorageOptions
     /// </summary>
     [Required]
     public required string UserGuildTableName { get; init; }
+
+    /// <summary>
+    ///     Name of the table where <see cref="GuildSharedCodeTableName"/> are stored.
+    /// </summary>
+    [Required]
+    public required string GuildSharedCodeTableName { get; init; }
 }

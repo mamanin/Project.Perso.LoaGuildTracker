@@ -6,7 +6,9 @@
 public enum RoutesPathTypes
 {
     Configuration,
-    Characters
+    Characters,
+    GuildCharacter,
+    Guilds
 }
 
 /// <summary>
@@ -26,6 +28,8 @@ public static class RoutesPathTypesExtensions
         {
             RoutesPathConstants.Configuration => RoutesPathTypes.Configuration,
             RoutesPathConstants.Characters => RoutesPathTypes.Characters,
+            RoutesPathConstants.GuildCharacter => RoutesPathTypes.GuildCharacter,
+            RoutesPathConstants.Guilds => RoutesPathTypes.Guilds,
             _ => null
         }) is not null;
 }

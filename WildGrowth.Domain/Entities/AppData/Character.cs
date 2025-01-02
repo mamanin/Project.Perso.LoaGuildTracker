@@ -12,7 +12,7 @@ namespace WildGrowth.Domain.Entities.AppData;
 public record Character : DocumentEntity
 {
     /// <inheritdoc />
-    public override DocumentType DocumentType => DocumentType.CharacterDocument;
+    public override DocumentType DocumentType { get; protected init; } = DocumentType.CharacterDocument;
 
     /// <summary>
     ///     Identifier of the character.
@@ -36,7 +36,7 @@ public record Character : DocumentEntity
     /// <summary>
     ///     ILvl of the character.
     /// </summary>
-    public required string ILvl { get; init; }
+    public required string ILvl { get; set; }
 
     /// <summary>
     ///     Raid tracker items.
@@ -49,7 +49,7 @@ public record Character : DocumentEntity
     private Character() { }
 
     /// <summary>
-    ///     Create a new character.
+    ///     Create a new <see cref="Character"/>.
     /// </summary>
     /// <param name="userId"></param>
     /// <param name="name"></param>
@@ -75,5 +75,12 @@ public record Character : DocumentEntity
         });
 
         return character;
+    }
+
+    public void Update(string iLvl)
+    {
+        ILvl = iLvl;
+
+        // TODO: send event
     }
 }

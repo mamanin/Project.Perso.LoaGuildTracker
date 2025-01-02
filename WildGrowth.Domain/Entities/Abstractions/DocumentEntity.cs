@@ -30,5 +30,5 @@ public abstract record DocumentEntity : DomainEntity
     /// <summary>
     ///     Type of the document.
     /// </summary>
-    public virtual DocumentType DocumentType { get; set; }
+    public abstract DocumentType DocumentType { get; protected init; }
 }
