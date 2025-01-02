@@ -2,22 +2,22 @@ import { Configuration, LogLevel } from '@azure/msal-browser';
 
 const b2cPolicies = {
   names: {
-    signUpSignIn: 'B2C_1_SignUpSignIn'
+    signUpSignIn: import.meta.env.VITE_AUTH_POLICY_SIGNUP_SIGNIN
   },
   authorities: {
     signUpSignIn: {
-      authority: 'https://wildgrowth.b2clogin.com/wildgrowth.onmicrosoft.com/B2C_1_SignUpSignIn'
+      authority: import.meta.env.VITE_AUTH_AUTHORITY
     }
   },
-  authorityDomain: 'wildgrowth.b2clogin.com'
+  authorityDomain: import.meta.env.VITE_AUTH_DOMAIN
 };
 
 const config: Configuration = {
   auth: {
-    clientId: '7e668233-1099-4c23-8a32-9482e54dfd63',
+    clientId: import.meta.env.VITE_AUTH_CLIENT_ID,
     authority: b2cPolicies.authorities.signUpSignIn.authority,
     knownAuthorities: [b2cPolicies.authorityDomain],
-    redirectUri: 'http://localhost:5173'
+    redirectUri: import.meta.env.VITE_APP_URL
   },
   cache: {
     cacheLocation: 'localStorage',
