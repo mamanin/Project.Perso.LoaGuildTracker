@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using MediatR;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using WildGrowth.Application.Services;
 
 namespace WildGrowth.Application.Models.Requests.Abstractions;
@@ -15,6 +16,7 @@ public abstract class InjectableObjectIdRequest
     /// <summary>
     ///     The user id to inject.
     /// </summary>
+    [BindNever]
     public Guid? ObjectId { get; set; }
 }
 

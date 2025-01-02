@@ -53,7 +53,7 @@ public static class UserTrackerResponseExtensions
     /// <param name="trackers"></param>
     /// <param name="characters"></param>
     /// <returns></returns>
-    public static List<UserTrackerResponse> PopulateResponse(this List<UserTrackerResponse> trackers, List<CharacterDetailsResponse> characters)
+    public static List<UserTrackerResponse> PopulateTrackerResponse(this List<UserTrackerResponse> trackers, List<CharacterDetailsResponse> characters)
     {
         foreach (var tracker in trackers)
         {

@@ -67,6 +67,6 @@ public class GetTrackersByGuildQueryHandler : IQueryHandler<GetTrackersByGuildQu
                 response.SelectMany(x => x.CharactersIds).Select(x => $"{DocumentType.CharacterDocument}|{x}"), 
                 cancellationToken);
 
-        return response.PopulateResponse(characters.ToList());
+        return response.PopulateTrackerResponse(characters.ToList());
     }
 }
