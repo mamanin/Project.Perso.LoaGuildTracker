@@ -64,7 +64,7 @@ public class GetTrackersByGuildQueryHandler : IQueryHandler<GetTrackersByGuildQu
 
         var characters = await _characterRepository
             .GetCharactersInAsync<CharacterDetailsResponse>(
-                response.SelectMany(x => x.CharactersIds).Select(x => $"{DocumentType.CharacterDocument}|{x}"), 
+                response.SelectMany(x => x.CharactersIds).Select(x => $"{DocumentType.CharacterDocument}|{x}"),
                 cancellationToken);
 
         return response.PopulateTrackerResponse(characters.ToList());
