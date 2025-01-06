@@ -3,7 +3,7 @@
 namespace WildGrowth.Infrastructure.Options;
 
 /// <summary>
-///     Options for the application.
+///     Options for azure.
 /// </summary>
 public class AzureOptions
 {

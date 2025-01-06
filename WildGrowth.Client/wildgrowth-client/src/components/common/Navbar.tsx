@@ -5,22 +5,17 @@ import { Logout, Menu } from '@mui/icons-material';
 import { useDispatch } from 'react-redux';
 import { setIsSidebarCollapsed } from '../../core/stores/features/appStateSlice.ts';
 import { useMsal } from '@azure/msal-react';
-import assets from '../../core/assets';
+import NavbarContentManager from "./NavbarContentManager.tsx";
+import useMsalService from "../../core/hooks/msalServiceHook.ts";
 
 const Navbar = () => {
   const { instance } = useMsal();
+  const { logout } = useMsalService();
   const dispatch = useDispatch();
 
   const SwapSidebarCollapsed = () => {
+    // TODO: To localstorage
     dispatch(setIsSidebarCollapsed());
-  };
-
-  const InstanceLogOut = () => {
-    const logoutRequest = {
-      account: instance.getAccountByHomeId(instance.getActiveAccount()!.homeAccountId),
-      postLogoutRedirectUri: 'http://localhost:5173'
-    };
-    instance.logoutRedirect(logoutRequest);
   };
 
   return (
@@ -38,20 +33,24 @@ const Navbar = () => {
           sx={{ color: colorConfig.colors.white }}/>
       </Box>
 
-      <img
-        src={assets.app.loa_icon}
-        className={'object-contain'}
-        alt={'loa_icon'}
-        style={{ height: `calc(${sizeConfig.navbar.height} - 1.5rem)` }}
-      />
+      {/*<img*/}
+      {/*  src={assets.app.loa_icon}*/}
+      {/*  className={'object-contain'}*/}
+      {/*  alt={'loa_icon'}*/}
+      {/*  style={{ height: `calc(${sizeConfig.navbar.height} - 1.5rem)` }}*/}
+      {/*/>*/}
 
       <Box className={'flex-1'}/>
+
+      <NavbarContentManager/>
+
+      <Box className={'flex-3'}/>
 
       {
         instance.getActiveAccount() && (
           <Box
             className="clickable icon-hover-shadow"
-            onClick={InstanceLogOut}>
+            onClick={logout}>
             <Logout
               sx={{ color: colorConfig.colors.white }}/>
           </Box>

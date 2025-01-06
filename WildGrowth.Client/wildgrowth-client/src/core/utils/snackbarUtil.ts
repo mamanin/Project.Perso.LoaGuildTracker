@@ -10,23 +10,16 @@ const snackbarDisplay = (label: string, type: SnackbarTypeEnum) => {
   }));
 };
 
-const snackbarSuccess = (label: string) =>
+export const snackbarSuccess = (label: string) =>
   snackbarDisplay(label, SnackbarTypeEnum.Success);
 
-const snackbarError = (label?: string) =>
+export const snackbarError = (label?: string) =>
   snackbarDisplay(
-    label ?? 'Une erreur est survenue.',
+    label ?? 'An error occurred. Please try again later.',
     SnackbarTypeEnum.Error);
 
-const snackbarInformation = (label: string) =>
+export const snackbarInformation = (label: string) =>
   snackbarDisplay(label, SnackbarTypeEnum.Information);
 
-const snackbarWarning = (label: string) =>
+export const snackbarWarning = (label: string) =>
   snackbarDisplay(label, SnackbarTypeEnum.Warning);
-
-export const snackbarUtil = {
-  snackbarSuccess,
-  snackbarError,
-  snackbarInformation,
-  snackbarWarning
-};

@@ -1,5 +1,6 @@
 type BossModel = {
-  name: string;
+  id: string;
+  label: string;
   type: string;
   imageUrl: string;
   order: number;
@@ -7,7 +8,7 @@ type BossModel = {
     [key: string]: {
       number: number;
       gold: number;
-      iLvlMin: number;
+      iLvlMin: string;
     }[];
   }
 }

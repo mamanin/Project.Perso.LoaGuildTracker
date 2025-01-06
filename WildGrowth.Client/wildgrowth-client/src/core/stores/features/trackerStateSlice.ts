@@ -3,7 +3,8 @@ import SelectOptionsModel from '../../models/common/SelectOptionsModel.ts';
 
 type trackerState = {
   isSelecting: boolean,
-  guild: SelectOptionsModel<string>
+  guild: SelectOptionsModel<string>,
+  guildOptions: SelectOptionsModel<string>[]
 };
 
 const initialState: trackerState = {
@@ -11,7 +12,8 @@ const initialState: trackerState = {
   guild: {
     value: '',
     label: ''
-  }
+  },
+  guildOptions: []
 };
 
 export const trackerStateSlice = createSlice({
@@ -19,17 +21,21 @@ export const trackerStateSlice = createSlice({
   initialState,
   reducers: {
     setOpenSelector: (state, action: PayloadAction<boolean>) => {
-      state.isSelecting = action;
+      state.isSelecting = action.payload;
     },
     setGuild: (state, action: PayloadAction<SelectOptionsModel<string>>) => {
       state.guild = action.payload;
+    },
+    setGuildOptions: (state, action: PayloadAction<SelectOptionsModel<string>[]>) => {
+      state.guildOptions = action.payload;
     }
   }
 });
 
 export const {
   setOpenSelector,
-  setGuild
+  setGuild,
+  setGuildOptions
 } = trackerStateSlice.actions;
 
 export default trackerStateSlice.reducer;

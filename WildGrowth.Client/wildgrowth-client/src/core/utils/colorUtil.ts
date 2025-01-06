@@ -1,4 +1,4 @@
-const pickTextColorBasedOnBgColor = (bgColor: string, lightColor: string, darkColor: string) => {
+export const pickTextColorBasedOnBgColor = (bgColor: string, lightColor: string, darkColor: string) => {
   const color = (bgColor.charAt(0) === '#') ? bgColor.substring(1, 7) : bgColor;
 
   const r = parseInt(color.substring(0, 2), 16); // hexToR
@@ -14,8 +14,4 @@ const pickTextColorBasedOnBgColor = (bgColor: string, lightColor: string, darkCo
   return ((0.2126 * c[0]) + (0.7152 * c[1]) + (0.0722 * c[2]) > 0.179)
     ? darkColor
     : lightColor;
-};
-
-export const colorUtil = {
-  pickTextColorBasedOnBgColor
 };

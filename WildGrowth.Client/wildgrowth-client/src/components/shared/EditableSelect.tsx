@@ -1,5 +1,4 @@
 import { Box, FormControl, Typography } from '@mui/material';
-import * as React from 'react';
 import { useEffect, useState } from 'react';
 import { Variant } from '@mui/material/styles/createTypography';
 import SelectOptionsModel from '../../core/models/common/SelectOptionsModel.ts';
@@ -30,7 +29,7 @@ const EditableSelect = <T, >(props: EditableSelectProps<T>) => {
         sx={{
           maxWidth: '100%',
           minWidth: '3.7rem',
-          width: `calc(1.8rem + 1ch + ${(valueLabel.length != '' ? valueLabel.length : props.placeholder?.length)}ch) !important`
+          width: `calc(1.8rem + 1ch + ${(valueLabel.length > 0 ? valueLabel.length : props.placeholder?.length)}ch) !important`
         }}>
         <SelectInputField<T>
           value={props.value}

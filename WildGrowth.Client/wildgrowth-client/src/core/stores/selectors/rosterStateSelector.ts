@@ -11,12 +11,12 @@ const getRosterCharactersDetails = createSelector(
   ],
   (classes, rosterCharacters): CharacterDetailsModel[] =>
     rosterCharacters.map(c => ({
-      id: c.id,
-      class: c.class,
+      id: c.characterId,
+      classType: c.classType,
       name: c.name,
       iLvl: c.iLvl,
-      image: configStateSelector.getClassImage({ classes: classes, classType: c.class }),
-      icon: configStateSelector.getClassIcon({ classes: classes, classType: c.class })
+      image: configStateSelector.getClassImage({ classes: classes, classType: c.classType }),
+      icon: configStateSelector.getClassIcon({ classes: classes, classType: c.classType })
     }))
 );
 
@@ -27,10 +27,10 @@ const getCharacterTrackerDetails = createSelector(
   ],
   (classes, rosterCharacters): CharacterTrackerModel[] =>
     rosterCharacters.map(c => ({
-      id: c.id,
+      id: c.characterId,
       name: c.name,
       iLvl: c.iLvl,
-      classIcon: configStateSelector.getClassIcon({ classes: classes, classType: c.class }),
+      classIcon: configStateSelector.getClassIcon({ classes: classes, classType: c.classType }),
       tracker: c.tracker
     }))
 );

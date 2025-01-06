@@ -1,11 +1,9 @@
-import TrackerItemModel from '../tracker/TrackerItemModel.ts';
-
 type RosterCharacterModel = {
   id: string;
-  class: string;
+  characterId: string;
+  classType: string;
   name: string;
   iLvl: string;
-  tracker: TrackerItemModel[];
 }
 
 export default RosterCharacterModel;

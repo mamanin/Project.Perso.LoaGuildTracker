@@ -44,6 +44,12 @@ public class NotifyingTableClient : TableClient
 
         return response;
     }
+    
+    // TODO: try:
+    // private override async Task SubmitTransactionAsync(IEnumerable<TableTransactionAction> transactions, CancellationToken cancellationToken = default)
+    // {
+    //     var response = await base.SubmitTransactionAsync(transactions, cancellationToken);
+    // }
 
     // TODO: Implement the update and delete methods.
 }

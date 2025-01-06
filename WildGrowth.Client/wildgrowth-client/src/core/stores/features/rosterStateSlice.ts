@@ -15,12 +15,20 @@ export const rosterStateSlice = createSlice({
   reducers: {
     setRosterCharacters: (state, action: PayloadAction<RosterCharacterModel[]>) => {
       state.rosterCharacters = action.payload;
+    },
+    addCharacter: (state, action: PayloadAction<RosterCharacterModel>) => {
+      state.rosterCharacters = state.rosterCharacters.concat([action.payload]);
+    },
+    updateCharacter: (state, action: PayloadAction<RosterCharacterModel>) => {
+      state.rosterCharacters = state.rosterCharacters.map((x) => x.id === action.payload.id ? action.payload : x);
     }
   }
 });
 
 export const {
-  setRosterCharacters
+  setRosterCharacters,
+  addCharacter,
+  updateCharacter
 } = rosterStateSlice.actions;
 
 export default rosterStateSlice.reducer;

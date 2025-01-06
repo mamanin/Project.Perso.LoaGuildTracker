@@ -1,6 +1,5 @@
 import zIndexConfig from '../../core/configs/zIndexConfig.ts';
-import * as React from 'react';
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { Box } from '@mui/material';
 import ClickHandler from './ClickHandler.tsx';
 import EditIcon from '@mui/icons-material/Edit';
@@ -9,11 +8,13 @@ import CloseIcon from '@mui/icons-material/Close';
 import ControlPointIcon from '@mui/icons-material/ControlPoint';
 import colorConfig from '../../core/configs/colorConfig.ts';
 import sizeConfig from '../../core/configs/sizeConfig.ts';
+import ValidationResultModel from "../../core/models/common/ValidationResultModel.ts";
 
 type ItemCardProps = {
-  isCreateMode?: boolean;
+  isUpdateMode?: boolean;
   bgImage?: string;
   saveChanges: () => void;
+  isValid: () => ValidationResultModel;
   cancelChanges: () => void;
   children: (isEditing: boolean) => React.JSX.Element | undefined;
 }
@@ -31,13 +32,16 @@ const ItemCard = (props: ItemCardProps) => {
     setIsEditing(false);
 
   const saveChangesHandler = () => {
-    disableEditModeHandler();
+    if (!props.isValid().isValid)
+      return;
+
     props.saveChanges();
+    disableEditModeHandler();
   };
 
   const cancelChangesHandler = () => {
-    disableEditModeHandler();
     props.cancelChanges();
+    disableEditModeHandler();
   };
 
   return (
@@ -50,7 +54,7 @@ const ItemCard = (props: ItemCardProps) => {
           zIndex: isEditing ? zIndexConfig.itemCard.zIndex : 1,
           aspectRatio: sizeConfig.itemCard.aspectRatio,
           backgroundImage: props.bgImage ? `url(${props.bgImage})` : undefined,
-          border: props.isCreateMode ? `0.3rem solid ${colorConfig.app.backgroundColorLighter}` : undefined,
+          border: props.isUpdateMode || isEditing ? `0.3rem solid ${colorConfig.app.backgroundColorLighter}` : undefined,
           '& .hidden-child': {
             visibility: 'hidden'
           },
@@ -59,7 +63,7 @@ const ItemCard = (props: ItemCardProps) => {
           }
         }}>
         {
-          props.isCreateMode && !props.bgImage && (
+          props.isUpdateMode && !props.bgImage && (
             <ControlPointIcon
               className={'absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2'}
               sx={{
@@ -81,10 +85,10 @@ const ItemCard = (props: ItemCardProps) => {
                 onClick={cancelChangesHandler}/>
 
               <CheckIcon
-                className={'clickable svg-shadow'}
+                className={'svg-shadow' + (props.isValid().isValid ? ' clickable' : ' disable')}
                 onClick={saveChangesHandler}/>
             </Box>
-          ) : !props.isCreateMode && (
+          ) : !props.isUpdateMode && (
             <EditIcon
               className="hidden-child absolute right-3 bottom-2 svg-shadow"
               fontSize="small"/>

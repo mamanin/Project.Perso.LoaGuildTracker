@@ -1,4 +1,3 @@
-import * as React from 'react';
 import { CSSProperties, useEffect, useRef, useState } from 'react';
 import { Box, Typography } from '@mui/material';
 import colorConfig from '../../../core/configs/colorConfig.ts';
@@ -6,7 +5,7 @@ import advancementOptions from '../../../core/options/advancementOptions.ts';
 import TrackerItemModel from '../../../core/models/tracker/TrackerItemModel.ts';
 import AdvancementOptionModel from '../../../core/models/tracker/AdvancementOptionModel.ts';
 import TrackerPieSelectorStepsEnum from '../../../core/models/tracker/TrackerPieSelectorStepsEnum.ts';
-import { colorUtil } from '../../../core/utils/colorUtil.ts';
+import { pickTextColorBasedOnBgColor } from '../../../core/utils/colorUtil.ts';
 import ClickHandler from '../../shared/ClickHandler.tsx';
 import zIndexConfig from '../../../core/configs/zIndexConfig.ts';
 import PieOptionModel from '../../../core/models/tracker/PieOptonModel.ts';
@@ -143,7 +142,7 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
           variant="caption"
           className={'overflow-hidden text-ellipsis'}
           sx={{
-            color: colorUtil.pickTextColorBasedOnBgColor(advancementOption.color, '#fff', '#000')
+            color: pickTextColorBasedOnBgColor(advancementOption.color, '#fff', '#000')
           }}>
           {trackerItemSetup.mode ?? ''} {advancementOption.label} {trackerItemSetup.gate ? 'G' + trackerItemSetup.gate : ''}
         </Typography>

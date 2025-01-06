@@ -54,6 +54,19 @@ body, html, #root {
     background: #ffffff;
 }
 
+/* Input */
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+    -moz-appearance: textfield;
+}
+
 /* Class tooltip */
 .clickable {
     cursor: pointer;
@@ -93,4 +106,8 @@ body, html, #root {
     height: 2.5rem;
     z-index: -1;
     border-radius: 50%;
+}
+
+.flex-3 {
+    flex: 3;
 }

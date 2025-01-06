@@ -20,7 +20,7 @@ const TrackerTable = (props: TrackerTableProps) => {
     <DataTable
       data={rosterRaidDetails}
       options={trackerTableOption(bossesColumns)}
-      hideOverflow={isSelecting.payload}/>
+      hideOverflow={isSelecting}/>
   );
 };
 

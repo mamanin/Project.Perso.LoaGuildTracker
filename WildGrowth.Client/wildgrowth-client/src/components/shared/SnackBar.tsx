@@ -1,4 +1,3 @@
-import * as React from 'react';
 import Snackbar from '@mui/material/Snackbar';
 import MuiAlert from '@mui/material/Alert';
 import { useDispatch, useSelector } from 'react-redux';
@@ -18,7 +17,7 @@ const SnackBar = () => {
     <Snackbar
       className={'min-w-[16rem]'}
       open={snackbarState.isOpen}
-      autoHideDuration={5000}
+      autoHideDuration={2000}
       onClose={handleClose}
       anchorOrigin={{
         vertical: 'top',

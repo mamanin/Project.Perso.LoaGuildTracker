@@ -29,7 +29,7 @@ const getClassesOptions = createSelector(
   ({ classes }): SelectOptionsModel<string>[] =>
     classes
       .map((c) => ({
-        label: c.name,
+        label: c.label,
         value: c.type
       }))
       .sort((a, b) =>
@@ -49,7 +49,7 @@ const getTrackerBossesColumns = createSelector(
       .map((boss: BossModel) =>
         new TableColumnModel(
           boss.type,
-          boss.name,
+          boss.label,
           trackerPieSelectorBuilder.build,
           {
             order: boss.order,
