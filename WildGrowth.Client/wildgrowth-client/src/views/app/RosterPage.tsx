@@ -7,7 +7,7 @@ import CharactersList from "../../components/app/roster/CharactersList.tsx";
 import Loader from "../../components/shared/Loader.tsx";
 
 const RosterPage = () => {
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
 
   const dispatch = useDispatch();
 
