@@ -29,7 +29,8 @@ const EditableSelect = <T, >(props: EditableSelectProps<T>) => {
         sx={{
           maxWidth: '100%',
           minWidth: '3.7rem',
-          width: `calc(1.8rem + 1ch + ${(valueLabel.length > 0 ? valueLabel.length : props.placeholder?.length)}ch) !important`
+          width: `calc(1.8rem + 1ch + ${(valueLabel.length > 0 ? valueLabel.length
+            : props.placeholder?.length)}ch) !important`
         }}>
         <SelectInputField<T>
           value={props.value}

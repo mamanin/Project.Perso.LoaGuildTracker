@@ -6,7 +6,7 @@ const routesNamesConfig = Object.freeze({
   },
   AUTH: {
     BASE: 'auth',
-    LOGIN: 'login',
+    LOGIN: 'login'
   }
 });
 

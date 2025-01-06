@@ -44,9 +44,9 @@ const updateValidatorOptions = (model: CharacterDetailsModel) => [
     value: model.iLvl,
     rules: [requiredRule, floatRule]
   }
-]
+];
 
 export {
   createValidatorOptions,
   updateValidatorOptions
-}
+};

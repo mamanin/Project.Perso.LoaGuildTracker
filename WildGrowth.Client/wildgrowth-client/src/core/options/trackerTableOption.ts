@@ -41,5 +41,4 @@ const trackerTableOption = (bossesColumns: TableColumnModel<CharacterTrackerMode
     }
   );
 
-
 export default trackerTableOption;

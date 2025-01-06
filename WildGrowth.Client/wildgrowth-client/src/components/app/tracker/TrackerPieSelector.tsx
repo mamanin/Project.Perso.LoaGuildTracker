@@ -131,7 +131,8 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
     <>
       <Box
         ref={pieBtnRef}
-        className={'relative whitespace-nowrap px-2 py-[0.03rem] rounded-xl w-full min-w-[5rem] flex justify-center ' + (!editMode ? 'clickable' : 'max-w-[5rem]')}
+        className={'relative whitespace-nowrap px-2 py-[0.03rem] rounded-xl w-full min-w-[5rem] flex justify-center ' + (!editMode
+          ? 'clickable' : 'max-w-[5rem]')}
         onClick={() => !editMode ? initEditModeHandler() : undefined}
         sx={{
           outline: editMode ? `0.065rem solid ${colorConfig.colors.white}` : 'none',
@@ -144,7 +145,8 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
           sx={{
             color: pickTextColorBasedOnBgColor(advancementOption.color, '#fff', '#000')
           }}>
-          {trackerItemSetup.mode ?? ''} {advancementOption.label} {trackerItemSetup.gate ? 'G' + trackerItemSetup.gate : ''}
+          {trackerItemSetup.mode ?? ''} {advancementOption.label} {trackerItemSetup.gate ? 'G' + trackerItemSetup.gate
+          : ''}
         </Typography>
       </Box>
 

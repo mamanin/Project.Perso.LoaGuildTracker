@@ -32,7 +32,7 @@ const NavbarContentManager = () => {
         dispatch(setGuildOptions(ToSelectOptionsModel(guilds)));
       })
       .finally(() => setIsLoading(false));
-  }
+  };
 
   if (isLoading) {
     return <></>;

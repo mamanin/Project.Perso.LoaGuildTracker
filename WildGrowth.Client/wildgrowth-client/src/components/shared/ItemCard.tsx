@@ -48,13 +48,15 @@ const ItemCard = (props: ItemCardProps) => {
     <>
       <Box
         onClick={() => !isEditing ? enableEditModeHandler() : undefined}
-        className={'item-card relative px-3 py-2 bg-cover bg-center bg-no-repeat rounded-xl' + (!isEditing ? ' clickable' : '')}
+        className={'item-card relative px-3 py-2 bg-cover bg-center bg-no-repeat rounded-xl' + (!isEditing
+          ? ' clickable' : '')}
         sx={{
           minHeight: sizeConfig.itemCard.minHeight,
           zIndex: isEditing ? zIndexConfig.itemCard.zIndex : 1,
           aspectRatio: sizeConfig.itemCard.aspectRatio,
           backgroundImage: props.bgImage ? `url(${props.bgImage})` : undefined,
-          border: props.isUpdateMode || isEditing ? `0.3rem solid ${colorConfig.app.backgroundColorLighter}` : undefined,
+          border: props.isUpdateMode || isEditing ? `0.3rem solid ${colorConfig.app.backgroundColorLighter}`
+            : undefined,
           '& .hidden-child': {
             visibility: 'hidden'
           },

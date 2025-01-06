@@ -36,7 +36,7 @@ const CharactersList = () => {
         rosterCharactersDetails.map((character) => (
           <UpsertCharacterCard
             key={character.id}
-              characterDetails={character}/>
+            characterDetails={character}/>
         ))
       }
       <UpsertCharacterCard

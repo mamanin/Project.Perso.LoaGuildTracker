@@ -6,17 +6,17 @@ const useMsalService = () => {
   const account = useAccount();
 
   const loginRequest = {
-    scopes: msalConfig.scopes,
+    scopes: msalConfig.scopes
   };
 
   const logoutRequest = {
     account: account,
-    postLogoutRedirectUri: import.meta.env.VITE_APP_URL,
+    postLogoutRedirectUri: import.meta.env.VITE_APP_URL
   };
 
   const login = async () => {
     await instance.loginRedirect(loginRequest);
-  }
+  };
 
   const initializeAccount = async () => {
     const current = accounts
@@ -53,7 +53,7 @@ const useMsalService = () => {
     login,
     acquireToken,
     initializeAccount,
-    logout,
+    logout
   };
 };
 
