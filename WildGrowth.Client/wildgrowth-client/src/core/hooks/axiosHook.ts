@@ -3,7 +3,7 @@ import axios, { AxiosError, type AxiosRequestConfig } from "axios";
 import { msalConfig } from "../configs/msalConfig.ts";
 
 const useAxios = () => {
-  const { acquireToken } = useMsalService();
+  const { acquireToken, logout } = useMsalService();
 
   const configureAxios = () => {
     axios.defaults.baseURL = import.meta.env.VITE_API_URL;
@@ -41,6 +41,9 @@ const useAxios = () => {
             return Promise.reject(refreshError);
           }
         }
+
+        if (originalRequest._retry)
+          await logout();
 
         return Promise.reject(error);
       }

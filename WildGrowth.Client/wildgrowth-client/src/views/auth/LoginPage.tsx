@@ -1,16 +1,12 @@
-﻿import { useMsal } from '@azure/msal-react';
+﻿import useMsalService from "../../core/hooks/msalServiceHook.ts";
 
 const LoginPage = () => {
-  const { instance } = useMsal();
-
-  const initializeSignIn = () => {
-    instance.loginRedirect().then();
-  };
+  const { login } = useMsalService();
 
   return (
     <>
       LoginPage
-      <div onClick={initializeSignIn}>Sign in</div>
+      <div onClick={login}>Sign in</div>
     </>
   );
 };

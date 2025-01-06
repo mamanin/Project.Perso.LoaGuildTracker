@@ -16,9 +16,7 @@ const PageWrapper = (props: Props) => {
     }
   }, [dispatch, props]);
 
-  return (
-    <>{props.children}</>
-  );
+  return props.children;
 };
 
 export default PageWrapper;

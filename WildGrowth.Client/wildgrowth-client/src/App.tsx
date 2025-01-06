@@ -14,9 +14,9 @@ import useAxios from "./core/hooks/axiosHook.ts";
 
 function App() {
   const dispatch = useDispatch();
+  const { acquireToken, initializeAccount } = useMsalService();
   const { accounts, instance, inProgress } = useMsal();
   const isAuthenticated = useIsAuthenticated();
-  const { initializeAccount } = useMsalService();
   const account = useAccount();
   const { configureAxios } = useAxios();
 
@@ -26,7 +26,6 @@ function App() {
     configureAxios();
   }, []);
 
-  // TODO: move to GuardProvider component
   useEffect(() => {
     if (inProgress !== InteractionStatus.None) {
       console.log('Waiting for authentication...');
@@ -50,10 +49,11 @@ function App() {
   }, [inProgress, isAuthenticated, accounts, instance]);
 
   useEffect(() => {
-    if (!account)
+    if (!account || !instance)
       return;
 
-    loadConfiguration();
+    acquireToken()
+      .then(() => loadConfiguration());
   }, [account]);
 
   const redirectTo = (path: string) => {

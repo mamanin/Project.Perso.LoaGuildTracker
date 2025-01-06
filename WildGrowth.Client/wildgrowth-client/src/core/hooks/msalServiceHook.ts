@@ -5,7 +5,7 @@ const useMsalService = () => {
   const { accounts, instance } = useMsal();
   const account = useAccount();
 
-  const tokenRequest = {
+  const loginRequest = {
     scopes: msalConfig.scopes,
   };
 
@@ -14,31 +14,30 @@ const useMsalService = () => {
     postLogoutRedirectUri: import.meta.env.VITE_APP_URL,
   };
 
+  const login = async () => {
+    await instance.loginRedirect(loginRequest);
+  }
+
   const initializeAccount = async () => {
     const current = accounts
       .find((u) => u.environment === msalConfig.b2cPolicies.authorityDomain) ?? null;
 
-    instance.setActiveAccount(current);
-
     if (!current) await logout();
 
-    if (current?.idToken) {
-      localStorage.setItem(msalConfig.tokenKey, current.idToken);
-      return;
-    }
-
-    await acquireToken();
+    instance.setActiveAccount(current);
   };
 
   const acquireToken = async () => {
+    await instance.initialize();
+
     console.log("Acquiring token silently...");
 
     try {
-      const authResult = await instance.acquireTokenSilent(tokenRequest);
+      const authResult = await instance.acquireTokenSilent(loginRequest);
 
-      localStorage.setItem(msalConfig.tokenKey, authResult.idToken);
+      localStorage.setItem(msalConfig.tokenKey, authResult.accessToken);
 
-      return authResult.idToken;
+      return authResult.accessToken;
     } catch (error) {
       console.error("Failed to acquire token silently:", error);
       await logout();
@@ -51,10 +50,9 @@ const useMsalService = () => {
   };
 
   return {
-    tokenRequest,
-    logoutRequest,
-    initializeAccount,
+    login,
     acquireToken,
+    initializeAccount,
     logout,
   };
 };
