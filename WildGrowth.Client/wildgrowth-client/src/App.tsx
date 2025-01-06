@@ -18,7 +18,7 @@ function App() {
   const { accounts, instance, inProgress } = useMsal();
   const isAuthenticated = useIsAuthenticated();
   const account = useAccount();
-  const { configureAxios } = useAxios();
+  const configureAxios = useAxios();
 
   const [canRender, setCanRender] = useState<boolean>(false);
 

@@ -50,9 +50,7 @@ const useAxios = () => {
     );
   };
 
-  return {
-    configureAxios
-  };
+  return configureAxios;
 };
 
 export default useAxios;
