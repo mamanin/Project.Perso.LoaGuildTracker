@@ -2,12 +2,12 @@ import SelectInputField from "../../shared/SelectInputField.tsx";
 import { useEffect, useState } from "react";
 import { guildService } from "../../../core/services/guildService.ts";
 import { ToSelectOptionsModel } from "../../../core/utils/mapperUtil.ts";
-import { setGuild, setGuildOptions } from "../../../core/stores/features/trackerStateSlice.ts";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../../../core/stores/store.ts";
+import { setGuild, setGuildOptions } from "../../../core/stores/features/commonStateSlice.ts";
 
 const GuildSelector = () => {
-  const { guild, guildOptions } = useSelector((state: RootState) => state.trackerState);
+  const { guild, guildOptions } = useSelector((state: RootState) => state.commonState);
   const dispatch = useDispatch();
 
   const [isLoading, setIsLoading] = useState<boolean>(true);
