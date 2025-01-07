@@ -1,5 +1,6 @@
 import { useAccount, useMsal } from "@azure/msal-react";
 import { msalConfig } from "../configs/msalConfig.ts";
+import localStorageConfig from "../configs/localStorageConfig.ts";
 
 const useMsalService = () => {
   const { accounts, instance } = useMsal();
@@ -35,7 +36,7 @@ const useMsalService = () => {
     try {
       const authResult = await instance.acquireTokenSilent(loginRequest);
 
-      localStorage.setItem(msalConfig.tokenKey, authResult.accessToken);
+      localStorage.setItem(localStorageConfig.tokenKey, authResult.accessToken);
 
       return authResult.accessToken;
     } catch (error) {
@@ -45,7 +46,7 @@ const useMsalService = () => {
   };
 
   const logout = async () => {
-    localStorage.removeItem(msalConfig.tokenKey);
+    localStorage.removeItem(localStorageConfig.tokenKey);
     await instance.logoutRedirect(logoutRequest);
   };
 

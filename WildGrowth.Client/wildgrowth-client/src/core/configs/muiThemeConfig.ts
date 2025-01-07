@@ -131,7 +131,8 @@ const muiThemeConfig = createTheme({
           // Default input
           '&:not(.MuiInputBase-sizeSmall)': {
             '& .MuiInputBase-input': {
-              padding: '0.2rem 0.6rem'
+              width: '12.5rem',
+              padding: '0.3rem 0.8rem'
             }
           },
 

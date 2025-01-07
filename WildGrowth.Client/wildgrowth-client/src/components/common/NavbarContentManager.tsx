@@ -1,49 +1,20 @@
-import GuildSelector from "../app/tracker/GuildSelector.tsx";
+import GuildSelector from "../app/common/GuildSelector.tsx";
+import { hasFeature } from "../../core/configs/routesConfig.ts";
 import { useEffect, useState } from "react";
-import { guildService } from "../../core/services/guildService.ts";
-import { useDispatch } from "react-redux";
-import routesNamesConfig from "../../core/configs/routesNamesConfig.ts";
-import { setGuildOptions } from "../../core/stores/features/trackerStateSlice.ts";
-import { ToSelectOptionsModel } from "../../core/utils/mapperUtil.ts";
+import RoutesNamesModel from "../../core/models/common/RoutesNamesModel.ts";
 
 const NavbarContentManager = () => {
-  const dispatch = useDispatch();
-
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [route, setRoute] = useState<string[]>([]);
 
   useEffect(() => {
-    switch (window.location.pathname) {
-      case `/${routesNamesConfig.APP.BASE}/${routesNamesConfig.APP.TRACKER}`:
-        loadGuilds();
-        break;
-      default:
-        setIsLoading(false);
-    }
+    setRoute(window.location.pathname.split("/").slice(1).map(x => x.toUpperCase()));
+  }, [window.location.pathname]);
 
-    return () => setIsLoading(true);
-  }, []);
-
-  const loadGuilds = () => {
-    guildService
-      .getGuilds()
-      .then(guilds => {
-        console.log(guilds);
-        console.log(ToSelectOptionsModel(guilds));
-        dispatch(setGuildOptions(ToSelectOptionsModel(guilds)));
-      })
-      .finally(() => setIsLoading(false));
-  };
-
-  if (isLoading) {
-    return <></>;
+  if (hasFeature(route as [keyof RoutesNamesModel, "BASE"], "navbar:guild-selector")) {
+    return <GuildSelector/>;
   }
 
-  switch (window.location.pathname) {
-    case `/${routesNamesConfig.APP.BASE}/${routesNamesConfig.APP.TRACKER}`:
-      return <GuildSelector/>;
-    default:
-      return <></>;
-  }
+  return <></>;
 };
 
 export default NavbarContentManager;

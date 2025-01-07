@@ -1,6 +1,6 @@
 import useMsalService from "./msalServiceHook.ts";
 import axios, { AxiosError, type AxiosRequestConfig } from "axios";
-import { msalConfig } from "../configs/msalConfig.ts";
+import localStorageConfig from "../configs/localStorageConfig.ts";
 
 const useAxios = () => {
   const { acquireToken, logout } = useMsalService();
@@ -10,7 +10,7 @@ const useAxios = () => {
 
     axios.interceptors.request.use(
       async (config) => {
-        const token = localStorage.getItem(msalConfig.tokenKey);
+        const token = localStorage.getItem(localStorageConfig.tokenKey);
 
         if (token)
           config.headers.Authorization = `Bearer ${token}`;

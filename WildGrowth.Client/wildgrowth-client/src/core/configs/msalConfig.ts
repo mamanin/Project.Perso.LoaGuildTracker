@@ -1,7 +1,5 @@
 import { Configuration, LogLevel } from '@azure/msal-browser';
 
-const tokenKey = "token";
-
 const b2cPolicies = {
   names: {
     signUpSignIn: import.meta.env.VITE_AUTH_POLICY_SIGNUP_SIGNIN
@@ -37,7 +35,6 @@ const scopes: string[] = [
 ];
 
 export const msalConfig = {
-  tokenKey,
   b2cPolicies,
   config,
   scopes

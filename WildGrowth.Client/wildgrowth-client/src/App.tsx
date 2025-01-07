@@ -8,7 +8,7 @@ import { configService } from './core/services/configService.ts';
 import { useEffect, useState } from 'react';
 import AuthLayout from './components/common/AuthLayout.tsx';
 import { InteractionStatus } from '@azure/msal-browser';
-import routesNamesConfig from "./core/configs/routesNamesConfig.ts";
+import routesConfig from "./core/configs/routesConfig.ts";
 import useMsalService from "./core/hooks/msalServiceHook.ts";
 import useAxios from "./core/hooks/axiosHook.ts";
 
@@ -33,15 +33,15 @@ function App() {
     }
 
     if (!isAuthenticated) {
-      window.location.href.includes(`/${routesNamesConfig.AUTH.LOGIN}`)
+      window.location.href.includes(`/${routesConfig.AUTH.LOGIN}`)
         ? renderApp()
-        : redirectTo(`/${routesNamesConfig.AUTH.BASE}/${routesNamesConfig.AUTH.LOGIN}`);
+        : redirectTo(`/${routesConfig.AUTH.BASE}/${routesConfig.AUTH.LOGIN}`);
       return;
     }
 
-    window.location.href.includes(`/${routesNamesConfig.APP.BASE}`)
+    window.location.href.includes(`/${routesConfig.APP.BASE}`)
       ? initializeAccount()
-      : redirectTo(`/${routesNamesConfig.APP.BASE}/${routesNamesConfig.APP.TRACKER}`);
+      : redirectTo(`/${routesConfig.APP.BASE}/${routesConfig.APP.TRACKER}`);
 
     return () => {
       setCanRender(false);
@@ -86,16 +86,16 @@ function App() {
   return canRender && (
     <BrowserRouter>
       <Routes>
-        <Route path={`/${routesNamesConfig.AUTH.BASE}`} element={<AuthLayout/>}>
+        <Route path={`/${routesConfig.AUTH.BASE}`} element={<AuthLayout/>}>
           {authRoutes}
         </Route>
 
-        <Route path={`/${routesNamesConfig.APP.BASE}`} element={<MainLayout/>}>
+        <Route path={`/${routesConfig.APP.BASE}`} element={<MainLayout/>}>
           {appRoutes}
         </Route>
 
         <Route path="*" element={
-          <Navigate to={`/${routesNamesConfig.APP.BASE}/${routesNamesConfig.APP.TRACKER}`} replace/>
+          <Navigate to={`/${routesConfig.APP.BASE}/${routesConfig.APP.TRACKER}`} replace/>
         }/>
       </Routes>
     </BrowserRouter>
