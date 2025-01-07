@@ -1,18 +1,20 @@
 import GuildSelector from "../app/common/GuildSelector.tsx";
-import { hasFeature } from "../../core/configs/routesConfig.ts";
 import { useEffect, useState } from "react";
 import RoutesNamesModel from "../../core/models/common/RoutesNamesModel.ts";
+import { getRoutesSatisfierFromPath, hasFeature } from "../../core/utils/routesUtil.ts";
 
 const NavbarContentManager = () => {
-  const [route, setRoute] = useState<string[]>([]);
+  const [route, setRoute] = useState<[keyof RoutesNamesModel, keyof RoutesNamesModel[keyof RoutesNamesModel]] | undefined>();
 
   useEffect(() => {
-    setRoute(window.location.pathname.split("/").slice(1).map(x => x.toUpperCase()));
+    setRoute(getRoutesSatisfierFromPath(window.location));
   }, [window.location.pathname]);
 
-  if (hasFeature(route as [keyof RoutesNamesModel, "BASE"], "navbar:guild-selector")) {
+  if (!route)
+    return <></>;
+
+  if (hasFeature(route, "navbar:guild-selector"))
     return <GuildSelector/>;
-  }
 
   return <></>;
 };

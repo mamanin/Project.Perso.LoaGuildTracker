@@ -15,7 +15,7 @@ const routesConfig = Object.freeze({
 export default routesConfig;
 
 // Overkill but it was fun to implement :D
-const routesFeaturesConfig = Object.freeze({
+export const routesFeaturesConfig = Object.freeze({
   APP: {
     TRACKER: [
       "navbar:guild-selector"
@@ -23,14 +23,3 @@ const routesFeaturesConfig = Object.freeze({
   },
   AUTH: {}
 } as const satisfies RoutesSatisfier);
-
-export const hasFeature = <
-  Base extends keyof RoutesNamesModel,
-  Route extends keyof RoutesNamesModel[Base]
->(
-  route: [Base, Route],
-  feature: string
-): boolean =>
-  // @ts-expect-error: Partial expected issue
-  (routesFeaturesConfig[route[0]]?.[route[1]] ?? [])
-    .includes(feature) ?? false;
