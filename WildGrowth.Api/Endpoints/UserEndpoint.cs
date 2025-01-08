@@ -15,39 +15,12 @@ public class UserEndpoint : IEndpoint
         var users = endpoints
             .MapGroup(RoutesPathConstants.Users)
             .RequireAuthorization();
-
-        users
-            .MapGet(
-                string.Empty,
-                async (
-                    [AsParameters] GetObjectQuery query,
-                    IQueryBus bus,
-                    CancellationToken cancellationToken = default
-                ) =>
-                {
-                    var result =
-                        await bus.SendQueryAsync<GetObjectQuery, UserResponse>(
-                            query,
-                            cancellationToken
-                        );
-
-                    return Results.Ok(result);
-                })
-            .InjectObjectId()
-            .Validate<GetObjectQuery>()
-            .Produces(StatusCodes.Status200OK)
-            .ProducesProblem(StatusCodes.Status403Forbidden)
-            .ProducesProblem(StatusCodes.Status401Unauthorized)
-            .ProducesProblem(StatusCodes.Status404NotFound)
-            .WithName(nameof(GetObjectQuery))
-            .WithSummary("Get user.")
-            .WithDescription("Get the authenticated user.");
-
+        
         users
             .MapPost(
-                string.Empty,
+                "/me",
                 async (
-                    [AsParameters] CreateObjectCommand command,
+                    [AsParameters] GetOrCreateUserCommand command,
                     ICommandBus bus,
                     CancellationToken cancellationToken = default
                 ) =>
@@ -61,12 +34,12 @@ public class UserEndpoint : IEndpoint
                     return Results.Ok(result);
                 })
             .InjectObjectId()
-            .Validate<CreateObjectCommand>()
+            .Validate<GetOrCreateUserCommand>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
-            .WithName(nameof(CreateObjectCommand))
-            .WithSummary("Create user.")
-            .WithDescription("Create the authenticated user.");
+            .WithName(nameof(GetOrCreateUserCommand))
+            .WithSummary("Get or create user.")
+            .WithDescription("Get or create if not exist the authenticated user.");
     }
 }

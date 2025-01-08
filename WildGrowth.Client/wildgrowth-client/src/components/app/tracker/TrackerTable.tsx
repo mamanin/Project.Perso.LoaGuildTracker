@@ -2,7 +2,6 @@ import DataTable from '../../shared/DataTable.tsx';
 import trackerTableOption from '../../../core/options/trackerTableOption.ts';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../core/stores/store.ts';
-import { rosterStateSelector } from '../../../core/stores/selectors/rosterStateSelector.ts';
 import { configStateSelector } from '../../../core/stores/selectors/configStateSelector.ts';
 
 type TrackerTableProps = {
@@ -10,17 +9,32 @@ type TrackerTableProps = {
 }
 
 const TrackerTable = (props: TrackerTableProps) => {
-  const { isSelecting } = useSelector((state: RootState) => state.trackerState);
-  const bossesColumns = useSelector((state: RootState) => configStateSelector.getTrackerBossesColumns(state));
-  const rosterRaidDetails = useSelector((state: RootState) => rosterStateSelector.getCharacterTrackerDetails(state));
+  const { isSelecting, userTracker, guildMemberTrackers } = useSelector((state: RootState) => state.trackerState);
+  const raidsColumns = useSelector((state: RootState) => configStateSelector.getTrackerRaidsColumns(state));
 
+  console.log(userTracker);
   console.log(props);
 
-  return (
-    <DataTable
-      data={rosterRaidDetails}
-      options={trackerTableOption(bossesColumns)}
-      hideOverflow={isSelecting}/>
+  // TODO: optimize update
+
+  return userTracker && guildMemberTrackers && (
+    <>
+      <DataTable
+        key={userTracker.userId}
+        data={userTracker.characters}
+        options={trackerTableOption(raidsColumns)}
+        hideOverflow={isSelecting}/>
+
+      {
+        guildMemberTrackers.map((guildMemberTracker) => (
+          <DataTable
+            key={guildMemberTracker.userId}
+            data={guildMemberTracker.characters}
+            options={trackerTableOption(raidsColumns)}
+            hideOverflow={isSelecting}/>
+        ))
+      }
+    </>
   );
 };
 

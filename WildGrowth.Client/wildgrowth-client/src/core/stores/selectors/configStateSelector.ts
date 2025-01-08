@@ -3,9 +3,9 @@ import ClassModel from '../../models/config/ClassModel.ts';
 import { createSelector } from '@reduxjs/toolkit';
 import { RootState } from '../store.ts';
 import TableColumnModel from '../../models/common/TableColumnModel.ts';
-import CharacterTrackerModel from '../../models/tracker/CharacterTrackerModel.ts';
+import CharacterTrackerDisplayModel from '../../models/tracker/CharacterTrackerDisplayModel.ts';
 import { trackerPieSelectorBuilder } from '../../builders/trackerPieSelectorBuilder.ts';
-import BossModel from '../../models/config/BossModel.ts';
+import RaidModel from '../../models/config/RaidModel.ts';
 import tableConfig from '../../configs/tableConfig.ts';
 
 const getClassDetails = createSelector(
@@ -16,8 +16,7 @@ const getClassDetails = createSelector(
 
 const getClassImage = createSelector(
   [(state: { classes: ClassModel[], classType: string }) => getClassDetails(state)],
-  (item): string =>
-    item?.imageUrl ?? '');
+  (item): string => item?.imageUrl ?? '');
 
 const getClassIcon = createSelector(
   [(state: { classes: ClassModel[], classType: string }) => getClassDetails(state)],
@@ -36,23 +35,23 @@ const getClassesOptions = createSelector(
         a.label.localeCompare(b.label))
 );
 
-const getBossDetails = createSelector(
-  [(state: { bosses: BossModel[], bossType: string }) => state],
-  ({ bosses, bossType }): BossModel | undefined =>
-    bosses
-      .find(c => c.type === bossType));
+const getRaidDetails = createSelector(
+  [(state: { raids: RaidModel[], raidType: string }) => state],
+  ({ raids, raidType }): RaidModel | undefined =>
+    raids
+      .find(c => c.type === raidType));
 
-const getTrackerBossesColumns = createSelector(
-  [(state: RootState) => state.configState.bosses],
-  (bosses): TableColumnModel<CharacterTrackerModel>[] =>
-    bosses
-      .map((boss: BossModel) =>
+const getTrackerRaidsColumns = createSelector(
+  [(state: RootState) => state.configState.raids],
+  (raids): TableColumnModel<CharacterTrackerDisplayModel>[] =>
+    raids
+      .map((raid: RaidModel) =>
         new TableColumnModel(
-          boss.type,
-          boss.label,
+          raid.type,
+          raid.label,
           trackerPieSelectorBuilder.build,
           {
-            order: boss.order,
+            order: raid.order,
             ...tableConfig.cell.tracker.style
           }))
       .sort((a, b) =>
@@ -64,6 +63,6 @@ export const configStateSelector = {
   getClassImage,
   getClassIcon,
   getClassesOptions,
-  getBossDetails,
-  getTrackerBossesColumns
+  getRaidDetails,
+  getTrackerRaidsColumns
 };

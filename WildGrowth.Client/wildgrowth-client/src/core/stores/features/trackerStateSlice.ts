@@ -1,11 +1,14 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import UserTrackerDisplayModel from "../../models/tracker/UserTrackerDisplayModel.ts";
 
 type trackerState = {
   isSelecting: boolean,
+  userTracker?: UserTrackerDisplayModel,
+  guildMemberTrackers?: UserTrackerDisplayModel[],
 };
 
 const initialState: trackerState = {
-  isSelecting: false,
+  isSelecting: false
 };
 
 export const trackerStateSlice = createSlice({
@@ -14,12 +17,20 @@ export const trackerStateSlice = createSlice({
   reducers: {
     setOpenSelector: (state, action: PayloadAction<boolean>) => {
       state.isSelecting = action.payload;
+    },
+    setUserTracker: (state, action: PayloadAction<UserTrackerDisplayModel>) => {
+      state.userTracker = action.payload;
+    },
+    setGuildMemberTrackers: (state, action: PayloadAction<UserTrackerDisplayModel[]>) => {
+      state.guildMemberTrackers = action.payload;
     }
   }
 });
 
 export const {
   setOpenSelector,
+  setUserTracker,
+  setGuildMemberTrackers
 } = trackerStateSlice.actions;
 
 export default trackerStateSlice.reducer;

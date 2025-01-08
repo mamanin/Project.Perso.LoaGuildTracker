@@ -1,0 +1,45 @@
+import { useDispatch, useSelector } from "react-redux";
+import { RootState } from "../store.ts";
+import { configStateSelector } from "../selectors/configStateSelector.ts";
+import CharacterTrackerModel from "../../models/tracker/CharacterTrackerModel.ts";
+import UserTrackerModel from "../../models/tracker/UserTrackerModel.ts";
+import UserTrackerDisplayModel from "../../models/tracker/UserTrackerDisplayModel.ts";
+import CharacterTrackerDisplayModel from "../../models/tracker/CharacterTrackerDisplayModel.ts";
+import { setGuildMemberTrackers, setUserTracker } from "../features/trackerStateSlice.ts";
+
+const useTrackerHandler = () => {
+  const { user } = useSelector((state: RootState) => state.userState);
+  const { classes } = useSelector((state: RootState) => state.configState);
+  const dispatch = useDispatch();
+
+  const toCharacterTrackerDisplayModel = (character: CharacterTrackerModel): CharacterTrackerDisplayModel => ({
+    ...character,
+    icon: configStateSelector.getClassIcon({ classes: classes, classType: character.classType }),
+  });
+
+  const toUserTrackerDisplayModel = (userTracker: UserTrackerModel): UserTrackerDisplayModel => ({
+    ...userTracker,
+    characters: userTracker.characters.map(toCharacterTrackerDisplayModel),
+  });
+
+  const setGuildTracker = (tracker: UserTrackerModel[]) => {
+    const [userTracker, guildMemberTrackers] = tracker.reduce<[UserTrackerModel | undefined, UserTrackerModel[]]>(
+      (acc, item) =>
+        item.userId === user!.id ? [item, acc[1]] : [acc[0], [...acc[1], item]],
+      [undefined, []]
+    );
+
+    if (!userTracker)
+      return;
+
+    dispatch(setUserTracker(toUserTrackerDisplayModel(userTracker)));
+    dispatch(setGuildMemberTrackers(guildMemberTrackers.map(toUserTrackerDisplayModel)));
+  }
+
+
+  return {
+    setGuildTracker
+  };
+};
+
+export default useTrackerHandler;

@@ -1,5 +1,6 @@
 import TableOptionModel from '../../core/models/common/TableOptionModel.ts';
-import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
+import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Theme, Typography } from '@mui/material';
+import { SxProps } from "@mui/system";
 
 type DataTableProps = {
   data: any[];
@@ -48,7 +49,7 @@ const DataTable = (props: DataTableProps) =>
                         sx={{
                           ...col._options.cells,
                           ...col._options.bodyCells
-                        }}>
+                        } as SxProps<Theme>}>
                         {
                           col._layoutBuilder({
                             key: col._key,

@@ -1,5 +1,4 @@
 type ClassModel = {
-  id: string;
   label: string;
   group: string;
   role: string;

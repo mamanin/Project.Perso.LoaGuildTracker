@@ -1,20 +1,18 @@
 import { Box } from '@mui/material';
-import { useLayoutEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useEffect, useState } from 'react';
 import { characterService } from "../../core/services/characterService.ts";
-import { setRosterCharacters } from "../../core/stores/features/rosterStateSlice.ts";
 import CharactersList from "../../components/app/roster/CharactersList.tsx";
 import Loader from "../../components/shared/Loader.tsx";
+import useRosterHandler from "../../core/stores/handlers/rosterHandler.ts";
 
 const RosterPage = () => {
+  const { setCharacters } = useRosterHandler();
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
-  const dispatch = useDispatch();
-
-  useLayoutEffect(() => {
+  useEffect(() => {
     characterService
       .getRosterCharacters()
-      .then((characters) => dispatch(setRosterCharacters(characters)))
+      .then(setCharacters)
       .finally(() => setIsLoading(false));
 
     return () => setIsLoading(true);

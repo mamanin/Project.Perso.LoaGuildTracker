@@ -11,10 +11,9 @@ const PageWrapper = (props: Props) => {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    if (props.state) {
+    if (props.state)
       dispatch(setPageView(props.state));
-    }
-  }, [dispatch, props]);
+  }, [props]);
 
   return props.children;
 };

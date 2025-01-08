@@ -7,7 +7,6 @@ import { setIsSidebarCollapsed } from '../../core/stores/features/appStateSlice.
 import { useMsal } from '@azure/msal-react';
 import NavbarContentManager from "./NavbarContentManager.tsx";
 import useMsalService from "../../core/hooks/msalServiceHook.ts";
-import assets from "../../core/assets";
 
 const Navbar = () => {
   const { instance } = useMsal();
@@ -32,12 +31,12 @@ const Navbar = () => {
           sx={{ color: colorConfig.colors.white }}/>
       </Box>
 
-      <img
-        src={assets.app.loa_icon}
-        className={'object-contain'}
-        alt={'loa_icon'}
-        style={{ height: `calc(${sizeConfig.navbar.height} - 1.5rem)` }}
-      />
+      {/*<img*/}
+      {/*  src={assets.app.loa_icon}*/}
+      {/*  className={'object-contain'}*/}
+      {/*  alt={'loa_icon'}*/}
+      {/*  style={{ height: `calc(${sizeConfig.navbar.height} - 1.5rem)` }}*/}
+      {/*/>*/}
 
       <Box className={'flex-1'}/>
 

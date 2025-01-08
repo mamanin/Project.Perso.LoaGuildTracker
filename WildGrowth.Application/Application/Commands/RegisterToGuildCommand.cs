@@ -12,7 +12,7 @@ using WildGrowth.Domain.Entities.Tables;
 namespace WildGrowth.Application.Application.Commands;
 
 /// <summary>
-///     Command to register to a guild.
+///     Command to register a user to a guild.
 /// </summary>
 public class RegisterToGuildCommand : InjectableObjectIdRequest, IRequest<KeyValuePair<Guid, string>>
 {
@@ -71,7 +71,7 @@ public class RegisterToGuildCommandHandler : IRequestHandler<RegisterToGuildComm
 
         await _userGuildRelationRepository.CreateAsync(
             UserGuildRelation.Create(
-                user.UserId,
+                user.Id,
                 guild.GuildId,
                 user.Pseudo,
                 guild.GuildName,

@@ -8,13 +8,14 @@ const routesConfig = Object.freeze({
   },
   AUTH: {
     BASE: 'auth',
-    LOGIN: 'login'
+    LOGIN: 'login',
+    REGISTER: 'register'
   }
 } as RoutesNamesModel);
 
 export default routesConfig;
 
-// Overkill but it was fun to implement :D
+// Overkill but it was fun to implement 👍
 export const routesFeaturesConfig = Object.freeze({
   APP: {
     TRACKER: [

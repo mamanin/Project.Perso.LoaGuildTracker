@@ -8,7 +8,7 @@ const getRequest = async <T>(url: string, config?: AxiosRequestConfig): Promise<
       throw err;
     });
 
-const postRequest = async <T, D>(url: string, data: D, config?: AxiosRequestConfig): Promise<T> =>
+const postRequest = async <T, D>(url: string, data?: D, config?: AxiosRequestConfig): Promise<T> =>
   await axios
     .post<T>(url, data, config)
     .then((response: AxiosResponse<T>) => response.data)

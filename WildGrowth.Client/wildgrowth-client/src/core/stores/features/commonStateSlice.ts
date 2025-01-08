@@ -3,12 +3,12 @@ import SelectOptionsModel from '../../models/common/SelectOptionsModel.ts';
 import localStorageConfig from "../../configs/localStorageConfig.ts";
 
 type commonState = {
-  guild?: string,
+  guildId?: string,
   guildOptions: SelectOptionsModel<string>[]
 };
 
 const initialState: commonState = {
-  guild: localStorage.getItem(localStorageConfig.guildKey) || undefined,
+  guildId: localStorage.getItem(localStorageConfig.guildKey) || undefined,
   guildOptions: []
 };
 
@@ -16,21 +16,21 @@ export const commonStateSlice = createSlice({
   name: 'commonState',
   initialState,
   reducers: {
-    setGuild: (state, action: PayloadAction<string>) => {
-      state.guild = action.payload;
-      localStorage.setItem(localStorageConfig.guildKey, state.guild);
+    setGuildId: (state, action: PayloadAction<string>) => {
+      state.guildId = action.payload;
+      localStorage.setItem(localStorageConfig.guildKey, state.guildId);
     },
     setGuildOptions: (state, action: PayloadAction<SelectOptionsModel<string>[]>) => {
       state.guildOptions = action.payload;
 
-      if (!state.guild)
-        state.guild = state.guildOptions[0].value;
+      if (!state.guildId)
+        state.guildId = state.guildOptions[0].value;
     }
   }
 });
 
 export const {
-  setGuild,
+  setGuildId,
   setGuildOptions
 } = commonStateSlice.actions;
 

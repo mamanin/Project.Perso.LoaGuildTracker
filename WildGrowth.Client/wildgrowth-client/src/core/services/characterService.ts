@@ -1,19 +1,19 @@
-import RosterCharacterModel from '../models/config/RosterCharacterModel.ts';
+import CharacterModel from '../models/roster/CharacterModel.ts';
 import { baseService } from "./baseService.ts";
-import CharacterDetailsModel from "../models/roster/CharacterDetailsModel.ts";
+import CharacterDisplayModel from "../models/roster/CharacterDisplayModel.ts";
 
 const baseServicePath = '/characters';
 
 const getRosterCharacters = async () => {
-  return await baseService.getRequest<RosterCharacterModel[]>(baseServicePath);
+  return await baseService.getRequest<CharacterModel[]>(baseServicePath);
 };
 
-const createCharacter = async (character: CharacterDetailsModel) => {
-  return await baseService.postRequest<RosterCharacterModel, CharacterDetailsModel>(baseServicePath, character);
+const createCharacter = async (character: CharacterDisplayModel) => {
+  return await baseService.postRequest<CharacterModel, CharacterDisplayModel>(baseServicePath, character);
 };
 
-const updateCharacter = async (id: string, character: CharacterDetailsModel) => {
-  return await baseService.putRequest<RosterCharacterModel, CharacterDetailsModel>(`${baseServicePath}/${id}`, character);
+const updateCharacter = async (id: string, character: CharacterDisplayModel) => {
+  return await baseService.putRequest<CharacterModel, CharacterDisplayModel>(`${baseServicePath}/${id}`, character);
 };
 
 export const characterService = {

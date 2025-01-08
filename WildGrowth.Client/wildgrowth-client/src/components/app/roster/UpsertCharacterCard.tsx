@@ -3,33 +3,32 @@ import EditableTypography from '../../shared/EditableTypography.tsx';
 import EditableSelect from '../../shared/EditableSelect.tsx';
 import { useEffect, useState } from 'react';
 import ItemCard from '../../shared/ItemCard.tsx';
-import CharacterDetailsModel, { createValidatorOptions, initialCharacterDetailsModel, updateValidatorOptions } from '../../../core/models/roster/CharacterDetailsModel.ts';
+import CharacterDisplayModel, { createValidatorOptions, initialCharacterDisplayModel, updateValidatorOptions } from '../../../core/models/roster/CharacterDisplayModel.ts';
 import { nameof } from 'ts-simple-nameof';
 import { upsertCharacterOptions } from '../../../core/options/upsertCharacterOptions.ts';
 import UpsertCharacterOptionsModel from '../../../core/models/roster/UpsertCharacterOptionsModel.ts';
 import { configStateSelector } from '../../../core/stores/selectors/configStateSelector.ts';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { RootState } from '../../../core/stores/store.ts';
 import CustomSvgIcon from '../../shared/CustomSvgIcon.tsx';
 import { characterService } from "../../../core/services/characterService.ts";
-import { addCharacter, updateCharacter } from '../../../core/stores/features/rosterStateSlice.ts';
 import { snackbarError, snackbarSuccess } from "../../../core/utils/snackbarUtil.ts";
 import { validateForm } from "../../../core/utils/validationUtil.ts";
+import useRosterHandler from "../../../core/stores/handlers/rosterHandler.ts";
 
 type UpsertCharacterCardProps = {
   isRegistration?: boolean;
-  characterDetails?: CharacterDetailsModel;
+  characterDetails?: CharacterDisplayModel;
 }
 
 const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
+  const { addCharacter, updateCharacter } = useRosterHandler();
   const { classes } = useSelector((state: RootState) => state.configState);
   const [optionsDetail, setOptionsDetail] = useState<{
     isRegistration: boolean,
     options: UpsertCharacterOptionsModel
   } | undefined>(undefined);
-  const [characterDetails, setCharacterDetails] = useState<CharacterDetailsModel>(props.characterDetails ?? initialCharacterDetailsModel);
-
-  const dispatch = useDispatch();
+  const [character, setCharacter] = useState<CharacterDisplayModel>(props.characterDetails ?? initialCharacterDisplayModel);
 
   useEffect(() => {
     setOptionsDetail({
@@ -41,10 +40,10 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
   }, [props.characterDetails]);
 
   const handleChange = (name: string, value: any) =>
-    setCharacterDetails((prevState) => ({
+    setCharacter((prevState) => ({
       ...prevState,
       [name]: value,
-      ...(name == nameof<CharacterDetailsModel>(x => x.classType)
+      ...(name == nameof<CharacterDisplayModel>(x => x.classType)
         && {
           image: configStateSelector.getClassImage({ classes: classes, classType: value }),
           icon: configStateSelector.getClassIcon({ classes: classes, classType: value })
@@ -53,8 +52,8 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
 
   const validateChangesHandler = () =>
     validateForm(optionsDetail!.isRegistration
-      ? createValidatorOptions(characterDetails)
-      : updateValidatorOptions(characterDetails));
+      ? createValidatorOptions(character)
+      : updateValidatorOptions(character));
 
   const saveChangesHandler = () =>
     optionsDetail!.isRegistration
@@ -63,67 +62,66 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
 
   const createHandler = () =>
     characterService
-      .createCharacter(characterDetails)
+      .createCharacter(character)
       .then(result => {
-        dispatch(addCharacter(result));
+        addCharacter(result);
         snackbarSuccess(`${result.name} created successfully.`);
         reset();
       })
       .catch(() =>
-        snackbarError(`Unable to create character ${characterDetails.name}.`));
+        snackbarError(`Unable to create character ${character.name}.`));
 
   const updateHandler = () =>
     characterService
-      .updateCharacter(characterDetails.id!, characterDetails)
+      .updateCharacter(character.id!, character)
       .then(result => {
-        dispatch(updateCharacter(result));
+        updateCharacter(result);
         snackbarSuccess(`${result.name} updated successfully.`);
       })
       .catch(() =>
-        snackbarError(`Unable to update character ${characterDetails.name}.`));
+        snackbarError(`Unable to update character ${character.name}.`));
 
   const reset = () => {
-    setCharacterDetails(props.characterDetails ?? initialCharacterDetailsModel);
+    setCharacter(props.characterDetails ?? initialCharacterDisplayModel);
   };
 
   return optionsDetail && (
     <ItemCard
       isUpdateMode={optionsDetail.isRegistration}
-      bgImage={characterDetails.image}
+      bgImage={character.image}
       saveChanges={saveChangesHandler}
       isValid={validateChangesHandler}
       cancelChanges={reset}>
       {(isEditing: boolean) => optionsDetail && (
         <Box className={'flex flex-col justify-end h-full'}>
           {
-            characterDetails.icon && (
+            character.icon && (
               <Box
                 sx={{
                   paddingTop: !isEditing ? '0.375rem' : 0
                 }}
                 className={'flex-1 pl-1.5'}>
                 <CustomSvgIcon
-                  url={characterDetails.icon}
-                  color="white"/>
+                  url={character.icon}/>
               </Box>
             )
           }
 
           <EditableSelect<string>
             isEditing={optionsDetail.options.isClassEditable && isEditing}
-            value={characterDetails.classType}
+            value={character.classType}
             options={configStateSelector.getClassesOptions({ classes })}
             setValueAction={v =>
-              handleChange(nameof<CharacterDetailsModel>(x => x.classType), v)}
+              handleChange(nameof<CharacterDisplayModel>(x => x.classType), v)}
             placeholder="Class"
             variant="h4"
           />
 
           <EditableTypography
             isEditing={optionsDetail.options.isNameEditable && isEditing}
-            value={characterDetails.name}
+            value={character.name}
             setValueAction={v =>
-              handleChange(nameof<CharacterDetailsModel>(x => x.name), v)}
+              handleChange(nameof<CharacterDisplayModel>(x => x.name), v)}
             placeholder="Name"
             isDefaultFocus={optionsDetail.isRegistration}
             variant="h1"
@@ -132,9 +130,9 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
           <Box className={'w-3/5'}>
             <EditableTypography
               isEditing={optionsDetail.options.isiLvlEditable && isEditing}
-              value={characterDetails.iLvl}
+              value={character.iLvl}
               setValueAction={v =>
-                handleChange(nameof<CharacterDetailsModel>(x => x.iLvl), v)}
+                handleChange(nameof<CharacterDisplayModel>(x => x.iLvl), v)}
               placeholder="iLvl"
               isDefaultFocus={!optionsDetail.isRegistration}
               variant="h5"

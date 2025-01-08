@@ -1,5 +1,4 @@
-type BossModel = {
-  id: string;
+type RaidModel = {
   label: string;
   type: string;
   imageUrl: string;
@@ -13,4 +12,4 @@ type BossModel = {
   }
 }
 
-export default BossModel;
+export default RaidModel;

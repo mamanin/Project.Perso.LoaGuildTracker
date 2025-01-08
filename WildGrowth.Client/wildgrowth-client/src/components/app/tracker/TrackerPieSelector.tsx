@@ -11,10 +11,10 @@ import zIndexConfig from '../../../core/configs/zIndexConfig.ts';
 import PieOptionModel from '../../../core/models/tracker/PieOptonModel.ts';
 import { useDispatch } from 'react-redux';
 import { setOpenSelector } from '../../../core/stores/features/trackerStateSlice.ts';
-import BossModel from '../../../core/models/config/BossModel.ts';
+import RaidModel from '../../../core/models/config/RaidModel.ts';
 
 type TrackerPieSelectorProps = {
-  raidDetails: BossModel;
+  raidDetails: RaidModel;
   trackerItem: TrackerItemModel;
   saveChanges: (value: TrackerItemModel) => void;
 };
@@ -50,7 +50,7 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
         goToModes();
         break;
       case TrackerPieSelectorStepsEnum.GATE:
-        goToGates(trackerItemSetup.mode);
+        goToGates(trackerItemSetup.mode ?? '');
         break;
       case TrackerPieSelectorStepsEnum.SAVE:
         saveChanges();
@@ -60,7 +60,7 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
     }
   }, [trackerItemSetup]);
 
-  const handleTrackerChange = (currentStep: TrackerPieSelectorStepsEnum, value) => {
+  const handleTrackerChange = (currentStep: TrackerPieSelectorStepsEnum, value: string | number) => {
     setPieStep((prevState) => {
       if (currentStep === TrackerPieSelectorStepsEnum.ADVANCEMENT
         && (advancementOptions.find((item) => item.value === value)!.withoutModeOption ?? false)) {
@@ -90,7 +90,7 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
           labelColor: advancementOption?.labelColor ? advancementOption?.labelColor : advancementOption?.color
         })));
 
-  const goToGates = (value) =>
+  const goToGates = (value: string) =>
     setPieOption(props.raidDetails.gates[value].map((item) => ({
       label: `G${item.number}`,
       value: item.number

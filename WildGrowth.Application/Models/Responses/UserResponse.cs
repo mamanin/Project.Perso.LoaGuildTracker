@@ -7,7 +7,6 @@ namespace WildGrowth.Application.Models.Responses;
 /// </summary>
 public class UserResponse
 {
-    public required string Id { get; init; }
-    public Guid UserId { get; init; }
+    public required Guid Id { get; init; }
     public required string Pseudo { get; init; }
 }

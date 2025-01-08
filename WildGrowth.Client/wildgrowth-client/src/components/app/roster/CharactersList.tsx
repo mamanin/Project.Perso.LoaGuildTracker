@@ -2,12 +2,11 @@ import { Box } from "@mui/material";
 import UpsertCharacterCard from "./UpsertCharacterCard.tsx";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../core/stores/store.ts";
-import { rosterStateSelector } from "../../../core/stores/selectors/rosterStateSelector.ts";
 import { useLayoutEffect, useState } from "react";
 import sizeConfig from "../../../core/configs/sizeConfig.ts";
 
 const CharactersList = () => {
-  const rosterCharactersDetails = useSelector((state: RootState) => rosterStateSelector.getRosterCharactersDetails(state));
+  const { rosterCharacters } = useSelector((state: RootState) => state.rosterState);
   const [itemsPerRow, setItemsPerRow] = useState<number>(5);
   const rosterContainerId = 'roster-container';
 
@@ -33,7 +32,7 @@ const CharactersList = () => {
         }
       }}>
       {
-        rosterCharactersDetails.map((character) => (
+        rosterCharacters.map((character) => (
           <UpsertCharacterCard
             key={character.id}
             characterDetails={character}/>

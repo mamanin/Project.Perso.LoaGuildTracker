@@ -1,18 +1,15 @@
 import { floatRule, requiredRule } from "../../utils/validationUtil.ts";
 import { nameof } from "ts-simple-nameof";
+import CharacterModel from "./CharacterModel.ts";
 
-type CharacterDetailsModel = {
-  id?: string;
-  classType: string;
-  name: string;
-  iLvl: string;
+type CharacterDisplayModel = CharacterModel & {
   image?: string;
   icon?: string;
 }
 
-export default CharacterDetailsModel;
+export default CharacterDisplayModel;
 
-export const initialCharacterDetailsModel: CharacterDetailsModel = {
+export const initialCharacterDisplayModel: CharacterDisplayModel = {
   classType: '',
   name: '',
   iLvl: '',
@@ -20,27 +17,27 @@ export const initialCharacterDetailsModel: CharacterDetailsModel = {
   icon: undefined
 };
 
-const createValidatorOptions = (model: CharacterDetailsModel) => [
+const createValidatorOptions = (model: CharacterDisplayModel) => [
   {
-    label: nameof<CharacterDetailsModel>(x => x.classType),
+    label: nameof<CharacterDisplayModel>(x => x.classType),
     value: model.classType,
     rules: [requiredRule]
   },
   {
-    label: nameof<CharacterDetailsModel>(x => x.name),
+    label: nameof<CharacterDisplayModel>(x => x.name),
     value: model.name,
     rules: [requiredRule]
   },
   {
-    label: nameof<CharacterDetailsModel>(x => x.iLvl),
+    label: nameof<CharacterDisplayModel>(x => x.iLvl),
     value: model.iLvl,
     rules: [requiredRule, floatRule]
   }
 ];
 
-const updateValidatorOptions = (model: CharacterDetailsModel) => [
+const updateValidatorOptions = (model: CharacterDisplayModel) => [
   {
-    label: nameof<CharacterDetailsModel>(x => x.iLvl),
+    label: nameof<CharacterDisplayModel>(x => x.iLvl),
     value: model.iLvl,
     rules: [requiredRule, floatRule]
   }

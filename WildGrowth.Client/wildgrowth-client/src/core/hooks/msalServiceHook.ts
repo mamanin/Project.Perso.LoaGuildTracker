@@ -37,8 +37,6 @@ const useMsalService = () => {
       const authResult = await instance.acquireTokenSilent(loginRequest);
 
       localStorage.setItem(localStorageConfig.tokenKey, authResult.accessToken);
-
-      return authResult.accessToken;
     } catch (error) {
       console.error("Failed to acquire token silently:", error);
       await logout();

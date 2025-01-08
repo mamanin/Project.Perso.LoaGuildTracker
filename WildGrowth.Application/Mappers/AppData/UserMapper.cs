@@ -12,5 +12,6 @@ public partial class UserMapper
     /// </summary>
     /// <param name="request"></param>
     /// <returns></returns>
+    [MapProperty(nameof(User.UserId), nameof(UserResponse.Id))]
     public static partial UserResponse MapToUserResponse(User request);
 }

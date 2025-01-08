@@ -3,7 +3,7 @@ import TableCellModel from './TableCellModel.ts';
 import { Theme } from '@mui/material';
 import { SxProps } from '@mui/system';
 
-class TableColumnModel<T> {
+class TableColumnModel<T extends Record<string, any>> {
   readonly _key: string;
   readonly _label: string;
   readonly _layoutBuilder: (cell: TableCellModel<T>) => FunctionComponentElement<any>;

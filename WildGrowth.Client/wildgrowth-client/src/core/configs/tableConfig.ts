@@ -65,8 +65,8 @@ const tableConfig = {
     tracker: {
       style: {
         bodyCells: {
-          width: '7rem',
-          minWidth: '7rem'
+          minWidth: '7rem',
+          maxWidth: '7rem'
         }
       }
     }

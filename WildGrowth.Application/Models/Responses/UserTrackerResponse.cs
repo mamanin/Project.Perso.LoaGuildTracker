@@ -59,7 +59,7 @@ public static class UserTrackerResponseExtensions
         {
             tracker.Characters = characters
                 .Where(x => tracker.CharactersIds
-                    .Any(y => y == x.CharacterId))
+                    .Any(y => y == x.Id))
                 .OrderByDescending(x => x.ILvl);
         }
 

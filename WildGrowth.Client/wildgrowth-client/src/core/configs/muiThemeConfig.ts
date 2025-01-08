@@ -60,6 +60,13 @@ const muiThemeConfig = createTheme({
     overline: {}
   },
   components: {
+    MuiSvgIcon: {
+      styleOverrides: {
+        root: {
+          fill: `${colorConfig.colors.white} !important`
+        }
+      }
+    },
     MuiTableContainer: {
       styleOverrides: {
         root: {

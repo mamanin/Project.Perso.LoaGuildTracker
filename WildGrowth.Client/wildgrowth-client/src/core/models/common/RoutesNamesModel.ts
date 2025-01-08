@@ -7,6 +7,7 @@
   AUTH: {
     BASE: string;
     LOGIN: string;
+    REGISTER: string;
   };
 };
 

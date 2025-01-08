@@ -2,15 +2,19 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import MainLayout from './components/common/MainLayout';
 import { appRoutes, authRoutes } from './core/routes';
 import { useAccount, useIsAuthenticated, useMsal } from '@azure/msal-react';
-import { useDispatch } from 'react-redux';
-import { setBosses, setClasses } from './core/stores/features/configStateSlice.ts';
+import { useDispatch, useSelector } from 'react-redux';
+import { setRaids, setClasses } from './core/stores/features/configStateSlice.ts';
 import { configService } from './core/services/configService.ts';
 import { useEffect, useState } from 'react';
 import AuthLayout from './components/common/AuthLayout.tsx';
-import { InteractionStatus } from '@azure/msal-browser';
 import routesConfig from "./core/configs/routesConfig.ts";
 import useMsalService from "./core/hooks/msalServiceHook.ts";
 import useAxios from "./core/hooks/axiosHook.ts";
+import { userService } from "./core/services/userService.ts";
+import Loader from "./components/shared/Loader.tsx";
+import { setUser } from "./core/stores/features/userStateSlice.ts";
+import { InteractionStatus } from "@azure/msal-browser";
+import { RootState } from "./core/stores/store.ts";
 
 function App() {
   const dispatch = useDispatch();
@@ -19,12 +23,11 @@ function App() {
   const isAuthenticated = useIsAuthenticated();
   const account = useAccount();
   const configureAxios = useAxios();
+  const { user } = useSelector((state: RootState) => state.userState);
 
   const [canRender, setCanRender] = useState<boolean>(false);
 
-  useEffect(() => {
-    configureAxios();
-  }, []);
+  useEffect(() => configureAxios(), []);
 
   useEffect(() => {
     if (inProgress !== InteractionStatus.None) {
@@ -33,28 +36,43 @@ function App() {
     }
 
     if (!isAuthenticated) {
-      window.location.href.includes(`/${routesConfig.AUTH.LOGIN}`)
+      inLocation(`/${routesConfig.AUTH.LOGIN}`)
         ? renderApp()
         : redirectTo(`/${routesConfig.AUTH.BASE}/${routesConfig.AUTH.LOGIN}`);
       return;
     }
 
-    window.location.href.includes(`/${routesConfig.APP.BASE}`)
-      ? initializeAccount()
-      : redirectTo(`/${routesConfig.APP.BASE}/${routesConfig.APP.TRACKER}`);
+    initializeAccount();
 
-    return () => {
-      setCanRender(false);
-    };
+    return () => setCanRender(false);
   }, [inProgress, isAuthenticated, accounts, instance]);
 
   useEffect(() => {
-    if (!account || !instance)
+    if (!account)
       return;
 
     acquireToken()
       .then(() => loadConfiguration());
   }, [account]);
+
+  useEffect(() => {
+    if (!user)
+      return;
+
+    if (!user.pseudo.length && !inLocation(`/${routesConfig.AUTH.REGISTER}`)) {
+      redirectTo(`/${routesConfig.AUTH.BASE}/${routesConfig.AUTH.REGISTER}`);
+      return;
+    } else if (user.pseudo.length && !inLocation(`/${routesConfig.APP.BASE}`)) {
+      redirectTo(`/${routesConfig.APP.BASE}/${routesConfig.APP.TRACKER}`);
+      return;
+    }
+
+    renderApp();
+  }, [user]);
+
+
+  const inLocation = (path: string) =>
+    window.location.href.includes(path);
 
   const redirectTo = (path: string) => {
     console.log(`Redirecting to ${path}...`);
@@ -62,16 +80,14 @@ function App() {
   };
 
   const loadConfiguration = () => {
-    // TODO: Add global loader
-
     Promise.all([
       configService.getClasses(),
-      configService.getBosses()
-    ]).then(([classes, raids]) => {
+      configService.getRaids(),
+      userService.get()
+    ]).then(([classes, raids, user]) => {
       dispatch(setClasses(classes.items));
-      dispatch(setBosses(raids.items));
-
-      renderApp();
+      dispatch(setRaids(raids.items));
+      dispatch(setUser(user));
     }).catch((error) => {
       // TODO: Error page
       console.error(error);
@@ -83,7 +99,9 @@ function App() {
     setCanRender(true);
   };
 
-  return canRender && (
+  return !canRender ? (
+    <Loader/>
+  ) : (
     <BrowserRouter>
       <Routes>
         <Route path={`/${routesConfig.AUTH.BASE}`} element={<AuthLayout/>}>
@@ -99,7 +117,7 @@ function App() {
         }/>
       </Routes>
     </BrowserRouter>
-  );
+  )
 }
 
 export default App;

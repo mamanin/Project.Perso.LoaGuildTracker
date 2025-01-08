@@ -1,4 +1,4 @@
-import BossModel from '../models/config/BossModel.ts';
+import RaidModel from '../models/config/RaidModel.ts';
 import ClassModel from '../models/config/ClassModel.ts';
 import { baseService } from "./baseService.ts";
 import ConfigurationListModel from "../models/common/ConfigurationListModel.ts";
@@ -9,11 +9,11 @@ const getClasses = async () => {
   return await baseService.getRequest<ConfigurationListModel<ClassModel>>(`${baseServicePath}/classes`);
 };
 
-const getBosses = async () => {
-  return await baseService.getRequest<ConfigurationListModel<BossModel>>(`${baseServicePath}/raids`);
+const getRaids = async () => {
+  return await baseService.getRequest<ConfigurationListModel<RaidModel>>(`${baseServicePath}/raids`);
 };
 
 export const configService = {
   getClasses,
-  getBosses
+  getRaids
 };
