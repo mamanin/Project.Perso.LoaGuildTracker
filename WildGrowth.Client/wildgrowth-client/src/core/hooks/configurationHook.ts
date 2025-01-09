@@ -27,6 +27,6 @@ const useConfigurationGuard = () => {
   return {
     loadConfiguration
   };
-}
+};
 
 export default useConfigurationGuard;

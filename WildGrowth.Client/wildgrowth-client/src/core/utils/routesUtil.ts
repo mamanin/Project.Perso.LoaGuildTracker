@@ -14,4 +14,5 @@ export const hasFeature = <
 
 export const getRoutesSatisfierFromPath = (location: Location):
   [keyof RoutesNamesModel, keyof RoutesNamesModel[keyof RoutesNamesModel]] | undefined =>
-  location.pathname.split("/").slice(1, 3).map(x => x.toUpperCase()) as [keyof RoutesNamesModel, keyof RoutesNamesModel[keyof RoutesNamesModel]];
+  location.pathname.split("/").slice(1, 3)
+    .map(x => x.toUpperCase()) as [keyof RoutesNamesModel, keyof RoutesNamesModel[keyof RoutesNamesModel]];

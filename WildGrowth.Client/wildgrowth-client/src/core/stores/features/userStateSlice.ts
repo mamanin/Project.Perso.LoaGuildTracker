@@ -6,7 +6,7 @@ type userState = {
 };
 
 const initialState: userState = {
-  user: undefined,
+  user: undefined
 };
 
 export const userStateSlice = createSlice({
@@ -20,7 +20,7 @@ export const userStateSlice = createSlice({
 });
 
 export const {
-  setUser,
+  setUser
 } = userStateSlice.actions;
 
 export default userStateSlice.reducer;

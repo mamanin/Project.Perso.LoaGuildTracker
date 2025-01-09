@@ -24,7 +24,7 @@ const TrackerTable = () => {
       hideOverflow={isSelecting}
       startCell={
         (bodyItem, bodyDataLength) => (
-          <TableCell rowSpan={bodyDataLength + 1} sx={{backgroundColor: `#${112233 * bodyDataLength}`}}>
+          <TableCell rowSpan={bodyDataLength + 1} sx={{ backgroundColor: `#${112233 * bodyDataLength}` }}>
             {
               startCol._layoutBuilder({
                 key: startCol._key,

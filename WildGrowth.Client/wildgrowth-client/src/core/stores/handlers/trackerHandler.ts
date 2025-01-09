@@ -14,12 +14,12 @@ const useTrackerHandler = () => {
 
   const toCharacterTrackerDisplayModel = (character: CharacterTrackerModel): CharacterTrackerDisplayModel => ({
     ...character,
-    icon: configStateSelector.getClassIcon({ classes: classes, classType: character.classType }),
+    icon: configStateSelector.getClassIcon({ classes: classes, classType: character.classType })
   });
 
   const toUserTrackerDisplayModel = (userTracker: UserTrackerModel): UserTrackerDisplayModel => ({
     ...userTracker,
-    characters: userTracker.characters.map(toCharacterTrackerDisplayModel),
+    characters: userTracker.characters.map(toCharacterTrackerDisplayModel)
   });
 
   const setGuildTracker = (tracker: UserTrackerModel[]) => {
@@ -34,8 +34,7 @@ const useTrackerHandler = () => {
 
     dispatch(setUserTracker(toUserTrackerDisplayModel(userTracker)));
     dispatch(setGuildMemberTrackers(guildMemberTrackers.map(toUserTrackerDisplayModel)));
-  }
-
+  };
 
   return {
     setGuildTracker

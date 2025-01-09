@@ -74,6 +74,6 @@ const useAppGuard = () => {
   return {
     canRender
   };
-}
+};
 
 export default useAppGuard;
