@@ -2,7 +2,7 @@ import TableColumnModel from './TableColumnModel.ts';
 import { SxProps } from '@mui/system';
 import { Theme } from '@mui/material';
 
-class TableOptionModel<T> {
+class TableOptionModel<T extends Record<string, any>> {
   readonly _idRow: string;
   readonly _columns: TableColumnModel<T>[];
   readonly _options: {

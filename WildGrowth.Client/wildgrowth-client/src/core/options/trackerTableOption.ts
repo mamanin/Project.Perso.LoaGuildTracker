@@ -5,24 +5,34 @@ import CharacterTrackerDisplayModel from '../models/tracker/CharacterTrackerDisp
 import { labelBuilder } from '../builders/labelBuilder.ts';
 import tableConfig from '../configs/tableConfig.ts';
 import { nameof } from "ts-simple-nameof";
+import TrackerBodyItem from "../models/tracker/TrackerBodyItem.ts";
+
+export const startCol: TableColumnModel<TrackerBodyItem> =
+  new TableColumnModel(
+    nameof<TrackerBodyItem>(x => x.pseudo) as keyof TrackerBodyItem,
+    '',
+    (ct) => labelBuilder.build<TrackerBodyItem>(tableConfig.cell.label.builder, ct),
+    {
+      ...tableConfig.cell.leftFixed.style
+    });
 
 const cols: TableColumnModel<CharacterTrackerDisplayModel>[] = [
   new TableColumnModel(
-    nameof<CharacterTrackerDisplayModel>(x => x.name),
+    nameof<CharacterTrackerDisplayModel>(x => x.name) as keyof CharacterTrackerDisplayModel,
     '',
     (ct) => labelBuilder.build<CharacterTrackerDisplayModel>(tableConfig.cell.label.builder, ct),
     {
       ...tableConfig.cell.leftFixed.style
     }),
   new TableColumnModel(
-    nameof<CharacterTrackerDisplayModel>(x => x.icon),
+    nameof<CharacterTrackerDisplayModel>(x => x.icon) as keyof CharacterTrackerDisplayModel,
     '',
     (ct) => svgIconBuilder.build<CharacterTrackerDisplayModel>(ct),
     {
       ...tableConfig.cell.icon.style
     }),
   new TableColumnModel(
-    nameof<CharacterTrackerDisplayModel>(x => x.iLvl),
+    nameof<CharacterTrackerDisplayModel>(x => x.iLvl) as keyof CharacterTrackerDisplayModel,
     '',
     (ct) => labelBuilder.build<CharacterTrackerDisplayModel>(tableConfig.cell.label.fit.builder, ct),
     {
@@ -31,7 +41,7 @@ const cols: TableColumnModel<CharacterTrackerDisplayModel>[] = [
 ];
 
 const trackerTableOption = (raidsColumns: TableColumnModel<CharacterTrackerDisplayModel>[]) =>
-  new TableOptionModel(
+  new TableOptionModel<CharacterTrackerDisplayModel>(
     'id',
     [
       ...cols,

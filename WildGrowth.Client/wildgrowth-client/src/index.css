@@ -100,8 +100,11 @@ input[type=number] {
   position: absolute;
   content: "";
   background-color: #3d3d3d;
-  top: -0.5rem;
-  left: -0.5rem;
+  transform:
+      translate(
+          calc((1.5rem - 2.5rem)/2),
+          calc((1.5rem - 2.5rem)/2 + 0.07rem)
+      );
   width: 2.5rem;
   height: 2.5rem;
   z-index: -1;

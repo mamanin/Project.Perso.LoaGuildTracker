@@ -1,0 +1,25 @@
+import { createSelector } from "@reduxjs/toolkit";
+import { RootState } from "../store.ts";
+import TableContentModel from "../../models/common/TableContentModel.ts";
+import CharacterTrackerDisplayModel from "../../models/tracker/CharacterTrackerDisplayModel.ts";
+import TrackerBodyItem from "../../models/tracker/TrackerBodyItem.ts";
+
+const getTrackerData = createSelector(
+  [
+    (state: RootState) => state.trackerState.userTracker!,
+    (state: RootState) => state.trackerState.guildMemberTrackers ?? []
+  ],
+  (userTracker, guildMemberTrackers): TableContentModel<TrackerBodyItem, CharacterTrackerDisplayModel>[] =>
+    [userTracker, ...guildMemberTrackers].map((tracker) => ({
+      bodyKey: tracker.userId,
+      bodyItem: {
+        pseudo: tracker.pseudo,
+        order: tracker.order
+      },
+      data: tracker.characters
+    }))
+);
+
+export const trackerStateSelector = {
+  getTrackerData
+};

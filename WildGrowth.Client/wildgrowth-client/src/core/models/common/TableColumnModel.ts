@@ -4,7 +4,7 @@ import { Theme } from '@mui/material';
 import { SxProps } from '@mui/system';
 
 class TableColumnModel<T extends Record<string, any>> {
-  readonly _key: string;
+  readonly _key: keyof T;
   readonly _label: string;
   readonly _layoutBuilder: (cell: TableCellModel<T>) => FunctionComponentElement<any>;
   readonly _options: {
@@ -16,7 +16,7 @@ class TableColumnModel<T extends Record<string, any>> {
   };
 
   constructor(
-    key: string,
+    key: keyof T,
     label: string,
     layoutBuilder: (cell: TableCellModel<T>) => FunctionComponentElement<any>,
     options?: {
