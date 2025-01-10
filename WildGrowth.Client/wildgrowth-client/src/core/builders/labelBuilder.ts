@@ -10,7 +10,7 @@ export type LabelBuilderOptionsItem = {
   style?: SxProps<Theme>;
 }
 
-const build = <T extends Record<string, any>>(options: LabelBuilderOptionsItem, cell: TableCellModel<T>) =>
+const build = <T extends Record<string, any>>(cell: TableCellModel<T>, options: LabelBuilderOptionsItem) =>
   createElement(CustomLabel, {
     value: cell.item[cell.key],
     ...options

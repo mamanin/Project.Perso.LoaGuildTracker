@@ -1,25 +1,27 @@
-import { LabelBuilderOptionsItem } from '../builders/labelBuilder.ts';
 import colorConfig from './colorConfig.ts';
+import { TableConfigModelSatisfier } from "../models/common/TableConfigModel.ts";
 
 const tableConfig = {
   table: {
-    style: {
-      tableContainer: {
-        '::-webkit-scrollbar': {
-          display: 'none'
-        },
-        '.MuiTableBody-root .MuiTableRow-root .MuiTableCell-root': {
-          borderTop: `0.125rem solid ${colorConfig.app.backgroundColorLight}`
+    common: {
+      style: {
+        container: {
+          '::-webkit-scrollbar': {
+            display: 'none'
+          },
+          '.MuiTableBody-root .MuiTableRow-root .MuiTableCell-root': {
+            borderTop: `0.125rem solid ${colorConfig.app.backgroundColorLight}`
+          }
         }
       }
-    }
+    },
   },
   cell: {
     leftFixed: {
       style: {
         cells: {
           position: 'sticky',
-          left: '-0.25px',
+          left: '0',
           zIndex: 10,
           backgroundColor: `${colorConfig.app.backgroundColor} !important`
         }
@@ -31,26 +33,41 @@ const tableConfig = {
         style: {
           width: '8rem !important'
         }
-      } as LabelBuilderOptionsItem,
+      },
       style: {
         cells: {
           width: '9rem !important',
           padding: '0.25rem 0.5rem'
         }
       },
-
-      fit: {
-        builder: {
-          variant: 'subtitle2',
-          style: {
-            width: '3rem !important'
-          }
-        } as LabelBuilderOptionsItem,
+    },
+    fitLabel: {
+      builder: {
+        variant: 'subtitle2',
         style: {
-          cells: {
-            width: '4rem !important',
-            padding: '0.25rem 0.5rem'
-          }
+          width: '3rem !important'
+        }
+      },
+      style: {
+        cells: {
+          width: '4rem !important',
+          padding: '0.25rem 0.5rem'
+        }
+      }
+    },
+    verticalLabel:{
+      builder: {
+        variant: 'subtitle2',
+        style: {
+          maxHeight: '6rem',
+          textAlign: 'center',
+        }
+      },
+      style: {
+        cells: {
+          textAlign: '-webkit-center',
+          writingMode: 'vertical-rl',
+          transform: 'scale(-1, -1)'
         }
       }
     },
@@ -61,16 +78,8 @@ const tableConfig = {
           padding: '0.25rem 0.5rem'
         }
       }
-    },
-    tracker: {
-      style: {
-        bodyCells: {
-          minWidth: '7rem',
-          maxWidth: '7rem'
-        }
-      }
     }
   }
-};
+} as const satisfies TableConfigModelSatisfier;
 
 export default tableConfig;

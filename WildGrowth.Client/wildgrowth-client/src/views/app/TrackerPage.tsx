@@ -20,7 +20,7 @@ const TrackerPage = () => {
 
     guildService
       .getGuildTrackers(guildId)
-      .then((guildTrackers) => setGuildTracker(guildTrackers))
+      .then(setGuildTracker)
       .finally(() => setIsLoading(false));
 
     return () => setIsLoading(true);

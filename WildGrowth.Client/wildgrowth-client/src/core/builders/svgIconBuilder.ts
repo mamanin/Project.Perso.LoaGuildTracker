@@ -2,7 +2,9 @@ import TableCellModel from '../models/common/TableCellModel.ts';
 import { createElement } from 'react';
 import CustomSvgIcon from '../../components/shared/CustomSvgIcon.tsx';
 
-const build = <T extends Record<string, any>>(cell: TableCellModel<T>) =>
+export type SvgIconBuilderOptionsItem = Record<string, never>;
+
+const build = <T extends Record<string, any>>(cell: TableCellModel<T>, _: SvgIconBuilderOptionsItem) =>
   createElement(CustomSvgIcon, {
     url: cell.item[cell.key],
     size: 'small'

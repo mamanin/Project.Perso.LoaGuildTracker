@@ -8,7 +8,8 @@ type DataTableProps<T extends Record<string, any>, B> = {
   options: TableOptionModel<T>;
   content: TableContentModel<B, T>[];
   hideOverflow?: boolean;
-  startCell: (bodyItem: B, bodyDataLength: number) => React.JSX.Element | undefined;
+  startHeaderCell?: React.JSX.Element;
+  startBodyCell?: (bodyItem: B, bodyDataLength: number) => React.JSX.Element;
 }
 
 const DataTable = <T extends Record<string, any>, B>(props: DataTableProps<T, B>) =>
@@ -16,11 +17,14 @@ const DataTable = <T extends Record<string, any>, B>(props: DataTableProps<T, B>
     <TableContainer
       className="h-fit w-full"
       sx={{
-        ...props.options._options.tableContainer
+        ...props.options._options.container
       }}>
       <Table stickyHeader>
         <TableHead>
           <TableRow>
+            {
+              props.startHeaderCell && (props.startHeaderCell)
+            }
             {
               props.options._columns.map((col) => (
                 !col._options.isHidden && (
@@ -43,35 +47,37 @@ const DataTable = <T extends Record<string, any>, B>(props: DataTableProps<T, B>
         {
           props.content.map((body) => (
             <TableBody key={body.bodyKey}>
-              <TableRow>
-                {
-                  props.startCell(body.bodyItem, body.data.length)
-                }
-              </TableRow>
+              {
+                props.startBodyCell && (
+                  <TableRow>
+                    {
+                      props.startBodyCell(body.bodyItem, body.data.length)
+                    }
+                  </TableRow>
+                )
+              }
               {
                 body.data.map((row) => (
                   <TableRow key={row[props.options._idRow]}>
-                    <>
-                      {
-                        props.options._columns.map((col) => (
-                          !col._options.isHidden && (
-                            <TableCell
-                              key={`${col._key as string}-${row[props.options._idRow]}`}
-                              sx={{
-                                ...col._options.cells,
-                                ...col._options.bodyCells
-                              } as SxProps<Theme>}>
-                              {
-                                col._layoutBuilder({
-                                  key: col._key,
-                                  item: row
-                                })
-                              }
-                            </TableCell>
-                          )
-                        ))
-                      }
-                    </>
+                    {
+                      props.options._columns.map((col) => (
+                        !col._options.isHidden && (
+                          <TableCell
+                            key={`${col._key as string}-${row[props.options._idRow]}`}
+                            sx={{
+                              ...col._options.cells,
+                              ...col._options.bodyCells
+                            } as SxProps<Theme>}>
+                            {
+                              col._layoutBuilder({
+                                key: col._key,
+                                item: row
+                              })
+                            }
+                          </TableCell>
+                        )
+                      ))
+                    }
                   </TableRow>
                 ))
               }

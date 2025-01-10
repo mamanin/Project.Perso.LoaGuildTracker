@@ -19,7 +19,7 @@ const CharactersList = () => {
 
   const renderItemsPerRow = () => {
     const containerWidth = document.getElementById(rosterContainerId)!.clientWidth;
-    setItemsPerRow(Math.floor(containerWidth / (sizeConfig.itemCard.minWidth)));
+    setItemsPerRow(Math.floor(containerWidth / (sizeConfig.cards.character.minWidth)));
   };
 
   return (

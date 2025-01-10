@@ -8,10 +8,21 @@ const sizeConfig = {
     },
     width: '13.75rem'
   },
-  itemCard: {
-    aspectRatio: '2/1',
-    minHeight: 135,
-    minWidth: 270
+  cards: {
+    character: {
+      aspectRatio: '2/1',
+      minHeight: 135,
+      minWidth: 270
+    }
+  },
+  tables: {
+    tracker: {
+      cells: {
+        pseudo: {
+          width: "2rem"
+        }
+      }
+    }
   }
 };
 

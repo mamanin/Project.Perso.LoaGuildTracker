@@ -51,9 +51,9 @@ const ItemCard = (props: ItemCardProps) => {
         className={'item-card relative px-3 py-2 bg-cover bg-center bg-no-repeat rounded-xl' + (!isEditing
           ? ' clickable' : '')}
         sx={{
-          minHeight: sizeConfig.itemCard.minHeight,
-          zIndex: isEditing ? zIndexConfig.itemCard.zIndex : 1,
-          aspectRatio: sizeConfig.itemCard.aspectRatio,
+          minHeight: sizeConfig.cards.character.minHeight,
+          zIndex: isEditing ? zIndexConfig.card.zIndex : 1,
+          aspectRatio: sizeConfig.cards.character.aspectRatio,
           backgroundImage: props.bgImage ? `url(${props.bgImage})` : undefined,
           border: props.isUpdateMode || isEditing ? `0.3rem solid ${colorConfig.app.backgroundColorLighter}`
             : undefined,
@@ -101,7 +101,7 @@ const ItemCard = (props: ItemCardProps) => {
       {
         isEditing && (
           <ClickHandler
-            zIndex={zIndexConfig.itemCard.outsideClickHandler.zIndex}
+            zIndex={zIndexConfig.card.outsideClickHandler.zIndex}
             handleClick={cancelChangesHandler}/>
         )
       }

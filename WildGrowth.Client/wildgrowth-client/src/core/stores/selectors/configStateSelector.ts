@@ -6,7 +6,7 @@ import TableColumnModel from '../../models/common/TableColumnModel.ts';
 import CharacterTrackerDisplayModel from '../../models/tracker/CharacterTrackerDisplayModel.ts';
 import { trackerPieSelectorBuilder } from '../../builders/trackerPieSelectorBuilder.ts';
 import RaidModel from '../../models/config/RaidModel.ts';
-import tableConfig from '../../configs/tableConfig.ts';
+import trackerTableConfig from "../../options/trackerTableOption.ts";
 
 const getClassDetails = createSelector(
   [(state: { classes: ClassModel[], classType: string }) => state],
@@ -47,12 +47,13 @@ const getTrackerRaidsColumns = createSelector(
     raids
       .map((raid: RaidModel) =>
         new TableColumnModel(
-          raid.type,
+          raid.type as keyof CharacterTrackerDisplayModel,
           raid.label,
-          trackerPieSelectorBuilder.build,
+          (ct) =>
+            trackerPieSelectorBuilder.build(ct, {}),
           {
             order: raid.order,
-            ...tableConfig.cell.tracker.style
+            ...trackerTableConfig.cell.tracker.style
           }))
       .sort((a, b) =>
         a._options.order - b._options.order)

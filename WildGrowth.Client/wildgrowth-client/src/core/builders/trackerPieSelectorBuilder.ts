@@ -3,7 +3,9 @@ import TrackerPieSelectorManager from '../../components/app/tracker/TrackerPieSe
 import TableCellModel from '../models/common/TableCellModel.ts';
 import CharacterTrackerDisplayModel from '../models/tracker/CharacterTrackerDisplayModel.ts';
 
-const build = (cell: TableCellModel<CharacterTrackerDisplayModel>) =>
+export type TrackerPieSelectorBuilderOptionsItem = Record<string, never>;
+
+const build = (cell: TableCellModel<CharacterTrackerDisplayModel>, _ :TrackerPieSelectorBuilderOptionsItem) =>
   createElement(TrackerPieSelectorManager, {
     cell: cell
   });

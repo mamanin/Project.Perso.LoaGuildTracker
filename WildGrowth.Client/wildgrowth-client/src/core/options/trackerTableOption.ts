@@ -6,50 +6,69 @@ import { labelBuilder } from '../builders/labelBuilder.ts';
 import tableConfig from '../configs/tableConfig.ts';
 import { nameof } from "ts-simple-nameof";
 import TrackerBodyItem from "../models/tracker/TrackerBodyItem.ts";
+import { TableConfigModelSatisfier } from "../models/common/TableConfigModel.ts";
+import sizeConfig from "../configs/sizeConfig.ts";
+
+const trackerTableConfig = {
+  cell: {
+    pseudo: {
+      style: {
+        cells: {
+          ...tableConfig.cell.leftFixed.style.cells,
+          ...tableConfig.cell.verticalLabel.style.cells,
+          maxWidth: `${sizeConfig.tables.tracker.cells.pseudo.width} !important`,
+          width: `${sizeConfig.tables.tracker.cells.pseudo.width} !important`
+        }
+      }
+    },
+    character: {
+      style: {
+        cells: {
+          ...tableConfig.cell.leftFixed.style.cells,
+          left: `${sizeConfig.tables.tracker.cells.pseudo.width} !important`
+        }
+      }
+    },
+    tracker: {
+      style: {
+        bodyCells: {
+          minWidth: '7rem',
+          maxWidth: '7rem'
+        }
+      }
+    }
+  }
+} as const satisfies TableConfigModelSatisfier;
+
+export default trackerTableConfig;
 
 export const startCol: TableColumnModel<TrackerBodyItem> =
   new TableColumnModel(
     nameof<TrackerBodyItem>(x => x.pseudo) as keyof TrackerBodyItem,
     '',
-    (ct) => labelBuilder.build<TrackerBodyItem>(tableConfig.cell.label.builder, ct),
-    {
-      ...tableConfig.cell.leftFixed.style
-    });
+    (ct) => labelBuilder.build<TrackerBodyItem>(ct, tableConfig.cell.verticalLabel.builder),
+    trackerTableConfig.cell.pseudo.style);
 
 const cols: TableColumnModel<CharacterTrackerDisplayModel>[] = [
   new TableColumnModel(
     nameof<CharacterTrackerDisplayModel>(x => x.name) as keyof CharacterTrackerDisplayModel,
     '',
-    (ct) => labelBuilder.build<CharacterTrackerDisplayModel>(tableConfig.cell.label.builder, ct),
-    {
-      ...tableConfig.cell.leftFixed.style
-    }),
+    (ct) => labelBuilder.build<CharacterTrackerDisplayModel>(ct, tableConfig.cell.label.builder),
+    trackerTableConfig.cell.character.style),
   new TableColumnModel(
     nameof<CharacterTrackerDisplayModel>(x => x.icon) as keyof CharacterTrackerDisplayModel,
     '',
-    (ct) => svgIconBuilder.build<CharacterTrackerDisplayModel>(ct),
-    {
-      ...tableConfig.cell.icon.style
-    }),
+    (ct) => svgIconBuilder.build<CharacterTrackerDisplayModel>(ct, {}),
+    tableConfig.cell.icon.style),
   new TableColumnModel(
     nameof<CharacterTrackerDisplayModel>(x => x.iLvl) as keyof CharacterTrackerDisplayModel,
     '',
-    (ct) => labelBuilder.build<CharacterTrackerDisplayModel>(tableConfig.cell.label.fit.builder, ct),
-    {
-      ...tableConfig.cell.label.fit.style
-    })
+    (ct) => labelBuilder.build<CharacterTrackerDisplayModel>(ct, tableConfig.cell.fitLabel.builder),
+    tableConfig.cell.fitLabel.style)
 ];
 
-const trackerTableOption = (raidsColumns: TableColumnModel<CharacterTrackerDisplayModel>[]) =>
+export const trackerTableOption = (raidsColumns: TableColumnModel<CharacterTrackerDisplayModel>[]) =>
   new TableOptionModel<CharacterTrackerDisplayModel>(
-    'id',
-    [
-      ...cols,
-      ...raidsColumns
-    ],
-    {
-      ...tableConfig.table.style
-    }
-  );
-
-export default trackerTableOption;
+    nameof<CharacterTrackerDisplayModel>(x => x.id) as keyof CharacterTrackerDisplayModel,
+    [...cols, ...raidsColumns],
+    tableConfig.table.common.style);
