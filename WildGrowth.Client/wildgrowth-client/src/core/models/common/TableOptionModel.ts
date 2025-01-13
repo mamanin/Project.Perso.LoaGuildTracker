@@ -2,18 +2,18 @@ import TableColumnModel from './TableColumnModel.ts';
 import { SxProps } from '@mui/system';
 import { Theme } from '@mui/material';
 
-class TableOptionModel<T> {
-  readonly _idRow: string;
+class TableOptionModel<T extends Record<string, any>> {
+  readonly _idRow: keyof T;
   readonly _columns: TableColumnModel<T>[];
   readonly _options: {
-    tableContainer?: SxProps<Theme>
+    container?: SxProps<Theme>
   };
 
   constructor(
-    idRow: string,
+    idRow: keyof T,
     columns: TableColumnModel<T>[],
     options?: {
-      tableContainer?: SxProps<Theme>
+      container?: SxProps<Theme>
     }) {
     this._idRow = idRow;
     this._columns = columns;

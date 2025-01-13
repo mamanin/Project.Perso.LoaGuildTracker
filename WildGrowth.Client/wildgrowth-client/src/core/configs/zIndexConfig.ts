@@ -8,7 +8,7 @@ const zIndexConfig = {
       zIndex: 1500
     }
   },
-  itemCard: {
+  card: {
     zIndex: 2000,
     outsideClickHandler: {
       zIndex: 1500

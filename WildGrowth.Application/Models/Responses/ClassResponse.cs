@@ -9,7 +9,6 @@ namespace WildGrowth.Application.Models.Responses;
 /// </summary>
 public class ClassResponse
 {
-    public required string Id { get; init; }
     public required string Label { get; init; }
     public required string Type { get; init; }
     public required ClassGroupType Group { get; init; }

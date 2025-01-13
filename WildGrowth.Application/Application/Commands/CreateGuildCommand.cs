@@ -60,7 +60,7 @@ public class CreateGuildCommandHandler : IRequestHandler<CreateGuildCommand, Gui
 
         return await _guildRepository.CreateAsync(
             Guild.Create(
-                user.UserId,
+                user.Id,
                 user.Pseudo,
                 request.Body.Name),
             cancellationToken);

@@ -1,17 +1,14 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import SelectOptionsModel from '../../models/common/SelectOptionsModel.ts';
+import UserTrackerDisplayModel from "../../models/tracker/UserTrackerDisplayModel.ts";
 
 type trackerState = {
   isSelecting: boolean,
-  guild: SelectOptionsModel<string>
+  userTracker?: UserTrackerDisplayModel,
+  guildMemberTrackers?: UserTrackerDisplayModel[],
 };
 
 const initialState: trackerState = {
-  isSelecting: false,
-  guild: {
-    value: '',
-    label: ''
-  }
+  isSelecting: false
 };
 
 export const trackerStateSlice = createSlice({
@@ -19,17 +16,21 @@ export const trackerStateSlice = createSlice({
   initialState,
   reducers: {
     setOpenSelector: (state, action: PayloadAction<boolean>) => {
-      state.isSelecting = action;
+      state.isSelecting = action.payload;
     },
-    setGuild: (state, action: PayloadAction<SelectOptionsModel<string>>) => {
-      state.guild = action.payload;
+    setUserTracker: (state, action: PayloadAction<UserTrackerDisplayModel>) => {
+      state.userTracker = action.payload;
+    },
+    setGuildMemberTrackers: (state, action: PayloadAction<UserTrackerDisplayModel[]>) => {
+      state.guildMemberTrackers = action.payload;
     }
   }
 });
 
 export const {
   setOpenSelector,
-  setGuild
+  setUserTracker,
+  setGuildMemberTrackers
 } = trackerStateSlice.actions;
 
 export default trackerStateSlice.reducer;

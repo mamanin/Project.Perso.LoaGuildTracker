@@ -1,5 +1,5 @@
-type BossModel = {
-  name: string;
+type RaidModel = {
+  label: string;
   type: string;
   imageUrl: string;
   order: number;
@@ -7,9 +7,9 @@ type BossModel = {
     [key: string]: {
       number: number;
       gold: number;
-      iLvlMin: number;
+      iLvlMin: string;
     }[];
   }
 }
 
-export default BossModel;
+export default RaidModel;

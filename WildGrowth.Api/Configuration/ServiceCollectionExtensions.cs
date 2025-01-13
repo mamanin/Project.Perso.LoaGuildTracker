@@ -76,6 +76,20 @@ public static class ServiceCollectionExtensions
             };
         });
 #pragma warning restore EXTEXP0018
+        
+        // Add CORS
+        services.AddCors(options =>
+        {
+            options.AddPolicy(ApplicationOptions.AllowCorsClientApp,
+                policy => policy
+                    .WithOrigins(
+                        configuration
+                            .GetSection(ApplicationOptions.OptionsKey)
+                            .Get<ApplicationOptions>()!
+                            .ClientAppUrl)
+                    .AllowAnyHeader()
+                    .AllowAnyMethod());
+        });
 
         // Add Azure services
         services.AddAzureClients(builder =>

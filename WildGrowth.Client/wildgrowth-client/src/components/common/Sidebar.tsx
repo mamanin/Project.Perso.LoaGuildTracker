@@ -21,7 +21,11 @@ const Sidebar = () => {
           width: !isSidebarCollapsed ? sizeConfig.sidebar.width : sizeConfig.sidebar.collapsed.width,
           boxSizing: 'border-box',
           borderRight: '0',
-          backgroundColor: colorConfig.app.backgroundColor
+          backgroundColor: colorConfig.app.backgroundColor,
+          boxShadow:
+            '2px 4px 4px -1px rgba(0, 0, 0, 0.2),' +
+            '4px 4px 5px 0px rgba(0, 0, 0, 0.14),' +
+            '1px 6px 10px 0px rgba(0, 0, 0, 0.12)'
         }
       }}>
       <List className={'flex flex-col px-2 gap-1.5'}>

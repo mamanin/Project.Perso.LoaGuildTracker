@@ -1,4 +1,5 @@
 ﻿using WildGrowth.Api.Middlewares;
+using WildGrowth.Infrastructure.Options;
 
 namespace WildGrowth.Api.Configuration;
 
@@ -14,6 +15,9 @@ public static class WebApplicationExtensions
     /// <returns></returns>
     public static WebApplication ConfigureMiddlewares(this WebApplication app)
     {
+        // Use the CORS middleware.
+        app.UseCors(ApplicationOptions.AllowCorsClientApp);
+        
         // Use the result middlewares.
         app.UseHttpsRedirection();
         app.UseExceptionHandler();

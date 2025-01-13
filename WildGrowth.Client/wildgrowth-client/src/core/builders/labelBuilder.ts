@@ -5,17 +5,12 @@ import { Variant } from '@mui/material/styles/createTypography';
 import { SxProps } from '@mui/system';
 import { Theme } from '@mui/material';
 
-export type LabelBuilderItem = {
-  key: string;
-  item: any;
-}
-
 export type LabelBuilderOptionsItem = {
   variant?: Variant | undefined;
   style?: SxProps<Theme>;
 }
 
-const build = (options: LabelBuilderOptionsItem, cell: TableCellModel<LabelBuilderItem>) =>
+const build = <T extends Record<string, any>>(cell: TableCellModel<T>, options: LabelBuilderOptionsItem) =>
   createElement(CustomLabel, {
     value: cell.item[cell.key],
     ...options

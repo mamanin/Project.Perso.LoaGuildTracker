@@ -2,11 +2,10 @@ import { MenuItem, Select, Typography } from '@mui/material';
 import SelectOptionsModel from '../../core/models/common/SelectOptionsModel.ts';
 import { Variant } from '@mui/material/styles/createTypography';
 import zIndexConfig from '../../core/configs/zIndexConfig.ts';
-import * as React from 'react';
 import { useEffect, useState } from 'react';
 
 type SelectInputField<T> = {
-  value: T;
+  value?: T;
   options: SelectOptionsModel<T>[];
   setValueAction: (value: T) => void;
   size?: 'small' | 'medium';
@@ -27,7 +26,7 @@ const SelectInputField = <T, >(props: SelectInputField<T>) => {
       displayEmpty
       size={props.size ?? 'medium'}
       disabled={props.disabled}
-      value={props.value}
+      value={props.value ?? '' as string}
       defaultValue=""
       onChange={e => props.setValueAction(e.target.value as T)}
       SelectDisplayProps={{
@@ -36,10 +35,13 @@ const SelectInputField = <T, >(props: SelectInputField<T>) => {
       renderValue={() => (
         <Typography
           variant={props.variant}
-          className={'ellipsis mt-[0.25rem]'}>
+          className={'ellipsis'}>
           {valueLabel == '' ? props.placeholder : valueLabel}
         </Typography>
-      )}>
+      )}
+      sx={{
+        minWidth: '10rem'
+      }}>
       <MenuItem value="" disabled/>
       {
         props.options.map((option) => (

@@ -60,6 +60,13 @@ const muiThemeConfig = createTheme({
     overline: {}
   },
   components: {
+    MuiSvgIcon: {
+      styleOverrides: {
+        root: {
+          fill: `${colorConfig.colors.white} !important`
+        }
+      }
+    },
     MuiTableContainer: {
       styleOverrides: {
         root: {
@@ -124,23 +131,38 @@ const muiThemeConfig = createTheme({
         root: {
           color: colorConfig.colors.white,
 
-          '& .MuiInputBase-inputSizeSmall': {
-            padding: '0',
-            borderRadius: '0',
-            borderBottom: '0.06rem solid ' + colorConfig.colors.white,
-            '&:focus': {
-              borderRadius: '0',
-              borderBottom: '0.125rem solid ' + colorConfig.colors.white
+          '& .MuiOutlinedInput-notchedOutline': {
+            borderColor: `${colorConfig.colors.white} !important`
+          },
+
+          // Default input
+          '&:not(.MuiInputBase-sizeSmall)': {
+            '& .MuiInputBase-input': {
+              width: '12.5rem',
+              padding: '0.3rem 0.8rem'
             }
           },
 
-          '& .MuiOutlinedInput-notchedOutline': {
-            border: 'none'
+          // Small input
+          '&.MuiInputBase-sizeSmall': {
+            '& .MuiInputBase-input': {
+              padding: '0',
+              borderRadius: '0',
+              borderBottom: `0.06rem solid ${colorConfig.colors.white}`,
+              '&:focus': {
+                borderRadius: '0',
+                borderBottom: `0.125rem solid ${colorConfig.colors.white}`
+              }
+            },
+
+            '& .MuiOutlinedInput-notchedOutline': {
+              border: 'none'
+            }
           },
 
           // Select component
           '& > .MuiSelect-select': {
-            paddingRight: '1.625rem !important'
+            paddingRight: '1.8rem !important'
           },
           '& > .MuiSelect-icon': {
             top: '50%',
@@ -173,6 +195,13 @@ const muiThemeConfig = createTheme({
           '&:hover': {
             backgroundColor: colorConfig.app.backgroundColorLight
           }
+        }
+      }
+    },
+    MuiCircularProgress: {
+      styleOverrides: {
+        root: {
+          color: colorConfig.colors.white
         }
       }
     }

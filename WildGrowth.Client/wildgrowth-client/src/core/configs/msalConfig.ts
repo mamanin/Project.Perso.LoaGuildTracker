@@ -30,7 +30,12 @@ const config: Configuration = {
   }
 };
 
+const scopes: string[] = [
+  `${import.meta.env.VITE_BASE_SCOPE_URL}/WildGrowth.ClientApp`
+];
+
 export const msalConfig = {
   b2cPolicies,
-  config
+  config,
+  scopes
 };

@@ -15,6 +15,7 @@ public partial class CharacterMapper
     /// </summary>
     /// <param name="request"></param>
     /// <returns></returns>
+    [MapProperty(nameof(Character.CharacterId), nameof(CharacterResponse.Id))]
     public static partial CharacterResponse MapToCharacterResponse(Character request);
 
     /// <summary>
@@ -22,5 +23,6 @@ public partial class CharacterMapper
     /// </summary>
     /// <param name="request"></param>
     /// <returns></returns>
+    [MapProperty(nameof(Character.CharacterId), nameof(CharacterResponse.Id))]
     public static partial CharacterDetailsResponse MapToCharacterDetailsResponse(Character request);
 }

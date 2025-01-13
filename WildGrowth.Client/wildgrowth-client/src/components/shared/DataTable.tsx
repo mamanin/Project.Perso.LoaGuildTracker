@@ -1,27 +1,35 @@
 import TableOptionModel from '../../core/models/common/TableOptionModel.ts';
-import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
+import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Theme, Typography } from '@mui/material';
+import { SxProps } from "@mui/system";
+import TableContentModel from "../../core/models/common/TableContentModel.ts";
+import React from "react";
 
-type DataTableProps = {
-  data: any[];
-  options: TableOptionModel<any>;
+type DataTableProps<T extends Record<string, any>, B> = {
+  options: TableOptionModel<T>;
+  content: TableContentModel<B, T>[];
   hideOverflow?: boolean;
+  startHeaderCell?: React.JSX.Element;
+  startBodyCell?: (bodyItem: B, bodyDataLength: number) => React.JSX.Element;
 }
 
-const DataTable = (props: DataTableProps) =>
-  props.data.length && (
+const DataTable = <T extends Record<string, any>, B>(props: DataTableProps<T, B>) =>
+  props.content.length && (
     <TableContainer
       className="h-fit w-full"
       sx={{
-        ...props.options._options.tableContainer
+        ...props.options._options.container
       }}>
       <Table stickyHeader>
         <TableHead>
           <TableRow>
             {
+              props.startHeaderCell && (props.startHeaderCell)
+            }
+            {
               props.options._columns.map((col) => (
                 !col._options.isHidden && (
                   <TableCell
-                    key={`${col._key}-header`}
+                    key={`${col._key as string}-header`}
                     className={'bg-inherit pl-3'}
                     sx={{
                       ...col._options.cells
@@ -36,33 +44,46 @@ const DataTable = (props: DataTableProps) =>
             }
           </TableRow>
         </TableHead>
-        <TableBody>
-          {
-            props.data.map((row) => (
-              <TableRow key={row[props.options._idRow]}>
-                {
-                  props.options._columns.map((col) => (
-                    !col._options.isHidden && (
-                      <TableCell
-                        key={`${col._key}-${row[props.options._idRow]}`}
-                        sx={{
-                          ...col._options.cells,
-                          ...col._options.bodyCells
-                        }}>
-                        {
-                          col._layoutBuilder({
-                            key: col._key,
-                            item: row
-                          })
-                        }
-                      </TableCell>
-                    )
-                  ))
-                }
-              </TableRow>
-            ))
-          }
-        </TableBody>
+        {
+          props.content.map((body) => (
+            <TableBody key={body.bodyKey}>
+              {
+                props.startBodyCell && (
+                  <TableRow>
+                    {
+                      props.startBodyCell(body.bodyItem, body.data.length)
+                    }
+                  </TableRow>
+                )
+              }
+              {
+                body.data.map((row) => (
+                  <TableRow key={row[props.options._idRow]}>
+                    {
+                      props.options._columns.map((col) => (
+                        !col._options.isHidden && (
+                          <TableCell
+                            key={`${col._key as string}-${row[props.options._idRow]}`}
+                            sx={{
+                              ...col._options.cells,
+                              ...col._options.bodyCells
+                            } as SxProps<Theme>}>
+                            {
+                              col._layoutBuilder({
+                                key: col._key,
+                                item: row
+                              })
+                            }
+                          </TableCell>
+                        )
+                      ))
+                    }
+                  </TableRow>
+                ))
+              }
+            </TableBody>
+          ))
+        }
       </Table>
     </TableContainer>
   );

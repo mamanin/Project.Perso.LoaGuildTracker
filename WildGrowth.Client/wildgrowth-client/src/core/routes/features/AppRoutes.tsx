@@ -5,16 +5,14 @@ import { RouteType } from '../config.ts';
 import { Navigate } from 'react-router-dom';
 import TrackerPage from '../../../views/app/TrackerPage.tsx';
 import RosterPage from '../../../views/app/RosterPage.tsx';
-
-export const APP_BASE_PATH = '/app';
-export const APP_MAIN_PATH = `${APP_BASE_PATH}/tracker`;
+import routesConfig from "../../configs/routesConfig.ts";
 
 const AppRoutes: RouteType[] = [
   {
     index: true,
-    path: APP_MAIN_PATH,
+    path: `/${routesConfig.APP.BASE}/${routesConfig.APP.TRACKER}`,
     element: <TrackerPage/>,
-    state: 'tracker',
+    state: routesConfig.APP.TRACKER,
     sidebarProps: {
       displayText: 'Tracker',
       icon: <TrackChangesOutlinedIcon/>,
@@ -22,9 +20,9 @@ const AppRoutes: RouteType[] = [
     }
   },
   {
-    path: '/app/roster',
+    path: `/${routesConfig.APP.BASE}/${routesConfig.APP.ROSTER}`,
     element: <RosterPage/>,
-    state: 'roster',
+    state: routesConfig.APP.ROSTER,
     sidebarProps: {
       displayText: 'Roster',
       icon: <ManageAccountsOutlinedIcon/>,
@@ -32,9 +30,9 @@ const AppRoutes: RouteType[] = [
     }
   },
   {
-    path: '/app',
-    element: <Navigate to={APP_MAIN_PATH} replace/>,
-    state: 'app'
+    path: `/${routesConfig.APP.BASE}}`,
+    element: <Navigate to={`/${routesConfig.APP.BASE}/${routesConfig.APP.TRACKER}`} replace/>,
+    state: routesConfig.APP.BASE
   }
 ];
 

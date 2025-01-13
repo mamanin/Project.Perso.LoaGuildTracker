@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { OverridableComponent } from '@mui/material/OverridableComponent';
 import { createSvgIcon, SvgIconTypeMap } from '@mui/material';
-import { svgUtil } from '../../core/utils/svgUtil.ts';
+import { getSvgFromUrl } from '../../core/utils/svgUtil.ts';
 
 type CustomSvgIconProps = {
   url: string;
-  color?: string;
+  size?: "small" | "medium" | undefined;
 }
 
 const CustomSvgIcon = (props: CustomSvgIconProps) => {
@@ -14,16 +14,19 @@ const CustomSvgIcon = (props: CustomSvgIconProps) => {
   } | undefined>(undefined);
 
   useEffect(() => {
-    svgUtil.getSvgFromUrl(props.url)
-      .then(svg => setClassIcon(createSvgIcon(svg, 'ClassSvg')));
-  }, [props]);
+    const iconName = props.url.match(/\/([^/]+)\.svg/)?.[1];
 
-  return ClassIcon ? (
+    if (!iconName)
+      return;
+
+    getSvgFromUrl(props.url)
+      .then(svg =>
+        setClassIcon(createSvgIcon(svg, iconName)));
+  }, [props.url]);
+
+  return ClassIcon && (
     <ClassIcon
-      fontSize="small"
-      color={props.color}/>
-  ) : (
-    <></>
+      fontSize={props.size || 'medium'}/>
   );
 };
 

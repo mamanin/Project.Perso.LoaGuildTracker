@@ -1,5 +1,5 @@
-type TableCellModel<T> = {
-  key: string;
+type TableCellModel<T extends Record<string, any>> = {
+  key: keyof T;
   item: T;
 }
 

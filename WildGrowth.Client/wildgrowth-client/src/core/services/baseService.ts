@@ -1,25 +1,6 @@
 import axios, { type AxiosRequestConfig, type AxiosResponse } from 'axios';
 
-const getToken = (): string | null =>
-  localStorage.getItem('token');
-
-axios.defaults.baseURL = 'https://todo/';
-
-axios.interceptors.request.use(
-  async (config) => {
-    const token = getToken();
-
-    if (token)
-        config.headers.Authorization = `Bearer ${token}`
-
-    return config;
-  },
-  (error) => {
-    return Promise.reject(error);
-  }
-);
-
-const getRequest = async <T>(url: string, config?: AxiosRequestConfig): Promise<T | void> =>
+const getRequest = async <T>(url: string, config?: AxiosRequestConfig): Promise<T> =>
   await axios
     .get<T>(url, config)
     .then((response: AxiosResponse<T>) => response.data)
@@ -27,7 +8,7 @@ const getRequest = async <T>(url: string, config?: AxiosRequestConfig): Promise<
       throw err;
     });
 
-const postRequest = async <T, D>(url: string, data: D, config?: AxiosRequestConfig): Promise<T | void> =>
+const postRequest = async <T, D>(url: string, data?: D, config?: AxiosRequestConfig): Promise<T> =>
   await axios
     .post<T>(url, data, config)
     .then((response: AxiosResponse<T>) => response.data)
@@ -35,7 +16,7 @@ const postRequest = async <T, D>(url: string, data: D, config?: AxiosRequestConf
       throw err;
     });
 
-const putRequest = async <T, D>(url: string, data: D, config?: AxiosRequestConfig): Promise<T | void> =>
+const putRequest = async <T, D>(url: string, data: D, config?: AxiosRequestConfig): Promise<T> =>
   await axios
     .put<T>(url, data, config)
     .then((response: AxiosResponse<T>) => response.data)

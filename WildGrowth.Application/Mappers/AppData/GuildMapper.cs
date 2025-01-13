@@ -15,5 +15,6 @@ public partial class GuildMapper
     /// </summary>
     /// <param name="request"></param>
     /// <returns></returns>
+    [MapProperty(nameof(Guild.GuildId), nameof(GuildResponse.Id))]
     public static partial GuildResponse MapToGuildResponse(Guild request);
 }
