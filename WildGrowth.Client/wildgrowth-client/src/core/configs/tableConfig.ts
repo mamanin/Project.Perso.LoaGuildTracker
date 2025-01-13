@@ -67,7 +67,8 @@ const tableConfig = {
         cells: {
           textAlign: '-webkit-center',
           writingMode: 'vertical-rl',
-          transform: 'scale(-1, -1)'
+          transform: 'scale(-1, -1)',
+          padding: '0.5rem 0.25rem',
         }
       }
     },

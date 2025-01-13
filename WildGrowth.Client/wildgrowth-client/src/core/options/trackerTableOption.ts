@@ -17,7 +17,8 @@ const trackerTableConfig = {
           ...tableConfig.cell.leftFixed.style.cells,
           ...tableConfig.cell.verticalLabel.style.cells,
           maxWidth: `${sizeConfig.tables.tracker.cells.pseudo.width} !important`,
-          width: `${sizeConfig.tables.tracker.cells.pseudo.width} !important`
+          width: `${sizeConfig.tables.tracker.cells.pseudo.width} !important`,
+          border: 'none !important'
         }
       }
     },
@@ -25,7 +26,7 @@ const trackerTableConfig = {
       style: {
         cells: {
           ...tableConfig.cell.leftFixed.style.cells,
-          left: `${sizeConfig.tables.tracker.cells.pseudo.width} !important`
+          left: `calc(${sizeConfig.tables.tracker.cells.pseudo.width} - 1.7px) !important`
         }
       }
     },
