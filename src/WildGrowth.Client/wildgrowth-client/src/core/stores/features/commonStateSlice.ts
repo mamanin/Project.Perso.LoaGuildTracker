@@ -3,14 +3,17 @@ import SelectOptionsModel from '../../models/common/SelectOptionsModel.ts';
 import localStorageConfig from "../../configs/localStorageConfig.ts";
 
 type commonState = {
-  guildId?: string,
+  guildId: string | null,
   guildOptions: SelectOptionsModel<string>[]
 };
 
 const initialState: commonState = {
-  guildId: localStorage.getItem(localStorageConfig.guildKey) || undefined,
+  guildId: localStorage.getItem(localStorageConfig.guildKey) === "undefined"
+    ? null
+    : localStorage.getItem(localStorageConfig.guildKey),
   guildOptions: []
 };
+console.log("localStorage.getItem(localStorageConfig.guildKey)", localStorage.getItem(localStorageConfig.guildKey));
 
 export const commonStateSlice = createSlice({
   name: 'commonState',

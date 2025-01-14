@@ -2,7 +2,7 @@ import { MenuItem, Select, Typography } from '@mui/material';
 import SelectOptionsModel from '../../core/models/common/SelectOptionsModel.ts';
 import { Variant } from '@mui/material/styles/createTypography';
 import zIndexConfig from '../../core/configs/zIndexConfig.ts';
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 type SelectInputField<T> = {
   value?: T;
@@ -12,6 +12,7 @@ type SelectInputField<T> = {
   placeholder?: string;
   disabled?: boolean;
   variant?: Variant;
+  additionalItems?: React.JSX.Element[];
 }
 
 const SelectInputField = <T, >(props: SelectInputField<T>) => {
@@ -55,6 +56,7 @@ const SelectInputField = <T, >(props: SelectInputField<T>) => {
           </MenuItem>
         ))
       }
+      {props.additionalItems?.map((item) => item)}
     </Select>
   );
 };

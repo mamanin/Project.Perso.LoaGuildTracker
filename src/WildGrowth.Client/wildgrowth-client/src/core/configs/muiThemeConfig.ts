@@ -43,9 +43,20 @@ const muiThemeConfig = createTheme({
       width: 'fit-content',
       fontFamily: 'RobotoBold'
     },
-    subtitle1: { // Text light buttons
+    subtitle1: { // Text buttons
+      color: colorConfig.colors.white,
       fontWeight: 'bold',
-      textDecoration: 'underline'
+      fontSize: '0.875rem',
+      padding: '0.1rem 1.2rem',
+      width: 'fit-content',
+      borderRadius: '0.25rem',
+      textDecoration: 'underline',
+      textUnderlineOffset: '0.2rem',
+      backgroundColor: colorConfig.app.backgroundColor,
+
+      '&:hover': {
+        backgroundColor: colorConfig.app.backgroundColorLight
+      }
     },
     subtitle2: {
       fontSize: '0.8125rem',
@@ -202,6 +213,41 @@ const muiThemeConfig = createTheme({
       styleOverrides: {
         root: {
           color: colorConfig.colors.white
+        }
+      }
+    },
+    MuiDialog: {
+      styleOverrides: {
+        paper: {
+          backgroundColor: colorConfig.app.backgroundColor,
+          color: colorConfig.colors.white
+        }
+      }
+    },
+    MuiDialogContentText: {
+      styleOverrides: {
+        root: {
+          color: colorConfig.colors.white,
+          opacity: '0.7'
+        }
+      }
+    },
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          color: colorConfig.colors.white,
+          textTransform: 'none',
+
+          '&.MuiButton-outlined': {
+            padding: '0.1rem 1.2rem',
+            borderWidth: '0.075rem',
+            borderColor: colorConfig.colors.white,
+            backgroundColor: colorConfig.app.backgroundColor,
+
+            '&:hover': {
+              backgroundColor: colorConfig.app.backgroundColorLight
+            }
+          }
         }
       }
     }
