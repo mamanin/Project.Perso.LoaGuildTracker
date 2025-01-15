@@ -17,52 +17,19 @@ public class UserTrackerResponse
 
     [JsonIgnore]
     public IEnumerable<Guid> CharactersIds { get; set; } = [];
-}
 
-/// <summary>
-///     Extensions for the <see cref="UserTrackerResponse"/>.
-/// </summary>
-public static class UserTrackerResponseExtensions
-{
-    /// <summary>
-    ///     Create a response for the <see cref="UserTrackerResponse"/>.
-    /// </summary>
-    /// <param name="users"></param>
-    /// <param name="characters"></param>
-    /// <returns></returns>
-    public static List<UserTrackerResponse> CreateResponse(UserGuildRelation[] users, GuildCharacterRelation[] characters)
+    public static UserTrackerResponse Create(UserGuildRelation user, GuildCharacterRelation[] characters, CharacterDetailsResponse[] charactersDetailsB)
     {
-        var result = users
-            .Select(user => user.MapTo<UserTrackerResponse>())
-            .OrderBy(user => user.Order)
-            .ToList();
+        var result = user.MapTo<UserTrackerResponse>();
 
-        foreach (var user in result)
-        {
-            user.CharactersIds = characters
-                .Where(x => x.UserId == user.UserId)
-                .Select(x => x.CharacterId);
-        }
+        result.CharactersIds = characters
+            .Where(x => x.UserId == user.UserId)
+            .Select(x => x.CharacterId);
+
+        result.Characters = charactersDetailsB
+            .Where(x => result.CharactersIds.Any(y => y == x.Id))
+            .OrderByDescending(x => x.ILvl);
 
         return result;
-    }
-
-    /// <summary>
-    ///     Populate the response for the <see cref="UserTrackerResponse"/>.
-    /// </summary>
-    /// <param name="trackers"></param>
-    /// <param name="characters"></param>
-    /// <returns></returns>
-    public static List<UserTrackerResponse> PopulateTrackerResponse(this List<UserTrackerResponse> trackers, List<CharacterDetailsResponse> characters)
-    {
-        foreach (var tracker in trackers)
-        {
-            tracker.Characters = characters
-                .Where(x => tracker.CharactersIds
-                    .Any(y => y == x.Id))
-                .OrderByDescending(x => x.ILvl);
-        }
-
-        return trackers;
     }
 }

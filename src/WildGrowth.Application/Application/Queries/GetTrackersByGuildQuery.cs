@@ -56,17 +56,20 @@ public class GetTrackersByGuildQueryHandler : IQueryHandler<GetTrackersByGuildQu
             .GetByGuildAsync(query.GuildId, cancellationToken);
 
         var charactersTask = _guildCharacterRelationRepository
-            .GetPartitionAsync(query.GuildId, cancellationToken);
+            .GetByGuildIdAsync(query.GuildId, cancellationToken);
 
         await Task.WhenAll(usersTask, charactersTask);
 
-        var response = UserTrackerResponseExtensions.CreateResponse(await usersTask, await charactersTask);
+        var users = await usersTask;
+        var characters = await charactersTask;
 
-        var characters = await _characterRepository
-            .GetCharactersInAsync<CharacterDetailsResponse>(
-                response.SelectMany(x => x.CharactersIds).Select(x => $"{DocumentType.CharacterDocument}|{x}"),
+        var charactersDetailsB = await _characterRepository
+            .GetManyAsync<CharacterDetailsResponse>(
+                characters.Select(x => $"{DocumentType.CharacterDocument}|{x.CharacterId}"),
                 cancellationToken);
 
-        return response.PopulateTrackerResponse(characters.ToList());
+        return users
+            .Select(user => UserTrackerResponse
+                .Create(user, characters, charactersDetailsB));
     }
 }

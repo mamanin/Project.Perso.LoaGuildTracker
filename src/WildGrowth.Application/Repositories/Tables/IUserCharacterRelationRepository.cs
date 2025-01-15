@@ -26,7 +26,7 @@ public interface IUserCharacterRelationRepository : IRelationRepository
     /// <param name="userId"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<UserCharacterRelation[]> GetPartitionAsync(Guid userId, CancellationToken cancellationToken);
+    Task<UserCharacterRelation[]> GetByUserIdAsync(Guid userId, CancellationToken cancellationToken);
 
     /// <summary>
     ///     Creates a new <see cref="UserCharacterRelation"/>.

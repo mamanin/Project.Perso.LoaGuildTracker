@@ -2,8 +2,10 @@
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Exceptions;
+using WildGrowth.Application.Mappers;
 using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Requests.Abstractions;
+using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Repositories.AppData;
 using WildGrowth.Application.Repositories.Tables;
 using WildGrowth.Domain.Entities.AppData;
@@ -14,7 +16,7 @@ namespace WildGrowth.Application.Application.Commands;
 /// <summary>
 ///     Command to register a user to a guild.
 /// </summary>
-public class RegisterToGuildCommand : InjectableObjectIdRequest, IRequest<KeyValuePair<Guid, string>>
+public class RegisterToGuildCommand : InjectableObjectIdRequest, IRequest<GuildResponse>
 {
     [FromBody]
     public required RegisterToGuildRequest Body { get; init; }
@@ -40,7 +42,7 @@ public class RegisterToGuildCommandValidator : AbstractValidator<RegisterToGuild
 /// <summary>
 ///     Handler for the <see cref="RegisterToGuildCommand" />.
 /// </summary>
-public class RegisterToGuildCommandHandler : IRequestHandler<RegisterToGuildCommand, KeyValuePair<Guid, string>>
+public class RegisterToGuildCommandHandler : IRequestHandler<RegisterToGuildCommand, GuildResponse>
 {
     private readonly IGuildSharedCodeRepository _guildSharedCodeRepository;
     private readonly IUserRepository _userRepository;
@@ -57,7 +59,7 @@ public class RegisterToGuildCommandHandler : IRequestHandler<RegisterToGuildComm
     }
 
     /// <inheritdoc />
-    public async Task<KeyValuePair<Guid, string>> Handle(RegisterToGuildCommand request, CancellationToken cancellationToken = default)
+    public async Task<GuildResponse> Handle(RegisterToGuildCommand request, CancellationToken cancellationToken = default)
     {
         var guild = await _guildSharedCodeRepository.GetByCodeAsync(request.Body.Code, cancellationToken);
 
@@ -78,7 +80,6 @@ public class RegisterToGuildCommandHandler : IRequestHandler<RegisterToGuildComm
                 0),
             cancellationToken);
 
-        return KeyValuePair
-            .Create(guild.GuildId, guild.GuildName);
+        return guild.MapTo<GuildResponse>();
     }
 }

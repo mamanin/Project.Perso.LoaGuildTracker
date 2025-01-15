@@ -75,6 +75,32 @@ public class GuildEndpoint : IEndpoint
 
         guilds
             .MapGet(
+                "{GuildId:guid}/user-characters",
+                async (
+                    [AsParameters] GetUserCharactersByGuildQuery query,
+                    IQueryBus bus,
+                    CancellationToken cancellationToken = default
+                ) =>
+                {
+                    var result =
+                        await bus.SendQueryAsync<GetUserCharactersByGuildQuery, Dictionary<Guid, string>>(
+                            query,
+                            cancellationToken
+                        );
+
+                    return Results.Ok(result);
+                })
+            .InjectObjectId()
+            .Validate<GetUserCharactersByGuildQuery>()
+            .Produces(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .WithName(nameof(GetUserCharactersByGuildQuery))
+            .WithSummary("Get character in guild.")
+            .WithDescription("Get characters of the authenticated user with the given guild identifier.");
+
+        guilds
+            .MapGet(
                 "{GuildId:guid}/trackers",
                 async (
                     [AsParameters] GetTrackersByGuildQuery query,
