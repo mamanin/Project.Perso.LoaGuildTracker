@@ -39,7 +39,7 @@ const CharactersList = () => {
         ))
       }
       <UpsertCharacterCard
-        isRegistration={true}/>
+        isCreate={true}/>
     </Box>
   );
 };

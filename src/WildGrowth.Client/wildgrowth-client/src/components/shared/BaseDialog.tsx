@@ -1,16 +1,22 @@
-import React, { Dispatch, SetStateAction, useEffect } from 'react';
+import React, { Dispatch, SetStateAction } from 'react';
 import { Box, Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Typography } from '@mui/material';
+import sizeConfig from "../../core/configs/sizeConfig.ts";
 
 type BaseDialogProps = {
   state: boolean;
   stateAction: Dispatch<SetStateAction<boolean>>;
 
-  title: string;
+  title?: string;
   desc?: string;
+  width?: string;
+
+  hideTitle?: boolean;
+
+  isDisabled?: boolean;
+  hideActions?: boolean;
+  hideSecondary?: boolean;
   resultTxt?: string;
   resultAction?: () => void;
-  isDisabled?: boolean;
-  hideSecondary?: boolean;
 
   children: React.JSX.Element;
 };
@@ -20,56 +26,74 @@ const BaseDialog = (props: BaseDialogProps) => {
     props.stateAction(false);
   };
 
-  useEffect(() => {
-    console.log(props.children);
-  }, []);
-
   return (
     <Dialog
       open={props.state}
       onClose={handleClose}
       scroll="paper"
-      fullWidth>
-      <DialogTitle variant="h1" id="scroll-dialog-title" className="flex flex-col gap-2">
-        {props.title}
-      </DialogTitle>
+      fullWidth
+      sx={{
+        '& .MuiPaper-root': {
+          minHeight: '300px',
+          maxHeight: '500px',
+          maxWidth: props.width ? 'none' : sizeConfig.dialogs.width,
+          width: props.width ? `${props.width} !important` : undefined
+        }
+      }}>
+      {
+        !props.hideTitle && (
+          <DialogTitle
+            variant="h1"
+            className="flex flex-col gap-2">
+            {props.title}
+          </DialogTitle>
+        )
+      }
 
-      <DialogContent className="pb-2">
-        <DialogContentText className="mb-1">
-          {props.desc}
-        </DialogContentText>
+      <DialogContent className="pb-3 hidden-auto-scroll">
+        {
+          props.desc && (
+            <DialogContentText className="mb-1">
+              {props.desc}
+            </DialogContentText>
+          )
+        }
 
         {props.children}
       </DialogContent>
 
-      <DialogActions className="pb-4 px-6">
-        {
-          !!props.resultAction && (
-            <Box className="flex flex-row gap-2">
-              {
-                !props.hideSecondary ? (
-                  <Typography
-                    variant="subtitle1"
-                    className="clickable"
-                    onClick={handleClose}>
-                    Annuler
-                  </Typography>
-                ) : undefined
-              }
-              <Button
-                variant="outlined"
-                disabled={props.isDisabled}
-                onClick={props.resultAction}>
-                {
-                  props.resultTxt != undefined
-                    ? props.resultTxt
-                    : 'Enregistrer'
-                }
-              </Button>
-            </Box>
-          )
-        }
-      </DialogActions>
+      {
+        !props.hideActions && (
+          <DialogActions className="pb-4 px-6">
+            {
+              !!props.resultAction && (
+                <Box className="flex flex-row gap-2">
+                  {
+                    !props.hideSecondary ? (
+                      <Typography
+                        variant="subtitle1"
+                        className="clickable"
+                        onClick={handleClose}>
+                        Annuler
+                      </Typography>
+                    ) : undefined
+                  }
+                  <Button
+                    variant="outlined"
+                    disabled={props.isDisabled}
+                    onClick={props.resultAction}>
+                    {
+                      props.resultTxt != undefined
+                        ? props.resultTxt
+                        : 'Enregistrer'
+                    }
+                  </Button>
+                </Box>
+              )
+            }
+          </DialogActions>
+        )
+      }
     </Dialog>
   );
 };

@@ -23,7 +23,8 @@ const muiThemeConfig = createTheme({
     },
     h2: {
       width: 'fit-content',
-      fontFamily: 'RobotoBlack'
+      fontFamily: 'RobotoBlack',
+      fontSize: '1.3rem'
     },
     h3: {
       width: 'fit-content',
@@ -142,6 +143,16 @@ const muiThemeConfig = createTheme({
         root: {
           color: colorConfig.colors.white,
 
+          '&.Mui-disabled': {
+            color: colorConfig.colors.white,
+            opacity: 0.5,
+
+            '& > input::placeholder': {
+              color: 'white !important',
+              WebkitTextFillColor: 'white !important'
+            }
+          },
+
           '& .MuiOutlinedInput-notchedOutline': {
             borderColor: `${colorConfig.colors.white} !important`
           },
@@ -149,7 +160,8 @@ const muiThemeConfig = createTheme({
           // Default input
           '&:not(.MuiInputBase-sizeSmall)': {
             '& .MuiInputBase-input': {
-              width: '12.5rem',
+              minWidth: '12.5rem',
+              width: '100%',
               padding: '0.3rem 0.8rem'
             }
           },
@@ -205,7 +217,10 @@ const muiThemeConfig = createTheme({
         root: {
           '&:hover': {
             backgroundColor: colorConfig.app.backgroundColorLight
-          }
+          },
+          '&.Mui-selected': {
+            backgroundColor: `${colorConfig.app.backgroundColorLighter} !important`
+          },
         }
       }
     },
@@ -219,7 +234,7 @@ const muiThemeConfig = createTheme({
     MuiDialog: {
       styleOverrides: {
         paper: {
-          backgroundColor: colorConfig.app.backgroundColor,
+          backgroundColor: colorConfig.app.backgroundColorLighter,
           color: colorConfig.colors.white
         }
       }
@@ -242,10 +257,15 @@ const muiThemeConfig = createTheme({
             padding: '0.1rem 1.2rem',
             borderWidth: '0.075rem',
             borderColor: colorConfig.colors.white,
-            backgroundColor: colorConfig.app.backgroundColor,
+            backgroundColor: 'inherit',
 
             '&:hover': {
               backgroundColor: colorConfig.app.backgroundColorLight
+            },
+
+            '&:disabled': {
+              color: colorConfig.colors.white,
+              opacity: 0.5
             }
           }
         }

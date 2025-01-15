@@ -7,7 +7,9 @@ const colorConfig = {
     backgroundColorLight: '#3d3d3d'
   },
   colors: {
-    white: '#ffffff'
+    white: '#ffffff',
+    green: '#4bb543',
+    red: '#ff0033'
   },
   sidebar: {
     hoverBg: '#933979',

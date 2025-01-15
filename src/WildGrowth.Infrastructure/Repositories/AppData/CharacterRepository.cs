@@ -22,16 +22,16 @@ public class CharacterRepository : ICharacterRepository
     }
 
     /// <inheritdoc />
-    public async Task<Character?> GetEntityAsync(Guid characterId, CancellationToken cancellationToken = default)
-        => await _characters.FindAsync([$"{DocumentType.CharacterDocument}|{characterId}"], cancellationToken: cancellationToken);
+    public async Task<Character?> GetEntityAsync(Guid id, CancellationToken cancellationToken = default)
+        => await _characters.FindAsync([$"{DocumentType.CharacterDocument}|{id}"], cancellationToken);
 
     /// <inheritdoc />
-    public async Task<IEnumerable<T>> GetCharactersInAsync<T>(IEnumerable<string> ids, CancellationToken cancellationToken = default)
+    public async Task<T[]> GetManyAsync<T>(IEnumerable<string> ids, CancellationToken cancellationToken = default)
         => await _characters
             .AsNoTracking()
             .Where(x => ids.Contains(x.Id))
             .ProjectTo<T>()
-            .ToListAsync(cancellationToken);
+            .ToArrayAsync(cancellationToken);
 
     /// <inheritdoc />
     public async Task<CharacterResponse> CreateAsync(Character character, CancellationToken cancellationToken = default)

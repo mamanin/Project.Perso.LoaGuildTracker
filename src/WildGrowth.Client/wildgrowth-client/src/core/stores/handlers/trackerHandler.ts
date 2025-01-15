@@ -25,7 +25,11 @@ const useTrackerHandler = () => {
   const setGuildTracker = (tracker: UserTrackerModel[]) => {
     const [userTracker, guildMemberTrackers] = tracker.reduce<[UserTrackerModel | undefined, UserTrackerModel[]]>(
       (acc, item) =>
-        item.userId === user!.id ? [item, acc[1]] : [acc[0], [...acc[1], item]],
+        item.userId === user!.id
+          ? [item, acc[1]]
+          : item.characters.length > 0
+            ? [acc[0], [...acc[1], item]]
+            : acc,
       [undefined, []]
     );
 

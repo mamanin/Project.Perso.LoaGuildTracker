@@ -9,14 +9,16 @@ import TrackerTable from "../../components/app/tracker/TrackerTable.tsx";
 
 const TrackerPage = () => {
   const { setGuildTracker } = useTrackerHandler();
-  const { guildId } = useSelector((state: RootState) => state.commonState);
+  const { guildId } = useSelector((state: RootState) => state.guildState);
   const { isSelecting } = useSelector((state: RootState) => state.trackerState);
+  const { userTracker } = useSelector((state: RootState) => state.trackerState);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   useEffect(() => {
-    if (!guildId)
-      // TODO: dispatch error
+    if (!guildId) {
+      setIsLoading(false);
       return;
+    }
 
     guildService
       .getGuildTrackers(guildId)
@@ -36,7 +38,9 @@ const TrackerPage = () => {
       {
         isLoading
           ? <Loader/>
-          : <TrackerTable/>
+          : guildId && userTracker
+            ? <TrackerTable/>
+            : <></>
       }
     </Box>
   );

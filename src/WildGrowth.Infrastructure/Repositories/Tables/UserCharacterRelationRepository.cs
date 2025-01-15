@@ -25,7 +25,7 @@ public class UserCharacterRelationRepository : TableStorageRepository<UserCharac
         => await base.GetAsync(partitionKey.ToString(), rowKey.ToString(), cancellationToken);
 
     /// <inheritdoc />
-    public async Task<UserCharacterRelation[]> GetPartitionAsync(Guid userId, CancellationToken cancellationToken = default)
+    public async Task<UserCharacterRelation[]> GetByUserIdAsync(Guid userId, CancellationToken cancellationToken = default)
         => await GetByPartitionKeyAsync(userId.ToString(), cancellationToken)
             .ToArrayAsync(cancellationToken);
 

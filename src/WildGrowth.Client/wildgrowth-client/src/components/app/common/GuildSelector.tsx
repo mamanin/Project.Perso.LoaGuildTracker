@@ -4,20 +4,22 @@ import { guildService } from "../../../core/services/guildService.ts";
 import { ToSelectOptionsModel } from "../../../core/utils/mapperUtil.ts";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../../../core/stores/store.ts";
-import { setGuildId, setGuildOptions } from "../../../core/stores/features/commonStateSlice.ts";
+import { setGuildId, setGuildOptions } from "../../../core/stores/features/guildStateSlice.ts";
 import RegisterGuildDialog, { RegisterGuildDialogRef } from "../dialogs/RegisterGuildDialog.tsx";
-import { MenuItem } from "@mui/material";
+import { Box, MenuItem } from "@mui/material";
+import SettingsIcon from '@mui/icons-material/Settings';
 import zIndexConfig from "../../../core/configs/zIndexConfig.ts";
 
 const GuildSelector = () => {
-  const { guildId, guildOptions } = useSelector((state: RootState) => state.commonState);
+  const { guildId, guildOptions } = useSelector((state: RootState) => state.guildState);
   const dispatch = useDispatch();
   const registerGuildDialog = useRef<RegisterGuildDialogRef>();
 
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
+  const currentGuild = guildOptions.find(g => g.value === guildId);
+
   useEffect(() => {
-    // TODO: ??
     if (guildOptions.length > 0) {
       setIsLoading(false);
       return;
@@ -35,8 +37,8 @@ const GuildSelector = () => {
   const handleRegisterGuildDialog = () =>
     registerGuildDialog.current!.openDialog();
 
-  const selectHandler = (value: string) =>
-    dispatch(setGuildId(value));
+  const selectHandler = (value: string | undefined) =>
+    dispatch(setGuildId(value ?? null));
 
   return !isLoading && (
     <>
@@ -45,6 +47,13 @@ const GuildSelector = () => {
         options={guildOptions}
         setValueAction={selectHandler}
         placeholder={'Select a guild...'}
+        actions={(
+          <Box
+            className="clickable icon-hover-shadow">
+            <SettingsIcon
+              onClick={handleRegisterGuildDialog}/>
+          </Box>
+        )}
         additionalItems={[
           <MenuItem
             key={'addGuild'}
@@ -57,7 +66,10 @@ const GuildSelector = () => {
         ]}/>
 
       <RegisterGuildDialog
-        ref={registerGuildDialog}/>
+        ref={registerGuildDialog}
+        isNew={currentGuild === undefined}
+        selectedGuild={currentGuild}
+        setSelectedGuild={option => selectHandler(option.value)}/>
     </>
   );
 };

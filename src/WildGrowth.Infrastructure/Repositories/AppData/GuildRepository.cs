@@ -22,9 +22,9 @@ public class GuildRepository : IGuildRepository
     }
 
     /// <inheritdoc />
-    public Task<GuildResponse?> GetAsync(Guid guildId, CancellationToken cancellationToken)
+    public Task<GuildResponse?> GetAsync(Guid id, CancellationToken cancellationToken)
         => _guilds
-            .Where(x => x.Id == $"{DocumentType.GuildDocument}|{guildId}")
+            .Where(x => x.Id == $"{DocumentType.GuildDocument}|{id}")
             .ProjectTo<GuildResponse>()
             .SingleOrDefaultAsync(cancellationToken);
 

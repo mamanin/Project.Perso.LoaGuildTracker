@@ -15,7 +15,7 @@ public abstract class TableStorageRepository<T> where T : class, ITableEntity
     /// <summary>
     ///     Client for the table.
     /// </summary>
-    private readonly NotifyingTableClient _client;
+    protected readonly NotifyingTableClient _client;
 
     protected TableStorageRepository(ITableContext context, NotifyingTableServiceClient serviceClient, string tableName)
     {

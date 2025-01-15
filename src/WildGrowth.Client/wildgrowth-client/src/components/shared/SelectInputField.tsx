@@ -12,6 +12,7 @@ type SelectInputField<T> = {
   placeholder?: string;
   disabled?: boolean;
   variant?: Variant;
+  actions?: React.JSX.Element;
   additionalItems?: React.JSX.Element[];
 }
 
@@ -49,10 +50,13 @@ const SelectInputField = <T, >(props: SelectInputField<T>) => {
           <MenuItem
             key={option.value as string | number}
             value={option.value as string | number}
+            className="flex justify-between w-full"
             sx={{
               zIndex: zIndexConfig.frontChild
             }}>
             {option.label}
+
+            {props.actions && props.value === option.value && props.actions}
           </MenuItem>
         ))
       }

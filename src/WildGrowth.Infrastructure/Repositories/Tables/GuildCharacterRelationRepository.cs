@@ -21,9 +21,26 @@ public class GuildCharacterRelationRepository : TableStorageRepository<GuildChar
         => CheckIfExistsAsync(partitionKey.ToString(), rowKey.ToString(), cancellationToken);
 
     /// <inheritdoc />
-    public async Task<GuildCharacterRelation[]> GetPartitionAsync(Guid guildId, CancellationToken cancellationToken = default)
+    public async Task<GuildCharacterRelation[]> GetByGuildIdAsync(Guid guildId, CancellationToken cancellationToken = default)
         => await GetByPartitionKeyAsync(guildId.ToString(), cancellationToken)
             .ToArrayAsync(cancellationToken);
+    
+    /// <inheritdoc />
+    public async Task<Dictionary<Guid, string>> GetDictionaryByUserIdAsync(Guid guildId, Guid userId, CancellationToken cancellationToken = default)
+    {
+        var result = await _client
+            .QueryAsync<GuildCharacterRelation>(
+                x =>
+                    x.PartitionKey == guildId.ToString()
+                    && x.UserId == userId,
+                cancellationToken: cancellationToken)
+            .ToArrayAsync(cancellationToken);
+
+        return result.ToDictionary(
+            x => x.CharacterId,
+            x => x.CharacterName
+        );
+    }
 
     /// <inheritdoc />
     public new Task CreateAsync(GuildCharacterRelation userCharacter, CancellationToken cancellationToken = default)

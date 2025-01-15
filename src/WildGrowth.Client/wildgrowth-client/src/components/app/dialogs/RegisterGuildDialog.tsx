@@ -1,41 +1,283 @@
-import { ForwardedRef, forwardRef, useImperativeHandle, useState } from 'react';
-import BaseDialog from '../../shared/BaseDialog.tsx';
-import { Box } from '@mui/material';
+import { ForwardedRef, forwardRef, useDeferredValue, useEffect, useImperativeHandle, useState } from 'react';
+import { Box, Button, Typography } from '@mui/material';
+import BaseDialog from "../../shared/BaseDialog.tsx";
+import sizeConfig from "../../../core/configs/sizeConfig.ts";
+import GuildOptionsModel from "../../../core/models/guild/GuildOptionsModel.ts";
+import { guildService } from "../../../core/services/guildService.ts";
+import TextInputField from "../../shared/TextInputField.tsx";
+import RegisterToGuildModel, { initialRegisterToGuildModel } from "../../../core/models/guild/RegisterToGuildModel.ts";
+import CreateGuildModel, { initialCreateGuildModel } from "../../../core/models/guild/CreateGuildModel.ts";
+import { nameof } from "ts-simple-nameof";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../core/stores/store.ts";
+import { characterService } from "../../../core/services/characterService.ts";
+import useRosterHandler from "../../../core/stores/handlers/rosterHandler.ts";
+import EntityShips from "../../shared/EntityShips.tsx";
+import GuildDetailsModel from "../../../core/models/guild/GuildDetailsModel.ts";
+import CustomSvgIcon from "../../shared/CustomSvgIcon.tsx";
+import AddIcon from '@mui/icons-material/Add';
+import RemoveIcon from '@mui/icons-material/Remove';
+import colorConfig from "../../../core/configs/colorConfig.ts";
+import Loader from "../../shared/Loader.tsx";
 
 export type RegisterGuildDialogRef = {
   openDialog: () => void;
 }
 
 type RegisterGuildDialogProps = {
-  // props here
+  isNew?: boolean;
+  selectedGuild?: GuildOptionsModel;
+  setSelectedGuild: (guild: GuildOptionsModel) => void;
 }
 
-const RegisterGuildDialog = forwardRef((props : RegisterGuildDialogProps, ref: ForwardedRef<RegisterGuildDialogRef | undefined>) => {
+const RegisterGuildDialog = forwardRef((props: RegisterGuildDialogProps, ref: ForwardedRef<RegisterGuildDialogRef | undefined>) => {
+  const { rosterCharacters } = useSelector((state: RootState) => state.rosterState);
   const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [isCharacterLoading, setIsCharacterLoading] = useState<string[]>([]);
+  const [createGuildForm, setCreateGuildForm] = useState<CreateGuildModel>(initialCreateGuildModel);
+  const [registerToGuildForm, setRegisterToGuildForm] = useState<RegisterToGuildModel>(initialRegisterToGuildModel);
+  const [selectedGuildDetails, setSelectedGuildDetails] = useState<GuildDetailsModel | undefined>(
+    !props.isNew && props.selectedGuild
+      ? { id: props.selectedGuild.value, name: props.selectedGuild.label }
+      : undefined);
+  const [charactersInGuild, setCharactersInGuild] = useState<string[]>([]);
+  const { setCharacters } = useRosterHandler();
 
-  console.log(props);
+  const isCreating = props.isNew && (createGuildForm.name !== "");
+  const isRegistering = props.isNew && (registerToGuildForm.code !== "");
 
-  useImperativeHandle(ref, () : RegisterGuildDialogRef => ({
-    openDialog,
+  const deferredCode = useDeferredValue(registerToGuildForm.code)
+
+  useImperativeHandle(ref, (): RegisterGuildDialogRef => ({
+    openDialog
   }));
 
-  const openDialog = () => {
-    setIsOpen(true);
-  };
+  useEffect(() => {
+    if (rosterCharacters.length > 0)
+      return;
 
-  const resultDialog = () => {
-    setIsOpen(false);
-  };
+    characterService
+      .getRosterCharacters()
+      .then(setCharacters);
+  }, []);
+
+  useEffect(() => {
+    console.log("charactersInGuild", charactersInGuild);
+  }, [charactersInGuild]);
+
+  useEffect(() => {
+    if (deferredCode.length === 0)
+      return;
+
+    // TODO: get from code
+    setSelectedGuildDetails({
+      id: "1",
+      name: "Guild 1"
+    });
+
+    // TODO: set error message
+  }, [deferredCode]);
+
+  useEffect(() => {
+    if (!!props.isNew
+      || !isOpen
+      || props.selectedGuild?.value === undefined)
+      return;
+
+
+    // TODO: add is loading
+    guildService
+      .getGuildUserCharacters(props.selectedGuild.value)
+      .then(characterRelations =>
+        setCharactersInGuild(Object
+          .entries(characterRelations)
+          .map(([key,]) => (key))));
+
+    return () => setCharactersInGuild([]);
+  }, [props.isNew, isOpen, props.selectedGuild?.value]);
+
+  const handleCreateGuildChange = (name: string, value: any) =>
+    setCreateGuildForm((prevState) => ({
+      ...prevState,
+      [name]: value
+    }));
+
+  const handleRegisterToGuildChange = (name: string, value: any) =>
+    setRegisterToGuildForm((prevState) => ({
+      ...prevState,
+      [name]: value
+    }));
+
+  const openDialog = () =>
+    setIsOpen(true);
+
+  const createGuild = () =>
+    guildService
+      .createGuild({ name: "New Guild" })
+      .then(guild => props.setSelectedGuild({
+        label: guild.name,
+        value: guild.id
+      }));
+
+  const registerToGuild = () =>
+    guildService
+      .registerToGuild({ code: "Guid" })
+      .then(guild => props.setSelectedGuild({
+        label: guild.name,
+        value: guild.id
+      }));
+
+  const handleAddCharacter = (characterId: string) => {
+    console.log(characterId);
+    setIsCharacterLoading(items => [...items, characterId]);
+  }
+
+  const handleRemoveCharacter = (characterId: string) => {
+    console.log(characterId);
+    setIsCharacterLoading(items => [...items, characterId]);
+  }
 
   return (
     <BaseDialog
       state={isOpen}
       stateAction={setIsOpen}
-      resultAction={resultDialog}
-      title={"Title"}
-      desc={"yuiuoio"}>
-      <Box>
-        body
+      width={sizeConfig.dialogs.guild.width}
+      hideTitle
+      hideActions>
+      <Box className={"flex flex-wrap gap-x-8 gap-y-4"}>
+        <Box
+          className={"hidden-auto-scroll flex-1 flex flex-col gap-4"}
+          sx={{
+            minWidth: sizeConfig.dialogs.guild.panel.width
+          }}>
+          {
+            props.isNew && (
+              <>
+                {
+                  !isRegistering && (
+                    <Box className={"flex flex-col gap-3"}>
+                      <Typography
+                        variant="h2">
+                        Create a guild
+                      </Typography>
+
+                      <TextInputField
+                        value={createGuildForm.name}
+                        setValueAction={v =>
+                          handleCreateGuildChange(nameof<CreateGuildModel>(x => x.name), v)}
+                        placeholder={"Name of the guild..."}
+                        fullwidth/>
+                    </Box>
+                  )
+                }
+
+                {
+                  !isCreating && (
+                    <Box className={"flex flex-col gap-3"}>
+                      <Typography
+                        variant="h2">
+                        Join a guild
+                      </Typography>
+
+                      <TextInputField
+                        value={registerToGuildForm.code}
+                        setValueAction={v =>
+                          handleRegisterToGuildChange(nameof<RegisterToGuildModel>(x => x.code), v)}
+                        placeholder={"Shared code..."}
+                        fullwidth/>
+                    </Box>
+                  )
+                }
+              </>
+            )
+          }
+
+          {
+            isCreating && (
+              <EntityShips
+                label={createGuildForm.name}
+                variant={'h2'}
+                toolTip="NEW GUILD !"/>
+            )
+          }
+
+          {
+            (!props.isNew || isRegistering) && selectedGuildDetails && (
+              <EntityShips
+                label={selectedGuildDetails.name}
+                variant={'h2'}/>
+            )
+          }
+
+          <Box className={"flex-1"} />
+
+          {
+            props.isNew && (isCreating || isRegistering) && (
+              <Button
+                variant="outlined"
+                className="self-end w-[100px] align-bottom"
+                disabled={!isCreating && !isRegistering}
+                onClick={isCreating ? createGuild : registerToGuild}>
+                {
+                  isCreating ? "Create" : "Join"
+                }
+              </Button>
+            )
+          }
+
+          {
+            !props.isNew && (
+              <Button
+                variant="outlined"
+                className="self-end w-[100px] align-bottom"
+                onClick={undefined}
+                sx={{
+                  borderColor: `${colorConfig.colors.red} !important`,
+                }}>
+                Leave
+              </Button>
+            )
+          }
+        </Box>
+
+        <Box
+          className={"flex-1 flex flex-col h-fit gap-2"}
+          sx={{
+            minWidth: sizeConfig.dialogs.guild.panel.width
+          }}>
+          {
+            rosterCharacters && rosterCharacters.map((character) => character.id && (
+              <EntityShips
+                key={character.id}
+                label={character.name}
+                variant={'h4'}
+                prepends={(
+                  <CustomSvgIcon
+                    url={character.icon}/>
+                )}
+                actions={
+                  !props.isNew ? (
+                    isCharacterLoading.includes(character.id) ? (
+                      <Loader
+                        size={18}
+                        isFitLoader/>
+                    ) : (
+                      charactersInGuild.includes(character.id) ? (
+                        <RemoveIcon
+                          className={"clickable"}
+                          sx={{ fill: `${colorConfig.colors.red} !important` }}
+                          onClick={() => handleRemoveCharacter(character.id!)}/>
+                      ) : (
+                        <AddIcon
+                          className={"clickable"}
+                          sx={{ fill: `${colorConfig.colors.green} !important` }}
+                          onClick={() => handleAddCharacter(character.id!)}/>
+                      )
+                    )
+                  ) : undefined}/>
+            ))
+          }
+        </Box>
       </Box>
     </BaseDialog>
   );
