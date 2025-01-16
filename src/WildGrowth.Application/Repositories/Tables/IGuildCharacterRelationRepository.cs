@@ -31,5 +31,14 @@ public interface IGuildCharacterRelationRepository : IRelationRepository
     /// <param name="guildCharacter"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task CreateAsync(GuildCharacterRelation guildCharacter, CancellationToken cancellationToken);
+    Task CreateAsync(GuildCharacterRelation guildCharacter, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    ///     Remove a <see cref="GuildCharacterRelation"/>.
+    /// </summary>
+    /// <param name="guildId"></param>
+    /// <param name="characterId"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    Task RemoveAsync(Guid guildId, Guid characterId, CancellationToken cancellationToken = default);
 }

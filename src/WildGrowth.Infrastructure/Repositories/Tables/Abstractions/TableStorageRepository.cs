@@ -124,4 +124,14 @@ public abstract class TableStorageRepository<T> where T : class, ITableEntity
     /// <returns></returns>
     protected Task CreateAsync(T entity, CancellationToken cancellationToken = default!)
         => _client.AddEntityAsync(entity, cancellationToken);
+    
+    /// <summary>
+    ///     Removes an entity.
+    /// </summary>
+    /// <param name="partitionKey"></param>
+    /// <param name="rowKey"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    protected Task RemoveAsync(string partitionKey, string rowKey, CancellationToken cancellationToken = default!)
+        => _client.DeleteEntityAsync(partitionKey, rowKey, ETag.All, cancellationToken);
 }

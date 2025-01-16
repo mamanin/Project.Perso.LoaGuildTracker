@@ -75,6 +75,32 @@ public class GuildEndpoint : IEndpoint
 
         guilds
             .MapGet(
+                "{GuildId:guid}/code",
+                async (
+                    [AsParameters] GetGuildSharedCodeQuery query,
+                    IQueryBus bus,
+                    CancellationToken cancellationToken = default
+                ) =>
+                {
+                    var result =
+                        await bus.SendQueryAsync<GetGuildSharedCodeQuery, GuildSharedCodeResponse>(
+                            query,
+                            cancellationToken
+                        );
+
+                    return Results.Ok(result);
+                })
+            .Validate<GetGuildSharedCodeQuery>()
+            .Produces(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .WithName(nameof(GetGuildSharedCodeQuery))
+            .WithSummary("Get guild shared code.")
+            .WithDescription("Get a guild shared code with the given identifier.");
+
+        guilds
+            .MapGet(
                 "{GuildId:guid}/user-characters",
                 async (
                     [AsParameters] GetUserCharactersByGuildQuery query,
@@ -200,5 +226,30 @@ public class GuildEndpoint : IEndpoint
             .WithName(nameof(RegisterCharacterToGuildCommand))
             .WithSummary("Register character to guild.")
             .WithDescription("Register the given character to the given guild.");
+
+        guilds
+            .MapDelete(
+                "{GuildId:guid}/remove",
+                async (
+                    [AsParameters] RemoveCharacterFromGuildCommand command,
+                    ICommandBus bus,
+                    CancellationToken cancellationToken = default
+                ) =>
+                {
+                    await bus.SendCommandAsync(
+                        command,
+                        cancellationToken
+                    );
+
+                    return Results.Ok();
+                })
+            .InjectObjectId()
+            .Validate<RemoveCharacterFromGuildCommand>()
+            .Produces(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .WithName(nameof(RemoveCharacterFromGuildCommand))
+            .WithSummary("Remove character from guild.")
+            .WithDescription("Remove the given character from the given guild.");
     }
 }

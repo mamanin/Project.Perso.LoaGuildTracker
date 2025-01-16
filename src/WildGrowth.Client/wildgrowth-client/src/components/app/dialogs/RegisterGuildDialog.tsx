@@ -33,6 +33,7 @@ type RegisterGuildDialogProps = {
 const RegisterGuildDialog = forwardRef((props: RegisterGuildDialogProps, ref: ForwardedRef<RegisterGuildDialogRef | undefined>) => {
   const { rosterCharacters } = useSelector((state: RootState) => state.rosterState);
   const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [isActionLoading, setIsActionLoading] = useState<boolean>(false);
   const [isCharacterLoading, setIsCharacterLoading] = useState<string[]>([]);
   const [createGuildForm, setCreateGuildForm] = useState<CreateGuildModel>(initialCreateGuildModel);
   const [registerToGuildForm, setRegisterToGuildForm] = useState<RegisterToGuildModel>(initialRegisterToGuildModel);
@@ -40,7 +41,7 @@ const RegisterGuildDialog = forwardRef((props: RegisterGuildDialogProps, ref: Fo
     !props.isNew && props.selectedGuild
       ? { id: props.selectedGuild.value, name: props.selectedGuild.label }
       : undefined);
-  const [charactersInGuild, setCharactersInGuild] = useState<string[]>([]);
+  const [charactersInGuild, setCharactersInGuild] = useState<string[] | undefined>(undefined);
   const { setCharacters } = useRosterHandler();
 
   const isCreating = props.isNew && (createGuildForm.name !== "");
@@ -62,10 +63,6 @@ const RegisterGuildDialog = forwardRef((props: RegisterGuildDialogProps, ref: Fo
   }, []);
 
   useEffect(() => {
-    console.log("charactersInGuild", charactersInGuild);
-  }, [charactersInGuild]);
-
-  useEffect(() => {
     if (deferredCode.length === 0)
       return;
 
@@ -84,6 +81,7 @@ const RegisterGuildDialog = forwardRef((props: RegisterGuildDialogProps, ref: Fo
       || props.selectedGuild?.value === undefined)
       return;
 
+    console.log("charactersInGuild", charactersInGuild);
 
     // TODO: add is loading
     guildService
@@ -93,7 +91,7 @@ const RegisterGuildDialog = forwardRef((props: RegisterGuildDialogProps, ref: Fo
           .entries(characterRelations)
           .map(([key,]) => (key))));
 
-    return () => setCharactersInGuild([]);
+    return () => setCharactersInGuild(undefined);
   }, [props.isNew, isOpen, props.selectedGuild?.value]);
 
   const handleCreateGuildChange = (name: string, value: any) =>
@@ -113,7 +111,7 @@ const RegisterGuildDialog = forwardRef((props: RegisterGuildDialogProps, ref: Fo
 
   const createGuild = () =>
     guildService
-      .createGuild({ name: "New Guild" })
+      .createGuild(createGuildForm)
       .then(guild => props.setSelectedGuild({
         label: guild.name,
         value: guild.id
@@ -217,9 +215,16 @@ const RegisterGuildDialog = forwardRef((props: RegisterGuildDialogProps, ref: Fo
                 variant="outlined"
                 className="self-end w-[100px] align-bottom"
                 disabled={!isCreating && !isRegistering}
-                onClick={isCreating ? createGuild : registerToGuild}>
+                onClick={isCreating ? createGuild : registerToGuild}
+                >
                 {
-                  isCreating ? "Create" : "Join"
+                  isActionLoading
+                    ? (
+                      <Loader
+                        size={18}
+                        isFitLoader/>
+                    )
+                    : isCreating ? "Create" : "Join"
                 }
               </Button>
             )
@@ -262,7 +267,8 @@ const RegisterGuildDialog = forwardRef((props: RegisterGuildDialogProps, ref: Fo
                         size={18}
                         isFitLoader/>
                     ) : (
-                      charactersInGuild.includes(character.id) ? (
+                      charactersInGuild !== undefined
+                      ? charactersInGuild.includes(character.id) ? (
                         <RemoveIcon
                           className={"clickable"}
                           sx={{ fill: `${colorConfig.colors.red} !important` }}
@@ -272,7 +278,7 @@ const RegisterGuildDialog = forwardRef((props: RegisterGuildDialogProps, ref: Fo
                           className={"clickable"}
                           sx={{ fill: `${colorConfig.colors.green} !important` }}
                           onClick={() => handleAddCharacter(character.id!)}/>
-                      )
+                      ) : undefined
                     )
                   ) : undefined}/>
             ))

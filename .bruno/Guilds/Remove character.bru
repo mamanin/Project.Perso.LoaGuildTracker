@@ -1,0 +1,21 @@
+meta {
+  name: Remove character
+  type: http
+  seq: 9
+}
+
+delete {
+  url: {{app-baseUrl}}/guilds/{{guildId}}/remove
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "CharacterId": ""
+  }
+}
+
+vars:pre-request {
+  guildId: 
+}

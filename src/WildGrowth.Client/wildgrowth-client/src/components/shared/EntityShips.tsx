@@ -18,7 +18,6 @@ const EntityShips = (props:EntityShipsProps) => {
       sx={{
         backgroundColor: colorConfig.app.backgroundColor
       }}>
-      {/*// TODO: add shadows */}
       { props.prepends && props.prepends }
 
       <Box className={"flex flex-col gap-1 w-full"}>

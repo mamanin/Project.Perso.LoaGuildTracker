@@ -45,4 +45,8 @@ public class GuildCharacterRelationRepository : TableStorageRepository<GuildChar
     /// <inheritdoc />
     public new Task CreateAsync(GuildCharacterRelation userCharacter, CancellationToken cancellationToken = default)
         => base.CreateAsync(userCharacter, cancellationToken);
+    
+    /// <inheritdoc />
+    public Task RemoveAsync(Guid guildId, Guid characterId, CancellationToken cancellationToken = default)
+        => base.RemoveAsync(guildId.ToString(), characterId.ToString(), cancellationToken);
 }
