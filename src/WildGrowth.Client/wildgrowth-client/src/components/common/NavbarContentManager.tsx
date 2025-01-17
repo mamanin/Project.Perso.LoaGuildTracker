@@ -1,4 +1,4 @@
-import GuildSelector from "../app/common/GuildSelector.tsx";
+import GuildSelector from "../app/guild/GuildSelector.tsx";
 import { useEffect, useState } from "react";
 import RoutesNamesModel from "../../core/models/common/RoutesNamesModel.ts";
 import { getRoutesSatisfierFromPath, hasFeature } from "../../core/utils/routesUtil.ts";

@@ -126,13 +126,31 @@ const RegisterGuildDialog = forwardRef((props: RegisterGuildDialogProps, ref: Fo
       }));
 
   const handleAddCharacter = (characterId: string) => {
-    console.log(characterId);
+    if (!selectedGuildDetails)
+      return;
+
     setIsCharacterLoading(items => [...items, characterId]);
+
+    guildService
+      .registerCharacterToGuild(selectedGuildDetails.id, { characterId: characterId })
+      .then(() =>
+        setCharactersInGuild(items => items ? [...items, characterId] : [characterId]))
+      .finally(() =>
+        setIsCharacterLoading(items => items.filter(x => x !== characterId)));
   }
 
   const handleRemoveCharacter = (characterId: string) => {
-    console.log(characterId);
+    if (!selectedGuildDetails)
+      return;
+
     setIsCharacterLoading(items => [...items, characterId]);
+
+    guildService
+      .removeCharacterFromGuild(selectedGuildDetails.id, { characterId: characterId })
+      .then(() =>
+        setCharactersInGuild(items => (items ?? []).filter(x => x !== characterId)))
+      .finally(() =>
+        setIsCharacterLoading(items => items.filter(x => x !== characterId)));
   }
 
   return (
