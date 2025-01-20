@@ -17,11 +17,7 @@ public class GuildCharacterRelationRepository : TableStorageRepository<GuildChar
         : base(context, serviceClient, options.Value.GuildCharacterTableName) { }
 
     /// <inheritdoc />
-    public Task<bool> HasRelationAsync(Guid partitionKey, Guid rowKey, CancellationToken cancellationToken = default)
-        => CheckIfExistsAsync(partitionKey.ToString(), rowKey.ToString(), cancellationToken);
-
-    /// <inheritdoc />
-    public async Task<GuildCharacterRelation[]> GetByGuildIdAsync(Guid guildId, CancellationToken cancellationToken = default)
+    public async Task<GuildCharacterRelation[]> GetPartitionAsync(Guid guildId, CancellationToken cancellationToken = default)
         => await GetByPartitionKeyAsync(guildId.ToString(), cancellationToken)
             .ToArrayAsync(cancellationToken);
     

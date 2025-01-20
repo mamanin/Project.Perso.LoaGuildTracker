@@ -27,7 +27,6 @@ public static class WebApplicationExtensions
         app.UseAuthentication();
         app.UseRouting();
         app.UseAuthorization();
-        app.UseRelationAuthorization();
 
         // Use the health checks middlewares.
         app.UseHealthChecks();
