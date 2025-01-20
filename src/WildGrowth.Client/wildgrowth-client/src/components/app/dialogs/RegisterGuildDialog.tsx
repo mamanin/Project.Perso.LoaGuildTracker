@@ -1,4 +1,4 @@
-import { ForwardedRef, forwardRef, useDeferredValue, useEffect, useImperativeHandle, useState } from 'react';
+import { ForwardedRef, forwardRef, useEffect, useImperativeHandle, useState } from 'react';
 import { Box, Button, Typography } from '@mui/material';
 import BaseDialog from "../../shared/BaseDialog.tsx";
 import sizeConfig from "../../../core/configs/sizeConfig.ts";
@@ -19,6 +19,7 @@ import AddIcon from '@mui/icons-material/Add';
 import RemoveIcon from '@mui/icons-material/Remove';
 import colorConfig from "../../../core/configs/colorConfig.ts";
 import Loader from "../../shared/Loader.tsx";
+import useGuildHandler from "../../../core/stores/handlers/guildHandler.ts";
 
 export type RegisterGuildDialogRef = {
   openDialog: () => void;
@@ -37,17 +38,13 @@ const RegisterGuildDialog = forwardRef((props: RegisterGuildDialogProps, ref: Fo
   const [isCharacterLoading, setIsCharacterLoading] = useState<string[]>([]);
   const [createGuildForm, setCreateGuildForm] = useState<CreateGuildModel>(initialCreateGuildModel);
   const [registerToGuildForm, setRegisterToGuildForm] = useState<RegisterToGuildModel>(initialRegisterToGuildModel);
-  const [selectedGuildDetails, setSelectedGuildDetails] = useState<GuildDetailsModel | undefined>(
-    !props.isNew && props.selectedGuild
-      ? { id: props.selectedGuild.value, name: props.selectedGuild.label }
-      : undefined);
+  const [selectedGuildDetails, setSelectedGuildDetails] = useState<GuildDetailsModel | undefined>(undefined);
   const [charactersInGuild, setCharactersInGuild] = useState<string[] | undefined>(undefined);
   const { setCharacters } = useRosterHandler();
+  const { registerGuild } = useGuildHandler();
 
   const isCreating = props.isNew && (createGuildForm.name !== "");
-  const isRegistering = props.isNew && (registerToGuildForm.code !== "");
-
-  const deferredCode = useDeferredValue(registerToGuildForm.code)
+  const isRegistering = props.isNew && (registerToGuildForm.sharedCode !== "");
 
   useImperativeHandle(ref, (): RegisterGuildDialogRef => ({
     openDialog
@@ -63,17 +60,13 @@ const RegisterGuildDialog = forwardRef((props: RegisterGuildDialogProps, ref: Fo
   }, []);
 
   useEffect(() => {
-    if (deferredCode.length === 0)
-      return;
+    setSelectedGuildDetails(props.selectedGuild ? {
+      id: props.selectedGuild.value,
+      name: props.selectedGuild.label
+    } : undefined)
 
-    // TODO: get from code
-    setSelectedGuildDetails({
-      id: "1",
-      name: "Guild 1"
-    });
-
-    // TODO: set error message
-  }, [deferredCode]);
+    return () => setSelectedGuildDetails(undefined);
+  }, [props.selectedGuild]);
 
   useEffect(() => {
     if (!!props.isNew
@@ -81,17 +74,18 @@ const RegisterGuildDialog = forwardRef((props: RegisterGuildDialogProps, ref: Fo
       || props.selectedGuild?.value === undefined)
       return;
 
-    console.log("charactersInGuild", charactersInGuild);
-
-    // TODO: add is loading
     guildService
       .getGuildUserCharacters(props.selectedGuild.value)
       .then(characterRelations =>
         setCharactersInGuild(Object
           .entries(characterRelations)
-          .map(([key,]) => (key))));
+          .map(([key,]) => (key))))
+      .finally(() => setIsCharacterLoading([]));
 
-    return () => setCharactersInGuild(undefined);
+    return () => {
+      setIsCharacterLoading(rosterCharacters.map(x => x.id!));
+      setCharactersInGuild(undefined);
+    };
   }, [props.isNew, isOpen, props.selectedGuild?.value]);
 
   const handleCreateGuildChange = (name: string, value: any) =>
@@ -109,21 +103,29 @@ const RegisterGuildDialog = forwardRef((props: RegisterGuildDialogProps, ref: Fo
   const openDialog = () =>
     setIsOpen(true);
 
-  const createGuild = () =>
+  const createGuild = () => {
+    setIsActionLoading(true);
+
     guildService
       .createGuild(createGuildForm)
-      .then(guild => props.setSelectedGuild({
+      .then(guild => registerGuild({
         label: guild.name,
         value: guild.id
-      }));
+      }))
+      .finally(() => setIsActionLoading(false));
+  }
 
-  const registerToGuild = () =>
+  const registerToGuild = () => {
+    setIsActionLoading(true);
+
     guildService
-      .registerToGuild({ code: "Guid" })
-      .then(guild => props.setSelectedGuild({
+      .registerToGuild(registerToGuildForm)
+      .then(guild => registerGuild({
         label: guild.name,
         value: guild.id
-      }));
+      }))
+      .finally(() => setIsActionLoading(false));
+  }
 
   const handleAddCharacter = (characterId: string) => {
     if (!selectedGuildDetails)
@@ -146,7 +148,7 @@ const RegisterGuildDialog = forwardRef((props: RegisterGuildDialogProps, ref: Fo
     setIsCharacterLoading(items => [...items, characterId]);
 
     guildService
-      .removeCharacterFromGuild(selectedGuildDetails.id, { characterId: characterId })
+      .removeCharacterFromGuild(selectedGuildDetails.id, characterId)
       .then(() =>
         setCharactersInGuild(items => (items ?? []).filter(x => x !== characterId)))
       .finally(() =>
@@ -196,9 +198,9 @@ const RegisterGuildDialog = forwardRef((props: RegisterGuildDialogProps, ref: Fo
                       </Typography>
 
                       <TextInputField
-                        value={registerToGuildForm.code}
+                        value={registerToGuildForm.sharedCode}
                         setValueAction={v =>
-                          handleRegisterToGuildChange(nameof<RegisterToGuildModel>(x => x.code), v)}
+                          handleRegisterToGuildChange(nameof<RegisterToGuildModel>(x => x.sharedCode), v)}
                         placeholder={"Shared code..."}
                         fullwidth/>
                     </Box>
@@ -233,8 +235,7 @@ const RegisterGuildDialog = forwardRef((props: RegisterGuildDialogProps, ref: Fo
                 variant="outlined"
                 className="self-end w-[100px] align-bottom"
                 disabled={!isCreating && !isRegistering}
-                onClick={isCreating ? createGuild : registerToGuild}
-                >
+                onClick={isCreating ? createGuild : registerToGuild}>
                 {
                   isActionLoading
                     ? (
@@ -257,7 +258,15 @@ const RegisterGuildDialog = forwardRef((props: RegisterGuildDialogProps, ref: Fo
                 sx={{
                   borderColor: `${colorConfig.colors.red} !important`,
                 }}>
-                Leave
+                {
+                  isActionLoading
+                    ? (
+                      <Loader
+                        size={18}
+                        isFitLoader/>
+                    )
+                    : "Leave"
+                }
               </Button>
             )
           }

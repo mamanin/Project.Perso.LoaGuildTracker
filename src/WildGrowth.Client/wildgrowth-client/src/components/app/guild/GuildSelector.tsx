@@ -4,16 +4,18 @@ import { guildService } from "../../../core/services/guildService.ts";
 import { ToSelectOptionsModel } from "../../../core/utils/mapperUtil.ts";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../../../core/stores/store.ts";
-import { setGuildId, setGuildOptions } from "../../../core/stores/features/guildStateSlice.ts";
+import { setGuildOptions } from "../../../core/stores/features/guildStateSlice.ts";
 import RegisterGuildDialog, { RegisterGuildDialogRef } from "../dialogs/RegisterGuildDialog.tsx";
 import { Box, MenuItem } from "@mui/material";
 import SettingsIcon from '@mui/icons-material/Settings';
 import zIndexConfig from "../../../core/configs/zIndexConfig.ts";
+import useGuildHandler from "../../../core/stores/handlers/guildHandler.ts";
 
 const GuildSelector = () => {
   const { guildId, guildOptions } = useSelector((state: RootState) => state.guildState);
-  const dispatch = useDispatch();
   const registerGuildDialog = useRef<RegisterGuildDialogRef>();
+  const dispatch = useDispatch();
+  const { selectGuild } = useGuildHandler();
 
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
@@ -38,7 +40,7 @@ const GuildSelector = () => {
     registerGuildDialog.current!.openDialog();
 
   const selectHandler = (value: string | undefined) =>
-    dispatch(setGuildId(value ?? null));
+    selectGuild(value ?? null);
 
   return !isLoading && (
     <>
@@ -49,8 +51,10 @@ const GuildSelector = () => {
         placeholder={'Select a guild...'}
         actions={(
           <Box
-            className="clickable icon-hover-shadow">
+            className="clickable icon-hover-shadow flex justify-center"
+            onClick={(e) => e.stopPropagation()}>
             <SettingsIcon
+              fontSize="small"
               onClick={handleRegisterGuildDialog}/>
           </Box>
         )}

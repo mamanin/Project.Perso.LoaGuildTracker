@@ -1,8 +1,6 @@
 ﻿using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
-using WildGrowth.Application.Mappers;
 using WildGrowth.Application.Models.Requests.Abstractions;
-using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Repositories.Tables;
 using WildGrowth.Application.Services;
 

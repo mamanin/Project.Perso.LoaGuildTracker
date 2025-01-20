@@ -250,6 +250,7 @@ const muiThemeConfig = createTheme({
     MuiButton: {
       styleOverrides: {
         root: {
+          minHeight: '1.875rem !important',
           color: colorConfig.colors.white,
           textTransform: 'none',
 

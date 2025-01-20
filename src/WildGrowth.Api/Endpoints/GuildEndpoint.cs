@@ -101,7 +101,7 @@ public class GuildEndpoint : IEndpoint
 
         guilds
             .MapGet(
-                "{GuildId:guid}/user-characters",
+                "{GuildId:guid}/characters",
                 async (
                     [AsParameters] GetUserCharactersByGuildQuery query,
                     IQueryBus bus,
@@ -229,7 +229,7 @@ public class GuildEndpoint : IEndpoint
 
         guilds
             .MapDelete(
-                "{GuildId:guid}/remove",
+                "{GuildId:guid}/characters/{CharacterId:guid}/remove",
                 async (
                     [AsParameters] RemoveCharacterFromGuildCommand command,
                     ICommandBus bus,

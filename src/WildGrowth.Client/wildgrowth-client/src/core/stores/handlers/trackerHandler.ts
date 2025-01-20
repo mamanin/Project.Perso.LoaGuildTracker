@@ -40,8 +40,14 @@ const useTrackerHandler = () => {
     dispatch(setGuildMemberTrackers(guildMemberTrackers.map(toUserTrackerDisplayModel)));
   };
 
+  const clearGuildTracker = () => {
+    dispatch(setUserTracker(undefined));
+    dispatch(setGuildMemberTrackers([]));
+  }
+
   return {
-    setGuildTracker
+    setGuildTracker,
+    clearGuildTracker
   };
 };
 

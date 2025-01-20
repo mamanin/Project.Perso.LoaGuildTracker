@@ -13,7 +13,7 @@ const getGuilds = async () => {
 };
 
 const getGuildUserCharacters = async (guildId: string) => {
-  return await baseService.getRequest<DictionaryItemModel<string>>(`${baseServicePath}/${guildId}/user-characters`);
+  return await baseService.getRequest<DictionaryItemModel<string>>(`${baseServicePath}/${guildId}/characters`);
 };
 
 const getGuildTrackers = async (guildId: string) => {
@@ -32,8 +32,8 @@ const registerCharacterToGuild = async (guildId: string, characterId: CharacterI
   return await baseService.postRequest<GuildDetailsModel, CharacterIdModel>(`${baseServicePath}/${guildId}/register`, characterId);
 };
 
-const removeCharacterFromGuild = async (guildId: string, characterId: CharacterIdModel) => {
-  return await baseService.deleteRequest<any, CharacterIdModel>(`${baseServicePath}/${guildId}/remove`, characterId);
+const removeCharacterFromGuild = async (guildId: string, characterId: string) => {
+  return await baseService.deleteRequest(`${baseServicePath}/${guildId}/characters/${characterId}/remove`);
 };
 
 export const guildService = {

@@ -1,5 +1,4 @@
-﻿using WildGrowth.Application.Models.Responses;
-using WildGrowth.Domain.Entities.AppData;
+﻿using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.Tables;
 
 namespace WildGrowth.Application.Repositories.Tables;

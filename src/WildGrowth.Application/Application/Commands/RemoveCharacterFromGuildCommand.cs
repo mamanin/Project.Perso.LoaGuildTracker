@@ -1,7 +1,6 @@
 ﻿using FluentValidation;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Repositories.Tables;
 
@@ -14,9 +13,9 @@ public class RemoveCharacterFromGuildCommand : InjectableObjectIdRequest, IReque
 {
     [FromRoute(Name = nameof(GuildId))]
     public required Guid GuildId { get; init; }
-
-    [FromBody]
-    public required RemoveCharacterFromGuildRequest Body { get; init; }
+    
+    [FromRoute(Name = nameof(CharacterId))]
+    public required Guid CharacterId { get; init; }
 }
 
 /// <summary>
@@ -25,8 +24,7 @@ public class RemoveCharacterFromGuildCommand : InjectableObjectIdRequest, IReque
 public class RemoveCharacterFromGuildCommandValidator : AbstractValidator<RemoveCharacterFromGuildCommand>
 {
     public RemoveCharacterFromGuildCommandValidator(
-        InjectableUserIdRequestValidator injectableUserIdRequestValidator,
-        RemoveCharacterFromGuildRequestValidator removeCharacterFromGuildRequestValidator)
+        InjectableUserIdRequestValidator injectableUserIdRequestValidator)
     {
         RuleFor(x => x as InjectableObjectIdRequest)
             .SetValidator(injectableUserIdRequestValidator);
@@ -35,8 +33,9 @@ public class RemoveCharacterFromGuildCommandValidator : AbstractValidator<Remove
             .NotNull()
             .NotEmpty();
 
-        RuleFor(x => x.Body)
-            .SetValidator(removeCharacterFromGuildRequestValidator);
+        RuleFor(x => x.CharacterId)
+            .NotNull()
+            .NotEmpty();
     }
 }
 
@@ -57,7 +56,7 @@ public class RemoveCharacterFromGuildCommandHandler : IRequestHandler<RemoveChar
     public Task Handle(RemoveCharacterFromGuildCommand request, CancellationToken cancellationToken = default)
         => _guildCharacterRelationRepository.RemoveAsync(
             request.GuildId,
-            request.Body.CharacterId,
+            request.CharacterId,
             cancellationToken);
 }
 
