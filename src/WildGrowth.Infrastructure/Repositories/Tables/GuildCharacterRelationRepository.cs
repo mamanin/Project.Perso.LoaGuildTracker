@@ -17,10 +17,10 @@ public class GuildCharacterRelationRepository : TableStorageRepository<GuildChar
         : base(context, serviceClient, options.Value.GuildCharacterTableName) { }
 
     /// <inheritdoc />
-    public async Task<GuildCharacterRelation[]> GetPartitionAsync(Guid guildId, CancellationToken cancellationToken = default)
+    public async Task<GuildCharacterRelation[]> GetByGuildIdAsync(Guid guildId, CancellationToken cancellationToken = default)
         => await GetByPartitionKeyAsync(guildId.ToString(), cancellationToken)
             .ToArrayAsync(cancellationToken);
-    
+
     /// <inheritdoc />
     public async Task<Dictionary<Guid, string>> GetDictionaryByUserIdAsync(Guid guildId, Guid userId, CancellationToken cancellationToken = default)
     {
