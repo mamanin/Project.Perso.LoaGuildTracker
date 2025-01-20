@@ -17,9 +17,6 @@ public class UserGuildRelationRepository : TableStorageRepository<UserGuildRelat
         : base(context, serviceClient, options.Value.UserGuildTableName) { }
 
     /// <inheritdoc />
-    public Task<bool> HasRelationAsync(Guid partitionKey, Guid rowKey, CancellationToken cancellationToken = default)
-        => CheckIfExistsAsync(partitionKey.ToString(), rowKey.ToString(), cancellationToken);
-
     public async Task<UserGuildRelation[]> GetByGuildAsync(Guid guildId, CancellationToken cancellationToken = default)
         => await GetByRowKeyAsync(guildId.ToString(), cancellationToken)
             .ToArrayAsync(cancellationToken);

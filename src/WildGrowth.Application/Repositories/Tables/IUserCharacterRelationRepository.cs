@@ -1,12 +1,11 @@
-﻿using WildGrowth.Application.Repositories.Tables.Abstractions;
-using WildGrowth.Domain.Entities.Tables;
+﻿using WildGrowth.Domain.Entities.Tables;
 
 namespace WildGrowth.Application.Repositories.Tables;
 
 /// <summary>
 ///     Represents a repository for a <see cref="UserCharacterRelation"/>.
 /// </summary>
-public interface IUserCharacterRelationRepository : IRelationRepository
+public interface IUserCharacterRelationRepository
 {
     /// <summary>
     ///     Retrieve a <see cref="UserCharacterRelation"/>.

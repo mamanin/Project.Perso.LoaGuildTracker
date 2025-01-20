@@ -17,10 +17,6 @@ public class UserCharacterRelationRepository : TableStorageRepository<UserCharac
         : base(context, serviceClient, options.Value.UserCharacterTableName) { }
 
     /// <inheritdoc />
-    public Task<bool> HasRelationAsync(Guid partitionKey, Guid rowKey, CancellationToken cancellationToken = default)
-        => CheckIfExistsAsync(partitionKey.ToString(), rowKey.ToString(), cancellationToken);
-
-    /// <inheritdoc />
     public async Task<UserCharacterRelation?> GetAsync(Guid partitionKey, Guid rowKey, CancellationToken cancellationToken = default)
         => await base.GetAsync(partitionKey.ToString(), rowKey.ToString(), cancellationToken);
 
