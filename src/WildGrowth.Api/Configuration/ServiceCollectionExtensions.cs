@@ -7,11 +7,9 @@ using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.Options;
 using WildGrowth.Application;
 using WildGrowth.Application.Contexts;
-using WildGrowth.Application.Providers;
 using WildGrowth.Application.Repositories.AppData;
 using WildGrowth.Application.Repositories.Configurations;
 using WildGrowth.Application.Repositories.Tables;
-using WildGrowth.Application.Repositories.Tables.Abstractions;
 using WildGrowth.Infrastructure;
 using WildGrowth.Infrastructure.Application;
 using WildGrowth.Infrastructure.Configuration;
@@ -19,7 +17,6 @@ using WildGrowth.Infrastructure.Extensions;
 using WildGrowth.Infrastructure.Infrastructure;
 using WildGrowth.Infrastructure.Options;
 using WildGrowth.Infrastructure.Persistence;
-using WildGrowth.Infrastructure.Providers;
 using WildGrowth.Infrastructure.Repositories.AppData;
 using WildGrowth.Infrastructure.Repositories.Configurations.Proxies;
 using WildGrowth.Infrastructure.Repositories.Tables;
@@ -143,10 +140,6 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IUserGuildRelationRepository, UserGuildRelationRepository>();
         services.AddScoped<IGuildCharacterRelationRepository, GuildCharacterRelationRepository>();
         services.AddScoped<IGuildSharedCodeRepository, GuildSharedCodeRepository>();
-
-        // Add providers
-        services.AddAssemblyServices(infrastructureAssembly, typeof(IRelationRepository));
-        services.AddScoped<IRelationRepositoryProvider, RelationRepositoryProvider>();
 
         // Add Health checks
         services.AddApplicationHealthChecks();

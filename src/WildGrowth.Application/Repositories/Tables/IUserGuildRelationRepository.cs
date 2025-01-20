@@ -1,5 +1,4 @@
-﻿using WildGrowth.Application.Repositories.Tables.Abstractions;
-using WildGrowth.Domain.Entities.AppData;
+﻿using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.Tables;
 
 namespace WildGrowth.Application.Repositories.Tables;
@@ -7,7 +6,7 @@ namespace WildGrowth.Application.Repositories.Tables;
 /// <summary>
 ///     Represents a repository for a <see cref="UserGuildRelation"/>.
 /// </summary>
-public interface IUserGuildRelationRepository : IRelationRepository
+public interface IUserGuildRelationRepository
 {
     /// <summary>
     ///     Get all <see cref="GuildCharacterRelation"/> for a given guild.
