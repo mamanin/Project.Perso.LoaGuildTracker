@@ -16,7 +16,7 @@
   "GatesPersistence": [
     {
       // TODO: Select a gate mode
-      "Key": "Solo/Normal/Hard",
+      "Key": "Solo/Normal/Hard/...",
       "Value": [
         {
           // TODO: Set gate details

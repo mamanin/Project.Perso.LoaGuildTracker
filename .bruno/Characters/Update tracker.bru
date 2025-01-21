@@ -5,7 +5,7 @@ meta {
 }
 
 put {
-  url: {{app-baseUrl}}/characters/{{characterId}}
+  url: {{app-baseUrl}}/characters/{{characterId}}/track
   body: json
   auth: inherit
 }
@@ -14,8 +14,8 @@ body:json {
   {
     "RaidType": "",
     "Progress": 0,
-    "Mode": 0,
-    "GateNumber": 0
+    "Mode": "",
+    "GateNumber": 1
   }
 }
 

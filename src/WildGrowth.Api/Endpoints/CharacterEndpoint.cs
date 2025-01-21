@@ -105,12 +105,12 @@ public class CharacterEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result = await bus.SendCommandAsync(
+                    await bus.SendCommandAsync(
                         command,
                         cancellationToken
                     );
 
-                    return Results.Ok(result);
+                    return Results.Ok();
                 })
             .Validate<UpdateCharacterTrackerCommand>()
             .Produces(StatusCodes.Status200OK)

@@ -14,7 +14,7 @@ namespace WildGrowth.Application.Application.Commands;
 /// <summary>
 ///     Command to update a character tracker.
 /// </summary>
-public class UpdateCharacterTrackerCommand : IRequest<TrackerItem>
+public class UpdateCharacterTrackerCommand : IRequest<Unit>
 {
     [FromRoute(Name = nameof(CharacterId))]
     public required Guid CharacterId { get; init; }
@@ -42,7 +42,7 @@ public class UpdateCharacterTrackerCommandValidator : AbstractValidator<UpdateCh
 /// <summary>
 ///     Handler for the <see cref="UpdateCharacterTrackerCommand" />.
 /// </summary>
-public class UpdateCharacterTrackerCommandHandler : IRequestHandler<UpdateCharacterTrackerCommand, TrackerItem>
+public class UpdateCharacterTrackerCommandHandler : IRequestHandler<UpdateCharacterTrackerCommand, Unit>
 {
     private readonly ICharacterRepository _characterRepository;
 
@@ -52,18 +52,15 @@ public class UpdateCharacterTrackerCommandHandler : IRequestHandler<UpdateCharac
     }
 
     /// <inheritdoc />
-    public async Task<TrackerItem> Handle(UpdateCharacterTrackerCommand request, CancellationToken cancellationToken = default)
+    public async Task<Unit> Handle(UpdateCharacterTrackerCommand request, CancellationToken cancellationToken = default)
     {
         var character = await _characterRepository.GetEntityAsync(request.CharacterId, cancellationToken);
 
         if (character is null)
             throw new NotFoundException(nameof(Character), request.CharacterId);
 
-        var item = request.Body
-            .MapTo<TrackerItem>();
+        character.UpdateTracker(request.Body.MapTo<TrackerItem>());
 
-        character.UpdateTracker(item);
-
-        return item;
+        return Unit.Value;
     }
 }

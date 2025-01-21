@@ -20,7 +20,7 @@ public record TrackerItem
     /// <summary>
     ///     Mode of the gate.
     /// </summary>
-    public GateModeType Mode { get; init; }
+    public required string Mode { get; init; }
 
     /// <summary>
     ///     Number of the gate.

@@ -10,7 +10,7 @@ public class UpdateCharacterTrackerRequest
 {
     public required string RaidType { get; init; }
     public int Progress { get; init; }
-    public int Mode { get; init; }
+    public required string Mode { get; init; }
     public int GateNumber { get; init; }
 }
 
@@ -29,17 +29,14 @@ public class UpdateCharacterTrackerRequestValidator : AbstractValidator<UpdateCh
         
         RuleFor(x => x.Progress)
             .NotNull()
-            .NotEmpty()
             .Must(value => Enum.IsDefined(typeof(RaidProgress), value));
         
         RuleFor(x => x.Mode)
             .NotNull()
-            .NotEmpty()
-            .Must(value => Enum.IsDefined(typeof(GateModeType), value));
+            .NotEmpty();
         
         // TODO: check if raid exists
         RuleFor(x => x.GateNumber)
-            .NotNull()
-            .NotEmpty();
+            .NotNull();
     }
 }

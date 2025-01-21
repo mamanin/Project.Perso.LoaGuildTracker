@@ -1,5 +1,4 @@
-﻿using WildGrowth.Domain.Entities.Abstractions.Types;
-using WildGrowth.Domain.Entities.Configurations;
+﻿using WildGrowth.Domain.Entities.Configurations;
 using WildGrowth.Domain.Entities.Configurations.Objects;
 
 namespace WildGrowth.Application.Models.Responses;
@@ -13,5 +12,5 @@ public class RaidResponse
     public required string Type { get; init; }
     public required string ImageUrl { get; init; }
     public required int Order { get; init; }
-    public required IReadOnlyDictionary<GateModeType, List<Gate>> Gates { get; set; }
+    public required IReadOnlyDictionary<string, List<Gate>> Gates { get; set; }
 }
