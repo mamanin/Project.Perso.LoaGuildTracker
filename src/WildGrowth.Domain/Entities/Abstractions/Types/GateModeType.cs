@@ -1,9 +1,9 @@
 ﻿namespace WildGrowth.Domain.Entities.Abstractions.Types;
 
 /// <summary>
-///     Enum for gate difficulty types.
+///     Enum for gate modes.
 /// </summary>
-public enum GateDifficultyType
+public enum GateModeType
 {
     Solo,
     Normal,

@@ -18,9 +18,9 @@ public record TrackerItem
     public RaidProgress Progress { get; init; }
 
     /// <summary>
-    ///     Difficulty of the gate.
+    ///     Mode of the gate.
     /// </summary>
-    public GateDifficultyType Difficulty { get; init; }
+    public GateModeType Mode { get; init; }
 
     /// <summary>
     ///     Number of the gate.

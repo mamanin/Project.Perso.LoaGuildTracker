@@ -28,7 +28,7 @@ public partial class RaidMapper
     /// </summary>
     /// <param name="gates"></param>
     /// <returns></returns>
-    protected static IReadOnlyDictionary<GateDifficultyType, List<Gate>> MapGates(ICollection<KeyValueEntity<GateDifficultyType, ICollection<Gate>>> gates)
+    protected static IReadOnlyDictionary<GateModeType, List<Gate>> MapGates(ICollection<KeyValueEntity<GateModeType, ICollection<Gate>>> gates)
         => gates
             .ToDictionary(
                 i => i.Key,

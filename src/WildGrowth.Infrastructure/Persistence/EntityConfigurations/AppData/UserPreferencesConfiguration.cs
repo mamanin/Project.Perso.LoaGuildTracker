@@ -36,7 +36,7 @@ public class UserPreferencesConfiguration : IEntityTypeConfiguration<UserPrefere
                                     .HasConversion<string>();
 
                                 tpBuilder
-                                    .Property(e => e.Difficulty)
+                                    .Property(e => e.Mode)
                                     .HasConversion<string>();
                             });
                 });

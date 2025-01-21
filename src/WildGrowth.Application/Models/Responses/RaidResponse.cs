@@ -13,5 +13,5 @@ public class RaidResponse
     public required string Type { get; init; }
     public required string ImageUrl { get; init; }
     public required int Order { get; init; }
-    public required IReadOnlyDictionary<GateDifficultyType, List<Gate>> Gates { get; set; }
+    public required IReadOnlyDictionary<GateModeType, List<Gate>> Gates { get; set; }
 }

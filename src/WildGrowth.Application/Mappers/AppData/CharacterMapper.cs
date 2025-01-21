@@ -1,6 +1,8 @@
 ﻿using Riok.Mapperly.Abstractions;
+using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Domain.Entities.AppData;
+using WildGrowth.Domain.Entities.AppData.Objects;
 
 namespace WildGrowth.Application.Mappers.AppData;
 
@@ -25,4 +27,11 @@ public partial class CharacterMapper
     /// <returns></returns>
     [MapProperty(nameof(Character.CharacterId), nameof(CharacterResponse.Id))]
     public static partial CharacterDetailsResponse MapToCharacterDetailsResponse(Character request);
+    
+    /// <summary>
+    ///     Map a <see cref="UpdateCharacterTrackerRequest"/> to a <see cref="TrackerItem"/>.
+    /// </summary>
+    /// <param name="request"></param>
+    /// <returns></returns>
+    public static partial TrackerItem MapToTrackerItem(UpdateCharacterTrackerRequest request);
 }

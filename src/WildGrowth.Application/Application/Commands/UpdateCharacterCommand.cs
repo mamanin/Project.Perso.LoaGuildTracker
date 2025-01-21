@@ -19,7 +19,7 @@ public class UpdateCharacterCommand : IRequest<CharacterResponse>
     public required Guid CharacterId { get; init; }
 
     [FromBody]
-    public required UpdateCharacterRequest Character { get; init; }
+    public required UpdateCharacterRequest Body { get; init; }
 }
 
 /// <summary>
@@ -33,7 +33,7 @@ public class UpdateCharacterCommandValidator : AbstractValidator<UpdateCharacter
             .NotNull()
             .NotEmpty();
 
-        RuleFor(x => x.Character)
+        RuleFor(x => x.Body)
             .SetValidator(updateCharacterRequestValidator);
     }
 }
@@ -58,7 +58,7 @@ public class UpdateCharacterCommandHandler : IRequestHandler<UpdateCharacterComm
         if (character is null)
             throw new NotFoundException(nameof(Character), request.CharacterId);
 
-        character.Update(request.Character.ILvl);
+        character.Update(request.Body.ILvl);
 
         return character
             .MapTo<CharacterResponse>();

@@ -15,7 +15,7 @@
   "ImageUrl": "https://...",
   "GatesPersistence": [
     {
-      // TODO: Select a gate difficulty
+      // TODO: Select a gate mode
       "Key": "Solo/Normal/Hard",
       "Value": [
         {
@@ -27,6 +27,6 @@
         // TODO: Add other gates
       ]
     }
-    // TODO: Add other difficulties
+    // TODO: Add other modes
   ]
 }

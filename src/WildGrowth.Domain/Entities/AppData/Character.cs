@@ -83,4 +83,17 @@ public record Character : DocumentEntity
 
         // TODO: send event
     }
+
+    public void UpdateTracker(TrackerItem item)
+    {
+        var existingItem = Tracker
+            .FirstOrDefault(x => x.RaidType == item.RaidType);
+        
+        if (existingItem is not null)
+            Tracker.Remove(existingItem);
+        
+        Tracker.Add(item);
+        
+        // TODO: send event
+    }
 }
