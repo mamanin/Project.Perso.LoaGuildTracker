@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import TrackerItemModel from '../../../core/models/tracker/TrackerItemModel.ts';
-import AdvancementEnum from '../../../core/models/tracker/AdvancementEnum.ts';
+import ProgressEnum from '../../../core/models/tracker/ProgressEnum.ts';
 import TrackerPieSelector from './TrackerPieSelector.tsx';
 import TableCellModel from '../../../core/models/common/TableCellModel.ts';
 import CharacterTrackerDisplayModel from '../../../core/models/tracker/CharacterTrackerDisplayModel.ts';
@@ -17,10 +17,10 @@ type TrackerPieSelectorManagerProps = {
 const TrackerPieSelectorManager = (props: TrackerPieSelectorManagerProps) => {
   const { raids } = useSelector((state: RootState) => state.configState);
   const [trackerItem, setTrackerItem] = useState<TrackerItemModel>(
-    props.cell.item.tracker.find(x => x.type == props.cell.key)
+    props.cell.item.tracker.find(x => x.raidType == props.cell.key)
     ?? {
-      type: props.cell.key,
-      advancement: AdvancementEnum.NO
+      raidType: props.cell.key,
+      progress: ProgressEnum.NO
     });
   const [currentRaid, setCurrentRaid] = useState<RaidModel | undefined>(undefined);
   const [canRender, setCanRender] = useState<boolean>(false);
@@ -36,7 +36,7 @@ const TrackerPieSelectorManager = (props: TrackerPieSelectorManagerProps) => {
     if (!canRender) return;
 
     // TODO: Save trackerItem to api
-    console.log('trackerItem', trackerItem);
+    console.log('Api save : trackerItem', trackerItem);
   }, [trackerItem]);
 
   return canRender && currentRaid && (

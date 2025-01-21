@@ -28,7 +28,7 @@ const SnackBar = () => {
         elevation={6}
         variant="filled"
         onClose={handleClose}
-        severity={snackbarState.type}>
+        severity={snackbarState.raidType}>
         {snackbarState.label}
       </MuiAlert>
     </Snackbar>

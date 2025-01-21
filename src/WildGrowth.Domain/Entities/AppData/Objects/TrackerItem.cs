@@ -25,5 +25,5 @@ public record TrackerItem
     /// <summary>
     ///     Number of the gate.
     /// </summary>
-    public int GateNumber { get; init; }
+    public int Gate { get; init; }
 }

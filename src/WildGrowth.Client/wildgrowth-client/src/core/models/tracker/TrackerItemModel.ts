@@ -1,10 +1,10 @@
-import AdvancementEnum from './AdvancementEnum.ts';
+import ProgressEnum from './ProgressEnum.ts';
 
 type TrackerItemModel = {
-  type: string;
-  advancement: AdvancementEnum;
+  raidType: string;
+  progress?: ProgressEnum;
   mode?: string;
-  gate?: string;
+  gate?: number;
 }
 
 export default TrackerItemModel;

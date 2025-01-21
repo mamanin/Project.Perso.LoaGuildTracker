@@ -1,9 +1,9 @@
 import { CSSProperties, useEffect, useRef, useState } from 'react';
 import { Box, Typography } from '@mui/material';
 import colorConfig from '../../../core/configs/colorConfig.ts';
-import advancementOptions from '../../../core/options/advancementOptions.ts';
+import progressOptions from '../../../core/options/progressOptions.ts';
 import TrackerItemModel from '../../../core/models/tracker/TrackerItemModel.ts';
-import AdvancementOptionModel from '../../../core/models/tracker/AdvancementOptionModel.ts';
+import ProgressOptionModel from '../../../core/models/tracker/ProgressOptionModel.ts';
 import TrackerPieSelectorStepsEnum from '../../../core/models/tracker/TrackerPieSelectorStepsEnum.ts';
 import { pickTextColorBasedOnBgColor } from '../../../core/utils/colorUtil.ts';
 import ClickHandler from '../../shared/ClickHandler.tsx';
@@ -22,13 +22,13 @@ type TrackerPieSelectorProps = {
 const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
   const dispatch = useDispatch();
 
-  const [editMode, setEditMode] = useState<boolean>(false);
   const pieBtnRef = useRef<HTMLDivElement | null>(null);
+  const [editMode, setEditMode] = useState<boolean>(false);
   const [pieBtnCenterPoint, setPieBtnCenterPoint] = useState<CSSProperties | undefined>(undefined);
-  const [pieStep, setPieStep] = useState<TrackerPieSelectorStepsEnum>(TrackerPieSelectorStepsEnum.ADVANCEMENT);
+  const [pieStep, setPieStep] = useState<TrackerPieSelectorStepsEnum>(TrackerPieSelectorStepsEnum.PROGRESS);
   const [trackerItemSetup, setTrackerItemSetup] = useState<TrackerItemModel>(props.trackerItem);
-  const [pieOption, setPieOption] = useState<PieOptionModel[]>(advancementOptions);
-  const [advancementOption, setAdvancementOption] = useState<AdvancementOptionModel | undefined>(undefined);
+  const [pieOption, setPieOption] = useState<PieOptionModel[]>(progressOptions);
+  const [advancementOption, setAdvancementOption] = useState<ProgressOptionModel | undefined>(undefined);
 
   useEffect(() => {
     if (pieBtnRef.current) {
@@ -43,7 +43,7 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
   }, [editMode]);
 
   useEffect(() => {
-    setAdvancementOption(advancementOptions.find((item) => item.value === trackerItemSetup.advancement));
+    setAdvancementOption(progressOptions.find((item) => item.value === trackerItemSetup.progress));
 
     switch (pieStep) {
       case TrackerPieSelectorStepsEnum.MODE:
@@ -61,19 +61,14 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
   }, [trackerItemSetup]);
 
   const handleTrackerChange = (currentStep: TrackerPieSelectorStepsEnum, value: string | number) => {
-    setPieStep((prevState) => {
-      if (currentStep === TrackerPieSelectorStepsEnum.ADVANCEMENT
-        && (advancementOptions.find((item) => item.value === value)!.withoutModeOption ?? false)) {
-        return TrackerPieSelectorStepsEnum.SAVE;
-      }
-
-      if (currentStep === TrackerPieSelectorStepsEnum.MODE
-        && (advancementOptions.find((item) => item.value === trackerItemSetup.advancement)!.withoutGateOption ?? false)) {
-        return TrackerPieSelectorStepsEnum.SAVE;
-      }
-
-      return prevState + 1;
-    });
+    setPieStep((prevState) => currentStep === progressOptions.find((item) =>
+      item.value === (
+        currentStep === TrackerPieSelectorStepsEnum.PROGRESS
+          ? value
+          : trackerItemSetup.progress)
+    ).lastStep
+      ? TrackerPieSelectorStepsEnum.SAVE
+      : prevState + 1);
 
     setTrackerItemSetup((prevState) => ({
       ...prevState,
@@ -82,13 +77,10 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
   };
 
   const goToModes = () =>
-    setPieOption(
-      Object.keys(props.raidDetails.gates)
-        .map((mode) => ({
-          label: mode,
-          value: mode,
-          labelColor: advancementOption?.labelColor ? advancementOption?.labelColor : advancementOption?.color
-        })));
+    setPieOption(Object.keys(props.raidDetails.gates).map((mode) => ({
+      label: mode,
+      value: mode
+    })));
 
   const goToGates = (value: string) =>
     setPieOption(props.raidDetails.gates[value].map((item) => ({
@@ -103,8 +95,8 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
 
   const resetSelector = () => {
     setEditModeHandler(false);
-    setPieOption(advancementOptions);
-    setPieStep(TrackerPieSelectorStepsEnum.ADVANCEMENT);
+    setPieOption(progressOptions);
+    setPieStep(TrackerPieSelectorStepsEnum.PROGRESS);
   };
 
   const setEditModeHandler = (value: boolean) => {
@@ -114,8 +106,8 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
 
   const initEditModeHandler = () => {
     setTrackerItemSetup({
-      type: props.raidDetails.type,
-      advancement: props.trackerItem.advancement,
+      raidType: props.raidDetails.type,
+      progress: props.trackerItem.progress,
       mode: undefined,
       gate: undefined
     });
@@ -145,8 +137,7 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
           sx={{
             color: pickTextColorBasedOnBgColor(advancementOption.color, '#fff', '#000')
           }}>
-          {trackerItemSetup.mode ?? ''} {advancementOption.label} {trackerItemSetup.gate ? 'G' + trackerItemSetup.gate
-          : ''}
+          {trackerItemSetup.mode ?? ''} {advancementOption.label} {trackerItemSetup.gate ? 'G' + trackerItemSetup.gate : ''}
         </Typography>
       </Box>
 

@@ -11,7 +11,7 @@ public class UpdateCharacterTrackerRequest
     public required string RaidType { get; init; }
     public int Progress { get; init; }
     public required string Mode { get; init; }
-    public int GateNumber { get; init; }
+    public int Gate { get; init; }
 }
 
 
@@ -36,7 +36,7 @@ public class UpdateCharacterTrackerRequestValidator : AbstractValidator<UpdateCh
             .NotEmpty();
         
         // TODO: check if raid exists
-        RuleFor(x => x.GateNumber)
+        RuleFor(x => x.Gate)
             .NotNull();
     }
 }
