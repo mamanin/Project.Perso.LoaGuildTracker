@@ -61,6 +61,8 @@ public class RegisterCharacterToGuildCommandHandler : IRequestHandler<RegisterCh
     /// <inheritdoc />
     public async Task Handle(RegisterCharacterToGuildCommand request, CancellationToken cancellationToken = default)
     {
+        // TODO: check duplicate
+        
         var relation = await _userCharacterRelationRepository.GetAsync(request.ObjectId!.Value, request.Body.CharacterId, cancellationToken);
 
         if (relation is null)

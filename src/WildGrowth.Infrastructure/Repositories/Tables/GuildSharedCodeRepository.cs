@@ -21,6 +21,11 @@ public class GuildSharedCodeRepository : TableStorageRepository<GuildSharedCode>
         => GetOneWithFilterAsync($"{nameof(GuildSharedCode.SharedCode)} eq guid'{sharedCode.ToString()}'", cancellationToken);
 
     /// <inheritdoc />
+    public async Task<GuildSharedCode?> GetCodeAsync(Guid guildId, CancellationToken cancellationToken)
+        => await GetByPartitionKeyAsync(guildId.ToString(), cancellationToken)
+            .SingleOrDefaultAsync(cancellationToken);
+
+    /// <inheritdoc />
     public new Task CreateAsync(GuildSharedCode guildSharedCode, CancellationToken cancellationToken = default)
         => base.CreateAsync(guildSharedCode, cancellationToken);
 }

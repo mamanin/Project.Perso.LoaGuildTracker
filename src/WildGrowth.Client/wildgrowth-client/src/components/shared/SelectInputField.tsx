@@ -1,8 +1,9 @@
-import { MenuItem, Select, Typography } from '@mui/material';
+import { MenuItem, Select, Theme, Typography } from '@mui/material';
 import SelectOptionsModel from '../../core/models/common/SelectOptionsModel.ts';
 import { Variant } from '@mui/material/styles/createTypography';
 import zIndexConfig from '../../core/configs/zIndexConfig.ts';
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { SxProps } from "@mui/system";
 
 type SelectInputField<T> = {
   value?: T;
@@ -12,6 +13,9 @@ type SelectInputField<T> = {
   placeholder?: string;
   disabled?: boolean;
   variant?: Variant;
+  actions?: React.JSX.Element;
+  additionalItems?: React.JSX.Element[];
+  style?: SxProps<Theme>;
 }
 
 const SelectInputField = <T, >(props: SelectInputField<T>) => {
@@ -40,21 +44,29 @@ const SelectInputField = <T, >(props: SelectInputField<T>) => {
         </Typography>
       )}
       sx={{
-        minWidth: '10rem'
+        minWidth: '10rem',
+        ...props.style
       }}>
-      <MenuItem value="" disabled/>
+      <MenuItem value="" disabled sx={{display: 'none'}}/>
       {
         props.options.map((option) => (
           <MenuItem
             key={option.value as string | number}
             value={option.value as string | number}
+            className="flex justify-between w-full"
             sx={{
               zIndex: zIndexConfig.frontChild
             }}>
-            {option.label}
+            <Typography
+              className={'ellipsis'}>
+              {option.label}
+            </Typography>
+
+            {props.actions && props.value === option.value && props.actions}
           </MenuItem>
         ))
       }
+      {props.additionalItems?.map((item) => item)}
     </Select>
   );
 };

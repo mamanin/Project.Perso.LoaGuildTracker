@@ -7,7 +7,7 @@ namespace WildGrowth.Application.Models.Requests;
 /// </summary>
 public class RegisterToGuildRequest
 {
-    public required Guid Code { get; init; }
+    public required Guid SharedCode { get; init; }
 }
 
 /// <summary>
@@ -17,7 +17,7 @@ public class RegisterToGuildRequestValidator : AbstractValidator<RegisterToGuild
 {
     public RegisterToGuildRequestValidator()
     {
-        RuleFor(x => x.Code)
+        RuleFor(x => x.SharedCode)
             .NotNull()
             .NotEmpty();
     }

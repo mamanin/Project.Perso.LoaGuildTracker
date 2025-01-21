@@ -23,6 +23,15 @@ const sizeConfig = {
         }
       }
     }
+  },
+  dialogs: {
+    width: "600px",
+    guild: {
+      width: "min(calc(100% - 64px), 900px)",
+      panel: {
+        width: "300px",
+      }
+    }
   }
 };
 

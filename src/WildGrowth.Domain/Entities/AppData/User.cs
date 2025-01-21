@@ -36,11 +36,9 @@ public record User : DocumentEntity
     /// <param name="userId"></param>
     /// <returns></returns>
     public static User Create(Guid userId)
-    {
-        return new User
+        => new()
         {
             UserId = userId,
             Pseudo = string.Empty
         };
-    }
 }

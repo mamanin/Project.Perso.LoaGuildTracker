@@ -35,10 +35,20 @@ public class NotifyingTableClient : TableClient
     /// <param name="cancellationToken"></param>
     /// <typeparam name="T"></typeparam>
     /// <returns></returns>
-    public override async Task<Response> AddEntityAsync<T>(T entity, CancellationToken cancellationToken = default)
+    public override Task<Response> AddEntityAsync<T>(T entity, CancellationToken cancellationToken = default)
+        => HandleOperationResult(() => base.AddEntityAsync(entity, cancellationToken), entity);
+    
+    /// <summary>
+    ///     Handles the result of an operation by registering the events if the operation was successful.
+    /// </summary>
+    /// <param name="operation"></param>
+    /// <param name="entity"></param>
+    /// <typeparam name="T"></typeparam>
+    /// <returns></returns>
+    private async Task<Response> HandleOperationResult<T>(Func<Task<Response>> operation, T entity)
     {
-        var response = await base.AddEntityAsync(entity, cancellationToken);
-
+        var response = await operation();
+        
         if (!response.IsError)
             _context.RegisterEvents(entity);
 

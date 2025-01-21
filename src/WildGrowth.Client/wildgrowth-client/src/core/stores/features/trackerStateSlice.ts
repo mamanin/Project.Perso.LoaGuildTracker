@@ -18,7 +18,7 @@ export const trackerStateSlice = createSlice({
     setOpenSelector: (state, action: PayloadAction<boolean>) => {
       state.isSelecting = action.payload;
     },
-    setUserTracker: (state, action: PayloadAction<UserTrackerDisplayModel>) => {
+    setUserTracker: (state, action: PayloadAction<UserTrackerDisplayModel | undefined>) => {
       state.userTracker = action.payload;
     },
     setGuildMemberTrackers: (state, action: PayloadAction<UserTrackerDisplayModel[]>) => {

@@ -11,10 +11,10 @@ public interface ICharacterRepository
     /// <summary>
     ///     Retrieve a <see cref="Character"/> entities by id.
     /// </summary>
-    /// <param name="characterId"></param>
+    /// <param name="id"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<Character?> GetEntityAsync(Guid characterId, CancellationToken cancellationToken);
+    Task<Character?> GetEntityAsync(Guid id, CancellationToken cancellationToken);
 
     /// <summary>
     ///     Get all <see cref="Character"/> where the <see cref="Character.CharacterId"/> is contains in the given list.
@@ -22,7 +22,7 @@ public interface ICharacterRepository
     /// <param name="ids"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<IEnumerable<T>> GetCharactersInAsync<T>(IEnumerable<string> ids, CancellationToken cancellationToken = default);
+    Task<T[]> GetManyAsync<T>(IEnumerable<string> ids, CancellationToken cancellationToken = default);
 
     /// <summary>
     ///     Add a <see cref="Character"/> entities.

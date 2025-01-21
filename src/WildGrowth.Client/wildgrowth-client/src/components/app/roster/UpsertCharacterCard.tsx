@@ -17,7 +17,7 @@ import { validateForm } from "../../../core/utils/validationUtil.ts";
 import useRosterHandler from "../../../core/stores/handlers/rosterHandler.ts";
 
 type UpsertCharacterCardProps = {
-  isRegistration?: boolean;
+  isCreate?: boolean;
   characterDetails?: CharacterDisplayModel;
 }
 
@@ -25,15 +25,15 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
   const { addCharacter, updateCharacter } = useRosterHandler();
   const { classes } = useSelector((state: RootState) => state.configState);
   const [optionsDetail, setOptionsDetail] = useState<{
-    isRegistration: boolean,
+    isUpdate: boolean,
     options: UpsertCharacterOptionsModel
   } | undefined>(undefined);
   const [character, setCharacter] = useState<CharacterDisplayModel>(props.characterDetails ?? initialCharacterDisplayModel);
 
   useEffect(() => {
     setOptionsDetail({
-      isRegistration: props.isRegistration ?? false,
-      options: props.isRegistration
+      isUpdate: props.isCreate ?? false,
+      options: props.isCreate
         ? upsertCharacterOptions.createCharacterOptions
         : upsertCharacterOptions.updateCharacterOptions
     });
@@ -51,12 +51,12 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
     }));
 
   const validateChangesHandler = () =>
-    validateForm(optionsDetail!.isRegistration
+    validateForm(optionsDetail!.isUpdate
       ? createValidatorOptions(character)
       : updateValidatorOptions(character));
 
   const saveChangesHandler = () =>
-    optionsDetail!.isRegistration
+    optionsDetail!.isUpdate
       ? createHandler()
       : updateHandler();
 
@@ -87,7 +87,7 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
 
   return optionsDetail && (
     <ItemCard
-      isUpdateMode={optionsDetail.isRegistration}
+      isUpdateMode={optionsDetail.isUpdate}
       bgImage={character.image}
       saveChanges={saveChangesHandler}
       isValid={validateChangesHandler}
@@ -123,7 +123,7 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
             setValueAction={v =>
               handleChange(nameof<CharacterDisplayModel>(x => x.name), v)}
             placeholder="Name"
-            isDefaultFocus={optionsDetail.isRegistration}
+            isDefaultFocus={optionsDetail.isUpdate}
             variant="h1"
           />
 
@@ -134,7 +134,7 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
               setValueAction={v =>
                 handleChange(nameof<CharacterDisplayModel>(x => x.iLvl), v)}
               placeholder="iLvl"
-              isDefaultFocus={!optionsDetail.isRegistration}
+              isDefaultFocus={!optionsDetail.isUpdate}
               variant="h5"
               type="number"
             />

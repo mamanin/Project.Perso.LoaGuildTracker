@@ -1,0 +1,15 @@
+meta {
+  name: Get user characters
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{app-baseUrl}}/guilds/{{guildId}}/characters
+  body: none
+  auth: inherit
+}
+
+vars:pre-request {
+  guildId: 
+}

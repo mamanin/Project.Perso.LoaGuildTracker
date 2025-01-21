@@ -11,10 +11,10 @@ public interface IGuildRepository
     /// <summary>
     ///     Get a <see cref="Guild"/> entity by its id.
     /// </summary>
-    /// <param name="guildId"></param>
+    /// <param name="id"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<GuildResponse?> GetAsync(Guid guildId, CancellationToken cancellationToken);
+    Task<GuildResponse?> GetAsync(Guid id, CancellationToken cancellationToken);
 
     /// <summary>
     ///     Add a <see cref="Guild"/> entities.

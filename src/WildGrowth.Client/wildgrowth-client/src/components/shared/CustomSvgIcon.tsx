@@ -4,7 +4,7 @@ import { createSvgIcon, SvgIconTypeMap } from '@mui/material';
 import { getSvgFromUrl } from '../../core/utils/svgUtil.ts';
 
 type CustomSvgIconProps = {
-  url: string;
+  url?: string;
   size?: "small" | "medium" | undefined;
 }
 
@@ -14,6 +14,9 @@ const CustomSvgIcon = (props: CustomSvgIconProps) => {
   } | undefined>(undefined);
 
   useEffect(() => {
+    if (!props.url)
+      return;
+
     const iconName = props.url.match(/\/([^/]+)\.svg/)?.[1];
 
     if (!iconName)

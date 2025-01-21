@@ -23,7 +23,8 @@ const muiThemeConfig = createTheme({
     },
     h2: {
       width: 'fit-content',
-      fontFamily: 'RobotoBlack'
+      fontFamily: 'RobotoBlack',
+      fontSize: '1.3rem'
     },
     h3: {
       width: 'fit-content',
@@ -43,9 +44,20 @@ const muiThemeConfig = createTheme({
       width: 'fit-content',
       fontFamily: 'RobotoBold'
     },
-    subtitle1: { // Text light buttons
+    subtitle1: { // Text buttons
+      color: colorConfig.colors.white,
       fontWeight: 'bold',
-      textDecoration: 'underline'
+      fontSize: '0.875rem',
+      padding: '0.1rem 1.2rem',
+      width: 'fit-content',
+      borderRadius: '0.25rem',
+      textDecoration: 'underline',
+      textUnderlineOffset: '0.2rem',
+      backgroundColor: colorConfig.app.backgroundColor,
+
+      '&:hover': {
+        backgroundColor: colorConfig.app.backgroundColorLight
+      }
     },
     subtitle2: {
       fontSize: '0.8125rem',
@@ -131,6 +143,16 @@ const muiThemeConfig = createTheme({
         root: {
           color: colorConfig.colors.white,
 
+          '&.Mui-disabled': {
+            color: colorConfig.colors.white,
+            opacity: 0.5,
+
+            '& > input::placeholder': {
+              color: 'white !important',
+              WebkitTextFillColor: 'white !important'
+            }
+          },
+
           '& .MuiOutlinedInput-notchedOutline': {
             borderColor: `${colorConfig.colors.white} !important`
           },
@@ -138,7 +160,8 @@ const muiThemeConfig = createTheme({
           // Default input
           '&:not(.MuiInputBase-sizeSmall)': {
             '& .MuiInputBase-input': {
-              width: '12.5rem',
+              minWidth: '12.5rem',
+              width: '100%',
               padding: '0.3rem 0.8rem'
             }
           },
@@ -180,9 +203,25 @@ const muiThemeConfig = createTheme({
         }
       }
     },
+    MuiPaper: {
+      styleOverrides: {
+        root: {
+          '&:has(.MuiList-root)': {
+            maxHeight: '25em',
+            '&::-webkit-scrollbar': {
+              display: 'none'
+            },
+            '&-ms-overflow-style:': {
+              display: 'none'
+            }
+          }
+        }
+      }
+    },
     MuiList: {
       styleOverrides: {
         root: {
+          maxWidth: '16rem',
           paddingTop: '0.25rem',
           paddingBottom: '0.25rem',
           backgroundColor: colorConfig.app.backgroundColor
@@ -194,7 +233,10 @@ const muiThemeConfig = createTheme({
         root: {
           '&:hover': {
             backgroundColor: colorConfig.app.backgroundColorLight
-          }
+          },
+          '&.Mui-selected': {
+            backgroundColor: `${colorConfig.app.backgroundColorLighter} !important`
+          },
         }
       }
     },
@@ -202,6 +244,47 @@ const muiThemeConfig = createTheme({
       styleOverrides: {
         root: {
           color: colorConfig.colors.white
+        }
+      }
+    },
+    MuiDialog: {
+      styleOverrides: {
+        paper: {
+          backgroundColor: colorConfig.app.backgroundColorLighter,
+          color: colorConfig.colors.white
+        }
+      }
+    },
+    MuiDialogContentText: {
+      styleOverrides: {
+        root: {
+          color: colorConfig.colors.white,
+          opacity: '0.7'
+        }
+      }
+    },
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          minHeight: '1.875rem !important',
+          color: colorConfig.colors.white,
+          textTransform: 'none',
+
+          '&.MuiButton-outlined': {
+            padding: '0.1rem 1.2rem',
+            borderWidth: '0.075rem',
+            borderColor: colorConfig.colors.white,
+            backgroundColor: 'inherit',
+
+            '&:hover': {
+              backgroundColor: colorConfig.app.backgroundColorLight
+            },
+
+            '&:disabled': {
+              color: colorConfig.colors.white,
+              opacity: 0.5
+            }
+          }
         }
       }
     }

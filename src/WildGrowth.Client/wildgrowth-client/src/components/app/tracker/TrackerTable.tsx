@@ -5,18 +5,12 @@ import { RootState } from '../../../core/stores/store.ts';
 import { configStateSelector } from '../../../core/stores/selectors/configStateSelector.ts';
 import { trackerStateSelector } from "../../../core/stores/selectors/trackerStateSelector.ts";
 import { TableCell, Theme } from "@mui/material";
-import { useEffect } from "react";
 import { SxProps } from "@mui/system";
 
 const TrackerTable = () => {
   const { isSelecting } = useSelector((state: RootState) => state.trackerState);
   const raidsColumns = useSelector((state: RootState) => configStateSelector.getTrackerRaidsColumns(state));
   const trackerData = useSelector((state: RootState) => trackerStateSelector.getTrackerData(state));
-
-  useEffect(() => {
-    console.log("TrackerTable rendered");
-    console.log(trackerData);
-  }, []);
 
   return trackerData && (
     <DataTable

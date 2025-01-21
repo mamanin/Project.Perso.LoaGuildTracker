@@ -13,7 +13,16 @@ public interface IGuildCharacterRelationRepository
     /// <param name="guildId"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<GuildCharacterRelation[]> GetPartitionAsync(Guid guildId, CancellationToken cancellationToken = default);
+    Task<GuildCharacterRelation[]> GetByGuildIdAsync(Guid guildId, CancellationToken cancellationToken = default);
+    
+    /// <summary>
+    ///     Get all <see cref="GuildCharacterRelation"/> for a given user in a guild.
+    /// </summary>
+    /// <param name="guildId"></param>
+    /// <param name="userId"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    Task<Dictionary<Guid, string>> GetDictionaryByUserIdAsync(Guid guildId, Guid userId, CancellationToken cancellationToken = default);
 
     /// <summary>
     ///     Create a new <see cref="GuildCharacterRelation"/>.
@@ -21,5 +30,14 @@ public interface IGuildCharacterRelationRepository
     /// <param name="guildCharacter"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task CreateAsync(GuildCharacterRelation guildCharacter, CancellationToken cancellationToken);
+    Task CreateAsync(GuildCharacterRelation guildCharacter, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    ///     Remove a <see cref="GuildCharacterRelation"/>.
+    /// </summary>
+    /// <param name="guildId"></param>
+    /// <param name="characterId"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    Task RemoveAsync(Guid guildId, Guid characterId, CancellationToken cancellationToken = default);
 }

@@ -1,8 +1,6 @@
 ﻿using WildGrowth.Api.Endpoints.Abstractions;
 using WildGrowth.Api.Endpoints.Handlers;
 using WildGrowth.Application.Application.Commands;
-using WildGrowth.Application.Application.Queries;
-using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Providers.Definitions;
 using WildGrowth.Application.Services;
 

@@ -75,6 +75,58 @@ public class GuildEndpoint : IEndpoint
 
         guilds
             .MapGet(
+                "{GuildId:guid}/code",
+                async (
+                    [AsParameters] GetGuildSharedCodeQuery query,
+                    IQueryBus bus,
+                    CancellationToken cancellationToken = default
+                ) =>
+                {
+                    var result =
+                        await bus.SendQueryAsync<GetGuildSharedCodeQuery, GuildSharedCodeResponse>(
+                            query,
+                            cancellationToken
+                        );
+
+                    return Results.Ok(result);
+                })
+            .Validate<GetGuildSharedCodeQuery>()
+            .Produces(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .WithName(nameof(GetGuildSharedCodeQuery))
+            .WithSummary("Get guild shared code.")
+            .WithDescription("Get a guild shared code with the given identifier.");
+
+        guilds
+            .MapGet(
+                "{GuildId:guid}/characters",
+                async (
+                    [AsParameters] GetUserCharactersByGuildQuery query,
+                    IQueryBus bus,
+                    CancellationToken cancellationToken = default
+                ) =>
+                {
+                    var result =
+                        await bus.SendQueryAsync<GetUserCharactersByGuildQuery, Dictionary<Guid, string>>(
+                            query,
+                            cancellationToken
+                        );
+
+                    return Results.Ok(result);
+                })
+            .InjectObjectId()
+            .Validate<GetUserCharactersByGuildQuery>()
+            .Produces(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .WithName(nameof(GetUserCharactersByGuildQuery))
+            .WithSummary("Get character in guild.")
+            .WithDescription("Get characters of the authenticated user with the given guild identifier.");
+
+        guilds
+            .MapGet(
                 "{GuildId:guid}/trackers",
                 async (
                     [AsParameters] GetTrackersByGuildQuery query,
@@ -174,5 +226,30 @@ public class GuildEndpoint : IEndpoint
             .WithName(nameof(RegisterCharacterToGuildCommand))
             .WithSummary("Register character to guild.")
             .WithDescription("Register the given character to the given guild.");
+
+        guilds
+            .MapDelete(
+                "{GuildId:guid}/characters/{CharacterId:guid}/remove",
+                async (
+                    [AsParameters] RemoveCharacterFromGuildCommand command,
+                    ICommandBus bus,
+                    CancellationToken cancellationToken = default
+                ) =>
+                {
+                    await bus.SendCommandAsync(
+                        command,
+                        cancellationToken
+                    );
+
+                    return Results.Ok();
+                })
+            .InjectObjectId()
+            .Validate<RemoveCharacterFromGuildCommand>()
+            .Produces(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .WithName(nameof(RemoveCharacterFromGuildCommand))
+            .WithSummary("Remove character from guild.")
+            .WithDescription("Remove the given character from the given guild.");
     }
 }

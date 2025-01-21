@@ -25,7 +25,7 @@ public class UserGuildRelationRepository : TableStorageRepository<UserGuildRelat
     public async Task<Dictionary<Guid, string>> GetDictionaryByUserIdAsync(Guid userId, CancellationToken cancellationToken = default)
     {
         var result = await GetByPartitionKeyAsync(userId.ToString(), cancellationToken)
-            .ToListAsync(cancellationToken: cancellationToken);
+            .ToListAsync(cancellationToken);
 
         return result.ToDictionary(
             x => x.GuildId,
