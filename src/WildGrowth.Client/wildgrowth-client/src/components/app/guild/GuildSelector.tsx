@@ -51,11 +51,10 @@ const GuildSelector = () => {
         placeholder={'Select a guild...'}
         actions={(
           <Box
-            className="clickable icon-hover-shadow flex justify-center"
-            onClick={(e) => e.stopPropagation()}>
+            className="clickable icon-hover-shadow flex justify-center ml-3"
+            onClick={handleRegisterGuildDialog}>
             <SettingsIcon
-              fontSize="small"
-              onClick={handleRegisterGuildDialog}/>
+              fontSize="small"/>
           </Box>
         )}
         additionalItems={[
@@ -67,7 +66,10 @@ const GuildSelector = () => {
             }}>
             +
           </MenuItem>
-        ]}/>
+        ]}
+        style={{
+          width: '16rem'
+        }}/>
 
       <RegisterGuildDialog
         ref={registerGuildDialog}

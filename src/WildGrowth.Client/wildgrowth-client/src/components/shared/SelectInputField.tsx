@@ -1,8 +1,9 @@
-import { MenuItem, Select, Typography } from '@mui/material';
+import { MenuItem, Select, Theme, Typography } from '@mui/material';
 import SelectOptionsModel from '../../core/models/common/SelectOptionsModel.ts';
 import { Variant } from '@mui/material/styles/createTypography';
 import zIndexConfig from '../../core/configs/zIndexConfig.ts';
 import React, { useEffect, useState } from 'react';
+import { SxProps } from "@mui/system";
 
 type SelectInputField<T> = {
   value?: T;
@@ -14,6 +15,7 @@ type SelectInputField<T> = {
   variant?: Variant;
   actions?: React.JSX.Element;
   additionalItems?: React.JSX.Element[];
+  style?: SxProps<Theme>;
 }
 
 const SelectInputField = <T, >(props: SelectInputField<T>) => {
@@ -42,9 +44,10 @@ const SelectInputField = <T, >(props: SelectInputField<T>) => {
         </Typography>
       )}
       sx={{
-        minWidth: '10rem'
+        minWidth: '10rem',
+        ...props.style
       }}>
-      <MenuItem value="" disabled/>
+      <MenuItem value="" disabled sx={{display: 'none'}}/>
       {
         props.options.map((option) => (
           <MenuItem
@@ -54,7 +57,10 @@ const SelectInputField = <T, >(props: SelectInputField<T>) => {
             sx={{
               zIndex: zIndexConfig.frontChild
             }}>
-            {option.label}
+            <Typography
+              className={'ellipsis'}>
+              {option.label}
+            </Typography>
 
             {props.actions && props.value === option.value && props.actions}
           </MenuItem>

@@ -115,6 +115,10 @@ input[type=number] {
   position: absolute;
   content: "";
   background-color: #3d3d3d;
+  /*
+    1.5 rem : icon size (24px)
+    2.5 rem : shadow size (40px)
+  */
   transform: translate(
       calc((1.5rem - 2.5rem) / 2),
       calc((1.5rem - 2.5rem) / 2 + 0.07rem)
@@ -127,8 +131,12 @@ input[type=number] {
 
 
 .icon-hover-shadow:has(.MuiSvgIcon-fontSizeSmall):hover::before {
+  /*
+    1.25rem : icon size (20px)
+    2rem : shadow size (32px)
+  */
   transform: translate(
-      calc((2.4rem - 2.5rem) / 2),
+      0,
       calc((1.25rem - 2rem) / 2)
   ) !important;
   width: 2rem !important;

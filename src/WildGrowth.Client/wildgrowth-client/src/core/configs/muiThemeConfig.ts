@@ -203,9 +203,25 @@ const muiThemeConfig = createTheme({
         }
       }
     },
+    MuiPaper: {
+      styleOverrides: {
+        root: {
+          '&:has(.MuiList-root)': {
+            maxHeight: '25em',
+            '&::-webkit-scrollbar': {
+              display: 'none'
+            },
+            '&-ms-overflow-style:': {
+              display: 'none'
+            }
+          }
+        }
+      }
+    },
     MuiList: {
       styleOverrides: {
         root: {
+          maxWidth: '16rem',
           paddingTop: '0.25rem',
           paddingBottom: '0.25rem',
           backgroundColor: colorConfig.app.backgroundColor
