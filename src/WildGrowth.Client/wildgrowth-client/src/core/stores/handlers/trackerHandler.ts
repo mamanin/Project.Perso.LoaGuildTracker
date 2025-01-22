@@ -5,7 +5,9 @@ import CharacterTrackerModel from "../../models/tracker/CharacterTrackerModel.ts
 import UserTrackerModel from "../../models/tracker/UserTrackerModel.ts";
 import UserTrackerDisplayModel from "../../models/tracker/UserTrackerDisplayModel.ts";
 import CharacterTrackerDisplayModel from "../../models/tracker/CharacterTrackerDisplayModel.ts";
-import { setGuildMemberTrackers, setUserTracker } from "../features/trackerStateSlice.ts";
+import { setGuildMemberTrackers, setUserCharacterTrackerItem, setUserTracker } from "../features/trackerStateSlice.ts";
+import UserCharacterTrackerItemModel from "../../models/tracker/UserCharacterTrackerItemModel.ts";
+import { characterService } from "../../services/characterService.ts";
 
 const useTrackerHandler = () => {
   const { user } = useSelector((state: RootState) => state.userState);
@@ -45,9 +47,15 @@ const useTrackerHandler = () => {
     dispatch(setGuildMemberTrackers([]));
   }
 
+  const updateUserCharacterTrackerItem = (updateTrackerItem: UserCharacterTrackerItemModel) => {
+    dispatch(setUserCharacterTrackerItem(updateTrackerItem));
+    characterService.updateCharacterTracker(updateTrackerItem.characterId, updateTrackerItem.trackerItem);
+  }
+
   return {
     setGuildTracker,
-    clearGuildTracker
+    clearGuildTracker,
+    updateUserCharacterTrackerItem
   };
 };
 

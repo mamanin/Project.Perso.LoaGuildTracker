@@ -207,7 +207,6 @@ const muiThemeConfig = createTheme({
       styleOverrides: {
         root: {
           '&:has(.MuiList-root)': {
-            maxHeight: '25em',
             '&::-webkit-scrollbar': {
               display: 'none'
             },

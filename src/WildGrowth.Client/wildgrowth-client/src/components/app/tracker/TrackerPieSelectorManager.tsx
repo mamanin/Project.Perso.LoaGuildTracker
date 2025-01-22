@@ -9,6 +9,7 @@ import { RootState } from '../../../core/stores/store.ts';
 import { configStateSelector } from '../../../core/stores/selectors/configStateSelector.ts';
 import RaidModel from '../../../core/models/config/RaidModel.ts';
 import { Box } from '@mui/material';
+import useTrackerHandler from "../../../core/stores/handlers/trackerHandler.ts";
 
 type TrackerPieSelectorManagerProps = {
   cell: TableCellModel<CharacterTrackerDisplayModel>;
@@ -16,35 +17,34 @@ type TrackerPieSelectorManagerProps = {
 
 const TrackerPieSelectorManager = (props: TrackerPieSelectorManagerProps) => {
   const { raids } = useSelector((state: RootState) => state.configState);
-  const [trackerItem, setTrackerItem] = useState<TrackerItemModel>(
+  const { updateUserCharacterTrackerItem } = useTrackerHandler();
+  const [trackerItem] = useState<TrackerItemModel>(
     props.cell.item.tracker.find(x => x.raidType == props.cell.key)
     ?? {
       raidType: props.cell.key,
       progress: ProgressEnum.NO
     });
   const [currentRaid, setCurrentRaid] = useState<RaidModel | undefined>(undefined);
-  const [canRender, setCanRender] = useState<boolean>(false);
 
   useEffect(() => {
     setCurrentRaid(configStateSelector.getRaidDetails({ raids: raids, raidType: props.cell.key }));
-    setCanRender(true);
 
-    return () => setCanRender(false);
+    return () => setCurrentRaid(undefined);
   }, [props.cell.key]);
 
-  useEffect(() => {
-    if (!canRender) return;
+  const setUserCharacterTrackerItem = (trackerItem: TrackerItemModel) => {
+    updateUserCharacterTrackerItem({
+      characterId: props.cell.item.id,
+      trackerItem: trackerItem
+    });
+  }
 
-    // TODO: Save trackerItem to api
-    console.log('Api save : trackerItem', trackerItem);
-  }, [trackerItem]);
-
-  return canRender && currentRaid && (
+  return currentRaid && (
     <Box className={'w-full flex justify-center'}>
       <TrackerPieSelector
         raidDetails={currentRaid}
         trackerItem={trackerItem}
-        saveChanges={setTrackerItem}/>
+        saveChanges={setUserCharacterTrackerItem}/>
     </Box>
   );
 };
