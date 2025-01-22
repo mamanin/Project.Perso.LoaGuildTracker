@@ -6,10 +6,13 @@ import routesConfig from "./core/configs/routesConfig.ts";
 import useAxios from "./core/hooks/axiosHook.ts";
 import Loader from "./components/shared/Loader.tsx";
 import useAppGuard from "./core/hooks/appGuardHook.ts";
+// import usePubSub from "./core/hooks/pubSubHook.ts";
 
 function App() {
   const { canRender } = useAppGuard();
+
   useAxios();
+  // usePubSub();
 
   return !canRender ? (
     <Loader/>

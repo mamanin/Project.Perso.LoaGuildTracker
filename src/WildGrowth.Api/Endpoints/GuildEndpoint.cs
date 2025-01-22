@@ -1,4 +1,6 @@
-﻿using WildGrowth.Api.Endpoints.Abstractions;
+﻿using Azure.Messaging.WebPubSub;
+using Microsoft.AspNetCore.Mvc;
+using WildGrowth.Api.Endpoints.Abstractions;
 using WildGrowth.Api.Endpoints.Handlers;
 using WildGrowth.Application.Application.Commands;
 using WildGrowth.Application.Application.Queries;
@@ -149,6 +151,51 @@ public class GuildEndpoint : IEndpoint
             .WithName(nameof(GetTrackersByGuildQuery))
             .WithSummary("Get trackers.")
             .WithDescription("Get characters tracker with the given guild identifier.");
+
+        guilds
+            .MapGet(
+                "{GuildId:guid}/trackers/live",
+                async (
+                    [AsParameters] GetGuildConnexionInformationQuery query,
+                    IQueryBus bus,
+                    CancellationToken cancellationToken = default
+                ) =>
+                {
+                    var result =
+                        await bus.SendQueryAsync<GetGuildConnexionInformationQuery, PubSubConnexionResponse>(
+                            query,
+                            cancellationToken
+                        );
+
+                    return Results.Ok(result);
+                })
+            .InjectObjectId()
+            .Validate<GetGuildConnexionInformationQuery>()
+            .Produces(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .WithName(nameof(GetGuildConnexionInformationQuery))
+            .WithSummary("Get guild connexion informations.")
+            .WithDescription("Get the connexion information to connect to the guild channel with the given guild identifier.");
+
+        guilds
+            .MapGet(
+                "{GuildId:guid}/trackers/test",
+                async (
+                    [FromRoute(Name = nameof(GuildId))] Guid GuildId,
+                    WebPubSubServiceClient serviceClient) =>
+                {
+                    for (var i = 0; i < 1000; i++)
+                    {
+                        await serviceClient.SendToGroupAsync(GuildId.ToString(), $"Number {i}");
+                    }
+
+                    return Results.Ok(GuildId);
+                })
+            .Produces(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .WithName("Test");
 
         guilds
             .MapPost(

@@ -46,6 +46,12 @@ public static class OptionsExtensions
             .ValidateDataAnnotations()
             .ValidateOnStart();
 
+        services
+            .AddOptions<WebPubSubOptions>()
+            .Bind(configuration.GetSection(WebPubSubOptions.OptionsKey))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
         return services;
     }
 }

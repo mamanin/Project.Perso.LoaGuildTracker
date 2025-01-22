@@ -9,7 +9,7 @@ using WildGrowth.Domain.Entities.AppData;
 namespace WildGrowth.Application.Application.Queries;
 
 /// <summary>
-///     Query to get a quild
+///     Query to get a quild.
 /// </summary>
 public class GetGuildQuery : IQuery<GuildResponse>
 {

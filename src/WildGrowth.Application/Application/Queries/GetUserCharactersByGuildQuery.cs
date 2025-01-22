@@ -20,7 +20,8 @@ public class GetUserCharactersByGuildQuery : InjectableObjectIdRequest, IQuery<D
 /// </summary>
 public class GetUserCharactersByGuildQueryValidator : AbstractValidator<GetUserCharactersByGuildQuery>
 {
-    public GetUserCharactersByGuildQueryValidator(InjectableUserIdRequestValidator injectableUserIdRequestValidator)
+    public GetUserCharactersByGuildQueryValidator(
+        InjectableUserIdRequestValidator injectableUserIdRequestValidator)
     {
         RuleFor(x => x as InjectableObjectIdRequest)
             .SetValidator(injectableUserIdRequestValidator);

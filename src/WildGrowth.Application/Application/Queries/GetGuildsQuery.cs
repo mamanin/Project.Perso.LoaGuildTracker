@@ -12,7 +12,8 @@ public class GetGuildsQuery : InjectableObjectIdRequest, IQuery<Dictionary<Guid,
 /// </summary>
 public class GetGuildsQueryValidator : AbstractValidator<GetGuildsQuery>
 {
-    public GetGuildsQueryValidator(InjectableUserIdRequestValidator injectableUserIdRequestValidator)
+    public GetGuildsQueryValidator(
+        InjectableUserIdRequestValidator injectableUserIdRequestValidator)
     {
         RuleFor(x => x as InjectableObjectIdRequest)
             .SetValidator(injectableUserIdRequestValidator);

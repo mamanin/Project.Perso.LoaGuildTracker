@@ -96,11 +96,17 @@ public static class ServiceCollectionExtensions
                 .UseCredential(credentials);
 
             // Add table service client
-            builder.AddNotifyingTableServiceClient(
-                configuration
-                    .GetSection(TableStorageOptions.OptionsKey)
-                    .Get<TableStorageOptions>()!
-                    .ConnectionString);
+            builder
+                .AddNotifyingTableServiceClient(
+                    configuration
+                        .GetSection(TableStorageOptions.OptionsKey)
+                        .Get<TableStorageOptions>()!
+                        .ConnectionString);
+
+            builder
+                .AddWebPubSubServiceClient(
+                    configuration
+                        .GetSection(WebPubSubOptions.OptionsKey));
         });
 
         // Add table related services and table context

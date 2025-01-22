@@ -3,6 +3,9 @@ using WildGrowth.Domain.Entities.Tables;
 
 namespace WildGrowth.Infrastructure.Options;
 
+/// <summary>
+///     Options for the table storage.
+/// </summary>
 public class TableStorageOptions
 {
     /// <summary>
