@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Exceptions;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Repositories.AppData;
-using WildGrowth.Application.Services;
 using WildGrowth.Domain.Entities.AppData;
 
 namespace WildGrowth.Application.Application.Queries;

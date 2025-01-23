@@ -1,5 +1,4 @@
-﻿using Azure.Messaging.WebPubSub;
-using FluentValidation;
+﻿using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
@@ -38,9 +37,9 @@ public class GetGuildConnexionInformationQueryValidator : AbstractValidator<GetG
 /// </summary>
 public class GetGuildConnexionInformationQueryHandler : IQueryHandler<GetGuildConnexionInformationQuery, PubSubConnexionResponse>
 {
-    private readonly WebPubSubServiceClient _serviceClient;
+    private readonly IBusinessEventService _serviceClient;
 
-    public GetGuildConnexionInformationQueryHandler(WebPubSubServiceClient serviceClient)
+    public GetGuildConnexionInformationQueryHandler(IBusinessEventService serviceClient)
     {
         _serviceClient = serviceClient;
     }
@@ -48,10 +47,7 @@ public class GetGuildConnexionInformationQueryHandler : IQueryHandler<GetGuildCo
     /// <inheritdoc />
     public async Task<PubSubConnexionResponse> HandleAsync(GetGuildConnexionInformationQuery query, CancellationToken cancellationToken = default)
     {
-        var uri = await _serviceClient.GetClientAccessUriAsync(
-            userId: query.ObjectId.ToString(),
-            groups: [query.GuildId.ToString()], 
-            cancellationToken: cancellationToken);
+        var uri = await _serviceClient.GetClientChannelAccessUriAsync(query.ObjectId!.Value.ToString(), query.GuildId.ToString(), cancellationToken);
 
         return new PubSubConnexionResponse
         {

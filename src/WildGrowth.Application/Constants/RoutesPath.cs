@@ -1,9 +1,9 @@
-﻿namespace WildGrowth.Application.Providers.Definitions;
+﻿namespace WildGrowth.Application.Constants;
 
 /// <summary>
 ///     Constants for the routes paths.
 /// </summary>
-public static class RoutesPathConstants
+public static class RoutesPath
 {
     /// <summary>
     ///     Api group path.

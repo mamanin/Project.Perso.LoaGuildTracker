@@ -10,6 +10,7 @@ using WildGrowth.Application.Contexts;
 using WildGrowth.Application.Repositories.AppData;
 using WildGrowth.Application.Repositories.Configurations;
 using WildGrowth.Application.Repositories.Tables;
+using WildGrowth.Application.Services;
 using WildGrowth.Infrastructure;
 using WildGrowth.Infrastructure.Application;
 using WildGrowth.Infrastructure.Configuration;
@@ -20,6 +21,7 @@ using WildGrowth.Infrastructure.Persistence;
 using WildGrowth.Infrastructure.Repositories.AppData;
 using WildGrowth.Infrastructure.Repositories.Configurations.Proxies;
 using WildGrowth.Infrastructure.Repositories.Tables;
+using WildGrowth.Infrastructure.Services;
 
 namespace WildGrowth.Api.Configuration;
 
@@ -146,6 +148,9 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IUserGuildRelationRepository, UserGuildRelationRepository>();
         services.AddScoped<IGuildCharacterRelationRepository, GuildCharacterRelationRepository>();
         services.AddScoped<IGuildSharedCodeRepository, GuildSharedCodeRepository>();
+        
+        // Add services
+        services.AddScoped<IBusinessEventService, WebPubSubService>();
 
         // Add Health checks
         services.AddApplicationHealthChecks();
