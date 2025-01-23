@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Exceptions;
 using WildGrowth.Application.Mappers;
 using WildGrowth.Application.Models.Requests;
-using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Repositories.AppData;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.AppData.Objects;

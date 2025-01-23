@@ -1,99 +1,83 @@
-// import { useEffect, useState } from "react";
-// import { useSelector } from "react-redux";
-// import { RootState } from "../stores/store.ts";
-// import { guildService } from "../services/guildService.ts";
-// import routesConfig from "../configs/routesConfig.ts";
-//
-// const usePubSub = () => {
-//   const activePages = [`/${routesConfig.APP.BASE}/${routesConfig.APP.TRACKER}`];
-//   const { guildId } = useSelector((state: RootState) => state.guildState);
-//   const [ws, setWs] = useState<WebSocket | null>(null);
-//
-//   const connectToWebSocket = async (channel: string) => {
-//     try {
-//       const result = await guildService.getGuildLiveTrackersConnexion(channel)
-//
-//       console.log("result.url", result.url);
-//
-//       const socket = new WebSocket(result.url);
-//
-//       socket.onopen = () => {
-//         console.log(`WebSocket connected to channel: ${channel}`);
-//         socket.send(JSON.stringify({ type: "joinGroup", group: channel }));
-//       };
-//
-//       socket.onmessage = (event) => {
-//         const message = event.data;
-//         console.log("Received message:", message);
-//       };
-//
-//       socket.onclose = () => console.log("WebSocket connection closed.");
-//       socket.onerror = (error) => console.error("WebSocket error:", error);
-//
-//       if (ws) {
-//         console.log("Closing previous WebSocket connection.");
-//         ws.close();
-//       }
-//
-//       setWs(socket);
-//     } catch (error) {
-//       console.error("Failed to connect to WebPubSub:", error);
-//     }
-//   };
-//
-//   useEffect(() => {
-//     console.log("guildId", guildId);
-//     console.log("pageView", window.location.pathname);
-//
-//     if (!activePages.includes(window.location.pathname) || !guildId) return;
-//
-//     const connectToChannel = async (channel: string) => {
-//       try {
-//         const result = await guildService.getGuildLiveTrackersConnexion(channel)
-//
-//         console.log("result.url", result.url);
-//
-//         const socket = new WebSocket(result.url);
-//
-//         socket.onopen = () => {
-//           console.log(`WebSocket connected to channel: ${channel}`);
-//           socket.send(JSON.stringify({ type: "joinGroup", group: channel }));
-//         };
-//
-//         socket.onmessage = (event) => {
-//           const message = event.data;
-//           console.log("Received message:", message);
-//         };
-//
-//         socket.onclose = () => console.log("WebSocket connection closed.");
-//         socket.onerror = (error) => console.error("WebSocket error:", error);
-//
-//         if (ws) {
-//           console.log("Closing previous WebSocket connection.");
-//           ws.close();
-//         }
-//
-//         setWs(socket);
-//       } catch (error) {
-//         console.error("Failed to connect to WebPubSub:", error);
-//       }
-//     };
-//
-//     console.log("connectToChannel", guildId);
-//     connectToChannel(guildId);
-//
-//     return () => {
-//       if (ws) {
-//         console.log("Closing previous WebSocket connection.");
-//         ws.close();
-//       }
-//     };
-//   }, [guildId]);
-//
-//   return {
-//     connectToWebSocket,
-//     closeWebSocket
-//   }
-// };
-//
-// export default usePubSub;
+import { useState } from "react";
+import { guildService } from "../services/guildService.ts";
+import { OnGroupDataMessageArgs, WebPubSubClient } from "@azure/web-pubsub-client";
+
+const usePubSub = () => {
+  const [ws, setWs] = useState<WebPubSubClient | null>(null);
+
+  const onConnect = () => {
+    console.log("Connected to WebPubSub...");
+  }
+
+  const closeWsConnection = () => {
+    if (!ws) return;
+
+    console.log("Closing WebPubSub connection...");
+    ws.stop();
+    setWs(null);
+  }
+
+  const connectToGuildTracker = async (guildId: string, onGroupMessage: (e: OnGroupDataMessageArgs) => void) => {
+    const result = await guildService.getGuildLiveTrackersConnexion(guildId);
+
+    const client = new WebPubSubClient(result.url);
+
+    client.on("connected", onConnect);
+    client.on("group-message", onGroupMessage);
+
+    await client.start();
+
+    if (ws) closeWsConnection();
+
+    setWs(client);
+  }
+
+  // useEffect(() => {
+  //   console.log("guildId - pageView", guildId, "-", window.location.pathname);
+  //
+  //   if (!activePages.includes(window.location.pathname) || !guildId) return;
+
+  //   const connectToChannel = async (channel: string) => {
+  //     try {
+  //       const result = await guildService.getGuildLiveTrackersConnexion(channel);
+  //       console.log("result.url", result.url);
+  //
+  //       const client = new WebPubSubClient(result.url);
+  //
+  //       client.on("connected", onConnect);
+  //
+  //       client.on("group-message", (e) => {
+  //         const data = e.message.data;
+  //         console.log("Message:", e);
+  //         console.log("Data:", data);
+  //       });
+  //
+  //       await client.start();
+  //
+  //       if (ws)
+  //         ws.stop();
+  //
+  //       setWs(client);
+  //       console.log("end");
+  //     } catch (error) {
+  //       console.error("Failed to connect to WebPubSub:", error);
+  //     }
+  //   };
+  //
+  //   connectToChannel(guildId);
+  //
+  //   return () => {
+  //     if (ws) {
+  //       ws.stop();
+  //       setWs(null);
+  //     }
+  //   };
+  // }, [guildId]);
+
+  return {
+    connectToGuildTracker,
+    closeWsConnection
+  }
+};
+
+export default usePubSub;

@@ -8,6 +8,7 @@ import CharacterTrackerDisplayModel from "../../models/tracker/CharacterTrackerD
 import { setGuildMemberTrackers, setUserCharacterTrackerItem, setUserTracker } from "../features/trackerStateSlice.ts";
 import UserCharacterTrackerItemModel from "../../models/tracker/UserCharacterTrackerItemModel.ts";
 import { characterService } from "../../services/characterService.ts";
+import PubSubEventModel from "../../models/common/PubSubEventModel.ts";
 
 const useTrackerHandler = () => {
   const { user } = useSelector((state: RootState) => state.userState);
@@ -52,10 +53,15 @@ const useTrackerHandler = () => {
     characterService.updateCharacterTracker(updateTrackerItem.characterId, updateTrackerItem.trackerItem);
   }
 
+  const liveTrackerEvent = (data: PubSubEventModel) => {
+    console.log("liveTrackerEvent", data);
+  }
+
   return {
     setGuildTracker,
     clearGuildTracker,
-    updateUserCharacterTrackerItem
+    updateUserCharacterTrackerItem,
+    liveTrackerEvent
   };
 };
 

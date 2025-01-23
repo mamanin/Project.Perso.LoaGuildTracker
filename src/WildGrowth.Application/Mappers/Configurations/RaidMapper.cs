@@ -1,7 +1,6 @@
 ﻿using Riok.Mapperly.Abstractions;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Domain.Entities.Abstractions;
-using WildGrowth.Domain.Entities.Abstractions.Types;
 using WildGrowth.Domain.Entities.Configurations;
 using WildGrowth.Domain.Entities.Configurations.Objects;
 
