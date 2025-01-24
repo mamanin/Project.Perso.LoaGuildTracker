@@ -1,7 +1,7 @@
 ﻿using System.Reflection;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
-using WildGrowth.Application.Services;
+using WildGrowth.Application.Application;
 using WildGrowth.Infrastructure.Application;
 using WildGrowth.Infrastructure.Infrastructure;
 

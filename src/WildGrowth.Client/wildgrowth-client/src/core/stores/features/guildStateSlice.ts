@@ -27,9 +27,6 @@ export const guildStateSlice = createSlice({
     },
     setGuildOptions: (state, action: PayloadAction<GuildOptionsModel[]>) => {
       state.guildOptions = action.payload;
-
-      if (!state.guildId)
-        state.guildId = state.guildOptions[0].value;
     }
   }
 });

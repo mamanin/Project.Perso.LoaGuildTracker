@@ -22,6 +22,11 @@ public class GuildCharacterRelationRepository : TableStorageRepository<GuildChar
             .ToArrayAsync(cancellationToken);
 
     /// <inheritdoc />
+    public async Task<GuildCharacterRelation[]> GetByCharacterIdAsync(Guid characterId, CancellationToken cancellationToken = default)
+        => await GetByRowKeyAsync(characterId.ToString(), cancellationToken)
+            .ToArrayAsync(cancellationToken);
+
+    /// <inheritdoc />
     public async Task<Dictionary<Guid, string>> GetDictionaryByUserIdAsync(Guid guildId, Guid userId, CancellationToken cancellationToken = default)
     {
         var result = await _client

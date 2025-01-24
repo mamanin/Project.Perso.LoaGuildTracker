@@ -1,7 +1,7 @@
 ﻿using FluentValidation;
 using MediatR;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
-using WildGrowth.Application.Services;
+using WildGrowth.Application.Application;
 
 namespace WildGrowth.Application.Models.Requests.Abstractions;
 

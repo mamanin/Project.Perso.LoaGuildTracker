@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using WildGrowth.Application.Contexts;
+using WildGrowth.Domain.Entities.Abstractions;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.Configurations;
 using WildGrowth.Domain.Events.Abstractions;

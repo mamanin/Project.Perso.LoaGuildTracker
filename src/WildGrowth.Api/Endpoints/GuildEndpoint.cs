@@ -1,10 +1,10 @@
 ﻿using WildGrowth.Api.Endpoints.Abstractions;
 using WildGrowth.Api.Endpoints.Handlers;
+using WildGrowth.Application.Application;
 using WildGrowth.Application.Application.Commands;
 using WildGrowth.Application.Application.Queries;
+using WildGrowth.Application.Constants;
 using WildGrowth.Application.Models.Responses;
-using WildGrowth.Application.Providers.Definitions;
-using WildGrowth.Application.Services;
 
 namespace WildGrowth.Api.Endpoints;
 
@@ -17,7 +17,7 @@ public class GuildEndpoint : IEndpoint
     public static void Register(IEndpointRouteBuilder endpoints)
     {
         var guilds = endpoints
-            .MapGroup(RoutesPathConstants.Guilds)
+            .MapGroup(RoutesPath.Guilds)
             .RequireAuthorization();
 
         guilds
@@ -149,6 +149,32 @@ public class GuildEndpoint : IEndpoint
             .WithName(nameof(GetTrackersByGuildQuery))
             .WithSummary("Get trackers.")
             .WithDescription("Get characters tracker with the given guild identifier.");
+
+        guilds
+            .MapGet(
+                "{GuildId:guid}/trackers/live",
+                async (
+                    [AsParameters] GetGuildConnexionInformationQuery query,
+                    IQueryBus bus,
+                    CancellationToken cancellationToken = default
+                ) =>
+                {
+                    var result =
+                        await bus.SendQueryAsync<GetGuildConnexionInformationQuery, PubSubConnexionResponse>(
+                            query,
+                            cancellationToken
+                        );
+
+                    return Results.Ok(result);
+                })
+            .InjectObjectId()
+            .Validate<GetGuildConnexionInformationQuery>()
+            .Produces(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .WithName(nameof(GetGuildConnexionInformationQuery))
+            .WithSummary("Get guild connexion informations.")
+            .WithDescription("Get the connexion information to connect to the guild channel with the given guild identifier.");
 
         guilds
             .MapPost(

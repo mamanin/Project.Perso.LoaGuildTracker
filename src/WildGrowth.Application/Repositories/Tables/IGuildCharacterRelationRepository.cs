@@ -14,6 +14,14 @@ public interface IGuildCharacterRelationRepository
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
     Task<GuildCharacterRelation[]> GetByGuildIdAsync(Guid guildId, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    ///     Get all <see cref="GuildCharacterRelation"/> for a given character.
+    /// </summary>
+    /// <param name="characterId"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    Task<GuildCharacterRelation[]> GetByCharacterIdAsync(Guid characterId, CancellationToken cancellationToken = default);
     
     /// <summary>
     ///     Get all <see cref="GuildCharacterRelation"/> for a given user in a guild.

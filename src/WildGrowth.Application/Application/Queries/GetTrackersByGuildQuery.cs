@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Repositories.AppData;
 using WildGrowth.Application.Repositories.Tables;
-using WildGrowth.Application.Services;
 using WildGrowth.Domain.Entities.Abstractions.Types;
 
 namespace WildGrowth.Application.Application.Queries;

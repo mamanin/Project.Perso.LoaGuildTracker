@@ -1,0 +1,9 @@
+﻿namespace WildGrowth.BusinessEvents.Constants;
+
+/// <summary>
+///     Constants for event names.
+/// </summary>
+public class EventNames
+{
+    public const string CharacterTrackerUpdated = "CharacterTrackerUpdated";
+}

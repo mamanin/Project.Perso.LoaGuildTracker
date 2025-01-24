@@ -1,8 +1,8 @@
 ﻿using WildGrowth.Api.Endpoints.Abstractions;
 using WildGrowth.Api.Endpoints.Handlers;
+using WildGrowth.Application.Application;
 using WildGrowth.Application.Application.Commands;
-using WildGrowth.Application.Providers.Definitions;
-using WildGrowth.Application.Services;
+using WildGrowth.Application.Constants;
 
 namespace WildGrowth.Api.Endpoints;
 
@@ -11,7 +11,7 @@ public class UserEndpoint : IEndpoint
     public static void Register(IEndpointRouteBuilder endpoints)
     {
         var users = endpoints
-            .MapGroup(RoutesPathConstants.Users)
+            .MapGroup(RoutesPath.Users)
             .RequireAuthorization();
         
         users

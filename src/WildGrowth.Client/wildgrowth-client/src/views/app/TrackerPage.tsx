@@ -6,9 +6,12 @@ import { guildService } from "../../core/services/guildService.ts";
 import useTrackerHandler from "../../core/stores/handlers/trackerHandler.ts";
 import Loader from "../../components/shared/Loader.tsx";
 import TrackerTable from "../../components/app/tracker/TrackerTable.tsx";
+import usePubSub from "../../core/hooks/pubSubHook.ts";
+import PubSubEventModel from "../../core/models/common/PubSubEventModel.ts";
 
 const TrackerPage = () => {
-  const { setGuildTracker } = useTrackerHandler();
+  const { setGuildTracker, liveTrackerEvent } = useTrackerHandler();
+  const { connectToGuildTracker, closeWsConnection } = usePubSub();
   const { guildId } = useSelector((state: RootState) => state.guildState);
   const { isSelecting } = useSelector((state: RootState) => state.trackerState);
   const { userTracker } = useSelector((state: RootState) => state.trackerState);
@@ -25,7 +28,16 @@ const TrackerPage = () => {
       .then(setGuildTracker)
       .finally(() => setIsLoading(false));
 
-    return () => setIsLoading(true);
+    connectToGuildTracker(
+      guildId,
+      (e) =>
+        liveTrackerEvent(e.message.data as PubSubEventModel)
+    );
+
+    return () => {
+      setIsLoading(true);
+      closeWsConnection();
+    };
   }, [guildId]);
 
   return (

@@ -1,7 +1,6 @@
 ﻿using Riok.Mapperly.Abstractions;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Domain.Entities.Abstractions;
-using WildGrowth.Domain.Entities.Abstractions.Types;
 using WildGrowth.Domain.Entities.Configurations;
 using WildGrowth.Domain.Entities.Configurations.Objects;
 
@@ -28,7 +27,7 @@ public partial class RaidMapper
     /// </summary>
     /// <param name="gates"></param>
     /// <returns></returns>
-    protected static IReadOnlyDictionary<GateDifficultyType, List<Gate>> MapGates(ICollection<KeyValueEntity<GateDifficultyType, ICollection<Gate>>> gates)
+    protected static IReadOnlyDictionary<string, List<Gate>> MapGates(ICollection<StringValueEntity<ICollection<Gate>>> gates)
         => gates
             .ToDictionary(
                 i => i.Key,

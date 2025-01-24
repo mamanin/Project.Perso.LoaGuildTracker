@@ -29,6 +29,11 @@ public record Character : DocumentEntity
     public required string Name { get; init; }
 
     /// <summary>
+    ///     The identifier of the owner of the character.
+    /// </summary>
+    public required Guid OwnerId { get; init; }
+
+    /// <summary>
     ///     Class type of the character.
     /// </summary>
     public required string ClassType { get; init; }
@@ -62,6 +67,7 @@ public record Character : DocumentEntity
         {
             CharacterId = Guid.NewGuid(),
             Name = StringUtil.CapitalizeFirstLetter(name),
+            OwnerId = userId,
             ClassType = classType,
             ILvl = iLvl,
             Tracker = []
@@ -77,10 +83,42 @@ public record Character : DocumentEntity
         return character;
     }
 
+    /// <summary>
+    ///     Update the <see cref="Character"/>.
+    /// </summary>
+    /// <param name="iLvl"></param>
     public void Update(string iLvl)
     {
         ILvl = iLvl;
 
-        // TODO: send event
+        DomainEvents.Add(new CharacterUpdatedEvent
+        {
+            UserId = OwnerId,
+            CharacterId = CharacterId,
+            ILvl = ILvl
+        });
+    }
+
+    /// <summary>
+    ///     Update the tracker of the <see cref="Character"/>.
+    /// </summary>
+    /// <param name="item"></param>
+    public void UpdateTracker(TrackerItem item)
+    {
+        var existingItem = Tracker
+            .FirstOrDefault(x => x.RaidType == item.RaidType);
+        
+        if (existingItem is not null)
+            Tracker.Remove(existingItem);
+        
+        if (item.Progress is not RaidProgress.No)
+            Tracker.Add(item);
+        
+        DomainEvents.Add(new CharacterTrackerUpdatedEvent
+        {
+            UserId = OwnerId,
+            CharacterId = CharacterId,
+            TrackerItem = item
+        });
     }
 }

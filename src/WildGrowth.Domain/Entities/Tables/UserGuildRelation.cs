@@ -1,5 +1,6 @@
 ﻿using Azure;
 using Azure.Data.Tables;
+using WildGrowth.Domain.Entities.Abstractions;
 using WildGrowth.Domain.Events.Abstractions;
 
 namespace WildGrowth.Domain.Entities.Tables;

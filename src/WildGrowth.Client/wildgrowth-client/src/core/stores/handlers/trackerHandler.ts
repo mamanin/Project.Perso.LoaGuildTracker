@@ -5,7 +5,9 @@ import CharacterTrackerModel from "../../models/tracker/CharacterTrackerModel.ts
 import UserTrackerModel from "../../models/tracker/UserTrackerModel.ts";
 import UserTrackerDisplayModel from "../../models/tracker/UserTrackerDisplayModel.ts";
 import CharacterTrackerDisplayModel from "../../models/tracker/CharacterTrackerDisplayModel.ts";
-import { setGuildMemberTrackers, setUserTracker } from "../features/trackerStateSlice.ts";
+import { setGuildMemberTrackers, setUserTracker, updateCharacterTrackerItem } from "../features/trackerStateSlice.ts";
+import PubSubEventModel from "../../models/common/PubSubEventModel.ts";
+import PubSubEventEnum from "../../models/common/PubSubEventEnum.ts";
 
 const useTrackerHandler = () => {
   const { user } = useSelector((state: RootState) => state.userState);
@@ -45,9 +47,21 @@ const useTrackerHandler = () => {
     dispatch(setGuildMemberTrackers([]));
   }
 
+  const liveTrackerEvent = (data: PubSubEventModel) => {
+    switch (data.eventName) {
+      case PubSubEventEnum.CharacterTrackerUpdated:
+        dispatch(updateCharacterTrackerItem(data));
+        break;
+      default:
+        console.log("Unknown event type: ", data.eventName);
+        break;
+    }
+  }
+
   return {
     setGuildTracker,
-    clearGuildTracker
+    clearGuildTracker,
+    liveTrackerEvent
   };
 };
 

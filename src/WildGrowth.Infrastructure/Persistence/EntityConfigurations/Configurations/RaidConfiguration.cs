@@ -25,10 +25,6 @@ public class RaidConfiguration : IEntityTypeConfiguration<Raid>
                 kvBuilder =>
                 {
                     kvBuilder
-                        .Property(e => e.Key)
-                        .HasConversion<string>();
-
-                    kvBuilder
                         .OwnsMany(e => e.Value,
                             gateBuilder =>
                             {

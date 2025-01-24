@@ -5,13 +5,23 @@ import { setGuildId, setGuildOptions } from "../features/guildStateSlice.ts";
 import useTrackerHandler from "./trackerHandler.ts";
 
 const useGuildHandler = () => {
-  const { guildOptions } = useSelector((state: RootState) => state.guildState);
+  const { guildId, guildOptions } = useSelector((state: RootState) => state.guildState);
   const dispatch = useDispatch();
   const { clearGuildTracker } = useTrackerHandler();
 
   const selectGuild = (guildId: string | null) => {
+    clearGuildTracker();
     dispatch(setGuildId(guildId));
-    clearGuildTracker()
+  }
+
+  const setGuilds = (guilds: GuildOptionsModel[]) => {
+    if(!guildId)
+      selectGuild(guilds[0]?.value ?? null)
+
+    if (!guilds.some(go => go.value === guildId))
+      selectGuild(null);
+
+    dispatch(setGuildOptions(guilds));
   }
 
   const registerGuild = (guild: GuildOptionsModel) => {
@@ -21,6 +31,7 @@ const useGuildHandler = () => {
 
   return {
     selectGuild,
+    setGuilds,
     registerGuild
   };
 };

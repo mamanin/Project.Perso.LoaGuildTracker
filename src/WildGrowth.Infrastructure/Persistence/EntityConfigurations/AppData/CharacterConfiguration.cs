@@ -19,5 +19,22 @@ public class CharacterConfiguration : IEntityTypeConfiguration<Character>
         builder
             .Property(e => e.DocumentType)
             .HasConversion<string>();
+
+        builder
+            .OwnsMany(e => e.Tracker,
+                trBuilder =>
+                {
+                    trBuilder
+                        .Property(e => e.RaidType)
+                        .HasMaxLength(10);
+                    
+                    trBuilder
+                        .Property(e => e.Mode)
+                        .HasConversion<string>();
+                    
+                    trBuilder
+                        .Property(e => e.Progress)
+                        .HasConversion<string>();
+                });
     }
 }

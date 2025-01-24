@@ -5,6 +5,7 @@ import GuildDetailsModel from "../models/guild/GuildDetailsModel.ts";
 import CreateGuildModel from "../models/guild/CreateGuildModel.ts";
 import RegisterToGuildModel from "../models/guild/RegisterToGuildModel.ts";
 import CharacterIdModel from "../models/roster/CharacterIdModel.ts";
+import PubSubConnexionModel from "../models/common/PubSubConnexionModel.ts";
 
 const baseServicePath = '/guilds';
 
@@ -18,6 +19,10 @@ const getGuildUserCharacters = async (guildId: string) => {
 
 const getGuildTrackers = async (guildId: string) => {
   return await baseService.getRequest<UserTrackerModel[]>(`${baseServicePath}/${guildId}/trackers`);
+};
+
+const getGuildLiveTrackersConnexion = async (guildId: string) => {
+  return await baseService.getRequest<PubSubConnexionModel>(`${baseServicePath}/${guildId}/trackers/live`);
 };
 
 const createGuild = async (guild: CreateGuildModel) => {
@@ -40,6 +45,7 @@ export const guildService = {
   getGuilds,
   getGuildUserCharacters,
   getGuildTrackers,
+  getGuildLiveTrackersConnexion,
   createGuild,
   registerToGuild,
   registerCharacterToGuild,

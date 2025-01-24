@@ -2,9 +2,8 @@ import SelectInputField from "../../shared/SelectInputField.tsx";
 import { useEffect, useRef, useState } from "react";
 import { guildService } from "../../../core/services/guildService.ts";
 import { ToSelectOptionsModel } from "../../../core/utils/mapperUtil.ts";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { RootState } from "../../../core/stores/store.ts";
-import { setGuildOptions } from "../../../core/stores/features/guildStateSlice.ts";
 import RegisterGuildDialog, { RegisterGuildDialogRef } from "../dialogs/RegisterGuildDialog.tsx";
 import { Box, MenuItem } from "@mui/material";
 import SettingsIcon from '@mui/icons-material/Settings';
@@ -14,8 +13,7 @@ import useGuildHandler from "../../../core/stores/handlers/guildHandler.ts";
 const GuildSelector = () => {
   const { guildId, guildOptions } = useSelector((state: RootState) => state.guildState);
   const registerGuildDialog = useRef<RegisterGuildDialogRef>();
-  const dispatch = useDispatch();
-  const { selectGuild } = useGuildHandler();
+  const { selectGuild, setGuilds } = useGuildHandler();
 
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
@@ -30,7 +28,7 @@ const GuildSelector = () => {
     guildService
       .getGuilds()
       .then(guilds =>
-        dispatch(setGuildOptions(ToSelectOptionsModel(guilds))))
+        setGuilds(ToSelectOptionsModel(guilds)))
       .finally(() => setIsLoading(false));
 
     return () => setIsLoading(true);

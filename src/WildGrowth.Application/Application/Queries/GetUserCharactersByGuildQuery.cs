@@ -2,7 +2,6 @@
 using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Repositories.Tables;
-using WildGrowth.Application.Services;
 
 namespace WildGrowth.Application.Application.Queries;
 
@@ -20,7 +19,8 @@ public class GetUserCharactersByGuildQuery : InjectableObjectIdRequest, IQuery<D
 /// </summary>
 public class GetUserCharactersByGuildQueryValidator : AbstractValidator<GetUserCharactersByGuildQuery>
 {
-    public GetUserCharactersByGuildQueryValidator(InjectableUserIdRequestValidator injectableUserIdRequestValidator)
+    public GetUserCharactersByGuildQueryValidator(
+        InjectableUserIdRequestValidator injectableUserIdRequestValidator)
     {
         RuleFor(x => x as InjectableObjectIdRequest)
             .SetValidator(injectableUserIdRequestValidator);

@@ -3,16 +3,14 @@
 /// <summary>
 ///     Represents a key value entity.
 /// </summary>
-/// <typeparam name="TKey"></typeparam>
 /// <typeparam name="TValue"></typeparam>
-public record KeyValueEntity<TKey, TValue>
-    where TKey : Enum
+public record StringValueEntity<TValue>
     where TValue : class
 {
     /// <summary>
     ///     Key of the entity.
     /// </summary>
-    public required TKey Key { get; init; }
+    public required string Key { get; init; }
 
     /// <summary>
     ///     Value of the entity.

@@ -1,0 +1,24 @@
+meta {
+  name: Update tracker
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{app-baseUrl}}/characters/{{characterId}}/track
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "RaidType": "",
+    "Progress": 0,
+    "Mode": "",
+    "GateNumber": 1
+  }
+}
+
+vars:pre-request {
+  characterId: 
+}
