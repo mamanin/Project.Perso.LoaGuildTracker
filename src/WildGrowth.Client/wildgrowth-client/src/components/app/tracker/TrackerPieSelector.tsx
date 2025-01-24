@@ -30,6 +30,9 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
   const [pieOption, setPieOption] = useState<PieOptionModel[]>(progressOptions);
   const [advancementOption, setAdvancementOption] = useState<ProgressOptionModel | undefined>(undefined);
 
+  // When the trackerItem prop changes, update the trackerItemSetup state (component isn't re-rendered)
+  useEffect(() => setTrackerItemSetup(props.trackerItem), [props.trackerItem]);
+
   useEffect(() => {
     if (pieBtnRef.current) {
       const rect = pieBtnRef.current!.getBoundingClientRect();
@@ -61,12 +64,10 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
   }, [trackerItemSetup]);
 
   const handleTrackerChange = (currentStep: TrackerPieSelectorStepsEnum, value: string | number) => {
-    setPieStep((prevState) => currentStep === progressOptions.find((item) =>
-      item.value === (
-        currentStep === TrackerPieSelectorStepsEnum.PROGRESS
-          ? value
-          : trackerItemSetup.progress)
-    ).lastStep
+    setPieStep((prevState) =>
+      currentStep === progressOptions.find((item) =>
+        item.value === (currentStep === TrackerPieSelectorStepsEnum.PROGRESS ? value : trackerItemSetup.progress)
+      )!.lastStep
       ? TrackerPieSelectorStepsEnum.SAVE
       : prevState + 1);
 

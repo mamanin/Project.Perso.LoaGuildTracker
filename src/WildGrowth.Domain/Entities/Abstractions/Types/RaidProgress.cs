@@ -5,9 +5,9 @@
 /// </summary>
 public enum RaidProgress
 {
-    Prog,
-    ToDo,
-    Done,
-    No,
-    Jailed
+    Prog = 0,
+    ToDo = 1,
+    Done = 2,
+    Jailed = 3,
+    No = 4
 }

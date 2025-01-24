@@ -111,7 +111,8 @@ public record Character : DocumentEntity
         if (existingItem is not null)
             Tracker.Remove(existingItem);
         
-        Tracker.Add(item);
+        if (item.Progress is not RaidProgress.No)
+            Tracker.Add(item);
         
         DomainEvents.Add(new CharacterTrackerUpdatedEvent
         {

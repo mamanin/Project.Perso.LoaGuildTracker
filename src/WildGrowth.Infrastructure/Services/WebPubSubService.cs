@@ -11,6 +11,11 @@ namespace WildGrowth.Infrastructure.Services;
 /// </summary>
 public class WebPubSubService : IBusinessEventService
 {
+    private static readonly JsonSerializerOptions _jsonOptions = new()
+    {
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+    };
+
     private readonly WebPubSubServiceClient _webPubSubServiceClient;
 
     public WebPubSubService(WebPubSubServiceClient webPubSubServiceClient)
@@ -29,7 +34,6 @@ public class WebPubSubService : IBusinessEventService
     public Task PublishToChannelAsync<T>(string channel, T businessEvent, CancellationToken cancellationToken = default) where T : BusinessEvent
         => _webPubSubServiceClient.SendToGroupAsync(
             channel,
-            JsonSerializer.Serialize(businessEvent),
-            ContentType.ApplicationJson
-        );
+            JsonSerializer.Serialize(businessEvent, _jsonOptions),
+            ContentType.ApplicationJson);
 }

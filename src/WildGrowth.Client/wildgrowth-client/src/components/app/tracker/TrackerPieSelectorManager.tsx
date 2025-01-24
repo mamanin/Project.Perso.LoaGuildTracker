@@ -9,7 +9,7 @@ import { RootState } from '../../../core/stores/store.ts';
 import { configStateSelector } from '../../../core/stores/selectors/configStateSelector.ts';
 import RaidModel from '../../../core/models/config/RaidModel.ts';
 import { Box } from '@mui/material';
-import useTrackerHandler from "../../../core/stores/handlers/trackerHandler.ts";
+import { characterService } from "../../../core/services/characterService.ts";
 
 type TrackerPieSelectorManagerProps = {
   cell: TableCellModel<CharacterTrackerDisplayModel>;
@@ -17,13 +17,7 @@ type TrackerPieSelectorManagerProps = {
 
 const TrackerPieSelectorManager = (props: TrackerPieSelectorManagerProps) => {
   const { raids } = useSelector((state: RootState) => state.configState);
-  const { updateUserCharacterTrackerItem } = useTrackerHandler();
-  const [trackerItem] = useState<TrackerItemModel>(
-    props.cell.item.tracker.find(x => x.raidType == props.cell.key)
-    ?? {
-      raidType: props.cell.key,
-      progress: ProgressEnum.NO
-    });
+  const [trackerItem, setTrackerItem] = useState<TrackerItemModel | undefined>(undefined);
   const [currentRaid, setCurrentRaid] = useState<RaidModel | undefined>(undefined);
 
   useEffect(() => {
@@ -32,14 +26,19 @@ const TrackerPieSelectorManager = (props: TrackerPieSelectorManagerProps) => {
     return () => setCurrentRaid(undefined);
   }, [props.cell.key]);
 
-  const setUserCharacterTrackerItem = (trackerItem: TrackerItemModel) => {
-    updateUserCharacterTrackerItem({
-      characterId: props.cell.item.id,
-      trackerItem: trackerItem
-    });
-  }
+  useEffect(() => {
+    setTrackerItem(
+      props.cell.item.tracker.find(x => x.raidType == props.cell.key)
+      ?? {
+        raidType: props.cell.key,
+        progress: ProgressEnum.NO
+      });
+  }, [props.cell.item]);
 
-  return currentRaid && (
+  const setUserCharacterTrackerItem = (trackerItem: TrackerItemModel) =>
+    characterService.updateCharacterTracker(props.cell.item.id, trackerItem);
+
+  return currentRaid && trackerItem && (
     <Box className={'w-full flex justify-center'}>
       <TrackerPieSelector
         raidDetails={currentRaid}
