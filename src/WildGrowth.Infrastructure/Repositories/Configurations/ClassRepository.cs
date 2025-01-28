@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using WildGrowth.Application.Contexts;
-using WildGrowth.Application.Models.Responses;
+using WildGrowth.Application.Application.Models.Responses;
+using WildGrowth.Application.Persistence;
 using WildGrowth.Application.Repositories.Configurations;
-using WildGrowth.Domain.Entities.Configurations;
+using WildGrowth.Domain.Domain.Entities.Configurations;
 using WildGrowth.Infrastructure.Extensions;
 
 namespace WildGrowth.Infrastructure.Repositories.Configurations;

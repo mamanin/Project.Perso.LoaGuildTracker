@@ -2,8 +2,8 @@
 using WildGrowth.Application.Repositories.Tables;
 using WildGrowth.Application.Services;
 using WildGrowth.BusinessEvents.BusinessEvents;
-using WildGrowth.Domain.Entities.AppData;
-using WildGrowth.Domain.Events;
+using WildGrowth.Domain.Domain.Entities.AppData;
+using WildGrowth.Domain.Domain.Events;
 
 namespace WildGrowth.Application.Application.Handlers;
 

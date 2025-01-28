@@ -1,4 +1,4 @@
-﻿using WildGrowth.Domain.Entities.Tables;
+﻿using WildGrowth.Domain.Domain.Entities.Tables;
 
 namespace WildGrowth.Application.Repositories.Tables;
 
@@ -10,13 +10,13 @@ public interface IUserCharacterRelationRepository
     /// <summary>
     ///     Retrieve a <see cref="UserCharacterRelation"/>.
     /// </summary>
-    /// <param name="partitionKey"></param>
-    /// <param name="rowKey"></param>
+    /// <param name="userId"></param>
+    /// <param name="characterId"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
     public Task<UserCharacterRelation?> GetAsync(
-        Guid partitionKey,
-        Guid rowKey,
+        Guid userId,
+        Guid characterId,
         CancellationToken cancellationToken = default);
 
     /// <summary>

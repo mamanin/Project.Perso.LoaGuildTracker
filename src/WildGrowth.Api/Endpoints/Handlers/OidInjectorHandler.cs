@@ -1,5 +1,6 @@
-﻿using WildGrowth.Api.Utils;
-using WildGrowth.Application.Models.Requests.Abstractions;
+﻿using WildGrowth.Api.Extensions;
+using WildGrowth.Api.Utils;
+using WildGrowth.Application.Application.Models.Requests.Abstractions;
 
 namespace WildGrowth.Api.Endpoints.Handlers;
 
@@ -8,12 +9,7 @@ namespace WildGrowth.Api.Endpoints.Handlers;
 /// </summary>
 public class OidInjectorHandler : IEndpointFilter
 {
-    /// <summary>
-    ///     Inject the oid in the request.
-    /// </summary>
-    /// <param name="context"></param>
-    /// <param name="next"></param>
-    /// <returns></returns>
+    /// <inheritdoc />
     public async ValueTask<object?> InvokeAsync(
         EndpointFilterInvocationContext context,
         EndpointFilterDelegate next)
@@ -21,12 +17,7 @@ public class OidInjectorHandler : IEndpointFilter
         var userId = context.HttpContext.User.GetUserId();
 
         if (context.Arguments.SingleOrDefault(x => x is InjectableObjectIdRequest) is not InjectableObjectIdRequest query)
-            return Results.Problem(
-                $"The query must implement {nameof(InjectableObjectIdRequest)} to be able to inject the oid.",
-                statusCode: StatusCodes.Status500InternalServerError);
-
-        if (query.ObjectId is not null)
-            return Results.Problem(statusCode: StatusCodes.Status418ImATeapot);
+            return ProblemDetailsResultsExtension.ServerError($"The query must implement {nameof(InjectableObjectIdRequest)} to be able to inject the oid.");
 
         query.ObjectId = userId;
 
@@ -47,7 +38,6 @@ public static class OidInjectorHandlerRouteHandlerBuilderExtensions
     public static RouteHandlerBuilder InjectObjectId(this RouteHandlerBuilder builder)
     {
         builder.AddEndpointFilter<OidInjectorHandler>();
-        builder.ProducesValidationProblem();
         return builder;
     }
 }

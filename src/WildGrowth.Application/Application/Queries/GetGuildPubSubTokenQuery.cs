@@ -1,0 +1,57 @@
+﻿using FluentValidation;
+using Microsoft.AspNetCore.Mvc;
+using WildGrowth.Application.Application.Models.Requests.Abstractions;
+using WildGrowth.Application.Application.Models.Responses;
+using WildGrowth.Application.Services;
+
+namespace WildGrowth.Application.Application.Queries;
+
+/// <summary>
+///     Query to get a quild
+/// </summary>
+public class GetGuildPubSubTokenQuery : InjectableObjectIdRequest, IQuery<PubSubConnexionResponse>
+{
+    [FromRoute(Name = nameof(GuildId))]
+    public required Guid GuildId { get; init; }
+}
+
+/// <summary>
+///     Validator for the <see cref="GetGuildPubSubTokenQuery"/>.
+/// </summary>
+public class GetGuildPubSubTokenQueryValidator : AbstractValidator<GetGuildPubSubTokenQuery>
+{
+    public GetGuildPubSubTokenQueryValidator(
+        InjectableUserIdRequestValidator injectableUserIdRequestValidator)
+    {
+        RuleFor(x => x as InjectableObjectIdRequest)
+            .SetValidator(injectableUserIdRequestValidator);
+        
+        RuleFor(x => x.GuildId)
+            .NotNull()
+            .NotEmpty();
+    }
+}
+
+/// <summary>
+///     Handler for the <see cref="GetGuildPubSubTokenQuery"/>.
+/// </summary>
+public class GetGuildPubSubTokenQueryHandler : IQueryHandler<GetGuildPubSubTokenQuery, PubSubConnexionResponse>
+{
+    private readonly IBusinessEventService _serviceClient;
+
+    public GetGuildPubSubTokenQueryHandler(IBusinessEventService serviceClient)
+    {
+        _serviceClient = serviceClient;
+    }
+
+    /// <inheritdoc />
+    public async Task<PubSubConnexionResponse> HandleAsync(GetGuildPubSubTokenQuery query, CancellationToken cancellationToken = default)
+    {
+        var uri = await _serviceClient.GetClientChannelAccessUriAsync(query.ObjectId!.Value.ToString(), query.GuildId.ToString(), cancellationToken);
+
+        return new PubSubConnexionResponse
+        {
+            Url = uri.AbsoluteUri
+        };
+    }
+}

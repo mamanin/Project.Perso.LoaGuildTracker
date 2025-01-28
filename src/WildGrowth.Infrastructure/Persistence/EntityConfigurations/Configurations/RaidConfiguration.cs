@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using WildGrowth.Domain.Entities.Configurations;
+using WildGrowth.Domain.Domain.Entities.Configurations;
 
 namespace WildGrowth.Infrastructure.Persistence.EntityConfigurations.Configurations;
 

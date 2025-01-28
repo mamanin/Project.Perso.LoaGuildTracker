@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using WildGrowth.Domain.Entities.AppData;
-using WildGrowth.Domain.Entities.AppData.Objects;
+using WildGrowth.Domain.Domain.Entities.AppData;
+using WildGrowth.Domain.Domain.Entities.AppData.Objects;
 
 namespace WildGrowth.Infrastructure.Persistence.EntityConfigurations.AppData;
 

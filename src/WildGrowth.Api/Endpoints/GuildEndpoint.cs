@@ -1,10 +1,11 @@
-﻿using WildGrowth.Api.Endpoints.Abstractions;
+﻿using WildGrowth.AccessManagement.Types;
+using WildGrowth.Api.Endpoints.Abstractions;
 using WildGrowth.Api.Endpoints.Handlers;
 using WildGrowth.Application.Application;
 using WildGrowth.Application.Application.Commands;
+using WildGrowth.Application.Application.Models.Responses;
 using WildGrowth.Application.Application.Queries;
 using WildGrowth.Application.Constants;
-using WildGrowth.Application.Models.Responses;
 
 namespace WildGrowth.Api.Endpoints;
 
@@ -142,6 +143,8 @@ public class GuildEndpoint : IEndpoint
 
                     return Results.Ok(result);
                 })
+            .ValidatePermissions(ActionType.List, "dsqd", "dsqd", "dsqd", "dsqd")
+            .ValidatePermissions("dsqdsqdd", "ddsqdsqd", "dsdsqdqd", "dsdsqdqd")
             .Validate<GetTrackersByGuildQuery>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -152,15 +155,15 @@ public class GuildEndpoint : IEndpoint
 
         guilds
             .MapGet(
-                "{GuildId:guid}/trackers/live",
+                "{GuildId:guid}/pubsub/token",
                 async (
-                    [AsParameters] GetGuildConnexionInformationQuery query,
+                    [AsParameters] GetGuildPubSubTokenQuery query,
                     IQueryBus bus,
                     CancellationToken cancellationToken = default
                 ) =>
                 {
                     var result =
-                        await bus.SendQueryAsync<GetGuildConnexionInformationQuery, PubSubConnexionResponse>(
+                        await bus.SendQueryAsync<GetGuildPubSubTokenQuery, PubSubConnexionResponse>(
                             query,
                             cancellationToken
                         );
@@ -168,11 +171,11 @@ public class GuildEndpoint : IEndpoint
                     return Results.Ok(result);
                 })
             .InjectObjectId()
-            .Validate<GetGuildConnexionInformationQuery>()
+            .Validate<GetGuildPubSubTokenQuery>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
-            .WithName(nameof(GetGuildConnexionInformationQuery))
+            .WithName(nameof(GetGuildPubSubTokenQuery))
             .WithSummary("Get guild connexion informations.")
             .WithDescription("Get the connexion information to connect to the guild channel with the given guild identifier.");
 
@@ -255,7 +258,7 @@ public class GuildEndpoint : IEndpoint
 
         guilds
             .MapDelete(
-                "{GuildId:guid}/characters/{CharacterId:guid}/remove",
+                "{GuildId:guid}/characters/{CharacterId:guid}",
                 async (
                     [AsParameters] RemoveCharacterFromGuildCommand command,
                     ICommandBus bus,

@@ -1,8 +1,8 @@
 ﻿using MediatR;
 using WildGrowth.Application.Repositories.Tables;
-using WildGrowth.Domain.Entities.AppData;
-using WildGrowth.Domain.Entities.Tables;
-using WildGrowth.Domain.Events;
+using WildGrowth.Domain.Domain.Entities.AppData;
+using WildGrowth.Domain.Domain.Entities.Tables;
+using WildGrowth.Domain.Domain.Events;
 
 namespace WildGrowth.Application.Application.Handlers;
 

@@ -2,9 +2,9 @@
 using WildGrowth.Api.Endpoints.Handlers;
 using WildGrowth.Application.Application;
 using WildGrowth.Application.Application.Commands;
+using WildGrowth.Application.Application.Models.Responses;
 using WildGrowth.Application.Application.Queries;
 using WildGrowth.Application.Constants;
-using WildGrowth.Application.Models.Responses;
 
 namespace WildGrowth.Api.Endpoints;
 
@@ -98,7 +98,7 @@ public class CharacterEndpoint : IEndpoint
 
         characters
             .MapPut(
-                "/{CharacterId:guid}/track",
+                "/{CharacterId:guid}/tracker",
                 async (
                     [AsParameters] UpdateCharacterTrackerCommand command,
                     ICommandBus bus,

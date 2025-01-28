@@ -33,6 +33,7 @@
     </ItemGroup>
 
     <ItemGroup>
+        <ProjectReference Include="..\WildGrowth.AccessManagement\WildGrowth.AccessManagement.csproj" />
         <ProjectReference Include="..\WildGrowth.Application\WildGrowth.Application.csproj"/>
         <ProjectReference Include="..\WildGrowth.Infrastructure\WildGrowth.Infrastructure.csproj"/>
     </ItemGroup>

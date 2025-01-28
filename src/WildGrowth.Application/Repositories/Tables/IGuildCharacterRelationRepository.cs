@@ -1,4 +1,4 @@
-﻿using WildGrowth.Domain.Entities.Tables;
+﻿using WildGrowth.Domain.Domain.Entities.Tables;
 
 namespace WildGrowth.Application.Repositories.Tables;
 

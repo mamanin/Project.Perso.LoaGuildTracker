@@ -1,5 +1,5 @@
 ﻿using FluentValidation;
-using WildGrowth.Application.Models.Responses;
+using WildGrowth.Application.Application.Models.Responses;
 using WildGrowth.Application.Repositories.Configurations;
 
 namespace WildGrowth.Application.Application.Queries;

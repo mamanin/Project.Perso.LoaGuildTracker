@@ -1,9 +1,9 @@
 ﻿using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
-using WildGrowth.Application.Models.Responses;
+using WildGrowth.Application.Application.Models.Responses;
 using WildGrowth.Application.Repositories.AppData;
 using WildGrowth.Application.Repositories.Tables;
-using WildGrowth.Domain.Entities.Abstractions.Types;
+using WildGrowth.Domain.Domain.Entities.Abstractions.Types;
 
 namespace WildGrowth.Application.Application.Queries;
 

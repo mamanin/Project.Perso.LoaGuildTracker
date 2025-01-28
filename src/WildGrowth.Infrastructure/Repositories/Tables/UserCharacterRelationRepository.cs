@@ -1,10 +1,10 @@
 ﻿using Microsoft.Extensions.Options;
-using WildGrowth.Application.Contexts;
+using WildGrowth.Application.Persistence;
 using WildGrowth.Application.Repositories.Tables;
-using WildGrowth.Domain.Entities.Tables;
-using WildGrowth.Infrastructure.Clients;
+using WildGrowth.Domain.Domain.Entities.Tables;
 using WildGrowth.Infrastructure.Options;
 using WildGrowth.Infrastructure.Repositories.Tables.Abstractions;
+using WildGrowth.Infrastructure.Repositories.Tables.Clients;
 
 namespace WildGrowth.Infrastructure.Repositories.Tables;
 
@@ -17,8 +17,8 @@ public class UserCharacterRelationRepository : TableStorageRepository<UserCharac
         : base(context, serviceClient, options.Value.UserCharacterTableName) { }
 
     /// <inheritdoc />
-    public async Task<UserCharacterRelation?> GetAsync(Guid partitionKey, Guid rowKey, CancellationToken cancellationToken = default)
-        => await base.GetAsync(partitionKey.ToString(), rowKey.ToString(), cancellationToken);
+    public async Task<UserCharacterRelation?> GetAsync(Guid userId, Guid characterId, CancellationToken cancellationToken = default)
+        => await base.GetAsync(userId.ToString(), characterId.ToString(), cancellationToken);
 
     /// <inheritdoc />
     public async Task<UserCharacterRelation[]> GetByUserIdAsync(Guid userId, CancellationToken cancellationToken = default)

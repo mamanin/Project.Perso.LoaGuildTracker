@@ -1,11 +1,11 @@
 ﻿using FluentValidation;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using WildGrowth.Application.Exceptions;
-using WildGrowth.Application.Models.Requests;
-using WildGrowth.Application.Models.Requests.Abstractions;
+using WildGrowth.Application.Application.Models.Exceptions;
+using WildGrowth.Application.Application.Models.Requests;
+using WildGrowth.Application.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Repositories.Tables;
-using WildGrowth.Domain.Entities.Tables;
+using WildGrowth.Domain.Domain.Entities.Tables;
 
 namespace WildGrowth.Application.Application.Commands;
 

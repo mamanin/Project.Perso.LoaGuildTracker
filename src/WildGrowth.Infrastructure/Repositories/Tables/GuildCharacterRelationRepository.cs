@@ -1,10 +1,10 @@
 ﻿using Microsoft.Extensions.Options;
-using WildGrowth.Application.Contexts;
+using WildGrowth.Application.Persistence;
 using WildGrowth.Application.Repositories.Tables;
-using WildGrowth.Domain.Entities.Tables;
-using WildGrowth.Infrastructure.Clients;
+using WildGrowth.Domain.Domain.Entities.Tables;
 using WildGrowth.Infrastructure.Options;
 using WildGrowth.Infrastructure.Repositories.Tables.Abstractions;
+using WildGrowth.Infrastructure.Repositories.Tables.Clients;
 
 namespace WildGrowth.Infrastructure.Repositories.Tables;
 

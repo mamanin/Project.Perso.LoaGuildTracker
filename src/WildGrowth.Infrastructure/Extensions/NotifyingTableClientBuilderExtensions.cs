@@ -1,6 +1,6 @@
 ﻿using Azure.Core.Extensions;
 using Azure.Data.Tables;
-using WildGrowth.Infrastructure.Clients;
+using WildGrowth.Infrastructure.Repositories.Tables.Clients;
 
 namespace WildGrowth.Infrastructure.Extensions;
 

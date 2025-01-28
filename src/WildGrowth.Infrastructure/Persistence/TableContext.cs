@@ -1,8 +1,8 @@
 ﻿using MediatR;
 using Microsoft.Extensions.Logging;
-using WildGrowth.Application.Contexts;
-using WildGrowth.Domain.Entities.Abstractions;
-using WildGrowth.Domain.Events.Abstractions;
+using WildGrowth.Application.Persistence;
+using WildGrowth.Domain.Domain.Entities.Abstractions;
+using WildGrowth.Domain.Domain.Events.Abstractions;
 using WildGrowth.Infrastructure.Infrastructure;
 
 namespace WildGrowth.Infrastructure.Persistence;

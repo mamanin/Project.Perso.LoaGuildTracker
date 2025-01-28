@@ -6,13 +6,11 @@ using Microsoft.Extensions.Azure;
 using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.Options;
 using WildGrowth.Application;
-using WildGrowth.Application.Contexts;
+using WildGrowth.Application.Persistence;
 using WildGrowth.Application.Repositories.AppData;
 using WildGrowth.Application.Repositories.Configurations;
 using WildGrowth.Application.Repositories.Tables;
 using WildGrowth.Application.Services;
-using WildGrowth.Infrastructure;
-using WildGrowth.Infrastructure.Application;
 using WildGrowth.Infrastructure.Configuration;
 using WildGrowth.Infrastructure.Extensions;
 using WildGrowth.Infrastructure.Infrastructure;
@@ -43,7 +41,6 @@ public static class ServiceCollectionExtensions
         TokenCredential credentials)
     {
         var applicationAssembly = typeof(ApplicationTargetAssembly).Assembly;
-        var infrastructureAssembly = typeof(InfrastructureTargetAssembly).Assembly;
 
         // Add endpoints API explorer
         services.AddEndpointsApiExplorer();
@@ -135,7 +132,6 @@ public static class ServiceCollectionExtensions
             }
         );
         services.AddScoped<IApplicationContext>(provider => provider.GetRequiredService<ApplicationContext>());
-        services.AddScoped<ISystemContext>(provider => provider.GetRequiredService<ApplicationContext>());
         services.AddScoped<IUnitOfWorkApplicationBehavior>(provider => provider.GetRequiredService<ApplicationContext>());
 
         // Add repositories
@@ -144,6 +140,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IGuildRepository, GuildRepository>();
         services.AddScoped<IRaidRepository, RaidRepositoryProxy>();
         services.AddScoped<IClassRepository, ClassRepositoryProxy>();
+        services.AddScoped<IUserAccessRoleRepository, UserAccessRoleRepository>();
         services.AddScoped<IUserCharacterRelationRepository, UserCharacterRelationRepository>();
         services.AddScoped<IUserGuildRelationRepository, UserGuildRelationRepository>();
         services.AddScoped<IGuildCharacterRelationRepository, GuildCharacterRelationRepository>();

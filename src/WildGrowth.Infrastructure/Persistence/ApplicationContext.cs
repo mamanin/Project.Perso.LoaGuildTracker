@@ -2,12 +2,10 @@ using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using WildGrowth.Application.Contexts;
-using WildGrowth.Domain.Entities.Abstractions;
-using WildGrowth.Domain.Entities.AppData;
-using WildGrowth.Domain.Entities.Configurations;
-using WildGrowth.Domain.Events.Abstractions;
-using WildGrowth.Infrastructure.Application;
+using WildGrowth.Application.Persistence;
+using WildGrowth.Domain.Domain.Entities.Abstractions;
+using WildGrowth.Domain.Domain.Entities.AppData;
+using WildGrowth.Domain.Domain.Entities.Configurations;
 using WildGrowth.Infrastructure.Extensions;
 using WildGrowth.Infrastructure.Infrastructure;
 using WildGrowth.Infrastructure.Options;
@@ -17,7 +15,7 @@ namespace WildGrowth.Infrastructure.Persistence;
 /// <summary>
 ///     Application context for the current application.
 /// </summary>
-public class ApplicationContext : DbContext, IUnitOfWorkApplicationBehavior, IApplicationContext, ISystemContext
+public class ApplicationContext : DbContext, IUnitOfWorkApplicationBehavior, IApplicationContext
 {
     private readonly ILogger<ApplicationContext> _logger;
     private readonly IPublisher _publisher;
@@ -57,8 +55,12 @@ public class ApplicationContext : DbContext, IUnitOfWorkApplicationBehavior, IAp
         _cosmosOptions = cosmosOptions.Value;
     }
 
-    /// <inheritdoc />
-    public Task<int> SaveChangesDirectAsync(CancellationToken cancellationToken = default)
+    /// <summary>
+    ///     Save changes directly to the database.
+    /// </summary>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    private Task<int> SaveChangesDirectAsync(CancellationToken cancellationToken = default)
         => base.SaveChangesAsync(true, cancellationToken);
 
     /// <inheritdoc />

@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Net.Mime;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Http.HttpResults;
-using WildGrowth.Application.Exceptions;
+using WildGrowth.Application.Application.Models.Exceptions;
 
 namespace WildGrowth.Api.Extensions;
 

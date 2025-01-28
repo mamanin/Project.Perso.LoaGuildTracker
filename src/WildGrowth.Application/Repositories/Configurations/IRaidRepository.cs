@@ -1,5 +1,5 @@
-﻿using WildGrowth.Application.Models.Responses;
-using WildGrowth.Domain.Entities.Configurations;
+﻿using WildGrowth.Application.Application.Models.Responses;
+using WildGrowth.Domain.Domain.Entities.Configurations;
 
 namespace WildGrowth.Application.Repositories.Configurations;
 

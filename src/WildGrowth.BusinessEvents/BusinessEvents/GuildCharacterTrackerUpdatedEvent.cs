@@ -1,7 +1,7 @@
 ﻿using WildGrowth.BusinessEvents.BusinessEvents.Abstractions;
 using WildGrowth.BusinessEvents.Constants;
-using WildGrowth.Domain.Entities.AppData;
-using WildGrowth.Domain.Entities.AppData.Objects;
+using WildGrowth.Domain.Domain.Entities.AppData;
+using WildGrowth.Domain.Domain.Entities.AppData.Objects;
 
 namespace WildGrowth.BusinessEvents.BusinessEvents;
 
