@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Azure;
 using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.Options;
+using WildGrowth.AccessManagement.Services;
 using WildGrowth.Extensions;
 using WildGrowth.Infrastructure;
 using WildGrowth.Options;
@@ -142,6 +143,7 @@ public static class ServiceCollectionExtensions
         
         // Add services
         services.AddScoped<IBusinessEventService, WebPubSubService>();
+        services.AddScoped<IAuthenticationService, AuthenticationService>();
 
         // Add Health checks
         services.AddApplicationHealthChecks();

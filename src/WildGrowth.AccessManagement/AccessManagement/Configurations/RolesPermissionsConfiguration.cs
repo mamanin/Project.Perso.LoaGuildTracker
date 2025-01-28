@@ -1,6 +1,6 @@
 ﻿using System.Collections.Frozen;
-using WildGrowth.AccessManagement.Constants;
 using WildGrowth.AccessManagement.Types;
+using WildGrowth.Constants;
 
 namespace WildGrowth.AccessManagement.Configurations;
 

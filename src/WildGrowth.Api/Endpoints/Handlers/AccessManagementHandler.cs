@@ -1,5 +1,8 @@
 ﻿using WildGrowth.AccessManagement.Configurations;
+using WildGrowth.AccessManagement.Services;
 using WildGrowth.AccessManagement.Types;
+using WildGrowth.Extensions;
+using WildGrowth.Utils;
 
 namespace WildGrowth.Endpoints.Handlers;
 
@@ -8,16 +11,22 @@ namespace WildGrowth.Endpoints.Handlers;
 /// </summary>
 public class AccessManagementHandler : IEndpointFilter
 {
+    private readonly IAuthenticationService _authenticationService;
     private readonly string[] _permission;
     private readonly ActionType? _actionType;
-    
+
     /// <summary>
     ///     Obtain an instance of <see cref="AccessManagementHandler"/>.
     /// </summary>
+    /// <param name="authenticationService"></param>
     /// <param name="actionType"></param>
     /// <param name="permission"></param>
-    public AccessManagementHandler(ActionType? actionType = null, params string[] permission)
+    public AccessManagementHandler(
+        IAuthenticationService authenticationService,
+        ActionType? actionType, 
+        params string[] permission)
     {
+        _authenticationService = authenticationService;
         _actionType = actionType;
         _permission = permission;
     }
@@ -27,19 +36,20 @@ public class AccessManagementHandler : IEndpointFilter
     {
         var actionType = _actionType;
         
-        var path = context.HttpContext.Request.Path.Value;
-        var method = context.HttpContext.Request.Method;
+        actionType ??= ActionTypeConfiguration.GetKeyByMethod(context.HttpContext.Request.Method);
 
-        if (actionType is not null)
-        {
-            actionType = ActionTypeConfiguration.GetKeyByMethod(method);
-        }
+        if (actionType is null)
+            return ProblemDetailsResultsExtension.ServerError("Unable to determine the action type.");
         
+        var hasAccess = await _authenticationService.HasAccessAsync(
+            context.HttpContext.User.GetUserId(),
+            context.HttpContext.Request.Path.Value,
+            _permission, 
+            actionType.Value, 
+            context.HttpContext.RequestAborted);
         
-        
-
-        var t = _actionType;
-        var p = _permission;
+        if (!hasAccess)
+            return ProblemDetailsResultsExtension.Forbidden();
         
         return await next(context);
     }
@@ -52,16 +62,13 @@ public class AccessManagementHandler : IEndpointFilter
 public static class AccessManagementHandlerRouteHandlerBuilderExtensions
 {
     /// <summary>
-    ///     Check if the user has the required permissions.
+    ///     Check if the user has the required permissions on the request.
     /// </summary>
     /// <param name="builder"></param>
     /// <param name="permission"></param>
     /// <returns></returns>
     public static RouteHandlerBuilder ValidatePermissions(this RouteHandlerBuilder builder, params string[] permission)
-    {
-        builder.AddEndpointFilter(new AccessManagementHandler(null, permission));
-        return builder;
-    }
+        => ValidatePermissions(builder, null, permission);
     
     /// <summary>
     ///     Check if the user has the required permissions for the given action type.
@@ -70,9 +77,15 @@ public static class AccessManagementHandlerRouteHandlerBuilderExtensions
     /// <param name="actionType"></param>
     /// <param name="permission"></param>
     /// <returns></returns>
-    public static RouteHandlerBuilder ValidatePermissions(this RouteHandlerBuilder builder, ActionType actionType, params string[] permission)
+    public static RouteHandlerBuilder ValidatePermissions(this RouteHandlerBuilder builder, ActionType? actionType, params string[] permission)
     {
-        builder.AddEndpointFilter(new AccessManagementHandler(actionType, permission));
+        builder.AddEndpointFilter(async (context, next) =>
+        {
+            var authenticationService = context.HttpContext.RequestServices.GetRequiredService<IAuthenticationService>();
+
+            return await new AccessManagementHandler(authenticationService, actionType, permission).InvokeAsync(context, next);
+        });
+        
         return builder;
     }
 }

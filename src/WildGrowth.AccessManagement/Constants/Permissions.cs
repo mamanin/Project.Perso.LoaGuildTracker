@@ -1,4 +1,4 @@
-﻿namespace WildGrowth.AccessManagement.Constants;
+﻿namespace WildGrowth.Constants;
 
 /// <summary>
 ///     Constants for permissions.
