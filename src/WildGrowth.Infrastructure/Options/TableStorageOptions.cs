@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using WildGrowth.Domain.Domain.Entities.Tables;
+using WildGrowth.Domain.Entities.Tables;
 
-namespace WildGrowth.Infrastructure.Options;
+namespace WildGrowth.Options;
 
 /// <summary>
 ///     Options for the table storage.

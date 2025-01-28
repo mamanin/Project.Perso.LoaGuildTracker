@@ -1,7 +1,7 @@
-﻿using WildGrowth.Domain.Domain.Entities.Abstractions;
-using WildGrowth.Domain.Domain.Entities.Abstractions.Types;
+﻿using WildGrowth.Domain.Entities.Abstractions;
+using WildGrowth.Domain.Entities.Abstractions.Types;
 
-namespace WildGrowth.Domain.Domain.Entities.AppData;
+namespace WildGrowth.Domain.Entities.AppData;
 
 /// <summary>
 ///     Represents the user entity.

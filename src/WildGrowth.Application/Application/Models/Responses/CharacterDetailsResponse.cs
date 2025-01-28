@@ -1,7 +1,7 @@
-﻿using WildGrowth.Domain.Domain.Entities.AppData;
-using WildGrowth.Domain.Domain.Entities.AppData.Objects;
+﻿using WildGrowth.Domain.Entities.AppData;
+using WildGrowth.Domain.Entities.AppData.Objects;
 
-namespace WildGrowth.Application.Application.Models.Responses;
+namespace WildGrowth.Application.Models.Responses;
 
 /// <summary>
 ///     Response for the <see cref="Character"/> entity with tracker.

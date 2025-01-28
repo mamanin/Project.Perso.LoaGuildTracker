@@ -1,4 +1,4 @@
-﻿namespace WildGrowth.Domain.Domain.Entities.AppData.Objects;
+﻿namespace WildGrowth.Domain.Entities.AppData.Objects;
 
 /// <summary>
 ///     Represents the character preferences entity.

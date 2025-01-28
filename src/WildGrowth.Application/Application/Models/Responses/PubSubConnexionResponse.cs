@@ -1,4 +1,4 @@
-﻿namespace WildGrowth.Application.Application.Models.Responses;
+﻿namespace WildGrowth.Application.Models.Responses;
 
 /// <summary>
 ///     Response for the pubsub connexion information.

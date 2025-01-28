@@ -1,6 +1,6 @@
 ﻿using System.Reflection;
 
-namespace WildGrowth.Application.Application.Mappers;
+namespace WildGrowth.Application.Mappers;
 
 /// <summary>
 ///     Attribute allowing to identify mappers that can be used by assembly.

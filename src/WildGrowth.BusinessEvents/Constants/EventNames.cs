@@ -1,4 +1,4 @@
-﻿namespace WildGrowth.BusinessEvents.Constants;
+﻿namespace WildGrowth.Constants;
 
 /// <summary>
 ///     Constants for event names.

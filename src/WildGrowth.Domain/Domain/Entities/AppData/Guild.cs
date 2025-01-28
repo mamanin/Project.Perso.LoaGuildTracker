@@ -1,8 +1,8 @@
-﻿using WildGrowth.Domain.Domain.Entities.Abstractions;
-using WildGrowth.Domain.Domain.Entities.Abstractions.Types;
-using WildGrowth.Domain.Domain.Events;
+﻿using WildGrowth.Domain.Entities.Abstractions;
+using WildGrowth.Domain.Entities.Abstractions.Types;
+using WildGrowth.Domain.Events;
 
-namespace WildGrowth.Domain.Domain.Entities.AppData;
+namespace WildGrowth.Domain.Entities.AppData;
 
 /// <summary>
 ///     Represents the guild entity.

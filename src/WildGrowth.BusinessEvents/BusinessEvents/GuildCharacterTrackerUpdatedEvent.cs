@@ -1,9 +1,9 @@
-﻿using WildGrowth.BusinessEvents.BusinessEvents.Abstractions;
-using WildGrowth.BusinessEvents.Constants;
-using WildGrowth.Domain.Domain.Entities.AppData;
-using WildGrowth.Domain.Domain.Entities.AppData.Objects;
+﻿using WildGrowth.BusinessEvents.Abstractions;
+using WildGrowth.Constants;
+using WildGrowth.Domain.Entities.AppData;
+using WildGrowth.Domain.Entities.AppData.Objects;
 
-namespace WildGrowth.BusinessEvents.BusinessEvents;
+namespace WildGrowth.BusinessEvents;
 
 /// <summary>
 ///     Event that is published when a <see cref="Character.Tracker"/> is updated.

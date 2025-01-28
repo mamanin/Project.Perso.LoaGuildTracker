@@ -1,7 +1,7 @@
-﻿using WildGrowth.Application.Application.Models.Responses;
-using WildGrowth.Domain.Domain.Entities.Configurations;
+﻿using WildGrowth.Application.Models.Responses;
+using WildGrowth.Domain.Entities.Configurations;
 
-namespace WildGrowth.Application.Repositories.Configurations;
+namespace WildGrowth.Repositories.Configurations;
 
 /// <summary>
 ///     Repository for the <see cref="Class"/> entity.

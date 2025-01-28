@@ -1,8 +1,8 @@
 ﻿using Azure;
 using Azure.Data.Tables;
-using WildGrowth.Domain.Domain.Entities.Abstractions;
+using WildGrowth.Domain.Entities.Abstractions;
 
-namespace WildGrowth.Domain.Domain.Entities.Tables;
+namespace WildGrowth.Domain.Entities.Tables;
 
 /// <summary>
 ///     Represents the shared code to register to a guild.

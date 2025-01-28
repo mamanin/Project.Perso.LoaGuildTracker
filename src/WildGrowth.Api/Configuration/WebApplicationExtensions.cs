@@ -1,7 +1,7 @@
-﻿using WildGrowth.Api.Middlewares;
-using WildGrowth.Infrastructure.Options;
+﻿using WildGrowth.Middlewares;
+using WildGrowth.Options;
 
-namespace WildGrowth.Api.Configuration;
+namespace WildGrowth.Configuration;
 
 /// <summary>
 ///     Web application extensions for application purpose.

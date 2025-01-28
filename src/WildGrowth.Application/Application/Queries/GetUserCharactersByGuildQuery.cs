@@ -1,9 +1,9 @@
 ﻿using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
-using WildGrowth.Application.Application.Models.Requests.Abstractions;
-using WildGrowth.Application.Repositories.Tables;
+using WildGrowth.Application.Models.Requests.Abstractions;
+using WildGrowth.Repositories.Tables;
 
-namespace WildGrowth.Application.Application.Queries;
+namespace WildGrowth.Application.Queries;
 
 /// <summary>
 ///     Query to get user characters in guild.

@@ -1,9 +1,9 @@
 ﻿using Riok.Mapperly.Abstractions;
-using WildGrowth.Application.Application.Models.Responses;
-using WildGrowth.Domain.Domain.Entities.AppData;
-using WildGrowth.Domain.Domain.Entities.Tables;
+using WildGrowth.Application.Models.Responses;
+using WildGrowth.Domain.Entities.AppData;
+using WildGrowth.Domain.Entities.Tables;
 
-namespace WildGrowth.Application.Application.Mappers.AppData;
+namespace WildGrowth.Application.Mappers.AppData;
 
 /// <summary>
 ///     Mapper for the <see cref="Guild"/> entity.

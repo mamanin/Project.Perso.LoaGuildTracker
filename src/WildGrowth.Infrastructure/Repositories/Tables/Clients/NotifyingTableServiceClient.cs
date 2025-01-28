@@ -1,7 +1,7 @@
 ﻿using Azure.Data.Tables;
-using WildGrowth.Application.Persistence;
+using WildGrowth.Persistence;
 
-namespace WildGrowth.Infrastructure.Repositories.Tables.Clients;
+namespace WildGrowth.Repositories.Tables.Clients;
 
 /// <summary>
 ///     Override of <see cref="TableServiceClient"/> that provides a method to get a <see cref="NotifyingTableClient"/>.

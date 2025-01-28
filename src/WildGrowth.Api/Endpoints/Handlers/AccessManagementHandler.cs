@@ -1,7 +1,7 @@
 ﻿using WildGrowth.AccessManagement.Configurations;
 using WildGrowth.AccessManagement.Types;
 
-namespace WildGrowth.Api.Endpoints.Handlers;
+namespace WildGrowth.Endpoints.Handlers;
 
 /// <summary>
 ///     Validation filter checking if the user has the required permissions.

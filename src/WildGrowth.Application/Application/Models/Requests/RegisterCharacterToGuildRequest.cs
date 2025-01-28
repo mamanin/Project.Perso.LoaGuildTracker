@@ -1,7 +1,7 @@
 ﻿using FluentValidation;
-using WildGrowth.Application.Application.Models.Requests.Abstractions;
+using WildGrowth.Application.Models.Requests.Abstractions;
 
-namespace WildGrowth.Application.Application.Models.Requests;
+namespace WildGrowth.Application.Models.Requests;
 
 /// <summary>
 ///     Represents the request to register a character to a guild.

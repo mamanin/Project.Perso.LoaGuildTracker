@@ -1,11 +1,11 @@
-﻿using WildGrowth.Api.Endpoints.Abstractions;
-using WildGrowth.Api.Endpoints.Handlers;
-using WildGrowth.Application.Application;
-using WildGrowth.Application.Application.Models.Responses;
-using WildGrowth.Application.Application.Queries;
-using WildGrowth.Application.Constants;
+﻿using WildGrowth.Application;
+using WildGrowth.Application.Models.Responses;
+using WildGrowth.Application.Queries;
+using WildGrowth.Constants;
+using WildGrowth.Endpoints.Abstractions;
+using WildGrowth.Endpoints.Handlers;
 
-namespace WildGrowth.Api.Endpoints;
+namespace WildGrowth.Endpoints;
 
 /// <summary>
 ///     Endpoint for configuration related operations.

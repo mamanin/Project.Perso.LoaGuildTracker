@@ -1,6 +1,6 @@
-﻿using WildGrowth.Domain.Domain.Entities.AppData;
+﻿using WildGrowth.Domain.Entities.AppData;
 
-namespace WildGrowth.Application.Application.Models.Responses;
+namespace WildGrowth.Application.Models.Responses;
 
 /// <summary>
 ///     Response containing the shared code of a <see cref="Guild"/>

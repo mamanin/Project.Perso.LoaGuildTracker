@@ -1,4 +1,4 @@
-﻿namespace WildGrowth.Domain.Domain.Entities.Abstractions;
+﻿namespace WildGrowth.Domain.Entities.Abstractions;
 
 /// <summary>
 ///     Represents a key value entity.

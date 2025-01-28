@@ -1,6 +1,6 @@
-﻿using WildGrowth.Domain.Domain.Events.Abstractions;
+﻿using WildGrowth.Domain.Events.Abstractions;
 
-namespace WildGrowth.Application.Persistence;
+namespace WildGrowth.Persistence;
 
 /// <summary>
 ///     Interface to define table specific behaviors.

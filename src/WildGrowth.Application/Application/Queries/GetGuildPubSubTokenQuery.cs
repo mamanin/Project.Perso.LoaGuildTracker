@@ -1,10 +1,10 @@
 ﻿using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
-using WildGrowth.Application.Application.Models.Requests.Abstractions;
-using WildGrowth.Application.Application.Models.Responses;
-using WildGrowth.Application.Services;
+using WildGrowth.Application.Models.Requests.Abstractions;
+using WildGrowth.Application.Models.Responses;
+using WildGrowth.Services;
 
-namespace WildGrowth.Application.Application.Queries;
+namespace WildGrowth.Application.Queries;
 
 /// <summary>
 ///     Query to get a quild

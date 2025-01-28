@@ -2,7 +2,7 @@
 using MediatR;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 
-namespace WildGrowth.Application.Application.Models.Requests.Abstractions;
+namespace WildGrowth.Application.Models.Requests.Abstractions;
 
 /// <summary>
 ///     Enable the <see cref="IQuery{TResponse}"/> or the <see cref="IRequest{TResponse}"/> to be able to inject the user id.

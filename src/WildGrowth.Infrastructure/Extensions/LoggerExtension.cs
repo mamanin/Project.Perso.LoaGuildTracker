@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 
-namespace WildGrowth.Infrastructure.Extensions;
+namespace WildGrowth.Extensions;
 
 /// <summary>
 ///     Use of the logger message to create reusable log message templates.

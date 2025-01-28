@@ -1,7 +1,7 @@
 ﻿using FluentValidation;
-using WildGrowth.Api.Extensions;
+using WildGrowth.Extensions;
 
-namespace WildGrowth.Api.Endpoints.Handlers;
+namespace WildGrowth.Endpoints.Handlers;
 
 /// <summary>
 ///     Validation filter using FluentValidation <see cref="IValidator{T}" />.

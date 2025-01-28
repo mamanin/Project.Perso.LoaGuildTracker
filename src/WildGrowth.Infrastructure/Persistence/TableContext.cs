@@ -1,11 +1,10 @@
 ﻿using MediatR;
 using Microsoft.Extensions.Logging;
-using WildGrowth.Application.Persistence;
-using WildGrowth.Domain.Domain.Entities.Abstractions;
-using WildGrowth.Domain.Domain.Events.Abstractions;
-using WildGrowth.Infrastructure.Infrastructure;
+using WildGrowth.Domain.Entities.Abstractions;
+using WildGrowth.Domain.Events.Abstractions;
+using WildGrowth.Infrastructure;
 
-namespace WildGrowth.Infrastructure.Persistence;
+namespace WildGrowth.Persistence;
 
 /// <summary>
 ///     Implementation of <see cref="ITableContext"/> and <see cref="IUnitOfWorkTableBehavior"/> that provides a way to register and publish <see cref="DomainEvent"/>.

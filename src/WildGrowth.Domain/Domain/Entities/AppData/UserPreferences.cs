@@ -1,8 +1,8 @@
-﻿using WildGrowth.Domain.Domain.Entities.Abstractions;
-using WildGrowth.Domain.Domain.Entities.Abstractions.Types;
-using WildGrowth.Domain.Domain.Entities.AppData.Objects;
+﻿using WildGrowth.Domain.Entities.Abstractions;
+using WildGrowth.Domain.Entities.Abstractions.Types;
+using WildGrowth.Domain.Entities.AppData.Objects;
 
-namespace WildGrowth.Domain.Domain.Entities.AppData;
+namespace WildGrowth.Domain.Entities.AppData;
 
 /// <summary>
 ///     Represents the user preferences entity.

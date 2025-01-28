@@ -1,6 +1,6 @@
 ﻿using FluentValidation;
 
-namespace WildGrowth.Application.Application.Models.Requests.Abstractions;
+namespace WildGrowth.Application.Models.Requests.Abstractions;
 
 /// <summary>
 ///     Represents a request that requires a character identifier.

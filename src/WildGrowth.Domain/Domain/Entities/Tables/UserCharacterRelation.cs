@@ -1,8 +1,8 @@
 ﻿using Azure;
 using Azure.Data.Tables;
-using WildGrowth.Domain.Domain.Entities.Abstractions;
+using WildGrowth.Domain.Entities.Abstractions;
 
-namespace WildGrowth.Domain.Domain.Entities.Tables;
+namespace WildGrowth.Domain.Entities.Tables;
 
 /// <summary>
 ///     Represents a registration of a user to a character.

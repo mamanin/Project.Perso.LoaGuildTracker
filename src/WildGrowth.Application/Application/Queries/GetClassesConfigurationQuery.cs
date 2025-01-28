@@ -1,8 +1,8 @@
 ﻿using FluentValidation;
-using WildGrowth.Application.Application.Models.Responses;
-using WildGrowth.Application.Repositories.Configurations;
+using WildGrowth.Application.Models.Responses;
+using WildGrowth.Repositories.Configurations;
 
-namespace WildGrowth.Application.Application.Queries;
+namespace WildGrowth.Application.Queries;
 
 /// <summary>
 ///     Query to get the configuration of classes.

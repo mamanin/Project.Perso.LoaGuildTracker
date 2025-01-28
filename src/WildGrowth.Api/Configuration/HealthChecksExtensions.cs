@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
-using WildGrowth.Infrastructure.Persistence;
+using WildGrowth.Persistence;
 
-namespace WildGrowth.Api.Configuration;
+namespace WildGrowth.Configuration;
 
 /// <summary>
 ///     Various health checks extensions.

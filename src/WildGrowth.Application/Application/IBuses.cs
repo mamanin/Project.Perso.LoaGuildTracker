@@ -1,6 +1,6 @@
 ﻿using MediatR;
 
-namespace WildGrowth.Application.Application;
+namespace WildGrowth.Application;
 
 /// <summary>
 ///     Interface for handling commands in a decoupled way.

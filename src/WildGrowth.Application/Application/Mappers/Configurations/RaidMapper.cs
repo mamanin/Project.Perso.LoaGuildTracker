@@ -1,10 +1,10 @@
 ﻿using Riok.Mapperly.Abstractions;
-using WildGrowth.Application.Application.Models.Responses;
-using WildGrowth.Domain.Domain.Entities.Abstractions;
-using WildGrowth.Domain.Domain.Entities.Configurations;
-using WildGrowth.Domain.Domain.Entities.Configurations.Objects;
+using WildGrowth.Application.Models.Responses;
+using WildGrowth.Domain.Entities.Abstractions;
+using WildGrowth.Domain.Entities.Configurations;
+using WildGrowth.Domain.Entities.Configurations.Objects;
 
-namespace WildGrowth.Application.Application.Mappers.Configurations;
+namespace WildGrowth.Application.Mappers.Configurations;
 
 /// <summary>
 ///     Mapper for the <see cref="Raid"/> entity.

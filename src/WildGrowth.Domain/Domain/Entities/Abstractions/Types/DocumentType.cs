@@ -1,4 +1,4 @@
-﻿namespace WildGrowth.Domain.Domain.Entities.Abstractions.Types;
+﻿namespace WildGrowth.Domain.Entities.Abstractions.Types;
 
 /// <summary>
 ///     Enum for document types.

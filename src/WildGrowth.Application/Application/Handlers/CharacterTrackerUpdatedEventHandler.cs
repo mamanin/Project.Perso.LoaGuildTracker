@@ -1,11 +1,11 @@
 ﻿using MediatR;
-using WildGrowth.Application.Repositories.Tables;
-using WildGrowth.Application.Services;
-using WildGrowth.BusinessEvents.BusinessEvents;
-using WildGrowth.Domain.Domain.Entities.AppData;
-using WildGrowth.Domain.Domain.Events;
+using WildGrowth.BusinessEvents;
+using WildGrowth.Domain.Entities.AppData;
+using WildGrowth.Domain.Events;
+using WildGrowth.Repositories.Tables;
+using WildGrowth.Services;
 
-namespace WildGrowth.Application.Application.Handlers;
+namespace WildGrowth.Application.Handlers;
 
 /// <summary>
 ///     Handles the event of a <see cref="Character.Tracker"/> being updated.

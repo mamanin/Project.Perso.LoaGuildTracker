@@ -1,8 +1,8 @@
 ﻿using Riok.Mapperly.Abstractions;
-using WildGrowth.Application.Application.Models.Responses;
-using WildGrowth.Domain.Domain.Entities.AppData;
+using WildGrowth.Application.Models.Responses;
+using WildGrowth.Domain.Entities.AppData;
 
-namespace WildGrowth.Application.Application.Mappers.AppData;
+namespace WildGrowth.Application.Mappers.AppData;
 
 [Projectable, Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
 public partial class UserMapper

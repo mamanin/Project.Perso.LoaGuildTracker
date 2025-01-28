@@ -5,23 +5,17 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Azure;
 using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.Options;
-using WildGrowth.Application;
-using WildGrowth.Application.Persistence;
-using WildGrowth.Application.Repositories.AppData;
-using WildGrowth.Application.Repositories.Configurations;
-using WildGrowth.Application.Repositories.Tables;
-using WildGrowth.Application.Services;
-using WildGrowth.Infrastructure.Configuration;
-using WildGrowth.Infrastructure.Extensions;
-using WildGrowth.Infrastructure.Infrastructure;
-using WildGrowth.Infrastructure.Options;
-using WildGrowth.Infrastructure.Persistence;
-using WildGrowth.Infrastructure.Repositories.AppData;
-using WildGrowth.Infrastructure.Repositories.Configurations.Proxies;
-using WildGrowth.Infrastructure.Repositories.Tables;
-using WildGrowth.Infrastructure.Services;
+using WildGrowth.Extensions;
+using WildGrowth.Infrastructure;
+using WildGrowth.Options;
+using WildGrowth.Persistence;
+using WildGrowth.Repositories.AppData;
+using WildGrowth.Repositories.Configurations;
+using WildGrowth.Repositories.Configurations.Proxies;
+using WildGrowth.Repositories.Tables;
+using WildGrowth.Services;
 
-namespace WildGrowth.Api.Configuration;
+namespace WildGrowth.Configuration;
 
 /// <summary>
 ///     Service collection extensions for application purpose.

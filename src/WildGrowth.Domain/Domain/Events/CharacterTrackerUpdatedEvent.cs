@@ -1,8 +1,8 @@
-﻿using WildGrowth.Domain.Domain.Entities.AppData;
-using WildGrowth.Domain.Domain.Entities.AppData.Objects;
-using WildGrowth.Domain.Domain.Events.Abstractions;
+﻿using WildGrowth.Domain.Entities.AppData;
+using WildGrowth.Domain.Entities.AppData.Objects;
+using WildGrowth.Domain.Events.Abstractions;
 
-namespace WildGrowth.Domain.Domain.Events;
+namespace WildGrowth.Domain.Events;
 
 /// <summary>
 ///     Represents the event of a <see cref="Character"/> tracker being updated.

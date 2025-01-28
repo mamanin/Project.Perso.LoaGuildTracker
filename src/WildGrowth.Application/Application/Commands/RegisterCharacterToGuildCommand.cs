@@ -1,13 +1,13 @@
 ﻿using FluentValidation;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using WildGrowth.Application.Application.Models.Exceptions;
-using WildGrowth.Application.Application.Models.Requests;
-using WildGrowth.Application.Application.Models.Requests.Abstractions;
-using WildGrowth.Application.Repositories.Tables;
-using WildGrowth.Domain.Domain.Entities.Tables;
+using WildGrowth.Application.Models.Exceptions;
+using WildGrowth.Application.Models.Requests;
+using WildGrowth.Application.Models.Requests.Abstractions;
+using WildGrowth.Domain.Entities.Tables;
+using WildGrowth.Repositories.Tables;
 
-namespace WildGrowth.Application.Application.Commands;
+namespace WildGrowth.Application.Commands;
 
 /// <summary>
 ///     Command to register a character to a guild.

@@ -3,7 +3,7 @@
 /// <summary>
 ///     Constants for roles.
 /// </summary>
-public static class RolesConstants
+public static class Roles
 {
     /// <summary>
     ///     Role for configuration reader.

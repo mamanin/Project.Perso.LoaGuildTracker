@@ -1,8 +1,8 @@
 ﻿using Azure.Core.Extensions;
 using Azure.Data.Tables;
-using WildGrowth.Infrastructure.Repositories.Tables.Clients;
+using WildGrowth.Repositories.Tables.Clients;
 
-namespace WildGrowth.Infrastructure.Extensions;
+namespace WildGrowth.Extensions;
 
 /// <summary>
 ///     Extension methods to add <see cref="NotifyingTableServiceClient"/> to the <see cref="IAzureClientBuilder{TClient, TOptions}"/>.

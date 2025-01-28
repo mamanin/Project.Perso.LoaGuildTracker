@@ -1,6 +1,6 @@
 ﻿using System.Security.Claims;
 
-namespace WildGrowth.Api.Utils;
+namespace WildGrowth.Utils;
 
 /// <summary>
 ///     Token utilities.

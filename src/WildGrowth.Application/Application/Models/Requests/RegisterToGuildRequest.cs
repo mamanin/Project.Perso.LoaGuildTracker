@@ -1,6 +1,6 @@
 ﻿using FluentValidation;
 
-namespace WildGrowth.Application.Application.Models.Requests;
+namespace WildGrowth.Application.Models.Requests;
 
 /// <summary>
 ///     Represents the request to register a user to a guild.

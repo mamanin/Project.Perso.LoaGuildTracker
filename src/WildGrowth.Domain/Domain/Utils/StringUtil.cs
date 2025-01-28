@@ -1,4 +1,4 @@
-﻿namespace WildGrowth.Domain.Domain.Utils;
+﻿namespace WildGrowth.Domain.Utils;
 
 /// <summary>
 ///     Utility class for string operations.

@@ -1,11 +1,10 @@
 ﻿using System.Reflection;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
-using WildGrowth.Application.Application;
-using WildGrowth.Infrastructure.Application;
-using WildGrowth.Infrastructure.Infrastructure;
+using WildGrowth.Application;
+using WildGrowth.Infrastructure;
 
-namespace WildGrowth.Infrastructure.Configuration;
+namespace WildGrowth.Configuration;
 
 /// <summary>
 ///     Service collection extensions.

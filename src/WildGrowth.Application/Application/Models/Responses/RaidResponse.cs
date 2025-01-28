@@ -1,7 +1,7 @@
-﻿using WildGrowth.Domain.Domain.Entities.Configurations;
-using WildGrowth.Domain.Domain.Entities.Configurations.Objects;
+﻿using WildGrowth.Domain.Entities.Configurations;
+using WildGrowth.Domain.Entities.Configurations.Objects;
 
-namespace WildGrowth.Application.Application.Models.Responses;
+namespace WildGrowth.Application.Models.Responses;
 
 /// <summary>
 ///     Response for the <see cref="Raid"/> entity.

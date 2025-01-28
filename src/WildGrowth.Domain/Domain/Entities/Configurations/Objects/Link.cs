@@ -1,4 +1,4 @@
-﻿namespace WildGrowth.Domain.Domain.Entities.Configurations.Objects;
+﻿namespace WildGrowth.Domain.Entities.Configurations.Objects;
 
 /// <summary>
 ///     Represents a link entity in the cosmos db.

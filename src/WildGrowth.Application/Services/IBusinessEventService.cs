@@ -1,6 +1,6 @@
-﻿using WildGrowth.BusinessEvents.BusinessEvents.Abstractions;
+﻿using WildGrowth.BusinessEvents.Abstractions;
 
-namespace WildGrowth.Application.Services;
+namespace WildGrowth.Services;
 
 /// <summary>
 ///     Service for publishing <see cref="BusinessEvents"/>.

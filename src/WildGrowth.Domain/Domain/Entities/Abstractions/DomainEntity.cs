@@ -1,9 +1,9 @@
 using System.Collections;
 using System.Runtime.Serialization;
 using Azure.Data.Tables;
-using WildGrowth.Domain.Domain.Events.Abstractions;
+using WildGrowth.Domain.Events.Abstractions;
 
-namespace WildGrowth.Domain.Domain.Entities.Abstractions;
+namespace WildGrowth.Domain.Entities.Abstractions;
 
 /// <summary>
 ///     Base class for entities using <see cref="DomainEvent"/>.

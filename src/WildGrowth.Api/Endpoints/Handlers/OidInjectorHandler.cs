@@ -1,8 +1,8 @@
-﻿using WildGrowth.Api.Extensions;
-using WildGrowth.Api.Utils;
-using WildGrowth.Application.Application.Models.Requests.Abstractions;
+﻿using WildGrowth.Application.Models.Requests.Abstractions;
+using WildGrowth.Extensions;
+using WildGrowth.Utils;
 
-namespace WildGrowth.Api.Endpoints.Handlers;
+namespace WildGrowth.Endpoints.Handlers;
 
 /// <summary>
 ///     Handler to inject the oid in the request.

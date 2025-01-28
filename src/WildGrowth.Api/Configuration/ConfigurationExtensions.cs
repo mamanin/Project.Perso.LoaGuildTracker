@@ -1,6 +1,6 @@
 ﻿using System.Globalization;
 
-namespace WildGrowth.Api.Configuration;
+namespace WildGrowth.Configuration;
 
 /// <summary>
 ///     Extensions to handle application properties.

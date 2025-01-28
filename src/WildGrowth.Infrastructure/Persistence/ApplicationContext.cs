@@ -2,15 +2,14 @@ using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using WildGrowth.Application.Persistence;
-using WildGrowth.Domain.Domain.Entities.Abstractions;
-using WildGrowth.Domain.Domain.Entities.AppData;
-using WildGrowth.Domain.Domain.Entities.Configurations;
-using WildGrowth.Infrastructure.Extensions;
-using WildGrowth.Infrastructure.Infrastructure;
-using WildGrowth.Infrastructure.Options;
+using WildGrowth.Domain.Entities.Abstractions;
+using WildGrowth.Domain.Entities.AppData;
+using WildGrowth.Domain.Entities.Configurations;
+using WildGrowth.Extensions;
+using WildGrowth.Infrastructure;
+using WildGrowth.Options;
 
-namespace WildGrowth.Infrastructure.Persistence;
+namespace WildGrowth.Persistence;
 
 /// <summary>
 ///     Application context for the current application.

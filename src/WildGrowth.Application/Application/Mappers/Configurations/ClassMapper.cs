@@ -1,8 +1,8 @@
 ﻿using Riok.Mapperly.Abstractions;
-using WildGrowth.Application.Application.Models.Responses;
-using WildGrowth.Domain.Domain.Entities.Configurations;
+using WildGrowth.Application.Models.Responses;
+using WildGrowth.Domain.Entities.Configurations;
 
-namespace WildGrowth.Application.Application.Mappers.Configurations;
+namespace WildGrowth.Application.Mappers.Configurations;
 
 /// <summary>
 ///     Mapper for the <see cref="Class"/> entity.

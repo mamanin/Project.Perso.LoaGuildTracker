@@ -1,6 +1,6 @@
-﻿using WildGrowth.Domain.Domain.Entities.Tables;
+﻿using WildGrowth.Domain.Entities.Tables;
 
-namespace WildGrowth.Application.Repositories.Tables;
+namespace WildGrowth.Repositories.Tables;
 
 /// <summary>
 ///     Represents a repository for a <see cref="GuildCharacterRelation"/>.

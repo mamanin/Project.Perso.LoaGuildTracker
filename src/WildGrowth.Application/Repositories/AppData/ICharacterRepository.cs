@@ -1,7 +1,7 @@
-﻿using WildGrowth.Application.Application.Models.Responses;
-using WildGrowth.Domain.Domain.Entities.AppData;
+﻿using WildGrowth.Application.Models.Responses;
+using WildGrowth.Domain.Entities.AppData;
 
-namespace WildGrowth.Application.Repositories.AppData;
+namespace WildGrowth.Repositories.AppData;
 
 /// <summary>
 ///     Interface for the <see cref="Character"/> entity.

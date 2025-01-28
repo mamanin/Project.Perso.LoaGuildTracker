@@ -6,6 +6,7 @@
         <ImplicitUsings>enable</ImplicitUsings>
         <UserSecretsId>5fbb5e8c-fc25-43f0-853f-bf5016d0f8b1</UserSecretsId>
         <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+        <RootNamespace>WildGrowth</RootNamespace>
     </PropertyGroup>
 
     <ItemGroup>

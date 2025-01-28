@@ -1,13 +1,13 @@
 ﻿using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
-using WildGrowth.Application.Application.Mappers;
-using WildGrowth.Application.Application.Models.Exceptions;
-using WildGrowth.Application.Application.Models.Responses;
-using WildGrowth.Application.Repositories.Tables;
-using WildGrowth.Domain.Domain.Entities.AppData;
-using WildGrowth.Domain.Domain.Entities.Tables;
+using WildGrowth.Application.Mappers;
+using WildGrowth.Application.Models.Exceptions;
+using WildGrowth.Application.Models.Responses;
+using WildGrowth.Domain.Entities.AppData;
+using WildGrowth.Domain.Entities.Tables;
+using WildGrowth.Repositories.Tables;
 
-namespace WildGrowth.Application.Application.Queries;
+namespace WildGrowth.Application.Queries;
 
 /// <summary>
 ///     Query to get the <see cref="GuildSharedCode"/> of a <see cref="Guild"/>.

@@ -1,4 +1,4 @@
-namespace WildGrowth.Application.Application.Models.Exceptions;
+namespace WildGrowth.Application.Models.Exceptions;
 
 /// <summary>
 ///     Not found custom exception.

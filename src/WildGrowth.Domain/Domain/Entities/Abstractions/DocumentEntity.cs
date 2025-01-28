@@ -1,7 +1,7 @@
 ﻿using System.Text.Json.Serialization;
-using WildGrowth.Domain.Domain.Entities.Abstractions.Types;
+using WildGrowth.Domain.Entities.Abstractions.Types;
 
-namespace WildGrowth.Domain.Domain.Entities.Abstractions;
+namespace WildGrowth.Domain.Entities.Abstractions;
 
 /// <summary>
 ///     Represents a document entity in the cosmos db.

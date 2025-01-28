@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using WildGrowth.Domain.Domain.Entities.AppData;
+using WildGrowth.Domain.Entities.AppData;
 
-namespace WildGrowth.Infrastructure.Persistence.EntityConfigurations.AppData;
+namespace WildGrowth.Persistence.EntityConfigurations.AppData;
 
 /// <summary>
 ///     Configuration for the <see cref="User"/> entity.

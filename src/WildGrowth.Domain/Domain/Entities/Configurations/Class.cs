@@ -1,8 +1,8 @@
-﻿using WildGrowth.Domain.Domain.Entities.Abstractions.Types;
-using WildGrowth.Domain.Domain.Entities.Configurations.Abstractions;
-using WildGrowth.Domain.Domain.Entities.Configurations.Objects;
+﻿using WildGrowth.Domain.Entities.Abstractions.Types;
+using WildGrowth.Domain.Entities.Configurations.Abstractions;
+using WildGrowth.Domain.Entities.Configurations.Objects;
 
-namespace WildGrowth.Domain.Domain.Entities.Configurations;
+namespace WildGrowth.Domain.Entities.Configurations;
 
 /// <summary>
 ///     Represents a class entity in the cosmos db.

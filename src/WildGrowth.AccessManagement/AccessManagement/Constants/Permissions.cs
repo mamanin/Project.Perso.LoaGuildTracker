@@ -3,7 +3,7 @@
 /// <summary>
 ///     Constants for permissions.
 /// </summary>
-public static class PermissionsConstants
+public static class Permissions
 {
     // Config permissions
     public const string ConfigRaids = "config:raid";

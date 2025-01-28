@@ -1,10 +1,10 @@
 ﻿using System.Runtime.CompilerServices;
 using Azure;
 using Azure.Data.Tables;
-using WildGrowth.Application.Persistence;
-using WildGrowth.Infrastructure.Repositories.Tables.Clients;
+using WildGrowth.Persistence;
+using WildGrowth.Repositories.Tables.Clients;
 
-namespace WildGrowth.Infrastructure.Repositories.Tables.Abstractions;
+namespace WildGrowth.Repositories.Tables.Abstractions;
 
 /// <summary>
 ///     Represents a repository for a <see cref="ITableEntity"/>.

@@ -1,6 +1,6 @@
 ﻿using System.Collections.Immutable;
 
-namespace WildGrowth.Infrastructure.Scopes;
+namespace WildGrowth.Scopes;
 
 /// <summary>
 ///     Scopes for WildGrowth.

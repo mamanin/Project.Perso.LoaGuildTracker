@@ -1,6 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 
-namespace WildGrowth.BusinessEvents.BusinessEvents.Abstractions;
+namespace WildGrowth.BusinessEvents.Abstractions;
 
 /// <summary>
 ///     Represents an event that can be published and subscribed to.

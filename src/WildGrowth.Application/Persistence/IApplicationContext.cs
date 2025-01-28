@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using WildGrowth.Domain.Domain.Entities.AppData;
-using WildGrowth.Domain.Domain.Entities.Configurations;
+using WildGrowth.Domain.Entities.AppData;
+using WildGrowth.Domain.Entities.Configurations;
 
-namespace WildGrowth.Application.Persistence;
+namespace WildGrowth.Persistence;
 
 /// <summary>
 ///     Application context for the current application.

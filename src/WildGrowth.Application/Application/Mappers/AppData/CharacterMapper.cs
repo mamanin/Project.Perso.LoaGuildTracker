@@ -1,10 +1,10 @@
 ﻿using Riok.Mapperly.Abstractions;
-using WildGrowth.Application.Application.Models.Requests;
-using WildGrowth.Application.Application.Models.Responses;
-using WildGrowth.Domain.Domain.Entities.AppData;
-using WildGrowth.Domain.Domain.Entities.AppData.Objects;
+using WildGrowth.Application.Models.Requests;
+using WildGrowth.Application.Models.Responses;
+using WildGrowth.Domain.Entities.AppData;
+using WildGrowth.Domain.Entities.AppData.Objects;
 
-namespace WildGrowth.Application.Application.Mappers.AppData;
+namespace WildGrowth.Application.Mappers.AppData;
 
 /// <summary>
 ///     Mapper for the <see cref="Character"/> entity.

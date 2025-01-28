@@ -1,9 +1,9 @@
 ﻿using System.Text.Json.Serialization;
-using WildGrowth.Application.Application.Mappers;
-using WildGrowth.Domain.Domain.Entities.AppData;
-using WildGrowth.Domain.Domain.Entities.Tables;
+using WildGrowth.Application.Mappers;
+using WildGrowth.Domain.Entities.AppData;
+using WildGrowth.Domain.Entities.Tables;
 
-namespace WildGrowth.Application.Application.Models.Responses;
+namespace WildGrowth.Application.Models.Responses;
 
 /// <summary>
 ///     Response for the <see cref="Character.Tracker"/> for a <see cref="User"/>.

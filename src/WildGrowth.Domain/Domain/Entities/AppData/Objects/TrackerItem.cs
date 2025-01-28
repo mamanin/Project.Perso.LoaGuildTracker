@@ -1,6 +1,6 @@
-﻿using WildGrowth.Domain.Domain.Entities.Abstractions.Types;
+﻿using WildGrowth.Domain.Entities.Abstractions.Types;
 
-namespace WildGrowth.Domain.Domain.Entities.AppData.Objects;
+namespace WildGrowth.Domain.Entities.AppData.Objects;
 
 /// <summary>
 ///     Class for a tracker item

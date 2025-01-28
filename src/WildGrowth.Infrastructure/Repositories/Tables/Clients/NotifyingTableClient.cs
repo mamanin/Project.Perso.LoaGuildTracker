@@ -1,8 +1,8 @@
 ﻿using Azure;
 using Azure.Data.Tables;
-using WildGrowth.Application.Persistence;
+using WildGrowth.Persistence;
 
-namespace WildGrowth.Infrastructure.Repositories.Tables.Clients;
+namespace WildGrowth.Repositories.Tables.Clients;
 
 /// <summary>
 ///     Table client that notifies the <see cref="ITableContext"/> of new entities.

@@ -1,4 +1,4 @@
-﻿namespace WildGrowth.Application.Application.Mappers;
+﻿namespace WildGrowth.Application.Mappers;
 
 /// <summary>
 ///     Extensions for <see cref="Mappers" />.

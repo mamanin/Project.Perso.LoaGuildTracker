@@ -1,11 +1,11 @@
 ﻿using FluentValidation;
 using MediatR;
-using WildGrowth.Application.Application.Models.Requests.Abstractions;
-using WildGrowth.Application.Application.Models.Responses;
-using WildGrowth.Application.Repositories.AppData;
-using WildGrowth.Domain.Domain.Entities.AppData;
+using WildGrowth.Application.Models.Requests.Abstractions;
+using WildGrowth.Application.Models.Responses;
+using WildGrowth.Domain.Entities.AppData;
+using WildGrowth.Repositories.AppData;
 
-namespace WildGrowth.Application.Application.Commands;
+namespace WildGrowth.Application.Commands;
 
 /// <summary>
 ///     Command to get or create a user.

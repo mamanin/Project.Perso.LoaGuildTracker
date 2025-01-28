@@ -1,4 +1,4 @@
-﻿namespace WildGrowth.Application.Constants;
+﻿namespace WildGrowth.Constants;
 
 /// <summary>
 ///     Constants for the routes paths.

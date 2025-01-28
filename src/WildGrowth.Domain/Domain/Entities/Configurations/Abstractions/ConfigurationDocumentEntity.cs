@@ -1,6 +1,6 @@
-﻿using WildGrowth.Domain.Domain.Entities.Abstractions;
+﻿using WildGrowth.Domain.Entities.Abstractions;
 
-namespace WildGrowth.Domain.Domain.Entities.Configurations.Abstractions;
+namespace WildGrowth.Domain.Entities.Configurations.Abstractions;
 
 /// <summary>
 ///     Represents a configuration document entity in the cosmos db.

@@ -1,12 +1,11 @@
 ﻿using Microsoft.Extensions.Options;
-using WildGrowth.Application.Persistence;
-using WildGrowth.Application.Repositories.Tables;
-using WildGrowth.Domain.Domain.Entities.Tables;
-using WildGrowth.Infrastructure.Options;
-using WildGrowth.Infrastructure.Repositories.Tables.Abstractions;
-using WildGrowth.Infrastructure.Repositories.Tables.Clients;
+using WildGrowth.Domain.Entities.Tables;
+using WildGrowth.Options;
+using WildGrowth.Persistence;
+using WildGrowth.Repositories.Tables.Abstractions;
+using WildGrowth.Repositories.Tables.Clients;
 
-namespace WildGrowth.Infrastructure.Repositories.Tables;
+namespace WildGrowth.Repositories.Tables;
 
 /// <summary>
 ///     Repository for the <see cref="GuildCharacterRelation"/> entity.
