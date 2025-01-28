@@ -1,0 +1,15 @@
+<Project>
+    <PropertyGroup>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <MinVerMinimumMajorMinor>1.0</MinVerMinimumMajorMinor>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <RootNamespace>WildGrowth</RootNamespace>
+    </PropertyGroup>
+</Project>

@@ -1,19 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-    <PropertyGroup>
-        <TargetFramework>net9.0</TargetFramework>
-        <ImplicitUsings>enable</ImplicitUsings>
-        <Nullable>enable</Nullable>
-        <RootNamespace>WildGrowth</RootNamespace>
-    </PropertyGroup>
-
     <ItemGroup>
-        <PackageReference Include="Azure.Data.Tables" Version="12.9.1"/>
-        <PackageReference Include="MediatR.Contracts" Version="2.0.1"/>
-    </ItemGroup>
-
-    <ItemGroup>
-      <Folder Include="Domain\" />
+        <PackageReference Include="Azure.Data.Tables"/>
+        <PackageReference Include="MediatR.Contracts"/>
     </ItemGroup>
 
 </Project>
