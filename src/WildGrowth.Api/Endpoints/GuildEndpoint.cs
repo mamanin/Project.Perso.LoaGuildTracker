@@ -143,8 +143,6 @@ public class GuildEndpoint : IEndpoint
 
                     return Results.Ok(result);
                 })
-            .ValidatePermissions(ActionType.List, "dsqd", "dsqd", "dsqd", "dsqd")
-            .ValidatePermissions("dsqdsqdd", "ddsqdsqd", "dsdsqdqd", "dsdsqdqd")
             .Validate<GetTrackersByGuildQuery>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)

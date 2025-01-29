@@ -36,6 +36,7 @@ public static class ServiceCollectionExtensions
         TokenCredential credentials)
     {
         var applicationAssembly = typeof(ApplicationTargetAssembly).Assembly;
+        var accessManagementAssembly = typeof(AccessManagementTargetAssembly).Assembly;
 
         // Add endpoints API explorer
         services.AddEndpointsApiExplorer();
@@ -52,6 +53,7 @@ public static class ServiceCollectionExtensions
 
         // Add handling buses
         services.AddHandlingBuses(applicationAssembly);
+        services.AddHandlingBuses(accessManagementAssembly);
 
         // Add authentication
         services.AddAuthentication(configuration);

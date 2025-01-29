@@ -1,4 +1,7 @@
-﻿using WildGrowth.AccessManagement.Types;
+﻿using WildGrowth.AccessManagement.Configurations;
+using WildGrowth.AccessManagement.Types;
+using WildGrowth.AccessManagement.Utils;
+using WildGrowth.Repositories.Tables;
 
 namespace WildGrowth.AccessManagement.Services;
 
@@ -25,9 +28,40 @@ public interface IAuthenticationService
 /// </summary>
 public class AuthenticationService : IAuthenticationService
 {
-    /// <inheritdoc />
-    public Task<bool> HasAccessAsync(Guid userId, string? path, string[] permissions, ActionType actionType, CancellationToken cancellationToken = default)
+    private readonly IUserAccessRoleRepository _userAccessRoleRepository;
+
+    public AuthenticationService(IUserAccessRoleRepository userAccessRoleRepository)
     {
-        throw new NotImplementedException();
+        _userAccessRoleRepository = userAccessRoleRepository;
+    }
+
+    /// <inheritdoc />
+    public async Task<bool> HasAccessAsync(Guid userId, string? path, string[] permissions, ActionType actionType, CancellationToken cancellationToken = default)
+    {
+        var userAccessRoles = await _userAccessRoleRepository.GetUserAccessRolesAsync(
+            userId,
+            [
+                string.Empty,
+                ..RegexUtil.PathRegex()
+                    .Matches(path ?? string.Empty)
+                    .Select((_, index) =>
+                        "/" +
+                        string
+                            .Join("/",
+                                RegexUtil.PathRegex()
+                                    .Matches(path ?? string.Empty)
+                                    .Take(index + 1)
+                                    .Select(m => m.Value)))
+                    .ToArray()
+            ],
+            cancellationToken);
+
+        return permissions
+            .All(permission => userAccessRoles
+                .SelectMany(uar => uar.Roles)
+                .Any(role =>
+                    RolesPermissionsConfiguration
+                        .RolesPermissionsDefinition[role][permission]
+                        .Any(type => type == actionType)));
     }
 }

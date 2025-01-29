@@ -31,6 +31,11 @@ public static class ActionTypeConfiguration
             }
         }.ToFrozenDictionary();
 
+    /// <summary>
+    ///     Get action type by method.
+    /// </summary>
+    /// <param name="method"></param>
+    /// <returns></returns>
     public static ActionType? GetKeyByMethod(string method)
         => ActionTypeDefinition
             .Select(x => (x.Key, x.Value))
