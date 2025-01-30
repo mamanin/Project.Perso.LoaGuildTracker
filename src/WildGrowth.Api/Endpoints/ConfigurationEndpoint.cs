@@ -36,6 +36,7 @@ public class ConfigurationEndpoint : IEndpoint
 
                     return Results.Ok(result);
                 })
+            .RequiredPermissions(Permissions.ConfigRaids)
             .Validate<GetRaidsConfigurationQuery>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -61,6 +62,7 @@ public class ConfigurationEndpoint : IEndpoint
 
                     return Results.Ok(result);
                 })
+            .RequiredPermissions(Permissions.ConfigRaids)
             .Validate<GetClassesConfigurationQuery>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)

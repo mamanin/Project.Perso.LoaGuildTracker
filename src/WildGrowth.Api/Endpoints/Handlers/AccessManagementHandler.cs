@@ -34,19 +34,18 @@ public class AccessManagementHandler : IEndpointFilter
     /// <inheritdoc />
     public async ValueTask<object?> InvokeAsync(EndpointFilterInvocationContext context, EndpointFilterDelegate next)
     {
-        var actionType = _actionType;
-        
-        actionType ??= ActionTypeConfiguration.GetKeyByMethod(context.HttpContext.Request.Method);
+        var actionType = _actionType ?? ActionTypeConfiguration.GetKeyByMethod(context.HttpContext.Request.Method);
 
-        if (actionType is null)
-            return ProblemDetailsResultsExtension.ServerError("Unable to determine the action type.");
-        
+        if (!actionType.HasValue || !ActionTypeConfiguration.ActionContainsMethod(actionType.Value, context.HttpContext.Request.Method))
+            return ProblemDetailsResultsExtension.ServerError($"Unable to determine the {nameof(ActionType)}.");
+
         var hasAccess = await _authenticationService.HasAccessAsync(
             context.HttpContext.User.GetUserId(),
             context.HttpContext.Request.Path.Value,
-            _permission, 
-            actionType.Value, 
-            context.HttpContext.RequestAborted);
+            _permission,
+            actionType.Value,
+            context.HttpContext.RequestAborted
+        );
         
         if (!hasAccess)
             return ProblemDetailsResultsExtension.Forbidden();

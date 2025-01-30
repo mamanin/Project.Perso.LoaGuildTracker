@@ -19,7 +19,6 @@ public interface IAuthenticationService
     /// <param name="actionType"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    /// <exception cref="NotImplementedException"></exception>
     Task<bool> HasAccessAsync(Guid userId, string? path, string[] permissions, ActionType actionType, CancellationToken cancellationToken = default);
 }
 
@@ -40,20 +39,19 @@ public class AuthenticationService : IAuthenticationService
     {
         var userAccessRoles = await _userAccessRoleRepository.GetUserAccessRolesAsync(
             userId,
-            [
-                string.Empty,
-                ..RegexUtil.PathRegex()
-                    .Matches(path ?? string.Empty)
-                    .Select((_, index) =>
-                        "/" +
-                        string
-                            .Join("/",
-                                RegexUtil.PathRegex()
-                                    .Matches(path ?? string.Empty)
-                                    .Take(index + 1)
-                                    .Select(m => m.Value)))
-                    .ToArray()
-            ],
+            RegexUtil
+                .PathRegex()
+                .Matches(path ?? string.Empty)
+                .Select((_, index) =>
+                    ("/" + string
+                        .Join("/",
+                            RegexUtil
+                                .PathRegex()
+                                .Matches(path ?? string.Empty)
+                                .Take(index + 1)
+                                .Select(m => m.Value)))
+                    .Replace("/", "%2F"))
+                .ToArray(),
             cancellationToken);
 
         return permissions

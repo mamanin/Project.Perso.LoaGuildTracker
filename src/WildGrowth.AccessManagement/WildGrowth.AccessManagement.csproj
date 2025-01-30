@@ -1,8 +1,11 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-  <ItemGroup>
-    <Folder Include="AccessManagement\Handlers\" />
-  </ItemGroup>
+  
   <ItemGroup>
     <ProjectReference Include="..\WildGrowth.Domain\WildGrowth.Domain.csproj" />
   </ItemGroup>
+  
+  <ItemGroup>
+    <PackageReference Include="MediatR" />
+  </ItemGroup>
+  
 </Project>
