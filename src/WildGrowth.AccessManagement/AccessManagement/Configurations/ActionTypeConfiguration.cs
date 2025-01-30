@@ -15,19 +15,19 @@ public static class ActionTypeConfiguration
         new Dictionary<ActionType, IEnumerable<string>>
         {
             {
-                ActionType.Get, [HttpMethod.Get.Method.ToUpper()]
+                ActionType.Get, [HttpMethod.Get.Method]
             },
             {
-                ActionType.List, [HttpMethod.Get.Method.ToUpper()]
+                ActionType.List, [HttpMethod.Get.Method]
             },
             {
-                ActionType.Create, [HttpMethod.Post.Method.ToUpper()]
+                ActionType.Create, [HttpMethod.Post.Method]
             },
             {
-                ActionType.Update, [HttpMethod.Put.Method.ToUpper(), HttpMethod.Patch.Method.ToUpper()]
+                ActionType.Update, [HttpMethod.Put.Method, HttpMethod.Patch.Method]
             },
             {
-                ActionType.Delete, [HttpMethod.Delete.Method.ToUpper()]
+                ActionType.Delete, [HttpMethod.Delete.Method]
             }
         }.ToFrozenDictionary();
 
@@ -48,5 +48,6 @@ public static class ActionTypeConfiguration
     public static ActionType? GetKeyByMethod(string method)
         => ActionTypeDefinition
             .Select(x => (x.Key, x.Value))
-            .FirstOrDefault(x => x.Value.Contains(method.ToUpper())).Key;
+            .FirstOrDefault(x => x.Value.Contains(method.ToUpper()))
+            .Key;
 }
