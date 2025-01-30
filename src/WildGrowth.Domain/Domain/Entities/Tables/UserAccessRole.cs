@@ -1,4 +1,5 @@
-﻿using Azure;
+﻿using System.Text.Json.Serialization;
+using Azure;
 using Azure.Data.Tables;
 using WildGrowth.Domain.Entities.Abstractions;
 
@@ -35,12 +36,22 @@ public record UserAccessRole : DomainEntity, ITableEntity
     /// </summary>
     public required string Path
     {
-        get => RowKey;
-        init => RowKey = value;
+        get => RowKey.Replace("%2F", "/");
+        init => RowKey = value.Replace("/", "%2F");
+    }
+
+    /// <summary>
+    ///     Roles of the user.
+    /// </summary>
+    [JsonIgnore]
+    public required string[] Roles
+    {
+        get => RolesPersistence.Split(',');
+        set => RolesPersistence = string.Join(',', value);
     }
     
     /// <summary>
     ///     Roles of the user.
     /// </summary>
-    public required string[] Roles { get; set; }
+    public string RolesPersistence { get; set; } = string.Empty;
 }

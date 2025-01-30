@@ -15,22 +15,31 @@ public static class ActionTypeConfiguration
         new Dictionary<ActionType, IEnumerable<string>>
         {
             {
-                ActionType.Get, [HttpMethod.Get.Method]
+                ActionType.Get, [HttpMethod.Get.Method.ToUpper()]
             },
             {
-                ActionType.List, [HttpMethod.Get.Method]
+                ActionType.List, [HttpMethod.Get.Method.ToUpper()]
             },
             {
-                ActionType.Create, [HttpMethod.Post.Method]
+                ActionType.Create, [HttpMethod.Post.Method.ToUpper()]
             },
             {
-                ActionType.Update, [HttpMethod.Put.Method, HttpMethod.Patch.Method]
+                ActionType.Update, [HttpMethod.Put.Method.ToUpper(), HttpMethod.Patch.Method.ToUpper()]
             },
             {
-                ActionType.Delete, [HttpMethod.Delete.Method]
+                ActionType.Delete, [HttpMethod.Delete.Method.ToUpper()]
             }
         }.ToFrozenDictionary();
 
+    /// <summary>
+    ///     Check if action type contains method.
+    /// </summary>
+    /// <param name="actionType"></param>
+    /// <param name="method"></param>
+    /// <returns></returns>
+    public static bool ActionContainsMethod(ActionType actionType, string method)
+        => ActionTypeDefinition[actionType].Contains(method.ToUpper());
+    
     /// <summary>
     ///     Get action type by method.
     /// </summary>
@@ -39,6 +48,5 @@ public static class ActionTypeConfiguration
     public static ActionType? GetKeyByMethod(string method)
         => ActionTypeDefinition
             .Select(x => (x.Key, x.Value))
-            .SingleOrDefault(x => x.Value.Contains(method))
-            .Key;
+            .FirstOrDefault(x => x.Value.Contains(method.ToUpper())).Key;
 }

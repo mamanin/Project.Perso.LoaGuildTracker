@@ -1,6 +1,7 @@
 ﻿using System.Runtime.CompilerServices;
 using Azure;
 using Azure.Data.Tables;
+using Microsoft.Azure.Cosmos.Serialization.HybridRow.Schemas;
 using WildGrowth.Persistence;
 using WildGrowth.Repositories.Tables.Clients;
 
@@ -87,7 +88,9 @@ public abstract class TableStorageRepository<T> where T : class, ITableEntity
     /// <returns></returns>
     protected async IAsyncEnumerable<T> GetPartitionItemsAsync(string partitionKey, string[] rowKeys, [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
-        var query = _client.QueryAsync<T>(x => x.PartitionKey == partitionKey && rowKeys.Contains(x.RowKey), cancellationToken: cancellationToken);
+        var filter = $"{nameof(TableEntity.PartitionKey)} eq '{partitionKey}' and ({string.Join(" or ", rowKeys.Select(rowKey => $"{nameof(TableEntity.RowKey)} eq '{rowKey}'"))})";
+        
+        var query = _client.QueryAsync<T>(filter, cancellationToken: cancellationToken);
 
         await foreach (var row in query)
         {
