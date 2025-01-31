@@ -3,6 +3,7 @@ using WildGrowth.Application;
 using WildGrowth.Application.Commands;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Queries;
+using WildGrowth.Configuration.Constants;
 using WildGrowth.Constants;
 using WildGrowth.Endpoints.Abstractions;
 using WildGrowth.Endpoints.Handlers;
@@ -18,7 +19,7 @@ public class GuildEndpoint : IEndpoint
     public static void Register(IEndpointRouteBuilder endpoints)
     {
         var guilds = endpoints
-            .MapGroup(RoutesPath.Guilds)
+            .MapGroup(RoutesSegments.Guilds)
             .RequireAuthorization();
 
         guilds
@@ -76,7 +77,7 @@ public class GuildEndpoint : IEndpoint
 
         guilds
             .MapGet(
-                "{GuildId:guid}/code",
+                $"{{GuildId:guid}}/{RoutesSegments.Code}",
                 async (
                     [AsParameters] GetGuildSharedCodeQuery query,
                     IQueryBus bus,
@@ -102,7 +103,7 @@ public class GuildEndpoint : IEndpoint
 
         guilds
             .MapGet(
-                "{GuildId:guid}/characters",
+                $"{{GuildId:guid}}/{RoutesSegments.Characters}",
                 async (
                     [AsParameters] GetUserCharactersByGuildQuery query,
                     IQueryBus bus,
@@ -128,7 +129,7 @@ public class GuildEndpoint : IEndpoint
 
         guilds
             .MapGet(
-                "{GuildId:guid}/trackers",
+                $"{{GuildId:guid}}/{RoutesSegments.Trackers}",
                 async (
                     [AsParameters] GetTrackersByGuildQuery query,
                     IQueryBus bus,
@@ -153,7 +154,7 @@ public class GuildEndpoint : IEndpoint
 
         guilds
             .MapGet(
-                "{GuildId:guid}/pubsub/token",
+                $"{{GuildId:guid}}/{RoutesSegments.PubSub}/{RoutesSegments.Token}",
                 async (
                     [AsParameters] GetGuildPubSubTokenQuery query,
                     IQueryBus bus,
@@ -204,7 +205,7 @@ public class GuildEndpoint : IEndpoint
 
         guilds
             .MapPost(
-                "/register",
+                $"/{RoutesSegments.Register}",
                 async (
                     [AsParameters] RegisterToGuildCommand command,
                     ICommandBus bus,
@@ -230,7 +231,7 @@ public class GuildEndpoint : IEndpoint
 
         guilds
             .MapPost(
-                "{GuildId:guid}/register",
+                $"{{GuildId:guid}}/{RoutesSegments.Register}",
                 async (
                     [AsParameters] RegisterCharacterToGuildCommand command,
                     ICommandBus bus,
@@ -256,7 +257,7 @@ public class GuildEndpoint : IEndpoint
 
         guilds
             .MapDelete(
-                "{GuildId:guid}/characters/{CharacterId:guid}",
+                $"{{GuildId:guid}}/{RoutesSegments.Characters}/{{CharacterId:guid}}",
                 async (
                     [AsParameters] RemoveCharacterFromGuildCommand command,
                     ICommandBus bus,

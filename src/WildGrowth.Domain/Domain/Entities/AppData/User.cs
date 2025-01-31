@@ -1,5 +1,7 @@
 ﻿using WildGrowth.Domain.Entities.Abstractions;
 using WildGrowth.Domain.Entities.Abstractions.Types;
+using WildGrowth.Domain.Events;
+using WildGrowth.Domain.Events.Abstractions;
 
 namespace WildGrowth.Domain.Entities.AppData;
 
@@ -36,9 +38,18 @@ public record User : DocumentEntity
     /// <param name="userId"></param>
     /// <returns></returns>
     public static User Create(Guid userId)
-        => new()
+    {
+        var user = new User
         {
             UserId = userId,
             Pseudo = string.Empty
         };
+
+        user.DomainEvents.Add(new UserCreatedEvent
+        {
+            UserId = userId
+        });
+
+        return user;
+    }
 }

@@ -51,7 +51,7 @@ public static class RolesPermissionsConfiguration
                 }
             },
             {
-                Roles.UserSelf, new Dictionary<string, IEnumerable<ActionType>>
+                Roles.UserBase, new Dictionary<string, IEnumerable<ActionType>>
                 {
                     {
                         // Get and update user info
@@ -60,7 +60,7 @@ public static class RolesPermissionsConfiguration
                 }
             },
             {
-                Roles.CharOwner, new Dictionary<string, IEnumerable<ActionType>>
+                Roles.CharacterOwner, new Dictionary<string, IEnumerable<ActionType>>
                 {
                     {
                         // Get base info, update and delete character
@@ -98,7 +98,7 @@ public static class RolesPermissionsConfiguration
                 }
             },
             {
-                Roles.GuildCharOwner, new Dictionary<string, IEnumerable<ActionType>>
+                Roles.GuildCharacterOwner, new Dictionary<string, IEnumerable<ActionType>>
                 {
                     {
                         // Delete character from the guild

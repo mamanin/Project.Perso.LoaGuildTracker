@@ -2,6 +2,7 @@
 using WildGrowth.Application.Commands;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Queries;
+using WildGrowth.Configuration.Constants;
 using WildGrowth.Constants;
 using WildGrowth.Endpoints.Abstractions;
 using WildGrowth.Endpoints.Handlers;
@@ -17,7 +18,7 @@ public class CharacterEndpoint : IEndpoint
     public static void Register(IEndpointRouteBuilder endpoints)
     {
         var characters = endpoints
-            .MapGroup(RoutesPath.Characters)
+            .MapGroup(RoutesSegments.Characters)
             .RequireAuthorization();
 
         characters
@@ -98,7 +99,7 @@ public class CharacterEndpoint : IEndpoint
 
         characters
             .MapPut(
-                "/{CharacterId:guid}/tracker",
+                $"/{{CharacterId:guid}}/{RoutesSegments.Tracker}",
                 async (
                     [AsParameters] UpdateCharacterTrackerCommand command,
                     ICommandBus bus,

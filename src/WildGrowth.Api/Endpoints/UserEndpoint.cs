@@ -1,5 +1,6 @@
 ﻿using WildGrowth.Application;
 using WildGrowth.Application.Commands;
+using WildGrowth.Configuration.Constants;
 using WildGrowth.Constants;
 using WildGrowth.Endpoints.Abstractions;
 using WildGrowth.Endpoints.Handlers;
@@ -11,12 +12,12 @@ public class UserEndpoint : IEndpoint
     public static void Register(IEndpointRouteBuilder endpoints)
     {
         var users = endpoints
-            .MapGroup(RoutesPath.Users)
+            .MapGroup(RoutesSegments.Users)
             .RequireAuthorization();
         
         users
             .MapPost(
-                "/me",
+                $"/{RoutesSegments.Me}",
                 async (
                     [AsParameters] GetOrCreateUserCommand command,
                     ICommandBus bus,

@@ -23,17 +23,17 @@ public static class Roles
     /// <summary>
     ///     Role for self user.
     /// </summary>
-    public const string UserSelf = nameof(UserSelf);
+    public const string UserBase = nameof(UserBase);
     
     /// <summary>
     ///     Role for character owner.
     /// </summary>
-    public const string CharOwner = nameof(CharOwner);
+    public const string CharacterOwner = nameof(CharacterOwner);
     
     /// <summary>
     ///     Role for character owner in a guild.
     /// </summary>
-    public const string GuildCharOwner = nameof(GuildCharOwner);
+    public const string GuildCharacterOwner = nameof(GuildCharacterOwner);
     
     /// <summary>
     ///     Role for guild member.

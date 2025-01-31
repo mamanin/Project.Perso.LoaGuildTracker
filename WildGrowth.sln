@@ -18,6 +18,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WildGrowth.BusinessEvents",
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WildGrowth.AccessManagement", "src\WildGrowth.AccessManagement\WildGrowth.AccessManagement.csproj", "{AE9C1D33-2492-4A6F-8388-8A5925882843}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WildGrowth.Configuration", "src\WildGrowth.Configuration\WildGrowth.Configuration.csproj", "{289DE8E7-1412-4C75-9FC3-DB70E04AC18B}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -48,6 +50,10 @@ Global
 		{AE9C1D33-2492-4A6F-8388-8A5925882843}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{AE9C1D33-2492-4A6F-8388-8A5925882843}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{AE9C1D33-2492-4A6F-8388-8A5925882843}.Release|Any CPU.Build.0 = Release|Any CPU
+		{289DE8E7-1412-4C75-9FC3-DB70E04AC18B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{289DE8E7-1412-4C75-9FC3-DB70E04AC18B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{289DE8E7-1412-4C75-9FC3-DB70E04AC18B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{289DE8E7-1412-4C75-9FC3-DB70E04AC18B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
