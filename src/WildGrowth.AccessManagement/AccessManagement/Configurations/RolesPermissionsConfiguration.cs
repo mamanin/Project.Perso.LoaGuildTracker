@@ -18,101 +18,56 @@ public static class RolesPermissionsConfiguration
             {
                 Roles.ConfigurationReader, new Dictionary<string, IEnumerable<ActionType>>
                 {
-                    {
-                        // Get raids configuration
-                        Permissions.ConfigRaids, [ActionType.Get]
-                    },
-                    {
-                        // Get classes configuration
-                        Permissions.ConfigClasses, [ActionType.Get]
-                    }
+                    { Permissions.ConfigRaids, [ActionType.Get] },
+                    { Permissions.ConfigClasses, [ActionType.Get] }
                 }
             },
             {
                 Roles.CharacterDefault, new Dictionary<string, IEnumerable<ActionType>>
                 {
-                    {
-                        // List and create characters
-                        Permissions.CharacterBase, [ActionType.List, ActionType.Create]
-                    }
+                    { Permissions.Character, [ActionType.List, ActionType.Create] }
                 }
             },
             {
                 Roles.GuildDefault, new Dictionary<string, IEnumerable<ActionType>>
                 {
-                    {
-                        // List and create guilds
-                        Permissions.GuildBase, [ActionType.List, ActionType.Create]
-                    },
-                    {
-                        // Register to a guild
-                        Permissions.GuildRegister, [ActionType.Create]
-                    }
+                    { Permissions.Guild, [ActionType.List, ActionType.Create] },
+                    { Permissions.GuildRegister, [ActionType.Create] }
                 }
             },
             {
                 Roles.UserBase, new Dictionary<string, IEnumerable<ActionType>>
                 {
-                    {
-                        // Get and update user info
-                        Permissions.UserSelf, [ActionType.Create, ActionType.Update]
-                    }
+                    { Permissions.UserSelf, [ActionType.Create, ActionType.Update] }
                 }
             },
             {
                 Roles.CharacterOwner, new Dictionary<string, IEnumerable<ActionType>>
                 {
-                    {
-                        // Get base info, update and delete character
-                        Permissions.CharacterBase, [ActionType.Get, ActionType.Update, ActionType.Delete]
-                    },
-                    {
-                        // Update character tracker
-                        Permissions.CharacterTracker, [ActionType.Update]
-                    }
+                    { Permissions.Character, [ActionType.Get, ActionType.Update, ActionType.Delete] },
+                    { Permissions.CharacterTracker, [ActionType.Update] }
                 }
             },
             {
                 Roles.GuildMember, new Dictionary<string, IEnumerable<ActionType>>
                 {
-                    {
-                        // Get guild base info
-                        Permissions.GuildBase, [ActionType.Get]
-                    },
-                    {
-                        // Get guild shared code
-                        Permissions.GuildCode, [ActionType.Get]
-                    },
-                    {
-                        // List guild tracker
-                        Permissions.GuildTracker, [ActionType.List]
-                    },
-                    {
-                        // Get pubsub token for the guild
-                        Permissions.GuildPubSubToken, [ActionType.Get]
-                    },
-                    {
-                        // Register character in the guild
-                        Permissions.GuildCharacterRegister, [ActionType.Create]
-                    }
+                    { Permissions.Guild, [ActionType.Get] },
+                    { Permissions.GuildCode, [ActionType.Get] },
+                    { Permissions.GuildTracker, [ActionType.List] },
+                    { Permissions.GuildPubSubToken, [ActionType.Get] },
+                    { Permissions.GuildCharacterRegister, [ActionType.Create] }
                 }
             },
             {
                 Roles.GuildCharacterOwner, new Dictionary<string, IEnumerable<ActionType>>
                 {
-                    {
-                        // Delete character from the guild
-                        Permissions.GuildCharacter, [ActionType.Delete]
-                    }
+                    { Permissions.GuildCharacter, [ActionType.Delete] }
                 }
             },
             {
                 Roles.GuildOwner, new Dictionary<string, IEnumerable<ActionType>>
                 {
-                    {
-                        // Delete all characters in the guild
-                        Permissions.GuildCharacter, [ActionType.Delete]
-                    }
+                    { Permissions.GuildCharacter, [ActionType.Delete] }
                 }
             }
         }.ToFrozenDictionary();

@@ -1,8 +1,10 @@
-﻿using WildGrowth.Application;
+﻿using WildGrowth.AccessManagement.Types;
+using WildGrowth.Application;
 using WildGrowth.Application.Commands;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Queries;
 using WildGrowth.Configuration.Constants;
+using WildGrowth.Constants;
 using WildGrowth.Endpoints.Abstractions;
 using WildGrowth.Endpoints.Handlers;
 
@@ -38,6 +40,7 @@ public class GuildEndpoint : IEndpoint
                     return Results.Ok(result);
                 })
             .InjectObjectId()
+            .RequiredPermissions(ActionType.List, Permissions.Guild)
             .Validate<GetGuildsQuery>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -64,6 +67,7 @@ public class GuildEndpoint : IEndpoint
 
                     return Results.Ok(result);
                 })
+            .RequiredPermissions(Permissions.Guild)
             .Validate<GetGuildQuery>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -90,6 +94,7 @@ public class GuildEndpoint : IEndpoint
 
                     return Results.Ok(result);
                 })
+            .RequiredPermissions(Permissions.GuildCode)
             .Validate<GetGuildSharedCodeQuery>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -117,6 +122,7 @@ public class GuildEndpoint : IEndpoint
                     return Results.Ok(result);
                 })
             .InjectObjectId()
+            .RequiredPermissions(Permissions.GuildCharacter)
             .Validate<GetUserCharactersByGuildQuery>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -142,6 +148,7 @@ public class GuildEndpoint : IEndpoint
 
                     return Results.Ok(result);
                 })
+            .RequiredPermissions(Permissions.GuildTracker)
             .Validate<GetTrackersByGuildQuery>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -168,6 +175,7 @@ public class GuildEndpoint : IEndpoint
                     return Results.Ok(result);
                 })
             .InjectObjectId()
+            .RequiredPermissions(Permissions.GuildPubSubToken)
             .Validate<GetGuildPubSubTokenQuery>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -193,6 +201,7 @@ public class GuildEndpoint : IEndpoint
                     return Results.Created(string.Empty, result);
                 })
             .InjectObjectId()
+            .RequiredPermissions(Permissions.Guild)
             .Validate<CreateGuildCommand>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -218,6 +227,7 @@ public class GuildEndpoint : IEndpoint
                     return Results.Created(string.Empty, result);
                 })
             .InjectObjectId()
+            .RequiredPermissions(Permissions.GuildRegister)
             .Validate<RegisterToGuildCommand>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -244,6 +254,7 @@ public class GuildEndpoint : IEndpoint
                     return Results.Created();
                 })
             .InjectObjectId()
+            .RequiredPermissions(Permissions.GuildCharacterRegister)
             .Validate<RegisterCharacterToGuildCommand>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -270,6 +281,7 @@ public class GuildEndpoint : IEndpoint
                     return Results.Ok();
                 })
             .InjectObjectId()
+            .RequiredPermissions(Permissions.GuildCharacter)
             .Validate<RemoveCharacterFromGuildCommand>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)

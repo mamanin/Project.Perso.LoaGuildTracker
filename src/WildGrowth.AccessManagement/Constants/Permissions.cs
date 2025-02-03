@@ -13,11 +13,11 @@ public static class Permissions
     public const string UserSelf = "user:me";
     
     // Character permissions
-    public const string CharacterBase = "character";
+    public const string Character = "character";
     public const string CharacterTracker = "character:tracker";
     
     // Guild permissions
-    public const string GuildBase = "guild";
+    public const string Guild = "guild";
     public const string GuildRegister = "guild:register";
     public const string GuildCode = "guild:code";
     public const string GuildTracker = "guild:tracker";

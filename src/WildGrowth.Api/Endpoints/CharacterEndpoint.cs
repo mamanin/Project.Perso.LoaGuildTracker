@@ -1,8 +1,10 @@
-﻿using WildGrowth.Application;
+﻿using WildGrowth.AccessManagement.Types;
+using WildGrowth.Application;
 using WildGrowth.Application.Commands;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Queries;
 using WildGrowth.Configuration.Constants;
+using WildGrowth.Constants;
 using WildGrowth.Endpoints.Abstractions;
 using WildGrowth.Endpoints.Handlers;
 
@@ -38,6 +40,7 @@ public class CharacterEndpoint : IEndpoint
                     return Results.Ok(result);
                 })
             .InjectObjectId()
+            .RequiredPermissions(ActionType.List, Permissions.Character)
             .Validate<GetCharactersQuery>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -63,6 +66,7 @@ public class CharacterEndpoint : IEndpoint
                     return Results.Created(string.Empty, result);
                 })
             .InjectObjectId()
+            .RequiredPermissions(Permissions.Character)
             .Validate<CreateCharacterCommand>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -87,6 +91,7 @@ public class CharacterEndpoint : IEndpoint
 
                     return Results.Ok(result);
                 })
+            .RequiredPermissions(Permissions.Character)
             .Validate<UpdateCharacterCommand>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -112,6 +117,7 @@ public class CharacterEndpoint : IEndpoint
 
                     return Results.Ok();
                 })
+            .RequiredPermissions(Permissions.CharacterTracker)
             .Validate<UpdateCharacterTrackerCommand>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
