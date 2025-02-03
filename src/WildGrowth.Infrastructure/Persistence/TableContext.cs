@@ -32,15 +32,20 @@ public class TableContext : ITableContext, IUnitOfWorkTableBehavior
         if (!typeof(DomainEntity).IsAssignableFrom(typeof(T)))
             return;
 
-        DomainEvents.AddRange(entity.DomainEvents);
+        DomainEvents
+            .AddRange(entity.DomainEvents);
 
-        entity.DomainEvents.Clear();
+        entity
+            .DomainEvents
+            .Clear();
     }
 
     /// <inheritdoc />
     public void RegisterEvents<T>(IEnumerable<T> entities) where T : DomainEntity, ITableEntity
     {
-        entities.ToList().ForEach(RegisterEvents);
+        entities
+            .ToList()
+            .ForEach(RegisterEvents);
     }
 
     /// <inheritdoc />

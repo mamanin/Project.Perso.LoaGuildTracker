@@ -68,6 +68,10 @@ public record GuildCharacterRelation : NotifyingTableEntity
         return relation;
     }
 
+    /// <summary>
+    ///     Delete the <see cref="GuildCharacterRelation"/>.
+    /// </summary>
+    /// <returns></returns>
     public GuildCharacterRelation Delete()
     {
         DomainEvents.Add(new GuildCharacterRegistrationRemovedEvent

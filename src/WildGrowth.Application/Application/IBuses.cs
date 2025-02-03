@@ -44,8 +44,7 @@ public interface IQueryBus
     Task<TResponse> SendQueryAsync<TQuery, TResponse>(
         TQuery query,
         CancellationToken cancellationToken
-    )
-        where TQuery : IQuery<TResponse>;
+    ) where TQuery : IQuery<TResponse>;
 }
 
 /// <summary>

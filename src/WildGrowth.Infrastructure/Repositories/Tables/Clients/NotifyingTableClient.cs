@@ -102,10 +102,7 @@ public class NotifyingTableClient : TableClient
         var response = await operation();
 
         if (!response.GetRawResponse().IsError)
-            entities
-                .OfType<NotifyingTableEntity>()
-                .ToList()
-                .ForEach(entity => _context.RegisterEvents(entity));
+            _context.RegisterEvents(entities.OfType<NotifyingTableEntity>());
 
         return response;
     }

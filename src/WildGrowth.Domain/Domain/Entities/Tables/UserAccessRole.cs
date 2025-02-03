@@ -1,4 +1,4 @@
-﻿using System.Text.Json.Serialization;
+﻿using System.Runtime.Serialization;
 using WildGrowth.Domain.Entities.Tables.Abstractions;
 
 namespace WildGrowth.Domain.Entities.Tables;
@@ -29,17 +29,17 @@ public record UserAccessRole : NotifyingTableEntity
     /// <summary>
     ///     Roles of the user.
     /// </summary>
-    [JsonIgnore]
-    public required string[] Roles
+    [IgnoreDataMember]
+    public string[] Roles
     {
         get => RolesPersistence.Split(',');
-        init => RolesPersistence = string.Join(',', value);
+        set => RolesPersistence = string.Join(',', value);
     }
 
     /// <summary>
     ///     Roles of the user.
     /// </summary>
-    private string RolesPersistence { get; init; } = string.Empty;
+    public string RolesPersistence { get; set; } = string.Empty;
 
     /// <summary>
     ///     Create a new <see cref="UserAccessRole"/>.

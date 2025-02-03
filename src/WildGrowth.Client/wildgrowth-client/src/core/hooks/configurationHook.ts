@@ -8,20 +8,25 @@ const useConfigurationGuard = () => {
   const dispatch = useDispatch();
 
   const loadConfiguration = () => {
-    Promise.all(
-      [
-        configService.getClasses(),
-        configService.getRaids(),
-        userService.get()
-      ]
-    ).then(([classes, raids, user]) => {
-      dispatch(setClasses(classes.items));
-      dispatch(setRaids(raids.items));
-      dispatch(setUser(user));
-    }).catch((error) => {
-      // TODO: Handle error
-      console.error(error);
-    });
+    userService
+      .get()
+      .then((user) => {
+        Promise
+          .all([
+            configService.getClasses(),
+            configService.getRaids()
+          ])
+          .then(([classes, raids]) => {
+            dispatch(setClasses(classes.items));
+            dispatch(setRaids(raids.items));
+
+            dispatch(setUser(user));
+          })
+          .catch((error) => {
+            // TODO: page error
+            console.error(error);
+          });
+      });
   };
 
   return {
