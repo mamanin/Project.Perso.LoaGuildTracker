@@ -46,7 +46,7 @@ public record User : DocumentEntity
 
         user.DomainEvents.Add(new UserCreatedEvent
         {
-            UserId = userId
+            UserId = user.UserId
         });
 
         return user;

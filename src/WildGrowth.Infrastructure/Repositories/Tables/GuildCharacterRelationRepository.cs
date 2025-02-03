@@ -16,6 +16,10 @@ public class GuildCharacterRelationRepository : TableStorageRepository<GuildChar
         : base(context, serviceClient, options.Value.GuildCharacterTableName) { }
 
     /// <inheritdoc />
+    public async Task<GuildCharacterRelation?> GetAsync(Guid guildId, Guid characterId, CancellationToken cancellationToken = default)
+        => await base.GetAsync(guildId.ToString(), characterId.ToString(), cancellationToken);
+
+    /// <inheritdoc />
     public async Task<GuildCharacterRelation[]> GetByGuildIdAsync(Guid guildId, CancellationToken cancellationToken = default)
         => await GetByPartitionKeyAsync(guildId.ToString(), cancellationToken)
             .ToArrayAsync(cancellationToken);
@@ -47,6 +51,6 @@ public class GuildCharacterRelationRepository : TableStorageRepository<GuildChar
         => base.CreateAsync(userCharacter, cancellationToken);
     
     /// <inheritdoc />
-    public Task RemoveAsync(Guid guildId, Guid characterId, CancellationToken cancellationToken = default)
-        => base.RemoveAsync(guildId.ToString(), characterId.ToString(), cancellationToken);
+    public new Task RemoveAsync(GuildCharacterRelation userCharacter, CancellationToken cancellationToken = default)
+        => base.RemoveAsync(userCharacter, cancellationToken);
 }

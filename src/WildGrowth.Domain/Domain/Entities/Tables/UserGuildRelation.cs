@@ -1,26 +1,13 @@
-﻿using Azure;
-using Azure.Data.Tables;
-using WildGrowth.Domain.Entities.Abstractions;
+﻿using WildGrowth.Domain.Entities.Tables.Abstractions;
+using WildGrowth.Domain.Events;
 
 namespace WildGrowth.Domain.Entities.Tables;
 
 /// <summary>
 ///     Represents a registration of a user to a guild.
 /// </summary>
-public record UserGuildRelation : DomainEntity, ITableEntity
+public record UserGuildRelation : NotifyingTableEntity
 {
-    /// <inheritdoc />
-    public string PartitionKey { get; set; } = string.Empty;
-
-    /// <inheritdoc />
-    public string RowKey { get; set; } = string.Empty;
-
-    /// <inheritdoc />
-    public DateTimeOffset? Timestamp { get; set; }
-
-    /// <inheritdoc />
-    public ETag ETag { get; set; }
-
     /// <summary>
     ///     Identifier of the user.
     /// </summary>
@@ -70,7 +57,8 @@ public record UserGuildRelation : DomainEntity, ITableEntity
     /// <param name="isAdmin"></param>
     /// <returns></returns>
     public static UserGuildRelation Create(Guid userId, Guid guildId, string pseudo, string guildName, int order, bool isAdmin = false)
-        => new()
+    {
+        var relation = new UserGuildRelation
         {
             UserId = userId,
             GuildId = guildId,
@@ -79,4 +67,13 @@ public record UserGuildRelation : DomainEntity, ITableEntity
             Order = order,
             IsAdministrator = isAdmin
         };
+        
+        relation.DomainEvents.Add(new GuildRegistrationCreatedEvent
+        {
+            UserId = relation.UserId,
+            GuildId = relation.GuildId
+        });
+
+        return relation;
+    }
 }

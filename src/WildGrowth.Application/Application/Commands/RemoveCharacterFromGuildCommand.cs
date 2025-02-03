@@ -53,10 +53,17 @@ public class RemoveCharacterFromGuildCommandHandler : IRequestHandler<RemoveChar
     }
 
     /// <inheritdoc />
-    public Task Handle(RemoveCharacterFromGuildCommand request, CancellationToken cancellationToken = default)
-        => _guildCharacterRelationRepository.RemoveAsync(
-            request.GuildId,
-            request.CharacterId,
-            cancellationToken);
+    public async Task Handle(RemoveCharacterFromGuildCommand request, CancellationToken cancellationToken = default)
+    {
+        var relation = await _guildCharacterRelationRepository.GetAsync(request.GuildId, request.CharacterId, cancellationToken);
+        
+        if (relation is null)
+            return;
+
+        await _guildCharacterRelationRepository.RemoveAsync(
+            relation.Delete(),
+            cancellationToken
+        );
+    }
 }
 

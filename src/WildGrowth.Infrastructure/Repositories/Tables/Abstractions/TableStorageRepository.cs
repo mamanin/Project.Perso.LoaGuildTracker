@@ -1,6 +1,7 @@
 ﻿using System.Runtime.CompilerServices;
 using Azure;
 using Azure.Data.Tables;
+using WildGrowth.Domain.Entities.Tables.Abstractions;
 using WildGrowth.Persistence;
 using WildGrowth.Repositories.Tables.Clients;
 
@@ -10,7 +11,7 @@ namespace WildGrowth.Repositories.Tables.Abstractions;
 ///     Represents a repository for a <see cref="ITableEntity"/>.
 /// </summary>
 /// <typeparam name="T"></typeparam>
-public abstract class TableStorageRepository<T> where T : class, ITableEntity
+public abstract class TableStorageRepository<T> where T : NotifyingTableEntity
 {
     /// <summary>
     ///     Client for the table.
@@ -147,12 +148,11 @@ public abstract class TableStorageRepository<T> where T : class, ITableEntity
     /// <summary>
     ///     Removes an entity.
     /// </summary>
-    /// <param name="partitionKey"></param>
-    /// <param name="rowKey"></param>
+    /// <param name="entity"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    protected Task RemoveAsync(string partitionKey, string rowKey, CancellationToken cancellationToken = default)
-        => _client.DeleteEntityAsync(partitionKey, rowKey, ETag.All, cancellationToken);
+    protected Task RemoveAsync(T entity, CancellationToken cancellationToken = default)
+        => _client.DeleteEntityAsync(entity, ETag.All, cancellationToken);
 
     /// <summary>
     ///     Executes a transaction.

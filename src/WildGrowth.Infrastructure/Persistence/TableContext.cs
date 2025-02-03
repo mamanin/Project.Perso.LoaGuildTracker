@@ -1,4 +1,5 @@
-﻿using MediatR;
+﻿using Azure.Data.Tables;
+using MediatR;
 using Microsoft.Extensions.Logging;
 using WildGrowth.Domain.Entities.Abstractions;
 using WildGrowth.Domain.Events.Abstractions;
@@ -25,25 +26,24 @@ public class TableContext : ITableContext, IUnitOfWorkTableBehavior
         _publisher = publisher;
     }
 
-    /// <summary>
-    ///     Registers the <see cref="DomainEvent"/> of the specified entity.
-    /// </summary>
-    /// <param name="entity"></param>
-    /// <typeparam name="T"></typeparam>
-    public void RegisterEvents<T>(T entity)
+    /// <inheritdoc />
+    public void RegisterEvents<T>(T entity) where T : DomainEntity, ITableEntity
     {
         if (!typeof(DomainEntity).IsAssignableFrom(typeof(T)))
             return;
 
-        DomainEvents.AddRange((entity as DomainEntity)!.DomainEvents);
+        DomainEvents.AddRange(entity.DomainEvents);
 
-        (entity as DomainEntity)!.DomainEvents.Clear();
+        entity.DomainEvents.Clear();
     }
 
-    /// <summary>
-    ///     Publishes the registered <see cref="DomainEvent"/>.
-    /// </summary>
-    /// <param name="cancellationToken"></param>
+    /// <inheritdoc />
+    public void RegisterEvents<T>(IEnumerable<T> entities) where T : DomainEntity, ITableEntity
+    {
+        entities.ToList().ForEach(RegisterEvents);
+    }
+
+    /// <inheritdoc />
     public async Task PublishEventsAsync(CancellationToken cancellationToken = default)
     {
         foreach (var domainEvent in DomainEvents)

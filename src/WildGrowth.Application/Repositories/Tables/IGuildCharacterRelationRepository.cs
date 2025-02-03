@@ -8,6 +8,15 @@ namespace WildGrowth.Repositories.Tables;
 public interface IGuildCharacterRelationRepository
 {
     /// <summary>
+    ///     Get a <see cref="GuildCharacterRelation"/> by its primary key.
+    /// </summary>
+    /// <param name="guildId"></param>
+    /// <param name="characterId"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    Task<GuildCharacterRelation?> GetAsync(Guid guildId, Guid characterId, CancellationToken cancellationToken = default);
+    
+    /// <summary>
     ///     Get all <see cref="GuildCharacterRelation"/> for a given guild.
     /// </summary>
     /// <param name="guildId"></param>
@@ -43,9 +52,8 @@ public interface IGuildCharacterRelationRepository
     /// <summary>
     ///     Remove a <see cref="GuildCharacterRelation"/>.
     /// </summary>
-    /// <param name="guildId"></param>
-    /// <param name="characterId"></param>
+    /// <param name="userCharacter"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task RemoveAsync(Guid guildId, Guid characterId, CancellationToken cancellationToken = default);
+    Task RemoveAsync(GuildCharacterRelation userCharacter, CancellationToken cancellationToken = default);
 }

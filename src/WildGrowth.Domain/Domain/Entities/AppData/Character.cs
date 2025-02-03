@@ -75,7 +75,7 @@ public record Character : DocumentEntity
 
         character.DomainEvents.Add(new CharacterCreatedEvent
         {
-            UserId = userId,
+            UserId = character.OwnerId,
             CharacterId = character.CharacterId,
             CharacterName = character.Name
         });

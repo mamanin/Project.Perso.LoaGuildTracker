@@ -1,27 +1,13 @@
 ﻿using System.Text.Json.Serialization;
-using Azure;
-using Azure.Data.Tables;
-using WildGrowth.Domain.Entities.Abstractions;
+using WildGrowth.Domain.Entities.Tables.Abstractions;
 
 namespace WildGrowth.Domain.Entities.Tables;
 
 /// <summary>
 ///     Represents the user access roles.
 /// </summary>
-public record UserAccessRole : DomainEntity, ITableEntity
+public record UserAccessRole : NotifyingTableEntity
 {
-    /// <inheritdoc />
-    public string PartitionKey { get; set; } = string.Empty;
-
-    /// <inheritdoc />
-    public string RowKey { get; set; } = string.Empty;
-
-    /// <inheritdoc />
-    public DateTimeOffset? Timestamp { get; set; }
-
-    /// <inheritdoc />
-    public ETag ETag { get; set; }
-    
     /// <summary>
     ///     Identifier of the user.
     /// </summary>
