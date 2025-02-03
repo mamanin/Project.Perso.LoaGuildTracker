@@ -18,56 +18,86 @@ public static class RolesPermissionsConfiguration
             {
                 Roles.ConfigurationReader, new Dictionary<string, IEnumerable<ActionType>>
                 {
-                    { Permissions.ConfigRaids, [ActionType.Get] },
-                    { Permissions.ConfigClasses, [ActionType.Get] }
+                    {
+                        Permissions.ConfigRaids, [ActionType.Get]
+                    },
+                    {
+                        Permissions.ConfigClasses, [ActionType.Get]
+                    }
                 }
             },
             {
                 Roles.CharacterDefault, new Dictionary<string, IEnumerable<ActionType>>
                 {
-                    { Permissions.Character, [ActionType.List, ActionType.Create] }
+                    {
+                        Permissions.Character, [ActionType.List, ActionType.Create]
+                    }
                 }
             },
             {
                 Roles.GuildDefault, new Dictionary<string, IEnumerable<ActionType>>
                 {
-                    { Permissions.Guild, [ActionType.List, ActionType.Create] },
-                    { Permissions.GuildRegister, [ActionType.Create] }
+                    {
+                        Permissions.Guild, [ActionType.List, ActionType.Create]
+                    },
+                    {
+                        Permissions.GuildRegister, [ActionType.Create]
+                    }
                 }
             },
             {
                 Roles.UserBase, new Dictionary<string, IEnumerable<ActionType>>
                 {
-                    { Permissions.UserSelf, [ActionType.Create, ActionType.Update] }
+                    {
+                        Permissions.UserSelf, [ActionType.Create, ActionType.Update]
+                    }
                 }
             },
             {
                 Roles.CharacterOwner, new Dictionary<string, IEnumerable<ActionType>>
                 {
-                    { Permissions.Character, [ActionType.Get, ActionType.Update, ActionType.Delete] },
-                    { Permissions.CharacterTracker, [ActionType.Update] }
+                    {
+                        Permissions.Character, [ActionType.Get, ActionType.Update, ActionType.Delete]
+                    },
+                    {
+                        Permissions.CharacterTracker, [ActionType.Update]
+                    }
                 }
             },
             {
                 Roles.GuildMember, new Dictionary<string, IEnumerable<ActionType>>
                 {
-                    { Permissions.Guild, [ActionType.Get] },
-                    { Permissions.GuildCode, [ActionType.Get] },
-                    { Permissions.GuildTracker, [ActionType.List] },
-                    { Permissions.GuildPubSubToken, [ActionType.Get] },
-                    { Permissions.GuildCharacterRegister, [ActionType.Create] }
+                    {
+                        Permissions.Guild, [ActionType.Get]
+                    },
+                    {
+                        Permissions.GuildCode, [ActionType.Get]
+                    },
+                    {
+                        Permissions.GuildTracker, [ActionType.List]
+                    },
+                    {
+                        Permissions.GuildPubSubToken, [ActionType.Get]
+                    },
+                    {
+                        Permissions.GuildCharacterRegister, [ActionType.Create]
+                    }
                 }
             },
             {
                 Roles.GuildCharacterOwner, new Dictionary<string, IEnumerable<ActionType>>
                 {
-                    { Permissions.GuildCharacter, [ActionType.Delete] }
+                    {
+                        Permissions.GuildCharacter, [ActionType.Delete]
+                    }
                 }
             },
             {
                 Roles.GuildOwner, new Dictionary<string, IEnumerable<ActionType>>
                 {
-                    { Permissions.GuildCharacter, [ActionType.Delete] }
+                    {
+                        Permissions.GuildCharacter, [ActionType.Delete]
+                    }
                 }
             }
         }.ToFrozenDictionary();

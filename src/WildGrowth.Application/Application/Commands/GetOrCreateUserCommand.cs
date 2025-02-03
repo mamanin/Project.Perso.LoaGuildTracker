@@ -44,7 +44,7 @@ public class GetOrCreateUserCommandHandler : IRequestHandler<GetOrCreateUserComm
 
         if (user is not null)
             return user;
-        
+
         return await _userRepository.CreateAsync(
             User.Create(request.ObjectId!.Value),
             cancellationToken);

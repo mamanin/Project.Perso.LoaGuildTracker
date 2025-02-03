@@ -70,7 +70,7 @@ public static class ServiceCollectionExtensions
             };
         });
 #pragma warning restore EXTEXP0018
-        
+
         // Add CORS
         services.AddCors(options =>
         {
@@ -143,11 +143,11 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IUserGuildRelationRepository, UserGuildRelationRepository>();
         services.AddScoped<IGuildCharacterRelationRepository, GuildCharacterRelationRepository>();
         services.AddScoped<IGuildSharedCodeRepository, GuildSharedCodeRepository>();
-        
+
         // Add services
         services.AddScoped<IBusinessEventService, WebPubSubService>();
         services.AddScoped<IAuthenticationService, AuthenticationService>();
-        
+
         // Add factories
         services.AddScoped<IUserAccessRoleFactory, UserAccessRoleFactory>();
 

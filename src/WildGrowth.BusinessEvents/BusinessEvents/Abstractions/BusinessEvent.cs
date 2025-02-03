@@ -11,7 +11,7 @@ public abstract class BusinessEvent
     ///     The name of the event.
     /// </summary>
     public abstract string EventName { get; protected set; }
-    
+
     /// <summary>
     ///     Timestamp of the event.
     /// </summary>

@@ -12,22 +12,22 @@ public class GuildCharacterTrackerUpdatedEvent : BusinessEvent
 {
     /// <inheritdoc />
     public override string EventName { get; protected set; } = EventNames.CharacterTrackerUpdated;
-    
+
     /// <summary>
     ///     Identifier of the user.
     /// </summary>
     public required Guid UserId { get; set; }
-    
+
     /// <summary>
     ///     Identifier of the guild.
     /// </summary>
     public required Guid GuildId { get; set; }
-    
+
     /// <summary>
     ///     Identifier of the character.
     /// </summary>
     public required Guid CharacterId { get; set; }
-    
+
     /// <summary>
     ///     Updated tracker item.
     /// </summary>

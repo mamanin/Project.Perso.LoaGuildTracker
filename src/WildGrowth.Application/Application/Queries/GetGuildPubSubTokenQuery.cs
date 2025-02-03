@@ -25,7 +25,7 @@ public class GetGuildPubSubTokenQueryValidator : AbstractValidator<GetGuildPubSu
     {
         RuleFor(x => x as InjectableObjectIdRequest)
             .SetValidator(injectableUserIdRequestValidator);
-        
+
         RuleFor(x => x.GuildId)
             .NotNull()
             .NotEmpty();

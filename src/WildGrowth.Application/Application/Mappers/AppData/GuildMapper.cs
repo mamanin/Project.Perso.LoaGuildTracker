@@ -18,7 +18,7 @@ public partial class GuildMapper
     /// <returns></returns>
     [MapProperty(nameof(Guild.GuildId), nameof(GuildResponse.Id))]
     public static partial GuildResponse MapToGuildResponse(Guild request);
-    
+
     /// <summary>
     ///     Map a <see cref="Guild"/> to a <see cref="GuildSharedCode"/>.
     /// </summary>

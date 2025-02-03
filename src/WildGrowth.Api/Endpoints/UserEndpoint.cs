@@ -13,7 +13,7 @@ public class UserEndpoint : IEndpoint
         var users = endpoints
             .MapGroup(RoutesSegments.Users)
             .RequireAuthorization();
-        
+
         users
             .MapPost(
                 $"/{RoutesSegments.Me}",

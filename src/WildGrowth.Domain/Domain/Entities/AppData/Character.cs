@@ -107,13 +107,13 @@ public record Character : DocumentEntity
     {
         var existingItem = Tracker
             .FirstOrDefault(x => x.RaidType == item.RaidType);
-        
+
         if (existingItem is not null)
             Tracker.Remove(existingItem);
-        
+
         if (item.Progress is not RaidProgress.No)
             Tracker.Add(item);
-        
+
         DomainEvents.Add(new CharacterTrackerUpdatedEvent
         {
             UserId = OwnerId,

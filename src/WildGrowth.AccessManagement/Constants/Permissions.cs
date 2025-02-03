@@ -8,14 +8,14 @@ public static class Permissions
     // Config permissions
     public const string ConfigRaids = "config:raid";
     public const string ConfigClasses = "config:classes";
-    
+
     // User permissions
     public const string UserSelf = "user:me";
-    
+
     // Character permissions
     public const string Character = "character";
     public const string CharacterTracker = "character:tracker";
-    
+
     // Guild permissions
     public const string Guild = "guild";
     public const string GuildRegister = "guild:register";

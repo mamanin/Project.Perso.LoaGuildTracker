@@ -15,7 +15,7 @@ public interface IBusinessEventService
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
     Task<Uri> GetClientChannelAccessUriAsync(string userId, string channel, CancellationToken cancellationToken = default);
-    
+
     /// <summary>
     ///     Publishes a <see cref="BusinessEvent"/> to a channel.
     /// </summary>

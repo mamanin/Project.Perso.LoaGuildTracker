@@ -23,14 +23,14 @@ public class AccessManagementHandler : IEndpointFilter
     /// <param name="permission"></param>
     public AccessManagementHandler(
         IAuthenticationService authenticationService,
-        ActionType? actionType, 
+        ActionType? actionType,
         params string[] permission)
     {
         _authenticationService = authenticationService;
         _actionType = actionType;
         _permission = permission;
     }
-    
+
     /// <inheritdoc />
     public async ValueTask<object?> InvokeAsync(EndpointFilterInvocationContext context, EndpointFilterDelegate next)
     {
@@ -46,14 +46,13 @@ public class AccessManagementHandler : IEndpointFilter
             actionType.Value,
             context.HttpContext.RequestAborted
         );
-        
+
         if (!hasAccess)
             return ProblemDetailsResultsExtension.Forbidden();
-        
+
         return await next(context);
     }
 }
-
 
 /// <summary>
 ///     Extension methods for <see cref="RouteHandlerBuilder"/> to add access management handler.
@@ -68,7 +67,7 @@ public static class AccessManagementHandlerRouteHandlerBuilderExtensions
     /// <returns></returns>
     public static RouteHandlerBuilder RequiredPermissions(this RouteHandlerBuilder builder, params string[] permission)
         => RequiredPermissions(builder, null, permission);
-    
+
     /// <summary>
     ///     Check if the user has the required permissions for the given action type.
     /// </summary>
@@ -84,7 +83,7 @@ public static class AccessManagementHandlerRouteHandlerBuilderExtensions
 
             return await new AccessManagementHandler(authenticationService, actionType, permission).InvokeAsync(context, next);
         });
-        
+
         return builder;
     }
 }

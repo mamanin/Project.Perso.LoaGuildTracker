@@ -35,7 +35,7 @@ public record UserAccessRole : NotifyingTableEntity
         get => RolesPersistence.Split(',');
         init => RolesPersistence = string.Join(',', value);
     }
-    
+
     /// <summary>
     ///     Roles of the user.
     /// </summary>

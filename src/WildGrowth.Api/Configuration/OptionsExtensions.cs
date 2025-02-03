@@ -21,7 +21,7 @@ public static class OptionsExtensions
             .Bind(configuration.GetSection(ApplicationOptions.OptionsKey))
             .ValidateDataAnnotations()
             .ValidateOnStart();
-        
+
         services
             .AddOptions<AzureOptions>()
             .Bind(configuration.GetSection(AzureOptions.OptionsKey))

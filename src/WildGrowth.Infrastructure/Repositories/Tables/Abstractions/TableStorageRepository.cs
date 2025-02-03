@@ -88,8 +88,9 @@ public abstract class TableStorageRepository<T> where T : NotifyingTableEntity
     /// <returns></returns>
     protected async IAsyncEnumerable<T> GetPartitionItemsAsync(string partitionKey, string[] rowKeys, [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
-        var filter = $"{nameof(TableEntity.PartitionKey)} eq '{partitionKey}' and ({string.Join(" or ", rowKeys.Select(rowKey => $"{nameof(TableEntity.RowKey)} eq '{rowKey}'"))})";
-        
+        var filter =
+            $"{nameof(TableEntity.PartitionKey)} eq '{partitionKey}' and ({string.Join(" or ", rowKeys.Select(rowKey => $"{nameof(TableEntity.RowKey)} eq '{rowKey}'"))})";
+
         var query = _client.QueryAsync<T>(filter, cancellationToken: cancellationToken);
 
         await foreach (var row in query)
@@ -107,7 +108,7 @@ public abstract class TableStorageRepository<T> where T : NotifyingTableEntity
     protected async IAsyncEnumerable<T> GetByRowKeyAsync(string rowKey, [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
         var query = _client.QueryAsync<T>(x => x.RowKey == rowKey, cancellationToken: cancellationToken);
-        
+
         await foreach (var row in query)
         {
             yield return row;
@@ -144,7 +145,7 @@ public abstract class TableStorageRepository<T> where T : NotifyingTableEntity
     /// <returns></returns>
     protected Task CreateAsync(T entity, CancellationToken cancellationToken = default)
         => _client.AddEntityAsync(entity, cancellationToken);
-    
+
     /// <summary>
     ///     Removes an entity.
     /// </summary>
@@ -163,6 +164,6 @@ public abstract class TableStorageRepository<T> where T : NotifyingTableEntity
     /// <returns></returns>
     protected Task ExecuteTransactionAsync(TableTransactionActionType actionType, T[] entities, CancellationToken cancellationToken = default)
         => _client.SubmitTransactionAsync(
-            entities.Select(e => new TableTransactionAction(actionType, e)), 
+            entities.Select(e => new TableTransactionAction(actionType, e)),
             cancellationToken);
 }

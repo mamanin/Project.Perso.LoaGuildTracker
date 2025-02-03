@@ -15,7 +15,7 @@ public interface ITableContext
     /// <param name="entity"></param>
     /// <typeparam name="T"></typeparam>
     public void RegisterEvents<T>(T entity) where T : DomainEntity, ITableEntity;
-    
+
     /// <summary>
     ///     Register <see cref="DomainEvent"/> for a collection of entities.
     /// </summary>

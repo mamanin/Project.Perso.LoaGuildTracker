@@ -14,11 +14,21 @@ public static class ActionTypeConfiguration
     private static readonly FrozenDictionary<ActionType, IEnumerable<string>> ActionTypeDefinition =
         new Dictionary<ActionType, IEnumerable<string>>
         {
-            { ActionType.Get, [HttpMethod.Get.Method] },
-            { ActionType.List, [HttpMethod.Get.Method] },
-            { ActionType.Create, [HttpMethod.Post.Method] },
-            { ActionType.Update, [HttpMethod.Put.Method, HttpMethod.Patch.Method] },
-            { ActionType.Delete, [HttpMethod.Delete.Method] }
+            {
+                ActionType.Get, [HttpMethod.Get.Method]
+            },
+            {
+                ActionType.List, [HttpMethod.Get.Method]
+            },
+            {
+                ActionType.Create, [HttpMethod.Post.Method]
+            },
+            {
+                ActionType.Update, [HttpMethod.Put.Method, HttpMethod.Patch.Method]
+            },
+            {
+                ActionType.Delete, [HttpMethod.Delete.Method]
+            }
         }.ToFrozenDictionary();
 
     /// <summary>
@@ -29,7 +39,7 @@ public static class ActionTypeConfiguration
     /// <returns></returns>
     public static bool ActionContainsMethod(ActionType actionType, string method)
         => ActionTypeDefinition[actionType].Contains(method.ToUpper());
-    
+
     /// <summary>
     ///     Get action type by method.
     /// </summary>

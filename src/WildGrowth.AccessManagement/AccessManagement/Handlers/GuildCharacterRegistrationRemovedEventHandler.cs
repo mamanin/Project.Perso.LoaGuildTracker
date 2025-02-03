@@ -11,7 +11,7 @@ namespace WildGrowth.AccessManagement.Handlers;
 public class GuildCharacterRegistrationRemovedEventHandler : RemoveUserAccessRoleEventHandler<GuildCharacterRegistrationRemovedEvent>
 {
     public GuildCharacterRegistrationRemovedEventHandler(
-        IUserAccessRoleFactory userAccessRoleFactory, 
+        IUserAccessRoleFactory userAccessRoleFactory,
         IUserAccessRoleRepository userAccessRoleRepository)
         : base(userAccessRoleFactory, userAccessRoleRepository) { }
 }

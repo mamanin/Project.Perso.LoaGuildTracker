@@ -65,7 +65,7 @@ public class RegisterToGuildCommandHandler : IRequestHandler<RegisterToGuildComm
 
         if (guild is null)
             throw new NotFoundException($"Unable to find a {nameof(Guild)} with the code {request.Body.SharedCode}");
-        
+
         // TODO: check duplicate
 
         var user = await _userRepository.GetAsync(request.ObjectId!.Value, cancellationToken);

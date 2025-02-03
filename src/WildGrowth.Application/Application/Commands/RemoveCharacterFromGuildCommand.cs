@@ -13,7 +13,7 @@ public class RemoveCharacterFromGuildCommand : InjectableObjectIdRequest, IReque
 {
     [FromRoute(Name = nameof(GuildId))]
     public required Guid GuildId { get; init; }
-    
+
     [FromRoute(Name = nameof(CharacterId))]
     public required Guid CharacterId { get; init; }
 }
@@ -56,7 +56,7 @@ public class RemoveCharacterFromGuildCommandHandler : IRequestHandler<RemoveChar
     public async Task Handle(RemoveCharacterFromGuildCommand request, CancellationToken cancellationToken = default)
     {
         var relation = await _guildCharacterRelationRepository.GetAsync(request.GuildId, request.CharacterId, cancellationToken);
-        
+
         if (relation is null)
             return;
 
@@ -66,4 +66,3 @@ public class RemoveCharacterFromGuildCommandHandler : IRequestHandler<RemoveChar
         );
     }
 }
-

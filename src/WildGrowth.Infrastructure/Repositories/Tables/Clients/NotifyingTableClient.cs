@@ -8,7 +8,7 @@ namespace WildGrowth.Repositories.Tables.Clients;
 /// <summary>
 ///     Table client that notifies the <see cref="ITableContext"/> of new entities.
 /// </summary>
-public class NotifyingTableClient : TableClient 
+public class NotifyingTableClient : TableClient
 {
     /// <summary>
     ///     The context.
@@ -80,9 +80,9 @@ public class NotifyingTableClient : TableClient
     {
         if (entity is not NotifyingTableEntity notifyingTableEntity)
             throw new InvalidOperationException($"The entity must be of type {nameof(NotifyingTableEntity)}.");
-        
+
         var response = await operation();
-        
+
         if (!response.IsError)
             _context.RegisterEvents(notifyingTableEntity);
 
@@ -100,7 +100,7 @@ public class NotifyingTableClient : TableClient
     private async Task<Response<TOut>> HandleOperationResult<T, TOut>(Func<Task<Response<TOut>>> operation, IEnumerable<T> entities)
     {
         var response = await operation();
-        
+
         if (!response.GetRawResponse().IsError)
             entities
                 .OfType<NotifyingTableEntity>()

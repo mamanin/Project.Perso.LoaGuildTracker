@@ -27,11 +27,11 @@ public class CharacterConfiguration : IEntityTypeConfiguration<Character>
                     trBuilder
                         .Property(e => e.RaidType)
                         .HasMaxLength(10);
-                    
+
                     trBuilder
                         .Property(e => e.Mode)
                         .HasConversion<string>();
-                    
+
                     trBuilder
                         .Property(e => e.Progress)
                         .HasConversion<string>();

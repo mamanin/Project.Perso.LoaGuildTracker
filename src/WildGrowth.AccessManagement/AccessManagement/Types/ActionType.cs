@@ -9,22 +9,22 @@ public enum ActionType
     ///     Get action.
     /// </summary>
     Get,
-    
+
     /// <summary>
     ///     Get list action.
     /// </summary>
     List,
-    
+
     /// <summary>
     ///     Post action.
     /// </summary>
     Create,
-    
+
     /// <summary>
     ///     Put action.
     /// </summary>
     Update,
-    
+
     /// <summary>
     ///     Delete action.
     /// </summary>

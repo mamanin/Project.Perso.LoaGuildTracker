@@ -50,14 +50,14 @@ public record GuildCharacterRelation : NotifyingTableEntity
         string characterName,
         Guid userId)
     {
-        var relation =  new GuildCharacterRelation
+        var relation = new GuildCharacterRelation
         {
             GuildId = guildId,
             CharacterId = characterId,
             CharacterName = characterName,
             UserId = userId
         };
-        
+
         relation.DomainEvents.Add(new GuildCharacterRegistrationCreatedEvent
         {
             UserId = relation.UserId,

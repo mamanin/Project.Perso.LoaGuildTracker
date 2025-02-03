@@ -11,7 +11,7 @@ public class ApplicationOptions
     ///		The options key.
     /// </summary>
     public const string OptionsKey = "Application";
-    
+
     /// <summary>
     ///		The options key.
     /// </summary>

@@ -67,7 +67,7 @@ public record UserGuildRelation : NotifyingTableEntity
             Order = order,
             IsAdministrator = isAdmin
         };
-        
+
         relation.DomainEvents.Add(new GuildRegistrationCreatedEvent
         {
             UserId = relation.UserId,

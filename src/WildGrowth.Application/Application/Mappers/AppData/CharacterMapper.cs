@@ -27,7 +27,7 @@ public partial class CharacterMapper
     /// <returns></returns>
     [MapProperty(nameof(Character.CharacterId), nameof(CharacterResponse.Id))]
     public static partial CharacterDetailsResponse MapToCharacterDetailsResponse(Character request);
-    
+
     /// <summary>
     ///     Map a <see cref="UpdateCharacterTrackerRequest"/> to a <see cref="TrackerItem"/>.
     /// </summary>

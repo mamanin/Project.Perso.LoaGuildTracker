@@ -1,5 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-    
+
     <ItemGroup>
         <PackageReference Include="Azure.Messaging.WebPubSub"/>
         <PackageReference Include="FluentValidation"/>
@@ -12,7 +12,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\WildGrowth.BusinessEvents\WildGrowth.BusinessEvents.csproj" />
+        <ProjectReference Include="..\WildGrowth.BusinessEvents\WildGrowth.BusinessEvents.csproj"/>
         <ProjectReference Include="..\WildGrowth.Domain\WildGrowth.Domain.csproj"/>
     </ItemGroup>
 

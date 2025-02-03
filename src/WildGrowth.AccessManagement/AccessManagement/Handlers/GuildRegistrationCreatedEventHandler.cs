@@ -11,7 +11,7 @@ namespace WildGrowth.AccessManagement.Handlers;
 public class GuildRegistrationCreatedEventHandler : CreateUserAccessRoleEventHandler<GuildRegistrationCreatedEvent>
 {
     public GuildRegistrationCreatedEventHandler(
-        IUserAccessRoleFactory userAccessRoleFactory, 
+        IUserAccessRoleFactory userAccessRoleFactory,
         IUserAccessRoleRepository userAccessRoleRepository)
         : base(userAccessRoleFactory, userAccessRoleRepository) { }
 }
