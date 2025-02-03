@@ -8,7 +8,7 @@ namespace WildGrowth.AccessManagement.Handlers;
 /// <summary>
 ///     Handler for <see cref="GuildRegistrationCreatedEvent"/>.
 /// </summary>
-public class GuildRegistrationCreatedEventHandler : UserAccessRoleEventHandler<GuildRegistrationCreatedEvent>
+public class GuildRegistrationCreatedEventHandler : CreateUserAccessRoleEventHandler<GuildRegistrationCreatedEvent>
 {
     public GuildRegistrationCreatedEventHandler(
         IUserAccessRoleFactory userAccessRoleFactory, 

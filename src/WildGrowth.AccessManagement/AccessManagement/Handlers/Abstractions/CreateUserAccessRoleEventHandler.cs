@@ -10,12 +10,12 @@ namespace WildGrowth.AccessManagement.Handlers.Abstractions;
 ///     Class to handle <see cref="DomainEvent"/> and create <see cref="UserAccessRole"/>.
 /// </summary>
 /// <typeparam name="T"></typeparam>
-public class UserAccessRoleEventHandler<T> : INotificationHandler<T> where T : DomainEvent
+public class CreateUserAccessRoleEventHandler<T> : INotificationHandler<T> where T : DomainEvent
 {
     private readonly IUserAccessRoleFactory _userAccessRoleFactory;
     private readonly IUserAccessRoleRepository _userAccessRoleRepository;
 
-    public UserAccessRoleEventHandler(
+    public CreateUserAccessRoleEventHandler(
         IUserAccessRoleFactory userAccessRoleFactory,
         IUserAccessRoleRepository userAccessRoleRepository)
     {
