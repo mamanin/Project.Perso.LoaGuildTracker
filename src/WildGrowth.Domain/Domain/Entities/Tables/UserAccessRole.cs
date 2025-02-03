@@ -1,5 +1,4 @@
-﻿using System.Diagnostics;
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 using Azure;
 using Azure.Data.Tables;
 using WildGrowth.Domain.Entities.Abstractions;

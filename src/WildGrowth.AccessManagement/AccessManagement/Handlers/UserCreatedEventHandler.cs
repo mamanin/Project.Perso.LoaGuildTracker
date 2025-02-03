@@ -1,27 +1,17 @@
-﻿using MediatR;
-using WildGrowth.AccessManagement.Factory;
+﻿using WildGrowth.AccessManagement.Factory;
+using WildGrowth.AccessManagement.Handlers.Abstractions;
 using WildGrowth.Domain.Events;
 using WildGrowth.Repositories.Tables;
 
 namespace WildGrowth.AccessManagement.Handlers;
 
-public class UserCreatedEventHandler : INotificationHandler<UserCreatedEvent>
+/// <summary>
+///     Handler for <see cref="UserCreatedEvent"/>.
+/// </summary>
+public class UserCreatedEventHandler : UserAccessRoleEventHandler<UserCreatedEvent>
 {
-    private readonly IUserAccessRoleFactory _userAccessRoleFactory;
-    private readonly IUserAccessRoleRepository _userAccessRoleRepository;
-
     public UserCreatedEventHandler(
         IUserAccessRoleFactory userAccessRoleFactory,
         IUserAccessRoleRepository userAccessRoleRepository)
-    {
-        _userAccessRoleFactory = userAccessRoleFactory;
-        _userAccessRoleRepository = userAccessRoleRepository;
-    }
-
-    /// <inheritdoc />
-    public Task Handle(UserCreatedEvent notification, CancellationToken cancellationToken = default)
-        => _userAccessRoleRepository.CreateManyAsync(
-            _userAccessRoleFactory.Create(notification),
-            cancellationToken
-        );
+        : base(userAccessRoleFactory, userAccessRoleRepository) { }
 }

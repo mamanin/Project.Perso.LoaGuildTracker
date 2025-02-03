@@ -1,7 +1,6 @@
 ﻿using WildGrowth.Domain.Entities.Abstractions;
 using WildGrowth.Domain.Entities.Abstractions.Types;
 using WildGrowth.Domain.Events;
-using WildGrowth.Domain.Events.Abstractions;
 
 namespace WildGrowth.Domain.Entities.AppData;
 

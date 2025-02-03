@@ -1,7 +1,6 @@
 ﻿using System.Runtime.CompilerServices;
 using Azure;
 using Azure.Data.Tables;
-using Microsoft.Azure.Cosmos.Serialization.HybridRow.Schemas;
 using WildGrowth.Persistence;
 using WildGrowth.Repositories.Tables.Clients;
 

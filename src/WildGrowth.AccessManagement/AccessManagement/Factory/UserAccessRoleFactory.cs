@@ -28,24 +28,29 @@ public class UserAccessRoleFactory : IUserAccessRoleFactory
     public UserAccessRole[] Create(DomainEvent @event)
         => @event switch
         {
-            UserCreatedEvent e => [
+            UserCreatedEvent e =>
+            [
                 UserAccessRole.Create(e.UserId, $"/{RoutesSegments.GroupPath}/{RoutesSegments.Users}", [Roles.UserBase]),
                 UserAccessRole.Create(e.UserId, $"/{RoutesSegments.GroupPath}/{RoutesSegments.Configuration}", [Roles.ConfigurationReader]),
                 UserAccessRole.Create(e.UserId, $"/{RoutesSegments.GroupPath}/{RoutesSegments.Characters}", [Roles.CharacterDefault]),
                 UserAccessRole.Create(e.UserId, $"/{RoutesSegments.GroupPath}/{RoutesSegments.Guilds}", [Roles.GuildDefault])
             ],
-            CharacterCreatedEvent e => [
+            CharacterCreatedEvent e =>
+            [
                 UserAccessRole.Create(e.UserId, $"/{RoutesSegments.GroupPath}/{RoutesSegments.Characters}/{e.CharacterId}", [Roles.CharacterOwner])
             ],
-            GuildCreatedEvent e => [
+            GuildCreatedEvent e =>
+            [
                 UserAccessRole.Create(e.UserId, $"/{RoutesSegments.GroupPath}/{RoutesSegments.Guilds}/{e.GuildId}", [Roles.GuildOwner, Roles.GuildMember]),
             ],
-            // GuildRegistrationCreatedEvent => [
-            //     UserAccessRole.Create(e.UserId, $"/{RoutesSegments.GroupPath}/{RoutesSegments.Guilds}/{e.GuildId}", [Roles.GuildMember])
-            // ],
-            // GuildCharacterRegistrationCreatedEvent => [
-            //     UserAccessRole.Create(e.UserId, $"/{RoutesSegments.GroupPath}/{RoutesSegments.Guilds}/{e.GuildId}/{RoutesSegments.Characters}/{e.CharacterId}", [Roles.GuildCharOwner])
-            // ],
+            GuildRegistrationCreatedEvent e =>
+            [
+                UserAccessRole.Create(e.UserId, $"/{RoutesSegments.GroupPath}/{RoutesSegments.Guilds}/{e.GuildId}", [Roles.GuildMember])
+            ],
+            GuildCharacterRegistrationCreatedEvent e =>
+            [
+                UserAccessRole.Create(e.UserId, $"/{RoutesSegments.GroupPath}/{RoutesSegments.Guilds}/{e.GuildId}/{RoutesSegments.Characters}/{e.CharacterId}", [Roles.GuildCharacterOwner])
+            ],
             _ => []
         };
 }

@@ -1,6 +1,17 @@
-﻿namespace WildGrowth.AccessManagement.Handlers;
+﻿using WildGrowth.AccessManagement.Factory;
+using WildGrowth.AccessManagement.Handlers.Abstractions;
+using WildGrowth.Domain.Events;
+using WildGrowth.Repositories.Tables;
 
-public class GuildRegistrationCreatedEventHandler
+namespace WildGrowth.AccessManagement.Handlers;
+
+/// <summary>
+///     Handler for <see cref="GuildRegistrationCreatedEvent"/>.
+/// </summary>
+public class GuildRegistrationCreatedEventHandler : UserAccessRoleEventHandler<GuildRegistrationCreatedEvent>
 {
-    
+    public GuildRegistrationCreatedEventHandler(
+        IUserAccessRoleFactory userAccessRoleFactory, 
+        IUserAccessRoleRepository userAccessRoleRepository)
+        : base(userAccessRoleFactory, userAccessRoleRepository) { }
 }

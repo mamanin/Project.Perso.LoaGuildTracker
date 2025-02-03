@@ -1,6 +1,5 @@
 using WildGrowth.Configuration;
 using WildGrowth.Configuration.Constants;
-using WildGrowth.Constants;
 using WildGrowth.Endpoints.Abstractions;
 using WildGrowth.Extensions;
 
