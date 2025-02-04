@@ -120,9 +120,10 @@ public static class TableQueryFilterExtensions
         QueryFilterComparisonsType? comparisonType = QueryFilterComparisonsType.Equal)
         => propertyType switch
         {
-            not null when propertyType == typeof(Guid) => filter +
-                                                          $" {propertyName} {GetComparisonOperator(comparisonType ?? QueryFilterComparisonsType.Equal)} guid'{value}' ",
-            _ => filter + $" {propertyName} {GetComparisonOperator(comparisonType ?? QueryFilterComparisonsType.Equal)} '{value}' "
+            not null when propertyType == typeof(Guid)
+                => filter + $" {propertyName} {GetComparisonOperator(comparisonType ?? QueryFilterComparisonsType.Equal)} guid'{value}' ",
+            _
+                => filter + $" {propertyName} {GetComparisonOperator(comparisonType ?? QueryFilterComparisonsType.Equal)} '{value}' "
         };
 
     #endregion
