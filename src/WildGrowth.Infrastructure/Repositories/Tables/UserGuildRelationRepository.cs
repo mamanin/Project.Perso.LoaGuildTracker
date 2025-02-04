@@ -19,8 +19,7 @@ public class UserGuildRelationRepository : TableStorageRepository<UserGuildRelat
     /// <inheritdoc />
     public async Task<UserGuildRelation[]> GetByGuildAsync(Guid guildId, CancellationToken cancellationToken = default)
         => await QueryAsync(
-                TableQueryFilterExtensions.TableQueryFilter
-                    .WithRowKey(guildId.ToString()),
+                CreateQueryFilter(s => s.WithRowKey(guildId.ToString())),
                 cancellationToken)
             .ToArrayAsync(cancellationToken);
 
@@ -28,8 +27,7 @@ public class UserGuildRelationRepository : TableStorageRepository<UserGuildRelat
     public async Task<Dictionary<Guid, string>> GetDictionaryByUserIdAsync(Guid userId, CancellationToken cancellationToken = default)
     {
         var result = await QueryAsync(
-                TableQueryFilterExtensions.TableQueryFilter
-                    .WithPartitionKey(userId.ToString()),
+                CreateQueryFilter(s => s.WithPartitionKey(userId.ToString())),
                 cancellationToken)
             .ToListAsync(cancellationToken);
 

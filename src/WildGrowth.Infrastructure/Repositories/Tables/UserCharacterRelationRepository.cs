@@ -23,8 +23,7 @@ public class UserCharacterRelationRepository : TableStorageRepository<UserCharac
     /// <inheritdoc />
     public async Task<UserCharacterRelation[]> GetByUserIdAsync(Guid userId, CancellationToken cancellationToken = default)
         => await QueryAsync(
-                TableQueryFilterExtensions.TableQueryFilter
-                    .WithPartitionKey(userId.ToString()),
+                CreateQueryFilter(s => s.WithPartitionKey(userId.ToString())),
                 cancellationToken)
             .ToArrayAsync(cancellationToken);
 

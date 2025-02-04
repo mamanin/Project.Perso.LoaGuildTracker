@@ -13,14 +13,24 @@ namespace WildGrowth.Repositories.Tables.Abstractions;
 public abstract class TableStorageRepository<T> where T : NotifyingTableEntity
 {
     /// <summary>
-    ///     Client for the table.
+    ///     Default filter for the table.
     /// </summary>
+    private static string EmptyQueryFilter => string.Empty;
+    
     private readonly NotifyingTableClient _client;
 
     protected TableStorageRepository(ITableContext context, NotifyingTableServiceClient serviceClient, string tableName)
     {
         _client = serviceClient.GetTableClient(context, tableName);
     }
+    
+    /// <summary>
+    ///     Filter the query.
+    /// </summary>
+    /// <param name="filter"></param>
+    /// <returns></returns>
+    protected string CreateQueryFilter(Func<string, string> filter)
+        => filter(EmptyQueryFilter);
 
     /// <summary>
     ///     Gets an entity if it exists.

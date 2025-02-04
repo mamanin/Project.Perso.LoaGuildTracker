@@ -19,16 +19,14 @@ public class GuildSharedCodeRepository : TableStorageRepository<GuildSharedCode>
     /// <inheritdoc />
     public async Task<GuildSharedCode?> GetByCodeAsync(Guid sharedCode, CancellationToken cancellationToken = default)
         => await QueryAsync(
-                TableQueryFilterExtensions.TableQueryFilter
-                    .WithProperty(nameof(GuildSharedCode.SharedCode), typeof(Guid), sharedCode.ToString()),
+                CreateQueryFilter(s => s.WithProperty(nameof(GuildSharedCode.SharedCode), typeof(Guid), sharedCode.ToString())),
                 cancellationToken)
             .SingleOrDefaultAsync(cancellationToken);
 
     /// <inheritdoc />
     public async Task<GuildSharedCode?> GetCodeAsync(Guid guildId, CancellationToken cancellationToken)
         => await QueryAsync(
-                TableQueryFilterExtensions.TableQueryFilter
-                    .WithPartitionKey(guildId.ToString()),
+                CreateQueryFilter(s => s.WithPartitionKey(guildId.ToString())),
                 cancellationToken)
             .SingleOrDefaultAsync(cancellationToken);
 

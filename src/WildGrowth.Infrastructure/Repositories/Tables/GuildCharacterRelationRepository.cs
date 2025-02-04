@@ -23,16 +23,14 @@ public class GuildCharacterRelationRepository : TableStorageRepository<GuildChar
     /// <inheritdoc />
     public async Task<GuildCharacterRelation[]> GetByGuildIdAsync(Guid guildId, CancellationToken cancellationToken = default)
         => await QueryAsync(
-                TableQueryFilterExtensions.TableQueryFilter
-                    .WithPartitionKey(guildId.ToString()),
+                CreateQueryFilter(s => s.WithPartitionKey(guildId.ToString())),
                 cancellationToken)
             .ToArrayAsync(cancellationToken);
 
     /// <inheritdoc />
     public async Task<GuildCharacterRelation[]> GetByCharacterIdAsync(Guid characterId, CancellationToken cancellationToken = default)
         => await QueryAsync(
-                TableQueryFilterExtensions.TableQueryFilter
-                    .WithRowKey(characterId.ToString()),
+                CreateQueryFilter(s => s.WithRowKey(characterId.ToString())),
                 cancellationToken)
             .ToArrayAsync(cancellationToken);
 
@@ -40,11 +38,10 @@ public class GuildCharacterRelationRepository : TableStorageRepository<GuildChar
     public async Task<Dictionary<Guid, string>> GetDictionaryByUserIdAsync(Guid guildId, Guid userId, CancellationToken cancellationToken = default)
     {
         var result = await QueryAsync(
-                TableQueryFilterExtensions
-                    .TableQueryFilter
+                CreateQueryFilter(s => s
                     .WithPartitionKey(guildId.ToString())
                     .And()
-                    .WithProperty(nameof(GuildCharacterRelation.UserId), typeof(Guid), userId.ToString()),
+                    .WithProperty(nameof(GuildCharacterRelation.UserId), typeof(Guid), userId.ToString())),
                 cancellationToken)
             .ToArrayAsync(cancellationToken);
 

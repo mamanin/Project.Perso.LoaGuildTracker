@@ -20,22 +20,20 @@ public class UserAccessRoleRepository : TableStorageRepository<UserAccessRole>, 
     /// <inheritdoc />
     public async Task<UserAccessRole[]> GetUserAccessRolesAsync(Guid userId, string[] paths, CancellationToken cancellationToken = default)
         => await QueryAsync(
-                TableQueryFilterExtensions
-                    .TableQueryFilter
+                CreateQueryFilter(s => s
                     .WithPartitionKey(userId.ToString())
                     .And()
-                    .In(paths.Select(path => string.Empty.WithRowKey(path))),
+                    .In(paths.Select(path => string.Empty.WithRowKey(path)))),
                 cancellationToken)
             .ToArrayAsync(cancellationToken);
 
     /// <inheritdoc />
     public async Task<UserAccessRole[]> GetUserAccessRolesWithBaseAsync(Guid userId, string[] paths, CancellationToken cancellationToken = default)
         => await QueryAsync(
-                TableQueryFilterExtensions
-                    .TableQueryFilter
+                CreateQueryFilter(s => s
                     .WithPartitionKey(userId.ToString())
                     .And()
-                    .In(paths.Select(path => string.Empty.WithRowKeyStartsWith(path))),
+                    .In(paths.Select(path => string.Empty.WithRowKeyStartsWith(path)))),
                 cancellationToken)
             .ToArrayAsync(cancellationToken);
 

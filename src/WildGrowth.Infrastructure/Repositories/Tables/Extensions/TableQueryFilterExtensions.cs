@@ -11,11 +11,6 @@ public static class TableQueryFilterExtensions
     #region Core
 
     /// <summary>
-    ///     Default filter for the table.
-    /// </summary>
-    public static string TableQueryFilter => string.Empty;
-
-    /// <summary>
     ///     Adds an 'and' to the filter.
     /// </summary>
     /// <param name="filter"></param>
