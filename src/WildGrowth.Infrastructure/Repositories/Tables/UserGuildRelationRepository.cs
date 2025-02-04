@@ -29,7 +29,7 @@ public class UserGuildRelationRepository : TableStorageRepository<UserGuildRelat
         var result = await QueryAsync(
                 CreateQueryFilter(s => s.WithPartitionKey(userId.ToString())),
                 cancellationToken)
-            .ToListAsync(cancellationToken);
+            .ToArrayAsync(cancellationToken);
 
         return result.ToDictionary(
             x => x.GuildId,

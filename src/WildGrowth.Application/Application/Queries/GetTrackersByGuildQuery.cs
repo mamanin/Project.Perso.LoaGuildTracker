@@ -62,13 +62,13 @@ public class GetTrackersByGuildQueryHandler : IQueryHandler<GetTrackersByGuildQu
         var users = await usersTask;
         var characters = await charactersTask;
 
-        var charactersDetailsB = await _characterRepository
+        var charactersDetails = await _characterRepository
             .GetManyAsync<CharacterDetailsResponse>(
                 characters.Select(x => $"{DocumentType.CharacterDocument}|{x.CharacterId}"),
                 cancellationToken);
 
         return users
             .Select(user => UserTrackerResponse
-                .Create(user, characters, charactersDetailsB));
+                .Create(user, characters, charactersDetails));
     }
 }

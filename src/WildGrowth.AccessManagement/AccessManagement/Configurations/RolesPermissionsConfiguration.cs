@@ -12,11 +12,11 @@ public static class RolesPermissionsConfiguration
     /// <summary>
     ///     Definition of roles permissions.
     /// </summary>
-    public static readonly FrozenDictionary<string, IDictionary<string, IEnumerable<ActionType>>> RolesPermissionsDefinition =
-        new Dictionary<string, IDictionary<string, IEnumerable<ActionType>>>
+    public static readonly IReadOnlyDictionary<string, IReadOnlyDictionary<string, IReadOnlyCollection<ActionType>>> RolesPermissionsDefinition =
+        new Dictionary<string, IReadOnlyDictionary<string, IReadOnlyCollection<ActionType>>>
         {
             {
-                Roles.ConfigurationReader, new Dictionary<string, IEnumerable<ActionType>>
+                Roles.ConfigurationReader, new Dictionary<string, IReadOnlyCollection<ActionType>>
                 {
                     {
                         Permissions.ConfigRaids, [ActionType.Get]
@@ -27,7 +27,7 @@ public static class RolesPermissionsConfiguration
                 }
             },
             {
-                Roles.CharacterDefault, new Dictionary<string, IEnumerable<ActionType>>
+                Roles.CharacterDefault, new Dictionary<string, IReadOnlyCollection<ActionType>>
                 {
                     {
                         Permissions.Character, [ActionType.List, ActionType.Create]
@@ -35,7 +35,7 @@ public static class RolesPermissionsConfiguration
                 }
             },
             {
-                Roles.GuildDefault, new Dictionary<string, IEnumerable<ActionType>>
+                Roles.GuildDefault, new Dictionary<string, IReadOnlyCollection<ActionType>>
                 {
                     {
                         Permissions.Guild, [ActionType.List, ActionType.Create]
@@ -46,7 +46,7 @@ public static class RolesPermissionsConfiguration
                 }
             },
             {
-                Roles.UserBase, new Dictionary<string, IEnumerable<ActionType>>
+                Roles.UserBase, new Dictionary<string, IReadOnlyCollection<ActionType>>
                 {
                     {
                         Permissions.UserSelf, [ActionType.Create, ActionType.Update]
@@ -54,7 +54,7 @@ public static class RolesPermissionsConfiguration
                 }
             },
             {
-                Roles.CharacterOwner, new Dictionary<string, IEnumerable<ActionType>>
+                Roles.CharacterOwner, new Dictionary<string, IReadOnlyCollection<ActionType>>
                 {
                     {
                         Permissions.Character, [ActionType.Get, ActionType.Update, ActionType.Delete]
@@ -65,7 +65,7 @@ public static class RolesPermissionsConfiguration
                 }
             },
             {
-                Roles.GuildMember, new Dictionary<string, IEnumerable<ActionType>>
+                Roles.GuildMember, new Dictionary<string, IReadOnlyCollection<ActionType>>
                 {
                     {
                         Permissions.Guild, [ActionType.Get]
@@ -88,7 +88,7 @@ public static class RolesPermissionsConfiguration
                 }
             },
             {
-                Roles.GuildCharacterOwner, new Dictionary<string, IEnumerable<ActionType>>
+                Roles.GuildCharacterOwner, new Dictionary<string, IReadOnlyCollection<ActionType>>
                 {
                     {
                         Permissions.GuildCharacter, [ActionType.Delete]
@@ -96,7 +96,7 @@ public static class RolesPermissionsConfiguration
                 }
             },
             {
-                Roles.GuildOwner, new Dictionary<string, IEnumerable<ActionType>>
+                Roles.GuildOwner, new Dictionary<string, IReadOnlyCollection<ActionType>>
                 {
                     {
                         Permissions.GuildCharacter, [ActionType.Delete]

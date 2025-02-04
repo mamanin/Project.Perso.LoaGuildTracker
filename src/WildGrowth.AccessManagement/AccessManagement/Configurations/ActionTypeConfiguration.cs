@@ -11,8 +11,8 @@ public static class ActionTypeConfiguration
     /// <summary>
     ///     Definition of action types.
     /// </summary>
-    private static readonly FrozenDictionary<ActionType, IEnumerable<string>> ActionTypeDefinition =
-        new Dictionary<ActionType, IEnumerable<string>>
+    private static readonly IReadOnlyDictionary<ActionType, IReadOnlyCollection<string>> ActionTypeDefinition =
+        new Dictionary<ActionType, IReadOnlyCollection<string>>
         {
             {
                 ActionType.Get, [HttpMethod.Get.Method]
