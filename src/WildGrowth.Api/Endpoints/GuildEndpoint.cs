@@ -40,7 +40,7 @@ public class GuildEndpoint : IEndpoint
                     return Results.Ok(result);
                 })
             .InjectObjectId()
-            .RequiredPermissions(ActionType.List, Permissions.Guild)
+            .Authorize(ActionType.List, Permissions.Guild)
             .Validate<GetGuildsQuery>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -67,7 +67,7 @@ public class GuildEndpoint : IEndpoint
 
                     return Results.Ok(result);
                 })
-            .RequiredPermissions(Permissions.Guild)
+            .Authorize(Permissions.Guild)
             .Validate<GetGuildQuery>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -94,7 +94,7 @@ public class GuildEndpoint : IEndpoint
 
                     return Results.Ok(result);
                 })
-            .RequiredPermissions(Permissions.GuildCode)
+            .Authorize(Permissions.GuildCode)
             .Validate<GetGuildSharedCodeQuery>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -122,7 +122,7 @@ public class GuildEndpoint : IEndpoint
                     return Results.Ok(result);
                 })
             .InjectObjectId()
-            .RequiredPermissions(ActionType.List, Permissions.GuildCharacter)
+            .Authorize(ActionType.List, Permissions.GuildCharacter)
             .Validate<GetUserCharactersByGuildQuery>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -148,7 +148,7 @@ public class GuildEndpoint : IEndpoint
 
                     return Results.Ok(result);
                 })
-            .RequiredPermissions(ActionType.List, Permissions.GuildTracker)
+            .Authorize(ActionType.List, Permissions.GuildTracker)
             .Validate<GetTrackersByGuildQuery>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -175,7 +175,7 @@ public class GuildEndpoint : IEndpoint
                     return Results.Ok(result);
                 })
             .InjectObjectId()
-            .RequiredPermissions(Permissions.GuildPubSubToken)
+            .Authorize(Permissions.GuildPubSubToken)
             .Validate<GetGuildPubSubTokenQuery>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -201,7 +201,7 @@ public class GuildEndpoint : IEndpoint
                     return Results.Created(string.Empty, result);
                 })
             .InjectObjectId()
-            .RequiredPermissions(Permissions.Guild)
+            .Authorize(Permissions.Guild)
             .Validate<CreateGuildCommand>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -227,7 +227,7 @@ public class GuildEndpoint : IEndpoint
                     return Results.Created(string.Empty, result);
                 })
             .InjectObjectId()
-            .RequiredPermissions(Permissions.GuildRegister)
+            .Authorize(Permissions.GuildRegister)
             .Validate<RegisterToGuildCommand>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -254,7 +254,7 @@ public class GuildEndpoint : IEndpoint
                     return Results.Created();
                 })
             .InjectObjectId()
-            .RequiredPermissions(Permissions.GuildCharacterRegister)
+            .Authorize(Permissions.GuildCharacterRegister)
             .Validate<RegisterCharacterToGuildCommand>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -281,7 +281,7 @@ public class GuildEndpoint : IEndpoint
                     return Results.Ok();
                 })
             .InjectObjectId()
-            .RequiredPermissions(Permissions.GuildCharacter)
+            .Authorize(Permissions.GuildCharacter)
             .Validate<RemoveCharacterFromGuildCommand>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)

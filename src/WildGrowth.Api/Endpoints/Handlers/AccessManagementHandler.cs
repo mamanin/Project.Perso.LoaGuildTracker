@@ -65,8 +65,8 @@ public static class AccessManagementHandlerRouteHandlerBuilderExtensions
     /// <param name="builder"></param>
     /// <param name="permission"></param>
     /// <returns></returns>
-    public static RouteHandlerBuilder RequiredPermissions(this RouteHandlerBuilder builder, params string[] permission)
-        => RequiredPermissions(builder, null, permission);
+    public static RouteHandlerBuilder Authorize(this RouteHandlerBuilder builder, params string[] permission)
+        => Authorize(builder, null, permission);
 
     /// <summary>
     ///     Check if the user has the required permissions for the given action type.
@@ -75,7 +75,7 @@ public static class AccessManagementHandlerRouteHandlerBuilderExtensions
     /// <param name="actionType"></param>
     /// <param name="permission"></param>
     /// <returns></returns>
-    public static RouteHandlerBuilder RequiredPermissions(this RouteHandlerBuilder builder, ActionType? actionType, params string[] permission)
+    public static RouteHandlerBuilder Authorize(this RouteHandlerBuilder builder, ActionType? actionType, params string[] permission)
     {
         builder.AddEndpointFilter(async (context, next) =>
         {

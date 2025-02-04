@@ -40,7 +40,7 @@ public class CharacterEndpoint : IEndpoint
                     return Results.Ok(result);
                 })
             .InjectObjectId()
-            .RequiredPermissions(ActionType.List, Permissions.Character)
+            .Authorize(ActionType.List, Permissions.Character)
             .Validate<GetCharactersQuery>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -66,7 +66,7 @@ public class CharacterEndpoint : IEndpoint
                     return Results.Created(string.Empty, result);
                 })
             .InjectObjectId()
-            .RequiredPermissions(Permissions.Character)
+            .Authorize(Permissions.Character)
             .Validate<CreateCharacterCommand>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -91,7 +91,7 @@ public class CharacterEndpoint : IEndpoint
 
                     return Results.Ok(result);
                 })
-            .RequiredPermissions(Permissions.Character)
+            .Authorize(Permissions.Character)
             .Validate<UpdateCharacterCommand>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -117,7 +117,7 @@ public class CharacterEndpoint : IEndpoint
 
                     return Results.Ok();
                 })
-            .RequiredPermissions(Permissions.CharacterTracker)
+            .Authorize(Permissions.CharacterTracker)
             .Validate<UpdateCharacterTrackerCommand>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
