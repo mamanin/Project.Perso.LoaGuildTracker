@@ -14,7 +14,16 @@ public interface IUserAccessRoleRepository
     /// <param name="paths"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    public Task<UserAccessRole[]> GetUserAccessRolesAsync(Guid userId, string[] paths, CancellationToken cancellationToken = default);
+    Task<UserAccessRole[]> GetUserAccessRolesAsync(Guid userId, string[] paths, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    ///     Gets a list of <see cref="UserAccessRole"/> by its <see cref="UserAccessRole.UserId"/> starting with a given list of <see cref="UserAccessRole.Path"/>.
+    /// </summary>
+    /// <param name="userId"></param>
+    /// <param name="paths"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    Task<UserAccessRole[]> GetUserAccessRolesWithBaseAsync(Guid userId, string[] paths, CancellationToken cancellationToken = default);
 
     /// <summary>
     ///     Creates multiple <see cref="UserAccessRole"/>.
@@ -22,7 +31,7 @@ public interface IUserAccessRoleRepository
     /// <param name="userAccessRoles"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    public Task CreateManyAsync(UserAccessRole[] userAccessRoles, CancellationToken cancellationToken = default);
+    Task CreateManyAsync(UserAccessRole[] userAccessRoles, CancellationToken cancellationToken = default);
 
     /// <summary>
     ///     Remove multiple <see cref="UserAccessRole"/>.
@@ -30,5 +39,5 @@ public interface IUserAccessRoleRepository
     /// <param name="userAccessRoles"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    public Task RemoveManyAsync(UserAccessRole[] userAccessRoles, CancellationToken cancellationToken = default);
+    Task RemoveManyAsync(UserAccessRole[] userAccessRoles, CancellationToken cancellationToken = default);
 }

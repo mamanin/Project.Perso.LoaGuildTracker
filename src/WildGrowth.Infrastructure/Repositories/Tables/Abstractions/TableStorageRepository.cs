@@ -1,5 +1,4 @@
-﻿using System.Runtime.CompilerServices;
-using Azure;
+﻿using Azure;
 using Azure.Data.Tables;
 using WildGrowth.Domain.Entities.Tables.Abstractions;
 using WildGrowth.Persistence;
@@ -16,7 +15,7 @@ public abstract class TableStorageRepository<T> where T : NotifyingTableEntity
     /// <summary>
     ///     Client for the table.
     /// </summary>
-    protected readonly NotifyingTableClient _client;
+    private readonly NotifyingTableClient _client;
 
     protected TableStorageRepository(ITableContext context, NotifyingTableServiceClient serviceClient, string tableName)
     {
@@ -32,20 +31,6 @@ public abstract class TableStorageRepository<T> where T : NotifyingTableEntity
     /// <returns></returns>
     private Task<NullableResponse<T>> GetEntityIfExistsAsync(string partitionKey, string rowKey, CancellationToken cancellationToken = default)
         => _client.GetEntityIfExistsAsync<T>(partitionKey, rowKey, cancellationToken: cancellationToken);
-
-    /// <summary>
-    ///     Checks if an entity exists.
-    /// </summary>
-    /// <param name="partitionKey"></param>
-    /// <param name="rowKey"></param>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
-    protected async Task<bool> CheckIfExistsAsync(string partitionKey, string rowKey, CancellationToken cancellationToken = default)
-    {
-        var result = await GetEntityIfExistsAsync(partitionKey, rowKey, cancellationToken);
-
-        return result.HasValue;
-    }
 
     /// <summary>
     ///     Gets an entity.
@@ -64,78 +49,15 @@ public abstract class TableStorageRepository<T> where T : NotifyingTableEntity
     }
 
     /// <summary>
-    ///     Get all entities with given partition key.
-    /// </summary>
-    /// <param name="partitionKey"></param>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
-    protected async IAsyncEnumerable<T> GetByPartitionKeyAsync(string partitionKey, [EnumeratorCancellation] CancellationToken cancellationToken = default)
-    {
-        var query = _client.QueryAsync<T>(x => x.PartitionKey == partitionKey, cancellationToken: cancellationToken);
-
-        await foreach (var row in query)
-        {
-            yield return row;
-        }
-    }
-
-    /// <summary>
-    ///     Get all entities with given partition key and row keys.
-    /// </summary>
-    /// <param name="partitionKey"></param>
-    /// <param name="rowKeys"></param>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
-    protected async IAsyncEnumerable<T> GetPartitionItemsAsync(string partitionKey, string[] rowKeys, [EnumeratorCancellation] CancellationToken cancellationToken = default)
-    {
-        var filter =
-            $"{nameof(TableEntity.PartitionKey)} eq '{partitionKey}' and ({string.Join(" or ", rowKeys.Select(rowKey => $"{nameof(TableEntity.RowKey)} eq '{rowKey}'"))})";
-
-        var query = _client.QueryAsync<T>(filter, cancellationToken: cancellationToken);
-
-        await foreach (var row in query)
-        {
-            yield return row;
-        }
-    }
-
-    /// <summary>
-    ///     Get all entities with given row key.
-    /// </summary>
-    /// <param name="rowKey"></param>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
-    protected async IAsyncEnumerable<T> GetByRowKeyAsync(string rowKey, [EnumeratorCancellation] CancellationToken cancellationToken = default)
-    {
-        var query = _client.QueryAsync<T>(x => x.RowKey == rowKey, cancellationToken: cancellationToken);
-
-        await foreach (var row in query)
-        {
-            yield return row;
-        }
-    }
-
-    /// <summary>
-    ///     Gets an entity with filter.
+    ///     Get entities with filter.
     /// </summary>
     /// <param name="filter"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    protected async Task<T?> GetOneWithFilterAsync(string filter, CancellationToken cancellationToken = default)
-        => await _client
-            .QueryAsync<T>(filter, cancellationToken: cancellationToken)
-            .SingleOrDefaultAsync(cancellationToken: cancellationToken);
-
-    /// <summary>
-    ///     Gets entities with filter.
-    /// </summary>
-    /// <param name="filter"></param>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
-    protected async Task<IEnumerable<T>> GetWithFilterAsync(string filter, CancellationToken cancellationToken = default)
-        => await _client
-            .QueryAsync<T>(filter, cancellationToken: cancellationToken)
-            .ToArrayAsync(cancellationToken: cancellationToken);
+    protected IAsyncEnumerable<T> QueryAsync(string filter, CancellationToken cancellationToken = default)
+    {
+        return _client.QueryAsync<T>(filter, cancellationToken: cancellationToken);
+    }
 
     /// <summary>
     ///     Creates a new entity.
@@ -163,7 +85,9 @@ public abstract class TableStorageRepository<T> where T : NotifyingTableEntity
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
     protected Task ExecuteTransactionAsync(TableTransactionActionType actionType, T[] entities, CancellationToken cancellationToken = default)
-        => _client.SubmitTransactionAsync(
-            entities.Select(e => new TableTransactionAction(actionType, e)),
-            cancellationToken);
+        => entities.Length > 0
+            ? _client.SubmitTransactionAsync(
+                entities.Select(e => new TableTransactionAction(actionType, e)),
+                cancellationToken)
+            : Task.CompletedTask;
 }

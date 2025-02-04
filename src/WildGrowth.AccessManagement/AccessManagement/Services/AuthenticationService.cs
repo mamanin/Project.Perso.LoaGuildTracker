@@ -37,29 +37,36 @@ public class AuthenticationService : IAuthenticationService
     /// <inheritdoc />
     public async Task<bool> HasAccessAsync(Guid userId, string? path, string[] permissions, ActionType actionType, CancellationToken cancellationToken = default)
     {
-        var userAccessRoles = await _userAccessRoleRepository.GetUserAccessRolesAsync(
-            userId,
-            RegexUtil
-                .PathRegex()
-                .Matches(path ?? string.Empty)
-                .Select((_, index) =>
-                    ("/" + string
-                        .Join("/",
-                            RegexUtil
-                                .PathRegex()
-                                .Matches(path ?? string.Empty)
-                                .Take(index + 1)
-                                .Select(m => m.Value)))
-                    .Replace("/", "%2F"))
-                .ToArray(),
-            cancellationToken);
+        var userAccessRoles = await _userAccessRoleRepository
+            .GetUserAccessRolesAsync(
+                userId,
+                RegexUtil
+                    .PathRegex()
+                    .Matches(path ?? string.Empty)
+                    .Select((_, index) =>
+                        ("/" + string
+                            .Join("/",
+                                RegexUtil
+                                    .PathRegex()
+                                    .Matches(path ?? string.Empty)
+                                    .Take(index + 1)
+                                    .Select(m => m.Value)))
+                        .Replace("/", "%2F"))
+                    .ToArray(),
+                cancellationToken);
 
         return permissions
             .All(permission => userAccessRoles
                 .SelectMany(uar => uar.Roles)
                 .Any(role =>
                     RolesPermissionsConfiguration
-                        .RolesPermissionsDefinition[role][permission]
-                        .Any(type => type == actionType)));
+                        .RolesPermissionsDefinition
+                        .TryGetValue(role, out var rolePermissions)
+                    && rolePermissions
+                        .TryGetValue(permission, out var permissionTypes)
+                    && permissionTypes
+                        .Any(type => type == actionType)
+                )
+            );
     }
 }

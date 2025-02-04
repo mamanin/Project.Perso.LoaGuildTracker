@@ -74,6 +74,9 @@ public static class RolesPermissionsConfiguration
                         Permissions.GuildCode, [ActionType.Get]
                     },
                     {
+                        Permissions.GuildCharacter, [ActionType.List]
+                    },
+                    {
                         Permissions.GuildTracker, [ActionType.List]
                     },
                     {

@@ -4,6 +4,7 @@ using WildGrowth.Options;
 using WildGrowth.Persistence;
 using WildGrowth.Repositories.Tables.Abstractions;
 using WildGrowth.Repositories.Tables.Clients;
+using WildGrowth.Repositories.Tables.Extensions;
 
 namespace WildGrowth.Repositories.Tables;
 
@@ -21,23 +22,30 @@ public class GuildCharacterRelationRepository : TableStorageRepository<GuildChar
 
     /// <inheritdoc />
     public async Task<GuildCharacterRelation[]> GetByGuildIdAsync(Guid guildId, CancellationToken cancellationToken = default)
-        => await GetByPartitionKeyAsync(guildId.ToString(), cancellationToken)
+        => await QueryAsync(
+                TableQueryFilterExtensions.TableQueryFilter
+                    .WithPartitionKey(guildId.ToString()),
+                cancellationToken)
             .ToArrayAsync(cancellationToken);
 
     /// <inheritdoc />
     public async Task<GuildCharacterRelation[]> GetByCharacterIdAsync(Guid characterId, CancellationToken cancellationToken = default)
-        => await GetByRowKeyAsync(characterId.ToString(), cancellationToken)
+        => await QueryAsync(
+                TableQueryFilterExtensions.TableQueryFilter
+                    .WithRowKey(characterId.ToString()),
+                cancellationToken)
             .ToArrayAsync(cancellationToken);
 
     /// <inheritdoc />
     public async Task<Dictionary<Guid, string>> GetDictionaryByUserIdAsync(Guid guildId, Guid userId, CancellationToken cancellationToken = default)
     {
-        var result = await _client
-            .QueryAsync<GuildCharacterRelation>(
-                x =>
-                    x.PartitionKey == guildId.ToString()
-                    && x.UserId == userId,
-                cancellationToken: cancellationToken)
+        var result = await QueryAsync(
+                TableQueryFilterExtensions
+                    .TableQueryFilter
+                    .WithPartitionKey(guildId.ToString())
+                    .And()
+                    .WithProperty(nameof(GuildCharacterRelation.UserId), typeof(Guid), userId.ToString()),
+                cancellationToken)
             .ToArrayAsync(cancellationToken);
 
         return result.ToDictionary(

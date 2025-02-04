@@ -22,9 +22,17 @@ public class GuildCharacterRegistrationRemovedEventHandler : INotificationHandle
     }
 
     /// <inheritdoc />
-    public Task Handle(GuildCharacterRegistrationRemovedEvent notification, CancellationToken cancellationToken = default)
-        => _userAccessRoleRepository.RemoveManyAsync(
-            _userAccessRoleFactory.Create(notification),
+    public async Task Handle(GuildCharacterRegistrationRemovedEvent notification, CancellationToken cancellationToken = default)
+    {
+        var result = await _userAccessRoleRepository.GetUserAccessRolesWithBaseAsync(
+            notification.UserId,
+            _userAccessRoleFactory.GetRelatedPaths(notification),
             cancellationToken
         );
+
+        await _userAccessRoleRepository.RemoveManyAsync(
+            result,
+            cancellationToken
+        );
+    }
 }

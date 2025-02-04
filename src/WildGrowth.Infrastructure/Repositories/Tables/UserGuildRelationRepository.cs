@@ -4,6 +4,7 @@ using WildGrowth.Options;
 using WildGrowth.Persistence;
 using WildGrowth.Repositories.Tables.Abstractions;
 using WildGrowth.Repositories.Tables.Clients;
+using WildGrowth.Repositories.Tables.Extensions;
 
 namespace WildGrowth.Repositories.Tables;
 
@@ -17,13 +18,19 @@ public class UserGuildRelationRepository : TableStorageRepository<UserGuildRelat
 
     /// <inheritdoc />
     public async Task<UserGuildRelation[]> GetByGuildAsync(Guid guildId, CancellationToken cancellationToken = default)
-        => await GetByRowKeyAsync(guildId.ToString(), cancellationToken)
+        => await QueryAsync(
+                TableQueryFilterExtensions.TableQueryFilter
+                    .WithRowKey(guildId.ToString()),
+                cancellationToken)
             .ToArrayAsync(cancellationToken);
 
     /// <inheritdoc />
     public async Task<Dictionary<Guid, string>> GetDictionaryByUserIdAsync(Guid userId, CancellationToken cancellationToken = default)
     {
-        var result = await GetByPartitionKeyAsync(userId.ToString(), cancellationToken)
+        var result = await QueryAsync(
+                TableQueryFilterExtensions.TableQueryFilter
+                    .WithPartitionKey(userId.ToString()),
+                cancellationToken)
             .ToListAsync(cancellationToken);
 
         return result.ToDictionary(

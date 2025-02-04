@@ -4,6 +4,7 @@ using WildGrowth.Options;
 using WildGrowth.Persistence;
 using WildGrowth.Repositories.Tables.Abstractions;
 using WildGrowth.Repositories.Tables.Clients;
+using WildGrowth.Repositories.Tables.Extensions;
 
 namespace WildGrowth.Repositories.Tables;
 
@@ -16,12 +17,19 @@ public class GuildSharedCodeRepository : TableStorageRepository<GuildSharedCode>
         : base(context, serviceClient, options.Value.GuildSharedCodeTableName) { }
 
     /// <inheritdoc />
-    public Task<GuildSharedCode?> GetByCodeAsync(Guid sharedCode, CancellationToken cancellationToken = default)
-        => GetOneWithFilterAsync($"{nameof(GuildSharedCode.SharedCode)} eq guid'{sharedCode.ToString()}'", cancellationToken);
+    public async Task<GuildSharedCode?> GetByCodeAsync(Guid sharedCode, CancellationToken cancellationToken = default)
+        => await QueryAsync(
+                TableQueryFilterExtensions.TableQueryFilter
+                    .WithProperty(nameof(GuildSharedCode.SharedCode), typeof(Guid), sharedCode.ToString()),
+                cancellationToken)
+            .SingleOrDefaultAsync(cancellationToken);
 
     /// <inheritdoc />
     public async Task<GuildSharedCode?> GetCodeAsync(Guid guildId, CancellationToken cancellationToken)
-        => await GetByPartitionKeyAsync(guildId.ToString(), cancellationToken)
+        => await QueryAsync(
+                TableQueryFilterExtensions.TableQueryFilter
+                    .WithPartitionKey(guildId.ToString()),
+                cancellationToken)
             .SingleOrDefaultAsync(cancellationToken);
 
     /// <inheritdoc />

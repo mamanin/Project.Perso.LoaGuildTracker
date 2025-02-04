@@ -122,7 +122,7 @@ public class GuildEndpoint : IEndpoint
                     return Results.Ok(result);
                 })
             .InjectObjectId()
-            .RequiredPermissions(Permissions.GuildCharacter)
+            .RequiredPermissions(ActionType.List, Permissions.GuildCharacter)
             .Validate<GetUserCharactersByGuildQuery>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -148,7 +148,7 @@ public class GuildEndpoint : IEndpoint
 
                     return Results.Ok(result);
                 })
-            .RequiredPermissions(Permissions.GuildTracker)
+            .RequiredPermissions(ActionType.List, Permissions.GuildTracker)
             .Validate<GetTrackersByGuildQuery>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)

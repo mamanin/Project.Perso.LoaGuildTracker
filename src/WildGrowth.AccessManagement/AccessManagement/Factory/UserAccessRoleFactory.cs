@@ -17,6 +17,13 @@ public interface IUserAccessRoleFactory
     /// <param name="event"></param>
     /// <returns></returns>
     UserAccessRole[] Create(DomainEvent @event);
+
+    /// <summary>
+    ///     Create <see cref="UserAccessRole"/> from <see cref="DomainEvent"/> for removing.
+    /// </summary>
+    /// <param name="event"></param>
+    /// <returns></returns>
+    string[] GetRelatedPaths(DomainEvent @event);
 }
 
 /// <summary>
@@ -52,6 +59,17 @@ public class UserAccessRoleFactory : IUserAccessRoleFactory
                 UserAccessRole.Create(e.UserId,
                     $"/{RoutesSegments.GroupPath}/{RoutesSegments.Guilds}/{e.GuildId}/{RoutesSegments.Characters}/{e.CharacterId}",
                     [Roles.GuildCharacterOwner])
+            ],
+            _ => []
+        };
+
+    /// <inheritdoc />
+    public string[] GetRelatedPaths(DomainEvent @event)
+        => @event switch
+        {
+            GuildCharacterRegistrationRemovedEvent e =>
+            [
+                $"/{RoutesSegments.GroupPath}/{RoutesSegments.Guilds}/{e.GuildId}/{RoutesSegments.Characters}/{e.CharacterId}".Replace("/", "%2F")
             ],
             _ => []
         };
