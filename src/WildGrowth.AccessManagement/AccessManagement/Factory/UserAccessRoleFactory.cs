@@ -70,7 +70,8 @@ public class UserAccessRoleFactory : IUserAccessRoleFactory
         {
             GuildCharacterRegistrationRemovedEvent e =>
             [
-                $"/{RoutesSegments.GroupPath}/{RoutesSegments.Guilds}/{e.GuildId}/{RoutesSegments.Characters}/{e.CharacterId}".Replace("/", "%2F")
+                $"/{RoutesSegments.GroupPath}/{RoutesSegments.Guilds}/{e.GuildId}/{RoutesSegments.Characters}/{e.CharacterId}"
+                    .Replace("/", "%2F")
             ],
             _ => []
         };
