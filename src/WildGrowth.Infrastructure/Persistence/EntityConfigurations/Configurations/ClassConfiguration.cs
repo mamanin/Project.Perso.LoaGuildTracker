@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using WildGrowth.Domain.Entities.Configurations;
 
-namespace WildGrowth.Infrastructure.Persistence.EntityConfigurations.Configurations;
+namespace WildGrowth.Persistence.EntityConfigurations.Configurations;
 
 /// <summary>
 ///     Configuration for the <see cref="Class"/> entity.

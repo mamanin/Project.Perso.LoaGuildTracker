@@ -1,11 +1,12 @@
-﻿using WildGrowth.Api.Endpoints.Abstractions;
-using WildGrowth.Api.Endpoints.Handlers;
-using WildGrowth.Application.Application;
-using WildGrowth.Application.Application.Queries;
-using WildGrowth.Application.Constants;
+﻿using WildGrowth.Application;
 using WildGrowth.Application.Models.Responses;
+using WildGrowth.Application.Queries;
+using WildGrowth.Configuration.Constants;
+using WildGrowth.Constants;
+using WildGrowth.Endpoints.Abstractions;
+using WildGrowth.Endpoints.Handlers;
 
-namespace WildGrowth.Api.Endpoints;
+namespace WildGrowth.Endpoints;
 
 /// <summary>
 ///     Endpoint for configuration related operations.
@@ -16,12 +17,12 @@ public class ConfigurationEndpoint : IEndpoint
     public static void Register(IEndpointRouteBuilder endpoints)
     {
         var configs = endpoints
-            .MapGroup(RoutesPath.Configuration)
+            .MapGroup(RoutesSegments.Configuration)
             .RequireAuthorization();
 
         configs
             .MapGet(
-                "/raids",
+                $"/{RoutesSegments.Raids}",
                 async (
                     [AsParameters] GetRaidsConfigurationQuery query,
                     IQueryBus bus,
@@ -36,6 +37,7 @@ public class ConfigurationEndpoint : IEndpoint
 
                     return Results.Ok(result);
                 })
+            .Authorize(Permissions.ConfigRaids)
             .Validate<GetRaidsConfigurationQuery>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -46,7 +48,7 @@ public class ConfigurationEndpoint : IEndpoint
 
         configs
             .MapGet(
-                "/classes",
+                $"/{RoutesSegments.Classes}",
                 async (
                     [AsParameters] GetClassesConfigurationQuery query,
                     IQueryBus bus,
@@ -61,6 +63,7 @@ public class ConfigurationEndpoint : IEndpoint
 
                     return Results.Ok(result);
                 })
+            .Authorize(Permissions.ConfigClasses)
             .Validate<GetClassesConfigurationQuery>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)

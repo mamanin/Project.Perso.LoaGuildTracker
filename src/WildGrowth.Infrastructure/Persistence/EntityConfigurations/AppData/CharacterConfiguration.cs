@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using WildGrowth.Domain.Entities.AppData;
 
-namespace WildGrowth.Infrastructure.Persistence.EntityConfigurations.AppData;
+namespace WildGrowth.Persistence.EntityConfigurations.AppData;
 
 /// <summary>
 ///     Configuration for the <see cref="Character"/> entity.
@@ -27,11 +27,11 @@ public class CharacterConfiguration : IEntityTypeConfiguration<Character>
                     trBuilder
                         .Property(e => e.RaidType)
                         .HasMaxLength(10);
-                    
+
                     trBuilder
                         .Property(e => e.Mode)
                         .HasConversion<string>();
-                    
+
                     trBuilder
                         .Property(e => e.Progress)
                         .HasConversion<string>();

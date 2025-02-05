@@ -18,7 +18,7 @@ const updateCharacter = async (id: string, character: CharacterDisplayModel) => 
 };
 
 const updateCharacterTracker = async (id: string, trackerItem: TrackerItemModel) => {
-  return await baseService.putRequest<never, TrackerItemModel>(`${baseServicePath}/${id}/track`, trackerItem);
+  return await baseService.putRequest<never, TrackerItemModel>(`${baseServicePath}/${id}/tracker`, trackerItem);
 };
 
 export const characterService = {

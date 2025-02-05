@@ -1,18 +1,18 @@
 ﻿using FluentValidation;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using WildGrowth.Application.Exceptions;
+using WildGrowth.Application.Models.Exceptions;
 using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Requests.Abstractions;
-using WildGrowth.Application.Repositories.Tables;
 using WildGrowth.Domain.Entities.Tables;
+using WildGrowth.Repositories.Tables;
 
-namespace WildGrowth.Application.Application.Commands;
+namespace WildGrowth.Application.Commands;
 
 /// <summary>
 ///     Command to register a character to a guild.
 /// </summary>
-public class RegisterCharacterToGuildCommand : InjectableObjectIdRequest, IRequest
+public class RegisterCharacterToGuildCommand : InjectableObjectIdRequest, IRequest<Unit>
 {
     [FromRoute(Name = nameof(GuildId))]
     public required Guid GuildId { get; init; }
@@ -45,7 +45,7 @@ public class RegisterCharacterToGuildCommandValidator : AbstractValidator<Regist
 /// <summary>
 ///     Handler for the <see cref="RegisterCharacterToGuildCommand" />.
 /// </summary>
-public class RegisterCharacterToGuildCommandHandler : IRequestHandler<RegisterCharacterToGuildCommand>
+public class RegisterCharacterToGuildCommandHandler : IRequestHandler<RegisterCharacterToGuildCommand, Unit>
 {
     private readonly IUserCharacterRelationRepository _userCharacterRelationRepository;
     private readonly IGuildCharacterRelationRepository _guildCharacterRelationRepository;
@@ -59,10 +59,10 @@ public class RegisterCharacterToGuildCommandHandler : IRequestHandler<RegisterCh
     }
 
     /// <inheritdoc />
-    public async Task Handle(RegisterCharacterToGuildCommand request, CancellationToken cancellationToken = default)
+    public async Task<Unit> Handle(RegisterCharacterToGuildCommand request, CancellationToken cancellationToken = default)
     {
         // TODO: check duplicate
-        
+
         var relation = await _userCharacterRelationRepository.GetAsync(request.ObjectId!.Value, request.Body.CharacterId, cancellationToken);
 
         if (relation is null)
@@ -75,5 +75,7 @@ public class RegisterCharacterToGuildCommandHandler : IRequestHandler<RegisterCh
                 relation.CharacterName,
                 request.ObjectId.Value),
             cancellationToken);
+
+        return Unit.Value;
     }
 }

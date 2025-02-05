@@ -1,8 +1,7 @@
 ﻿using MediatR;
 using Microsoft.Extensions.DependencyInjection;
-using WildGrowth.Application.Application;
 
-namespace WildGrowth.Infrastructure.Application;
+namespace WildGrowth.Application;
 
 /// <summary>
 ///     Query bus implementation.

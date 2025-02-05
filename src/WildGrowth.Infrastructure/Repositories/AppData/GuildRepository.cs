@@ -1,13 +1,12 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using WildGrowth.Application.Contexts;
 using WildGrowth.Application.Mappers;
 using WildGrowth.Application.Models.Responses;
-using WildGrowth.Application.Repositories.AppData;
 using WildGrowth.Domain.Entities.Abstractions.Types;
 using WildGrowth.Domain.Entities.AppData;
-using WildGrowth.Infrastructure.Extensions;
+using WildGrowth.Extensions;
+using WildGrowth.Persistence;
 
-namespace WildGrowth.Infrastructure.Repositories.AppData;
+namespace WildGrowth.Repositories.AppData;
 
 /// <summary>
 ///     Repository for the <see cref="Guild"/> entity.
@@ -22,14 +21,14 @@ public class GuildRepository : IGuildRepository
     }
 
     /// <inheritdoc />
-    public Task<GuildResponse?> GetAsync(Guid id, CancellationToken cancellationToken)
+    public Task<GuildResponse?> GetAsync(Guid id, CancellationToken cancellationToken = default)
         => _guilds
             .Where(x => x.Id == $"{DocumentType.GuildDocument}|{id}")
             .ProjectTo<GuildResponse>()
             .SingleOrDefaultAsync(cancellationToken);
 
     /// <inheritdoc />
-    public async Task<GuildResponse> CreateAsync(Guild guild, CancellationToken cancellationToken)
+    public async Task<GuildResponse> CreateAsync(Guild guild, CancellationToken cancellationToken = default)
     {
         var result = await _guilds
             .AddAsync(guild, cancellationToken);

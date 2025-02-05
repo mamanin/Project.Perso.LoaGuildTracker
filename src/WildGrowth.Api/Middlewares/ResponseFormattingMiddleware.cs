@@ -1,6 +1,6 @@
-﻿using WildGrowth.Api.Extensions;
+﻿using WildGrowth.Extensions;
 
-namespace WildGrowth.Api.Middlewares;
+namespace WildGrowth.Middlewares;
 
 /// <summary>
 ///     Middleware to format the response based on the status code

@@ -1,11 +1,10 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using WildGrowth.Application.Contexts;
 using WildGrowth.Application.Models.Responses;
-using WildGrowth.Application.Repositories.Configurations;
 using WildGrowth.Domain.Entities.Configurations;
-using WildGrowth.Infrastructure.Extensions;
+using WildGrowth.Extensions;
+using WildGrowth.Persistence;
 
-namespace WildGrowth.Infrastructure.Repositories.Configurations;
+namespace WildGrowth.Repositories.Configurations;
 
 /// <summary>
 ///     Repository for the <see cref="Raid"/> entity.

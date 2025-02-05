@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using WildGrowth.Domain.Entities.Tables;
 
-namespace WildGrowth.Infrastructure.Options;
+namespace WildGrowth.Options;
 
 /// <summary>
 ///     Options for the table storage.
@@ -18,6 +18,12 @@ public class TableStorageOptions
     /// </summary>
     [Required]
     public required string ConnectionString { get; init; }
+
+    /// <summary>
+    ///     Name of the table where <see cref="UserAccessRole"/> are stored.
+    /// </summary>
+    [Required]
+    public required string UserAccessRolesTableName { get; init; }
 
     /// <summary>
     ///     Name of the table where <see cref="GuildCharacterRelation"/> are stored.
@@ -38,7 +44,7 @@ public class TableStorageOptions
     public required string UserGuildTableName { get; init; }
 
     /// <summary>
-    ///     Name of the table where <see cref="GuildSharedCodeTableName"/> are stored.
+    ///     Name of the table where <see cref="GuildSharedCode"/> are stored.
     /// </summary>
     [Required]
     public required string GuildSharedCodeTableName { get; init; }

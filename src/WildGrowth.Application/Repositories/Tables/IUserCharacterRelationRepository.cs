@@ -1,6 +1,6 @@
 ﻿using WildGrowth.Domain.Entities.Tables;
 
-namespace WildGrowth.Application.Repositories.Tables;
+namespace WildGrowth.Repositories.Tables;
 
 /// <summary>
 ///     Represents a repository for a <see cref="UserCharacterRelation"/>.
@@ -10,14 +10,11 @@ public interface IUserCharacterRelationRepository
     /// <summary>
     ///     Retrieve a <see cref="UserCharacterRelation"/>.
     /// </summary>
-    /// <param name="partitionKey"></param>
-    /// <param name="rowKey"></param>
+    /// <param name="userId"></param>
+    /// <param name="characterId"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    public Task<UserCharacterRelation?> GetAsync(
-        Guid partitionKey,
-        Guid rowKey,
-        CancellationToken cancellationToken = default);
+    Task<UserCharacterRelation?> GetAsync(Guid userId, Guid characterId, CancellationToken cancellationToken = default);
 
     /// <summary>
     ///     Get all <see cref="UserCharacterRelation"/> for a given user.
@@ -25,7 +22,7 @@ public interface IUserCharacterRelationRepository
     /// <param name="userId"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<UserCharacterRelation[]> GetByUserIdAsync(Guid userId, CancellationToken cancellationToken);
+    Task<UserCharacterRelation[]> GetByUserIdAsync(Guid userId, CancellationToken cancellationToken = default);
 
     /// <summary>
     ///     Creates a new <see cref="UserCharacterRelation"/>.
@@ -33,5 +30,5 @@ public interface IUserCharacterRelationRepository
     /// <param name="userCharacter"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task CreateAsync(UserCharacterRelation userCharacter, CancellationToken cancellationToken);
+    Task CreateAsync(UserCharacterRelation userCharacter, CancellationToken cancellationToken = default);
 }

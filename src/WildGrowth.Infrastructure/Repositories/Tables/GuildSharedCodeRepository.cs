@@ -1,12 +1,12 @@
 ﻿using Microsoft.Extensions.Options;
-using WildGrowth.Application.Contexts;
-using WildGrowth.Application.Repositories.Tables;
 using WildGrowth.Domain.Entities.Tables;
-using WildGrowth.Infrastructure.Clients;
-using WildGrowth.Infrastructure.Options;
-using WildGrowth.Infrastructure.Repositories.Tables.Abstractions;
+using WildGrowth.Options;
+using WildGrowth.Persistence;
+using WildGrowth.Repositories.Tables.Abstractions;
+using WildGrowth.Repositories.Tables.Clients;
+using WildGrowth.Repositories.Tables.Extensions;
 
-namespace WildGrowth.Infrastructure.Repositories.Tables;
+namespace WildGrowth.Repositories.Tables;
 
 /// <summary>
 ///     Repository for the <see cref="GuildSharedCode"/> entity.
@@ -17,12 +17,17 @@ public class GuildSharedCodeRepository : TableStorageRepository<GuildSharedCode>
         : base(context, serviceClient, options.Value.GuildSharedCodeTableName) { }
 
     /// <inheritdoc />
-    public Task<GuildSharedCode?> GetByCodeAsync(Guid sharedCode, CancellationToken cancellationToken = default)
-        => GetOneWithFilterAsync($"{nameof(GuildSharedCode.SharedCode)} eq guid'{sharedCode.ToString()}'", cancellationToken);
+    public async Task<GuildSharedCode?> GetByCodeAsync(Guid sharedCode, CancellationToken cancellationToken = default)
+        => await QueryAsync(
+                CreateQueryFilter(s => s.WithProperty(nameof(GuildSharedCode.SharedCode), typeof(Guid), sharedCode.ToString())),
+                cancellationToken)
+            .SingleOrDefaultAsync(cancellationToken);
 
     /// <inheritdoc />
-    public async Task<GuildSharedCode?> GetCodeAsync(Guid guildId, CancellationToken cancellationToken)
-        => await GetByPartitionKeyAsync(guildId.ToString(), cancellationToken)
+    public async Task<GuildSharedCode?> GetCodeAsync(Guid guildId, CancellationToken cancellationToken = default)
+        => await QueryAsync(
+                CreateQueryFilter(s => s.WithPartitionKey(guildId.ToString())),
+                cancellationToken)
             .SingleOrDefaultAsync(cancellationToken);
 
     /// <inheritdoc />

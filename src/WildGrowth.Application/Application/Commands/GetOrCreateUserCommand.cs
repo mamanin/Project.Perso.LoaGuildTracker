@@ -2,10 +2,10 @@
 using MediatR;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
-using WildGrowth.Application.Repositories.AppData;
 using WildGrowth.Domain.Entities.AppData;
+using WildGrowth.Repositories.AppData;
 
-namespace WildGrowth.Application.Application.Commands;
+namespace WildGrowth.Application.Commands;
 
 /// <summary>
 ///     Command to get or create a user.
@@ -44,7 +44,7 @@ public class GetOrCreateUserCommandHandler : IRequestHandler<GetOrCreateUserComm
 
         if (user is not null)
             return user;
-        
+
         return await _userRepository.CreateAsync(
             User.Create(request.ObjectId!.Value),
             cancellationToken);

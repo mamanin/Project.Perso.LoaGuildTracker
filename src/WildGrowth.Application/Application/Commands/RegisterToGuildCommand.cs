@@ -1,17 +1,17 @@
 ﻿using FluentValidation;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using WildGrowth.Application.Exceptions;
 using WildGrowth.Application.Mappers;
+using WildGrowth.Application.Models.Exceptions;
 using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
-using WildGrowth.Application.Repositories.AppData;
-using WildGrowth.Application.Repositories.Tables;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.Tables;
+using WildGrowth.Repositories.AppData;
+using WildGrowth.Repositories.Tables;
 
-namespace WildGrowth.Application.Application.Commands;
+namespace WildGrowth.Application.Commands;
 
 /// <summary>
 ///     Command to register a user to a guild.
@@ -65,7 +65,7 @@ public class RegisterToGuildCommandHandler : IRequestHandler<RegisterToGuildComm
 
         if (guild is null)
             throw new NotFoundException($"Unable to find a {nameof(Guild)} with the code {request.Body.SharedCode}");
-        
+
         // TODO: check duplicate
 
         var user = await _userRepository.GetAsync(request.ObjectId!.Value, cancellationToken);

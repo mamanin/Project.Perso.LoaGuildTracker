@@ -1,0 +1,38 @@
+﻿using MediatR;
+using WildGrowth.AccessManagement.Factory;
+using WildGrowth.Domain.Events;
+using WildGrowth.Repositories.Tables;
+
+namespace WildGrowth.AccessManagement.Handlers;
+
+/// <summary>
+///     Handler for <see cref="GuildCharacterRegistrationRemovedEvent"/>.
+/// </summary>
+public class GuildCharacterRegistrationRemovedEventHandler : INotificationHandler<GuildCharacterRegistrationRemovedEvent>
+{
+    private readonly IUserAccessRoleFactory _userAccessRoleFactory;
+    private readonly IUserAccessRoleRepository _userAccessRoleRepository;
+
+    public GuildCharacterRegistrationRemovedEventHandler(
+        IUserAccessRoleFactory userAccessRoleFactory,
+        IUserAccessRoleRepository userAccessRoleRepository)
+    {
+        _userAccessRoleFactory = userAccessRoleFactory;
+        _userAccessRoleRepository = userAccessRoleRepository;
+    }
+
+    /// <inheritdoc />
+    public async Task Handle(GuildCharacterRegistrationRemovedEvent notification, CancellationToken cancellationToken = default)
+    {
+        var result = await _userAccessRoleRepository.GetUserAccessRolesWithBaseAsync(
+            notification.UserId,
+            _userAccessRoleFactory.GetRelatedPaths(notification),
+            cancellationToken
+        );
+
+        await _userAccessRoleRepository.RemoveManyAsync(
+            result,
+            cancellationToken
+        );
+    }
+}

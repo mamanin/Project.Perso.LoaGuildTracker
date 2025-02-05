@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace WildGrowth.Infrastructure.Options;
+namespace WildGrowth.Options;
 
 /// <summary>
 ///     Options for azure.

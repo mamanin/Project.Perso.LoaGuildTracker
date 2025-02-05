@@ -1,10 +1,9 @@
 ﻿using System.Text.Json;
 using Azure.Core;
 using Azure.Messaging.WebPubSub;
-using WildGrowth.Application.Services;
-using WildGrowth.BusinessEvents.BusinessEvents.Abstractions;
+using WildGrowth.BusinessEvents.Abstractions;
 
-namespace WildGrowth.Infrastructure.Services;
+namespace WildGrowth.Services;
 
 /// <summary>
 ///     Service for publishing <see cref="BusinessEvents"/> to Azure Web PubSub.

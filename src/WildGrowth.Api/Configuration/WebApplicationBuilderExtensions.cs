@@ -1,8 +1,8 @@
 ﻿using Azure.Identity;
-using WildGrowth.Api.Extensions;
-using WildGrowth.Infrastructure.Options;
+using WildGrowth.Extensions;
+using WildGrowth.Options;
 
-namespace WildGrowth.Api.Configuration;
+namespace WildGrowth.Configuration;
 
 /// <summary>
 ///     Web application builder extensions for application purpose.

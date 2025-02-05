@@ -1,0 +1,89 @@
+﻿using WildGrowth.AccessManagement.Configurations;
+using WildGrowth.AccessManagement.Services;
+using WildGrowth.AccessManagement.Types;
+using WildGrowth.Extensions;
+using WildGrowth.Utils;
+
+namespace WildGrowth.Endpoints.Handlers;
+
+/// <summary>
+///     Validation filter checking if the user has the required permissions.
+/// </summary>
+public class AccessManagementHandler : IEndpointFilter
+{
+    private readonly IAuthenticationService _authenticationService;
+    private readonly string[] _permission;
+    private readonly ActionType? _actionType;
+
+    /// <summary>
+    ///     Obtain an instance of <see cref="AccessManagementHandler"/>.
+    /// </summary>
+    /// <param name="authenticationService"></param>
+    /// <param name="actionType"></param>
+    /// <param name="permission"></param>
+    public AccessManagementHandler(
+        IAuthenticationService authenticationService,
+        ActionType? actionType,
+        params string[] permission)
+    {
+        _authenticationService = authenticationService;
+        _actionType = actionType;
+        _permission = permission;
+    }
+
+    /// <inheritdoc />
+    public async ValueTask<object?> InvokeAsync(EndpointFilterInvocationContext context, EndpointFilterDelegate next)
+    {
+        var actionType = _actionType ?? ActionTypeConfiguration.GetKeyByMethod(context.HttpContext.Request.Method);
+
+        if (!actionType.HasValue || !ActionTypeConfiguration.ActionContainsMethod(actionType.Value, context.HttpContext.Request.Method))
+            return ProblemDetailsResultsExtension.ServerError($"Unable to determine the {nameof(ActionType)}.");
+
+        var hasAccess = await _authenticationService.HasAccessAsync(
+            context.HttpContext.User.GetUserId(),
+            context.HttpContext.Request.Path.Value,
+            _permission,
+            actionType.Value,
+            context.HttpContext.RequestAborted
+        );
+
+        if (!hasAccess)
+            return ProblemDetailsResultsExtension.Forbidden();
+
+        return await next(context);
+    }
+}
+
+/// <summary>
+///     Extension methods for <see cref="RouteHandlerBuilder"/> to add access management handler.
+/// </summary>
+public static class AccessManagementHandlerRouteHandlerBuilderExtensions
+{
+    /// <summary>
+    ///     Check if the user has the required permissions on the request.
+    /// </summary>
+    /// <param name="builder"></param>
+    /// <param name="permission"></param>
+    /// <returns></returns>
+    public static RouteHandlerBuilder Authorize(this RouteHandlerBuilder builder, params string[] permission)
+        => Authorize(builder, null, permission);
+
+    /// <summary>
+    ///     Check if the user has the required permissions for the given action type.
+    /// </summary>
+    /// <param name="builder"></param>
+    /// <param name="actionType"></param>
+    /// <param name="permission"></param>
+    /// <returns></returns>
+    public static RouteHandlerBuilder Authorize(this RouteHandlerBuilder builder, ActionType? actionType, params string[] permission)
+    {
+        builder.AddEndpointFilter(async (context, next) =>
+        {
+            var authenticationService = context.HttpContext.RequestServices.GetRequiredService<IAuthenticationService>();
+
+            return await new AccessManagementHandler(authenticationService, actionType, permission).InvokeAsync(context, next);
+        });
+
+        return builder;
+    }
+}

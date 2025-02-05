@@ -1,9 +1,9 @@
 using MediatR;
 using Microsoft.Extensions.Logging;
 using WildGrowth.Domain.Events.Abstractions;
-using WildGrowth.Infrastructure.Extensions;
+using WildGrowth.Extensions;
 
-namespace WildGrowth.Infrastructure.Infrastructure;
+namespace WildGrowth.Infrastructure;
 
 /// <summary>
 ///     Unit of work interface for flushing to the database all pending changes and publishing all the <see cref="IDomainEvent" />.

@@ -1,7 +1,7 @@
-using WildGrowth.Api.Configuration;
-using WildGrowth.Api.Endpoints.Abstractions;
-using WildGrowth.Api.Extensions;
-using WildGrowth.Application.Constants;
+using WildGrowth.Configuration;
+using WildGrowth.Configuration.Constants;
+using WildGrowth.Endpoints.Abstractions;
+using WildGrowth.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,7 +11,7 @@ var app = builder.Build();
 
 // Map all endpoints 
 app
-    .MapGroup(RoutesPath.GroupPath)
+    .MapGroup(RoutesSegments.GroupPath)
     .MapAllEndpoints();
 
 // Configure the HTTP request pipeline.

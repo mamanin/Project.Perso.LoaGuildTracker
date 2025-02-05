@@ -1,6 +1,6 @@
-﻿using WildGrowth.Infrastructure.Options;
+﻿using WildGrowth.Options;
 
-namespace WildGrowth.Api.Configuration;
+namespace WildGrowth.Configuration;
 
 /// <summary>
 ///     Service collection extensions for application purpose.
@@ -21,7 +21,7 @@ public static class OptionsExtensions
             .Bind(configuration.GetSection(ApplicationOptions.OptionsKey))
             .ValidateDataAnnotations()
             .ValidateOnStart();
-        
+
         services
             .AddOptions<AzureOptions>()
             .Bind(configuration.GetSection(AzureOptions.OptionsKey))

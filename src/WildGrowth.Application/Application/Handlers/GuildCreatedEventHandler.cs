@@ -1,10 +1,10 @@
 ﻿using MediatR;
-using WildGrowth.Application.Repositories.Tables;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Domain.Events;
+using WildGrowth.Repositories.Tables;
 
-namespace WildGrowth.Application.Application.Handlers;
+namespace WildGrowth.Application.Handlers;
 
 /// <summary>
 ///     Handles the event of a <see cref="Character"/> being created.

@@ -2,7 +2,7 @@
 using WildGrowth.Application.Mappers;
 using WildGrowth.Application.Models.Responses;
 
-namespace WildGrowth.Infrastructure.Extensions;
+namespace WildGrowth.Extensions;
 
 /// <summary>
 ///     Extensions for <see cref="IQueryable{T}"/>.

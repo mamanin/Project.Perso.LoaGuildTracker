@@ -2,18 +2,18 @@
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Models.Requests.Abstractions;
-using WildGrowth.Application.Repositories.Tables;
+using WildGrowth.Repositories.Tables;
 
-namespace WildGrowth.Application.Application.Commands;
+namespace WildGrowth.Application.Commands;
 
 /// <summary>
 ///     Command to remove a character from a guild.
 /// </summary>
-public class RemoveCharacterFromGuildCommand : InjectableObjectIdRequest, IRequest
+public class RemoveCharacterFromGuildCommand : InjectableObjectIdRequest, IRequest<Unit>
 {
     [FromRoute(Name = nameof(GuildId))]
     public required Guid GuildId { get; init; }
-    
+
     [FromRoute(Name = nameof(CharacterId))]
     public required Guid CharacterId { get; init; }
 }
@@ -42,7 +42,7 @@ public class RemoveCharacterFromGuildCommandValidator : AbstractValidator<Remove
 /// <summary>
 ///     Handler for the <see cref="RemoveCharacterFromGuildCommand" />.
 /// </summary>
-public class RemoveCharacterFromGuildCommandHandler : IRequestHandler<RemoveCharacterFromGuildCommand>
+public class RemoveCharacterFromGuildCommandHandler : IRequestHandler<RemoveCharacterFromGuildCommand, Unit>
 {
     private readonly IGuildCharacterRelationRepository _guildCharacterRelationRepository;
 
@@ -53,10 +53,18 @@ public class RemoveCharacterFromGuildCommandHandler : IRequestHandler<RemoveChar
     }
 
     /// <inheritdoc />
-    public Task Handle(RemoveCharacterFromGuildCommand request, CancellationToken cancellationToken = default)
-        => _guildCharacterRelationRepository.RemoveAsync(
-            request.GuildId,
-            request.CharacterId,
-            cancellationToken);
-}
+    public async Task<Unit> Handle(RemoveCharacterFromGuildCommand request, CancellationToken cancellationToken = default)
+    {
+        var relation = await _guildCharacterRelationRepository.GetAsync(request.GuildId, request.CharacterId, cancellationToken);
 
+        if (relation is null)
+            return Unit.Value;
+
+        await _guildCharacterRelationRepository.RemoveAsync(
+            relation.Delete(),
+            cancellationToken
+        );
+
+        return Unit.Value;
+    }
+}

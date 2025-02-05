@@ -22,7 +22,7 @@ const getGuildTrackers = async (guildId: string) => {
 };
 
 const getGuildLiveTrackersConnexion = async (guildId: string) => {
-  return await baseService.getRequest<PubSubConnexionModel>(`${baseServicePath}/${guildId}/trackers/live`);
+  return await baseService.getRequest<PubSubConnexionModel>(`${baseServicePath}/${guildId}/pubsub/token`);
 };
 
 const createGuild = async (guild: CreateGuildModel) => {
@@ -38,7 +38,7 @@ const registerCharacterToGuild = async (guildId: string, characterId: CharacterI
 };
 
 const removeCharacterFromGuild = async (guildId: string, characterId: string) => {
-  return await baseService.deleteRequest(`${baseServicePath}/${guildId}/characters/${characterId}/remove`);
+  return await baseService.deleteRequest(`${baseServicePath}/${guildId}/characters/${characterId}`);
 };
 
 export const guildService = {

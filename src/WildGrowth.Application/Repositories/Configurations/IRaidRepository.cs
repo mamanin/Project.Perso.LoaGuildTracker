@@ -1,7 +1,7 @@
 ﻿using WildGrowth.Application.Models.Responses;
 using WildGrowth.Domain.Entities.Configurations;
 
-namespace WildGrowth.Application.Repositories.Configurations;
+namespace WildGrowth.Repositories.Configurations;
 
 /// <summary>
 ///     Repository for the <see cref="Raid"/> entity.
@@ -13,5 +13,5 @@ public interface IRaidRepository
     /// </summary>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<ConfigurationListResponse<RaidResponse>> GetAllAsync(CancellationToken cancellationToken);
+    Task<ConfigurationListResponse<RaidResponse>> GetAllAsync(CancellationToken cancellationToken = default);
 }

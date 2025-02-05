@@ -1,6 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 
-namespace WildGrowth.BusinessEvents.BusinessEvents.Abstractions;
+namespace WildGrowth.BusinessEvents.Abstractions;
 
 /// <summary>
 ///     Represents an event that can be published and subscribed to.
@@ -11,7 +11,7 @@ public abstract class BusinessEvent
     ///     The name of the event.
     /// </summary>
     public abstract string EventName { get; protected set; }
-    
+
     /// <summary>
     ///     Timestamp of the event.
     /// </summary>

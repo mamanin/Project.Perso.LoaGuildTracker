@@ -1,13 +1,13 @@
 ﻿using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
-using WildGrowth.Application.Exceptions;
 using WildGrowth.Application.Mappers;
+using WildGrowth.Application.Models.Exceptions;
 using WildGrowth.Application.Models.Responses;
-using WildGrowth.Application.Repositories.Tables;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.Tables;
+using WildGrowth.Repositories.Tables;
 
-namespace WildGrowth.Application.Application.Queries;
+namespace WildGrowth.Application.Queries;
 
 /// <summary>
 ///     Query to get the <see cref="GuildSharedCode"/> of a <see cref="Guild"/>.
@@ -44,10 +44,10 @@ public class GetGuildSharedCodeQueryHandler : IQueryHandler<GetGuildSharedCodeQu
     }
 
     /// <inheritdoc />
-    public async Task<GuildSharedCodeResponse> HandleAsync(GetGuildSharedCodeQuery query, CancellationToken cancellationToken)
+    public async Task<GuildSharedCodeResponse> HandleAsync(GetGuildSharedCodeQuery query, CancellationToken cancellationToken = default)
     {
         var result = await _guildSharedCodeRepository.GetCodeAsync(query.GuildId, cancellationToken);
-        
+
         if (result is null)
             throw new NotFoundException(nameof(GuildSharedCode), query.GuildId);
 

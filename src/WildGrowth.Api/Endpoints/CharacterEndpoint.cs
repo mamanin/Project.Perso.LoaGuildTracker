@@ -1,12 +1,14 @@
-﻿using WildGrowth.Api.Endpoints.Abstractions;
-using WildGrowth.Api.Endpoints.Handlers;
-using WildGrowth.Application.Application;
-using WildGrowth.Application.Application.Commands;
-using WildGrowth.Application.Application.Queries;
-using WildGrowth.Application.Constants;
+﻿using WildGrowth.AccessManagement.Types;
+using WildGrowth.Application;
+using WildGrowth.Application.Commands;
 using WildGrowth.Application.Models.Responses;
+using WildGrowth.Application.Queries;
+using WildGrowth.Configuration.Constants;
+using WildGrowth.Constants;
+using WildGrowth.Endpoints.Abstractions;
+using WildGrowth.Endpoints.Handlers;
 
-namespace WildGrowth.Api.Endpoints;
+namespace WildGrowth.Endpoints;
 
 /// <summary>
 ///     Endpoint for character related operations.
@@ -17,7 +19,7 @@ public class CharacterEndpoint : IEndpoint
     public static void Register(IEndpointRouteBuilder endpoints)
     {
         var characters = endpoints
-            .MapGroup(RoutesPath.Characters)
+            .MapGroup(RoutesSegments.Characters)
             .RequireAuthorization();
 
         characters
@@ -38,6 +40,7 @@ public class CharacterEndpoint : IEndpoint
                     return Results.Ok(result);
                 })
             .InjectObjectId()
+            .Authorize(ActionType.List, Permissions.Character)
             .Validate<GetCharactersQuery>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -63,6 +66,7 @@ public class CharacterEndpoint : IEndpoint
                     return Results.Created(string.Empty, result);
                 })
             .InjectObjectId()
+            .Authorize(Permissions.Character)
             .Validate<CreateCharacterCommand>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -87,6 +91,7 @@ public class CharacterEndpoint : IEndpoint
 
                     return Results.Ok(result);
                 })
+            .Authorize(Permissions.Character)
             .Validate<UpdateCharacterCommand>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -98,7 +103,7 @@ public class CharacterEndpoint : IEndpoint
 
         characters
             .MapPut(
-                "/{CharacterId:guid}/track",
+                $"/{{CharacterId:guid}}/{RoutesSegments.Tracker}",
                 async (
                     [AsParameters] UpdateCharacterTrackerCommand command,
                     ICommandBus bus,
@@ -112,6 +117,7 @@ public class CharacterEndpoint : IEndpoint
 
                     return Results.Ok();
                 })
+            .Authorize(Permissions.CharacterTracker)
             .Validate<UpdateCharacterTrackerCommand>()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status403Forbidden)

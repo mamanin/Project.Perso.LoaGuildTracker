@@ -1,9 +1,9 @@
 ﻿using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Models.Requests.Abstractions;
-using WildGrowth.Application.Repositories.Tables;
+using WildGrowth.Repositories.Tables;
 
-namespace WildGrowth.Application.Application.Queries;
+namespace WildGrowth.Application.Queries;
 
 /// <summary>
 ///     Query to get user characters in guild.
@@ -44,7 +44,7 @@ public class GetUserCharactersByGuildQueryHandler : IQueryHandler<GetUserCharact
         _guildCharacterRelationRepository = guildCharacterRelationRepository;
     }
 
-    public Task<Dictionary<Guid, string>> HandleAsync(GetUserCharactersByGuildQuery query, CancellationToken cancellationToken) 
+    public Task<Dictionary<Guid, string>> HandleAsync(GetUserCharactersByGuildQuery query, CancellationToken cancellationToken = default)
         => _guildCharacterRelationRepository
             .GetDictionaryByUserIdAsync(query.GuildId, query.ObjectId!.Value, cancellationToken);
 }

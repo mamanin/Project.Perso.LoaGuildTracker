@@ -1,26 +1,41 @@
-﻿using System.Runtime.CompilerServices;
-using Azure;
+﻿using Azure;
 using Azure.Data.Tables;
-using WildGrowth.Application.Contexts;
-using WildGrowth.Infrastructure.Clients;
+using WildGrowth.Domain.Entities.Tables.Abstractions;
+using WildGrowth.Persistence;
+using WildGrowth.Repositories.Tables.Clients;
 
-namespace WildGrowth.Infrastructure.Repositories.Tables.Abstractions;
+namespace WildGrowth.Repositories.Tables.Abstractions;
 
 /// <summary>
 ///     Represents a repository for a <see cref="ITableEntity"/>.
 /// </summary>
 /// <typeparam name="T"></typeparam>
-public abstract class TableStorageRepository<T> where T : class, ITableEntity
+public abstract class TableStorageRepository<T> where T : NotifyingTableEntity
 {
     /// <summary>
-    ///     Client for the table.
+    ///     Default filter for the table.
     /// </summary>
-    protected readonly NotifyingTableClient _client;
+    private static string EmptyQueryFilter => string.Empty;
+
+    /// <summary>
+    ///     Batch size for transaction operations
+    /// </summary>
+    private const int _operationsBatchSize = 100;
+
+    private readonly NotifyingTableClient _client;
 
     protected TableStorageRepository(ITableContext context, NotifyingTableServiceClient serviceClient, string tableName)
     {
         _client = serviceClient.GetTableClient(context, tableName);
     }
+
+    /// <summary>
+    ///     Filter the query.
+    /// </summary>
+    /// <param name="filter"></param>
+    /// <returns></returns>
+    protected string CreateQueryFilter(Func<string, string> filter)
+        => filter(EmptyQueryFilter);
 
     /// <summary>
     ///     Gets an entity if it exists.
@@ -33,27 +48,13 @@ public abstract class TableStorageRepository<T> where T : class, ITableEntity
         => _client.GetEntityIfExistsAsync<T>(partitionKey, rowKey, cancellationToken: cancellationToken);
 
     /// <summary>
-    ///     Checks if an entity exists.
-    /// </summary>
-    /// <param name="partitionKey"></param>
-    /// <param name="rowKey"></param>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
-    protected async Task<bool> CheckIfExistsAsync(string partitionKey, string rowKey, CancellationToken cancellationToken = default!)
-    {
-        var result = await GetEntityIfExistsAsync(partitionKey, rowKey, cancellationToken);
-
-        return result.HasValue;
-    }
-
-    /// <summary>
     ///     Gets an entity.
     /// </summary>
     /// <param name="partitionKey"></param>
     /// <param name="rowKey"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    protected async Task<T?> GetAsync(string partitionKey, string rowKey, CancellationToken cancellationToken = default!)
+    protected async Task<T?> GetAsync(string partitionKey, string rowKey, CancellationToken cancellationToken = default)
     {
         var result = await GetEntityIfExistsAsync(partitionKey, rowKey, cancellationToken);
 
@@ -63,58 +64,15 @@ public abstract class TableStorageRepository<T> where T : class, ITableEntity
     }
 
     /// <summary>
-    ///     Get all entities with given partition key.
-    /// </summary>
-    /// <param name="partitionKey"></param>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
-    protected async IAsyncEnumerable<T> GetByPartitionKeyAsync(string partitionKey, [EnumeratorCancellation] CancellationToken cancellationToken = default)
-    {
-        var query = _client.QueryAsync<T>(x => x.PartitionKey == partitionKey, cancellationToken: cancellationToken);
-
-        await foreach (var row in query)
-        {
-            yield return row;
-        }
-    }
-
-    /// <summary>
-    ///     Get all entities with given row key.
-    /// </summary>
-    /// <param name="rowKey"></param>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
-    protected async IAsyncEnumerable<T> GetByRowKeyAsync(string rowKey, [EnumeratorCancellation] CancellationToken cancellationToken = default)
-    {
-        var query = _client.QueryAsync<T>(x => x.RowKey == rowKey, cancellationToken: cancellationToken);
-
-        await foreach (var row in query)
-        {
-            yield return row;
-        }
-    }
-
-    /// <summary>
-    ///     Gets an entity with filter.
+    ///     Get entities with filter.
     /// </summary>
     /// <param name="filter"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    protected async Task<T?> GetOneWithFilterAsync(string filter, CancellationToken cancellationToken = default!)
-        => await _client
-            .QueryAsync<T>(filter, cancellationToken: cancellationToken)
-            .SingleOrDefaultAsync(cancellationToken: cancellationToken);
-
-    /// <summary>
-    ///     Gets entities with filter.
-    /// </summary>
-    /// <param name="filter"></param>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
-    protected async Task<IEnumerable<T>> GetWithFilterAsync(string filter, CancellationToken cancellationToken = default!)
-        => await _client
-            .QueryAsync<T>(filter, cancellationToken: cancellationToken)
-            .ToArrayAsync(cancellationToken: cancellationToken);
+    protected IAsyncEnumerable<T> QueryAsync(string filter, CancellationToken cancellationToken = default)
+    {
+        return _client.QueryAsync<T>(filter, cancellationToken: cancellationToken);
+    }
 
     /// <summary>
     ///     Creates a new entity.
@@ -122,16 +80,61 @@ public abstract class TableStorageRepository<T> where T : class, ITableEntity
     /// <param name="entity"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    protected Task CreateAsync(T entity, CancellationToken cancellationToken = default!)
+    protected Task CreateAsync(T entity, CancellationToken cancellationToken = default)
         => _client.AddEntityAsync(entity, cancellationToken);
-    
+
     /// <summary>
     ///     Removes an entity.
     /// </summary>
-    /// <param name="partitionKey"></param>
-    /// <param name="rowKey"></param>
+    /// <param name="entity"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    protected Task RemoveAsync(string partitionKey, string rowKey, CancellationToken cancellationToken = default!)
-        => _client.DeleteEntityAsync(partitionKey, rowKey, ETag.All, cancellationToken);
+    protected Task RemoveAsync(T entity, CancellationToken cancellationToken = default)
+        => _client.DeleteEntityAsync(entity, ETag.All, cancellationToken);
+
+    /// <summary>
+    ///     Executes a transaction.
+    /// </summary>
+    /// <param name="actionType"></param>
+    /// <param name="entities"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    protected Task ExecuteTransactionAsync(TableTransactionActionType actionType, T[] entities, CancellationToken cancellationToken = default)
+        => entities.Length > 0
+            ? _client.SubmitTransactionAsync(
+                entities.Select(e => new TableTransactionAction(actionType, e)),
+                cancellationToken)
+            : Task.CompletedTask;
+
+    /// <summary>
+    ///     Executes transactions.
+    /// </summary>
+    /// <param name="transactionActions"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    protected Task ExecuteTransactionAsync(IEnumerable<TableTransactionAction> transactionActions, CancellationToken cancellationToken = default)
+        => Task.WhenAll(
+            transactionActions
+                .DistinctBy(e => new
+                {
+                    e.Entity.PartitionKey,
+                    e.Entity.RowKey
+                })
+                .GroupBy(x => x.Entity.PartitionKey)
+                .SelectMany(transactionActionsGroup =>
+                    transactionActionsGroup
+                        .Select((action, index) => new
+                        {
+                            action,
+                            index
+                        })
+                        .GroupBy(x => x.index / _operationsBatchSize)
+                        .Select(group =>
+                            _client.SubmitTransactionAsync(
+                                group.Select(x => x.action),
+                                cancellationToken
+                            )
+                        )
+                )
+        );
 }

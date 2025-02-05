@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using WildGrowth.Infrastructure.Persistence;
+using WildGrowth.Persistence;
 
-namespace WildGrowth.Infrastructure.Extensions;
+namespace WildGrowth.Extensions;
 
 /// <summary>
 ///     Extensions for <see cref="ApplicationContext"/>.

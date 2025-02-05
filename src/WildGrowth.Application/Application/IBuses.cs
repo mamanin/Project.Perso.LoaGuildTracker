@@ -1,6 +1,6 @@
 ﻿using MediatR;
 
-namespace WildGrowth.Application.Application;
+namespace WildGrowth.Application;
 
 /// <summary>
 ///     Interface for handling commands in a decoupled way.
@@ -44,8 +44,7 @@ public interface IQueryBus
     Task<TResponse> SendQueryAsync<TQuery, TResponse>(
         TQuery query,
         CancellationToken cancellationToken
-    )
-        where TQuery : IQuery<TResponse>;
+    ) where TQuery : IQuery<TResponse>;
 }
 
 /// <summary>
@@ -60,7 +59,7 @@ public interface ICommandBus
     /// <param name="command"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task SendCommandAsync<TRequest>(TRequest command, CancellationToken cancellationToken) where TRequest : IRequest;
+    Task SendCommandAsync<TRequest>(TRequest command, CancellationToken cancellationToken = default) where TRequest : IRequest;
 
     /// <summary>
     ///     Send a command asynchronously to the handler.
@@ -69,5 +68,5 @@ public interface ICommandBus
     /// <param name="command"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<TResponse> SendCommandAsync<TResponse>(IRequest<TResponse> command, CancellationToken cancellationToken);
+    Task<TResponse> SendCommandAsync<TResponse>(IRequest<TResponse> command, CancellationToken cancellationToken = default);
 }

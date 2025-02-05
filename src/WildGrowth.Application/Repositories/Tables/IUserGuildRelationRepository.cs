@@ -1,7 +1,7 @@
 ﻿using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.Tables;
 
-namespace WildGrowth.Application.Repositories.Tables;
+namespace WildGrowth.Repositories.Tables;
 
 /// <summary>
 ///     Represents a repository for a <see cref="UserGuildRelation"/>.
@@ -30,5 +30,5 @@ public interface IUserGuildRelationRepository
     /// <param name="userGuild"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task CreateAsync(UserGuildRelation userGuild, CancellationToken cancellationToken);
+    Task CreateAsync(UserGuildRelation userGuild, CancellationToken cancellationToken = default);
 }

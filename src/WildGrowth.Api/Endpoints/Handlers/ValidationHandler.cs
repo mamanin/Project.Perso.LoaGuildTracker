@@ -1,7 +1,7 @@
 ﻿using FluentValidation;
-using WildGrowth.Api.Extensions;
+using WildGrowth.Extensions;
 
-namespace WildGrowth.Api.Endpoints.Handlers;
+namespace WildGrowth.Endpoints.Handlers;
 
 /// <summary>
 ///     Validation filter using FluentValidation <see cref="IValidator{T}" />.
@@ -21,6 +21,7 @@ public class ValidationHandler<T> : IEndpointFilter where T : class
         _validator = validator;
     }
 
+    /// <inheritdoc />
     public async ValueTask<object?> InvokeAsync(
         EndpointFilterInvocationContext context,
         EndpointFilterDelegate next)
@@ -48,7 +49,6 @@ public static class ValidationHandlerRouteHandlerBuilderExtensions
     public static RouteHandlerBuilder Validate<T>(this RouteHandlerBuilder builder) where T : class
     {
         builder.AddEndpointFilter<ValidationHandler<T>>();
-        builder.ProducesValidationProblem();
         return builder;
     }
 }

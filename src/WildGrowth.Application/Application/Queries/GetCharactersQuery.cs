@@ -1,11 +1,11 @@
 ﻿using FluentValidation;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
-using WildGrowth.Application.Repositories.AppData;
-using WildGrowth.Application.Repositories.Tables;
 using WildGrowth.Domain.Entities.Abstractions.Types;
+using WildGrowth.Repositories.AppData;
+using WildGrowth.Repositories.Tables;
 
-namespace WildGrowth.Application.Application.Queries;
+namespace WildGrowth.Application.Queries;
 
 /// <summary>
 ///     Query to get the user characters
@@ -47,7 +47,7 @@ public class GetCharactersQueryHandler : IQueryHandler<GetCharactersQuery, IEnum
 
         return relations.Length is not 0
             ? await _characterRepository.GetManyAsync<CharacterResponse>(
-                relations.Select(x => $"{DocumentType.CharacterDocument}|{x.CharacterId}"), 
+                relations.Select(x => $"{DocumentType.CharacterDocument}|{x.CharacterId}"),
                 cancellationToken)
             : [];
     }

@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace WildGrowth.Infrastructure.Options;
+namespace WildGrowth.Options;
 
 /// <summary>
 ///     Options for the application.
@@ -11,7 +11,7 @@ public class ApplicationOptions
     ///		The options key.
     /// </summary>
     public const string OptionsKey = "Application";
-    
+
     /// <summary>
     ///		The options key.
     /// </summary>

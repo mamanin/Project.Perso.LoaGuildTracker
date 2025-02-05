@@ -1,8 +1,8 @@
 ﻿using Microsoft.Extensions.Caching.Hybrid;
-using WildGrowth.Application.Contexts;
 using WildGrowth.Application.Models.Responses;
+using WildGrowth.Persistence;
 
-namespace WildGrowth.Infrastructure.Repositories.Configurations.Proxies;
+namespace WildGrowth.Repositories.Configurations.Proxies;
 
 /// <summary>
 ///     Proxy for the <see cref="RaidRepository"/> class.
