@@ -14,7 +14,7 @@ public interface ICharacterRepository
     /// <param name="id"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<Character?> GetEntityAsync(Guid id, CancellationToken cancellationToken);
+    Task<Character?> GetEntityAsync(Guid id, CancellationToken cancellationToken = default);
 
     /// <summary>
     ///     Get all <see cref="Character"/> where the <see cref="Character.CharacterId"/> is contains in the given list.
@@ -30,5 +30,5 @@ public interface ICharacterRepository
     /// <param name="character"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<CharacterResponse> CreateAsync(Character character, CancellationToken cancellationToken);
+    Task<CharacterResponse> CreateAsync(Character character, CancellationToken cancellationToken = default);
 }

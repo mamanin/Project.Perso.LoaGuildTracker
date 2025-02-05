@@ -21,14 +21,14 @@ public class UserRepository : IUserRepository
     }
 
     /// <inheritdoc />
-    public Task<UserResponse?> GetAsync(Guid userId, CancellationToken cancellationToken)
+    public Task<UserResponse?> GetAsync(Guid userId, CancellationToken cancellationToken = default)
         => _users
             .Where(x => x.Id == $"{DocumentType.UserDocument}|{userId}")
             .ProjectTo<UserResponse>()
             .SingleOrDefaultAsync(cancellationToken);
 
     /// <inheritdoc />
-    public async Task<UserResponse> CreateAsync(User user, CancellationToken cancellationToken)
+    public async Task<UserResponse> CreateAsync(User user, CancellationToken cancellationToken = default)
     {
         var result = await _users
             .AddAsync(user, cancellationToken);

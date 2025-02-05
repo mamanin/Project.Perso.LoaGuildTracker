@@ -21,14 +21,14 @@ public class GuildRepository : IGuildRepository
     }
 
     /// <inheritdoc />
-    public Task<GuildResponse?> GetAsync(Guid id, CancellationToken cancellationToken)
+    public Task<GuildResponse?> GetAsync(Guid id, CancellationToken cancellationToken = default)
         => _guilds
             .Where(x => x.Id == $"{DocumentType.GuildDocument}|{id}")
             .ProjectTo<GuildResponse>()
             .SingleOrDefaultAsync(cancellationToken);
 
     /// <inheritdoc />
-    public async Task<GuildResponse> CreateAsync(Guild guild, CancellationToken cancellationToken)
+    public async Task<GuildResponse> CreateAsync(Guild guild, CancellationToken cancellationToken = default)
     {
         var result = await _guilds
             .AddAsync(guild, cancellationToken);

@@ -44,7 +44,7 @@ public class GetUserCharactersByGuildQueryHandler : IQueryHandler<GetUserCharact
         _guildCharacterRelationRepository = guildCharacterRelationRepository;
     }
 
-    public Task<Dictionary<Guid, string>> HandleAsync(GetUserCharactersByGuildQuery query, CancellationToken cancellationToken)
+    public Task<Dictionary<Guid, string>> HandleAsync(GetUserCharactersByGuildQuery query, CancellationToken cancellationToken = default)
         => _guildCharacterRelationRepository
             .GetDictionaryByUserIdAsync(query.GuildId, query.ObjectId!.Value, cancellationToken);
 }

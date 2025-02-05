@@ -24,7 +24,7 @@ public class CharacterTrackerUpdatedEventHandler : INotificationHandler<Characte
     }
 
     /// <inheritdoc />
-    public async Task Handle(CharacterTrackerUpdatedEvent notification, CancellationToken cancellationToken)
+    public async Task Handle(CharacterTrackerUpdatedEvent notification, CancellationToken cancellationToken = default)
     {
         var relations = await _guildCharacterRelationRepository.GetByCharacterIdAsync(notification.CharacterId, cancellationToken);
 

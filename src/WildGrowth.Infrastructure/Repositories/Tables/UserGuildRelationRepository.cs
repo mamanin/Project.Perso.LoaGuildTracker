@@ -38,6 +38,6 @@ public class UserGuildRelationRepository : TableStorageRepository<UserGuildRelat
     }
 
     /// <inheritdoc />
-    public new Task CreateAsync(UserGuildRelation userGuild, CancellationToken cancellationToken)
+    public new Task CreateAsync(UserGuildRelation userGuild, CancellationToken cancellationToken = default)
         => base.CreateAsync(userGuild, cancellationToken);
 }

@@ -30,5 +30,5 @@ public interface IUserGuildRelationRepository
     /// <param name="userGuild"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task CreateAsync(UserGuildRelation userGuild, CancellationToken cancellationToken);
+    Task CreateAsync(UserGuildRelation userGuild, CancellationToken cancellationToken = default);
 }

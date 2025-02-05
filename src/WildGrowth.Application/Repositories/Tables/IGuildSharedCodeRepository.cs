@@ -22,7 +22,7 @@ public interface IGuildSharedCodeRepository
     /// <param name="guildId"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<GuildSharedCode?> GetCodeAsync(Guid guildId, CancellationToken cancellationToken);
+    Task<GuildSharedCode?> GetCodeAsync(Guid guildId, CancellationToken cancellationToken = default);
 
     /// <summary>
     ///     Creates a new <see cref="GuildSharedCode"/>.
@@ -30,5 +30,5 @@ public interface IGuildSharedCodeRepository
     /// <param name="guildSharedCode"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task CreateAsync(GuildSharedCode guildSharedCode, CancellationToken cancellationToken);
+    Task CreateAsync(GuildSharedCode guildSharedCode, CancellationToken cancellationToken = default);
 }

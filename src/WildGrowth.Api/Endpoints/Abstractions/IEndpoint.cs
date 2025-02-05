@@ -25,7 +25,7 @@ public static class EndpointServiceCollectionExtensions
     /// </summary>
     /// <param name="endpoints">The endpoint route builder to register endpoints in.</param>
     /// <returns></returns>
-    public static IEndpointRouteBuilder MapAllEndpoints(this IEndpointRouteBuilder endpoints)
+    public static void MapAllEndpoints(this IEndpointRouteBuilder endpoints)
     {
         // Retrieve all handlers independently of their types and their implementations
         var endpointTypesToRegister = Assembly
@@ -53,7 +53,5 @@ public static class EndpointServiceCollectionExtensions
 
             registerMethod.Invoke(null, registerMethodParameters);
         }
-
-        return endpoints;
     }
 }

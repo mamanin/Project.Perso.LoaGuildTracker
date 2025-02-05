@@ -14,7 +14,7 @@ public interface IGuildRepository
     /// <param name="id"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<GuildResponse?> GetAsync(Guid id, CancellationToken cancellationToken);
+    Task<GuildResponse?> GetAsync(Guid id, CancellationToken cancellationToken = default);
 
     /// <summary>
     ///     Add a <see cref="Guild"/> entities.
@@ -22,5 +22,5 @@ public interface IGuildRepository
     /// <param name="guild"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<GuildResponse> CreateAsync(Guild guild, CancellationToken cancellationToken);
+    Task<GuildResponse> CreateAsync(Guild guild, CancellationToken cancellationToken = default);
 }

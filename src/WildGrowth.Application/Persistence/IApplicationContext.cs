@@ -12,26 +12,26 @@ public interface IApplicationContext
     /// <summary>
     ///     <see cref="User"/> DbSet.
     /// </summary>
-    public DbSet<User> Users { get; }
+    DbSet<User> Users { get; }
 
     /// <summary>
     ///     <see cref="Character"/> DbSet.
     /// </summary>
-    public DbSet<Character> Characters { get; }
+    DbSet<Character> Characters { get; }
 
     /// <summary>
     ///     <see cref="Guild"/> DbSet.
     /// </summary>
-    public DbSet<Guild> Guilds { get; }
+    DbSet<Guild> Guilds { get; }
 
 
     /// <summary>
     ///     <see cref="Raid"/> DbSet.
     /// </summary>
-    public DbSet<Raid> Raids { get; }
+    DbSet<Raid> Raids { get; }
 
     /// <summary>
     ///     <see cref="Class"/> DbSet.
     /// </summary>
-    public DbSet<Class> Classes { get; }
+    DbSet<Class> Classes { get; }
 }

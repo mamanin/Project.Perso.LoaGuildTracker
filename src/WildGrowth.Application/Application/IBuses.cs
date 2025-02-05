@@ -59,7 +59,7 @@ public interface ICommandBus
     /// <param name="command"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task SendCommandAsync<TRequest>(TRequest command, CancellationToken cancellationToken) where TRequest : IRequest;
+    Task SendCommandAsync<TRequest>(TRequest command, CancellationToken cancellationToken = default) where TRequest : IRequest;
 
     /// <summary>
     ///     Send a command asynchronously to the handler.
@@ -68,5 +68,5 @@ public interface ICommandBus
     /// <param name="command"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<TResponse> SendCommandAsync<TResponse>(IRequest<TResponse> command, CancellationToken cancellationToken);
+    Task<TResponse> SendCommandAsync<TResponse>(IRequest<TResponse> command, CancellationToken cancellationToken = default);
 }
