@@ -29,7 +29,7 @@ public static class OpenTelemetryExtensions
             .CreateDefault()
             .AddService(builder.Environment.ApplicationName);
 
-        // TODO : Add the application insights connection string to the configuration
+        // TODO: Add the application insights connection string to the configuration
         var applicationInsightsConnectionString =
             configuration.GetRequiredString("ConfigurationKeys.ApplicationInsightsConnectionString");
 
