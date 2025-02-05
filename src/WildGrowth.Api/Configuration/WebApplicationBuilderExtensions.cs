@@ -14,7 +14,7 @@ public static class WebApplicationBuilderExtensions
     /// </summary>
     /// <param name="builder">Web application builder.</param>
     /// <returns></returns>
-    public static WebApplicationBuilder ConfigureApplication(this WebApplicationBuilder builder)
+    public static void ConfigureApplication(this WebApplicationBuilder builder)
     {
         // Create an Azure default identity
         var credentialOptions = new DefaultAzureCredentialOptions
@@ -25,6 +25,7 @@ public static class WebApplicationBuilderExtensions
                 .Get<AzureOptions>()!
                 .TenantId
         };
+        
         var credentials = new DefaultAzureCredential(credentialOptions);
 
         // Add console output to support default logging solution at container level
@@ -43,7 +44,5 @@ public static class WebApplicationBuilderExtensions
         // Add ProblemDetails format error : https://learn.microsoft.com/fr-fr/aspnet/core/fundamentals/minimal-apis/handle-errrors?view=aspnetcore-7.0#problem-details
         builder.Services.AddProblemDetails();
         builder.Services.AddExceptionHandler<ExceptionHandlerExtension>();
-
-        return builder;
     }
 }

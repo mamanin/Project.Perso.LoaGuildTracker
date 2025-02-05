@@ -31,10 +31,7 @@ public static class ServiceCollectionExtensions
     /// <param name="configuration"></param>
     /// <param name="credentials"></param>
     /// <returns></returns>
-    public static IServiceCollection AddApplicationServices(
-        this IServiceCollection services,
-        IConfiguration configuration,
-        TokenCredential credentials)
+    public static void AddApplicationServices(this IServiceCollection services, IConfiguration configuration, TokenCredential credentials)
     {
         var applicationAssembly = typeof(ApplicationTargetAssembly).Assembly;
         var accessManagementAssembly = typeof(AccessManagementTargetAssembly).Assembly;
@@ -153,7 +150,5 @@ public static class ServiceCollectionExtensions
 
         // Add Health checks
         services.AddApplicationHealthChecks();
-
-        return services;
     }
 }

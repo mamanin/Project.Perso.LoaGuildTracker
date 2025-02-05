@@ -13,7 +13,7 @@ public static class WebApplicationExtensions
     /// </summary>
     /// <param name="app">Web application.</param>
     /// <returns></returns>
-    public static WebApplication ConfigureMiddlewares(this WebApplication app)
+    public static void ConfigureMiddlewares(this WebApplication app)
     {
         // Use the CORS middleware.
         app.UseCors(ApplicationOptions.AllowCorsClientApp);
@@ -30,7 +30,5 @@ public static class WebApplicationExtensions
 
         // Use the health checks middlewares.
         app.UseHealthChecks();
-
-        return app;
     }
 }

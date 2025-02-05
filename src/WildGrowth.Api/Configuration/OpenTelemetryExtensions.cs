@@ -23,10 +23,7 @@ public static class OpenTelemetryExtensions
     /// <param name="builder"></param>
     /// <param name="configuration"></param>
     /// <returns></returns>
-    public static WebApplicationBuilder AddOpenTelemetry(
-        this WebApplicationBuilder builder,
-        IConfiguration configuration
-    )
+    public static WebApplicationBuilder AddOpenTelemetry(this WebApplicationBuilder builder, IConfiguration configuration)
     {
         var resourceBuilder = ResourceBuilder
             .CreateDefault()
