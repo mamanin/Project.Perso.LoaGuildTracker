@@ -16,14 +16,19 @@ public abstract class TableStorageRepository<T> where T : NotifyingTableEntity
     ///     Default filter for the table.
     /// </summary>
     private static string EmptyQueryFilter => string.Empty;
-    
+
+    /// <summary>
+    ///     Batch size for transaction operations
+    /// </summary>
+    private const int _operationsBatchSize = 100;
+
     private readonly NotifyingTableClient _client;
 
     protected TableStorageRepository(ITableContext context, NotifyingTableServiceClient serviceClient, string tableName)
     {
         _client = serviceClient.GetTableClient(context, tableName);
     }
-    
+
     /// <summary>
     ///     Filter the query.
     /// </summary>
@@ -100,4 +105,36 @@ public abstract class TableStorageRepository<T> where T : NotifyingTableEntity
                 entities.Select(e => new TableTransactionAction(actionType, e)),
                 cancellationToken)
             : Task.CompletedTask;
+
+    /// <summary>
+    ///     Executes transactions.
+    /// </summary>
+    /// <param name="transactionActions"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    protected Task ExecuteTransactionAsync(IEnumerable<TableTransactionAction> transactionActions, CancellationToken cancellationToken = default)
+        => Task.WhenAll(
+            transactionActions
+                .DistinctBy(e => new
+                {
+                    e.Entity.PartitionKey,
+                    e.Entity.RowKey
+                })
+                .GroupBy(x => x.Entity.PartitionKey)
+                .SelectMany(transactionActionsGroup =>
+                    transactionActionsGroup
+                        .Select((action, index) => new
+                        {
+                            action,
+                            index
+                        })
+                        .GroupBy(x => x.index / _operationsBatchSize)
+                        .Select(group =>
+                            _client.SubmitTransactionAsync(
+                                group.Select(x => x.action),
+                                cancellationToken
+                            )
+                        )
+                )
+        );
 }

@@ -39,9 +39,9 @@ public class UserAccessRoleRepository : TableStorageRepository<UserAccessRole>, 
 
     /// <inheritdoc />
     public Task CreateManyAsync(UserAccessRole[] userAccessRoles, CancellationToken cancellationToken = default)
-        => ExecuteTransactionAsync(TableTransactionActionType.UpsertReplace, userAccessRoles, cancellationToken);
+        => ExecuteTransactionAsync(userAccessRoles.Select(uar => new TableTransactionAction(TableTransactionActionType.UpsertReplace, uar)), cancellationToken);
 
     /// <inheritdoc />
     public Task RemoveManyAsync(UserAccessRole[] userAccessRoles, CancellationToken cancellationToken = default)
-        => ExecuteTransactionAsync(TableTransactionActionType.Delete, userAccessRoles, cancellationToken);
+        => ExecuteTransactionAsync(userAccessRoles.Select(uar => new TableTransactionAction(TableTransactionActionType.Delete, uar)), cancellationToken);
 }
