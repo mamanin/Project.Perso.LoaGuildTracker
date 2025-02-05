@@ -38,8 +38,7 @@ public class UnitOfWorkTableBehavior<TRequest, TResponse> : IPipelineBehavior<TR
     /// <exception cref="ArgumentException"></exception>
     public UnitOfWorkTableBehavior(
         IUnitOfWorkTableBehavior iUnitOfWorkTableBehavior,
-        ILogger<UnitOfWorkTableBehavior<TRequest, TResponse>> logger
-    )
+        ILogger<UnitOfWorkTableBehavior<TRequest, TResponse>> logger)
     {
         _unitOfWork = iUnitOfWorkTableBehavior ?? throw new ArgumentException(nameof(IUnitOfWorkTableBehavior));
         _logger = logger ?? throw new ArgumentException(nameof(ILogger));
