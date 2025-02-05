@@ -56,7 +56,8 @@ public class UserAccessRoleFactory : IUserAccessRoleFactory
             ],
             GuildCharacterRegistrationCreatedEvent e =>
             [
-                UserAccessRole.Create(e.UserId,
+                UserAccessRole.Create(
+                    e.UserId,
                     $"/{RoutesSegments.GroupPath}/{RoutesSegments.Guilds}/{e.GuildId}/{RoutesSegments.Characters}/{e.CharacterId}",
                     [Roles.GuildCharacterOwner])
             ],
