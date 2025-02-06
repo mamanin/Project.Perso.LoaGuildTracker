@@ -24,7 +24,7 @@ const TrackerTable = () => {
           }}/>
       }
       startBodyCell={
-        (bodyItem, bodyDataLength) => (
+        (item, bodyDataLength) => (
           <TableCell
             rowSpan={bodyDataLength + 1}
             sx={{
@@ -35,7 +35,7 @@ const TrackerTable = () => {
             {
               startCol._layoutBuilder({
                 key: startCol._key,
-                item: bodyItem
+                item: item
               })
             }
           </TableCell>

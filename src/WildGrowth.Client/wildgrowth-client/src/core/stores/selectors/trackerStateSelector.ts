@@ -15,10 +15,13 @@ const getTrackerData = createSelector(
       : (
         [userTracker, ...guildMemberTrackers]
           .map((tracker) => ({
-            bodyKey: tracker.userId,
-            bodyItem: {
-              pseudo: tracker.pseudo,
-              order: tracker.order
+            body: {
+              key: tracker.userId,
+              item: {
+                pseudo: tracker.pseudo,
+                order: tracker.order
+              },
+              style: {}
             },
             data: tracker.characters
           }))
