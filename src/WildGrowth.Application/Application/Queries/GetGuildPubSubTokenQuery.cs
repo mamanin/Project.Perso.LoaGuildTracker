@@ -41,7 +41,7 @@ public class GetGuildPubSubTokenQueryHandler : IQueryHandler<GetGuildPubSubToken
 
     public GetGuildPubSubTokenQueryHandler(IBusinessEventService serviceClient)
     {
-        _serviceClient = serviceClient;
+        _serviceClient = serviceClient ?? throw new ArgumentNullException(nameof(serviceClient));
     }
 
     /// <inheritdoc />

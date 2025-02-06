@@ -53,9 +53,9 @@ public class RegisterToGuildCommandHandler : IRequestHandler<RegisterToGuildComm
         IUserRepository userRepository,
         IUserGuildRelationRepository userGuildRelationRepository)
     {
-        _guildSharedCodeRepository = guildSharedCodeRepository;
-        _userRepository = userRepository;
-        _userGuildRelationRepository = userGuildRelationRepository;
+        _guildSharedCodeRepository = guildSharedCodeRepository ?? throw new ArgumentNullException(nameof(guildSharedCodeRepository));
+        _userRepository = userRepository ?? throw new ArgumentNullException(nameof(userRepository));
+        _userGuildRelationRepository = userGuildRelationRepository ?? throw new ArgumentNullException(nameof(userGuildRelationRepository));
     }
 
     /// <inheritdoc />

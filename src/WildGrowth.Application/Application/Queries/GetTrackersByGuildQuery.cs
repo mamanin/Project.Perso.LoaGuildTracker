@@ -43,9 +43,9 @@ public class GetTrackersByGuildQueryHandler : IQueryHandler<GetTrackersByGuildQu
         IGuildCharacterRelationRepository guildCharacterRelationRepository,
         ICharacterRepository characterRepository)
     {
-        _userGuildRelationRepository = userGuildRelationRepository;
-        _guildCharacterRelationRepository = guildCharacterRelationRepository;
-        _characterRepository = characterRepository;
+        _userGuildRelationRepository = userGuildRelationRepository ?? throw new ArgumentNullException(nameof(userGuildRelationRepository));
+        _guildCharacterRelationRepository = guildCharacterRelationRepository ?? throw new ArgumentNullException(nameof(guildCharacterRelationRepository));
+        _characterRepository = characterRepository ?? throw new ArgumentNullException(nameof(characterRepository));
     }
 
     /// <inheritdoc />

@@ -15,7 +15,7 @@ public class CharacterCreatedEventHandler : INotificationHandler<CharacterCreate
 
     public CharacterCreatedEventHandler(IUserCharacterRelationRepository userCharacterRelationRepository)
     {
-        _userCharacterRelationRepository = userCharacterRelationRepository;
+        _userCharacterRelationRepository = userCharacterRelationRepository ?? throw new ArgumentNullException(nameof(userCharacterRelationRepository));
     }
 
     /// <inheritdoc />

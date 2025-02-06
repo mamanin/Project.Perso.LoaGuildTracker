@@ -49,7 +49,7 @@ public class RemoveCharacterFromGuildCommandHandler : IRequestHandler<RemoveChar
     public RemoveCharacterFromGuildCommandHandler(
         IGuildCharacterRelationRepository guildCharacterRelationRepository)
     {
-        _guildCharacterRelationRepository = guildCharacterRelationRepository;
+        _guildCharacterRelationRepository = guildCharacterRelationRepository ?? throw new ArgumentNullException(nameof(guildCharacterRelationRepository));
     }
 
     /// <inheritdoc />

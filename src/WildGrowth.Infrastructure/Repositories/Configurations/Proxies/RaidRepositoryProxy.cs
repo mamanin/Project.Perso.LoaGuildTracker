@@ -16,7 +16,7 @@ public class RaidRepositoryProxy : RaidRepository
     public RaidRepositoryProxy(HybridCache hybridCache, IApplicationContext context)
         : base(context)
     {
-        _hybridCache = hybridCache;
+        _hybridCache = hybridCache ?? throw new ArgumentNullException(nameof(hybridCache));
     }
 
     /// <inheritdoc />

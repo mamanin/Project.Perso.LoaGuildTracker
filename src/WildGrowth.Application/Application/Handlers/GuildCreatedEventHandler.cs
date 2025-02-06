@@ -18,8 +18,8 @@ public class GuildCreatedEventHandler : INotificationHandler<GuildCreatedEvent>
         IUserGuildRelationRepository userGuildRelationRepository,
         IGuildSharedCodeRepository guildSharedCodeRepository)
     {
-        _userGuildRelationRepository = userGuildRelationRepository;
-        _guildSharedCodeRepository = guildSharedCodeRepository;
+        _userGuildRelationRepository = userGuildRelationRepository ?? throw new ArgumentNullException(nameof(userGuildRelationRepository));
+        _guildSharedCodeRepository = guildSharedCodeRepository ?? throw new ArgumentNullException(nameof(guildSharedCodeRepository));
     }
 
     /// <inheritdoc />

@@ -36,8 +36,8 @@ public class GetCharactersQueryHandler : IQueryHandler<GetCharactersQuery, IEnum
         IUserCharacterRelationRepository userCharacterRepository,
         ICharacterRepository characterRepository)
     {
-        _userCharacterRepository = userCharacterRepository;
-        _characterRepository = characterRepository;
+        _userCharacterRepository = userCharacterRepository ?? throw new ArgumentNullException(nameof(userCharacterRepository));
+        _characterRepository = characterRepository ?? throw new ArgumentNullException(nameof(characterRepository));
     }
 
     /// <inheritdoc />

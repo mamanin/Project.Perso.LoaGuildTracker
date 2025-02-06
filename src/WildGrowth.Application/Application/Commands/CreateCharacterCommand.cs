@@ -44,7 +44,7 @@ public class CreateCharacterCommandHandler : IRequestHandler<CreateCharacterComm
 
     public CreateCharacterCommandHandler(ICharacterRepository characterRepository)
     {
-        _characterRepository = characterRepository;
+        _characterRepository = characterRepository ?? throw new ArgumentNullException(nameof(characterRepository));
     }
 
     /// <inheritdoc />

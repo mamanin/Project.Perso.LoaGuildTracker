@@ -12,7 +12,7 @@ public class QueryBus : IQueryBus
 
     public QueryBus(IServiceProvider serviceProvider)
     {
-        _serviceProvider = serviceProvider;
+        _serviceProvider = serviceProvider ?? throw new ArgumentNullException(nameof(serviceProvider));
     }
 
     /// <summary>
@@ -41,7 +41,7 @@ public class CommandBus : ICommandBus
 
     public CommandBus(ISender sender)
     {
-        _sender = sender;
+        _sender = sender ?? throw new ArgumentNullException(nameof(sender));
     }
 
     /// <summary>

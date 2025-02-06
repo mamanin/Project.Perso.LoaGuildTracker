@@ -18,7 +18,7 @@ public class ValidationHandler<T> : IEndpointFilter where T : class
     /// <param name="validator"></param>
     public ValidationHandler(IValidator<T> validator)
     {
-        _validator = validator;
+        _validator = validator ?? throw new ArgumentNullException(nameof(validator));
     }
 
     /// <inheritdoc />

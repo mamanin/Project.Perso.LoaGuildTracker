@@ -31,7 +31,7 @@ public class AuthenticationService : IAuthenticationService
 
     public AuthenticationService(IUserAccessRoleRepository userAccessRoleRepository)
     {
-        _userAccessRoleRepository = userAccessRoleRepository;
+        _userAccessRoleRepository = userAccessRoleRepository ?? throw new ArgumentNullException(nameof(userAccessRoleRepository));
     }
 
     /// <inheritdoc />

@@ -19,8 +19,8 @@ public class CharacterTrackerUpdatedEventHandler : INotificationHandler<Characte
         IGuildCharacterRelationRepository guildCharacterRelationRepository,
         IBusinessEventService businessEventService)
     {
-        _guildCharacterRelationRepository = guildCharacterRelationRepository;
-        _businessEventService = businessEventService;
+        _guildCharacterRelationRepository = guildCharacterRelationRepository ?? throw new ArgumentNullException(nameof(guildCharacterRelationRepository));
+        _businessEventService = businessEventService ?? throw new ArgumentNullException(nameof(businessEventService));
     }
 
     /// <inheritdoc />

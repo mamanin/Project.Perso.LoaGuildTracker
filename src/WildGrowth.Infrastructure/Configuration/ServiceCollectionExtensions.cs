@@ -17,10 +17,7 @@ public static class ServiceCollectionExtensions
     /// <param name="services"></param>
     /// <param name="targetAssembly"></param>
     /// <returns></returns>
-    public static IServiceCollection AddHandlingBuses(
-        this IServiceCollection services,
-        Assembly targetAssembly
-    )
+    public static void AddHandlingBuses(this IServiceCollection services, Assembly targetAssembly)
     {
         // Add mediatR and register all handlers
         services.AddMediatR(
@@ -39,8 +36,6 @@ public static class ServiceCollectionExtensions
             targetAssembly,
             typeof(IQueryHandler<,>)
         );
-
-        return services;
     }
 
     /// <summary>
@@ -49,11 +44,7 @@ public static class ServiceCollectionExtensions
     /// <param name="services"></param>
     /// <param name="targetAssembly"></param>
     /// <param name="handlerType"></param>
-    private static void RegisterAllHandlers(
-        this IServiceCollection services,
-        Assembly targetAssembly,
-        Type handlerType
-    )
+    private static void RegisterAllHandlers(this IServiceCollection services, Assembly targetAssembly, Type handlerType)
     {
         // Find all types implementing the given interface aka handlerType
         var handlerImplementations = targetAssembly

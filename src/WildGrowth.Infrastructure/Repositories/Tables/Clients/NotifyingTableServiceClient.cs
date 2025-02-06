@@ -25,10 +25,8 @@ public class NotifyingTableServiceClient
     /// <param name="options"></param>
     public NotifyingTableServiceClient(string connectionString, TableClientOptions options = null!)
     {
-        ArgumentNullException.ThrowIfNull(connectionString);
-
-        _connectionString = connectionString;
-        _options = options;
+        _connectionString = connectionString ?? throw new ArgumentNullException(nameof(connectionString));
+        _options = options ?? throw new ArgumentNullException(nameof(options));
     }
 
     /// <summary>

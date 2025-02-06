@@ -26,7 +26,7 @@ public class NotifyingTableClient : TableClient
     public NotifyingTableClient(ITableContext context, string connectionString, string tableName, TableClientOptions options = null!)
         : base(connectionString, tableName, options)
     {
-        _context = context ?? throw new ArgumentException(nameof(ITableContext));
+        _context = context ?? throw new ArgumentNullException(nameof(context));
     }
 
     /// <summary>

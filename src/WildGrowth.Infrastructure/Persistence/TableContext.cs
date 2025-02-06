@@ -54,7 +54,7 @@ public class TableContext : ITableContext, IUnitOfWorkTableBehavior
     {
         foreach (var domainEvent in DomainEvents)
         {
-            _logger.InfoPublishingDomainEvents(domainEvent.GetType().Name);
+            _logger.InfoPublishingDomainEvent(domainEvent.GetType().Name);
             await _publisher.Publish(domainEvent, cancellationToken);
         }
     }

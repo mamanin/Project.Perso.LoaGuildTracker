@@ -40,7 +40,7 @@ public class GetGuildSharedCodeQueryHandler : IQueryHandler<GetGuildSharedCodeQu
 
     public GetGuildSharedCodeQueryHandler(IGuildSharedCodeRepository guildSharedCodeRepository)
     {
-        _guildSharedCodeRepository = guildSharedCodeRepository;
+        _guildSharedCodeRepository = guildSharedCodeRepository ?? throw new ArgumentNullException(nameof(guildSharedCodeRepository));
     }
 
     /// <inheritdoc />

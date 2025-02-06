@@ -16,7 +16,9 @@ public static class TableClientBuilderExtensions
     /// <param name="connectionString"></param>
     /// <typeparam name="TBuilder"></typeparam>
     /// <returns></returns>
-    public static IAzureClientBuilder<NotifyingTableServiceClient, TableClientOptions> AddNotifyingTableServiceClient<TBuilder>(this TBuilder builder, string connectionString)
+    public static void AddNotifyingTableServiceClient<TBuilder>(this TBuilder builder, string connectionString)
         where TBuilder : IAzureClientFactoryBuilder
-        => builder.RegisterClientFactory<NotifyingTableServiceClient, TableClientOptions>(options => new NotifyingTableServiceClient(connectionString, options));
+    {
+        builder.RegisterClientFactory<NotifyingTableServiceClient, TableClientOptions>(options => new NotifyingTableServiceClient(connectionString, options));
+    }
 }

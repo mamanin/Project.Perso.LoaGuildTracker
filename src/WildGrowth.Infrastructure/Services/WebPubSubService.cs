@@ -1,7 +1,9 @@
 ﻿using System.Text.Json;
 using Azure.Core;
 using Azure.Messaging.WebPubSub;
+using Microsoft.Extensions.Logging;
 using WildGrowth.BusinessEvents.Abstractions;
+using WildGrowth.Extensions;
 
 namespace WildGrowth.Services;
 
@@ -15,11 +17,13 @@ public class WebPubSubService : IBusinessEventService
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase
     };
 
+    private readonly ILogger<WebPubSubService> _logger;
     private readonly WebPubSubServiceClient _webPubSubServiceClient;
 
-    public WebPubSubService(WebPubSubServiceClient webPubSubServiceClient)
+    public WebPubSubService(ILogger<WebPubSubService> logger, WebPubSubServiceClient webPubSubServiceClient)
     {
-        _webPubSubServiceClient = webPubSubServiceClient;
+        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _webPubSubServiceClient = webPubSubServiceClient ?? throw new ArgumentNullException(nameof(webPubSubServiceClient));
     }
 
     /// <inheritdoc />
@@ -27,12 +31,17 @@ public class WebPubSubService : IBusinessEventService
         => _webPubSubServiceClient.GetClientAccessUriAsync(
             userId: userId,
             groups: [channel],
-            cancellationToken: cancellationToken);
+            cancellationToken: cancellationToken
+        );
 
     /// <inheritdoc />
     public Task PublishToChannelAsync<T>(string channel, T businessEvent, CancellationToken cancellationToken = default) where T : BusinessEvent
-        => _webPubSubServiceClient.SendToGroupAsync(
+    {
+        _logger.InfoPublishingBusinessEvent(businessEvent.EventName);
+
+        return _webPubSubServiceClient.SendToGroupAsync(
             channel,
             JsonSerializer.Serialize(businessEvent, _jsonOptions),
             ContentType.ApplicationJson);
+    }
 }

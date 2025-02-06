@@ -33,15 +33,15 @@ public class UnitOfWorkTableBehavior<TRequest, TResponse> : IPipelineBehavior<TR
     /// <summary>
     ///     Obtain a new instance of <see cref="UnitOfWorkTableBehavior{TRequest,TResponse}" />.
     /// </summary>
-    /// <param name="iUnitOfWorkTableBehavior"></param>
+    /// <param name="unitOfWorkTableBehavior"></param>
     /// <param name="logger"></param>
     /// <exception cref="ArgumentException"></exception>
     public UnitOfWorkTableBehavior(
-        IUnitOfWorkTableBehavior iUnitOfWorkTableBehavior,
+        IUnitOfWorkTableBehavior unitOfWorkTableBehavior,
         ILogger<UnitOfWorkTableBehavior<TRequest, TResponse>> logger)
     {
-        _unitOfWork = iUnitOfWorkTableBehavior ?? throw new ArgumentException(nameof(IUnitOfWorkTableBehavior));
-        _logger = logger ?? throw new ArgumentException(nameof(ILogger));
+        _unitOfWork = unitOfWorkTableBehavior ?? throw new ArgumentNullException(nameof(unitOfWorkTableBehavior));
+        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
     /// <summary>
