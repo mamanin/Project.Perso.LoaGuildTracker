@@ -25,7 +25,7 @@ public static class WebApplicationBuilderExtensions
                 .Get<AzureOptions>()!
                 .TenantId
         };
-        
+
         var credentials = new DefaultAzureCredential(credentialOptions);
 
         // Add console output to support default logging solution at container level

@@ -107,7 +107,7 @@ public static class ConfigurationExtensions
         var entries = configuration
             .GetRequiredString(key)
             .Split(splitCharacter);
-        
+
         if (index < entries.Length)
             return entries[index];
 
@@ -126,7 +126,7 @@ public static class ConfigurationExtensions
     private static TType GetRequiredVariable<TType>(this IConfiguration configuration, string key)
     {
         var value = configuration.GetValue<TType>(key);
-        
+
         if (value is null)
             throw new ArgumentException($"The parameter \"{key}\" is missing.");
 
