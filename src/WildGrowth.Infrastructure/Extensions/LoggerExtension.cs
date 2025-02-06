@@ -47,7 +47,7 @@ public static partial class LoggerExtension
     public static partial void DebugPublishingDomainEvents(this ILogger logger);
 
     [LoggerMessage(
-        202002,
+        202001,
         LogLevel.Information,
         "Publishing domain event: {eventName}.",
         EventName = nameof(InfoPublishingDomainEvents)
