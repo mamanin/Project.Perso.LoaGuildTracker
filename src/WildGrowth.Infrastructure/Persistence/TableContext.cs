@@ -3,6 +3,7 @@ using MediatR;
 using Microsoft.Extensions.Logging;
 using WildGrowth.Domain.Entities.Abstractions;
 using WildGrowth.Domain.Events.Abstractions;
+using WildGrowth.Extensions;
 using WildGrowth.Infrastructure;
 
 namespace WildGrowth.Persistence;
@@ -53,7 +54,7 @@ public class TableContext : ITableContext, IUnitOfWorkTableBehavior
     {
         foreach (var domainEvent in DomainEvents)
         {
-            // TODO: log event
+            _logger.InfoPublishingDomainEvents(domainEvent.GetType().Name);
             await _publisher.Publish(domainEvent, cancellationToken);
         }
     }
