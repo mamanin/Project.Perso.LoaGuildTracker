@@ -51,7 +51,7 @@ const DataTable = <T extends Record<string, any>, B>(props: DataTableProps<T, B>
                 props.startBodyCell && (
                   <TableRow>
                     {
-                      props.startBodyCell(body.startItem, body.data.length)
+                      props.startBodyCell(body.start, body.data.length)
                     }
                   </TableRow>
                 )
