@@ -45,19 +45,19 @@ const DataTable = <T extends Record<string, any>, B>(props: DataTableProps<T, B>
           </TableRow>
         </TableHead>
         {
-          props.content.map((element) => (
-            <TableBody key={element.body.key}>
+          props.content.map((body) => (
+            <TableBody key={body.key}>
               {
                 props.startBodyCell && (
                   <TableRow>
                     {
-                      props.startBodyCell(element.body.item, element.data.length)
+                      props.startBodyCell(body.startItem, body.data.length)
                     }
                   </TableRow>
                 )
               }
               {
-                element.data.map((row) => (
+                body.data.map((row) => (
                   <TableRow key={row[props.options._idRow]}>
                     {
                       props.options._columns.map((col) => (
