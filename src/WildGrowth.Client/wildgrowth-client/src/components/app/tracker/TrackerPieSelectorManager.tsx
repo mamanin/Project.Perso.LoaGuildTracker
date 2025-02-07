@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import TrackerItemModel from '../../../core/models/tracker/TrackerItemModel.ts';
 import ProgressEnum from '../../../core/models/tracker/ProgressEnum.ts';
-import TrackerPieSelector from './TrackerPieSelector.tsx';
 import TableCellModel from '../../../core/models/common/TableCellModel.ts';
 import CharacterTrackerDisplayModel from '../../../core/models/tracker/CharacterTrackerDisplayModel.ts';
 import { useSelector } from 'react-redux';
@@ -10,9 +9,12 @@ import { configStateSelector } from '../../../core/stores/selectors/configStateS
 import RaidModel from '../../../core/models/config/RaidModel.ts';
 import { Box } from '@mui/material';
 import { characterService } from "../../../core/services/characterService.ts";
+import CharacterTrackerOptionsModel from "../../../core/models/tracker/CharacterTrackerOptionsModel.ts";
+import TrackerLabel from "./TrackerLabel.tsx";
 
 type TrackerPieSelectorManagerProps = {
   cell: TableCellModel<CharacterTrackerDisplayModel>;
+  options: CharacterTrackerOptionsModel;
 };
 
 const TrackerPieSelectorManager = (props: TrackerPieSelectorManagerProps) => {
@@ -40,7 +42,8 @@ const TrackerPieSelectorManager = (props: TrackerPieSelectorManagerProps) => {
 
   return currentRaid && trackerItem && (
     <Box className={'w-full flex justify-center'}>
-      <TrackerPieSelector
+      <TrackerLabel
+        isEditable={props.options.isEditable}
         raidDetails={currentRaid}
         trackerItem={trackerItem}
         saveChanges={setUserCharacterTrackerItem}/>

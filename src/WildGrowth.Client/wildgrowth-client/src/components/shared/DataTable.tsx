@@ -70,9 +70,11 @@ const DataTable = <T extends Record<string, any>, B>(props: DataTableProps<T, B>
                             } as SxProps<Theme>}>
                             {
                               col._layoutBuilder({
-                                key: col._key,
-                                item: row
-                              })
+                                  key: col._key,
+                                  item: row
+                                },
+                                body.options
+                              )
                             }
                           </TableCell>
                         )
