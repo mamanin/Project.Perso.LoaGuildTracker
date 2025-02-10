@@ -3,6 +3,7 @@ using Azure.Data.Tables;
 using WildGrowth.Domain.Entities.Tables.Abstractions;
 using WildGrowth.Persistence;
 using WildGrowth.Repositories.Tables.Clients;
+using WildGrowth.Repositories.Tables.Models;
 
 namespace WildGrowth.Repositories.Tables.Abstractions;
 
@@ -12,11 +13,6 @@ namespace WildGrowth.Repositories.Tables.Abstractions;
 /// <typeparam name="T"></typeparam>
 public abstract class TableStorageRepository<T> where T : NotifyingTableEntity
 {
-    /// <summary>
-    ///     Default filter for the table.
-    /// </summary>
-    private static string EmptyQueryFilter => string.Empty;
-
     /// <summary>
     ///     Batch size for transaction operations
     /// </summary>
@@ -30,12 +26,12 @@ public abstract class TableStorageRepository<T> where T : NotifyingTableEntity
     }
 
     /// <summary>
-    ///     Filter the query.
+    ///     Creates a query filter.
     /// </summary>
     /// <param name="filter"></param>
     /// <returns></returns>
-    protected string CreateQueryFilter(Func<string, string> filter)
-        => filter(EmptyQueryFilter);
+    protected TableFilter CreateQueryFilter(Func<TableFilter, TableFilter> filter)
+        => filter(TableFilter.CreateFilter());
 
     /// <summary>
     ///     Gets an entity if it exists.
@@ -70,9 +66,16 @@ public abstract class TableStorageRepository<T> where T : NotifyingTableEntity
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
     protected IAsyncEnumerable<T> QueryAsync(string filter, CancellationToken cancellationToken = default)
-    {
-        return _client.QueryAsync<T>(filter, cancellationToken: cancellationToken);
-    }
+        => _client.QueryAsync<T>(filter, cancellationToken: cancellationToken);
+
+    /// <summary>
+    ///     Get entities with filter.
+    /// </summary>
+    /// <param name="filter"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    protected IAsyncEnumerable<T> QueryAsync(TableFilter filter, CancellationToken cancellationToken = default)
+        => _client.QueryAsync<T>(filter.Filter, cancellationToken: cancellationToken);
 
     /// <summary>
     ///     Creates a new entity.
