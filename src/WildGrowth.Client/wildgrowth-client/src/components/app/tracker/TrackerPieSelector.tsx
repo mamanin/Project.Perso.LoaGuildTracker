@@ -101,7 +101,6 @@ const TrackerPieSelector = (props: TrackerPieSelectorTestProps) => {
     })));
 
   const saveChanges = () => {
-    console.log("save");
     props.saveChanges(props.trackerItemSetup);
     resetSelector();
   };
