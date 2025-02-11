@@ -35,20 +35,17 @@ public class GuildCharacterRelationRepository : TableStorageRepository<GuildChar
 
     /// <inheritdoc />
     public async Task<Dictionary<Guid, string>> GetDictionaryByUserIdAsync(Guid guildId, Guid userId, CancellationToken cancellationToken = default)
-    {
-        var result = await QueryAsync(
+        => await QueryAsync(
                 CreateQueryFilter(filter => filter
                     .Where(nameof(GuildCharacterRelation.PartitionKey), guildId.ToString())
                     .And()
                     .Where(nameof(GuildCharacterRelation.UserId), userId.ToString(), typeof(Guid))),
                 cancellationToken)
-            .ToArrayAsync(cancellationToken);
-
-        return result.ToDictionary(
-            x => x.CharacterId,
-            x => x.CharacterName
-        );
-    }
+            .ToDictionaryAsync(
+                x => x.CharacterId,
+                x => x.CharacterName,
+                cancellationToken
+            );
 
     /// <inheritdoc />
     public new Task CreateAsync(GuildCharacterRelation userCharacter, CancellationToken cancellationToken = default)

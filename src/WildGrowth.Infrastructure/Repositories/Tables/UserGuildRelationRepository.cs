@@ -24,17 +24,14 @@ public class UserGuildRelationRepository : TableStorageRepository<UserGuildRelat
 
     /// <inheritdoc />
     public async Task<Dictionary<Guid, string>> GetDictionaryByUserIdAsync(Guid userId, CancellationToken cancellationToken = default)
-    {
-        var result = await QueryAsync(
+        => await QueryAsync(
                 CreateQueryFilter(filter => filter.Where(nameof(UserGuildRelation.PartitionKey), userId.ToString())),
                 cancellationToken)
-            .ToArrayAsync(cancellationToken);
-
-        return result.ToDictionary(
-            x => x.GuildId,
-            x => x.GuildName
-        );
-    }
+            .ToDictionaryAsync(
+                x => x.GuildId,
+                x => x.GuildName,
+                cancellationToken
+            );
 
     /// <inheritdoc />
     public new Task CreateAsync(UserGuildRelation userGuild, CancellationToken cancellationToken = default)
