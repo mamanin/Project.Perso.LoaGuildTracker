@@ -1,7 +1,7 @@
-import { configService } from "../services/configService.ts";
-import { userService } from "../services/userService.ts";
-import { setClasses, setRaids } from "../stores/features/configStateSlice.ts";
-import { setUser } from "../stores/features/userStateSlice.ts";
+import { configService } from "../../services/configService.ts";
+import { userService } from "../../services/userService.ts";
+import { setClasses, setRaids } from "../../stores/features/configStateSlice.ts";
+import { setUser } from "../../stores/features/userStateSlice.ts";
 import { useDispatch } from "react-redux";
 
 const useConfigurationGuard = () => {

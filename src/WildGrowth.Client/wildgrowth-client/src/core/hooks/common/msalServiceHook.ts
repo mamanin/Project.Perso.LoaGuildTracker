@@ -1,6 +1,6 @@
 import { useAccount, useMsal } from "@azure/msal-react";
-import { msalConfig } from "../configs/msalConfig.ts";
-import localStorageConfig from "../configs/localStorageConfig.ts";
+import { msalConfig } from "../../configs/msalConfig.ts";
+import localStorageConfig from "../../configs/localStorageConfig.ts";
 
 const useMsalService = () => {
   const { accounts, instance } = useMsal();

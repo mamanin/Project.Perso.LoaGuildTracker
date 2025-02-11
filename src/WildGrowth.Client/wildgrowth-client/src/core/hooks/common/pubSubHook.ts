@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { guildService } from "../services/guildService.ts";
+import { guildService } from "../../services/guildService.ts";
 import { OnGroupDataMessageArgs, WebPubSubClient } from "@azure/web-pubsub-client";
 
 const usePubSub = () => {

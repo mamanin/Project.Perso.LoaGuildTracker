@@ -6,7 +6,7 @@ import { useDispatch } from 'react-redux';
 import { setIsSidebarCollapsed } from '../../core/stores/features/appStateSlice.ts';
 import { useMsal } from '@azure/msal-react';
 import NavbarContentManager from "./NavbarContentManager.tsx";
-import useMsalService from "../../core/hooks/msalServiceHook.ts";
+import useMsalService from "../../core/hooks/common/msalServiceHook.ts";
 
 const Navbar = () => {
   const { instance } = useMsal();

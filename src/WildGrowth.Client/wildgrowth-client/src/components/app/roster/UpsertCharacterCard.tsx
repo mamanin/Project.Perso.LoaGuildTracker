@@ -1,20 +1,14 @@
 import { Box } from '@mui/material';
 import EditableTypography from '../../shared/EditableTypography.tsx';
 import EditableSelect from '../../shared/EditableSelect.tsx';
-import { useEffect, useState } from 'react';
 import ItemCard from '../../shared/ItemCard.tsx';
-import CharacterDisplayModel, { createValidatorOptions, initialCharacterDisplayModel, updateValidatorOptions } from '../../../core/models/roster/CharacterDisplayModel.ts';
+import CharacterDisplayModel from '../../../core/models/roster/CharacterDisplayModel.ts';
 import { nameof } from 'ts-simple-nameof';
-import { upsertCharacterOptions } from '../../../core/options/upsertCharacterOptions.ts';
-import UpsertCharacterOptionsModel from '../../../core/models/roster/UpsertCharacterOptionsModel.ts';
 import { configStateSelector } from '../../../core/stores/selectors/configStateSelector.ts';
-import { useSelector } from 'react-redux';
-import { RootState } from '../../../core/stores/store.ts';
 import CustomSvgIcon from '../../shared/CustomSvgIcon.tsx';
-import { characterService } from "../../../core/services/characterService.ts";
-import { snackbarError, snackbarSuccess } from "../../../core/utils/snackbarUtil.ts";
-import { validateForm } from "../../../core/utils/validationUtil.ts";
-import useRosterHandler from "../../../core/stores/handlers/rosterHandler.ts";
+import useUpsertCharacter from "../../../core/hooks/roster/upsertCharacterHook.ts";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../core/stores/store.ts";
 
 type UpsertCharacterCardProps = {
   isCreate?: boolean;
@@ -22,75 +16,17 @@ type UpsertCharacterCardProps = {
 }
 
 const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
-  const { addCharacter, updateCharacter } = useRosterHandler();
   const { classes } = useSelector((state: RootState) => state.configState);
-  const [optionsDetail, setOptionsDetail] = useState<{
-    isUpdate: boolean,
-    options: UpsertCharacterOptionsModel
-  } | undefined>(undefined);
-  const [character, setCharacter] = useState<CharacterDisplayModel>(props.characterDetails ?? initialCharacterDisplayModel);
 
-  useEffect(() => {
-    setOptionsDetail({
-      isUpdate: props.isCreate ?? false,
-      options: props.isCreate
-        ? upsertCharacterOptions.createCharacterOptions
-        : upsertCharacterOptions.updateCharacterOptions
-    });
-  }, [props.characterDetails]);
-
-  const handleChange = (name: string, value: any) =>
-    setCharacter((prevState) => ({
-      ...prevState,
-      [name]: value,
-      ...(name == nameof<CharacterDisplayModel>(x => x.classType)
-        && {
-          image: configStateSelector.getClassImage({ classes: classes, classType: value }),
-          icon: configStateSelector.getClassIcon({ classes: classes, classType: value })
-        })
-    }));
-
-  const validateChangesHandler = () =>
-    validateForm(optionsDetail!.isUpdate
-      ? createValidatorOptions(character)
-      : updateValidatorOptions(character));
-
-  const saveChangesHandler = () =>
-    optionsDetail!.isUpdate
-      ? createHandler()
-      : updateHandler();
-
-  const createHandler = () =>
-    characterService
-      .createCharacter(character)
-      .then(result => {
-        addCharacter(result);
-        snackbarSuccess(`${result.name} created successfully.`);
-        reset();
-      })
-      .catch(() =>
-        snackbarError(`Unable to create character ${character.name}.`));
-
-  const updateHandler = () =>
-    characterService
-      .updateCharacter(character.id!, character)
-      .then(result => {
-        updateCharacter(result);
-        snackbarSuccess(`${result.name} updated successfully.`);
-      })
-      .catch(() =>
-        snackbarError(`Unable to update character ${character.name}.`));
-
-  const reset = () => {
-    setCharacter(props.characterDetails ?? initialCharacterDisplayModel);
-  };
+  const { optionsDetail, character, handleChange, save, validate, reset } = 
+    useUpsertCharacter(classes, props.isCreate ?? false, props.characterDetails);
 
   return optionsDetail && (
     <ItemCard
       isUpdateMode={optionsDetail.isUpdate}
       bgImage={character.image}
-      saveChanges={saveChangesHandler}
-      isValid={validateChangesHandler}
+      saveChanges={save}
+      isValid={validate}
       cancelChanges={reset}>
       {(isEditing: boolean) => optionsDetail && (
         <Box className={'flex flex-col justify-end h-full'}>

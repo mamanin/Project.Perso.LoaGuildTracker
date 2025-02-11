@@ -7,20 +7,7 @@ import sizeConfig from "../../../core/configs/sizeConfig.ts";
 
 const CharactersList = () => {
   const { rosterCharacters } = useSelector((state: RootState) => state.rosterState);
-  const [itemsPerRow, setItemsPerRow] = useState<number>(5);
-  const rosterContainerId = 'roster-container';
-
-  useLayoutEffect(() => {
-    renderItemsPerRow();
-    window.addEventListener('resize', renderItemsPerRow);
-
-    return () => window.removeEventListener('resize', renderItemsPerRow);
-  }, []);
-
-  const renderItemsPerRow = () => {
-    const containerWidth = document.getElementById(rosterContainerId)!.clientWidth;
-    setItemsPerRow(Math.floor(containerWidth / (sizeConfig.cards.character.minWidth)));
-  };
+  const { itemsPerRow, rosterContainerId } = useRenderCharactersList();
 
   return (
     <Box
@@ -31,6 +18,7 @@ const CharactersList = () => {
           width: `calc((100%/${itemsPerRow}) - 0.5rem)`
         }
       }}>
+      
       {
         rosterCharacters.map((character) => (
           <UpsertCharacterCard
@@ -38,10 +26,33 @@ const CharactersList = () => {
             characterDetails={character}/>
         ))
       }
+      
       <UpsertCharacterCard
         isCreate={true}/>
     </Box>
   );
 };
+
+const useRenderCharactersList = () => {
+  const [itemsPerRow, setItemsPerRow] = useState<number>(0);
+  const rosterContainerId = 'roster-container';
+
+  useLayoutEffect(() => {
+    renderItemsPerRow();
+    window.addEventListener('resize', renderItemsPerRow);
+
+    return () => window.removeEventListener('resize', renderItemsPerRow);
+  }, []);
+
+  const renderItemsPerRow = () => {
+    const containerWidth = document.getElementById(rosterContainerId)?.clientWidth ?? 0;
+    setItemsPerRow(Math.floor(containerWidth / (sizeConfig.cards.character.minWidth)));
+  };
+  
+  return {
+    itemsPerRow,
+    rosterContainerId
+  }
+}
 
 export default CharactersList;

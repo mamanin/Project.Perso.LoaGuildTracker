@@ -20,34 +20,12 @@ type ItemCardProps = {
 }
 
 const ItemCard = (props: ItemCardProps) => {
-  const [isEditing, setIsEditing] = useState<boolean>(false);
-
-  const enableEditModeHandler = () => {
-    setIsEditing(true);
-    setTimeout(() => document.getElementById('focus-on-update')
-      ?.focus(), 200);
-  };
-
-  const disableEditModeHandler = () =>
-    setIsEditing(false);
-
-  const saveChangesHandler = () => {
-    if (!props.isValid().isValid)
-      return;
-
-    props.saveChanges();
-    disableEditModeHandler();
-  };
-
-  const cancelChangesHandler = () => {
-    props.cancelChanges();
-    disableEditModeHandler();
-  };
+  const { isEditing, edit, save, cancel } = useItemCard(props.saveChanges, props.cancelChanges);
 
   return (
     <>
       <Box
-        onClick={() => !isEditing ? enableEditModeHandler() : undefined}
+        onClick={() => !isEditing ? edit() : undefined}
         className={'item-card relative px-3 py-2 bg-cover bg-center bg-no-repeat rounded-xl' + (!isEditing
           ? ' clickable' : '')}
         sx={{
@@ -84,11 +62,11 @@ const ItemCard = (props: ItemCardProps) => {
             <Box className="absolute right-3 bottom-2 flex flex-row gap-1">
               <CloseIcon
                 className={'clickable svg-shadow'}
-                onClick={cancelChangesHandler}/>
+                onClick={cancel}/>
 
               <CheckIcon
                 className={'svg-shadow' + (props.isValid().isValid ? ' clickable' : ' disable')}
-                onClick={saveChangesHandler}/>
+                onClick={save}/>
             </Box>
           ) : !props.isUpdateMode && (
             <EditIcon
@@ -102,11 +80,43 @@ const ItemCard = (props: ItemCardProps) => {
         isEditing && (
           <ClickHandler
             zIndex={zIndexConfig.card.outsideClickHandler.zIndex}
-            handleClick={cancelChangesHandler}/>
+            handleClick={cancel}/>
         )
       }
     </>
   );
 };
+
+const useItemCard = (saveChanges: () => void, cancelChanges: () => void) => {
+  const [isEditing, setIsEditing] = useState<boolean>(false);
+
+  const enableEditModeHandler = () => {
+    setIsEditing(true);
+    setTimeout(
+      () => document.getElementById('focus-on-update')?.focus(), 
+      200
+    );
+  };
+
+  const disableEditModeHandler = () =>
+    setIsEditing(false);
+
+  const saveChangesHandler = () => {
+    saveChanges();
+    disableEditModeHandler();
+  };
+
+  const cancelChangesHandler = () => {
+    cancelChanges();
+    disableEditModeHandler();
+  };
+  
+  return {
+    isEditing,
+    edit: enableEditModeHandler,
+    save: saveChangesHandler,
+    cancel: cancelChangesHandler
+  }
+}
 
 export default ItemCard;
