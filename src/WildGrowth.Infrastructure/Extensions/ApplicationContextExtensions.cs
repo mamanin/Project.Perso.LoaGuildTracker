@@ -16,7 +16,7 @@ public static class ApplicationContextExtensions
     /// <param name="modelBuilder"></param>
     /// <param name="containerName"></param>
     /// <returns></returns>
-    public static ModelBuilder SetEntityContainer(this ModelBuilder modelBuilder, string containerName)
+    public static void SetEntityContainer(this ModelBuilder modelBuilder, string containerName)
     {
         // ⚠️ Add the model in the correct container to map the entities to the correct container
         var entityTypes = modelBuilder
@@ -33,7 +33,5 @@ public static class ApplicationContextExtensions
                 .Entity(entityType.ClrType)
                 .ToContainer(containerName);
         }
-
-        return modelBuilder;
     }
 }

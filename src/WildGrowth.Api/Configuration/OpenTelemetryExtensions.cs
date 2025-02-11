@@ -23,16 +23,13 @@ public static class OpenTelemetryExtensions
     /// <param name="builder"></param>
     /// <param name="configuration"></param>
     /// <returns></returns>
-    public static WebApplicationBuilder AddOpenTelemetry(
-        this WebApplicationBuilder builder,
-        IConfiguration configuration
-    )
+    public static WebApplicationBuilder AddOpenTelemetry(this WebApplicationBuilder builder, IConfiguration configuration)
     {
         var resourceBuilder = ResourceBuilder
             .CreateDefault()
             .AddService(builder.Environment.ApplicationName);
 
-        // TODO : Add the application insights connection string to the configuration
+        // TODO: Add the application insights connection string to the configuration
         var applicationInsightsConnectionString =
             configuration.GetRequiredString("ConfigurationKeys.ApplicationInsightsConnectionString");
 

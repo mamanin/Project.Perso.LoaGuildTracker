@@ -33,16 +33,15 @@ public class UnitOfWorkApplicationBehavior<TRequest, TResponse> : IPipelineBehav
     /// <summary>
     ///     Obtain a new instance of <see cref="UnitOfWorkApplicationBehavior{TRequest,TResponse}" />.
     /// </summary>
-    /// <param name="iUnitOfWorkApplicationBehavior"></param>
+    /// <param name="unitOfWorkApplicationBehavior"></param>
     /// <param name="logger"></param>
     /// <exception cref="ArgumentException"></exception>
     public UnitOfWorkApplicationBehavior(
-        IUnitOfWorkApplicationBehavior iUnitOfWorkApplicationBehavior,
-        ILogger<UnitOfWorkApplicationBehavior<TRequest, TResponse>> logger
-    )
+        IUnitOfWorkApplicationBehavior unitOfWorkApplicationBehavior,
+        ILogger<UnitOfWorkApplicationBehavior<TRequest, TResponse>> logger)
     {
-        _unitOfWork = iUnitOfWorkApplicationBehavior ?? throw new ArgumentException(nameof(IUnitOfWorkApplicationBehavior));
-        _logger = logger ?? throw new ArgumentException(nameof(ILogger));
+        _unitOfWork = unitOfWorkApplicationBehavior ?? throw new ArgumentNullException(nameof(unitOfWorkApplicationBehavior));
+        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
     /// <summary>
@@ -53,11 +52,7 @@ public class UnitOfWorkApplicationBehavior<TRequest, TResponse> : IPipelineBehav
     /// <param name="cancellationToken"></param>
     /// <param name="next"></param>
     /// <returns></returns>
-    public async Task<TResponse> Handle(
-        TRequest request,
-        RequestHandlerDelegate<TResponse> next,
-        CancellationToken cancellationToken = default
-    )
+    public async Task<TResponse> Handle(TRequest request, RequestHandlerDelegate<TResponse> next, CancellationToken cancellationToken = default)
     {
         var response = await next();
         _logger.DebugSavingChanges();

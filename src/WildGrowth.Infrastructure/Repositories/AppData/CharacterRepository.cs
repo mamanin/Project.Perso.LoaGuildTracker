@@ -17,7 +17,7 @@ public class CharacterRepository : ICharacterRepository
 
     public CharacterRepository(IApplicationContext context)
     {
-        _characters = context.Characters;
+        _characters = context.Characters ?? throw new ArgumentNullException(nameof(context.Characters));
     }
 
     /// <inheritdoc />

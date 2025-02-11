@@ -53,9 +53,9 @@ public class RegisterToGuildCommandHandler : IRequestHandler<RegisterToGuildComm
         IUserRepository userRepository,
         IUserGuildRelationRepository userGuildRelationRepository)
     {
-        _guildSharedCodeRepository = guildSharedCodeRepository;
-        _userRepository = userRepository;
-        _userGuildRelationRepository = userGuildRelationRepository;
+        _guildSharedCodeRepository = guildSharedCodeRepository ?? throw new ArgumentNullException(nameof(guildSharedCodeRepository));
+        _userRepository = userRepository ?? throw new ArgumentNullException(nameof(userRepository));
+        _userGuildRelationRepository = userGuildRelationRepository ?? throw new ArgumentNullException(nameof(userGuildRelationRepository));
     }
 
     /// <inheritdoc />
@@ -65,8 +65,6 @@ public class RegisterToGuildCommandHandler : IRequestHandler<RegisterToGuildComm
 
         if (guild is null)
             throw new NotFoundException($"Unable to find a {nameof(Guild)} with the code {request.Body.SharedCode}");
-
-        // TODO: check duplicate
 
         var user = await _userRepository.GetAsync(request.ObjectId!.Value, cancellationToken);
 

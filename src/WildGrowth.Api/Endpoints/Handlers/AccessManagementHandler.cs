@@ -26,7 +26,7 @@ public class AccessManagementHandler : IEndpointFilter
         ActionType? actionType,
         params string[] permission)
     {
-        _authenticationService = authenticationService;
+        _authenticationService = authenticationService ?? throw new ArgumentNullException(nameof(authenticationService));
         _actionType = actionType;
         _permission = permission;
     }

@@ -23,7 +23,7 @@ public class GetClassesConfigurationQueryHandler : IQueryHandler<GetClassesConfi
 
     public GetClassesConfigurationQueryHandler(IClassRepository classRepository)
     {
-        _classRepository = classRepository;
+        _classRepository = classRepository ?? throw new ArgumentNullException(nameof(classRepository));
     }
 
     /// <inheritdoc />

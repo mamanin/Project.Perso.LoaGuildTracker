@@ -23,7 +23,7 @@ public static class HealthChecksExtensions
     /// </summary>
     /// <param name="services"></param>
     /// <returns></returns>
-    public static IServiceCollection AddApplicationHealthChecks(this IServiceCollection services)
+    public static void AddApplicationHealthChecks(this IServiceCollection services)
     {
         services
             .AddHealthChecks()
@@ -35,8 +35,6 @@ public static class HealthChecksExtensions
                 failureStatus: HealthStatus.Unhealthy,
                 tags: TagsDbContext
             );
-
-        return services;
     }
 
     /// <summary>
@@ -47,7 +45,7 @@ public static class HealthChecksExtensions
     /// </summary>
     /// <param name="applicationBuilder"></param>
     /// <returns></returns>
-    public static IApplicationBuilder UseHealthChecks(this IApplicationBuilder applicationBuilder)
+    public static void UseHealthChecks(this IApplicationBuilder applicationBuilder)
     {
         var resultStatusCodes = new Dictionary<HealthStatus, int>
         {
@@ -102,6 +100,5 @@ public static class HealthChecksExtensions
                     .AllowAnonymous();
             }
         );
-        return applicationBuilder;
     }
 }

@@ -38,7 +38,7 @@ public class GetGuildQueryHandler : IQueryHandler<GetGuildQuery, GuildResponse>
 
     public GetGuildQueryHandler(IGuildRepository guildRepository)
     {
-        _guildRepository = guildRepository;
+        _guildRepository = guildRepository ?? throw new ArgumentNullException(nameof(guildRepository));
     }
 
     /// <inheritdoc />

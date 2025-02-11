@@ -16,7 +16,7 @@ public class ClassRepositoryProxy : ClassRepository
     public ClassRepositoryProxy(HybridCache hybridCache, IApplicationContext context)
         : base(context)
     {
-        _hybridCache = hybridCache;
+        _hybridCache = hybridCache ?? throw new ArgumentNullException(nameof(hybridCache));
     }
 
     /// <inheritdoc />

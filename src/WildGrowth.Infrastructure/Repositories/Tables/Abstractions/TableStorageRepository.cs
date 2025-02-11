@@ -22,7 +22,10 @@ public abstract class TableStorageRepository<T> where T : NotifyingTableEntity
 
     protected TableStorageRepository(ITableContext context, NotifyingTableServiceClient serviceClient, string tableName)
     {
-        _client = serviceClient.GetTableClient(context, tableName);
+        _client = serviceClient.GetTableClient(
+            context ?? throw new ArgumentNullException(nameof(context)),
+            tableName ?? throw new ArgumentNullException(nameof(tableName))
+        );
     }
 
     /// <summary>

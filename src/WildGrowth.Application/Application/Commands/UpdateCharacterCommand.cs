@@ -47,7 +47,7 @@ public class UpdateCharacterCommandHandler : IRequestHandler<UpdateCharacterComm
 
     public UpdateCharacterCommandHandler(ICharacterRepository characterRepository)
     {
-        _characterRepository = characterRepository;
+        _characterRepository = characterRepository ?? throw new ArgumentNullException(nameof(characterRepository));
     }
 
     /// <inheritdoc />

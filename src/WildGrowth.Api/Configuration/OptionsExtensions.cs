@@ -12,9 +12,7 @@ public static class OptionsExtensions
     /// </summary>
     /// <param name="services">Service collection for registering services.</param>
     /// <param name="configuration">Configuration properties.</param>
-    public static IServiceCollection AddApplicationOptions(
-        this IServiceCollection services,
-        IConfiguration configuration)
+    public static void AddApplicationOptions(this IServiceCollection services, IConfiguration configuration)
     {
         services
             .AddOptions<ApplicationOptions>()
@@ -51,7 +49,5 @@ public static class OptionsExtensions
             .Bind(configuration.GetSection(WebPubSubOptions.OptionsKey))
             .ValidateDataAnnotations()
             .ValidateOnStart();
-
-        return services;
     }
 }

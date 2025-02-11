@@ -11,7 +11,7 @@ public class ResponseFormattingMiddleware
 
     public ResponseFormattingMiddleware(RequestDelegate next)
     {
-        _next = next;
+        _next = next ?? throw new ArgumentNullException(nameof(next));
     }
 
     /// <summary>

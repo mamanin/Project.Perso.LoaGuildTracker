@@ -28,7 +28,7 @@ public class GetGuildsQueryHandler : IQueryHandler<GetGuildsQuery, Dictionary<Gu
 
     public GetGuildsQueryHandler(IUserGuildRelationRepository userGuildRelationRepository)
     {
-        _userGuildRelationRepository = userGuildRelationRepository;
+        _userGuildRelationRepository = userGuildRelationRepository ?? throw new ArgumentNullException(nameof(userGuildRelationRepository));
     }
 
     /// <inheritdoc />

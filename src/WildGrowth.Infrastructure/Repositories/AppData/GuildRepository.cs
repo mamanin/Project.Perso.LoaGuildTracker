@@ -17,7 +17,7 @@ public class GuildRepository : IGuildRepository
 
     public GuildRepository(IApplicationContext context)
     {
-        _guilds = context.Guilds;
+        _guilds = context.Guilds ?? throw new ArgumentNullException(nameof(context.Guilds));
     }
 
     /// <inheritdoc />

@@ -15,10 +15,7 @@ public static class ConfigurationExtensions
     /// <param name="key">The key corresponding to the requested property.</param>
     /// <returns></returns>
     /// <exception cref="ArgumentException">If the key does not exist or in the bad format.</exception>
-    public static Uri? GetOptionalUri(
-        this IConfiguration configuration,
-        string key
-    )
+    public static Uri? GetOptionalUri(this IConfiguration configuration, string key)
     {
         var value = configuration.GetValue<string>(key);
         return value?.ToUri();
@@ -32,10 +29,7 @@ public static class ConfigurationExtensions
     /// <param name="key">The key corresponding to the requested property.</param>
     /// <returns></returns>
     /// <exception cref="ArgumentException">If the key does not exist or in the bad format.</exception>
-    public static Uri GetRequiredUri(
-        this IConfiguration configuration,
-        string key
-    )
+    public static Uri GetRequiredUri(this IConfiguration configuration, string key)
     {
         var value = configuration.GetValue<string>(key);
         if (value is not null)
@@ -72,13 +66,8 @@ public static class ConfigurationExtensions
     /// <param name="key">The key corresponding to the requested property.</param>
     /// <returns></returns>
     /// <exception cref="ArgumentException">If the key does not exist.</exception>
-    public static string GetRequiredString(
-        this IConfiguration configuration,
-        string key
-    )
-    {
-        return configuration.GetRequiredVariable<string>(key);
-    }
+    public static string GetRequiredString(this IConfiguration configuration, string key)
+        => configuration.GetRequiredVariable<string>(key);
 
     /// <summary>
     ///     Retrieve the string property corresponding to the given key or null if the key does not exist.
@@ -88,13 +77,8 @@ public static class ConfigurationExtensions
     /// <param name="key">The key corresponding to the requested property.</param>
     /// <returns></returns>
     /// <exception cref="ArgumentException">If the key does not exist.</exception>
-    public static string? GetOptionalString(
-        this IConfiguration configuration,
-        string key
-    )
-    {
-        return configuration.GetValue<string>(key);
-    }
+    public static string? GetOptionalString(this IConfiguration configuration, string key)
+        => configuration.GetValue<string>(key);
 
     /// <summary>
     ///     Retrieve the int property corresponding to the given key.
@@ -104,13 +88,8 @@ public static class ConfigurationExtensions
     /// <param name="key">The key corresponding to the requested property.</param>
     /// <returns></returns>
     /// <exception cref="ArgumentException">If the key does not exist.</exception>
-    public static int GetRequiredInt(
-        this IConfiguration configuration,
-        string key
-    )
-    {
-        return configuration.GetRequiredVariable<int>(key);
-    }
+    public static int GetRequiredInt(this IConfiguration configuration, string key)
+        => configuration.GetRequiredVariable<int>(key);
 
     /// <summary>
     ///     Retrieve a specific string from a list in properties.
@@ -123,22 +102,17 @@ public static class ConfigurationExtensions
     /// <returns></returns>
     /// <exception cref="ArgumentException">If the key does not exist.</exception>
     /// ,
-    public static string GetRequiredStringFromList(
-        this IConfiguration configuration,
-        char splitCharacter,
-        int index,
-        string key
-    )
+    public static string GetRequiredStringFromList(this IConfiguration configuration, char splitCharacter, int index, string key)
     {
         var entries = configuration
             .GetRequiredString(key)
             .Split(splitCharacter);
+
         if (index < entries.Length)
             return entries[index];
 
         throw new ArgumentException(
-            $"The index \"{index.ToString(CultureInfo.InvariantCulture)}\" does not math the parameter \"{key}\" array length."
-        );
+            $"The index \"{index.ToString(CultureInfo.InvariantCulture)}\" does not math the parameter \"{key}\" array length.");
     }
 
     /// <summary>
@@ -149,12 +123,10 @@ public static class ConfigurationExtensions
     /// <param name="key">The key corresponding to the requested property.</param>
     /// <returns></returns>
     /// <exception cref="ArgumentException">If the key does not exist.</exception>
-    private static TType GetRequiredVariable<TType>(
-        this IConfiguration configuration,
-        string key
-    )
+    private static TType GetRequiredVariable<TType>(this IConfiguration configuration, string key)
     {
         var value = configuration.GetValue<TType>(key);
+
         if (value is null)
             throw new ArgumentException($"The parameter \"{key}\" is missing.");
 

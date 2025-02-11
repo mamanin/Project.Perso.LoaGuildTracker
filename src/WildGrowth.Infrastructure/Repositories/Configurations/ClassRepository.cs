@@ -15,7 +15,7 @@ public class ClassRepository : IClassRepository
 
     protected ClassRepository(IApplicationContext context)
     {
-        _classes = context.Classes;
+        _classes = context.Classes ?? throw new ArgumentNullException(nameof(context.Classes));
     }
 
     /// <inheritdoc />

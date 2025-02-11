@@ -34,7 +34,7 @@ public class GetOrCreateUserCommandHandler : IRequestHandler<GetOrCreateUserComm
 
     public GetOrCreateUserCommandHandler(IUserRepository userRepository)
     {
-        _userRepository = userRepository;
+        _userRepository = userRepository ?? throw new ArgumentNullException(nameof(userRepository));
     }
 
     /// <inheritdoc />

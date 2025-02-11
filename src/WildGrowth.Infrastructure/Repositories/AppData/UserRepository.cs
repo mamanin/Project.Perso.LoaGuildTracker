@@ -17,7 +17,7 @@ public class UserRepository : IUserRepository
 
     public UserRepository(IApplicationContext context)
     {
-        _users = context.Users;
+        _users = context.Users ?? throw new ArgumentNullException(nameof(context.Users));
     }
 
     /// <inheritdoc />

@@ -15,7 +15,7 @@ public class RaidRepository : IRaidRepository
 
     protected RaidRepository(IApplicationContext context)
     {
-        _raids = context.Raids;
+        _raids = context.Raids ?? throw new ArgumentNullException(nameof(context.Raids));
     }
 
     /// <inheritdoc />

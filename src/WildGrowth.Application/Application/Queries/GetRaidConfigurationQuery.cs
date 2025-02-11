@@ -23,7 +23,7 @@ public class GetRaidsConfigurationQueryHandler : IQueryHandler<GetRaidsConfigura
 
     public GetRaidsConfigurationQueryHandler(IRaidRepository raidRepository)
     {
-        _raidRepository = raidRepository;
+        _raidRepository = raidRepository ?? throw new ArgumentNullException(nameof(raidRepository));
     }
 
     /// <inheritdoc />

@@ -17,8 +17,8 @@ public class GuildCreatedEventHandler : INotificationHandler<GuildCreatedEvent>
         IUserAccessRoleFactory userAccessRoleFactory,
         IUserAccessRoleRepository userAccessRoleRepository)
     {
-        _userAccessRoleFactory = userAccessRoleFactory;
-        _userAccessRoleRepository = userAccessRoleRepository;
+        _userAccessRoleFactory = userAccessRoleFactory ?? throw new ArgumentNullException(nameof(userAccessRoleFactory));
+        _userAccessRoleRepository = userAccessRoleRepository ?? throw new ArgumentNullException(nameof(userAccessRoleRepository));
     }
 
     /// <inheritdoc />

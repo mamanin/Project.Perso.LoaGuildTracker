@@ -46,8 +46,8 @@ public class CreateGuildCommandHandler : IRequestHandler<CreateGuildCommand, Gui
 
     public CreateGuildCommandHandler(IUserRepository userRepository, IGuildRepository guildRepository)
     {
-        _userRepository = userRepository;
-        _guildRepository = guildRepository;
+        _userRepository = userRepository ?? throw new ArgumentNullException(nameof(userRepository));
+        _guildRepository = guildRepository ?? throw new ArgumentNullException(nameof(guildRepository));
     }
 
     /// <inheritdoc />
