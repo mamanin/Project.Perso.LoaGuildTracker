@@ -47,24 +47,24 @@ export const startCol: TableColumnModel<TrackerBodyItem> =
   new TableColumnModel(
     nameof<TrackerBodyItem>(x => x.pseudo) as keyof TrackerBodyItem,
     '',
-    (ct) => labelBuilder.build<TrackerBodyItem>(ct, tableConfig.cell.verticalLabel.builder),
+    (cell) => labelBuilder.build<TrackerBodyItem>(cell, tableConfig.cell.verticalLabel.builder),
     trackerTableConfig.cell.pseudo.style);
 
 const cols: TableColumnModel<CharacterTrackerDisplayModel>[] = [
   new TableColumnModel(
     nameof<CharacterTrackerDisplayModel>(x => x.name) as keyof CharacterTrackerDisplayModel,
     '',
-    (ct) => labelBuilder.build<CharacterTrackerDisplayModel>(ct, tableConfig.cell.label.builder),
+    (cell) => labelBuilder.build<CharacterTrackerDisplayModel>(cell, tableConfig.cell.label.builder),
     trackerTableConfig.cell.character.style),
   new TableColumnModel(
     nameof<CharacterTrackerDisplayModel>(x => x.icon) as keyof CharacterTrackerDisplayModel,
     '',
-    (ct) => svgIconBuilder.build<CharacterTrackerDisplayModel>(ct, {}),
+    (cell) => svgIconBuilder.build<CharacterTrackerDisplayModel>(cell, {}),
     tableConfig.cell.icon.style),
   new TableColumnModel(
     nameof<CharacterTrackerDisplayModel>(x => x.iLvl) as keyof CharacterTrackerDisplayModel,
     '',
-    (ct) => labelBuilder.build<CharacterTrackerDisplayModel>(ct, tableConfig.cell.fitLabel.builder),
+    (cell) => labelBuilder.build<CharacterTrackerDisplayModel>(cell, tableConfig.cell.fitLabel.builder),
     tableConfig.cell.fitLabel.style)
 ];
 

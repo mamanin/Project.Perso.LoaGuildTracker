@@ -4,7 +4,6 @@ using WildGrowth.Options;
 using WildGrowth.Persistence;
 using WildGrowth.Repositories.Tables.Abstractions;
 using WildGrowth.Repositories.Tables.Clients;
-using WildGrowth.Repositories.Tables.Extensions;
 
 namespace WildGrowth.Repositories.Tables;
 
@@ -19,14 +18,14 @@ public class GuildSharedCodeRepository : TableStorageRepository<GuildSharedCode>
     /// <inheritdoc />
     public async Task<GuildSharedCode?> GetByCodeAsync(Guid sharedCode, CancellationToken cancellationToken = default)
         => await QueryAsync(
-                CreateQueryFilter(s => s.WithProperty(nameof(GuildSharedCode.SharedCode), typeof(Guid), sharedCode.ToString())),
+                CreateQueryFilter(filter => filter.Where(nameof(GuildSharedCode.SharedCode), sharedCode.ToString(), typeof(Guid))),
                 cancellationToken)
             .SingleOrDefaultAsync(cancellationToken);
 
     /// <inheritdoc />
     public async Task<GuildSharedCode?> GetCodeAsync(Guid guildId, CancellationToken cancellationToken = default)
         => await QueryAsync(
-                CreateQueryFilter(s => s.WithPartitionKey(guildId.ToString())),
+                CreateQueryFilter(filter => filter.Where(nameof(GuildSharedCode.PartitionKey), guildId.ToString())),
                 cancellationToken)
             .SingleOrDefaultAsync(cancellationToken);
 

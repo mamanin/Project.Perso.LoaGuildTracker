@@ -4,7 +4,6 @@ using WildGrowth.Options;
 using WildGrowth.Persistence;
 using WildGrowth.Repositories.Tables.Abstractions;
 using WildGrowth.Repositories.Tables.Clients;
-using WildGrowth.Repositories.Tables.Extensions;
 
 namespace WildGrowth.Repositories.Tables;
 
@@ -23,7 +22,7 @@ public class UserCharacterRelationRepository : TableStorageRepository<UserCharac
     /// <inheritdoc />
     public async Task<UserCharacterRelation[]> GetByUserIdAsync(Guid userId, CancellationToken cancellationToken = default)
         => await QueryAsync(
-                CreateQueryFilter(s => s.WithPartitionKey(userId.ToString())),
+                CreateQueryFilter(filter => filter.Where(nameof(UserCharacterRelation.PartitionKey), userId.ToString())),
                 cancellationToken)
             .ToArrayAsync(cancellationToken);
 

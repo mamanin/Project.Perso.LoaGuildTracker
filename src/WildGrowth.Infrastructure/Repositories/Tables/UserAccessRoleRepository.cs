@@ -5,7 +5,7 @@ using WildGrowth.Options;
 using WildGrowth.Persistence;
 using WildGrowth.Repositories.Tables.Abstractions;
 using WildGrowth.Repositories.Tables.Clients;
-using WildGrowth.Repositories.Tables.Extensions;
+using WildGrowth.Repositories.Tables.Models;
 
 namespace WildGrowth.Repositories.Tables;
 
@@ -20,22 +20,24 @@ public class UserAccessRoleRepository : TableStorageRepository<UserAccessRole>, 
     /// <inheritdoc />
     public async Task<UserAccessRole[]> GetUserAccessRolesAsync(Guid userId, string[] paths, CancellationToken cancellationToken = default)
         => await QueryAsync(
-                CreateQueryFilter(s => s
-                    .WithPartitionKey(userId.ToString())
+                CreateQueryFilter(filter => filter
+                    .Where(nameof(UserAccessRole.PartitionKey), userId.ToString())
                     .And()
-                    .In(paths.Select(path => string.Empty.WithRowKey(path)))),
+                    .Any(paths, path => TableFilter.WhereQuery(nameof(UserAccessRole.RowKey), path))),
                 cancellationToken)
             .ToArrayAsync(cancellationToken);
 
     /// <inheritdoc />
     public async Task<UserAccessRole[]> GetUserAccessRolesWithBaseAsync(Guid userId, string[] paths, CancellationToken cancellationToken = default)
-        => await QueryAsync(
-                CreateQueryFilter(s => s
-                    .WithPartitionKey(userId.ToString())
+    {
+        return await QueryAsync(
+                CreateQueryFilter(filter => filter
+                    .Where(nameof(UserAccessRole.PartitionKey), userId.ToString())
                     .And()
-                    .In(paths.Select(path => string.Empty.WithRowKeyStartsWith(path)))),
+                    .Any(paths, path => TableFilter.StartWithQuery(nameof(UserAccessRole.RowKey), path))),
                 cancellationToken)
             .ToArrayAsync(cancellationToken);
+    }
 
     /// <inheritdoc />
     public Task CreateManyAsync(UserAccessRole[] userAccessRoles, CancellationToken cancellationToken = default)

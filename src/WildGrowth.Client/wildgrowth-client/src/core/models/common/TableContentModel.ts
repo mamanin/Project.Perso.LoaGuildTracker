@@ -1,6 +1,7 @@
 type TableContentModel<B, D extends object> = {
-  bodyKey: string;
-  bodyItem: B;
+  key: string;
+  start: B;
+  options: unknown;
   data: D[];
 }
 

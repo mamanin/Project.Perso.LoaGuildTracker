@@ -4,7 +4,6 @@ using WildGrowth.Options;
 using WildGrowth.Persistence;
 using WildGrowth.Repositories.Tables.Abstractions;
 using WildGrowth.Repositories.Tables.Clients;
-using WildGrowth.Repositories.Tables.Extensions;
 
 namespace WildGrowth.Repositories.Tables;
 
@@ -23,33 +22,30 @@ public class GuildCharacterRelationRepository : TableStorageRepository<GuildChar
     /// <inheritdoc />
     public async Task<GuildCharacterRelation[]> GetByGuildIdAsync(Guid guildId, CancellationToken cancellationToken = default)
         => await QueryAsync(
-                CreateQueryFilter(s => s.WithPartitionKey(guildId.ToString())),
+                CreateQueryFilter(filter => filter.Where(nameof(GuildCharacterRelation.PartitionKey), guildId.ToString())),
                 cancellationToken)
             .ToArrayAsync(cancellationToken);
 
     /// <inheritdoc />
     public async Task<GuildCharacterRelation[]> GetByCharacterIdAsync(Guid characterId, CancellationToken cancellationToken = default)
         => await QueryAsync(
-                CreateQueryFilter(s => s.WithRowKey(characterId.ToString())),
+                CreateQueryFilter(filter => filter.Where(nameof(GuildCharacterRelation.RowKey), characterId.ToString())),
                 cancellationToken)
             .ToArrayAsync(cancellationToken);
 
     /// <inheritdoc />
     public async Task<Dictionary<Guid, string>> GetDictionaryByUserIdAsync(Guid guildId, Guid userId, CancellationToken cancellationToken = default)
-    {
-        var result = await QueryAsync(
-                CreateQueryFilter(s => s
-                    .WithPartitionKey(guildId.ToString())
+        => await QueryAsync(
+                CreateQueryFilter(filter => filter
+                    .Where(nameof(GuildCharacterRelation.PartitionKey), guildId.ToString())
                     .And()
-                    .WithProperty(nameof(GuildCharacterRelation.UserId), typeof(Guid), userId.ToString())),
+                    .Where(nameof(GuildCharacterRelation.UserId), userId.ToString(), typeof(Guid))),
                 cancellationToken)
-            .ToArrayAsync(cancellationToken);
-
-        return result.ToDictionary(
-            x => x.CharacterId,
-            x => x.CharacterName
-        );
-    }
+            .ToDictionaryAsync(
+                x => x.CharacterId,
+                x => x.CharacterName,
+                cancellationToken
+            );
 
     /// <inheritdoc />
     public new Task CreateAsync(GuildCharacterRelation userCharacter, CancellationToken cancellationToken = default)

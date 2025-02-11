@@ -9,7 +9,7 @@ type DataTableProps<T extends Record<string, any>, B> = {
   content: TableContentModel<B, T>[];
   hideOverflow?: boolean;
   startHeaderCell?: React.JSX.Element;
-  startBodyCell?: (bodyItem: B, bodyDataLength: number) => React.JSX.Element;
+  startBodyCell?: (item: B, bodyDataLength: number) => React.JSX.Element;
 }
 
 const DataTable = <T extends Record<string, any>, B>(props: DataTableProps<T, B>) =>
@@ -46,12 +46,12 @@ const DataTable = <T extends Record<string, any>, B>(props: DataTableProps<T, B>
         </TableHead>
         {
           props.content.map((body) => (
-            <TableBody key={body.bodyKey}>
+            <TableBody key={body.key}>
               {
                 props.startBodyCell && (
                   <TableRow>
                     {
-                      props.startBodyCell(body.bodyItem, body.data.length)
+                      props.startBodyCell(body.start, body.data.length)
                     }
                   </TableRow>
                 )
@@ -70,9 +70,11 @@ const DataTable = <T extends Record<string, any>, B>(props: DataTableProps<T, B>
                             } as SxProps<Theme>}>
                             {
                               col._layoutBuilder({
-                                key: col._key,
-                                item: row
-                              })
+                                  key: col._key,
+                                  item: row
+                                },
+                                body.options
+                              )
                             }
                           </TableCell>
                         )
