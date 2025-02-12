@@ -2,16 +2,16 @@ import { Box } from "@mui/material";
 import UpsertCharacterCard from "./UpsertCharacterCard.tsx";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../core/stores/store.ts";
-import { useLayoutEffect, useState } from "react";
 import sizeConfig from "../../../core/configs/sizeConfig.ts";
+import useRenderCardList from "../../../core/hooks/common/RenderCardListHook.ts";
 
 const CharactersList = () => {
   const { rosterCharacters } = useSelector((state: RootState) => state.rosterState);
-  const { itemsPerRow, rosterContainerId } = useRenderCharactersList();
+  const { itemsPerRow, containerId } = useRenderCardList(sizeConfig.cards.character.minWidth);
 
   return (
     <Box
-      id={rosterContainerId}
+      id={containerId}
       className={'w-full h-fit p-3 flex flex-row flex-wrap gap-2'}
       sx={{
         '& > .item-card': {
@@ -32,27 +32,5 @@ const CharactersList = () => {
     </Box>
   );
 };
-
-const useRenderCharactersList = () => {
-  const [itemsPerRow, setItemsPerRow] = useState<number>(0);
-  const rosterContainerId = 'roster-container';
-
-  useLayoutEffect(() => {
-    renderItemsPerRow();
-    window.addEventListener('resize', renderItemsPerRow);
-
-    return () => window.removeEventListener('resize', renderItemsPerRow);
-  }, []);
-
-  const renderItemsPerRow = () => {
-    const containerWidth = document.getElementById(rosterContainerId)?.clientWidth ?? 0;
-    setItemsPerRow(Math.floor(containerWidth / (sizeConfig.cards.character.minWidth)));
-  };
-  
-  return {
-    itemsPerRow,
-    rosterContainerId
-  }
-}
 
 export default CharactersList;

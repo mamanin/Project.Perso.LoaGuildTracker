@@ -57,7 +57,7 @@ const useAppGuard = () => {
 
     renderApp();
   }, [user]);
-
+  
   const inLocation = (path: string) =>
     window.location.href.includes(path);
 

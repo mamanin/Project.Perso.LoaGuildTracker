@@ -68,15 +68,6 @@ public abstract class TableStorageRepository<T> where T : NotifyingTableEntity
     /// <param name="filter"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    protected IAsyncEnumerable<T> QueryAsync(string filter, CancellationToken cancellationToken = default)
-        => _client.QueryAsync<T>(filter, cancellationToken: cancellationToken);
-
-    /// <summary>
-    ///     Get entities with filter.
-    /// </summary>
-    /// <param name="filter"></param>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
     protected IAsyncEnumerable<T> QueryAsync(TableFilter filter, CancellationToken cancellationToken = default)
         => _client.QueryAsync<T>(filter.Filter, cancellationToken: cancellationToken);
 

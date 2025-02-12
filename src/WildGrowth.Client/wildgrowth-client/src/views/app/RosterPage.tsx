@@ -21,7 +21,7 @@ const RosterPage = () => {
 const useRosterPage = () => {
   const { isLoading, fetchRoster } = useFetchRoster();
 
-  useEffect(fetchRoster, []);
+  useEffect(fetchRoster, [fetchRoster]);
 
   return {
     isLoading

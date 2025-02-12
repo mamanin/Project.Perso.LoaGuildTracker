@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+﻿import { useCallback, useState } from "react";
 
 const useActionHandler = <T, > (
   action: (...props : any | null | undefined) => Promise<T>,
@@ -7,7 +7,7 @@ const useActionHandler = <T, > (
   onFinally?: (() => void) | null | undefined) => {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   
-  const execute = (props?: any | null | undefined) => {
+  const execute = useCallback((props?: any | null | undefined) => {
     setIsLoading(true);
 
     action(props)
@@ -17,7 +17,7 @@ const useActionHandler = <T, > (
         onFinally && onFinally();
         setIsLoading(false);
       });
-  }
+  }, [action]);
   
   const forceStart = () => 
     setIsLoading(true);

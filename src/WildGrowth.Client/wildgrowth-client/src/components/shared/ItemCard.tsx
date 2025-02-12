@@ -90,7 +90,7 @@ const ItemCard = (props: ItemCardProps) => {
 const useItemCard = (saveChanges: () => void, cancelChanges: () => void) => {
   const [isEditing, setIsEditing] = useState<boolean>(false);
 
-  const enableEditModeHandler = () => {
+  const edit = () => {
     setIsEditing(true);
     setTimeout(
       () => document.getElementById('focus-on-update')?.focus(), 
@@ -101,21 +101,21 @@ const useItemCard = (saveChanges: () => void, cancelChanges: () => void) => {
   const disableEditModeHandler = () =>
     setIsEditing(false);
 
-  const saveChangesHandler = () => {
+  const save = () => {
     saveChanges();
     disableEditModeHandler();
   };
 
-  const cancelChangesHandler = () => {
+  const cancel = () => {
     cancelChanges();
     disableEditModeHandler();
   };
   
   return {
     isEditing,
-    edit: enableEditModeHandler,
-    save: saveChangesHandler,
-    cancel: cancelChangesHandler
+    edit,
+    save,
+    cancel
   }
 }
 
