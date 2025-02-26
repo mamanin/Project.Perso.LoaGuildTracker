@@ -1,8 +1,8 @@
 ﻿import { Box, Button, Typography } from "@mui/material";
 import TextInputField from "../../../shared/TextInputField.tsx";
 import { nameof } from "ts-simple-nameof";
-import CreateGuildFormModel, { initialCreateGuildFormModel } from "../../../../core/models/guild/CreateGuildFormModel.ts";
-import RegisterToGuildFormModel, { initialRegisterToGuildFormModel } from "../../../../core/models/guild/RegisterToGuildFormModel.ts";
+import CreateGuildFormModel from "../../../../core/models/guild/CreateGuildFormModel.ts";
+import RegisterToGuildFormModel from "../../../../core/models/guild/RegisterToGuildFormModel.ts";
 import EntityShips from "../../../shared/EntityShips.tsx";
 import Loader from "../../../shared/Loader.tsx";
 import useCreateGuildFormModel from "../../../../core/hooks/guild/createGuildFormHook.ts";
@@ -98,12 +98,12 @@ const useRegisterGuildDialogGuildForm = () => {
   const { isLoading: isRegisterToGuildLoading, registerToGuild, validate: validateRegisterToGuild } = useRegisterToGuild();
   
   const isCreateForm = useMemo(
-    () => createGuildState !== initialCreateGuildFormModel,
+    () => createGuildState.name !== "",
     [createGuildState]
   );
   
   const isRegisterForm = useMemo(
-    () => registerToGuildState !== initialRegisterToGuildFormModel,
+    () => registerToGuildState.sharedCode !== "",
     [registerToGuildState]
   );
   
