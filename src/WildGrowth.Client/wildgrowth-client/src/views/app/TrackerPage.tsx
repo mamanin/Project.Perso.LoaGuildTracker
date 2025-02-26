@@ -2,32 +2,24 @@ import { Box } from '@mui/material';
 import { useSelector } from "react-redux";
 import { RootState } from "../../core/stores/store.ts";
 import { useEffect } from "react";
-import { guildService } from "../../core/services/guildService.ts";
-import useTrackerHandler from "../../core/stores/handlers/trackerHandler.ts";
 import Loader from "../../components/shared/Loader.tsx";
 import TrackerTable from "../../components/app/tracker/TrackerTable.tsx";
-import usePubSub from "../../core/hooks/common/pubSubHook.ts";
-import PubSubEventModel from "../../core/models/common/PubSubEventModel.ts";
-import useActionHandler from "../../core/hooks/common/handlerHook.ts";
+import useFetchGuildTracker from "../../core/hooks/tracker/fetchGuildTrackerHook.ts";
+import useGuildLiveTrackers from "../../core/hooks/tracker/useGuildLiveTrackers.ts";
 
 const TrackerPage = () => {
-  const { guildId } = useSelector((state: RootState) => state.guildState);
-  const { isSelecting } = useSelector((state: RootState) => state.trackerState);
-  const { userTracker } = useSelector((state: RootState) => state.trackerState);
-  
-  const { isLoading } = useGuildTracker(guildId);
-  useGuildLiveTrackers(guildId);
+  const { isLoading, disableScroll, canRenderTable } = useTrackerPage();
 
   return (
     <Box
       className={'w-full h-full p-3'}
       sx={{
-        overflow: isSelecting ? 'visible' : 'auto'
+        overflow: disableScroll ? 'visible' : 'auto'
       }}>
       {
         isLoading
           ? <Loader/>
-          : guildId && userTracker
+          : canRenderTable
             ? <TrackerTable/>
             : <></>
       }
@@ -35,48 +27,24 @@ const TrackerPage = () => {
   );
 };
 
-const useGuildTracker = (guildId: string | null) => {
-  const { setGuildTracker } = useTrackerHandler();
+const useTrackerPage = () => {
+  const { guildId } = useSelector((state: RootState) => state.guildState);
+  const { isSelecting } = useSelector((state: RootState) => state.trackerState);
+  const { userTracker } = useSelector((state: RootState) => state.trackerState);
+  
+  const { isLoading, fetchGuildTracker } = useFetchGuildTracker();
+  useGuildLiveTrackers(guildId);
 
-  const { isLoading, forceStart, forceStop, execute } = useActionHandler(
-    guildService.getGuildTrackers,
-    setGuildTracker
+  useEffect(
+    () => fetchGuildTracker(guildId), 
+    [fetchGuildTracker, guildId]
   );
   
-  useEffect(() => {
-    if (!guildId) {
-      forceStop();
-      return;
-    }
-
-    execute(guildId);
-
-    return () => forceStart();
-  }, [guildId]);
-
   return {
-    isLoading
-  };
-}
-
-const useGuildLiveTrackers = (guildId: string | null) => {
-  const { connectToGuildTracker, closeWsConnection } = usePubSub();
-  const { liveTrackerEvent } = useTrackerHandler();
-
-  useEffect(() => {
-    if (!guildId)
-      return;
-
-    connectToGuildTracker(
-      guildId,
-      (e) =>
-        liveTrackerEvent(e.message.data as PubSubEventModel)
-    );
-
-    return () => {
-      closeWsConnection();
-    };
-  }, [guildId]);
-}
+    isLoading,
+    disableScroll: isSelecting,
+    canRenderTable: guildId && userTracker
+  }
+};
 
 export default TrackerPage;

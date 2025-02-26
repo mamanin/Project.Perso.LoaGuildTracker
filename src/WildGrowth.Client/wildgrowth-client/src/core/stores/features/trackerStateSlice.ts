@@ -43,6 +43,7 @@ const updateTrackerItem = (characterId: string, trackerItem: TrackerItemModel, t
     return;
 
   const character = tracker.characters.find((item: any) => item.id === characterId);
+  
   if (!character) return;
 
   const trackerIndex = character.tracker.findIndex(

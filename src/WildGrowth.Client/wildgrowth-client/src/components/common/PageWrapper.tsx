@@ -8,14 +8,22 @@ type Props = {
 };
 
 const PageWrapper = (props: Props) => {
-  const dispatch = useDispatch();
-
-  useEffect(() => {
-    if (props.state)
-      dispatch(setPageView(props.state));
-  }, [props]);
+  usePageWrapper(props.state);
 
   return props.children;
 };
+
+const usePageWrapper = (state?: string) => {
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    if (state)
+      dispatch(setPageView(state));
+  }, [dispatch, state]);
+
+  return {
+    setPageView
+  };
+}
 
 export default PageWrapper;

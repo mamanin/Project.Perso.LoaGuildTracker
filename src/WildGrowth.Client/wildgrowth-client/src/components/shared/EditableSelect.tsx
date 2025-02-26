@@ -1,8 +1,8 @@
 import { Box, FormControl, Typography } from '@mui/material';
-import { useEffect, useState } from 'react';
 import { Variant } from '@mui/material/styles/createTypography';
 import SelectOptionsModel from '../../core/models/common/SelectOptionsModel.ts';
 import SelectInputField from './SelectInputField.tsx';
+import useSelectField from "../../core/hooks/shared/selectFieldHook.ts";
 
 type EditableSelectProps<T> = {
   value: T;
@@ -15,11 +15,7 @@ type EditableSelectProps<T> = {
 }
 
 const EditableSelect = <T, >(props: EditableSelectProps<T>) => {
-  const [valueLabel, setValueLabel] = useState<string>('');
-
-  useEffect(() => {
-    setValueLabel(props.options.find(x => x.value === props.value)?.label ?? '');
-  }, [props.value, props.options]);
+  const { valueLabel } = useSelectField<T>(props.value, props.options);
 
   return props.isEditing ? (
     <Box

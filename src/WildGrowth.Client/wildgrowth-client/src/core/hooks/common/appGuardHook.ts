@@ -33,7 +33,7 @@ const useAppGuard = () => {
     initializeAccount();
 
     return () => setCanRender(false);
-  }, [inProgress, isAuthenticated, accounts, instance]);
+  }, [inProgress, isAuthenticated, accounts, instance, initializeAccount]);
 
   useEffect(() => {
     if (!account)
@@ -41,7 +41,7 @@ const useAppGuard = () => {
 
     acquireToken()
       .then(() => loadConfiguration());
-  }, [account]);
+  }, [account, acquireToken, loadConfiguration]);
 
   useEffect(() => {
     if (!user)

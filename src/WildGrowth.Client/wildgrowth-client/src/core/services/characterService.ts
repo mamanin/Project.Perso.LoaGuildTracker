@@ -1,7 +1,7 @@
 import CharacterModel from '../models/roster/CharacterModel.ts';
 import { baseService } from "./baseService.ts";
-import CharacterDisplayModel from "../models/roster/CharacterDisplayModel.ts";
 import TrackerItemModel from "../models/tracker/TrackerItemModel.ts";
+import CharacterFormModel from "../models/roster/CharacterFormModel.ts";
 
 const baseServicePath = '/characters';
 
@@ -9,12 +9,12 @@ const getRosterCharacters = async () => {
   return await baseService.getRequest<CharacterModel[]>(baseServicePath);
 };
 
-const createCharacter = async (character: CharacterDisplayModel) => {
-  return await baseService.postRequest<CharacterModel, CharacterDisplayModel>(baseServicePath, character);
+const createCharacter = async (character: CharacterFormModel) => {
+  return await baseService.postRequest<CharacterModel, CharacterFormModel>(baseServicePath, character);
 };
 
-const updateCharacter = async (id: string, character: CharacterDisplayModel) => {
-  return await baseService.putRequest<CharacterModel, CharacterDisplayModel>(`${baseServicePath}/${id}`, character);
+const updateCharacter = async (id: string, character: CharacterFormModel) => {
+  return await baseService.putRequest<CharacterModel, CharacterFormModel>(`${baseServicePath}/${id}`, character);
 };
 
 const updateCharacterTracker = async (id: string, trackerItem: TrackerItemModel) => {

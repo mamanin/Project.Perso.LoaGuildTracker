@@ -9,8 +9,10 @@ import { SxProps } from "@mui/system";
 
 const TrackerTable = () => {
   const { isSelecting } = useSelector((state: RootState) => state.trackerState);
-  const raidsColumns = useSelector((state: RootState) => configStateSelector.getTrackerRaidsColumns(state));
-  const trackerData = useSelector((state: RootState) => trackerStateSelector.getTrackerData(state));
+  const raidsColumns = useSelector(
+    (state: RootState) => configStateSelector.getTrackerRaidsColumns(state));
+  const trackerData = useSelector(
+    (state: RootState) => trackerStateSelector.getTrackerData(state));
 
   return trackerData && (
     <DataTable

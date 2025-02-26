@@ -16,7 +16,6 @@ const useMsalService = () => {
     postLogoutRedirectUri: import.meta.env.VITE_APP_URL
   }), [account]);
   
-  
   const login = useCallback(async () => {
     await instance.loginRedirect(loginRequest);
   }, [instance, loginRequest]);

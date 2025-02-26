@@ -8,7 +8,7 @@ import { msalConfig } from './core/configs/msalConfig.ts';
 import { CssBaseline, ThemeProvider } from '@mui/material';
 import muiThemeConfig from './core/configs/muiThemeConfig.ts';
 import SnackBar from './components/shared/SnackBar.tsx';
-import { StrictMode } from "react";
+// import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 const root = createRoot(
@@ -18,7 +18,7 @@ const root = createRoot(
 const msalInstance = new PublicClientApplication(msalConfig.config);
 
 root.render(
-  <StrictMode>
+  // <StrictMode>
     <MsalProvider instance={msalInstance}>
       <Provider store={store}>
         <ThemeProvider theme={muiThemeConfig}>
@@ -28,5 +28,5 @@ root.render(
         </ThemeProvider>
       </Provider>
     </MsalProvider>
-  </StrictMode>
+  // </StrictMode>
 );

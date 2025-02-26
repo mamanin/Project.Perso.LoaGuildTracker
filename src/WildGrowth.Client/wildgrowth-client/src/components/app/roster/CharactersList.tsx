@@ -3,11 +3,11 @@ import UpsertCharacterCard from "./UpsertCharacterCard.tsx";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../core/stores/store.ts";
 import sizeConfig from "../../../core/configs/sizeConfig.ts";
-import useRenderCardList from "../../../core/hooks/common/RenderCardListHook.ts";
+import useRenderCardList from "../../../core/hooks/shared/renderCardListHook.ts";
 
 const CharactersList = () => {
   const { rosterCharacters } = useSelector((state: RootState) => state.rosterState);
-  const { itemsPerRow, containerId } = useRenderCardList(sizeConfig.cards.character.minWidth);
+  const { containerId, itemsPerRow } = useRenderCardList(sizeConfig.cards.character.minWidth);
 
   return (
     <Box
@@ -28,7 +28,7 @@ const CharactersList = () => {
       }
       
       <UpsertCharacterCard
-        isCreate={true}/>
+        isCreationCard={true}/>
     </Box>
   );
 };
