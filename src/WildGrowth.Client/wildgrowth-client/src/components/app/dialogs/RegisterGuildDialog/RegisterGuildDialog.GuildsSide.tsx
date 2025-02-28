@@ -3,7 +3,6 @@ import sizeConfig from "../../../../core/configs/sizeConfig.ts";
 import GuildDetailsModel from "../../../../core/models/guild/GuildDetailsModel.ts";
 import RegisterGuildDialogGuildForm from "./RegisterGuildDialog.GuildForm.tsx";
 import RegisterGuildDialogGuildManagement from "./RegisterGuildDialog.GuildManagement.tsx";
-import { useEffect } from "react";
 
 type RegisterGuildDialogGuildsSideProps = {
   isNew: boolean;
@@ -11,15 +10,6 @@ type RegisterGuildDialogGuildsSideProps = {
 }
 
 const RegisterGuildDialogGuildsSide = (props: RegisterGuildDialogGuildsSideProps) => {
-
-  useEffect(() => {
-    console.log(props.selectedGuildDetails);
-  }, [props.selectedGuildDetails]);
-
-  useEffect(() => {
-    console.log(props.isNew);
-  }, [props.isNew]);
-  
   return (
     <Box
       className={"hidden-auto-scroll flex-1 flex flex-col gap-4"}

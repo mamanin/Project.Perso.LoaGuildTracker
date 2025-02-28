@@ -24,18 +24,18 @@ const RegisterGuildDialog = forwardRef((props: RegisterGuildDialogProps, ref: Fo
       state={isOpen}
       stateAction={setIsOpen}
       width={sizeConfig.dialogs.guild.width}
+      height={sizeConfig.dialogs.guild.height}
       hideTitle
       hideActions>
-      <Box className={"flex flex-wrap gap-x-8 gap-y-4"}>
-        <RegisterGuildDialogGuildsSide
-          isNew={props.isNew ?? false}
-          selectedGuildDetails={selectedGuildDetails}/>
-        
-        <RegisterGuildDialogCharactersSide
-          isOpen={isOpen}
-          isNew={props.isNew ?? false}
-          selectedGuildDetails={selectedGuildDetails}/>
-      </Box>
+        <Box className={"h-full flex flex-wrap gap-x-8 gap-y-4 overflow-hidden"}>
+          <RegisterGuildDialogGuildsSide
+            isNew={props.isNew ?? false}
+            selectedGuildDetails={selectedGuildDetails}/>
+  
+          <RegisterGuildDialogCharactersSide
+            isNew={props.isNew ?? false}
+            selectedGuildDetails={selectedGuildDetails}/>
+        </Box>
     </BaseDialog>
   );
 });

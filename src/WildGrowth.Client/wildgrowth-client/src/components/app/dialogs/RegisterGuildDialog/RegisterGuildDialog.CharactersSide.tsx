@@ -10,7 +10,6 @@ import useFetchRoster from "../../../../core/hooks/roster/fetchRosterHook.ts";
 import RegisterGuildDialogCharacterShips from "./RegisterGuildDialog.CharacterShips.tsx";
 
 type RegisterGuildDialogCharactersSideProps = {
-  isOpen: boolean;
   isNew: boolean;
   selectedGuildDetails: GuildDetailsModel | undefined;
 }
@@ -18,11 +17,11 @@ type RegisterGuildDialogCharactersSideProps = {
 const RegisterGuildDialogCharactersSide = (props: RegisterGuildDialogCharactersSideProps) => {
   const {
     rosterCharacters, isRosterLoading, isCharactersInGuildLoading
-  } = useRegisterGuildDialogCharactersSide(props.isOpen, props.isNew ?? false, props.selectedGuildDetails?.id);
+  } = useRegisterGuildDialogCharactersSide(props.isNew ?? false, props.selectedGuildDetails?.id);
   
   return (
     <Box
-      className={"flex-1 flex flex-col h-fit gap-2"}
+      className={"h-full hidden-auto-scroll flex-1 flex flex-col gap-2"}
       sx={{
         minWidth: sizeConfig.dialogs.guild.panel.width
       }}>
@@ -33,8 +32,8 @@ const RegisterGuildDialogCharactersSide = (props: RegisterGuildDialogCharactersS
           <RegisterGuildDialogCharacterShips
             key={character.id}
             guildId={props.selectedGuildDetails?.id} 
-            hideActions={props.isNew} 
-            isActionsLoading={isCharactersInGuildLoading} 
+            isActionEnable={!props.isNew}
+            isActionLoading={isCharactersInGuildLoading}
             character={character} />
         ))
       }
@@ -42,11 +41,11 @@ const RegisterGuildDialogCharactersSide = (props: RegisterGuildDialogCharactersS
   )
 }
 
-const useRegisterGuildDialogCharactersSide = (isOpen: boolean, isNew: boolean, guildId: string | undefined) => {
+const useRegisterGuildDialogCharactersSide = (isNew: boolean, guildId: string | undefined) => {
   const { rosterCharacters } = useSelector((state: RootState) => state.rosterState);
 
   const fetchCharactersInGuildCondition = 
-    useCallback((guildId: string | undefined) => !isNew && isOpen && guildId !== undefined, [isNew, isOpen]);
+    useCallback((guildId: string | undefined) => !isNew && guildId !== undefined, [isNew]);
 
   const { isLoading: isRosterLoading, fetchRoster } = useFetchRoster();
   const { 

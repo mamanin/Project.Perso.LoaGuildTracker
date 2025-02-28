@@ -13,8 +13,8 @@ import useRemoveCharacterFromGuild from "../../../../core/hooks/guild/removeChar
 
 type RegisterGuildDialogCharacterShipsProps = {
   guildId?: string;
-  hideActions: boolean;
-  isActionsLoading: boolean;
+  isActionEnable: boolean;
+  isActionLoading: boolean;
   character: CharacterDisplayModel;
 }
 
@@ -33,8 +33,8 @@ const RegisterGuildDialogCharacterShips = (props: RegisterGuildDialogCharacterSh
           url={props.character.icon}/>
       )}
       actions={
-        !props.hideActions ? (
-          props.isActionsLoading || isLoading
+        props.isActionEnable ? (
+          props.isActionLoading || isLoading
             ? (
               <Loader
                 size={18}

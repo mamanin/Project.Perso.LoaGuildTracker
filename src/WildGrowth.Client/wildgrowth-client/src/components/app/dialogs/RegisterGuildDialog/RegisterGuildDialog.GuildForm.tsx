@@ -9,7 +9,7 @@ import useCreateGuildFormModel from "../../../../core/hooks/guild/createGuildFor
 import useRegisterToGuildFormModel from "../../../../core/hooks/guild/registerToGuildFormHook.ts";
 import useCreateGuild from "../../../../core/hooks/guild/createGuildHook.ts";
 import useRegisterToGuild from "../../../../core/hooks/guild/registerToGuildHook.ts";
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 
 const RegisterGuildDialogGuildForm = () => {
   const { 
@@ -20,7 +20,7 @@ const RegisterGuildDialogGuildForm = () => {
   return (
     <>
       {
-        isCreateForm && (
+        !isRegisterForm && (
           <Box className={"flex flex-col gap-3"}>
             <Typography
               variant="h2">
@@ -38,7 +38,7 @@ const RegisterGuildDialogGuildForm = () => {
       }
 
       {
-        isRegisterForm && (
+         !isCreateForm && (
           <Box className={"flex flex-col gap-3"}>
             <Typography
               variant="h2">
@@ -73,7 +73,7 @@ const RegisterGuildDialogGuildForm = () => {
             variant="outlined"
             className="self-end w-[100px] align-bottom"
             disabled={!validate.isValid}
-            onClick={() => action}>
+            onClick={() => action()}>
             {
               isLoading
                 ? (
@@ -107,7 +107,7 @@ const useRegisterGuildDialogGuildForm = () => {
     [registerToGuildState]
   );
   
-  const action = useMemo(
+  const action = useCallback(
     () => {
       if (isCreateForm) return createGuild(createGuildState);
       if (isRegisterForm) return registerToGuild(registerToGuildState);
