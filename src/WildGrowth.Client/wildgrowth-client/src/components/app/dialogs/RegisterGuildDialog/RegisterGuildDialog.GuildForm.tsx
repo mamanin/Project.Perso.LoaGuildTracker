@@ -94,8 +94,8 @@ const useRegisterGuildDialogGuildForm = () => {
   const { createGuildState, handleChange: handleCreateGuildChange  } = useCreateGuildFormModel();
   const { registerToGuildState, handleChange: handleRegisterToGuildChange } = useRegisterToGuildFormModel();
   
-  const { isLoading: isCreateGuildLoading, createGuild, validate: validateCreateGuild } = useCreateGuild();
-  const { isLoading: isRegisterToGuildLoading, registerToGuild, validate: validateRegisterToGuild } = useRegisterToGuild();
+  const { isPending: isCreateGuildLoading, createGuild, validate: validateCreateGuild } = useCreateGuild();
+  const { isPending: isRegisterToGuildLoading, registerToGuild, validate: validateRegisterToGuild } = useRegisterToGuild();
   
   const isCreateForm = useMemo(
     () => createGuildState.name !== "",
@@ -106,16 +106,7 @@ const useRegisterGuildDialogGuildForm = () => {
     () => registerToGuildState.sharedCode !== "",
     [registerToGuildState]
   );
-  
-  const action = useCallback(
-    () => {
-      if (isCreateForm) return createGuild(createGuildState);
-      if (isRegisterForm) return registerToGuild(registerToGuildState);
-      return undefined;
-    }, 
-    [isCreateForm, isRegisterForm, createGuild, registerToGuild, createGuildState, registerToGuildState]
-  );
-  
+
   const validate = useMemo(
     () => {
       if (isCreateForm) return validateCreateGuild(createGuildState);
@@ -123,6 +114,16 @@ const useRegisterGuildDialogGuildForm = () => {
       return { isValid: false, errors: [] };
     },
     [isCreateForm, isRegisterForm, validateCreateGuild, validateRegisterToGuild, createGuildState, registerToGuildState]
+  );
+  
+  const action = useCallback(
+    () => {
+      if (!validate.isValid) return undefined;
+      if (isCreateForm) return createGuild(createGuildState);
+      if (isRegisterForm) return registerToGuild(registerToGuildState);
+      return undefined;
+    }, 
+    [isCreateForm, isRegisterForm, createGuild, registerToGuild, createGuildState, registerToGuildState, validate]
   );
   
   return {

@@ -1,7 +1,6 @@
 import { Box } from '@mui/material';
 import { useSelector } from "react-redux";
 import { RootState } from "../../core/stores/store.ts";
-import { useEffect } from "react";
 import Loader from "../../components/shared/Loader.tsx";
 import TrackerTable from "../../components/app/tracker/TrackerTable.tsx";
 import useFetchGuildTracker from "../../core/hooks/tracker/fetchGuildTrackerHook.ts";
@@ -32,13 +31,8 @@ const useTrackerPage = () => {
   const { isSelecting } = useSelector((state: RootState) => state.trackerState);
   const { userTracker } = useSelector((state: RootState) => state.trackerState);
   
-  const { isLoading, fetchGuildTracker } = useFetchGuildTracker();
+  const { isLoading } = useFetchGuildTracker(guildId);
   useGuildLiveTrackers(guildId);
-
-  useEffect(
-    () => fetchGuildTracker(guildId), 
-    [fetchGuildTracker, guildId]
-  );
   
   return {
     isLoading,

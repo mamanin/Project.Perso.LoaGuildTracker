@@ -13,8 +13,8 @@ const createCharacter = async (character: CharacterFormModel) => {
   return await baseService.postRequest<CharacterModel, CharacterFormModel>(baseServicePath, character);
 };
 
-const updateCharacter = async (id: string, character: CharacterFormModel) => {
-  return await baseService.putRequest<CharacterModel, CharacterFormModel>(`${baseServicePath}/${id}`, character);
+const updateCharacter = async (props: {id: string, character: CharacterFormModel}) => {
+  return await baseService.putRequest<CharacterModel, CharacterFormModel>(`${baseServicePath}/${props.id}`, props.character);
 };
 
 const updateCharacterTracker = async (id: string, trackerItem: TrackerItemModel) => {

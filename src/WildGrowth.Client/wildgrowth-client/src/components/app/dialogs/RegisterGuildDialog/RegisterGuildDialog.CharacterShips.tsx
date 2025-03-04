@@ -60,8 +60,8 @@ const RegisterGuildDialogCharacterShips = (props: RegisterGuildDialogCharacterSh
 const useCharacterShips = (characterId: string, guildId?: string) => {
   const { charactersInGuild } = useSelector((state: RootState) => state.guildState);
   
-  const { isLoading: isRegisterLoading, registerCharacterToGuild } = useRegisterCharacterToGuild();
-  const { isLoading: isRemoveLoading, removeCharacterFromGuild } = useRemoveCharacterFromGuild();
+  const { isPending: isRegisterLoading, registerCharacterToGuild } = useRegisterCharacterToGuild();
+  const { isPending: isRemoveLoading, removeCharacterFromGuild } = useRemoveCharacterFromGuild();
   
   const isCharacterInGuild = useMemo(
     () => charactersInGuild.includes(characterId), 
@@ -69,12 +69,18 @@ const useCharacterShips = (characterId: string, guildId?: string) => {
   );
   
   const handleRegisterCharacterToGuild = useCallback(
-    () => registerCharacterToGuild(guildId!, { characterId }), 
+    () => registerCharacterToGuild({ 
+      guildId: guildId!, 
+      character: { characterId: characterId }
+    }), 
     [registerCharacterToGuild, guildId, characterId]
   );
   
   const handleRemoveCharacterFromGuild = useCallback(
-    () => removeCharacterFromGuild(guildId!, characterId), 
+    () => removeCharacterFromGuild({
+        guildId: guildId!,
+        characterId: characterId
+      }), 
     [removeCharacterFromGuild, guildId, characterId]
   );
   

@@ -1,24 +1,37 @@
-﻿import usePubSub from "../common/pubSubHook.ts";
+﻿import useWebSocket from "../common/webSocketHook.ts";
 import useTrackerHandler from "../../stores/handlers/trackerHandler.ts";
 import { useEffect } from "react";
 import PubSubEventModel from "../../models/common/PubSubEventModel.ts";
+import { useQuery } from "@tanstack/react-query";
+import { guildService } from "../../services/guildService.ts";
 
 const useGuildLiveTrackers = (guildId: string | null) => {
-  const { connectToGuildTracker, closeWsConnection } = usePubSub();
+  const { startConnection, closeWsConnection } = useWebSocket();
   const { liveTrackerEvent } = useTrackerHandler();
 
+  const { isLoading, data, isSuccess } = useQuery({
+    queryKey: ['roster', guildId],
+    enabled: !!guildId,
+    queryFn: async () => {
+      closeWsConnection();
+      return await guildService.getGuildLiveTrackersConnexion(guildId!);
+    },
+    retry: 3,
+    retryDelay: 5000,
+  });
+
   useEffect(() => {
-    if (!guildId)
-      return;
+    if (!isSuccess) return;
 
-    connectToGuildTracker(
-      guildId,
-      (e) =>
-        liveTrackerEvent(e.message.data as PubSubEventModel)
+    startConnection(
+      data,
+      (e) => liveTrackerEvent(e.message.data as PubSubEventModel)
     );
+  }, [isSuccess, data, liveTrackerEvent, startConnection]);
 
-    return () => closeWsConnection();
-  }, [guildId, closeWsConnection, connectToGuildTracker, liveTrackerEvent]);
+  return {
+    isLoading
+  }
 }
 
 export default useGuildLiveTrackers;

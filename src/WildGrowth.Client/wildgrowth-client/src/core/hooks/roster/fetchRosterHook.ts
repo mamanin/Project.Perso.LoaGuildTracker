@@ -1,25 +1,24 @@
 ﻿import useRosterHandler from "../../stores/handlers/rosterHandler.ts";
 import { characterService } from "../../services/characterService.ts";
-import useActionHandler from "../common/handlerHook.ts";
-import { useMemo } from "react";
-import ActionHandlersModel from "../../models/common/ActionHandlersModel.ts";
-import CharacterModel from "../../models/roster/CharacterModel.ts";
+import { useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 
 const useFetchRoster = () => {
   const { setCharacters } = useRosterHandler();
+  
+  const { isLoading, data, isSuccess } = useQuery({
+    queryKey: ['roster'],
+    queryFn: characterService.getRosterCharacters
+  });
 
-  const handlers: ActionHandlersModel<[], CharacterModel[]> = useMemo(() => ({
-    onFulfilled: setCharacters
-  }), [setCharacters]);
-
-  const { isLoading, execute } = useActionHandler(
-    characterService.getRosterCharacters,
-    handlers
-  );
+  useEffect(() => {
+    if (!isSuccess) return;
+    
+    setCharacters(data);
+  }, [isSuccess, data, setCharacters]);
 
   return {
-    isLoading,
-    fetchRoster: execute
+    isLoading
   };
 };
 

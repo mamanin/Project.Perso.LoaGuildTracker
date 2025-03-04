@@ -1,12 +1,10 @@
 ﻿import useRosterHandler from "../../stores/handlers/rosterHandler.ts";
-import useActionHandler from "../common/handlerHook.ts";
 import { characterService } from "../../services/characterService.ts";
 import { snackbarError, snackbarSuccess } from "../../utils/snackbarUtil.ts";
-import { useCallback, useMemo } from "react";
+import { useCallback } from "react";
 import { validateForm } from "../../utils/validationUtil.ts";
-import ActionHandlersModel from "../../models/common/ActionHandlersModel.ts";
-import CharacterModel from "../../models/roster/CharacterModel.ts";
 import CharacterFormModel, { createCharacterFormModelValidatorOptions } from "../../models/roster/CharacterFormModel.ts";
+import { useMutation } from "@tanstack/react-query";
 
 const useCreateCharacter = (resetForm: () => void) => {
   const { addCharacter } = useRosterHandler();
@@ -15,27 +13,21 @@ const useCreateCharacter = (resetForm: () => void) => {
     (character: CharacterFormModel) => validateForm(createCharacterFormModelValidatorOptions(character)),
     []
   );
-
-  const handlers: ActionHandlersModel<[character: CharacterFormModel], CharacterModel> = useMemo(() => ({
-    condition: (character: CharacterFormModel) => validate(character).isValid,
-    onFulfilled: (result: CharacterModel) => {
+  
+  const { isPending, mutate } = useMutation({
+    mutationFn: characterService.createCharacter,
+    onSuccess: (result) => {
       resetForm();
       addCharacter(result);
       snackbarSuccess(`${result.name} created successfully.`);
     },
-    onRejected: (character: CharacterFormModel) => 
+    onError: (_, character) =>
       snackbarError(`Unable to create character ${character.name}.`)
-  }), [addCharacter, resetForm, validate]);
-  
-  const { isLoading, execute } = useActionHandler(
-    characterService.createCharacter,
-    handlers,
-    false
-  );
+  })
   
   return {
-    isLoading,
-    create: execute,
+    isPending,
+    create: mutate,
     validate
   }
 }

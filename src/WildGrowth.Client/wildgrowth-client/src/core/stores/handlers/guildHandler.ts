@@ -31,10 +31,6 @@ const useGuildHandler = () => {
     dispatch(setGuildId(guild.value));
   }, [dispatch, guildOptions]);
   
-  const clearCharactersInGuild = useCallback(() => {
-    dispatch(setCharactersInGuild([]));
-  }, [dispatch]);
-  
   const setCharactersInGuildFromDictionary = useCallback((charactersInGuild: DictionaryItemModel<string>) => {
     dispatch(setCharactersInGuild(Object.entries(charactersInGuild).map(([key]) => (key))));
   }, [dispatch]);
@@ -52,7 +48,6 @@ const useGuildHandler = () => {
     setGuilds,
     registerGuild,
 
-    clearCharactersInGuild,
     setCharactersInGuildFromDictionary,
     addCharacterToGuild,
     removeCharacterFromGuild

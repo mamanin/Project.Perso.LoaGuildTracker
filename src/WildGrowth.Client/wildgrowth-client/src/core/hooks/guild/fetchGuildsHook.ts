@@ -1,26 +1,26 @@
 ﻿import useGuildHandler from "../../stores/handlers/guildHandler.ts";
-import { useMemo } from "react";
-import DictionaryItemModel from "../../models/common/DictionaryItemModel.ts";
-import useActionHandler from "../common/handlerHook.ts";
+import { useEffect } from "react";
 import { guildService } from "../../services/guildService.ts";
 import { ToSelectOptionsModel } from "../../utils/mapperUtil.ts";
+import { useQuery } from "@tanstack/react-query";
 
 const useFetchGuilds = () => {
   const { setGuilds } = useGuildHandler();
 
-  const handlers = useMemo(() => ({
-    onFulfilled: (guilds: DictionaryItemModel<string>) =>
-      setGuilds(ToSelectOptionsModel(guilds))
-  }), [setGuilds]);
+  const { isLoading, data, isSuccess } = useQuery({
+    queryKey: ['guilds'],
+    queryFn: guildService.getGuilds
+  });
 
-  const { isLoading, execute } = useActionHandler(
-    guildService.getGuilds,
-    handlers
-  );
+  useEffect(() => {
+    if (!isSuccess)
+      return;
+
+    setGuilds(ToSelectOptionsModel(data))
+  }, [data, isSuccess, setGuilds]);
 
   return {
-    isLoading,
-    fetchGuilds: execute
+    isLoading
   };
 };
 

@@ -1,29 +1,25 @@
 ﻿import useTrackerHandler from "../../stores/handlers/trackerHandler.ts";
-import useActionHandler from "../common/handlerHook.ts";
 import { guildService } from "../../services/guildService.ts";
-import { useCallback, useMemo } from "react";
+import { useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 
-const useFetchGuildTracker = () => {
+const useFetchGuildTracker = (guildId: string | null) => {
   const { setGuildTracker } = useTrackerHandler();
-  
-  const action = useCallback(
-    (guildId: string | null) => guildService.getGuildTrackers(guildId!), 
-    []
-  );
-  
-  const handlers = useMemo(
-    () => ({ 
-      condition: (guildId: string | null) => !!guildId, 
-      onFulfilled: setGuildTracker 
-    }), 
-    [setGuildTracker]
-  );
 
-  const { isLoading, execute } = useActionHandler(action, handlers);
+  const { isLoading, data, isSuccess } = useQuery({
+    queryKey: ['guild-tracker', guildId],
+    enabled: !!guildId,
+    queryFn: () => guildService.getGuildTrackers(guildId!)
+  });
+
+  useEffect(() => {
+    if (!isSuccess) return;
+
+    setGuildTracker(data);
+  }, [isSuccess, data, setGuildTracker]);
 
   return {
-    isLoading,
-    fetchGuildTracker: execute
+    isLoading
   };
 }
 

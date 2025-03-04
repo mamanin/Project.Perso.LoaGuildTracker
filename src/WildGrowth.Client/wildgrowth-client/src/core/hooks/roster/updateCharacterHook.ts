@@ -1,11 +1,11 @@
 ﻿import useRosterHandler from "../../stores/handlers/rosterHandler.ts";
-import { useCallback, useMemo } from "react";
+import { useCallback } from "react";
 import CharacterModel from "../../models/roster/CharacterModel.ts";
 import { snackbarError, snackbarSuccess } from "../../utils/snackbarUtil.ts";
-import useActionHandler from "../common/handlerHook.ts";
 import { characterService } from "../../services/characterService.ts";
 import { validateForm } from "../../utils/validationUtil.ts";
 import CharacterFormModel, { updateCharacterFormModelValidatorOptions } from "../../models/roster/CharacterFormModel.ts";
+import { useMutation } from "@tanstack/react-query";
 
 const useUpdateCharacter = () => {
   const { updateCharacter } = useRosterHandler();
@@ -15,25 +15,19 @@ const useUpdateCharacter = () => {
     []
   );
 
-  const handlers = useMemo(() => ({
-    condition: (id: string, character: CharacterFormModel) => !!id && validate(character).isValid,
-    onFulfilled: (result: CharacterModel) => {
+  const { isPending, mutate } = useMutation({
+    mutationFn: characterService.updateCharacter,
+    onSuccess: (result: CharacterModel) => {
       updateCharacter(result);
       snackbarSuccess(`${result.name} updated successfully.`);
     },
-    onRejected: ( _: string, character: CharacterFormModel) =>
-      snackbarError(`Unable to update character ${character.name}.`)
-  }), [updateCharacter, validate]);
-
-  const { isLoading, execute } = useActionHandler(
-    characterService.updateCharacter,
-    handlers,
-    false
-  );
+    onError: (_, props) =>
+      snackbarError(`Unable to update character ${props.character.name}.`)
+  })
 
   return {
-    isLoading,
-    update: execute,
+    isPending,
+    update: mutate,
     validate
   }
 }

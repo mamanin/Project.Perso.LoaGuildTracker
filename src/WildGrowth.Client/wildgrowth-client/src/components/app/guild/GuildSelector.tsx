@@ -1,5 +1,5 @@
 import SelectInputField from "../../shared/SelectInputField.tsx";
-import { useCallback, useEffect, useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../core/stores/store.ts";
 import RegisterGuildDialog from "../dialogs/RegisterGuildDialog/RegisterGuildDialog.tsx";
@@ -13,7 +13,6 @@ import useGuildHandler from "../../../core/stores/handlers/guildHandler.ts";
 const GuildSelector = () => {
   const { isLoading, guildId, currentGuild, guildOptions, selectGuild } = useGuildSelector();
   const { dialogRef: registerGuildDialog, handleDialog: handleRegisterGuildDialog } = useDialogParent();
-  
   
   return !isLoading && (
     <>
@@ -56,10 +55,8 @@ const GuildSelector = () => {
 const useGuildSelector = () => {
   const { guildId, guildOptions } = useSelector((state: RootState) => state.guildState);
   
-  const { isLoading, fetchGuilds } = useFetchGuilds();
+  const { isLoading } = useFetchGuilds();
   const { selectGuild } = useGuildHandler();
-
-  useEffect(fetchGuilds, [fetchGuilds]);
 
   const selectHandler = useCallback(
     (value: string | undefined) => selectGuild(value ?? null), 

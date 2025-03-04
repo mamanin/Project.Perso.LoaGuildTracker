@@ -101,18 +101,23 @@ const useUpsertCharacterCard = (isCreationCard: boolean, currentCharacter?: Char
       : upsertCharacterOptions.updateCharacterOptions
     ), [isCreationCard, currentCharacter]);
 
-  const save = useCallback(
-    () => isCreationCard
-      ? create(characterState)
-      : update(currentCharacter!.id, characterState) ,
-    [characterState, create, currentCharacter, isCreationCard, update]
-  );
-
   const validate = useMemo(
     () => isCreationCard
       ? validateCreate(characterState)
       : validateUpdate(characterState),
     [characterState, isCreationCard, validateCreate, validateUpdate]
+  );
+
+  const save = useCallback(
+    () => {
+      if (!validate.isValid) return undefined;
+      if (isCreationCard) return create(characterState);
+      return update({
+        id: currentCharacter!.id,
+        character: characterState
+      });
+    },
+    [characterState, create, currentCharacter, isCreationCard, update, validate]
   );
   
   return {

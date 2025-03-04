@@ -1,11 +1,9 @@
-﻿import { useCallback, useMemo } from "react";
+﻿import { useCallback } from "react";
 import { guildService } from "../../services/guildService.ts";
-import useActionHandler from "../common/handlerHook.ts";
 import useGuildHandler from "../../stores/handlers/guildHandler.ts";
-import GuildDetailsModel from "../../models/guild/GuildDetailsModel.ts";
 import { validateForm } from "../../utils/validationUtil.ts";
 import CreateGuildFormModel, { createGuildFormModelValidatorOptions } from "../../models/guild/CreateGuildFormModel.ts";
-import ActionHandlersModel from "../../models/common/ActionHandlersModel.ts";
+import { useMutation } from "@tanstack/react-query";
 
 const useCreateGuild = () => {
   const { registerGuild } = useGuildHandler();
@@ -15,23 +13,18 @@ const useCreateGuild = () => {
     []
   );
 
-  const handlers: ActionHandlersModel<[guild: CreateGuildFormModel], GuildDetailsModel> = useMemo(() => ({
-    condition: (guild: CreateGuildFormModel) => validate(guild).isValid,
-    onFulfilled: (guild: GuildDetailsModel) => registerGuild({
-      label: guild.name,
-      value: guild.id
-    })
-  }), [registerGuild, validate]);
-
-  const { isLoading, execute } = useActionHandler(
-    guildService.createGuild,
-    handlers,
-    false
-  );
+  const { isPending, mutate } = useMutation({
+    mutationFn: guildService.createGuild,
+    onSuccess: (guild) =>
+      registerGuild({
+        label: guild.name,
+        value: guild.id
+      })
+  });
   
   return {
-    isLoading,
-    createGuild: execute,
+    isPending,
+    createGuild: mutate,
     validate
   };
 };
