@@ -1,51 +1,25 @@
 import SelectInputField from "../../shared/SelectInputField.tsx";
-import { useEffect, useRef, useState } from "react";
-import { guildService } from "../../../core/services/guildService.ts";
-import { ToSelectOptionsModel } from "../../../core/utils/mapperUtil.ts";
+import { useCallback, useMemo } from "react";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../core/stores/store.ts";
-import RegisterGuildDialog, { RegisterGuildDialogRef } from "../dialogs/RegisterGuildDialog.tsx";
+import RegisterGuildDialog from "../dialogs/RegisterGuildDialog/RegisterGuildDialog.tsx";
 import { Box, MenuItem } from "@mui/material";
 import SettingsIcon from '@mui/icons-material/Settings';
 import zIndexConfig from "../../../core/configs/zIndexConfig.ts";
+import useDialogParent from "../../../core/hooks/common/dialogParentHook.ts";
+import useFetchGuilds from "../../../core/hooks/guild/fetchGuildsHook.ts";
 import useGuildHandler from "../../../core/stores/handlers/guildHandler.ts";
 
 const GuildSelector = () => {
-  const { guildId, guildOptions } = useSelector((state: RootState) => state.guildState);
-  const registerGuildDialog = useRef<RegisterGuildDialogRef>();
-  const { selectGuild, setGuilds } = useGuildHandler();
-
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-
-  const currentGuild = guildOptions.find(g => g.value === guildId);
-
-  useEffect(() => {
-    if (guildOptions.length > 0) {
-      setIsLoading(false);
-      return;
-    }
-
-    guildService
-      .getGuilds()
-      .then(guilds =>
-        setGuilds(ToSelectOptionsModel(guilds)))
-      .finally(() => setIsLoading(false));
-
-    return () => setIsLoading(true);
-  }, []);
-
-  const handleRegisterGuildDialog = () =>
-    registerGuildDialog.current!.openDialog();
-
-  const selectHandler = (value: string | undefined) =>
-    selectGuild(value ?? null);
-
+  const { isLoading, guildId, currentGuild, guildOptions, selectGuild } = useGuildSelector();
+  const { dialogRef: registerGuildDialog, handleDialog: handleRegisterGuildDialog } = useDialogParent();
+  
   return !isLoading && (
     <>
       <SelectInputField<string>
         value={guildId ?? undefined}
         options={guildOptions}
-        setValueAction={selectHandler}
+        setValueAction={selectGuild}
         placeholder={'Select a guild...'}
         actions={(
           <Box
@@ -73,9 +47,34 @@ const GuildSelector = () => {
         ref={registerGuildDialog}
         isNew={currentGuild === undefined}
         selectedGuild={currentGuild}
-        setSelectedGuild={option => selectHandler(option.value)}/>
+        setSelectedGuild={option => selectGuild(option.value)}/>
     </>
   );
 };
+
+const useGuildSelector = () => {
+  const { guildId, guildOptions } = useSelector((state: RootState) => state.guildState);
+  
+  const { isLoading } = useFetchGuilds();
+  const { selectGuild } = useGuildHandler();
+
+  const selectHandler = useCallback(
+    (value: string | undefined) => selectGuild(value ?? null), 
+    [selectGuild]
+  );
+  
+  const currentGuild = useMemo(
+    () => guildOptions.find(g => g.value === guildId), 
+    [guildId, guildOptions]
+  );
+
+  return {
+    isLoading,
+    guildId,
+    currentGuild,
+    guildOptions,
+    selectGuild: selectHandler
+  }
+}
 
 export default GuildSelector;

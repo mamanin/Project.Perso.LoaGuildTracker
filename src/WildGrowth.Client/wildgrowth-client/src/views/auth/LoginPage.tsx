@@ -1,4 +1,4 @@
-﻿import useMsalService from "../../core/hooks/msalServiceHook.ts";
+﻿import useMsalService from "../../core/hooks/common/msalServiceHook.ts";
 
 const LoginPage = () => {
   const { login } = useMsalService();

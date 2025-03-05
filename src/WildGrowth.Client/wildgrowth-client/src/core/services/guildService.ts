@@ -2,9 +2,9 @@ import { baseService } from "./baseService.ts";
 import UserTrackerModel from "../models/tracker/UserTrackerModel.ts";
 import DictionaryItemModel from "../models/common/DictionaryItemModel.ts";
 import GuildDetailsModel from "../models/guild/GuildDetailsModel.ts";
-import CreateGuildModel from "../models/guild/CreateGuildModel.ts";
-import RegisterToGuildModel from "../models/guild/RegisterToGuildModel.ts";
-import CharacterIdModel from "../models/roster/CharacterIdModel.ts";
+import CreateGuildFormModel from "../models/guild/CreateGuildFormModel.ts";
+import RegisterToGuildFormModel from "../models/guild/RegisterToGuildFormModel.ts";
+import CharacterRegisterToGuildModel from "../models/roster/CharacterRegisterToGuildModel.ts";
 import PubSubConnexionModel from "../models/common/PubSubConnexionModel.ts";
 
 const baseServicePath = '/guilds';
@@ -25,20 +25,20 @@ const getGuildLiveTrackersConnexion = async (guildId: string) => {
   return await baseService.getRequest<PubSubConnexionModel>(`${baseServicePath}/${guildId}/pubsub/token`);
 };
 
-const createGuild = async (guild: CreateGuildModel) => {
-  return await baseService.postRequest<GuildDetailsModel, CreateGuildModel>(baseServicePath, guild);
+const createGuild = async (guild: CreateGuildFormModel) => {
+  return await baseService.postRequest<GuildDetailsModel, CreateGuildFormModel>(baseServicePath, guild);
 };
 
-const registerToGuild = async (registerToGuild: RegisterToGuildModel) => {
-  return await baseService.postRequest<GuildDetailsModel, RegisterToGuildModel>(`${baseServicePath}/register`, registerToGuild);
+const registerToGuild = async (registerToGuild: RegisterToGuildFormModel) => {
+  return await baseService.postRequest<GuildDetailsModel, RegisterToGuildFormModel>(`${baseServicePath}/register`, registerToGuild);
 };
 
-const registerCharacterToGuild = async (guildId: string, characterId: CharacterIdModel) => {
-  return await baseService.postRequest<GuildDetailsModel, CharacterIdModel>(`${baseServicePath}/${guildId}/register`, characterId);
+const registerCharacterToGuild = async (props: { guildId: string, character: CharacterRegisterToGuildModel }) => {
+  return await baseService.postRequest<GuildDetailsModel, CharacterRegisterToGuildModel>(`${baseServicePath}/${props.guildId}/register`, props.character);
 };
 
-const removeCharacterFromGuild = async (guildId: string, characterId: string) => {
-  return await baseService.deleteRequest(`${baseServicePath}/${guildId}/characters/${characterId}`);
+const removeCharacterFromGuild = async (props: { guildId: string, characterId: string }) => {
+  await baseService.deleteRequest(`${baseServicePath}/${props.guildId}/characters/${props.characterId}`);
 };
 
 export const guildService = {

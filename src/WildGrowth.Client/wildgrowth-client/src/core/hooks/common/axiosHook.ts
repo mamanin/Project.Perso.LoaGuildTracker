@@ -1,6 +1,6 @@
 import useMsalService from "./msalServiceHook.ts";
 import axios, { AxiosError, type AxiosRequestConfig } from "axios";
-import localStorageConfig from "../configs/localStorageConfig.ts";
+import localStorageConfig from "../../configs/localStorageConfig.ts";
 
 const useAxios = () => {
   const { acquireToken, logout } = useMsalService();

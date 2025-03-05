@@ -53,40 +53,7 @@ const TrackerPieSelector = (props: TrackerPieSelectorTestProps) => {
     });
 
     return () => setPieBtnCenterPoint(undefined);
-  }, [isEditing]);
-
-  useEffect(() => {
-    switch (pieStep) {
-      case TrackerPieSelectorStepsEnum.MODE:
-        goToModes();
-        break;
-      case TrackerPieSelectorStepsEnum.GATE:
-        goToGates(props.trackerItemSetup.mode ?? '');
-        break;
-      case TrackerPieSelectorStepsEnum.SAVE:
-        saveChanges();
-        break;
-      default:
-        break;
-    }
-  }, [pieStep]);
-
-  const handleTrackerChange = (currentStep: TrackerPieSelectorStepsEnum, value: string | number) => {
-    setPieStep((prevState) =>
-      currentStep === progressOptions.find((item) =>
-        item.value === (
-          currentStep === TrackerPieSelectorStepsEnum.PROGRESS
-            ? value
-            : props.trackerItemSetup.progress))!.lastStep
-        ? TrackerPieSelectorStepsEnum.SAVE
-        : prevState + 1
-    );
-
-    props.setTrackerItemSetup((prevState) => ({
-      ...prevState,
-      [TrackerPieSelectorStepsEnum[pieStep].toLowerCase()]: value
-    }));
-  };
+  }, [isEditing, props.pieLabelRef]);
 
   const goToModes = () =>
     setPieOption(Object.keys(props.raidDetails.gates).map((mode) => ({
@@ -103,6 +70,39 @@ const TrackerPieSelector = (props: TrackerPieSelectorTestProps) => {
   const saveChanges = () => {
     props.saveChanges(props.trackerItemSetup);
     resetSelector();
+  };
+
+  useEffect(() => {
+    switch (pieStep) {
+      case TrackerPieSelectorStepsEnum.MODE:
+        goToModes();
+        break;
+      case TrackerPieSelectorStepsEnum.GATE:
+        goToGates(props.trackerItemSetup.mode ?? '');
+        break;
+      case TrackerPieSelectorStepsEnum.SAVE:
+        saveChanges();
+        break;
+      default:
+        break;
+    }
+  }, [pieStep, goToModes, goToGates, saveChanges, props.trackerItemSetup.mode]);
+
+  const handleTrackerChange = (currentStep: TrackerPieSelectorStepsEnum, value: string | number) => {
+    setPieStep((prevState) =>
+      currentStep === progressOptions.find((item) =>
+        item.value === (
+          currentStep === TrackerPieSelectorStepsEnum.PROGRESS
+            ? value
+            : props.trackerItemSetup.progress))!.lastStep
+        ? TrackerPieSelectorStepsEnum.SAVE
+        : prevState + 1
+    );
+
+    props.setTrackerItemSetup((prevState) => ({
+      ...prevState,
+      [TrackerPieSelectorStepsEnum[pieStep].toLowerCase()]: value
+    }));
   };
 
   const resetSelector = () => {

@@ -2,8 +2,9 @@ import { MenuItem, Select, Theme, Typography } from '@mui/material';
 import SelectOptionsModel from '../../core/models/common/SelectOptionsModel.ts';
 import { Variant } from '@mui/material/styles/createTypography';
 import zIndexConfig from '../../core/configs/zIndexConfig.ts';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { SxProps } from "@mui/system";
+import useSelectField from "../../core/hooks/shared/selectFieldHook.ts";
 
 type SelectInputField<T> = {
   value?: T;
@@ -19,13 +20,9 @@ type SelectInputField<T> = {
 }
 
 const SelectInputField = <T, >(props: SelectInputField<T>) => {
-  const [valueLabel, setValueLabel] = useState<string>('');
+  const { valueLabel } = useSelectField<T>(props.value, props.options);
 
-  useEffect(() => {
-    setValueLabel(props.options.find(x => x.value === props.value)?.label ?? '');
-  }, [props.value, props.options]);
-
-  return (
+  return props.options.length > 0 && (
     <Select
       displayEmpty
       size={props.size ?? 'medium'}

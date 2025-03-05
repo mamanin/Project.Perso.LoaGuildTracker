@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { InteractionStatus } from "@azure/msal-browser";
-import routesConfig from "../configs/routesConfig.ts";
+import routesConfig from "../../configs/routesConfig.ts";
 import useMsalService from "./msalServiceHook.ts";
 import { useAccount, useIsAuthenticated, useMsal } from "@azure/msal-react";
 import { useSelector } from "react-redux";
-import { RootState } from "../stores/store.ts";
-import useConfigurationGuard from "./configurationHook.ts";
+import { RootState } from "../../stores/store.ts";
+import useConfigurationGuard from "../config/configurationHook.ts";
 
 const useAppGuard = () => {
   const { loadConfiguration } = useConfigurationGuard();
@@ -33,7 +33,7 @@ const useAppGuard = () => {
     initializeAccount();
 
     return () => setCanRender(false);
-  }, [inProgress, isAuthenticated, accounts, instance]);
+  }, [inProgress, isAuthenticated, accounts, instance, initializeAccount]);
 
   useEffect(() => {
     if (!account)
@@ -41,7 +41,7 @@ const useAppGuard = () => {
 
     acquireToken()
       .then(() => loadConfiguration());
-  }, [account]);
+  }, [account, acquireToken, loadConfiguration]);
 
   useEffect(() => {
     if (!user)
@@ -57,7 +57,7 @@ const useAppGuard = () => {
 
     renderApp();
   }, [user]);
-
+  
   const inLocation = (path: string) =>
     window.location.href.includes(path);
 

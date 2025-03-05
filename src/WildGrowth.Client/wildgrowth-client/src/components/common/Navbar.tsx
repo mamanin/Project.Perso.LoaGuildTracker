@@ -6,15 +6,10 @@ import { useDispatch } from 'react-redux';
 import { setIsSidebarCollapsed } from '../../core/stores/features/appStateSlice.ts';
 import { useMsal } from '@azure/msal-react';
 import NavbarContentManager from "./NavbarContentManager.tsx";
-import useMsalService from "../../core/hooks/msalServiceHook.ts";
+import useMsalService from "../../core/hooks/common/msalServiceHook.ts";
 
 const Navbar = () => {
-  const { instance } = useMsal();
-  const { logout } = useMsalService();
-  const dispatch = useDispatch();
-
-  const SwapSidebarCollapsed = () =>
-    dispatch(setIsSidebarCollapsed());
+  const { instance, logout, swapSidebarCollapsed } = useNavbar();
 
   return (
     <AppBar
@@ -26,7 +21,7 @@ const Navbar = () => {
       }}>
       <Box
         className="clickable icon-hover-shadow"
-        onClick={SwapSidebarCollapsed}>
+        onClick={swapSidebarCollapsed}>
         <Menu
           sx={{ color: colorConfig.colors.white }}/>
       </Box>
@@ -56,6 +51,21 @@ const Navbar = () => {
       }
     </AppBar>
   );
+};
+
+const useNavbar = () => {
+  const dispatch = useDispatch();
+  const { instance } = useMsal();
+  const { logout } = useMsalService();
+
+  const swapSidebarCollapsed = () =>
+    dispatch(setIsSidebarCollapsed());
+  
+  return {
+    swapSidebarCollapsed,
+    instance,
+    logout
+  };
 };
 
 export default Navbar;

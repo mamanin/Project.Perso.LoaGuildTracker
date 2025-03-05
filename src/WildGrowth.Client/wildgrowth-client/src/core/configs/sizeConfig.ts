@@ -28,6 +28,7 @@ const sizeConfig = {
     width: "600px",
     guild: {
       width: "min(calc(100% - 64px), 900px)",
+      height: "350px",
       panel: {
         width: "300px",
       }

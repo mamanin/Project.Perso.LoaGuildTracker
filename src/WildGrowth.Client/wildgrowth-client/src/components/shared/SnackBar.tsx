@@ -5,13 +5,7 @@ import { RootState } from '../../core/stores/store';
 import { closeSnackbarState } from '../../core/stores/features/appStateSlice';
 
 const SnackBar = () => {
-  const dispatch = useDispatch();
-
-  const { snackbarState } = useSelector((state: RootState) => state.appState);
-
-  const handleClose = () => {
-    dispatch(closeSnackbarState());
-  };
+  const { snackbarState, handleClose } = useSnackBar();
 
   return (
     <Snackbar
@@ -35,5 +29,20 @@ const SnackBar = () => {
 
   );
 };
+
+const useSnackBar = () => {
+  const { snackbarState } = useSelector((state: RootState) => state.appState);
+
+  const dispatch = useDispatch();
+
+  const handleClose = () => {
+    dispatch(closeSnackbarState());
+  };
+  
+  return {
+    snackbarState,
+    handleClose
+  }
+}
 
 export default SnackBar;

@@ -1,5 +1,5 @@
 type CharacterModel = {
-  id?: string;
+  id: string;
   classType: string;
   name: string;
   iLvl: string;

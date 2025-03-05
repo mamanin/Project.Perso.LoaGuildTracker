@@ -9,28 +9,36 @@ type CustomSvgIconProps = {
 }
 
 const CustomSvgIcon = (props: CustomSvgIconProps) => {
-  const [ClassIcon, setClassIcon] = useState<OverridableComponent<SvgIconTypeMap> & {
-    muiName: string
-  } | undefined>(undefined);
-
-  useEffect(() => {
-    if (!props.url)
-      return;
-
-    const iconName = props.url.match(/\/([^/]+)\.svg/)?.[1];
-
-    if (!iconName)
-      return;
-
-    getSvgFromUrl(props.url)
-      .then(svg =>
-        setClassIcon(createSvgIcon(svg, iconName)));
-  }, [props.url]);
+  const { ClassIcon } = useCustomSvgIcon(props.url);
 
   return ClassIcon && (
     <ClassIcon
       fontSize={props.size || 'medium'}/>
   );
 };
+
+const useCustomSvgIcon = (url?: string) => {
+  const [ClassIcon, setClassIcon] = useState<OverridableComponent<SvgIconTypeMap> & {
+    muiName: string
+  } | undefined>(undefined);
+
+  useEffect(() => {
+    if (!url)
+      return;
+
+    const iconName = url.match(/\/([^/]+)\.svg/)?.[1];
+
+    if (!iconName)
+      return;
+
+    getSvgFromUrl(url)
+      .then(svg =>
+        setClassIcon(createSvgIcon(svg, iconName)));
+  }, [url]);
+  
+  return {
+    ClassIcon
+  };
+}
 
 export default CustomSvgIcon;

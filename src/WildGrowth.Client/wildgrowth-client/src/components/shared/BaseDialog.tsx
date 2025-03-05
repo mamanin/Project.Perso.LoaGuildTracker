@@ -9,8 +9,11 @@ type BaseDialogProps = {
   title?: string;
   desc?: string;
   width?: string;
+  height?: string;
 
   hideTitle?: boolean;
+  
+  isContentScrollable?: boolean;
 
   isDisabled?: boolean;
   hideActions?: boolean;
@@ -37,61 +40,68 @@ const BaseDialog = (props: BaseDialogProps) => {
           minHeight: '300px',
           maxHeight: '500px',
           maxWidth: props.width ? 'none' : sizeConfig.dialogs.width,
-          width: props.width ? `${props.width} !important` : undefined
+          width: props.width ? `${props.width} !important` : undefined,
+          height: props.height ? `${props.height} !important` : undefined
         }
       }}>
       {
-        !props.hideTitle && (
-          <DialogTitle
-            variant="h1"
-            className="flex flex-col gap-2">
-            {props.title}
-          </DialogTitle>
-        )
-      }
-
-      <DialogContent className="pb-3 hidden-auto-scroll">
-        {
-          props.desc && (
-            <DialogContentText className="mb-1">
-              {props.desc}
-            </DialogContentText>
-          )
-        }
-
-        {props.children}
-      </DialogContent>
-
-      {
-        !props.hideActions && (
-          <DialogActions className="pb-4 px-6">
+        props.state && (
+          <>
             {
-              !!props.resultAction && (
-                <Box className="flex flex-row gap-2">
-                  {
-                    !props.hideSecondary ? (
-                      <Typography
-                        variant="subtitle1"
-                        className="clickable"
-                        onClick={handleClose}>
-                        Annuler
-                      </Typography>
-                    ) : undefined
-                  }
-                  <Button
-                    variant="outlined"
-                    disabled={props.isDisabled}
-                    onClick={props.resultAction}>
-                    {
-                      props.resultTxt != undefined
-                        ? props.resultTxt
-                        : 'Enregistrer'
-                    }
-                  </Button>
-                </Box>
+              !props.hideTitle && (
+                <DialogTitle
+                  variant="h1"
+                  className="flex flex-col gap-2">
+                  {props.title}
+                </DialogTitle>
               )
             }
-          </DialogActions>
+
+            <DialogContent className={"pb-3 " + (props.isContentScrollable ? 'hidden-auto-scroll ' : 'overflow-hidden h-full')}>
+              {
+                props.desc && (
+                  <DialogContentText className="mb-1">
+                    {props.desc}
+                  </DialogContentText>
+                )
+              }
+
+              {props.children}
+            </DialogContent>
+
+            {
+              !props.hideActions && (
+                <DialogActions className="pb-4 px-6">
+                  {
+                    !!props.resultAction && (
+                      <Box className="flex flex-row gap-2">
+                        {
+                          !props.hideSecondary ? (
+                            <Typography
+                              variant="subtitle1"
+                              className="clickable"
+                              onClick={handleClose}>
+                              Annuler
+                            </Typography>
+                          ) : undefined
+                        }
+                        <Button
+                          variant="outlined"
+                          disabled={props.isDisabled}
+                          onClick={props.resultAction}>
+                          {
+                            props.resultTxt != undefined
+                              ? props.resultTxt
+                              : 'Enregistrer'
+                          }
+                        </Button>
+                      </Box>
+                    )
+                  }
+                </DialogActions>
+              )
+            }
+          </>
         )
       }
     </Dialog>
