@@ -3,7 +3,7 @@ import sizeConfig from "../../../../core/configs/sizeConfig.ts";
 import Loader from "../../../shared/Loader.tsx";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../../core/stores/store.ts";
-import useFetchGuildUserCharacters from "../../../../core/hooks/guild/fetchGuildUserCharactersHook.ts";
+import useFetchCharactersInGuild from "../../../../core/hooks/guild/fetchCharactersInGuildHook.ts";
 import GuildDetailsModel from "../../../../core/models/guild/GuildDetailsModel.ts";
 import useFetchRoster from "../../../../core/hooks/roster/fetchRosterHook.ts";
 import RegisterGuildDialogCharacterShips from "./RegisterGuildDialog.CharacterShips.tsx";
@@ -44,7 +44,7 @@ const useRegisterGuildDialogCharactersSide = (isNew: boolean, guildId: string | 
   const { rosterCharacters } = useSelector((state: RootState) => state.rosterState);
 
   const { isLoading: isRosterLoading } = useFetchRoster();
-  const { isLoading: isCharactersInGuildLoading } = useFetchGuildUserCharacters(isNew ? undefined : guildId);
+  const { isLoading: isCharactersInGuildLoading } = useFetchCharactersInGuild(isNew ? undefined : guildId);
 
   return {
     isRosterLoading,

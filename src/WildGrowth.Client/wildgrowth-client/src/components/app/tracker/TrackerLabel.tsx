@@ -22,13 +22,15 @@ const TrackerLabel = (props: TrackerLabelProps) => {
   const [trackerItemSetup, setTrackerItemSetup] = useState<TrackerItemModel>(props.trackerItem);
   const [advancementOption, setAdvancementOption] = useState<ProgressOptionModel | undefined>(undefined);
 
-  useEffect(() =>
-      setTrackerItemSetup(props.trackerItem),
-    [props.trackerItem]);
+  useEffect(
+    () => setTrackerItemSetup(props.trackerItem),
+    [props.trackerItem]
+  );
 
-  useEffect(() =>
-      setAdvancementOption(progressOptions.find((item) => item.value === trackerItemSetup.progress)),
-    [trackerItemSetup]);
+  useEffect(
+    () => setAdvancementOption(progressOptions.find((item) => item.value === trackerItemSetup.progress)),
+    [trackerItemSetup]
+  );
 
   return trackerItemSetup && advancementOption && (
     <TrackerPieSelectorOptimizer

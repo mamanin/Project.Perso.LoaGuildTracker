@@ -4,16 +4,13 @@ import { appRoutes, authRoutes } from './core/routes';
 import AuthLayout from './components/common/AuthLayout.tsx';
 import routesConfig from "./core/configs/routesConfig.ts";
 import useAxios from "./core/hooks/common/axiosHook.ts";
-import Loader from "./components/shared/Loader.tsx";
 import useAppGuard from "./core/hooks/common/appGuardHook.ts";
 
 function App() {
   const { canRender } = useAppGuard();
   useAxios();
 
-  return !canRender ? (
-    <Loader/>
-  ) : (
+  return canRender && (
     <BrowserRouter>
       <Routes>
         <Route path={`/${routesConfig.AUTH.BASE}`} element={<AuthLayout/>}>

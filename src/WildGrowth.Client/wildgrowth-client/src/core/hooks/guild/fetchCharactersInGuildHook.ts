@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import useGuildHandler from "../../stores/handlers/guildHandler.ts";
 import { useQuery } from "@tanstack/react-query";
 
-const useFetchGuildUserCharacters = (guildId: string | undefined) => {
+const useFetchCharactersInGuild = (guildId: string | undefined) => {
   const { setCharactersInGuildFromDictionary } = useGuildHandler();
 
   const { isLoading, data, isSuccess } = useQuery({
@@ -23,4 +23,4 @@ const useFetchGuildUserCharacters = (guildId: string | undefined) => {
   };
 };
 
-export default useFetchGuildUserCharacters;
+export default useFetchCharactersInGuild;

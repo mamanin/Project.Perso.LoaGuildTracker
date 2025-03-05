@@ -3,18 +3,18 @@ import { OnGroupDataMessageArgs, WebPubSubClient } from "@azure/web-pubsub-clien
 import PubSubConnexionModel from "../../models/common/PubSubConnexionModel.ts";
 
 const useWebSocket = () => {
-  const [ws, setWs] = useState<WebPubSubClient | undefined>(undefined);
+  const [, setWs] = useState<WebPubSubClient | undefined>(undefined);
   
   const onConnect = useCallback(() => {
     console.log("Connected to WebPubSub...");
   }, []);
+  
+  const handleWebSocket = (client : WebPubSubClient | undefined) =>
+    setWs(current => {
+      if (current) current.stop();
 
-  const closeWsConnection = useCallback(() => {
-    if (!ws) return;
-
-    ws.stop();
-    setWs(undefined);
-  }, [ws]);
+      return client;
+    });
 
   const startConnection = useCallback(async (
     conn: PubSubConnexionModel,
@@ -27,14 +27,11 @@ const useWebSocket = () => {
 
     await client.start();
 
-    if (ws) closeWsConnection();
-
-    setWs(client);
-  }, [closeWsConnection, onConnect, ws]);
+    handleWebSocket(client);
+  }, [onConnect]);
 
   return {
-    startConnection,
-    closeWsConnection
+    startConnection
   }
 };
 
