@@ -9,6 +9,14 @@ namespace WildGrowth.Repositories.Configurations;
 public interface IClassRepository
 {
     /// <summary>
+    ///     Check if the <see cref="Class.Type"/> type exists.
+    /// </summary>
+    /// <param name="classType"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    Task<bool> ExistsAsync(string classType, CancellationToken cancellationToken = default);
+    
+    /// <summary>
     ///     Get all <see cref="Class"/> entities.
     /// </summary>
     /// <param name="cancellationToken"></param>

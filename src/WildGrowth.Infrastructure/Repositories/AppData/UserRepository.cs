@@ -14,17 +14,19 @@ namespace WildGrowth.Repositories.AppData;
 public class UserRepository : IUserRepository
 {
     private readonly DbSet<User> _users;
+    private readonly IMapperProvider _mapperProvider;
 
-    public UserRepository(IApplicationContext context)
+    public UserRepository(IApplicationContext context, IMapperProvider mapperProvider)
     {
-        _users = context.Users ?? throw new ArgumentNullException(nameof(context.Users));
+        _users = context.Users ?? throw new ArgumentNullException(nameof(context));
+        _mapperProvider = mapperProvider ?? throw new ArgumentNullException(nameof(mapperProvider));
     }
 
     /// <inheritdoc />
     public Task<UserResponse?> GetAsync(Guid userId, CancellationToken cancellationToken = default)
         => _users
             .Where(x => x.Id == $"{DocumentType.UserDocument}|{userId}")
-            .ProjectTo<UserResponse>()
+            .ProjectTo<UserResponse>(_mapperProvider)
             .SingleOrDefaultAsync(cancellationToken);
 
     /// <inheritdoc />
@@ -34,6 +36,6 @@ public class UserRepository : IUserRepository
             .AddAsync(user, cancellationToken);
 
         return result.Entity
-            .MapTo<UserResponse>();
+            .MapTo<UserResponse>(_mapperProvider);
     }
 }

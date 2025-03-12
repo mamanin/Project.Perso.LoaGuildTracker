@@ -7,6 +7,8 @@ using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.Options;
 using WildGrowth.AccessManagement.Factory;
 using WildGrowth.AccessManagement.Services;
+using WildGrowth.Application;
+using WildGrowth.Application.Mappers;
 using WildGrowth.Extensions;
 using WildGrowth.Infrastructure;
 using WildGrowth.Options;
@@ -128,6 +130,9 @@ public static class ServiceCollectionExtensions
         );
         services.AddScoped<IApplicationContext>(provider => provider.GetRequiredService<ApplicationContext>());
         services.AddScoped<IUnitOfWorkApplicationBehavior>(provider => provider.GetRequiredService<ApplicationContext>());
+        
+        // Add mappers
+        services.AddSingleton<IMapperProvider, MapperProvider>();
 
         // Add repositories
         services.AddScoped<IUserRepository, UserRepository>();

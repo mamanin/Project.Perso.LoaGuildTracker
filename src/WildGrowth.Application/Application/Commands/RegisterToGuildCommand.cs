@@ -47,15 +47,18 @@ public class RegisterToGuildCommandHandler : IRequestHandler<RegisterToGuildComm
     private readonly IGuildSharedCodeRepository _guildSharedCodeRepository;
     private readonly IUserRepository _userRepository;
     private readonly IUserGuildRelationRepository _userGuildRelationRepository;
+    private readonly IMapperProvider _mapperProvider;
 
     public RegisterToGuildCommandHandler(
         IGuildSharedCodeRepository guildSharedCodeRepository,
         IUserRepository userRepository,
-        IUserGuildRelationRepository userGuildRelationRepository)
+        IUserGuildRelationRepository userGuildRelationRepository,
+        IMapperProvider mapperProvider)
     {
         _guildSharedCodeRepository = guildSharedCodeRepository ?? throw new ArgumentNullException(nameof(guildSharedCodeRepository));
         _userRepository = userRepository ?? throw new ArgumentNullException(nameof(userRepository));
         _userGuildRelationRepository = userGuildRelationRepository ?? throw new ArgumentNullException(nameof(userGuildRelationRepository));
+        _mapperProvider = mapperProvider ?? throw new ArgumentNullException(nameof(mapperProvider));
     }
 
     /// <inheritdoc />
@@ -80,6 +83,7 @@ public class RegisterToGuildCommandHandler : IRequestHandler<RegisterToGuildComm
                 0),
             cancellationToken);
 
-        return guild.MapTo<GuildResponse>();
+        return guild
+            .MapTo<GuildResponse>(_mapperProvider);
     }
 }

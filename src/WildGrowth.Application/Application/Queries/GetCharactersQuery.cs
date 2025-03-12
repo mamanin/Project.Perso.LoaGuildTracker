@@ -47,7 +47,7 @@ public class GetCharactersQueryHandler : IQueryHandler<GetCharactersQuery, IEnum
 
         return relations.Length is not 0
             ? await _characterRepository.GetManyAsync<CharacterResponse>(
-                relations.Select(x => $"{DocumentType.CharacterDocument}|{x.CharacterId}"),
+                relations.Select(x => x.CharacterId),
                 cancellationToken)
             : [];
     }

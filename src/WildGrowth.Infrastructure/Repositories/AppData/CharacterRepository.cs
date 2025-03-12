@@ -14,22 +14,33 @@ namespace WildGrowth.Repositories.AppData;
 public class CharacterRepository : ICharacterRepository
 {
     private readonly DbSet<Character> _characters;
+    private readonly IMapperProvider _mapperProvider;
 
-    public CharacterRepository(IApplicationContext context)
+    public CharacterRepository(IApplicationContext context, IMapperProvider mapperProvider)
     {
-        _characters = context.Characters ?? throw new ArgumentNullException(nameof(context.Characters));
+        _characters = context.Characters ?? throw new ArgumentNullException(nameof(context));
+        _mapperProvider = mapperProvider ?? throw new ArgumentNullException(nameof(mapperProvider));
     }
 
     /// <inheritdoc />
     public async Task<Character?> GetEntityAsync(Guid id, CancellationToken cancellationToken = default)
-        => await _characters.FindAsync([$"{DocumentType.CharacterDocument}|{id}"], cancellationToken);
+        => await _characters
+            .FindAsync([$"{DocumentType.CharacterDocument}|{id}"], cancellationToken);
 
     /// <inheritdoc />
-    public async Task<T[]> GetManyAsync<T>(IEnumerable<string> ids, CancellationToken cancellationToken = default)
+    public async Task<T?> GetAsync<T>(Guid id, CancellationToken cancellationToken = default)
         => await _characters
             .AsNoTracking()
-            .Where(x => ids.Contains(x.Id))
-            .ProjectTo<T>()
+            .Where(x => x.Id == $"{DocumentType.CharacterDocument}|{id}")
+            .ProjectTo<T>(_mapperProvider)
+            .SingleOrDefaultAsync(cancellationToken);
+
+    /// <inheritdoc />
+    public async Task<T[]> GetManyAsync<T>(IEnumerable<Guid> ids, CancellationToken cancellationToken = default)
+        => await _characters
+            .AsNoTracking()
+            .Where(x => ids.Select(id => $"{DocumentType.CharacterDocument}|{id}").Contains(x.Id))
+            .ProjectTo<T>(_mapperProvider)
             .ToArrayAsync(cancellationToken);
 
     /// <inheritdoc />
@@ -39,6 +50,6 @@ public class CharacterRepository : ICharacterRepository
             .AddAsync(character, cancellationToken);
 
         return result.Entity
-            .MapTo<CharacterResponse>();
+            .MapTo<CharacterResponse>(_mapperProvider);
     }
 }

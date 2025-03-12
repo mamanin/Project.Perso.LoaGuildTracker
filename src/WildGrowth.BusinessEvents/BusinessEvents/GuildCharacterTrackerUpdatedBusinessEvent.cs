@@ -8,7 +8,7 @@ namespace WildGrowth.BusinessEvents;
 /// <summary>
 ///     Event that is published when a <see cref="Character.Tracker"/> is updated.
 /// </summary>
-public class GuildCharacterTrackerUpdatedEvent : BusinessEvent
+public class GuildCharacterTrackerUpdatedBusinessEvent : BusinessEvent
 {
     /// <inheritdoc />
     public override string EventName { get; protected set; } = EventNames.CharacterTrackerUpdated;

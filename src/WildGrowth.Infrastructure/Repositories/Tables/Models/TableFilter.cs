@@ -1,4 +1,4 @@
-﻿using WildGrowth.Repositories.Tables.Types;
+﻿using WildGrowth.Repositories.Tables.Models.Types;
 
 namespace WildGrowth.Repositories.Tables.Models;
 

@@ -1,4 +1,4 @@
-﻿namespace WildGrowth.Repositories.Tables.Types;
+﻿namespace WildGrowth.Repositories.Tables.Models.Types;
 
 /// <summary>
 ///     Represents the type of comparison to be used in a query filter.

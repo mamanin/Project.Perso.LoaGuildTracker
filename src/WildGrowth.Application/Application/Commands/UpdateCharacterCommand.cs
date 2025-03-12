@@ -44,10 +44,14 @@ public class UpdateCharacterCommandValidator : AbstractValidator<UpdateCharacter
 public class UpdateCharacterCommandHandler : IRequestHandler<UpdateCharacterCommand, CharacterResponse>
 {
     private readonly ICharacterRepository _characterRepository;
+    private readonly IMapperProvider _mapperProvider;
 
-    public UpdateCharacterCommandHandler(ICharacterRepository characterRepository)
+    public UpdateCharacterCommandHandler(
+        ICharacterRepository characterRepository, 
+        IMapperProvider mapperProvider)
     {
         _characterRepository = characterRepository ?? throw new ArgumentNullException(nameof(characterRepository));
+        _mapperProvider = mapperProvider ?? throw new ArgumentNullException(nameof(mapperProvider));
     }
 
     /// <inheritdoc />
@@ -61,6 +65,6 @@ public class UpdateCharacterCommandHandler : IRequestHandler<UpdateCharacterComm
         character.Update(request.Body.ILvl);
 
         return character
-            .MapTo<CharacterResponse>();
+            .MapTo<CharacterResponse>(_mapperProvider);
     }
 }
