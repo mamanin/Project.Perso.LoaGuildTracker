@@ -25,7 +25,7 @@ public abstract class TableStorageRepository<T> where T : NotifyingTableEntity
         _client = serviceClient.GetTableClient(
             context ?? throw new ArgumentNullException(nameof(context)),
             tableName ?? throw new ArgumentNullException(nameof(tableName))
-        );
+        ) ?? throw new ArgumentNullException(nameof(serviceClient));
     }
 
     /// <summary>
@@ -120,11 +120,7 @@ public abstract class TableStorageRepository<T> where T : NotifyingTableEntity
                 .GroupBy(x => x.Entity.PartitionKey)
                 .SelectMany(transactionActionsGroup =>
                     transactionActionsGroup
-                        .Select((action, index) => new
-                        {
-                            action,
-                            index
-                        })
+                        .Select((action, index) => (action, index))
                         .GroupBy(x => x.index / _operationsBatchSize)
                         .Select(group =>
                             _client.SubmitTransactionAsync(
