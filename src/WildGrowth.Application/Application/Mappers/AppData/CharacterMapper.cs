@@ -34,6 +34,7 @@ public partial class CharacterMapper
     /// </summary>
     /// <param name="request"></param>
     /// <returns></returns>
+    [MapProperty(nameof(Character.CharacterId), nameof(CharacterResponse.Id))]
     public static partial CharacterDetailsPayload MapToCharacterDetailsPayload(Character request);
 
     /// <summary>

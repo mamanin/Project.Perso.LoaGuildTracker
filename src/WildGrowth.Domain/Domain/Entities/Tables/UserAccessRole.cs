@@ -33,7 +33,7 @@ public record UserAccessRole : NotifyingTableEntity
     public string[] Roles
     {
         get => RolesPersistence.Split(',');
-        set => RolesPersistence = string.Join(',', value);
+        init => RolesPersistence = string.Join(',', value);
     }
 
     /// <summary>

@@ -29,11 +29,10 @@ public class ConfigurationEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result =
-                        await bus.SendQueryAsync<GetRaidsConfigurationQuery, ConfigurationListResponse<RaidResponse>>(
-                            query,
-                            cancellationToken
-                        );
+                    var result = await bus.SendQueryAsync<GetRaidsConfigurationQuery, ConfigurationListResponse<RaidResponse>>(
+                        query,
+                        cancellationToken
+                    );
 
                     return Results.Ok(result);
                 })
@@ -55,11 +54,10 @@ public class ConfigurationEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result =
-                        await bus.SendQueryAsync<GetClassesConfigurationQuery, ConfigurationListResponse<ClassResponse>>(
-                            query,
-                            cancellationToken
-                        );
+                    var result = await bus.SendQueryAsync<GetClassesConfigurationQuery, ConfigurationListResponse<ClassResponse>>(
+                        query,
+                        cancellationToken
+                    );
 
                     return Results.Ok(result);
                 })

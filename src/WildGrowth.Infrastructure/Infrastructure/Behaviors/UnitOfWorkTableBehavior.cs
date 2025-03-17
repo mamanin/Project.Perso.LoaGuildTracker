@@ -3,7 +3,7 @@ using Microsoft.Extensions.Logging;
 using WildGrowth.Domain.Events.Abstractions;
 using WildGrowth.Extensions;
 
-namespace WildGrowth.Infrastructure;
+namespace WildGrowth.Infrastructure.Behaviors;
 
 /// <summary>
 ///     Unit of work interface for publishing all the <see cref="IDomainEvent" />.
@@ -15,7 +15,7 @@ public interface IUnitOfWorkTableBehavior
     /// </summary>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task PublishEventsAsync(CancellationToken cancellationToken = default);
+    Task SaveChangesAndPublishEventsAsync(CancellationToken cancellationToken = default);
 }
 
 /// <summary>
@@ -55,8 +55,9 @@ public class UnitOfWorkTableBehavior<TRequest, TResponse> : IPipelineBehavior<TR
     public async Task<TResponse> Handle(TRequest request, RequestHandlerDelegate<TResponse> next, CancellationToken cancellationToken = default)
     {
         var response = await next();
+        _logger.DebugSavingChanges();
         _logger.DebugPublishingDomainEvents();
-        await _unitOfWork.PublishEventsAsync(cancellationToken);
+        await _unitOfWork.SaveChangesAndPublishEventsAsync(cancellationToken);
         return response;
     }
 }

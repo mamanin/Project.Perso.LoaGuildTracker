@@ -28,7 +28,6 @@ public interface IUserGuildRelationRepository
     ///     Creates a new <see cref="UserGuildRelation"/>.
     /// </summary>
     /// <param name="userGuild"></param>
-    /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task CreateAsync(UserGuildRelation userGuild, CancellationToken cancellationToken = default);
+    void Create(UserGuildRelation userGuild);
 }

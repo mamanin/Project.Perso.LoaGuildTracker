@@ -23,11 +23,10 @@ public class UserEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result =
-                        await bus.SendCommandAsync(
-                            command,
-                            cancellationToken
-                        );
+                    var result = await bus.SendCommandAsync(
+                        command,
+                        cancellationToken
+                    );
 
                     return Results.Ok(result);
                 })

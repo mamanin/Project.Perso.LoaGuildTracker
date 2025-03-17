@@ -1,6 +1,4 @@
-﻿using Microsoft.Extensions.Options;
-using WildGrowth.Domain.Entities.Tables;
-using WildGrowth.Options;
+﻿using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Persistence;
 using WildGrowth.Repositories.Tables.Abstractions;
 using WildGrowth.Repositories.Tables.Clients;
@@ -10,21 +8,27 @@ namespace WildGrowth.Repositories.Tables;
 /// <summary>
 ///     Repository for the <see cref="UserGuildRelation"/> entity.
 /// </summary>
-public class UserGuildRelationRepository : TableStorageRepository<UserGuildRelation>, IUserGuildRelationRepository
+public class UserGuildRelationRepository : BaseTableRepository, IUserGuildRelationRepository
 {
-    public UserGuildRelationRepository(ITableContext context, NotifyingTableServiceClient serviceClient, IOptions<TableStorageOptions> options)
-        : base(context, serviceClient, options.Value.UserGuildTableName) { }
+    private readonly ITableSet<UserGuildRelation> _client;
+    
+    public UserGuildRelationRepository(ITableContext context)
+    {
+        _client = context.UserGuildRelations;
+    }
 
     /// <inheritdoc />
     public async Task<UserGuildRelation[]> GetByGuildAsync(Guid guildId, CancellationToken cancellationToken = default)
-        => await QueryAsync(
+        => await _client
+            .QueryAsync(
                 CreateQueryFilter(filter => filter.Where(nameof(UserGuildRelation.RowKey), guildId.ToString())),
                 cancellationToken)
             .ToArrayAsync(cancellationToken);
 
     /// <inheritdoc />
     public async Task<Dictionary<Guid, string>> GetDictionaryByUserIdAsync(Guid userId, CancellationToken cancellationToken = default)
-        => await QueryAsync(
+        => await _client
+            .QueryAsync(
                 CreateQueryFilter(filter => filter.Where(nameof(UserGuildRelation.PartitionKey), userId.ToString())),
                 cancellationToken)
             .ToDictionaryAsync(
@@ -34,6 +38,6 @@ public class UserGuildRelationRepository : TableStorageRepository<UserGuildRelat
             );
 
     /// <inheritdoc />
-    public new Task CreateAsync(UserGuildRelation userGuild, CancellationToken cancellationToken = default)
-        => base.CreateAsync(userGuild, cancellationToken);
+    public void Create(UserGuildRelation userGuild)
+        => _client.Create(userGuild);
 }

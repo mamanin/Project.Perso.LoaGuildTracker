@@ -57,7 +57,8 @@ public class UpdateCharacterCommandHandler : IRequestHandler<UpdateCharacterComm
     /// <inheritdoc />
     public async Task<CharacterResponse> Handle(UpdateCharacterCommand request, CancellationToken cancellationToken = default)
     {
-        var character = await _characterRepository.GetEntityAsync(request.CharacterId, cancellationToken);
+        var character = await _characterRepository
+            .GetEntityAsync(request.CharacterId, cancellationToken);
 
         if (character is null)
             throw new NotFoundException(nameof(Character), request.CharacterId);

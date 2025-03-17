@@ -23,8 +23,11 @@ public class CharacterCreatedEventHandler : INotificationHandler<CharacterCreate
 
     /// <inheritdoc />
     public Task Handle(CharacterCreatedEvent notification, CancellationToken cancellationToken = default)
-        => _userAccessRoleRepository.CreateManyAsync(
-            _userAccessRoleFactory.Create(notification),
-            cancellationToken
+    {
+        _userAccessRoleRepository.CreateMany(
+            _userAccessRoleFactory.Create(notification)
         );
+        
+        return Task.CompletedTask;
+    }
 }

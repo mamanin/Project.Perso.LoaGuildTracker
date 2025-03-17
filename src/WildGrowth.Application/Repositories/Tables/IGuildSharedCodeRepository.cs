@@ -28,7 +28,6 @@ public interface IGuildSharedCodeRepository
     ///     Creates a new <see cref="GuildSharedCode"/>.
     /// </summary>
     /// <param name="guildSharedCode"></param>
-    /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task CreateAsync(GuildSharedCode guildSharedCode, CancellationToken cancellationToken = default);
+    void Create(GuildSharedCode guildSharedCode);
 }

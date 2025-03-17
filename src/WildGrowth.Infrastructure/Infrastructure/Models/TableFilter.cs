@@ -1,16 +1,14 @@
-﻿using WildGrowth.Repositories.Tables.Models.Types;
+﻿using WildGrowth.Infrastructure.Models.Types;
 
-namespace WildGrowth.Repositories.Tables.Models;
+namespace WildGrowth.Infrastructure.Models;
 
+// TODO: Doc
 public class TableFilter
 {
-    public string Filter
-        => FilterBuilder.Count != 0
-            ? string.Join(" ", FilterBuilder)
-            : string.Empty;
-
     private List<string> FilterBuilder { get; } = [];
 
+    public string Filter => string.Join(" ", FilterBuilder);
+    
     #region Core
 
     public static TableFilter CreateFilter()

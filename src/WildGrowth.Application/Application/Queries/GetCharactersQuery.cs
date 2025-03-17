@@ -1,7 +1,6 @@
 ﻿using FluentValidation;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
-using WildGrowth.Domain.Entities.Abstractions.Types;
 using WildGrowth.Repositories.AppData;
 using WildGrowth.Repositories.Tables;
 

@@ -3,7 +3,7 @@ using Microsoft.Extensions.Logging;
 using WildGrowth.Domain.Events.Abstractions;
 using WildGrowth.Extensions;
 
-namespace WildGrowth.Infrastructure;
+namespace WildGrowth.Infrastructure.Behaviors;
 
 /// <summary>
 ///     Unit of work interface for flushing to the database all pending changes and publishing all the <see cref="IDomainEvent" />.

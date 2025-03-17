@@ -42,6 +42,7 @@ public class WebPubSubService : IBusinessEventService
         return _webPubSubServiceClient.SendToGroupAsync(
             channel,
             JsonSerializer.Serialize(businessEvent, _jsonOptions),
-            ContentType.ApplicationJson);
+            ContentType.ApplicationJson
+        );
     }
 }

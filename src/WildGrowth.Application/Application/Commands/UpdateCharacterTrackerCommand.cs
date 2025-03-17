@@ -57,13 +57,15 @@ public class UpdateCharacterTrackerCommandHandler : IRequestHandler<UpdateCharac
     /// <inheritdoc />
     public async Task<Unit> Handle(UpdateCharacterTrackerCommand request, CancellationToken cancellationToken = default)
     {
-        var character = await _characterRepository.GetEntityAsync(request.CharacterId, cancellationToken);
+        var character = await _characterRepository
+            .GetEntityAsync(request.CharacterId, cancellationToken);
 
         if (character is null)
             throw new NotFoundException(nameof(Character), request.CharacterId);
 
-        character
-            .UpdateTracker(request.Body.MapTo<TrackerItem>(_mapperProvider));
+        character.UpdateTracker(
+            request.Body.MapTo<TrackerItem>(_mapperProvider)
+        );
 
         return Unit.Value;
     }

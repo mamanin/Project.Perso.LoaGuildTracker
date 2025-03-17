@@ -39,7 +39,8 @@ public class CharacterTrackerUpdatedEventHandler : INotificationHandler<Characte
                     CharacterId = notification.CharacterId,
                     TrackerItem = notification.TrackerItem
                 },
-                cancellationToken));
+                cancellationToken)
+        );
 
         await Task.WhenAll(tasks);
     }

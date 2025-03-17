@@ -1,6 +1,4 @@
-﻿using Microsoft.Extensions.Options;
-using WildGrowth.Domain.Entities.Tables;
-using WildGrowth.Options;
+﻿using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Persistence;
 using WildGrowth.Repositories.Tables.Abstractions;
 using WildGrowth.Repositories.Tables.Clients;
@@ -10,26 +8,32 @@ namespace WildGrowth.Repositories.Tables;
 /// <summary>
 ///     Repository for the <see cref="GuildSharedCode"/> entity.
 /// </summary>
-public class GuildSharedCodeRepository : TableStorageRepository<GuildSharedCode>, IGuildSharedCodeRepository
+public class GuildSharedCodeRepository : BaseTableRepository, IGuildSharedCodeRepository
 {
-    public GuildSharedCodeRepository(ITableContext context, NotifyingTableServiceClient serviceClient, IOptions<TableStorageOptions> options)
-        : base(context, serviceClient, options.Value.GuildSharedCodeTableName) { }
+    private readonly ITableSet<GuildSharedCode> _client;
+    
+    public GuildSharedCodeRepository(ITableContext context)
+    {
+        _client = context.GuildSharedCodes;
+    }
 
     /// <inheritdoc />
     public async Task<GuildSharedCode?> GetByCodeAsync(Guid sharedCode, CancellationToken cancellationToken = default)
-        => await QueryAsync(
+        => await _client
+            .QueryAsync(
                 CreateQueryFilter(filter => filter.Where(nameof(GuildSharedCode.SharedCode), sharedCode.ToString(), typeof(Guid))),
                 cancellationToken)
             .SingleOrDefaultAsync(cancellationToken);
 
     /// <inheritdoc />
     public async Task<GuildSharedCode?> GetCodeAsync(Guid guildId, CancellationToken cancellationToken = default)
-        => await QueryAsync(
+        => await _client
+            .QueryAsync(
                 CreateQueryFilter(filter => filter.Where(nameof(GuildSharedCode.PartitionKey), guildId.ToString())),
                 cancellationToken)
             .SingleOrDefaultAsync(cancellationToken);
 
     /// <inheritdoc />
-    public new Task CreateAsync(GuildSharedCode guildSharedCode, CancellationToken cancellationToken = default)
-        => base.CreateAsync(guildSharedCode, cancellationToken);
+    public void Create(GuildSharedCode guildSharedCode)
+        => _client.Create(guildSharedCode);
 }

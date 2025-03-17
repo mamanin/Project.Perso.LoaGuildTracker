@@ -1,6 +1,4 @@
 ﻿using MediatR;
-using WildGrowth.Application.Mappers;
-using WildGrowth.Application.Models.Responses;
 using WildGrowth.BusinessEvents;
 using WildGrowth.BusinessEvents.Objects;
 using WildGrowth.Domain.Events;
@@ -41,6 +39,7 @@ public class GuildCharacterRegistrationCreatedEventHandler : INotificationHandle
                 UserId = notification.UserId,
                 Character = character
             },
-            cancellationToken);
+            cancellationToken
+        );
     }
 }

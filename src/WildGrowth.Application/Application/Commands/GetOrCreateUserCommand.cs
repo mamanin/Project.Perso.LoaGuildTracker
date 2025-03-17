@@ -40,13 +40,15 @@ public class GetOrCreateUserCommandHandler : IRequestHandler<GetOrCreateUserComm
     /// <inheritdoc />
     public async Task<UserResponse> Handle(GetOrCreateUserCommand request, CancellationToken cancellationToken = default)
     {
-        var user = await _userRepository.GetAsync(request.ObjectId!.Value, cancellationToken);
+        var user = await _userRepository
+            .GetAsync(request.ObjectId!.Value, cancellationToken);
 
         if (user is not null)
             return user;
 
         return await _userRepository.CreateAsync(
             User.Create(request.ObjectId!.Value),
-            cancellationToken);
+            cancellationToken
+        );
     }
 }

@@ -64,24 +64,26 @@ public class RegisterToGuildCommandHandler : IRequestHandler<RegisterToGuildComm
     /// <inheritdoc />
     public async Task<GuildResponse> Handle(RegisterToGuildCommand request, CancellationToken cancellationToken = default)
     {
-        var guild = await _guildSharedCodeRepository.GetByCodeAsync(request.Body.SharedCode, cancellationToken);
+        var guild = await _guildSharedCodeRepository
+            .GetByCodeAsync(request.Body.SharedCode, cancellationToken);
 
         if (guild is null)
             throw new NotFoundException($"Unable to find a {nameof(Guild)} with the code {request.Body.SharedCode}");
 
-        var user = await _userRepository.GetAsync(request.ObjectId!.Value, cancellationToken);
+        var user = await _userRepository
+            .GetAsync(request.ObjectId!.Value, cancellationToken);
 
         if (user is null)
             throw new NotFoundException(nameof(User), request.ObjectId.Value);
 
-        await _userGuildRelationRepository.CreateAsync(
+        _userGuildRelationRepository.Create(
             UserGuildRelation.Create(
                 user.Id,
                 guild.GuildId,
                 user.Pseudo,
                 guild.GuildName,
-                0),
-            cancellationToken);
+                0)
+        );
 
         return guild
             .MapTo<GuildResponse>(_mapperProvider);

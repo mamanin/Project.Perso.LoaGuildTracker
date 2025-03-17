@@ -31,11 +31,10 @@ public class CharacterEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result =
-                        await bus.SendQueryAsync<GetCharactersQuery, IEnumerable<CharacterResponse>>(
-                            query,
-                            cancellationToken
-                        );
+                    var result = await bus.SendQueryAsync<GetCharactersQuery, IEnumerable<CharacterResponse>>(
+                        query,
+                        cancellationToken
+                    );
 
                     return Results.Ok(result);
                 })

@@ -55,5 +55,6 @@ public class CreateCharacterCommandHandler : IRequestHandler<CreateCharacterComm
                 request.Body.Name,
                 request.Body.ClassType,
                 request.Body.ILvl),
-            cancellationToken);
+            cancellationToken
+        );
 }

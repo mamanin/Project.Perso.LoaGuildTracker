@@ -2,7 +2,6 @@
 using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Mappers;
 using WildGrowth.Application.Models.Responses;
-using WildGrowth.Domain.Entities.Abstractions.Types;
 using WildGrowth.Repositories.AppData;
 using WildGrowth.Repositories.Tables;
 

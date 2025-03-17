@@ -2,7 +2,7 @@
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 using WildGrowth.Application;
-using WildGrowth.Infrastructure;
+using WildGrowth.Infrastructure.Behaviors;
 
 namespace WildGrowth.Configuration;
 
@@ -24,8 +24,9 @@ public static class ServiceCollectionExtensions
             c => c.RegisterServicesFromAssembly(targetAssembly)
         );
 
-        services.AddTransient(typeof(IPipelineBehavior<,>), typeof(UnitOfWorkApplicationBehavior<,>));
-        services.AddTransient(typeof(IPipelineBehavior<,>), typeof(UnitOfWorkTableBehavior<,>));
+        // Add unit of work behaviors
+        services.TryAddTransientExact(typeof(IPipelineBehavior<,>), typeof(UnitOfWorkApplicationBehavior<,>));
+        services.TryAddTransientExact(typeof(IPipelineBehavior<,>), typeof(UnitOfWorkTableBehavior<,>));
 
         // Add command and query buses
         services.AddScoped<ICommandBus, CommandBus>();
@@ -36,6 +37,21 @@ public static class ServiceCollectionExtensions
             targetAssembly,
             typeof(IQueryHandler<,>)
         );
+    }
+
+    /// <summary>
+    ///     Adds a new transient registration to the service collection only when no existing registration of the same service type and implementation type exists.
+    ///     In contrast to TryAddTransient, which only checks the service type.
+    /// </summary>
+    /// <param name="services">The service collection</param>
+    /// <param name="serviceType">Service type</param>
+    /// <param name="implementationType">Implementation type</param>
+    private static void TryAddTransientExact(this IServiceCollection services, Type serviceType, Type implementationType)
+    {
+        if (services.Any(reg => reg.ServiceType == serviceType && reg.ImplementationType == implementationType))
+            return;
+
+        services.AddTransient(serviceType, implementationType);
     }
 
     /// <summary>

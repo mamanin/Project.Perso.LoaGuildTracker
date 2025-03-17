@@ -10,7 +10,7 @@ using WildGrowth.AccessManagement.Services;
 using WildGrowth.Application;
 using WildGrowth.Application.Mappers;
 using WildGrowth.Extensions;
-using WildGrowth.Infrastructure;
+using WildGrowth.Infrastructure.Behaviors;
 using WildGrowth.Options;
 using WildGrowth.Persistence;
 using WildGrowth.Repositories.AppData;
