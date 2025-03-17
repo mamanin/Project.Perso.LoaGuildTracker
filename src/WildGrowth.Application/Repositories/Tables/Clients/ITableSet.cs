@@ -1,6 +1,4 @@
 ﻿using Azure.Data.Tables;
-using WildGrowth.Domain.Entities.Tables.Abstractions;
-using WildGrowth.Domain.Events.Abstractions;
 
 namespace WildGrowth.Repositories.Tables.Clients;
 

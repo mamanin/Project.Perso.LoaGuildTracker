@@ -1,8 +1,6 @@
 ﻿using Azure;
 using Azure.Data.Tables;
-using WildGrowth.Domain.Entities.Abstractions;
-using WildGrowth.Domain.Entities.Tables.Abstractions;
-using WildGrowth.Domain.Events.Abstractions;
+using WildGrowth.Extensions;
 using WildGrowth.Repositories.Tables.Clients;
 
 namespace WildGrowth.Infrastructure.Clients;
@@ -123,12 +121,7 @@ public class TableSet<T> : TableClient, ITableSet<T> where T : class, ITableEnti
     public Task SaveChangesAsync(CancellationToken cancellationToken = default)
         => Task.WhenAll(
             _transactionActions
-                .DistinctBy(e => new // TODO: add a custom comparer 
-                {
-                    e.Entity.PartitionKey,
-                    e.Entity.RowKey
-                })
-                .GroupBy(x => x.Entity.PartitionKey)
+                .DistinctTransactionActionByPrimaryKey()
                 .SelectMany(transactionActionsGroup =>
                     transactionActionsGroup
                         .Select((action, index) => (action, index))
