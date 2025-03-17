@@ -34,6 +34,6 @@ public class TableSetService
     /// </summary>
     /// <param name="tableName"></param>
     /// <returns></returns>
-    public TableSet<T> GetTableClient<T>(string tableName) where T : NotifyingTableEntity
+    public TableSet<T> GetTableClient<T>(string tableName) where T : class, ITableEntity
         => TableSet<T>.Create<T>(_connectionString, tableName, _options);
 }

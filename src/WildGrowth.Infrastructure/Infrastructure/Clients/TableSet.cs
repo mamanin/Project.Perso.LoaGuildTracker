@@ -11,7 +11,7 @@ namespace WildGrowth.Infrastructure.Clients;
 ///     Client for interacting with a <see cref="TableClient"/> using <see cref="TableTransactionAction"/>s.
 /// </summary>
 /// <typeparam name="T"></typeparam>
-public class TableSet<T> : TableClient, ITableSet<T> where T : NotifyingTableEntity
+public class TableSet<T> : TableClient, ITableSet<T> where T : class, ITableEntity
 { 
     /// <summary>
     ///     The operations batch size.
@@ -23,9 +23,8 @@ public class TableSet<T> : TableClient, ITableSet<T> where T : NotifyingTableEnt
     /// </summary>
     private List<TableTransactionAction> _transactionActions { get; } = [];
     
-    public IEnumerable<IDomainEvent> DomainEvents => _transactionActions
-        .Select(action => ((NotifyingTableEntity)action.Entity).DomainEvents)
-        .SelectMany(x => x);
+    /// <inheritdoc />
+    public IEnumerable<ITableEntity> Entities => _transactionActions.Select(x => x.Entity);
     
     /// <summary>
     ///     Initializes a new instance of the <see cref="TableSet{T}"/> class.
@@ -46,7 +45,7 @@ public class TableSet<T> : TableClient, ITableSet<T> where T : NotifyingTableEnt
     /// <param name="options"></param>
     /// <typeparam name="TEntity"></typeparam>
     /// <returns></returns>
-    public static TableSet<TEntity> Create<TEntity>(string connectionString, string tableName, TableClientOptions? options = null) where TEntity : NotifyingTableEntity
+    public static TableSet<TEntity> Create<TEntity>(string connectionString, string tableName, TableClientOptions? options = null) where TEntity : class, ITableEntity
         => new(connectionString, tableName, options);
 
     #region Get Methods
@@ -119,10 +118,6 @@ public class TableSet<T> : TableClient, ITableSet<T> where T : NotifyingTableEnt
     /// <inheritdoc />
     public bool HasTransaction()
         => _transactionActions.Count != 0; 
-    
-    /// <inheritdoc />
-    public void ClearDomainEvents()
-        => _transactionActions.ForEach(action => (action.Entity as DomainEntity)!.DomainEvents.Clear());
 
     /// <inheritdoc />
     public Task SaveChangesAsync(CancellationToken cancellationToken = default)

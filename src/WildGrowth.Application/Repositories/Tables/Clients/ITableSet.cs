@@ -10,19 +10,14 @@ namespace WildGrowth.Repositories.Tables.Clients;
 public interface ITableSet
 {
     /// <summary>
-    ///     Collection of <see cref="DomainEvent"/> in the transaction.
+    ///     The entities to be submitted in a transaction.
     /// </summary>
-    IEnumerable<IDomainEvent> DomainEvents { get; }
+    IEnumerable<ITableEntity> Entities { get; }
     
     /// <summary>
     ///     Checks if the client has a transaction.
     /// </summary>
     bool HasTransaction();
-    
-    /// <summary>
-    ///     Clears the <see cref="DomainEvent"/>.
-    /// </summary>
-    void ClearDomainEvents();
 
     /// <summary>
     ///     Submits the registered transaction actions.
@@ -36,7 +31,7 @@ public interface ITableSet
 ///     Interface for interacting with a <see cref="TableClient"/> using <see cref="TableTransactionAction"/>s.
 /// </summary>
 /// <typeparam name="T"></typeparam>
-public interface ITableSet<T> : ITableSet where T : NotifyingTableEntity
+public interface ITableSet<T> : ITableSet where T : class, ITableEntity
 {
     /// <summary>
     ///     Gets an entity.

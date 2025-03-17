@@ -2,6 +2,7 @@
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using WildGrowth.Domain.Entities.Tables;
+using WildGrowth.Domain.Entities.Tables.Abstractions;
 using WildGrowth.Domain.Events.Abstractions;
 using WildGrowth.Extensions;
 using WildGrowth.Infrastructure.Behaviors;
@@ -86,15 +87,20 @@ public class TableContext : StorageAccountContext, ITableContext, IUnitOfWorkTab
     /// <param name="cancellationToken"></param>
     private async Task PublishEventsAsync(ITableSet tableSet, CancellationToken cancellationToken = default) 
     {
-        if (!tableSet.HasTransaction())
-            return;
+        var notifyingTableEntities = tableSet
+            .Entities
+            .OfType<NotifyingTableEntity>()
+            .ToList();
         
-        foreach (var domainEvent in tableSet.DomainEvents)
+        foreach (var domainEvent in notifyingTableEntities.SelectMany(e => e.DomainEvents))
         {
             _logger.InfoPublishingDomainEvent(domainEvent.GetType().Name);
             await _publisher.Publish(domainEvent, cancellationToken);
         }
-        
-        tableSet.ClearDomainEvents();
+
+        foreach (var notifyingTableEntity in notifyingTableEntities)
+        {
+            notifyingTableEntity.DomainEvents.Clear();
+        }
     }
 }

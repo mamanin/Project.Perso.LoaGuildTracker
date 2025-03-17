@@ -1,4 +1,5 @@
-﻿using WildGrowth.Domain.Entities.Tables.Abstractions;
+﻿using Azure.Data.Tables;
+using WildGrowth.Domain.Entities.Tables.Abstractions;
 using WildGrowth.Infrastructure.Clients;
 using WildGrowth.Repositories.Tables.Clients;
 
@@ -39,7 +40,7 @@ public class StorageAccountContext
     /// <param name="tableName"></param>
     /// <typeparam name="TEntity"></typeparam>
     /// <returns></returns>
-    protected ITableSet<TEntity> Set<TEntity>(string tableName) where TEntity : NotifyingTableEntity
+    protected ITableSet<TEntity> Set<TEntity>(string tableName) where TEntity : class, ITableEntity
         => GetOrAddSet<TEntity>(tableName);
 
     /// <summary>
@@ -48,7 +49,7 @@ public class StorageAccountContext
     /// <param name="tableName"></param>
     /// <typeparam name="TEntity"></typeparam>
     /// <returns></returns>
-    private ITableSet<TEntity> GetOrAddSet<TEntity>(string tableName) where TEntity : NotifyingTableEntity
+    private ITableSet<TEntity> GetOrAddSet<TEntity>(string tableName) where TEntity : class, ITableEntity
     {
         _tables ??= [];
 
