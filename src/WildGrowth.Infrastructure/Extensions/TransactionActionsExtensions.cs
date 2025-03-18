@@ -59,24 +59,31 @@ public static class TransactionActionsExtensions
     {
         if (previous.ActionType.Equals(current.ActionType))
             return current;
-        
+
         return (previous.ActionType, current.ActionType) switch
         {
             // Add action && Delete action merge
             (TableTransactionActionType.Add or TableTransactionActionType.Delete, TableTransactionActionType.Add or TableTransactionActionType.Delete)
                 => null,
             // Add action merge
-            (TableTransactionActionType.Add, TableTransactionActionType.UpdateMerge or TableTransactionActionType.UpdateReplace)
+            (TableTransactionActionType.Add, _)
+                or (_, TableTransactionActionType.Add)
                 => new TableTransactionAction(TableTransactionActionType.Add, current.Entity),
-            (TableTransactionActionType.UpdateMerge or TableTransactionActionType.UpdateReplace, TableTransactionActionType.Add)
-                => new TableTransactionAction(TableTransactionActionType.Add, previous.Entity),
             // Delete action merge
-            (TableTransactionActionType.Delete, TableTransactionActionType.UpdateMerge or TableTransactionActionType.UpdateReplace)
+            (TableTransactionActionType.Delete, _)
                 => new TableTransactionAction(TableTransactionActionType.Delete, previous.Entity),
-            (TableTransactionActionType.UpdateMerge or TableTransactionActionType.UpdateReplace, TableTransactionActionType.Delete)
+            (_, TableTransactionActionType.Delete)
                 => new TableTransactionAction(TableTransactionActionType.Delete, current.Entity),
-            // Other actions are not supported on merge
-            _ => new TableTransactionAction(TableTransactionActionType.UpsertReplace, current.Entity)
+            // Update action merge
+            (_, TableTransactionActionType.UpdateReplace)
+                or (_, TableTransactionActionType.UpsertReplace)
+                => current,
+            (TableTransactionActionType.UpdateReplace, _)
+                or (TableTransactionActionType.UpsertReplace, _)
+                => previous,
+            // Unsupported actions
+            _ => throw new NotSupportedException(
+                $"{TableTransactionActionType.UpdateMerge} and {TableTransactionActionType.UpsertMerge} are unsupported on transaction merge.")
         };
     }
 }
