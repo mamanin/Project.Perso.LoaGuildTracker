@@ -43,14 +43,11 @@ public static class TransactionActionsExtensions
     /// <param name="group"></param>
     /// <returns></returns>
     private static TableTransactionAction? MergeTransactionActionsByRowKey(this IGrouping<string, TableTransactionAction> group)
-    {
-        TableTransactionAction? mergedAction = null;
-        
-        foreach (var action in group)
-            mergedAction = mergedAction?.MergeTransactionAction(action) ?? action;
-        
-        return mergedAction;
-    }
+        => group
+            .Aggregate<TableTransactionAction, TableTransactionAction?>(
+                null,
+                (current, action) => current?.MergeTransactionAction(action) ?? action
+            );
 
     /// <summary>
     ///     Merges the <see cref="TableTransactionAction"/>s.
@@ -61,12 +58,12 @@ public static class TransactionActionsExtensions
     private static TableTransactionAction? MergeTransactionAction(this TableTransactionAction previous, TableTransactionAction current)
     {
         if (previous.ActionType.Equals(current.ActionType))
-            return new TableTransactionAction(current.ActionType, current.Entity);
+            return current;
         
         return (previous.ActionType, current.ActionType) switch
         {
             // Add action && Delete action merge
-            (TableTransactionActionType.Add or TableTransactionActionType.Delete, TableTransactionActionType.Delete or TableTransactionActionType.Add)
+            (TableTransactionActionType.Add or TableTransactionActionType.Delete, TableTransactionActionType.Add or TableTransactionActionType.Delete)
                 => null,
             // Add action merge
             (TableTransactionActionType.Add, TableTransactionActionType.UpdateMerge or TableTransactionActionType.UpdateReplace)
@@ -78,13 +75,6 @@ public static class TransactionActionsExtensions
                 => new TableTransactionAction(TableTransactionActionType.Delete, previous.Entity),
             (TableTransactionActionType.UpdateMerge or TableTransactionActionType.UpdateReplace, TableTransactionActionType.Delete)
                 => new TableTransactionAction(TableTransactionActionType.Delete, current.Entity),
-            // Update action merge
-            (TableTransactionActionType.UpdateMerge or TableTransactionActionType.UpdateReplace, TableTransactionActionType.UpdateReplace or TableTransactionActionType.UpdateMerge)
-                => new TableTransactionAction(TableTransactionActionType.UpdateReplace, current.Entity),
-            (TableTransactionActionType.UpdateMerge, TableTransactionActionType.UpsertMerge or TableTransactionActionType.UpsertReplace)
-                => new TableTransactionAction(TableTransactionActionType.UpsertReplace, current.Entity),
-            (TableTransactionActionType.UpdateReplace, TableTransactionActionType.UpsertMerge or TableTransactionActionType.UpsertReplace)
-                => new TableTransactionAction(TableTransactionActionType.UpsertReplace, current.Entity),
             // Other actions are not supported on merge
             _ => new TableTransactionAction(TableTransactionActionType.UpsertReplace, current.Entity)
         };
