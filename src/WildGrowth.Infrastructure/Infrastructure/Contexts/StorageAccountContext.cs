@@ -71,7 +71,7 @@ public class StorageAccountContext
 
         foreach (var (_, set) in _tables)
         {
-            if (!set.HasTransaction())
+            if (!set.HasTransactionActions)
                 continue;
                 
             await set.SaveChangesAsync(cancellationToken);

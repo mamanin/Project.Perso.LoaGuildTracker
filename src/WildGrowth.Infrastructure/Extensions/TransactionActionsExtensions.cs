@@ -27,13 +27,11 @@ public static class TransactionActionsExtensions
             if (actionsByRowKeyGroups.All(x => x.Count() is 1))
                 yield return actionsByPartitionKeyGroup;
 
-            var mergedActions = actionsByRowKeyGroups
+            yield return actionsByRowKeyGroups
                 .Select(x => x.MergeTransactionActionsByRowKey())
                 .OfType<TableTransactionAction>()
-                .GroupBy(x => x.Entity.PartitionKey);
-
-            foreach (var grouped in mergedActions)
-                yield return grouped;
+                .GroupBy(x => x.Entity.PartitionKey)
+                .First();
         }
     }
 

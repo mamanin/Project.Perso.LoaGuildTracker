@@ -8,14 +8,14 @@ namespace WildGrowth.Repositories.Tables.Clients;
 public interface ITableSet
 {
     /// <summary>
+    ///     Checks if the client has a transaction.
+    /// </summary>
+    bool HasTransactionActions { get; }
+    
+    /// <summary>
     ///     The entities to be submitted in a transaction.
     /// </summary>
     IEnumerable<ITableEntity> Entities { get; }
-    
-    /// <summary>
-    ///     Checks if the client has a transaction.
-    /// </summary>
-    bool HasTransaction();
 
     /// <summary>
     ///     Submits the registered transaction actions.
