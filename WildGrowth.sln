@@ -3,6 +3,12 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.10.35013.160
 MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{5BCB9464-0FBE-408E-9D49-A485FAAEC104}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{1C1DF1E3-B49C-4975-9451-FB349CCC9B38}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WildGrowth.AccessManagement", "src\WildGrowth.AccessManagement\WildGrowth.AccessManagement.csproj", "{AE9C1D33-2492-4A6F-8388-8A5925882843}"
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WildGrowth.Api", "src\WildGrowth.Api\WildGrowth.Api.csproj", "{D32B8D72-72B2-4132-96C7-3BA42FB770B4}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WildGrowth.Application", "src\WildGrowth.Application\WildGrowth.Application.csproj", "{EC79DA36-228B-4E06-9D7C-5827FAD545D5}"
@@ -10,15 +16,20 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WildGrowth.Application", "s
 		{39AD06F1-FEBB-4A87-BBB7-7BE74AF81DD0} = {39AD06F1-FEBB-4A87-BBB7-7BE74AF81DD0}
 	EndProjectSection
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WildGrowth.Infrastructure", "src\WildGrowth.Infrastructure\WildGrowth.Infrastructure.csproj", "{D59A8E9C-D61E-47FC-A316-76F5CADD1E73}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WildGrowth.BusinessEvents", "src\WildGrowth.BusinessEvents\WildGrowth.BusinessEvents.csproj", "{F3A23BCC-7406-43B7-A53D-DE69D9227A95}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WildGrowth.Configuration", "src\WildGrowth.Configuration\WildGrowth.Configuration.csproj", "{289DE8E7-1412-4C75-9FC3-DB70E04AC18B}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WildGrowth.Domain", "src\WildGrowth.Domain\WildGrowth.Domain.csproj", "{39AD06F1-FEBB-4A87-BBB7-7BE74AF81DD0}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WildGrowth.BusinessEvents", "src\WildGrowth.BusinessEvents\WildGrowth.BusinessEvents.csproj", "{F3A23BCC-7406-43B7-A53D-DE69D9227A95}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WildGrowth.Infrastructure", "src\WildGrowth.Infrastructure\WildGrowth.Infrastructure.csproj", "{D59A8E9C-D61E-47FC-A316-76F5CADD1E73}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WildGrowth.AccessManagement", "src\WildGrowth.AccessManagement\WildGrowth.AccessManagement.csproj", "{AE9C1D33-2492-4A6F-8388-8A5925882843}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WildGrowth.Infrastructure.Tests", "tests\WildGrowth.Infrastructure.Tests\WildGrowth.Infrastructure.Tests.csproj", "{A45AA782-9483-4CDE-890C-33DA11B28783}"
+	ProjectSection(ProjectDependencies) = postProject
+		{D59A8E9C-D61E-47FC-A316-76F5CADD1E73} = {D59A8E9C-D61E-47FC-A316-76F5CADD1E73}
+	EndProjectSection
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WildGrowth.Configuration", "src\WildGrowth.Configuration\WildGrowth.Configuration.csproj", "{289DE8E7-1412-4C75-9FC3-DB70E04AC18B}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WildGrowth.Tests.Tools", "tests\WildGrowth.Tests.Tools\WildGrowth.Tests.Tools.csproj", "{819E5203-72AE-463E-8236-DE9012FF60C1}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -54,9 +65,28 @@ Global
 		{289DE8E7-1412-4C75-9FC3-DB70E04AC18B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{289DE8E7-1412-4C75-9FC3-DB70E04AC18B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{289DE8E7-1412-4C75-9FC3-DB70E04AC18B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A45AA782-9483-4CDE-890C-33DA11B28783}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A45AA782-9483-4CDE-890C-33DA11B28783}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A45AA782-9483-4CDE-890C-33DA11B28783}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A45AA782-9483-4CDE-890C-33DA11B28783}.Release|Any CPU.Build.0 = Release|Any CPU
+		{819E5203-72AE-463E-8236-DE9012FF60C1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{819E5203-72AE-463E-8236-DE9012FF60C1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{819E5203-72AE-463E-8236-DE9012FF60C1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{819E5203-72AE-463E-8236-DE9012FF60C1}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+					{AE9C1D33-2492-4A6F-8388-8A5925882843} = {5BCB9464-0FBE-408E-9D49-A485FAAEC104}
+					{D32B8D72-72B2-4132-96C7-3BA42FB770B4} = {5BCB9464-0FBE-408E-9D49-A485FAAEC104}
+					{EC79DA36-228B-4E06-9D7C-5827FAD545D5} = {5BCB9464-0FBE-408E-9D49-A485FAAEC104}
+					{F3A23BCC-7406-43B7-A53D-DE69D9227A95} = {5BCB9464-0FBE-408E-9D49-A485FAAEC104}
+					{289DE8E7-1412-4C75-9FC3-DB70E04AC18B} = {5BCB9464-0FBE-408E-9D49-A485FAAEC104}
+					{39AD06F1-FEBB-4A87-BBB7-7BE74AF81DD0} = {5BCB9464-0FBE-408E-9D49-A485FAAEC104}
+					{D59A8E9C-D61E-47FC-A316-76F5CADD1E73} = {5BCB9464-0FBE-408E-9D49-A485FAAEC104}
+		{A45AA782-9483-4CDE-890C-33DA11B28783} = {1C1DF1E3-B49C-4975-9451-FB349CCC9B38}
+		{819E5203-72AE-463E-8236-DE9012FF60C1} = {1C1DF1E3-B49C-4975-9451-FB349CCC9B38}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {19B3A27A-052C-4346-9596-7DB0FAFD4EF8}

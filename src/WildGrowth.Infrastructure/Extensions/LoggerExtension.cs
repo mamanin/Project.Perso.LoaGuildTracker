@@ -6,28 +6,64 @@ namespace WildGrowth.Extensions;
 ///     Use of the logger message to create reusable log message templates.
 ///     https://docs.microsoft.com/en-us/aspnet/core/fundamentals/logging/loggermessage
 ///     Source generator for message: https://learn.microsoft.com/en-us/dotnet/core/extensions/logger-message-generator
-///     <remarks>In this layer logs should be formatted as follows {LogLevel}{Project}{XXX} with th two last digit representing the log id</remarks>
-///     <remarks>
-///     LogLevels:
-///         - Trace: 0
-///         - Debug: 1
-///         - Information: 2
-///         - Warning: 3
-///         - Error: 4
-///         - Critical: 5
-///         - None: 6
-///     </remarks>
-///     <remarks>
-///     Projects:
-///         - Domain: 01
-///         - Infrastructure: 02
-///         - Application: 03
-///         - BusinessEvents: 03
-///         - AccessManagement: 05
-///         - Configuration: 06
-///         - Api: 07
-///     </remarks>
 /// </summary>
+/// <remarks>
+///     <para>
+///         In this layer logs should be formatted as follows {LogLevel}{Project}{XXX} with th two last digit representing the log id
+///     </para>
+///     <para>
+///         LogLevels:
+///         <list type="bullet">
+///             <item>
+///                 <description>Trace: 0</description>
+///             </item>
+///             <item>
+///                 <description>Debug: 1</description>
+///             </item>
+///             <item>
+///                 <description>Information: 2</description>
+///             </item>
+///             <item>
+///                 <description>Warning: 3</description>
+///             </item>
+///             <item>
+///                 <description>Error: 4</description>
+///             </item>
+///             <item>
+///                 <description>Critical: 5</description>
+///             </item>
+///             <item>
+///                 <description>None: 6</description>
+///             </item>
+///         </list>
+///     </para>
+///     <para>
+///         Projects:
+///         <list type="bullet">
+///             <item>
+///                 <description>Domain: 01</description>
+///             </item>
+///             <item>
+///                 <description>Infrastructure: 02</description>
+///             </item>
+///             <item>
+///                 <description>Application: 03</description>
+///             </item>
+///             <item>
+///                 <description>BusinessEvents: 04</description>
+///             </item>
+///             <item>
+///                 <description>AccessManagement: 05</description>
+///             </item>
+///             <item>
+///                 <description>Configuration: 06</description>
+///             </item>
+///             <item>
+///                 <description>Api: 07</description>
+///             </item>
+///         </list>
+///     </para>
+/// </remarks>
 public static partial class LoggerExtension
 {
     [LoggerMessage(

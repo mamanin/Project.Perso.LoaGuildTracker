@@ -120,7 +120,7 @@ public class TableSet<T> : TableClient, ITableSet<T> where T : class, ITableEnti
     public Task SaveChangesAsync(CancellationToken cancellationToken = default)
         => Task.WhenAll(
             _transactionActions
-                .DistinctTransactionActionByPrimaryKey()
+                .DistinctTransactionActionsByPrimaryKey()
                 .SelectMany(transactionActionsGroup =>
                     transactionActionsGroup
                         .Select((action, index) => (action, index))
