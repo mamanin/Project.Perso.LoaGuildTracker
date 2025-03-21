@@ -1,5 +1,4 @@
 ﻿using AutoFixture;
-using AutoFixture.Xunit2;
 using Azure.Data.Tables;
 using FluentAssertions;
 using WildGrowth.Extensions;
