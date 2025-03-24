@@ -44,21 +44,28 @@ public class UpdateCharacterTrackerCommandValidator : AbstractValidator<UpdateCh
 public class UpdateCharacterTrackerCommandHandler : IRequestHandler<UpdateCharacterTrackerCommand, Unit>
 {
     private readonly ICharacterRepository _characterRepository;
+    private readonly IMapperProvider _mapperProvider;
 
-    public UpdateCharacterTrackerCommandHandler(ICharacterRepository characterRepository)
+    public UpdateCharacterTrackerCommandHandler(
+        ICharacterRepository characterRepository,
+        IMapperProvider mapperProvider)
     {
         _characterRepository = characterRepository ?? throw new ArgumentNullException(nameof(characterRepository));
+        _mapperProvider = mapperProvider ?? throw new ArgumentNullException(nameof(mapperProvider));
     }
 
     /// <inheritdoc />
     public async Task<Unit> Handle(UpdateCharacterTrackerCommand request, CancellationToken cancellationToken = default)
     {
-        var character = await _characterRepository.GetEntityAsync(request.CharacterId, cancellationToken);
+        var character = await _characterRepository
+            .GetEntityAsync(request.CharacterId, cancellationToken);
 
         if (character is null)
             throw new NotFoundException(nameof(Character), request.CharacterId);
 
-        character.UpdateTracker(request.Body.MapTo<TrackerItem>());
+        character.UpdateTracker(
+            request.Body.MapTo<TrackerItem>(_mapperProvider)
+        );
 
         return Unit.Value;
     }

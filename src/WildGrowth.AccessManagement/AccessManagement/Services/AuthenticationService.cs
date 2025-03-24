@@ -37,26 +37,28 @@ public class AuthenticationService : IAuthenticationService
     /// <inheritdoc />
     public async Task<bool> HasAccessAsync(Guid userId, string? path, string[] permissions, ActionType actionType, CancellationToken cancellationToken = default)
     {
-        var userAccessRoles = await _userAccessRoleRepository
-            .GetUserAccessRolesAsync(
-                userId,
-                RegexUtil
-                    .PathRegex()
-                    .Matches(path ?? string.Empty)
-                    .Select((_, index) =>
-                        ("/" + string
-                            .Join("/",
-                                RegexUtil
-                                    .PathRegex()
-                                    .Matches(path ?? string.Empty)
-                                    .Take(index + 1)
-                                    .Select(m => m.Value)))
-                        .Replace("/", "%2F"))
+        var userAccessRoles = await _userAccessRoleRepository.GetUserAccessRolesAsync(
+            userId,
+            RegexUtil
+                .PathRegex()
+                .Matches(path ?? string.Empty)
+                .Select((_, index) =>
+                    ("/" + string.Join(
+                        "/", 
+                        RegexUtil
+                            .PathRegex()
+                            .Matches(path ?? string.Empty)
+                            .Take(index + 1)
+                            .Select(m => m.Value)
+                        )
+                    )
+                    .Replace("/", "%2F"))
                     .ToArray(),
-                cancellationToken);
+            cancellationToken
+        );
 
-        return permissions
-            .All(permission => userAccessRoles
+        return permissions.All(
+            permission => userAccessRoles
                 .SelectMany(uar => uar.Roles)
                 .Any(role =>
                     RolesPermissionsConfiguration

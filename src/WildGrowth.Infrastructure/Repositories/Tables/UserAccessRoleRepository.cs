@@ -1,25 +1,28 @@
 ﻿using Azure.Data.Tables;
-using Microsoft.Extensions.Options;
 using WildGrowth.Domain.Entities.Tables;
-using WildGrowth.Options;
+using WildGrowth.Infrastructure.Models;
 using WildGrowth.Persistence;
 using WildGrowth.Repositories.Tables.Abstractions;
 using WildGrowth.Repositories.Tables.Clients;
-using WildGrowth.Repositories.Tables.Models;
 
 namespace WildGrowth.Repositories.Tables;
 
 /// <summary>
 ///     Repository for the <see cref="UserAccessRole"/> entity.
 /// </summary>
-public class UserAccessRoleRepository : TableStorageRepository<UserAccessRole>, IUserAccessRoleRepository
+public class UserAccessRoleRepository : BaseTableRepository, IUserAccessRoleRepository
 {
-    public UserAccessRoleRepository(ITableContext context, NotifyingTableServiceClient serviceClient, IOptions<TableStorageOptions> options)
-        : base(context, serviceClient, options.Value.UserAccessRolesTableName) { }
+    private readonly ITableSet<UserAccessRole> _client;
+    
+    public UserAccessRoleRepository(ITableContext context)
+    {
+        _client = context.UserAccessRoles;
+    }
 
     /// <inheritdoc />
     public async Task<UserAccessRole[]> GetUserAccessRolesAsync(Guid userId, string[] paths, CancellationToken cancellationToken = default)
-        => await QueryAsync(
+        => await _client
+            .QueryAsync(
                 CreateQueryFilter(filter => filter
                     .Where(nameof(UserAccessRole.PartitionKey), userId.ToString())
                     .And()
@@ -29,21 +32,20 @@ public class UserAccessRoleRepository : TableStorageRepository<UserAccessRole>, 
 
     /// <inheritdoc />
     public async Task<UserAccessRole[]> GetUserAccessRolesWithBaseAsync(Guid userId, string[] paths, CancellationToken cancellationToken = default)
-    {
-        return await QueryAsync(
+        => await _client
+            .QueryAsync(
                 CreateQueryFilter(filter => filter
                     .Where(nameof(UserAccessRole.PartitionKey), userId.ToString())
                     .And()
                     .Any(paths, path => TableFilter.StartWithQuery(nameof(UserAccessRole.RowKey), path))),
                 cancellationToken)
             .ToArrayAsync(cancellationToken);
-    }
 
     /// <inheritdoc />
-    public Task CreateManyAsync(UserAccessRole[] userAccessRoles, CancellationToken cancellationToken = default)
-        => ExecuteTransactionAsync(userAccessRoles.Select(uar => new TableTransactionAction(TableTransactionActionType.UpsertReplace, uar)), cancellationToken);
+    public void CreateMany(UserAccessRole[] userAccessRoles)
+        => _client.RegisterActions(TableTransactionActionType.UpsertReplace, userAccessRoles);
 
     /// <inheritdoc />
-    public Task RemoveManyAsync(UserAccessRole[] userAccessRoles, CancellationToken cancellationToken = default)
-        => ExecuteTransactionAsync(userAccessRoles.Select(uar => new TableTransactionAction(TableTransactionActionType.Delete, uar)), cancellationToken);
+    public void RemoveMany(UserAccessRole[] userAccessRoles)
+        => _client.RegisterActions(TableTransactionActionType.Delete, userAccessRoles);
 }

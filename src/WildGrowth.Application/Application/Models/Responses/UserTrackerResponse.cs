@@ -1,5 +1,4 @@
 ﻿using System.Text.Json.Serialization;
-using WildGrowth.Application.Mappers;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.Tables;
 
@@ -18,18 +17,16 @@ public class UserTrackerResponse
     [JsonIgnore]
     public IEnumerable<Guid> CharactersIds { get; set; } = [];
 
-    public static UserTrackerResponse Create(UserGuildRelation user, GuildCharacterRelation[] characters, CharacterDetailsResponse[] charactersDetailsB)
+    public static UserTrackerResponse Create(UserTrackerResponse user, GuildCharacterRelation[] characters, CharacterDetailsResponse[] charactersDetailsB)
     {
-        var result = user.MapTo<UserTrackerResponse>();
-
-        result.CharactersIds = characters
+        user.CharactersIds = characters
             .Where(x => x.UserId == user.UserId)
             .Select(x => x.CharacterId);
 
-        result.Characters = charactersDetailsB
-            .Where(x => result.CharactersIds.Any(y => y == x.Id))
+        user.Characters = charactersDetailsB
+            .Where(x => user.CharactersIds.Any(y => y == x.Id))
             .OrderByDescending(x => x.ILvl);
 
-        return result;
+        return user;
     }
 }

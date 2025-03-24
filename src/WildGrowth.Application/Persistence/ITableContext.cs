@@ -1,6 +1,5 @@
-﻿using Azure.Data.Tables;
-using WildGrowth.Domain.Entities.Abstractions;
-using WildGrowth.Domain.Events.Abstractions;
+﻿using WildGrowth.Domain.Entities.Tables;
+using WildGrowth.Repositories.Tables.Clients;
 
 namespace WildGrowth.Persistence;
 
@@ -10,16 +9,27 @@ namespace WildGrowth.Persistence;
 public interface ITableContext
 {
     /// <summary>
-    ///     Register <see cref="DomainEvent"/> for a specific entity.
+    ///     <see cref="ITableSet{T}"/> for the <see cref="GuildCharacterRelation"/> entity.
     /// </summary>
-    /// <param name="entity"></param>
-    /// <typeparam name="T"></typeparam>
-    void RegisterEvents<T>(T entity) where T : DomainEntity, ITableEntity;
-
+    ITableSet<GuildCharacterRelation> GuildCharacterRelations { get; }
+    
     /// <summary>
-    ///     Register <see cref="DomainEvent"/> for a collection of entities.
+    ///     <see cref="ITableSet{T}"/> for the <see cref="UserGuildRelation"/> entity.
     /// </summary>
-    /// <param name="entities"></param>
-    /// <typeparam name="T"></typeparam>
-    void RegisterEvents<T>(IEnumerable<T> entities) where T : DomainEntity, ITableEntity;
+    ITableSet<UserGuildRelation> UserGuildRelations { get; }
+    
+    /// <summary>
+    ///     <see cref="ITableSet{T}"/> for the <see cref="UserCharacterRelation"/> entity.
+    /// </summary>
+    ITableSet<UserCharacterRelation> UserCharacterRelations { get; }
+    
+    /// <summary>
+    ///     <see cref="ITableSet{T}"/> for the <see cref="GuildSharedCode"/> entity.
+    /// </summary>
+    ITableSet<GuildSharedCode> GuildSharedCodes { get; }
+    
+    /// <summary>
+    ///     <see cref="ITableSet{T}"/> for the <see cref="UserAccessRole"/> entity.
+    /// </summary>
+    ITableSet<UserAccessRole> UserAccessRoles { get; }
 }

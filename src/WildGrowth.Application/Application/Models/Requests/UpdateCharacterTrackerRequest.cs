@@ -21,11 +21,9 @@ public class UpdateCharacterTrackerRequestValidator : AbstractValidator<UpdateCh
 {
     public UpdateCharacterTrackerRequestValidator()
     {
-        // TODO: check if raid exists
         RuleFor(x => x.RaidType)
             .NotNull()
             .NotEmpty();
-        // .MustAsync(async (raidType, cancellation) => await Task.FromResult(true));
 
         RuleFor(x => x.Progress)
             .NotNull()

@@ -23,24 +23,24 @@ public class GuildCreatedEventHandler : INotificationHandler<GuildCreatedEvent>
     }
 
     /// <inheritdoc />
-    public async Task Handle(GuildCreatedEvent notification, CancellationToken cancellationToken = default)
+    public Task Handle(GuildCreatedEvent notification, CancellationToken cancellationToken = default)
     {
-        var userGuildRelationTask = _userGuildRelationRepository.CreateAsync(
+        _userGuildRelationRepository.Create(
             UserGuildRelation.Create(
                 notification.UserId,
                 notification.GuildId,
                 notification.Pseudo,
                 notification.GuildName,
                 0,
-                true),
-            cancellationToken);
+                true)
+        );
 
-        var guildSharedCodeTask = _guildSharedCodeRepository.CreateAsync(
+        _guildSharedCodeRepository.Create(
             GuildSharedCode.Create(
                 notification.GuildId,
-                notification.GuildName),
-            cancellationToken);
+                notification.GuildName)
+        );
 
-        await Task.WhenAll(userGuildRelationTask, guildSharedCodeTask);
+        return Task.CompletedTask;
     }
 }

@@ -23,8 +23,11 @@ public class UserCreatedEventHandler : INotificationHandler<UserCreatedEvent>
 
     /// <inheritdoc />
     public Task Handle(UserCreatedEvent notification, CancellationToken cancellationToken = default)
-        => _userAccessRoleRepository.CreateManyAsync(
-            _userAccessRoleFactory.Create(notification),
-            cancellationToken
+    {
+        _userAccessRoleRepository.CreateMany(
+            _userAccessRoleFactory.Create(notification)
         );
+        
+        return Task.CompletedTask;
+    }
 }

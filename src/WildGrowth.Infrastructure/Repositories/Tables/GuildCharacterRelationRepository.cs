@@ -1,6 +1,4 @@
-﻿using Microsoft.Extensions.Options;
-using WildGrowth.Domain.Entities.Tables;
-using WildGrowth.Options;
+﻿using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Persistence;
 using WildGrowth.Repositories.Tables.Abstractions;
 using WildGrowth.Repositories.Tables.Clients;
@@ -10,32 +8,39 @@ namespace WildGrowth.Repositories.Tables;
 /// <summary>
 ///     Repository for the <see cref="GuildCharacterRelation"/> entity.
 /// </summary>
-public class GuildCharacterRelationRepository : TableStorageRepository<GuildCharacterRelation>, IGuildCharacterRelationRepository
+public class GuildCharacterRelationRepository : BaseTableRepository, IGuildCharacterRelationRepository
 {
-    public GuildCharacterRelationRepository(ITableContext context, NotifyingTableServiceClient serviceClient, IOptions<TableStorageOptions> options)
-        : base(context, serviceClient, options.Value.GuildCharacterTableName) { }
+    private readonly ITableSet<GuildCharacterRelation> _client;
+    
+    public GuildCharacterRelationRepository(ITableContext context)
+    {
+        _client = context.GuildCharacterRelations;
+    }
 
     /// <inheritdoc />
     public async Task<GuildCharacterRelation?> GetAsync(Guid guildId, Guid characterId, CancellationToken cancellationToken = default)
-        => await base.GetAsync(guildId.ToString(), characterId.ToString(), cancellationToken);
+        => await _client.GetAsync(guildId.ToString(), characterId.ToString(), cancellationToken);
 
     /// <inheritdoc />
     public async Task<GuildCharacterRelation[]> GetByGuildIdAsync(Guid guildId, CancellationToken cancellationToken = default)
-        => await QueryAsync(
+        => await _client
+            .QueryAsync(
                 CreateQueryFilter(filter => filter.Where(nameof(GuildCharacterRelation.PartitionKey), guildId.ToString())),
-                cancellationToken)
+                cancellationToken) 
             .ToArrayAsync(cancellationToken);
 
     /// <inheritdoc />
     public async Task<GuildCharacterRelation[]> GetByCharacterIdAsync(Guid characterId, CancellationToken cancellationToken = default)
-        => await QueryAsync(
+        => await _client
+            .QueryAsync(
                 CreateQueryFilter(filter => filter.Where(nameof(GuildCharacterRelation.RowKey), characterId.ToString())),
                 cancellationToken)
             .ToArrayAsync(cancellationToken);
 
     /// <inheritdoc />
     public async Task<Dictionary<Guid, string>> GetDictionaryByUserIdAsync(Guid guildId, Guid userId, CancellationToken cancellationToken = default)
-        => await QueryAsync(
+        => await _client
+            .QueryAsync(
                 CreateQueryFilter(filter => filter
                     .Where(nameof(GuildCharacterRelation.PartitionKey), guildId.ToString())
                     .And()
@@ -48,10 +53,10 @@ public class GuildCharacterRelationRepository : TableStorageRepository<GuildChar
             );
 
     /// <inheritdoc />
-    public new Task CreateAsync(GuildCharacterRelation userCharacter, CancellationToken cancellationToken = default)
-        => base.CreateAsync(userCharacter, cancellationToken);
+    public void Create(GuildCharacterRelation userCharacter)
+        => _client.Create(userCharacter);
 
     /// <inheritdoc />
-    public new Task RemoveAsync(GuildCharacterRelation userCharacter, CancellationToken cancellationToken = default)
-        => base.RemoveAsync(userCharacter, cancellationToken);
+    public void Remove(GuildCharacterRelation userCharacter)
+        => _client.Remove(userCharacter);
 }

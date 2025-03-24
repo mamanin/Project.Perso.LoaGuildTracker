@@ -28,7 +28,6 @@ public interface IUserCharacterRelationRepository
     ///     Creates a new <see cref="UserCharacterRelation"/>.
     /// </summary>
     /// <param name="userCharacter"></param>
-    /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task CreateAsync(UserCharacterRelation userCharacter, CancellationToken cancellationToken = default);
+    void Create(UserCharacterRelation userCharacter);
 }

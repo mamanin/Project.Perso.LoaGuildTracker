@@ -31,11 +31,10 @@ public class GuildEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result =
-                        await bus.SendQueryAsync<GetGuildsQuery, Dictionary<Guid, string>>(
-                            query,
-                            cancellationToken
-                        );
+                    var result = await bus.SendQueryAsync<GetGuildsQuery, Dictionary<Guid, string>>(
+                        query, 
+                        cancellationToken
+                    );
 
                     return Results.Ok(result);
                 })
@@ -59,11 +58,10 @@ public class GuildEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result =
-                        await bus.SendQueryAsync<GetGuildQuery, GuildResponse>(
-                            query,
-                            cancellationToken
-                        );
+                    var result = await bus.SendQueryAsync<GetGuildQuery, GuildResponse>(
+                        query, 
+                        cancellationToken
+                    );
 
                     return Results.Ok(result);
                 })
@@ -86,11 +84,10 @@ public class GuildEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result =
-                        await bus.SendQueryAsync<GetGuildSharedCodeQuery, GuildSharedCodeResponse>(
-                            query,
-                            cancellationToken
-                        );
+                    var result = await bus.SendQueryAsync<GetGuildSharedCodeQuery, GuildSharedCodeResponse>(
+                        query,
+                        cancellationToken
+                    );
 
                     return Results.Ok(result);
                 })
@@ -113,11 +110,10 @@ public class GuildEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result =
-                        await bus.SendQueryAsync<GetUserCharactersByGuildQuery, Dictionary<Guid, string>>(
-                            query,
-                            cancellationToken
-                        );
+                    var result = await bus.SendQueryAsync<GetUserCharactersByGuildQuery, Dictionary<Guid, string>>(
+                        query,
+                        cancellationToken
+                    );
 
                     return Results.Ok(result);
                 })
@@ -140,11 +136,10 @@ public class GuildEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result =
-                        await bus.SendQueryAsync<GetTrackersByGuildQuery, IEnumerable<UserTrackerResponse>>(
-                            query,
-                            cancellationToken
-                        );
+                    var result = await bus.SendQueryAsync<GetTrackersByGuildQuery, IEnumerable<UserTrackerResponse>>(
+                        query,
+                        cancellationToken
+                    );
 
                     return Results.Ok(result);
                 })
@@ -166,11 +161,10 @@ public class GuildEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result =
-                        await bus.SendQueryAsync<GetGuildPubSubTokenQuery, PubSubConnexionResponse>(
-                            query,
-                            cancellationToken
-                        );
+                    var result = await bus.SendQueryAsync<GetGuildPubSubTokenQuery, PubSubConnexionResponse>(
+                        query,
+                        cancellationToken
+                    );
 
                     return Results.Ok(result);
                 })

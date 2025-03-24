@@ -1,6 +1,4 @@
-﻿using Microsoft.Extensions.Options;
-using WildGrowth.Domain.Entities.Tables;
-using WildGrowth.Options;
+﻿using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Persistence;
 using WildGrowth.Repositories.Tables.Abstractions;
 using WildGrowth.Repositories.Tables.Clients;
@@ -10,23 +8,28 @@ namespace WildGrowth.Repositories.Tables;
 /// <summary>
 ///     Repository for the <see cref="UserCharacterRelation"/> entity.
 /// </summary>
-public class UserCharacterRelationRepository : TableStorageRepository<UserCharacterRelation>, IUserCharacterRelationRepository
+public class UserCharacterRelationRepository : BaseTableRepository, IUserCharacterRelationRepository
 {
-    public UserCharacterRelationRepository(ITableContext context, NotifyingTableServiceClient serviceClient, IOptions<TableStorageOptions> options)
-        : base(context, serviceClient, options.Value.UserCharacterTableName) { }
+    private readonly ITableSet<UserCharacterRelation> _client;
+    
+    public UserCharacterRelationRepository(ITableContext context)
+    {
+        _client = context.UserCharacterRelations;
+    }
 
     /// <inheritdoc />
     public async Task<UserCharacterRelation?> GetAsync(Guid userId, Guid characterId, CancellationToken cancellationToken = default)
-        => await base.GetAsync(userId.ToString(), characterId.ToString(), cancellationToken);
+        => await _client.GetAsync(userId.ToString(), characterId.ToString(), cancellationToken);
 
     /// <inheritdoc />
     public async Task<UserCharacterRelation[]> GetByUserIdAsync(Guid userId, CancellationToken cancellationToken = default)
-        => await QueryAsync(
+        => await _client
+            .QueryAsync(
                 CreateQueryFilter(filter => filter.Where(nameof(UserCharacterRelation.PartitionKey), userId.ToString())),
                 cancellationToken)
             .ToArrayAsync(cancellationToken);
 
     /// <inheritdoc />
-    public new Task CreateAsync(UserCharacterRelation userCharacter, CancellationToken cancellationToken = default)
-        => base.CreateAsync(userCharacter, cancellationToken);
+    public void Create(UserCharacterRelation userCharacter)
+        => _client.Create(userCharacter);
 }

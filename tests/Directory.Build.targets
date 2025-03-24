@@ -1,0 +1,10 @@
+<Project>
+    <PropertyGroup>
+        <IsPackable>false</IsPackable>
+        <IsTestProject>true</IsTestProject>
+    </PropertyGroup>
+    
+    <PropertyGroup>
+        <RootNamespace>WildGrowth.Tests</RootNamespace>
+    </PropertyGroup>
+</Project>

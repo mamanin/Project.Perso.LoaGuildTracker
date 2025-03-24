@@ -26,19 +26,21 @@ public class CharacterTrackerUpdatedEventHandler : INotificationHandler<Characte
     /// <inheritdoc />
     public async Task Handle(CharacterTrackerUpdatedEvent notification, CancellationToken cancellationToken = default)
     {
-        var relations = await _guildCharacterRelationRepository.GetByCharacterIdAsync(notification.CharacterId, cancellationToken);
+        var relations = await _guildCharacterRelationRepository
+            .GetByCharacterIdAsync(notification.CharacterId, cancellationToken);
 
         var tasks = relations.Select(x =>
             _businessEventService.PublishToChannelAsync(
                 x.GuildId.ToString(),
-                new GuildCharacterTrackerUpdatedEvent
+                new GuildCharacterTrackerUpdatedBusinessEvent
                 {
                     UserId = notification.UserId,
                     GuildId = x.GuildId,
                     CharacterId = notification.CharacterId,
                     TrackerItem = notification.TrackerItem
                 },
-                cancellationToken));
+                cancellationToken)
+        );
 
         await Task.WhenAll(tasks);
     }

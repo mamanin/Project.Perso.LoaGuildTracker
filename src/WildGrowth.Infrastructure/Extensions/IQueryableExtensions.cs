@@ -31,27 +31,21 @@ public static class IQueryableExtensions
     ///     Project the given queryable data source to the given type.
     /// </summary>
     /// <param name="source"></param>
+    /// <param name="mapperProvider"></param>
     /// <typeparam name="TOut"></typeparam>
     /// <returns></returns>
     /// <exception cref="InvalidOperationException"></exception>
-    public static IQueryable<TOut> ProjectTo<TOut>(this IQueryable<object> source)
+    public static IQueryable<TOut> ProjectTo<TOut>(this IQueryable<object> source, IMapperProvider mapperProvider)
     {
-        var methods = source
-            .ElementType
-            .RetrieveMapperMethods<TOut>();
+        var method = mapperProvider
+            .RetrieveMapperMethod<TOut>(source.ElementType);
 
-        return methods.Count switch
-        {
-            1 => source
-                .Select(x => (TOut)methods[0]
-                    .Invoke(null,
-                        new[]
-                        {
-                            x
-                        })!),
-            0 => throw new InvalidOperationException(
-                $"No mapper found with the attribute {nameof(ProjectableAttribute)}, for the mapping from {source.ElementType} to {typeof(TOut).Name}."),
-            _ => throw new InvalidOperationException($"Multiple mappers found, for the mapping from {source.ElementType} to {typeof(TOut).Name}.")
-        };
+        return source
+            .Select(
+                x => (TOut)method.Invoke(null,
+                    new[]
+                    {
+                        x
+                    })!);
     }
 }

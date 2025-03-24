@@ -53,7 +53,8 @@ public class CreateGuildCommandHandler : IRequestHandler<CreateGuildCommand, Gui
     /// <inheritdoc />
     public async Task<GuildResponse> Handle(CreateGuildCommand request, CancellationToken cancellationToken = default)
     {
-        var user = await _userRepository.GetAsync(request.ObjectId!.Value, cancellationToken);
+        var user = await _userRepository
+            .GetAsync(request.ObjectId!.Value, cancellationToken);
 
         if (user is null)
             throw new NotFoundException(nameof(User), request.ObjectId.Value);
@@ -63,6 +64,7 @@ public class CreateGuildCommandHandler : IRequestHandler<CreateGuildCommand, Gui
                 user.Id,
                 user.Pseudo,
                 request.Body.Name),
-            cancellationToken);
+            cancellationToken
+        );
     }
 }

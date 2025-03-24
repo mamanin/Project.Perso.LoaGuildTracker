@@ -1,4 +1,5 @@
 ﻿using FluentValidation;
+using WildGrowth.Repositories.Configurations;
 
 namespace WildGrowth.Application.Models.Requests;
 
@@ -17,7 +18,7 @@ public class CreateCharacterRequest
 /// </summary>
 public class CreateCharacterRequestValidator : AbstractValidator<CreateCharacterRequest>
 {
-    public CreateCharacterRequestValidator()
+    public CreateCharacterRequestValidator(IClassRepository classRepository)
     {
         RuleFor(x => x.Name)
             .NotNull()
@@ -26,10 +27,12 @@ public class CreateCharacterRequestValidator : AbstractValidator<CreateCharacter
 
         RuleFor(x => x.ClassType)
             .NotNull()
-            .NotEmpty(); // TODO: Check if the class type is valid
+            .NotEmpty()
+            .MustAsync(classRepository.ExistsAsync);
 
         RuleFor(x => x.ILvl)
             .NotNull()
-            .NotEmpty();
+            .NotEmpty()
+            .Must(x => float.TryParse(x, out _));
     }
 }

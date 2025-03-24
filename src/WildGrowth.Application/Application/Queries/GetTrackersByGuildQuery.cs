@@ -1,7 +1,7 @@
 ﻿using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
+using WildGrowth.Application.Mappers;
 using WildGrowth.Application.Models.Responses;
-using WildGrowth.Domain.Entities.Abstractions.Types;
 using WildGrowth.Repositories.AppData;
 using WildGrowth.Repositories.Tables;
 
@@ -37,15 +37,18 @@ public class GetTrackersByGuildQueryHandler : IQueryHandler<GetTrackersByGuildQu
     private readonly ICharacterRepository _characterRepository;
     private readonly IGuildCharacterRelationRepository _guildCharacterRelationRepository;
     private readonly IUserGuildRelationRepository _userGuildRelationRepository;
+    private readonly IMapperProvider _mapperProvider;
 
     public GetTrackersByGuildQueryHandler(
         IUserGuildRelationRepository userGuildRelationRepository,
         IGuildCharacterRelationRepository guildCharacterRelationRepository,
-        ICharacterRepository characterRepository)
+        ICharacterRepository characterRepository,
+        IMapperProvider mapperProvider)
     {
         _userGuildRelationRepository = userGuildRelationRepository ?? throw new ArgumentNullException(nameof(userGuildRelationRepository));
         _guildCharacterRelationRepository = guildCharacterRelationRepository ?? throw new ArgumentNullException(nameof(guildCharacterRelationRepository));
         _characterRepository = characterRepository ?? throw new ArgumentNullException(nameof(characterRepository));
+        _mapperProvider = mapperProvider ?? throw new ArgumentNullException(nameof(mapperProvider));
     }
 
     /// <inheritdoc />
@@ -64,11 +67,11 @@ public class GetTrackersByGuildQueryHandler : IQueryHandler<GetTrackersByGuildQu
 
         var charactersDetails = await _characterRepository
             .GetManyAsync<CharacterDetailsResponse>(
-                characters.Select(x => $"{DocumentType.CharacterDocument}|{x.CharacterId}"),
+                characters.Select(x => x.CharacterId),
                 cancellationToken);
 
         return users
             .Select(user => UserTrackerResponse
-                .Create(user, characters, charactersDetails));
+                .Create(user.MapTo<UserTrackerResponse>(_mapperProvider), characters, charactersDetails));
     }
 }

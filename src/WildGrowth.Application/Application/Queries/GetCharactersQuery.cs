@@ -1,7 +1,6 @@
 ﻿using FluentValidation;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
-using WildGrowth.Domain.Entities.Abstractions.Types;
 using WildGrowth.Repositories.AppData;
 using WildGrowth.Repositories.Tables;
 
@@ -47,7 +46,7 @@ public class GetCharactersQueryHandler : IQueryHandler<GetCharactersQuery, IEnum
 
         return relations.Length is not 0
             ? await _characterRepository.GetManyAsync<CharacterResponse>(
-                relations.Select(x => $"{DocumentType.CharacterDocument}|{x.CharacterId}"),
+                relations.Select(x => x.CharacterId),
                 cancellationToken)
             : [];
     }

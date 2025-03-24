@@ -29,15 +29,13 @@ public interface IUserAccessRoleRepository
     ///     Creates multiple <see cref="UserAccessRole"/>.
     /// </summary>
     /// <param name="userAccessRoles"></param>
-    /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task CreateManyAsync(UserAccessRole[] userAccessRoles, CancellationToken cancellationToken = default);
+    void CreateMany(UserAccessRole[] userAccessRoles);
 
     /// <summary>
     ///     Remove multiple <see cref="UserAccessRole"/>.
     /// </summary>
     /// <param name="userAccessRoles"></param>
-    /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task RemoveManyAsync(UserAccessRole[] userAccessRoles, CancellationToken cancellationToken = default);
+    void RemoveMany(UserAccessRole[] userAccessRoles);
 }

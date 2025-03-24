@@ -45,15 +45,13 @@ public interface IGuildCharacterRelationRepository
     ///     Create a new <see cref="GuildCharacterRelation"/>.
     /// </summary>
     /// <param name="guildCharacter"></param>
-    /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task CreateAsync(GuildCharacterRelation guildCharacter, CancellationToken cancellationToken = default);
+    void Create(GuildCharacterRelation guildCharacter);
 
     /// <summary>
     ///     Remove a <see cref="GuildCharacterRelation"/>.
     /// </summary>
-    /// <param name="userCharacter"></param>
-    /// <param name="cancellationToken"></param>
+    /// <param name="guildCharacter"></param>
     /// <returns></returns>
-    Task RemoveAsync(GuildCharacterRelation userCharacter, CancellationToken cancellationToken = default);
+    void Remove(GuildCharacterRelation guildCharacter);
 }

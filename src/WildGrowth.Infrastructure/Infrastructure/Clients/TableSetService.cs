@@ -1,12 +1,11 @@
 ﻿using Azure.Data.Tables;
-using WildGrowth.Persistence;
 
-namespace WildGrowth.Repositories.Tables.Clients;
+namespace WildGrowth.Infrastructure.Clients;
 
 /// <summary>
-///     Override of <see cref="TableServiceClient"/> that provides a method to get a <see cref="NotifyingTableClient"/>.
+///     Override of <see cref="TableServiceClient"/> that provides a method to get a <see cref="TableSet{T}"/>.
 /// </summary>
-public class NotifyingTableServiceClient
+public class TableSetService
 {
     /// <summary>
     ///     The connection string used to connect to the Azure Table Service.
@@ -19,22 +18,21 @@ public class NotifyingTableServiceClient
     private readonly TableClientOptions _options;
 
     /// <summary>
-    ///     Initializes a new instance of the <see cref="NotifyingTableServiceClient"/> class.
+    ///     Initializes a new instance of the <see cref="TableSetService"/> class.
     /// </summary>
     /// <param name="connectionString"></param>
     /// <param name="options"></param>
-    public NotifyingTableServiceClient(string connectionString, TableClientOptions options = null!)
+    public TableSetService(string connectionString, TableClientOptions options = null!)
     {
         _connectionString = connectionString ?? throw new ArgumentNullException(nameof(connectionString));
         _options = options ?? throw new ArgumentNullException(nameof(options));
     }
 
     /// <summary>
-    ///     Gets a <see cref="NotifyingTableClient"/> for the specified table.
+    ///     Gets a <see cref="TableSet{T}"/> for the specified table.
     /// </summary>
-    /// <param name="context"></param>
     /// <param name="tableName"></param>
     /// <returns></returns>
-    public NotifyingTableClient GetTableClient(ITableContext context, string tableName)
-        => new(context, _connectionString, tableName, _options);
+    public TableSet<T> GetTableClient<T>(string tableName) where T : class, ITableEntity
+        => TableSet<T>.Create<T>(_connectionString, tableName, _options);
 }

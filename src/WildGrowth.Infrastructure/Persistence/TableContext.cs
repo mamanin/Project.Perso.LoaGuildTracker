@@ -1,61 +1,106 @@
-﻿using Azure.Data.Tables;
-using MediatR;
+﻿using MediatR;
 using Microsoft.Extensions.Logging;
-using WildGrowth.Domain.Entities.Abstractions;
+using Microsoft.Extensions.Options;
+using WildGrowth.Domain.Entities.Tables;
+using WildGrowth.Domain.Entities.Tables.Abstractions;
 using WildGrowth.Domain.Events.Abstractions;
 using WildGrowth.Extensions;
-using WildGrowth.Infrastructure;
+using WildGrowth.Infrastructure.Behaviors;
+using WildGrowth.Infrastructure.Clients;
+using WildGrowth.Infrastructure.Contexts;
+using WildGrowth.Options;
+using WildGrowth.Repositories.Tables.Clients;
 
 namespace WildGrowth.Persistence;
 
 /// <summary>
 ///     Implementation of <see cref="ITableContext"/> and <see cref="IUnitOfWorkTableBehavior"/> that provides a way to register and publish <see cref="DomainEvent"/>.
 /// </summary>
-public class TableContext : ITableContext, IUnitOfWorkTableBehavior
+public class TableContext : StorageAccountContext, ITableContext, IUnitOfWorkTableBehavior
 {
+    /// <summary>
+    ///     Options for the <see cref="TableContext"/>.
+    /// </summary>
+    private readonly IOptions<TableStorageOptions> _options;
+    
+    /// <summary>
+    ///     Logger for the <see cref="TableContext"/>.
+    /// </summary>
     private readonly ILogger<TableContext> _logger;
+    
+    /// <summary>
+    ///     Publisher for the <see cref="TableContext"/>.
+    /// </summary>
     private readonly IPublisher _publisher;
+    
+    /// <inheritdoc />
+    public ITableSet<GuildCharacterRelation> GuildCharacterRelations
+        => Set<GuildCharacterRelation>(_options.Value.GuildCharacterTableName);
+    
+    /// <inheritdoc />
+    public ITableSet<UserGuildRelation> UserGuildRelations
+        => Set<UserGuildRelation>(_options.Value.UserGuildTableName);
+    
+    /// <inheritdoc />
+    public ITableSet<UserCharacterRelation> UserCharacterRelations
+        => Set<UserCharacterRelation>(_options.Value.UserCharacterTableName);
+    
+    /// <inheritdoc />
+    public ITableSet<GuildSharedCode> GuildSharedCodes
+        => Set<GuildSharedCode>(_options.Value.GuildSharedCodeTableName);
+    
+    /// <inheritdoc />
+    public ITableSet<UserAccessRole> UserAccessRoles
+        => Set<UserAccessRole>(_options.Value.UserAccessRolesTableName);
 
     /// <summary>
-    ///     The list of <see cref="DomainEvent"/> that have been registered.
+    ///     Initializes a new instance of the <see cref="TableContext"/> class.
     /// </summary>
-    private List<IDomainEvent> DomainEvents { get; } = [];
-
-    public TableContext(ILogger<TableContext> logger, IPublisher publisher)
+    /// <param name="tableSetService"></param>
+    /// <param name="logger"></param>
+    /// <param name="publisher"></param>
+    /// <param name="options"></param>
+    public TableContext(
+        TableSetService tableSetService, 
+        ILogger<TableContext> logger, 
+        IPublisher publisher,
+        IOptions<TableStorageOptions> options) 
+        : base(tableSetService)
     {
-        _logger = logger;
-        _publisher = publisher;
+        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _publisher = publisher ?? throw new ArgumentNullException(nameof(publisher));
+        _options = options ?? throw new ArgumentNullException(nameof(options));
     }
 
     /// <inheritdoc />
-    public void RegisterEvents<T>(T entity) where T : DomainEntity, ITableEntity
+    public async Task SaveChangesAndPublishEventsAsync(CancellationToken cancellationToken = default)
     {
-        if (!typeof(DomainEntity).IsAssignableFrom(typeof(T)))
-            return;
-
-        DomainEvents
-            .AddRange(entity.DomainEvents);
-
-        entity
-            .DomainEvents
-            .Clear();
+        await Task.WhenAll(TablesSets.Select(tableSet => PublishEventsAsync(tableSet, cancellationToken)));
+        
+        await SaveChangesAsync(cancellationToken);
     }
 
-    /// <inheritdoc />
-    public void RegisterEvents<T>(IEnumerable<T> entities) where T : DomainEntity, ITableEntity
+    /// <summary>
+    ///     Publishes <see cref="IDomainEvent"/> for a <see cref="ITableSet{T}"/>.
+    /// </summary>
+    /// <param name="tableSet"></param>
+    /// <param name="cancellationToken"></param>
+    private async Task PublishEventsAsync(ITableSet tableSet, CancellationToken cancellationToken = default) 
     {
-        entities
-            .ToList()
-            .ForEach(RegisterEvents);
-    }
-
-    /// <inheritdoc />
-    public async Task PublishEventsAsync(CancellationToken cancellationToken = default)
-    {
-        foreach (var domainEvent in DomainEvents)
+        var notifyingTableEntities = tableSet
+            .Entities
+            .OfType<NotifyingTableEntity>()
+            .ToList();
+        
+        foreach (var domainEvent in notifyingTableEntities.SelectMany(e => e.DomainEvents))
         {
             _logger.InfoPublishingDomainEvent(domainEvent.GetType().Name);
             await _publisher.Publish(domainEvent, cancellationToken);
+        }
+
+        foreach (var notifyingTableEntity in notifyingTableEntities)
+        {
+            notifyingTableEntity.DomainEvents.Clear();
         }
     }
 }

@@ -61,18 +61,19 @@ public class RegisterCharacterToGuildCommandHandler : IRequestHandler<RegisterCh
     /// <inheritdoc />
     public async Task<Unit> Handle(RegisterCharacterToGuildCommand request, CancellationToken cancellationToken = default)
     {
-        var relation = await _userCharacterRelationRepository.GetAsync(request.ObjectId!.Value, request.Body.CharacterId, cancellationToken);
+        var relation = await _userCharacterRelationRepository
+            .GetAsync(request.ObjectId!.Value, request.Body.CharacterId, cancellationToken);
 
         if (relation is null)
             throw new ForbiddenException();
 
-        await _guildCharacterRelationRepository.CreateAsync(
+        _guildCharacterRelationRepository.Create(
             GuildCharacterRelation.Create(
                 request.GuildId,
                 request.Body.CharacterId,
                 relation.CharacterName,
-                request.ObjectId.Value),
-            cancellationToken);
+                request.ObjectId.Value)
+        );
 
         return Unit.Value;
     }

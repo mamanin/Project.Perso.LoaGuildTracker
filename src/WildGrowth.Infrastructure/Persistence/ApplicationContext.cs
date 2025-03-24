@@ -5,14 +5,15 @@ using Microsoft.Extensions.Options;
 using WildGrowth.Domain.Entities.Abstractions;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.Configurations;
+using WildGrowth.Domain.Events.Abstractions;
 using WildGrowth.Extensions;
-using WildGrowth.Infrastructure;
+using WildGrowth.Infrastructure.Behaviors;
 using WildGrowth.Options;
 
 namespace WildGrowth.Persistence;
 
 /// <summary>
-///     Application context for the current application.
+///     Implementation of the <see cref="IApplicationContext" /> and <see cref="IUnitOfWorkApplicationBehavior" /> that provides a way to register and publish <see cref="DomainEvent" />.
 /// </summary>
 public class ApplicationContext : DbContext, IUnitOfWorkApplicationBehavior, IApplicationContext
 {

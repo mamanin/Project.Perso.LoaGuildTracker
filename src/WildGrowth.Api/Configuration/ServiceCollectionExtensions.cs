@@ -7,8 +7,10 @@ using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.Options;
 using WildGrowth.AccessManagement.Factory;
 using WildGrowth.AccessManagement.Services;
+using WildGrowth.Application;
+using WildGrowth.Application.Mappers;
 using WildGrowth.Extensions;
-using WildGrowth.Infrastructure;
+using WildGrowth.Infrastructure.Behaviors;
 using WildGrowth.Options;
 using WildGrowth.Persistence;
 using WildGrowth.Repositories.AppData;
@@ -50,15 +52,14 @@ public static class ServiceCollectionExtensions
         services.AddValidatorsFromAssembly(applicationAssembly);
 
         // Add handling buses
-        services.AddHandlingBuses(applicationAssembly);
-        services.AddHandlingBuses(accessManagementAssembly);
+        services.AddHandlingBuses();
+        services.AddHandlingBusesFromAssembly(applicationAssembly);
+        services.AddHandlingBusesFromAssembly(accessManagementAssembly);
 
         // Add authentication
         services.AddAuthentication(configuration);
 
         // Add caching
-        // TODO: update nugget package when released
-#pragma warning disable EXTEXP0018
         services.AddHybridCache(options =>
         {
             options.DefaultEntryOptions = new HybridCacheEntryOptions
@@ -66,7 +67,6 @@ public static class ServiceCollectionExtensions
                 Expiration = TimeSpan.FromDays(1)
             };
         });
-#pragma warning restore EXTEXP0018
 
         // Add CORS
         services.AddCors(options =>
@@ -128,6 +128,9 @@ public static class ServiceCollectionExtensions
         );
         services.AddScoped<IApplicationContext>(provider => provider.GetRequiredService<ApplicationContext>());
         services.AddScoped<IUnitOfWorkApplicationBehavior>(provider => provider.GetRequiredService<ApplicationContext>());
+        
+        // Add mappers
+        services.AddSingleton<IMapperProvider, MapperProvider>();
 
         // Add repositories
         services.AddScoped<IUserRepository, UserRepository>();

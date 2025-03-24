@@ -30,9 +30,6 @@ public class GuildCharacterRegistrationRemovedEventHandler : INotificationHandle
             cancellationToken
         );
 
-        await _userAccessRoleRepository.RemoveManyAsync(
-            result,
-            cancellationToken
-        );
+        _userAccessRoleRepository.RemoveMany(result);
     }
 }

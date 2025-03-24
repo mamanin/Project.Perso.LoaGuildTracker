@@ -20,10 +20,14 @@ public class CharacterCreatedEventHandler : INotificationHandler<CharacterCreate
 
     /// <inheritdoc />
     public Task Handle(CharacterCreatedEvent notification, CancellationToken cancellationToken = default)
-        => _userCharacterRelationRepository.CreateAsync(
+    {
+        _userCharacterRelationRepository.Create(
             UserCharacterRelation.Create(
                 notification.UserId,
                 notification.CharacterId,
-                notification.CharacterName),
-            cancellationToken);
+                notification.CharacterName)
+        );
+        
+        return Task.CompletedTask;
+    }
 }

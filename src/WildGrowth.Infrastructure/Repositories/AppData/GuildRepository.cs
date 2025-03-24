@@ -14,17 +14,19 @@ namespace WildGrowth.Repositories.AppData;
 public class GuildRepository : IGuildRepository
 {
     private readonly DbSet<Guild> _guilds;
+    private readonly IMapperProvider _mapperProvider;
 
-    public GuildRepository(IApplicationContext context)
+    public GuildRepository(IApplicationContext context, IMapperProvider mapperProvider)
     {
-        _guilds = context.Guilds ?? throw new ArgumentNullException(nameof(context.Guilds));
+        _guilds = context.Guilds ?? throw new ArgumentNullException(nameof(context));
+        _mapperProvider = mapperProvider ?? throw new ArgumentNullException(nameof(mapperProvider));
     }
 
     /// <inheritdoc />
     public Task<GuildResponse?> GetAsync(Guid id, CancellationToken cancellationToken = default)
         => _guilds
             .Where(x => x.Id == $"{DocumentType.GuildDocument}|{id}")
-            .ProjectTo<GuildResponse>()
+            .ProjectTo<GuildResponse>(_mapperProvider)
             .SingleOrDefaultAsync(cancellationToken);
 
     /// <inheritdoc />
@@ -34,6 +36,6 @@ public class GuildRepository : IGuildRepository
             .AddAsync(guild, cancellationToken);
 
         return result.Entity
-            .MapTo<GuildResponse>();
+            .MapTo<GuildResponse>(_mapperProvider);
     }
 }

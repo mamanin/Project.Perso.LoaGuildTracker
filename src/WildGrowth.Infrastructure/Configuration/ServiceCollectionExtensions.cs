@@ -2,7 +2,7 @@
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 using WildGrowth.Application;
-using WildGrowth.Infrastructure;
+using WildGrowth.Infrastructure.Behaviors;
 
 namespace WildGrowth.Configuration;
 
@@ -15,21 +15,30 @@ public static class ServiceCollectionExtensions
     ///     Add handling buses to the service collection.
     /// </summary>
     /// <param name="services"></param>
+    /// <returns></returns>
+    public static void AddHandlingBuses(this IServiceCollection services)
+    {
+        // Add unit of work behaviors
+        services.AddTransient(typeof(IPipelineBehavior<,>), typeof(UnitOfWorkTableBehavior<,>));
+        services.AddTransient(typeof(IPipelineBehavior<,>), typeof(UnitOfWorkApplicationBehavior<,>));
+
+        // Add command and query buses
+        services.AddScoped<ICommandBus, CommandBus>();
+        services.AddScoped<IQueryBus, QueryBus>();
+    }
+    
+    /// <summary>
+    ///     Add handling buses to the service collection from a given assembly.
+    /// </summary>
+    /// <param name="services"></param>
     /// <param name="targetAssembly"></param>
     /// <returns></returns>
-    public static void AddHandlingBuses(this IServiceCollection services, Assembly targetAssembly)
+    public static void AddHandlingBusesFromAssembly(this IServiceCollection services, Assembly targetAssembly)
     {
         // Add mediatR and register all handlers
         services.AddMediatR(
             c => c.RegisterServicesFromAssembly(targetAssembly)
         );
-
-        services.AddTransient(typeof(IPipelineBehavior<,>), typeof(UnitOfWorkApplicationBehavior<,>));
-        services.AddTransient(typeof(IPipelineBehavior<,>), typeof(UnitOfWorkTableBehavior<,>));
-
-        // Add command and query buses
-        services.AddScoped<ICommandBus, CommandBus>();
-        services.AddScoped<IQueryBus, QueryBus>();
 
         // Register all query handler in target assembly
         services.RegisterAllHandlers(

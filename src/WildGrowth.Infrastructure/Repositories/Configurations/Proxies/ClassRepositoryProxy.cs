@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Caching.Hybrid;
+using WildGrowth.Application.Mappers;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Persistence;
 
@@ -13,8 +14,8 @@ public class ClassRepositoryProxy : ClassRepository
 
     private readonly HybridCache _hybridCache;
 
-    public ClassRepositoryProxy(HybridCache hybridCache, IApplicationContext context)
-        : base(context)
+    public ClassRepositoryProxy(HybridCache hybridCache, IApplicationContext context, IMapperProvider mapperProvider)
+        : base(context, mapperProvider)
     {
         _hybridCache = hybridCache ?? throw new ArgumentNullException(nameof(hybridCache));
     }

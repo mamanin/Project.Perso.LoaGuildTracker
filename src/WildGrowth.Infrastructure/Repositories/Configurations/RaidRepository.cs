@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using WildGrowth.Application.Mappers;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Domain.Entities.Configurations;
 using WildGrowth.Extensions;
@@ -12,10 +13,12 @@ namespace WildGrowth.Repositories.Configurations;
 public class RaidRepository : IRaidRepository
 {
     private readonly DbSet<Raid> _raids;
+    private readonly IMapperProvider _mapperProvider;
 
-    protected RaidRepository(IApplicationContext context)
+    protected RaidRepository(IApplicationContext context, IMapperProvider mapperProvider)
     {
-        _raids = context.Raids ?? throw new ArgumentNullException(nameof(context.Raids));
+        _raids = context.Raids ?? throw new ArgumentNullException(nameof(context));
+        _mapperProvider = mapperProvider ?? throw new ArgumentNullException(nameof(mapperProvider));
     }
 
     /// <inheritdoc />
@@ -23,6 +26,6 @@ public class RaidRepository : IRaidRepository
         => _raids
             .AsNoTracking()
             .OrderBy(r => r.Order)
-            .ProjectTo<RaidResponse>()
+            .ProjectTo<RaidResponse>(_mapperProvider)
             .ToConfigurationListResponseAsync(cancellationToken);
 }

@@ -37,10 +37,14 @@ public class GetGuildSharedCodeQueryValidator : AbstractValidator<GetGuildShared
 public class GetGuildSharedCodeQueryHandler : IQueryHandler<GetGuildSharedCodeQuery, GuildSharedCodeResponse>
 {
     private readonly IGuildSharedCodeRepository _guildSharedCodeRepository;
+    private readonly IMapperProvider _mapperProvider;
 
-    public GetGuildSharedCodeQueryHandler(IGuildSharedCodeRepository guildSharedCodeRepository)
+    public GetGuildSharedCodeQueryHandler(
+        IGuildSharedCodeRepository guildSharedCodeRepository, 
+        IMapperProvider mapperProvider)
     {
         _guildSharedCodeRepository = guildSharedCodeRepository ?? throw new ArgumentNullException(nameof(guildSharedCodeRepository));
+        _mapperProvider = mapperProvider ?? throw new ArgumentNullException(nameof(mapperProvider));
     }
 
     /// <inheritdoc />
@@ -52,6 +56,6 @@ public class GetGuildSharedCodeQueryHandler : IQueryHandler<GetGuildSharedCodeQu
             throw new NotFoundException(nameof(GuildSharedCode), query.GuildId);
 
         return result
-            .MapTo<GuildSharedCodeResponse>();
+            .MapTo<GuildSharedCodeResponse>(_mapperProvider);
     }
 }
