@@ -67,9 +67,9 @@ public class TableContext : StorageAccountContext, ITableContext, IUnitOfWorkTab
         IOptions<TableStorageOptions> options) 
         : base(tableSetService)
     {
-        _logger = logger;
-        _publisher = publisher;
-        _options = options;
+        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _publisher = publisher ?? throw new ArgumentNullException(nameof(publisher));
+        _options = options ?? throw new ArgumentNullException(nameof(options));
     }
 
     /// <inheritdoc />

@@ -52,15 +52,14 @@ public static class ServiceCollectionExtensions
         services.AddValidatorsFromAssembly(applicationAssembly);
 
         // Add handling buses
-        services.AddHandlingBuses(applicationAssembly);
-        services.AddHandlingBuses(accessManagementAssembly);
+        services.AddHandlingBuses();
+        services.AddHandlingBusesFromAssembly(applicationAssembly);
+        services.AddHandlingBusesFromAssembly(accessManagementAssembly);
 
         // Add authentication
         services.AddAuthentication(configuration);
 
         // Add caching
-        // TODO: update nugget package when released
-#pragma warning disable EXTEXP0018
         services.AddHybridCache(options =>
         {
             options.DefaultEntryOptions = new HybridCacheEntryOptions
@@ -68,7 +67,6 @@ public static class ServiceCollectionExtensions
                 Expiration = TimeSpan.FromDays(1)
             };
         });
-#pragma warning restore EXTEXP0018
 
         // Add CORS
         services.AddCors(options =>

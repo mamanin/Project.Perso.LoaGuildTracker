@@ -15,43 +15,36 @@ public static class ServiceCollectionExtensions
     ///     Add handling buses to the service collection.
     /// </summary>
     /// <param name="services"></param>
+    /// <returns></returns>
+    public static void AddHandlingBuses(this IServiceCollection services)
+    {
+        // Add unit of work behaviors
+        services.AddTransient(typeof(IPipelineBehavior<,>), typeof(UnitOfWorkTableBehavior<,>));
+        services.AddTransient(typeof(IPipelineBehavior<,>), typeof(UnitOfWorkApplicationBehavior<,>));
+
+        // Add command and query buses
+        services.AddScoped<ICommandBus, CommandBus>();
+        services.AddScoped<IQueryBus, QueryBus>();
+    }
+    
+    /// <summary>
+    ///     Add handling buses to the service collection from a given assembly.
+    /// </summary>
+    /// <param name="services"></param>
     /// <param name="targetAssembly"></param>
     /// <returns></returns>
-    public static void AddHandlingBuses(this IServiceCollection services, Assembly targetAssembly)
+    public static void AddHandlingBusesFromAssembly(this IServiceCollection services, Assembly targetAssembly)
     {
         // Add mediatR and register all handlers
         services.AddMediatR(
             c => c.RegisterServicesFromAssembly(targetAssembly)
         );
 
-        // Add unit of work behaviors
-        services.TryAddTransientExact(typeof(IPipelineBehavior<,>), typeof(UnitOfWorkApplicationBehavior<,>));
-        services.TryAddTransientExact(typeof(IPipelineBehavior<,>), typeof(UnitOfWorkTableBehavior<,>));
-
-        // Add command and query buses
-        services.AddScoped<ICommandBus, CommandBus>();
-        services.AddScoped<IQueryBus, QueryBus>();
-
         // Register all query handler in target assembly
         services.RegisterAllHandlers(
             targetAssembly,
             typeof(IQueryHandler<,>)
         );
-    }
-
-    /// <summary>
-    ///     Adds a new transient registration to the service collection only when no existing registration of the same service type and implementation type exists.
-    ///     In contrast to TryAddTransient, which only checks the service type.
-    /// </summary>
-    /// <param name="services">The service collection</param>
-    /// <param name="serviceType">Service type</param>
-    /// <param name="implementationType">Implementation type</param>
-    private static void TryAddTransientExact(this IServiceCollection services, Type serviceType, Type implementationType)
-    {
-        if (services.Any(reg => reg.ServiceType == serviceType && reg.ImplementationType == implementationType))
-            return;
-
-        services.AddTransient(serviceType, implementationType);
     }
 
     /// <summary>
