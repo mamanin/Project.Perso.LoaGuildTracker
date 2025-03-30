@@ -33,5 +33,5 @@ public class GetGuildsQueryHandler : IQueryHandler<GetGuildsQuery, Dictionary<Gu
 
     /// <inheritdoc />
     public Task<Dictionary<Guid, string>> HandleAsync(GetGuildsQuery query, CancellationToken cancellationToken = default)
-        => _userGuildRelationRepository.GetDictionaryByUserIdAsync(query.ObjectId!.Value, cancellationToken);
+        => _userGuildRelationRepository.GetDictionaryByUserIdAsync(query.UserId, cancellationToken);
 }

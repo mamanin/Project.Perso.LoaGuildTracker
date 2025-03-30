@@ -17,6 +17,12 @@ public abstract class InjectableObjectIdRequest
     /// </summary>
     [BindNever]
     public Guid? ObjectId { get; set; }
+    
+    /// <summary>
+    ///     The user id.
+    /// </summary>
+    /// <exception cref="ArgumentNullException"></exception>
+    public Guid UserId => ObjectId ?? throw new ArgumentNullException(nameof(ObjectId));
 }
 
 /// <summary>
@@ -26,10 +32,8 @@ public class InjectableUserIdRequestValidator : AbstractValidator<InjectableObje
 {
     public InjectableUserIdRequestValidator()
     {
-        RuleFor(x => x.ObjectId.HasValue)
-            .Equal(true);
-
-        RuleFor(x => x.ObjectId!.Value)
-            .NotEmpty();
+        RuleFor(x => x.ObjectId)
+            .Must(x => x.HasValue)
+            .Must(x => !string.IsNullOrWhiteSpace(x?.ToString()));
     }
 }

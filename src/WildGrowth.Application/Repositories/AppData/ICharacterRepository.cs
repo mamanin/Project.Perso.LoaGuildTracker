@@ -1,5 +1,4 @@
-﻿using WildGrowth.Application.Models.Responses;
-using WildGrowth.Domain.Entities.AppData;
+﻿using WildGrowth.Domain.Entities.AppData;
 
 namespace WildGrowth.Repositories.AppData;
 
@@ -30,6 +29,7 @@ public interface ICharacterRepository
     /// </summary>
     /// <param name="ids"></param>
     /// <param name="cancellationToken"></param>
+    /// <typeparam name="T"></typeparam>
     /// <returns></returns>
     Task<T[]> GetManyAsync<T>(IEnumerable<Guid> ids, CancellationToken cancellationToken = default);
 
@@ -39,5 +39,5 @@ public interface ICharacterRepository
     /// <param name="character"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<CharacterResponse> CreateAsync(Character character, CancellationToken cancellationToken = default);
+    Task<Character> CreateAsync(Character character, CancellationToken cancellationToken = default);
 }

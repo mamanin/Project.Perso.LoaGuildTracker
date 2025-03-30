@@ -13,6 +13,11 @@ public interface IApplicationContext
     ///     <see cref="User"/> DbSet.
     /// </summary>
     DbSet<User> Users { get; }
+    
+    /// <summary>
+    ///     <see cref="UserPreferences"/> DbSet.
+    /// </summary>
+    DbSet<UserPreferences> UsersPreferences { get; }
 
     /// <summary>
     ///     <see cref="Character"/> DbSet.
@@ -23,7 +28,6 @@ public interface IApplicationContext
     ///     <see cref="Guild"/> DbSet.
     /// </summary>
     DbSet<Guild> Guilds { get; }
-
 
     /// <summary>
     ///     <see cref="Raid"/> DbSet.

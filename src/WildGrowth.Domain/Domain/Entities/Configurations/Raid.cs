@@ -28,8 +28,6 @@ public record Raid : ConfigurationDocumentEntity
     /// </summary>
     public required ICollection<StringValueEntity<ICollection<Gate>>> GatesPersistence { get; init; } = default!;
 
-    /// <summary>
-    ///     EF Private constructor.
-    /// </summary>
+    // EF Private constructor.
     private Raid() { }
 }

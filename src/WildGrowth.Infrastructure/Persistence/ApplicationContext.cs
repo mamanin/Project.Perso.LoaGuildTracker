@@ -22,10 +22,13 @@ public class ApplicationContext : DbContext, IUnitOfWorkApplicationBehavior, IAp
     private readonly CosmosOptions _cosmosOptions;
 
     /// <inheritdoc />
-    public DbSet<Character> Characters => Set<Character>();
+    public DbSet<User> Users => Set<User>();
 
     /// <inheritdoc />
-    public DbSet<User> Users => Set<User>();
+    public DbSet<UserPreferences> UsersPreferences => Set<UserPreferences>();
+
+    /// <inheritdoc />
+    public DbSet<Character> Characters => Set<Character>();
 
     /// <inheritdoc />
     public DbSet<Guild> Guilds => Set<Guild>();
