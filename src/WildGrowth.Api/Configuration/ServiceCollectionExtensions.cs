@@ -128,7 +128,7 @@ public static class ServiceCollectionExtensions
         );
         services.AddScoped<IApplicationContext>(provider => provider.GetRequiredService<ApplicationContext>());
         services.AddScoped<IUnitOfWorkApplicationBehavior>(provider => provider.GetRequiredService<ApplicationContext>());
-        
+
         // Add mappers
         services.AddSingleton<IMapperProvider, MapperProvider>();
 

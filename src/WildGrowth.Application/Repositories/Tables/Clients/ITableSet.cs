@@ -11,7 +11,7 @@ public interface ITableSet
     ///     Checks if the client has a transaction.
     /// </summary>
     bool HasTransactionActions { get; }
-    
+
     /// <summary>
     ///     The entities to be submitted in a transaction.
     /// </summary>
@@ -54,7 +54,7 @@ public interface ITableSet<T> : ITableSet where T : class, ITableEntity
     /// <param name="entity"></param>
     /// <returns></returns>
     void Create(T entity);
-    
+
     /// <summary>
     ///     Updates an entity.
     /// </summary>

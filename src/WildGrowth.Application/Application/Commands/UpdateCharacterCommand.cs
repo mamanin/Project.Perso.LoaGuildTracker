@@ -47,7 +47,7 @@ public class UpdateCharacterCommandHandler : IRequestHandler<UpdateCharacterComm
     private readonly IMapperProvider _mapperProvider;
 
     public UpdateCharacterCommandHandler(
-        ICharacterRepository characterRepository, 
+        ICharacterRepository characterRepository,
         IMapperProvider mapperProvider)
     {
         _characterRepository = characterRepository ?? throw new ArgumentNullException(nameof(characterRepository));

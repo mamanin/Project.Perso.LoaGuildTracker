@@ -14,7 +14,7 @@ public interface IGuildRepository
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
     Task<Guild?> GetEntityAsync(Guid id, CancellationToken cancellationToken = default);
-    
+
     /// <summary>
     ///     Get a <see cref="Guild"/> entity by its id.
     /// </summary>

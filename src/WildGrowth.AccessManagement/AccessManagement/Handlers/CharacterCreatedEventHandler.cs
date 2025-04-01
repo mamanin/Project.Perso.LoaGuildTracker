@@ -27,7 +27,7 @@ public class CharacterCreatedEventHandler : INotificationHandler<CharacterCreate
         _userAccessRoleRepository.CreateMany(
             _userAccessRoleFactory.Create(notification)
         );
-        
+
         return Task.CompletedTask;
     }
 }

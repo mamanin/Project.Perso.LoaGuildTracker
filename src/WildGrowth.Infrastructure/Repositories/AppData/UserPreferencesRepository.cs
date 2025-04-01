@@ -15,7 +15,7 @@ public class UserPreferencesRepository : IUserPreferencesRepository
     {
         _userPreferences = context.UsersPreferences ?? throw new ArgumentNullException(nameof(context));
     }
-    
+
     /// <inheritdoc />
     public async Task<UserPreferences> CreateAsync(UserPreferences userPreferences, CancellationToken cancellationToken = default)
     {

@@ -32,7 +32,7 @@ public class GuildEndpoint : IEndpoint
                 ) =>
                 {
                     var result = await bus.SendQueryAsync<GetGuildsQuery, Dictionary<Guid, string>>(
-                        query, 
+                        query,
                         cancellationToken
                     );
 
@@ -59,7 +59,7 @@ public class GuildEndpoint : IEndpoint
                 ) =>
                 {
                     var result = await bus.SendQueryAsync<GetGuildQuery, GuildResponse>(
-                        query, 
+                        query,
                         cancellationToken
                     );
 

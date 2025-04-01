@@ -13,7 +13,7 @@ namespace WildGrowth.Repositories.Tables;
 public class UserAccessRoleRepository : BaseTableRepository, IUserAccessRoleRepository
 {
     private readonly ITableSet<UserAccessRole> _client;
-    
+
     public UserAccessRoleRepository(ITableContext context)
     {
         _client = context.UserAccessRoles;

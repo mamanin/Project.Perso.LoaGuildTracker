@@ -27,7 +27,7 @@ public class CharacterCreatedEventHandler : INotificationHandler<CharacterCreate
                 notification.CharacterId,
                 notification.CharacterName)
         );
-        
+
         return Task.CompletedTask;
     }
 }

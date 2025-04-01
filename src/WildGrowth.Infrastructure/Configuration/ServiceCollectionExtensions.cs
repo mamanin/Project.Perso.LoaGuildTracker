@@ -26,7 +26,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<ICommandBus, CommandBus>();
         services.AddScoped<IQueryBus, QueryBus>();
     }
-    
+
     /// <summary>
     ///     Add handling buses to the service collection from a given assembly.
     /// </summary>

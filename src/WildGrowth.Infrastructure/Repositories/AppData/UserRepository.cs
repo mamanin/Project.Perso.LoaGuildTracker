@@ -22,7 +22,7 @@ public class UserRepository : IUserRepository
     }
 
     /// <inheritdoc />
-    public async Task<User?> GetEntityAsync(Guid id, CancellationToken cancellationToken = default) 
+    public async Task<User?> GetEntityAsync(Guid id, CancellationToken cancellationToken = default)
         => await _users
             .FindAsync([$"{DocumentType.UserDocument}|{id}"], cancellationToken);
 

@@ -23,7 +23,7 @@ public static class TransactionActionsExtensions
         var actionsByPartitionKeyGroups = source
             .GroupBy(x => x.Entity.PartitionKey)
             .ToList();
-        
+
         foreach (var actionsByPartitionKeyGroup in actionsByPartitionKeyGroups)
         {
             var actions = actionsByPartitionKeyGroup
@@ -31,7 +31,7 @@ public static class TransactionActionsExtensions
                 .Select(MergeTransactionActionsByRowKey)
                 .OfType<TableTransactionAction>()
                 .ToList();
-            
+
             if (actions.Count == 0)
                 continue;
 

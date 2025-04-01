@@ -33,7 +33,7 @@ public record UserPreferences : DocumentEntity
 
     // EF Private constructor.
     private UserPreferences() { }
-    
+
     /// <summary>
     ///     Create a new <see cref="UserPreferences"/>.
     /// </summary>

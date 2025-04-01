@@ -13,7 +13,7 @@ public interface IApplicationContext
     ///     <see cref="User"/> DbSet.
     /// </summary>
     DbSet<User> Users { get; }
-    
+
     /// <summary>
     ///     <see cref="UserPreferences"/> DbSet.
     /// </summary>

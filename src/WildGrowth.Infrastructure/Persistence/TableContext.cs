@@ -22,36 +22,31 @@ public class TableContext : StorageAccountContext, ITableContext, IUnitOfWorkTab
     ///     Options for the <see cref="TableContext"/>.
     /// </summary>
     private readonly IOptions<TableStorageOptions> _options;
-    
+
     /// <summary>
     ///     Logger for the <see cref="TableContext"/>.
     /// </summary>
     private readonly ILogger<TableContext> _logger;
-    
+
     /// <summary>
     ///     Publisher for the <see cref="TableContext"/>.
     /// </summary>
     private readonly IPublisher _publisher;
-    
+
     /// <inheritdoc />
-    public ITableSet<GuildCharacterRelation> GuildCharacterRelations
-        => Set<GuildCharacterRelation>(_options.Value.GuildCharacterTableName);
-    
+    public ITableSet<GuildCharacterRelation> GuildCharacterRelations => Set<GuildCharacterRelation>(_options.Value.GuildCharacterTableName);
+
     /// <inheritdoc />
-    public ITableSet<UserGuildRelation> UserGuildRelations
-        => Set<UserGuildRelation>(_options.Value.UserGuildTableName);
-    
+    public ITableSet<UserGuildRelation> UserGuildRelations => Set<UserGuildRelation>(_options.Value.UserGuildTableName);
+
     /// <inheritdoc />
-    public ITableSet<UserCharacterRelation> UserCharacterRelations
-        => Set<UserCharacterRelation>(_options.Value.UserCharacterTableName);
-    
+    public ITableSet<UserCharacterRelation> UserCharacterRelations => Set<UserCharacterRelation>(_options.Value.UserCharacterTableName);
+
     /// <inheritdoc />
-    public ITableSet<GuildSharedCode> GuildSharedCodes
-        => Set<GuildSharedCode>(_options.Value.GuildSharedCodeTableName);
-    
+    public ITableSet<GuildSharedCode> GuildSharedCodes => Set<GuildSharedCode>(_options.Value.GuildSharedCodeTableName);
+
     /// <inheritdoc />
-    public ITableSet<UserAccessRole> UserAccessRoles
-        => Set<UserAccessRole>(_options.Value.UserAccessRolesTableName);
+    public ITableSet<UserAccessRole> UserAccessRoles => Set<UserAccessRole>(_options.Value.UserAccessRolesTableName);
 
     /// <summary>
     ///     Initializes a new instance of the <see cref="TableContext"/> class.
@@ -61,10 +56,10 @@ public class TableContext : StorageAccountContext, ITableContext, IUnitOfWorkTab
     /// <param name="publisher"></param>
     /// <param name="options"></param>
     public TableContext(
-        TableSetService tableSetService, 
-        ILogger<TableContext> logger, 
+        TableSetService tableSetService,
+        ILogger<TableContext> logger,
         IPublisher publisher,
-        IOptions<TableStorageOptions> options) 
+        IOptions<TableStorageOptions> options)
         : base(tableSetService)
     {
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
@@ -76,7 +71,7 @@ public class TableContext : StorageAccountContext, ITableContext, IUnitOfWorkTab
     public async Task SaveChangesAndPublishEventsAsync(CancellationToken cancellationToken = default)
     {
         await Task.WhenAll(TablesSets.Select(tableSet => PublishEventsAsync(tableSet, cancellationToken)));
-        
+
         await SaveChangesAsync(cancellationToken);
     }
 
@@ -85,13 +80,13 @@ public class TableContext : StorageAccountContext, ITableContext, IUnitOfWorkTab
     /// </summary>
     /// <param name="tableSet"></param>
     /// <param name="cancellationToken"></param>
-    private async Task PublishEventsAsync(ITableSet tableSet, CancellationToken cancellationToken = default) 
+    private async Task PublishEventsAsync(ITableSet tableSet, CancellationToken cancellationToken = default)
     {
         var notifyingTableEntities = tableSet
             .Entities
             .OfType<NotifyingTableEntity>()
             .ToList();
-        
+
         foreach (var domainEvent in notifyingTableEntities.SelectMany(e => e.DomainEvents))
         {
             _logger.InfoPublishingDomainEvent(domainEvent.GetType().Name);

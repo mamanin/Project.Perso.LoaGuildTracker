@@ -20,7 +20,7 @@ public class GuildRepository : IGuildRepository
         _guilds = context.Guilds ?? throw new ArgumentNullException(nameof(context));
         _mapperProvider = mapperProvider ?? throw new ArgumentNullException(nameof(mapperProvider));
     }
-    
+
     /// <inheritdoc />
     public async Task<Guild?> GetEntityAsync(Guid id, CancellationToken cancellationToken = default)
         => await _guilds

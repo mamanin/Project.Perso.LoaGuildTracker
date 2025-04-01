@@ -17,7 +17,7 @@ public abstract class InjectableObjectIdRequest
     /// </summary>
     [BindNever]
     public Guid? ObjectId { get; set; }
-    
+
     /// <summary>
     ///     The user id.
     /// </summary>

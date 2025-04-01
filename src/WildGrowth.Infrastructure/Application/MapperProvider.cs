@@ -16,27 +16,27 @@ public class MapperProvider : IMapperProvider
             .Where(t =>
                 t.GetCustomAttributes<ProjectableAttribute>(false).Any())
             .ToList();
-        
+
         _methodInfos = mappers
             .SelectMany(mapperType =>
                 mapperType
                     .GetMethods()
-                    .Where(m => 
+                    .Where(m =>
                         m.GetParameters().Length == 1
                         && m.ReturnType != typeof(void)
                         && m.ReturnType != typeof(Task<>)))
             .ToList();
     }
-    
+
     /// <inheritdoc />
     public MethodInfo RetrieveMapperMethod<TOut>(Type tIn)
     {
-        var methods =  _methodInfos
+        var methods = _methodInfos
             .Where(m =>
                 m.GetParameters()[0].ParameterType == tIn
                 && m.ReturnType == typeof(TOut))
             .ToList();
-        
+
         return methods.Count switch
         {
             1 => methods.First(),

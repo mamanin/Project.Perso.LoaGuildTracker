@@ -14,7 +14,7 @@ public interface IUserRepository
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
     Task<User?> GetEntityAsync(Guid id, CancellationToken cancellationToken = default);
-    
+
     /// <summary>
     ///     Get a <see cref="User"/> entity by its id.
     /// </summary>

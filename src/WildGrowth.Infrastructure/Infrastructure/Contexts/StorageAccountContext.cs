@@ -13,12 +13,12 @@ public class StorageAccountContext
     ///     Service for creating <see cref="TableSet{T}"/>.
     /// </summary>
     private readonly TableSetService _setService;
-    
+
     /// <summary>
     ///     Dictionary of <see cref="ITableSet"/> for the specified tables.
     /// </summary>
     private Dictionary<(string TableName, Type Type), ITableSet>? _tables;
-    
+
     /// <summary>
     ///     Gets registered the <see cref="ITableSet"/>.
     /// </summary>
@@ -73,7 +73,7 @@ public class StorageAccountContext
         {
             if (!set.HasTransactionActions)
                 continue;
-                
+
             await set.SaveChangesAsync(cancellationToken);
         }
     }

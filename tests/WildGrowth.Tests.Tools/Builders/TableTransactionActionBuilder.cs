@@ -11,7 +11,7 @@ public static class TableTransactionActionBuilder
     {
         var partitionKey = fixture.Create<string>();
         var rowKey = fixture.Create<string>();
-        
+
         return types.Select(item => new TableTransactionAction(
             item,
             fixture
