@@ -10,23 +10,23 @@ namespace WildGrowth.Infrastructure.Clients;
 /// </summary>
 /// <typeparam name="T"></typeparam>
 public class TableSet<T> : TableClient, ITableSet<T> where T : class, ITableEntity
-{ 
+{
     /// <summary>
     ///     The operations batch size.
     /// </summary>
     private const int _operationsBatchSize = 100;
-    
+
     /// <summary>
     ///     The transaction actions to be submitted.
     /// </summary>
     private List<TableTransactionAction> _transactionActions { get; } = [];
-    
+
     /// <inheritdoc />
-    public bool HasTransactionActions => _transactionActions.Count != 0; 
-    
+    public bool HasTransactionActions => _transactionActions.Count != 0;
+
     /// <inheritdoc />
     public IEnumerable<ITableEntity> Entities => _transactionActions.Select(x => x.Entity);
-    
+
     /// <summary>
     ///     Initializes a new instance of the <see cref="TableSet{T}"/> class.
     /// </summary>
@@ -35,9 +35,8 @@ public class TableSet<T> : TableClient, ITableSet<T> where T : class, ITableEnti
     /// <param name="options"></param>
     /// <exception cref="ArgumentException"></exception>
     private TableSet(string connectionString, string tableName, TableClientOptions? options = null)
-        : base(connectionString, tableName, options)
-    { }
-    
+        : base(connectionString, tableName, options) { }
+
     /// <summary>
     ///     Creates a new instance of the <see cref="TableSet{T}"/> class.
     /// </summary>
@@ -46,7 +45,8 @@ public class TableSet<T> : TableClient, ITableSet<T> where T : class, ITableEnti
     /// <param name="options"></param>
     /// <typeparam name="TEntity"></typeparam>
     /// <returns></returns>
-    public static TableSet<TEntity> Create<TEntity>(string connectionString, string tableName, TableClientOptions? options = null) where TEntity : class, ITableEntity
+    public static TableSet<TEntity> Create<TEntity>(string connectionString, string tableName, TableClientOptions? options = null)
+        where TEntity : class, ITableEntity
         => new(connectionString, tableName, options);
 
     #region Get Methods
@@ -81,6 +81,10 @@ public class TableSet<T> : TableClient, ITableSet<T> where T : class, ITableEnti
 
     /// <inheritdoc />
     public void Create(T entity)
+        => RegisterAction(TableTransactionActionType.Add, entity);
+
+    /// <inheritdoc />
+    public void Update(T entity)
         => RegisterAction(TableTransactionActionType.UpsertReplace, entity);
 
     /// <inheritdoc />
@@ -95,19 +99,16 @@ public class TableSet<T> : TableClient, ITableSet<T> where T : class, ITableEnti
     /// <exception cref="NotImplementedException"></exception>
     private void RegisterAction(TableTransactionAction transactionAction)
         => _transactionActions.Add(transactionAction);
-    
-    /// <summary>
-    ///     Registers an action to be executed in a transaction.
-    /// </summary>
-    /// <param name="actionType"></param>
-    /// <param name="entity"></param>
-    /// <returns></returns>
-    /// <exception cref="NotImplementedException"></exception>
-    private void RegisterAction(TableTransactionActionType actionType, T entity)
-        => RegisterAction(new TableTransactionAction(actionType, entity));
 
     /// <inheritdoc />
-    public void RegisterActions(IEnumerable<TableTransactionAction> transactionActions)
+    public void RegisterAction(TableTransactionActionType actionType, T entity)
+        => RegisterAction(new TableTransactionAction(actionType, entity));
+
+    /// <summary>
+    ///     Registers actions to be executed in a transaction.
+    /// </summary>
+    /// <param name="transactionActions"></param>
+    private void RegisterActions(IEnumerable<TableTransactionAction> transactionActions)
         => _transactionActions.AddRange(transactionActions);
 
     /// <inheritdoc />
