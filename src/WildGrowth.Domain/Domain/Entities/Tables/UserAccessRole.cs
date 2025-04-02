@@ -39,7 +39,7 @@ public record UserAccessRole : NotifyingTableEntity
     /// <summary>
     ///     Roles of the user.
     /// </summary>
-    public string RolesPersistence { get; set; } = string.Empty;
+    public string RolesPersistence { get; init; } = string.Empty;
 
     /// <summary>
     ///     Create a new <see cref="UserAccessRole"/>.

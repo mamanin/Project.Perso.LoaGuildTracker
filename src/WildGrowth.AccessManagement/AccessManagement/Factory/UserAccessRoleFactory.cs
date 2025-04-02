@@ -37,7 +37,7 @@ public class UserAccessRoleFactory : IUserAccessRoleFactory
         {
             UserCreatedEvent e =>
             [
-                UserAccessRole.Create(e.UserId, $"/{RoutesSegments.GroupPath}/{RoutesSegments.Users}", [Roles.UserBase]),
+                UserAccessRole.Create(e.UserId, $"/{RoutesSegments.GroupPath}/{RoutesSegments.Users}", [Roles.UserDefault]),
                 UserAccessRole.Create(e.UserId, $"/{RoutesSegments.GroupPath}/{RoutesSegments.Configuration}", [Roles.ConfigurationReader]),
                 UserAccessRole.Create(e.UserId, $"/{RoutesSegments.GroupPath}/{RoutesSegments.Characters}", [Roles.CharacterDefault]),
                 UserAccessRole.Create(e.UserId, $"/{RoutesSegments.GroupPath}/{RoutesSegments.Guilds}", [Roles.GuildDefault])
