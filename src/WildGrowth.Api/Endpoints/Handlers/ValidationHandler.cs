@@ -27,7 +27,7 @@ public class ValidationHandler<T> : IEndpointFilter where T : class
         EndpointFilterDelegate next)
     {
         if (context.Arguments.SingleOrDefault(a => a?.GetType() == typeof(T)) is not T objectToValidate)
-            return ProblemDetailsResultsExtension.BadRequest("Unable to validate the parameters.");
+            throw new ValidationException("Unable to validate the parameters.");
 
         var validationResult = await _validator.ValidateAsync(objectToValidate);
 

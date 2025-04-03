@@ -1,6 +1,7 @@
 ﻿using WildGrowth.AccessManagement.Configurations;
 using WildGrowth.AccessManagement.Services;
 using WildGrowth.AccessManagement.Types;
+using WildGrowth.Application.Models.Exceptions;
 using WildGrowth.Extensions;
 using WildGrowth.Utils;
 
@@ -32,12 +33,13 @@ public class AccessManagementHandler : IEndpointFilter
     }
 
     /// <inheritdoc />
+    /// <exception cref="ArgumentNullException"></exception>
     public async ValueTask<object?> InvokeAsync(EndpointFilterInvocationContext context, EndpointFilterDelegate next)
     {
         var actionType = _actionType ?? ActionTypeConfiguration.GetKeyByMethod(context.HttpContext.Request.Method);
 
         if (!actionType.HasValue || !ActionTypeConfiguration.ActionContainsMethod(actionType.Value, context.HttpContext.Request.Method))
-            return ProblemDetailsResultsExtension.ServerError($"Unable to determine the {nameof(ActionType)}.");
+            throw new ArgumentException(nameof(ActionType));
 
         var hasAccess = await _authenticationService.HasAccessAsync(
             context.HttpContext.User.GetUserId(),
@@ -48,7 +50,7 @@ public class AccessManagementHandler : IEndpointFilter
         );
 
         if (!hasAccess)
-            return ProblemDetailsResultsExtension.Forbidden();
+            throw new ForbiddenException();
 
         return await next(context);
     }

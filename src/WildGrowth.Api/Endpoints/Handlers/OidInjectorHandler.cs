@@ -17,7 +17,7 @@ public class OidInjectorHandler : IEndpointFilter
         var userId = context.HttpContext.User.GetUserId();
 
         if (context.Arguments.SingleOrDefault(x => x is InjectableObjectIdRequest) is not InjectableObjectIdRequest query)
-            return ProblemDetailsResultsExtension.ServerError($"The query must implement {nameof(InjectableObjectIdRequest)} to be able to inject the oid.");
+            throw new ArgumentException(nameof(InjectableObjectIdRequest));
 
         query.ObjectId = userId;
 

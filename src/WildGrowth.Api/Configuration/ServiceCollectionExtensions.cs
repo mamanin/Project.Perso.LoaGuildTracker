@@ -134,10 +134,13 @@ public static class ServiceCollectionExtensions
 
         // Add repositories
         services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<IUserPreferencesRepository, IUserPreferencesRepository>();
         services.AddScoped<ICharacterRepository, CharacterRepository>();
         services.AddScoped<IGuildRepository, GuildRepository>();
+        
         services.AddScoped<IRaidRepository, RaidRepositoryProxy>();
         services.AddScoped<IClassRepository, ClassRepositoryProxy>();
+        
         services.AddScoped<IUserAccessRoleRepository, UserAccessRoleRepository>();
         services.AddScoped<IUserCharacterRelationRepository, UserCharacterRelationRepository>();
         services.AddScoped<IUserGuildRelationRepository, UserGuildRelationRepository>();
