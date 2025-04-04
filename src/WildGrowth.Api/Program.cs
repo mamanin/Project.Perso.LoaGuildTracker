@@ -1,5 +1,4 @@
 using WildGrowth.Configuration;
-using WildGrowth.Configuration.Constants;
 using WildGrowth.Endpoints.Abstractions;
 using WildGrowth.Extensions;
 
@@ -18,7 +17,7 @@ logger.InfoApplicationConfigurationDone();
 
 // Map all endpoints 
 app
-    .MapGroup(RoutesSegments.GroupPath)
+    .MapGroup("api")
     .MapAllEndpoints();
 
 // Configure the HTTP request pipeline.

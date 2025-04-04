@@ -1,5 +1,4 @@
-﻿using WildGrowth.Configuration.Constants;
-using WildGrowth.Constants;
+﻿using WildGrowth.Constants;
 using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Domain.Events;
 using WildGrowth.Domain.Events.Abstractions;
@@ -37,29 +36,26 @@ public class UserAccessRoleFactory : IUserAccessRoleFactory
         {
             UserCreatedEvent e =>
             [
-                UserAccessRole.Create(e.UserId, $"/{RoutesSegments.GroupPath}/{RoutesSegments.Users}", [Roles.UserDefault]),
-                UserAccessRole.Create(e.UserId, $"/{RoutesSegments.GroupPath}/{RoutesSegments.Configuration}", [Roles.ConfigurationReader]),
-                UserAccessRole.Create(e.UserId, $"/{RoutesSegments.GroupPath}/{RoutesSegments.Characters}", [Roles.CharacterDefault]),
-                UserAccessRole.Create(e.UserId, $"/{RoutesSegments.GroupPath}/{RoutesSegments.Guilds}", [Roles.GuildDefault])
+                UserAccessRole.Create(e.UserId, "/api/users", [Roles.UserDefault]),
+                UserAccessRole.Create(e.UserId, "/api/configs", [Roles.ConfigurationReader]),
+                UserAccessRole.Create(e.UserId, "/api/characters", [Roles.CharacterDefault]),
+                UserAccessRole.Create(e.UserId, "/api/guilds", [Roles.GuildDefault])
             ],
             CharacterCreatedEvent e =>
             [
-                UserAccessRole.Create(e.UserId, $"/{RoutesSegments.GroupPath}/{RoutesSegments.Characters}/{e.CharacterId}", [Roles.CharacterOwner])
+                UserAccessRole.Create(e.UserId, $"/api/characters/{e.CharacterId}", [Roles.CharacterOwner])
             ],
             GuildCreatedEvent e =>
             [
-                UserAccessRole.Create(e.UserId, $"/{RoutesSegments.GroupPath}/{RoutesSegments.Guilds}/{e.GuildId}", [Roles.GuildOwner, Roles.GuildMember]),
+                UserAccessRole.Create(e.UserId, $"/api/guilds/{e.GuildId}", [Roles.GuildOwner, Roles.GuildMember]),
             ],
             GuildRegistrationCreatedEvent e =>
             [
-                UserAccessRole.Create(e.UserId, $"/{RoutesSegments.GroupPath}/{RoutesSegments.Guilds}/{e.GuildId}", [Roles.GuildMember])
+                UserAccessRole.Create(e.UserId, $"/api/guilds/{e.GuildId}", [Roles.GuildMember])
             ],
             GuildCharacterRegistrationCreatedEvent e =>
             [
-                UserAccessRole.Create(
-                    e.UserId,
-                    $"/{RoutesSegments.GroupPath}/{RoutesSegments.Guilds}/{e.GuildId}/{RoutesSegments.Characters}/{e.CharacterId}",
-                    [Roles.GuildCharacterOwner])
+                UserAccessRole.Create(e.UserId, $"/api/guilds/{e.GuildId}/characters/{e.CharacterId}", [Roles.GuildCharacterOwner])
             ],
             _ => []
         };
@@ -70,8 +66,7 @@ public class UserAccessRoleFactory : IUserAccessRoleFactory
         {
             GuildCharacterRegistrationRemovedEvent e =>
             [
-                $"/{RoutesSegments.GroupPath}/{RoutesSegments.Guilds}/{e.GuildId}/{RoutesSegments.Characters}/{e.CharacterId}"
-                    .Replace("/", "%2F")
+                $"/api/guilds/{e.GuildId}/characters/{e.CharacterId}".Replace("/", "%2F")
             ],
             _ => []
         };

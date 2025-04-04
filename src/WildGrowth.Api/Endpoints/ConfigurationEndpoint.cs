@@ -1,15 +1,15 @@
 ﻿using WildGrowth.Application;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Queries;
-using WildGrowth.Configuration.Constants;
 using WildGrowth.Constants;
+using WildGrowth.Domain.Entities.Configurations.Abstractions;
 using WildGrowth.Endpoints.Abstractions;
 using WildGrowth.Endpoints.Handlers;
 
 namespace WildGrowth.Endpoints;
 
 /// <summary>
-///     Endpoint for configuration related operations.
+///     Endpoint for <see cref="ConfigurationDocumentEntity"/> related operations.
 /// </summary>
 public class ConfigurationEndpoint : IEndpoint
 {
@@ -17,12 +17,12 @@ public class ConfigurationEndpoint : IEndpoint
     public static void Register(IEndpointRouteBuilder endpoints)
     {
         var configs = endpoints
-            .MapGroup(RoutesSegments.Configuration)
+            .MapGroup("configs")
             .RequireAuthorization();
 
         configs
             .MapGet(
-                $"/{RoutesSegments.Raids}",
+                "/raids",
                 async (
                     [AsParameters] GetRaidsConfigurationQuery query,
                     IQueryBus bus,
@@ -47,7 +47,7 @@ public class ConfigurationEndpoint : IEndpoint
 
         configs
             .MapGet(
-                $"/{RoutesSegments.Classes}",
+                "/classes",
                 async (
                     [AsParameters] GetClassesConfigurationQuery query,
                     IQueryBus bus,

@@ -52,7 +52,7 @@ public static class RolesPermissionsConfiguration
                         Permissions.UserSelf, [ActionType.Create, ActionType.Update]
                     },
                     {
-                        Permissions.UserSelfPreferences, [ActionType.Get, ActionType.Update]
+                        Permissions.UserPreferences, [ActionType.Get, ActionType.Update]
                     }
                 }
             },

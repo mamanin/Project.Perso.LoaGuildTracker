@@ -11,10 +11,18 @@ namespace WildGrowth.Application.Mappers.AppData;
 public partial class UserPreferencesMap 
 {
     /// <summary>
-    ///     Map a <see cref="UserPreferences"/> to a <see cref="UserPreferencesResponse"/>.
+    ///     Map a <see cref="UserPreferences"/> to a <see cref="UserRaidsPreferencesResponse"/>.
     /// </summary>
     /// <param name="request"></param>
     /// <returns></returns>
-    [MapProperty(nameof(UserPreferences.UserId), nameof(UserPreferencesResponse.Id))]
-    public static partial UserPreferencesResponse MapToUserPreferencesResponse(UserPreferences request);
+    [MapProperty(nameof(UserPreferences.UserId), nameof(UserRaidsPreferencesResponse.Id))]
+    public static partial UserRaidsPreferencesResponse MapToUserRaidsPreferencesResponse(UserPreferences request);
+    
+    /// <summary>
+    ///     Map a <see cref="UserPreferences"/> to a <see cref="UserCharactersPreferencesResponse"/>.
+    /// </summary>
+    /// <param name="request"></param>
+    /// <returns></returns>
+    [MapProperty(nameof(UserPreferences.UserId), nameof(UserCharactersPreferencesResponse.Id))]
+    public static partial UserCharactersPreferencesResponse MapToUserCharactersPreferencesResponse(UserPreferences request);
 }

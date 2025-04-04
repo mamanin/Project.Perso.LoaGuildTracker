@@ -8,16 +8,16 @@ using WildGrowth.Repositories.AppData;
 namespace WildGrowth.Application.Queries;
 
 /// <summary>
-///     Query to get user preferences.
+///     Query to get user raids preferences.
 /// </summary>
-public class GetUserPreferencesQuery : InjectableObjectIdRequest, IQuery<UserPreferencesResponse>;
+public class GetUserRaidsPreferencesQuery : InjectableObjectIdRequest, IQuery<UserRaidsPreferencesResponse>;
 
 /// <summary>
-///     Validator for the <see cref="GetUserPreferencesQuery" />.
+///     Validator for the <see cref="GetUserRaidsPreferencesQuery" />.
 /// </summary>
-public class GetUserPreferencesQueryValidator : AbstractValidator<GetUserPreferencesQuery>
+public class GetUserRaidsPreferencesQueryValidator : AbstractValidator<GetUserRaidsPreferencesQuery>
 {
-    public GetUserPreferencesQueryValidator(
+    public GetUserRaidsPreferencesQueryValidator(
         InjectableUserIdRequestValidator injectableUserIdRequestValidator)
     {
         RuleFor(x => x as InjectableObjectIdRequest)
@@ -26,22 +26,22 @@ public class GetUserPreferencesQueryValidator : AbstractValidator<GetUserPrefere
 }
 
 /// <summary>
-///     Handler for the <see cref="GetUserPreferencesQuery" />.
+///     Handler for the <see cref="GetUserRaidsPreferencesQuery" />.
 /// </summary>
-public class GetUserPreferencesQueryHandler : IQueryHandler<GetUserPreferencesQuery, UserPreferencesResponse>
+public class GetUserRaidsPreferencesQueryHandler : IQueryHandler<GetUserRaidsPreferencesQuery, UserRaidsPreferencesResponse>
 {
     private readonly IUserPreferencesRepository _userPreferencesRepository;
 
-    public GetUserPreferencesQueryHandler(IUserPreferencesRepository userPreferencesRepository)
+    public GetUserRaidsPreferencesQueryHandler(IUserPreferencesRepository userPreferencesRepository)
     {
         _userPreferencesRepository = userPreferencesRepository;
     }
 
     /// <inheritdoc />
-    public async Task<UserPreferencesResponse> HandleAsync(GetUserPreferencesQuery query, CancellationToken cancellationToken)
+    public async Task<UserRaidsPreferencesResponse> HandleAsync(GetUserRaidsPreferencesQuery query, CancellationToken cancellationToken)
     {
         var result = await _userPreferencesRepository
-            .GetAsync<UserPreferencesResponse>(query.UserId, cancellationToken);
+            .GetAsync<UserRaidsPreferencesResponse>(query.UserId, cancellationToken);
 
         return result ?? throw new NotFoundException(nameof(UserPreferences), query.UserId);
     }
