@@ -22,7 +22,7 @@ public class ClassRepository : IClassRepository
     }
 
     /// <inheritdoc />
-    public async Task<bool> ExistsAsync(string classType, CancellationToken cancellationToken = default)
+    public virtual async Task<bool> ExistsAsync(string classType, CancellationToken cancellationToken = default)
 #pragma warning disable CA1828 // EfCore does not support AnyAsync with CosmosDb
         => await _classes
             .Where(x => x.Type == classType)

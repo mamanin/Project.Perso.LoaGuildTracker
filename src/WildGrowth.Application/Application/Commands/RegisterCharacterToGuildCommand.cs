@@ -66,6 +66,8 @@ public class RegisterCharacterToGuildCommandHandler : IRequestHandler<RegisterCh
 
         if (relation is null)
             throw new ForbiddenException();
+        
+        // TODO: check <6 characters in guild
 
         _guildCharacterRelationRepository.Create(
             GuildCharacterRelation.Create(

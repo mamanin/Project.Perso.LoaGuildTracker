@@ -39,8 +39,8 @@ public class ConfigurationEndpoint : IEndpoint
             .Authorize(Permissions.ConfigRaids)
             .Validate<GetRaidsConfigurationQuery>()
             .Produces(StatusCodes.Status200OK)
-            .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
             .WithName(nameof(GetRaidsConfigurationQuery))
             .WithSummary("Retrieve raids configuration.")
             .WithDescription("Retrieve the list of the known raids with their configuration.");
@@ -64,8 +64,8 @@ public class ConfigurationEndpoint : IEndpoint
             .Authorize(Permissions.ConfigClasses)
             .Validate<GetClassesConfigurationQuery>()
             .Produces(StatusCodes.Status200OK)
-            .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
             .WithName(nameof(GetClassesConfigurationQuery))
             .WithSummary("Retrieve classes configuration.")
             .WithDescription("Retrieve the list of the known classes with their configuration.");
