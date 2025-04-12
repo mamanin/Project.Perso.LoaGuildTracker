@@ -24,10 +24,18 @@ variables:
 stages:
 - stage: BuildAndPublish
   displayName: 'Build and Publish Docker Image'
-  jobs:  
+  jobs:   
   - job: BuildAndPushDockerImage
     displayName: 'Build and Push Docker image'
     steps:
+    - task: PowerShell@2
+      displayName: 'Log ACR Service Connection Name'
+      inputs:
+        targetType: 'inline'
+        script: |
+          Write-Host "##[debug]acrServiceConnectionName = $(acrServiceConnectionName)"
+          Write-Host "##[section]acrServiceConnectionName = $(acrServiceConnectionName)"
+
     - task: Docker@2
       displayName: 'Build and Push container image'
       inputs:
