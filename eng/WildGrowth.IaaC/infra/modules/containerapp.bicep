@@ -31,16 +31,16 @@ param containerAppEnvironmentId string
 param containerImage string = 'mcr.microsoft.com/dotnet/aspnet:9.0'
 
 @description('The number of CPU cores the container can use. Can be 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75 or 2.0')
-param cpuCore string = '1.0'
+param cpuCore string = '0.5'
 
 @description('The amount of memory (in GB) allocated to the container')
-param memorySize string = '2.0'
+param memorySize string = '1.0'
 
 @description('Min replicas')
-param minReplicas int = 1
+param minReplicas int = 0
 
 @description('Max replicas')
-param maxReplicas int = 10
+param maxReplicas int = 2
 
 @description('Application port')
 param applicationPort int = 80

@@ -19,7 +19,7 @@ var prefix = 'loawdg'
 @description('Tags for all resources')
 param tags object = {
   application: 'loawdg'
-  iacTool: 'bicep'
+  'iac-tool': 'bicep'
 }
 
 // =======================================================================
@@ -90,7 +90,7 @@ module containerRegistry './modules/containerregistry.bicep' = {
     number: '001'
     location: location
     tags: tags
-    sku: 'Standard'  // Using Standard tier for better performance and storage
+    sku: 'Basic'
     adminUserEnabled: true
   }
 }
