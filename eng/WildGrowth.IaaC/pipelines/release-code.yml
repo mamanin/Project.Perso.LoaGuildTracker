@@ -14,7 +14,7 @@ pool:
   vmImage: 'windows-latest'
 
 variables:
-  - group: loloawdgaw-infra
+  - group: loawdg
   - name: solution
     value: 'WildGrowth.sln'
   - name: apiProjectPath
