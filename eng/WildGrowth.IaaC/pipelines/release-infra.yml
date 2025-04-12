@@ -29,7 +29,7 @@ stages:
         inputs:
           deploymentMode: 'Validation'
           deploymentScope: 'Resource Group'
-          azureResourceManagerConnection: '$(serviceConnectionName)'
+          azureResourceManagerConnection: '$(armServiceConnectionName)'
           subscriptionId: '$(subscriptionId)'
           action: 'Create Or Update Resource Group'
           resourceGroupName: '$(resourceGroupName)'
@@ -44,7 +44,7 @@ stages:
         inputs:
           deploymentMode: 'Incremental'
           deploymentScope: 'Resource Group'
-          azureResourceManagerConnection: '$(serviceConnectionName)'
+          azureResourceManagerConnection: '$(armServiceConnectionName)'
           subscriptionId: '$(subscriptionId)'
           action: 'Create Or Update Resource Group'
           resourceGroupName: '$(resourceGroupName)'
