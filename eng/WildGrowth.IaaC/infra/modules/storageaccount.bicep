@@ -104,6 +104,3 @@ output tableEndpoint string = storageAccount.properties.primaryEndpoints.table
 
 @description('The queue endpoint URL of the storage account')
 output queueEndpoint string = storageAccount.properties.primaryEndpoints.queue
-
-@description('The connection string for the storage account')
-output connectionString string = 'DefaultEndpointsProtocol=https;AccountName=${storageAccount.name};EndpointSuffix=${environment().suffixes.storage};AccountKey=${listKeys(storageAccount.id, storageAccount.apiVersion).keys[0].value}'

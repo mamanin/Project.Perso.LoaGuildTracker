@@ -14,7 +14,7 @@ variables:
   - name: bicepFilePath
     value: 'eng/WildGrowth.IaaC/infra/main.bicep'
   - name: deploymentName
-    value: '$(Build.DefinitionName)-$(Build.BuildId)'
+    value: 'ReleaseInfra-$(Build.BuildId)'
 
 stages:
 - stage: DeployInfrastructure

@@ -61,6 +61,3 @@ output name string = logAnalytics.name
 
 @description('The Customer ID of the Log Analytics workspace')
 output customerId string = logAnalytics.properties.customerId
-
-@description('The primary shared key of the Log Analytics workspace')
-output sharedKey string = logAnalytics.listKeys().primarySharedKey
