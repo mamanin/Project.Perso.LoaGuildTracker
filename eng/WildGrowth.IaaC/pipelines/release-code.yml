@@ -1,0 +1,41 @@
+# Release Code Pipeline
+# This pipeline builds and deploys the application code
+
+# Manual trigger only
+trigger: none
+
+parameters:
+  - name: version
+    displayName: 'Application Version'
+    type: string
+    default: '1.0.0-alpha'
+
+pool:
+  vmImage: 'windows-latest'
+
+variables:
+  - group: loloawdgaw-infra
+  - name: solution
+    value: 'WildGrowth.sln'
+  - name: apiProjectPath
+    value: 'src/WildGrowth.Api/WildGrowth.Api.csproj'
+
+# Build and Publish the Docker image
+stages:
+- stage: BuildAndPublish
+  displayName: 'Build and Publish Docker Image'
+  jobs:  
+  - job: BuildAndPushDockerImage
+    displayName: 'Build and Push Docker image'
+    steps:
+    - task: Docker@2
+      displayName: 'Build and Push container image'
+      inputs:
+        containerRegistry: '$(serviceConnectionName)'
+        repository: '$(containerImageName)'
+        command: 'buildAndPush'
+        Dockerfile: 'src/WildGrowth.Api/Dockerfile'
+        buildContext: '$(Build.SourcesDirectory)'
+        tags: |
+          ${{ parameters.version }}
+          latest
