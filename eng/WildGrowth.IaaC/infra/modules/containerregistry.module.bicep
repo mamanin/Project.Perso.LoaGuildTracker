@@ -1,5 +1,5 @@
 // =======================================================================
-// containerregistry.bicep
+// containerregistry.module.bicep
 // -----------------------------------------------------------------------
 // Deploys an Azure Container Registry (ACR) for storing container images
 // Used by the WildGrowth application to store and manage Docker images
@@ -25,9 +25,6 @@ param tags object = {}
 @description('SKU for Container Registry')
 param sku string = 'Basic'
 
-@description('Enable admin user for Container Registry')
-param adminUserEnabled bool = true
-
 // Resource naming
 var containerRegistryName = '${prefix}acr${number}'
 
@@ -38,9 +35,6 @@ resource containerRegistry 'Microsoft.ContainerRegistry/registries@2023-07-01' =
   tags: tags
   sku: {
     name: sku
-  }
-  properties: {
-    adminUserEnabled: adminUserEnabled
   }
 }
 

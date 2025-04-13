@@ -1,6 +1,6 @@
 // filepath: c:\Projects\Perso\LostArkGuild\eng\WildGrowth.IaaC\infra\modules\storageaccount.bicep
 // =======================================================================
-// storageaccount.bicep
+// storage.module.bicep
 // -----------------------------------------------------------------------
 // Deploys an Azure Storage Account for the WildGrowth application
 // This resource provides blob, file, queue, and table storage services for
@@ -30,9 +30,6 @@ param skuName string = 'Standard_LRS'
 @description('The kind of storage account')
 param kind string = 'StorageV2'
 
-@description('Enable hierarchical namespace for the storage account (required for Data Lake Storage)')
-param enableHierarchicalNamespace bool = false
-
 // Define variable for resource name with trigram
 var storageAccountName = '${prefix}sto${number}'
 
@@ -47,47 +44,10 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2022-09-01' = {
   properties: {
     accessTier: 'Hot'
     allowBlobPublicAccess: false
-    allowSharedKeyAccess: true
-    encryption: {
-      services: {
-        blob: {
-          enabled: true
-        }
-        file: {
-          enabled: true
-        }
-        queue: {
-          enabled: true
-        }
-        table: {
-          enabled: true
-        }
-      }
-      keySource: 'Microsoft.Storage'
-    }
-    minimumTlsVersion: 'TLS1_2'
-    networkAcls: {
-      bypass: 'AzureServices'
-      defaultAction: 'Allow'
-    }
+    allowSharedKeyAccess: false
     supportsHttpsTrafficOnly: true
-    isHnsEnabled: enableHierarchicalNamespace
+    minimumTlsVersion: 'TLS1_2'
   }
-}
-
-resource blobServices 'Microsoft.Storage/storageAccounts/blobServices@2022-09-01' = {
-  parent: storageAccount
-  name: 'default'
-}
-
-resource tableServices 'Microsoft.Storage/storageAccounts/tableServices@2022-09-01' = {
-  parent: storageAccount
-  name: 'default'
-}
-
-resource queueServices 'Microsoft.Storage/storageAccounts/queueServices@2022-09-01' = {
-  parent: storageAccount
-  name: 'default'
 }
 
 @description('The name of the storage account')
@@ -95,12 +55,3 @@ output name string = storageAccount.name
 
 @description('The ID of the storage account')
 output id string = storageAccount.id
-
-@description('The blob endpoint URL of the storage account')
-output blobEndpoint string = storageAccount.properties.primaryEndpoints.blob
-
-@description('The table endpoint URL of the storage account')
-output tableEndpoint string = storageAccount.properties.primaryEndpoints.table
-
-@description('The queue endpoint URL of the storage account')
-output queueEndpoint string = storageAccount.properties.primaryEndpoints.queue

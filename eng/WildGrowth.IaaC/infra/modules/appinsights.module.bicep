@@ -1,6 +1,6 @@
 // filepath: c:\Projects\Perso\LostArkGuild\eng\WildGrowth.IaaC\infra\modules\appinsights.bicep
 // =======================================================================
-// appinsights.bicep
+// appinsights.module.bicep
 // -----------------------------------------------------------------------
 // Deploys Application Insights for the WildGrowth application
 // This resource provides application performance monitoring, usage analytics,
@@ -38,11 +38,6 @@ resource appInsights 'Microsoft.Insights/components@2020-02-02' = {
   properties: {
     Application_Type: 'web'
     WorkspaceResourceId: logAnalyticsWorkspaceId
-    publicNetworkAccessForIngestion: 'Enabled'
-    publicNetworkAccessForQuery: 'Enabled'
-    DisableIpMasking: false
-    Flow_Type: 'Redfield'
-    Request_Source: 'rest'
     IngestionMode: 'LogAnalytics'
   }
 }
@@ -53,8 +48,8 @@ output instrumentationKey string = appInsights.properties.InstrumentationKey
 @description('The connection string of the Application Insights resource')
 output connectionString string = appInsights.properties.ConnectionString
 
-@description('The app ID of the Application Insights resource')
-output appId string = appInsights.properties.AppId
+@description('The name of the Application Insights resource')
+output name string = appInsights.name
 
 @description('The ID of the Application Insights resource')
 output id string = appInsights.id

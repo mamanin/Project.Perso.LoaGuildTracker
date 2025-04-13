@@ -1,6 +1,6 @@
 // filepath: c:\Projects\Perso\LostArkGuild\eng\WildGrowth.IaaC\infra\modules\loganalytics.bicep
 // =======================================================================
-// loganalytics.bicep
+// loganalytics.module.bicep
 // -----------------------------------------------------------------------
 // Deploys a Log Analytics workspace for the WildGrowth application
 // This resource enables centralized logging and monitoring for all
@@ -28,7 +28,7 @@ param tags object = {}
 param sku string = 'PerGB2018'
 
 @description('The number of days to retain logs')
-param retentionInDays int = 15
+param retentionInDays int = 30
 
 // Define variable for resource name with trigram
 var logAnalyticsName = '${prefix}log${number}'
@@ -42,14 +42,9 @@ resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
       name: sku
     }
     retentionInDays: retentionInDays
-    features: {
-      enableLogAccessUsingOnlyResourcePermissions: true
-    }
     workspaceCapping: {
-      dailyQuotaGb: 2
+      dailyQuotaGb: 1
     }
-    publicNetworkAccessForIngestion: 'Enabled'
-    publicNetworkAccessForQuery: 'Enabled'
   }
 }
 
