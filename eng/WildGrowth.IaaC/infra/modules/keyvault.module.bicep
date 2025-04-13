@@ -30,7 +30,7 @@ param skuName string = 'standard'
 // Define variable for resource name with trigram
 var keyVaultName = '${prefix}kvt${number}'
 
-resource keyVault 'Microsoft.KeyVault/vaults@2023-02-01' = {
+resource keyVault 'Microsoft.KeyVault/vaults@2024-11-01' = {
   name: keyVaultName
   location: location
   tags: tags

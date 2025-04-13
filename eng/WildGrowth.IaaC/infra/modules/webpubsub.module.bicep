@@ -30,16 +30,14 @@ param sku object = {
   capacity: 1
 }
 
-@description('Array of hub names to create')
-param hubNames array = ['chat', 'notifications']
-
 // Define variable for resource name with trigram
 var webPubSubName = '${prefix}wps${number}'
 
-resource webPubSub 'Microsoft.SignalRService/webPubSub@2023-03-01-preview' = {
+resource webPubSub 'Microsoft.SignalRService/webPubSub@2024-03-01' = {
   name: webPubSubName
   location: location
   tags: tags
+  kind: 'WebPubSub'
   sku: {
     name: sku.name
     capacity: sku.capacity
@@ -47,32 +45,7 @@ resource webPubSub 'Microsoft.SignalRService/webPubSub@2023-03-01-preview' = {
   identity: {
     type: 'SystemAssigned'
   }
-  properties: {
-    publicNetworkAccess: 'Enabled'
-    tls: {
-      clientCertEnabled: false
-    }
-  }
 }
-
-@batchSize(1)
-resource webPubSubHubs 'Microsoft.SignalRService/webPubSub/hubs@2023-03-01-preview' = [for hubName in hubNames: {
-  parent: webPubSub
-  name: hubName
-  properties: {
-    eventHandlers: [
-      {
-        urlTemplate: 'https://${webPubSubName}.webpubsub.azure.com/api/hubs/${hubName}'
-        userEventPattern: '*'
-        systemEvents: [
-          'connected'
-          'disconnected'
-        ]
-      }
-    ]
-    anonymousConnectPolicy: 'allow'
-  }
-}]
 
 @description('The host name of the Web PubSub service')
 output hostName string = webPubSub.properties.hostName

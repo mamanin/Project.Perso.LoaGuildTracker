@@ -64,6 +64,8 @@ module storageAccount './modules/storage.module.bicep' = {
   }
 }
 
+// TODO: add tables
+
 module containerRegistry './modules/containerregistry.module.bicep' = {
   name: 'containerRegistryDeploy'
   params: {

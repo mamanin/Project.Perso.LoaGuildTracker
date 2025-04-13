@@ -33,7 +33,7 @@ param kind string = 'StorageV2'
 // Define variable for resource name with trigram
 var storageAccountName = '${prefix}sto${number}'
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2022-09-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2024-01-01' = {
   name: storageAccountName
   location: location
   tags: tags
