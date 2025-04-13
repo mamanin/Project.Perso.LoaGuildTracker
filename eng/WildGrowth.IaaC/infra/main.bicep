@@ -10,7 +10,6 @@
 // Created: April 2025
 // =======================================================================
 
-// Variable declarations
 var location = resourceGroup().location
 
 var prefix = 'loawdg'
