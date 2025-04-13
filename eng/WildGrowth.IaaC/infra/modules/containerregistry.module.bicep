@@ -10,6 +10,8 @@
 // Created: April 2025
 // =======================================================================
 
+import { BuildResourceName } from '../functions/core.bicep'
+
 @description('The Azure region for the Container Registry')
 param location string
 
@@ -27,11 +29,8 @@ param tags object = {}
 @description('SKU for Container Registry')
 param sku string = 'Basic'
 
-// Define variable for resource name with trigram
-var containerRegistryName = '${prefix}acr${number}'
-
 resource containerRegistry 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
-  name: containerRegistryName
+  name: BuildResourceName(prefix, 'acr', number)
   location: location
   tags: tags
   sku: {

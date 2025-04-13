@@ -10,6 +10,8 @@
 // Created: April 2025
 // =======================================================================
 
+import { BuildResourceName } from '../functions/core.bicep'
+
 @description('The naming prefix for resource naming')
 @minLength(4)
 param prefix string
@@ -30,11 +32,8 @@ param sku object = {
   capacity: 1
 }
 
-// Define variable for resource name with trigram
-var webPubSubName = '${prefix}wps${number}'
-
 resource webPubSub 'Microsoft.SignalRService/webPubSub@2024-03-01' = {
-  name: webPubSubName
+  name: BuildResourceName(prefix, 'wps', number)
   location: location
   tags: tags
   kind: 'WebPubSub'

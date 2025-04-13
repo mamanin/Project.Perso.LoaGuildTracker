@@ -10,6 +10,8 @@
 // Created: April 2025
 // =======================================================================
 
+import { BuildResourceName } from '../functions/core.bicep'
+
 @description('The naming prefix for resource naming')
 @minLength(4)
 param prefix string
@@ -27,11 +29,8 @@ param tags object = {}
 @description('The ID of the Log Analytics workspace to associate with Application Insights')
 param workspaceId string
 
-// Define variable for resource name with trigram
-var appInsightsName = '${prefix}ain${number}'
-
 resource appInsights 'Microsoft.Insights/components@2020-02-02' = {
-  name: appInsightsName
+  name: BuildResourceName(prefix, 'ain', number)
   location: location
   tags: tags
   kind: 'web'

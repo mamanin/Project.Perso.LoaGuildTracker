@@ -10,6 +10,8 @@
 // Created: April 2025
 // =======================================================================
 
+import { BuildResourceName } from '../functions/core.bicep'
+
 @description('The naming prefix for resource naming')
 @minLength(4)
 param prefix string
@@ -27,11 +29,8 @@ param tags object = {}
 @description('Log Analytics workspace ID')
 param logAnalyticsWorkspaceId string
 
-// Define variable for resource name with trigram
-var containerAppEnvironmentName = '${prefix}cae${number}'
-
 resource containerAppEnvironment 'Microsoft.App/managedEnvironments@2024-03-01' = {
-  name: containerAppEnvironmentName
+  name: BuildResourceName(prefix, 'cae', number)
   location: location
   tags: tags
   properties: {

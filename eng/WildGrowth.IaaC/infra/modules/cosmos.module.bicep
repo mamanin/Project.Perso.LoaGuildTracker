@@ -10,6 +10,8 @@
 // Created: April 2025
 // =======================================================================
 
+import { BuildResourceName } from '../functions/core.bicep'
+
 @description('The naming prefix for resource naming')
 @minLength(4)
 param prefix string
@@ -24,11 +26,8 @@ param location string = resourceGroup().location
 @description('Resource tags')
 param tags object = {}
 
-// Define variable for resource name with trigram
-var cosmosDbAccountName = '${prefix}cdb${number}'
-
 resource cosmosDbAccount 'Microsoft.DocumentDB/databaseAccounts@2024-11-15' = {
-  name: cosmosDbAccountName
+  name: BuildResourceName(prefix, 'cdb', number)
   location: location
   tags: tags
   kind: 'GlobalDocumentDB'

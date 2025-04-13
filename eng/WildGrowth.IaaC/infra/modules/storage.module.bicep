@@ -10,6 +10,8 @@
 // Created: April 2025
 // =======================================================================
 
+import { BuildResourceName } from '../functions/core.bicep'
+
 @description('The naming prefix for resource naming')
 @minLength(4)
 param prefix string
@@ -30,11 +32,8 @@ param skuName string = 'Standard_LRS'
 @description('The kind of storage account')
 param kind string = 'StorageV2'
 
-// Define variable for resource name with trigram
-var storageAccountName = '${prefix}sto${number}'
-
 resource storageAccount 'Microsoft.Storage/storageAccounts@2024-01-01' = {
-  name: storageAccountName
+  name: BuildResourceName(prefix, 'sto', number)
   location: location
   tags: tags
   sku: {

@@ -16,7 +16,7 @@ var location = resourceGroup().location
 var prefix = 'loawdg'
 
 var tags ={
-  application: 'WildGrowth'
+  application: prefix
   'managed-by': 'Bicep'
 }
 
@@ -24,7 +24,6 @@ module logAnalytics './modules/loganalytics.module.bicep' = {
   name: 'logAnalyticsDeploy'
   params: {
     prefix: prefix
-    number: '001'
     location: location
     tags: tags
   }
@@ -34,7 +33,6 @@ module appInsights './modules/appinsights.module.bicep' = {
   name: 'appInsightsDeploy'
   params: {
     prefix: prefix
-    number: '001'
     location: location
     tags: tags
     workspaceId: logAnalytics.outputs.id
@@ -45,7 +43,6 @@ module keyVault './modules/keyvault.module.bicep' = {
   name: 'keyVaultDeploy'
   params: {
     prefix: prefix
-    number: '001'
     location: location
     tags: tags
   }
@@ -55,7 +52,6 @@ module containerRegistry './modules/containerregistry.module.bicep' = {
   name: 'containerRegistryDeploy'
   params: {
     prefix: prefix
-    number: '001'
     location: location
     tags: tags
     sku: 'Basic'
@@ -66,7 +62,6 @@ module storageAccount './modules/storage.module.bicep' = {
   name: 'storageAccountDeploy'
   params: {
     prefix: prefix
-    number: '001'
     location: location
     tags: tags
     skuName: 'Standard_LRS'
@@ -103,7 +98,6 @@ module cosmosDb './modules/cosmos.module.bicep' = {
   name: 'cosmosDbDeploy'
   params: {
     prefix: prefix
-    number: '001'
     location: location
     tags: tags
   }
@@ -142,7 +136,6 @@ module webPubSub './modules/webpubsub.module.bicep' = {
   name: 'webPubSubDeploy'
   params: {
     prefix: prefix
-    number: '001'
     location: location
     tags: tags
   }
@@ -152,7 +145,6 @@ module containerAppEnvironment './modules/containerappenv.module.bicep' = {
   name: 'containerAppEnvironmentDeploy'
   params: {
     prefix: prefix
-    number: '001'
     location: location
     tags: tags
     logAnalyticsWorkspaceId: logAnalytics.outputs.customerId
@@ -163,7 +155,6 @@ module containerApp './modules/containerapp.module.bicep' = {
   name: 'containerAppDeploy'
   params: {
     prefix: prefix
-    number: '001'
     location: location
     tags: tags
     containerAppEnvironmentId: containerAppEnvironment.outputs.id

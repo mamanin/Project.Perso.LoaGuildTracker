@@ -10,6 +10,8 @@
 // Created: April 2025
 // =======================================================================
 
+import { BuildResourceName } from '../functions/core.bicep'
+
 @description('The naming prefix for resource naming')
 @minLength(4)
 param prefix string
@@ -64,8 +66,7 @@ param enableSystemIdentity bool = false
 @description('Target port for ingress traffic')
 param targetPort int = 80
 
-// Define variable for resource name with trigram
-var containerAppName = '${prefix}cap${number}'
+var containerAppName = BuildResourceName(prefix, 'cap', number)
 
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   name: containerAppName

@@ -10,6 +10,8 @@
 // Created: April 2025
 // =======================================================================
 
+import { BuildResourceName } from '../functions/core.bicep'
+
 @description('The naming prefix for resource naming')
 @minLength(4)
 param prefix string
@@ -30,11 +32,8 @@ param sku string = 'PerGB2018'
 @description('The number of days to retain logs')
 param retentionInDays int = 30
 
-// Define variable for resource name with trigram
-var logAnalyticsName = '${prefix}log${number}'
-
 resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
-  name: logAnalyticsName
+  name: BuildResourceName(prefix, 'law', number)
   location: location
   tags: tags
   properties: {
