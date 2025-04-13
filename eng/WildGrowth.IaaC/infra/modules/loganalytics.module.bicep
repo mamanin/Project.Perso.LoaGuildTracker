@@ -1,10 +1,10 @@
-// filepath: c:\Projects\Perso\LostArkGuild\eng\WildGrowth.IaaC\infra\modules\loganalytics.bicep
 // =======================================================================
-// loganalytics.module.bicep
+// Log Analytics Module
 // -----------------------------------------------------------------------
-// Deploys a Log Analytics workspace for the WildGrowth application
-// This resource enables centralized logging and monitoring for all
-// application components, collecting logs, metrics, and telemetry data.
+// Module: loganalytics.module.bicep
+// Description: Deploys a Log Analytics workspace for the WildGrowth application
+// Purpose: This resource enables centralized logging and monitoring for all
+//          application components, collecting logs, metrics, and telemetry data.
 //
 // Author: WildGrowth Team
 // Created: April 2025

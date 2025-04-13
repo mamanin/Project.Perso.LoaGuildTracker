@@ -1,10 +1,10 @@
-// filepath: c:\Projects\Perso\LostArkGuild\eng\WildGrowth.IaaC\infra\modules\keyvault.bicep
 // =======================================================================
-// keyvault.module.bicep
+// Key Vault Module
 // -----------------------------------------------------------------------
-// Deploys an Azure Key Vault for the WildGrowth application
-// This resource provides secure storage for application secrets, keys, and
-// certificates used by the application services and components.
+// Module: keyvault.module.bicep
+// Description: Deploys an Azure Key Vault for the WildGrowth application
+// Purpose: This resource provides secure storage for application secrets, keys, and
+//          certificates used by the application services and components.
 //
 // Author: WildGrowth Team
 // Created: April 2025

@@ -2,40 +2,43 @@
 // Cosmos DB Database Module
 // -----------------------------------------------------------------------
 // Module: cosmos.database.module.bicep
-// Description: Deploys a SQL Database within an Azure Cosmos DB account
-// Purpose: Creates a database to organize containers for
-//          the WildGrowth application data.
+// Description: Creates a database in an existing Azure Cosmos DB account
+// Purpose: Organizes data for the WildGrowth application into a dedicated
+//          logical container with specific throughput settings.
 //
 // Author: WildGrowth Team
 // Created: April 2025
 // =======================================================================
 
-@description('The name of the Cosmos DB account')
+@description('The name of the existing Cosmos DB account')
 param cosmosDbAccountName string
 
-@description('The name of the database')
+@description('The name of the database to create')
 param databaseName string
 
-@description('Resource tags')
-param tags object = {}
+@description('The throughput for the database (RU/s)')
+@minValue(400)
+param throughput int = 400
 
 resource cosmosDbAccount 'Microsoft.DocumentDB/databaseAccounts@2024-11-15' existing = {
   name: cosmosDbAccountName
 }
 
-resource cosmosDatabase 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases@2024-11-15' = {
-  parent: cosmosDbAccount
+resource database 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases@2024-11-15' = {
   name: databaseName
-  tags: tags
+  parent: cosmosDbAccount
   properties: {
     resource: {
       id: databaseName
     }
+    options: {
+      throughput: throughput
+    }
   }
 }
 
-@description('The Resource ID of the SQL Database')
-output id string = cosmosDatabase.id
+@description('The name of the Cosmos DB database')
+output name string = database.name
 
-@description('The name of the SQL Database')
-output name string = cosmosDatabase.name
+@description('The Resource ID of the Cosmos DB database')
+output id string = database.id

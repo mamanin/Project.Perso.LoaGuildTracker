@@ -2,9 +2,9 @@
 // Application Insights Module
 // -----------------------------------------------------------------------
 // Module: appinsights.module.bicep
-// Description: Deploys Application Insights for the WildGrowth application
-// Purpose: Provides application performance monitoring, usage analytics,
-//          and error tracking for the web application and API services.
+// Description: Deploys Azure Application Insights for the WildGrowth application
+// Purpose: This resource provides application performance monitoring, error tracking,
+//          and telemetry collection for the WildGrowth services.
 //
 // Author: WildGrowth Team
 // Created: April 2025
@@ -21,11 +21,11 @@ param number string = '001'
 @description('The location of the Application Insights resource')
 param location string = resourceGroup().location
 
-@description('Resource tags for logical grouping and organization')
+@description('Resource tags')
 param tags object = {}
 
-@description('The ID of the Log Analytics workspace to which the data will be ingested')
-param logAnalyticsWorkspaceId string
+@description('The ID of the Log Analytics workspace to associate with Application Insights')
+param workspaceId string
 
 // Define variable for resource name with trigram
 var appInsightsName = '${prefix}ain${number}'
@@ -37,19 +37,15 @@ resource appInsights 'Microsoft.Insights/components@2020-02-02' = {
   kind: 'web'
   properties: {
     Application_Type: 'web'
-    WorkspaceResourceId: logAnalyticsWorkspaceId
+    WorkspaceResourceId: workspaceId
     IngestionMode: 'LogAnalytics'
+    publicNetworkAccessForIngestion: 'Enabled'
+    publicNetworkAccessForQuery: 'Enabled'
   }
 }
 
-@description('The instrumentation key of the Application Insights resource')
-output instrumentationKey string = appInsights.properties.InstrumentationKey
-
-@description('The connection string of the Application Insights resource')
-output connectionString string = appInsights.properties.ConnectionString
+@description('The ID of the Application Insights resource')
+output id string = appInsights.id
 
 @description('The name of the Application Insights resource')
 output name string = appInsights.name
-
-@description('The ID of the Application Insights resource')
-output id string = appInsights.id

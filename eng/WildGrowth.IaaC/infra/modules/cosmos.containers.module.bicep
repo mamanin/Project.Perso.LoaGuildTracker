@@ -2,64 +2,57 @@
 // Cosmos DB Containers Module
 // -----------------------------------------------------------------------
 // Module: cosmos.containers.module.bicep
-// Description: Deploys multiple containers within a Cosmos DB SQL Database
-// Purpose: Creates containers/collections for storing specific 
-//          data entities in the WildGrowth application.
+// Description: Creates containers in an existing Azure Cosmos DB database
+// Purpose: Provides specific containers for storing different types of data
+//          in the WildGrowth application with defined schemas and indexing policies.
 //
 // Author: WildGrowth Team
 // Created: April 2025
 // =======================================================================
 
-@description('The name of the Cosmos DB account')
+@description('The name of the existing Cosmos DB account')
 param cosmosDbAccountName string
 
-@description('The name of the database')
+@description('The name of the existing database')
 param databaseName string
 
 @description('Array of container configurations to create')
 param containers array = [
   {
-    name: 'default'
-    partitionKeyPath: '/id'
-    throughput: 1000
+    name: 'players'
+    partitionKey: '/id'
+    throughput: 400
+    indexingPolicy: {}
   }
 ]
-
-@description('Resource tags')
-param tags object = {}
 
 resource cosmosDbAccount 'Microsoft.DocumentDB/databaseAccounts@2024-11-15' existing = {
   name: cosmosDbAccountName
 }
 
-resource cosmosDatabase 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases@2024-11-15' existing = {
-  parent: cosmosDbAccount
+resource database 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases@2024-11-15' existing = {
   name: databaseName
+  parent: cosmosDbAccount
 }
 
 resource container 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers@2024-11-15' = [for container in containers: {
-  parent: cosmosDatabase
   name: container.name
-  tags: tags
+  parent: database
   properties: {
     resource: {
       id: container.name
       partitionKey: {
         paths: [
-          container.partitionKeyPath
+          container.partitionKey
         ]
         kind: 'Hash'
       }
-      indexingPolicy: {
-        indexingMode: 'consistent'
-        automatic: true
-        includedPaths: []
-      }
+      indexingPolicy: container.indexingPolicy
     }
     options: {
-      throughput: container.throughput ?? 1000
+      throughput: container.throughput
       autoscaleSettings: {
-        maxThroughput: (container.throughput ?? 1000) * 10
+        maxThroughput: (container.throughput) * 10
       }
     }
   }

@@ -45,7 +45,6 @@ resource roleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   }
 }
 
-// Define outputs that can be used by other processes
 @description('The ID of the role assignment')
 output id string = roleAssignment.id
 

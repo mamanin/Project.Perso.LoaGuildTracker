@@ -1,10 +1,10 @@
-// filepath: c:\Projects\Perso\LostArkGuild\eng\WildGrowth.IaaC\infra\modules\containerappenv.bicep
 // =======================================================================
-// containerappenv.module.bicep
+// Container App Environment Module
 // -----------------------------------------------------------------------
-// Deploys an Azure Container App Environment for the WildGrowth application
-// This resource provides a fully managed environment for running containerized
-// applications with built-in orchestration, scaling, and networking features.
+// Module: containerappenv.module.bicep
+// Description: Deploys an Azure Container App Environment for the WildGrowth application
+// Purpose: This resource provides a fully managed environment for running containerized
+//          applications with built-in orchestration, scaling, and networking features.
 //
 // Author: WildGrowth Team
 // Created: April 2025

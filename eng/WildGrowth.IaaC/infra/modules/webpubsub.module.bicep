@@ -1,10 +1,10 @@
-// filepath: c:\Projects\Perso\LostArkGuild\eng\WildGrowth.IaaC\infra\modules\webpubsub.bicep
 // =======================================================================
-// webpubsub.module.bicep
+// Web PubSub Module
 // -----------------------------------------------------------------------
-// Deploys an Azure Web PubSub service for the WildGrowth application
-// This resource enables real-time web communication between server and clients,
-// supporting guild chat, event notifications, and activity updates.
+// Module: webpubsub.module.bicep
+// Description: Deploys an Azure Web PubSub service for the WildGrowth application
+// Purpose: Enables real-time web communication between server and clients,
+//          supporting guild chat, event notifications, and activity updates.
 //
 // Author: WildGrowth Team
 // Created: April 2025

@@ -1,25 +1,23 @@
 // =======================================================================
-// main.module.bicep
+// WildGrowth Main Infrastructure Deployment
 // -----------------------------------------------------------------------
-// Main Infrastructure as Code (IaC) template for the WildGrowth application
-// This template deploys all Azure resources needed for the WildGrowth
-// Lost Ark guild management application.
+// Module: main.bicep
+// Description: Main deployment file for WildGrowth application infrastructure
+// Purpose: Orchestrates the deployment of all Azure resources required for
+//          the WildGrowth application.
 //
 // Author: WildGrowth Team
 // Created: April 2025
 // =======================================================================
 
-@description('The Azure region for deploying resources')
-param location string = resourceGroup().location
+// Variable declarations
+var location = resourceGroup().location
 
-// Variables for naming convention
-@description('Prefix stands for Lost Ark Wild Growth')
 var prefix = 'loawdg'
 
-@description('Tags for all resources')
-var tags = {
-  application: prefix
-  'managed-by': 'bicep'
+var tags ={
+  application: 'WildGrowth'
+  'managed-by': 'Bicep'
 }
 
 module logAnalytics './modules/loganalytics.module.bicep' = {
@@ -39,7 +37,7 @@ module appInsights './modules/appinsights.module.bicep' = {
     number: '001'
     location: location
     tags: tags
-    logAnalyticsWorkspaceId: logAnalytics.outputs.id
+    workspaceId: logAnalytics.outputs.id
   }
 }
 
@@ -50,6 +48,17 @@ module keyVault './modules/keyvault.module.bicep' = {
     number: '001'
     location: location
     tags: tags
+  }
+}
+
+module containerRegistry './modules/containerregistry.module.bicep' = {
+  name: 'containerRegistryDeploy'
+  params: {
+    prefix: prefix
+    number: '001'
+    location: location
+    tags: tags
+    sku: 'Basic'
   }
 }
 
@@ -90,17 +99,6 @@ module storageBlobs './modules/storage.blobs.module.bicep' = {
   }
 }
 
-module containerRegistry './modules/containerregistry.module.bicep' = {
-  name: 'containerRegistryDeploy'
-  params: {
-    prefix: prefix
-    number: '001'
-    location: location
-    tags: tags
-    sku: 'Basic'
-  }
-}
-
 module cosmosDb './modules/cosmos.module.bicep' = {
   name: 'cosmosDbDeploy'
   params: {
@@ -116,7 +114,7 @@ module cosmosDatabase './modules/cosmos.database.module.bicep' = {
   params: {
     cosmosDbAccountName: cosmosDb.outputs.name
     databaseName: 'WildGrowth'
-    tags: tags
+    throughput: 3000
   }
 }
 
@@ -137,7 +135,6 @@ module cosmosContainers './modules/cosmos.containers.module.bicep' = {
         throughput: 1000
       }
     ]
-    tags: tags
   }
 }
 
@@ -171,7 +168,6 @@ module containerApp './modules/containerapp.module.bicep' = {
     tags: tags
     containerAppEnvironmentId: containerAppEnvironment.outputs.id
     containerImage: '${containerRegistry.outputs.loginServer}/wildgrowth/api:latest'
-    enableSystemIdentity: true
     environmentVariables: [] // TODO
   }
 }

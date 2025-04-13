@@ -1,10 +1,10 @@
-// filepath: c:\Projects\Perso\LostArkGuild\eng\WildGrowth.IaaC\infra\modules\storageaccount.bicep
 // =======================================================================
-// storage.module.bicep
+// Storage Account Module
 // -----------------------------------------------------------------------
-// Deploys an Azure Storage Account for the WildGrowth application
-// This resource provides blob, file, queue, and table storage services for
-// application data, backups, and static content hosting.
+// Module: storage.module.bicep
+// Description: Deploys an Azure Storage Account for the WildGrowth application
+// Purpose: This resource provides blob, file, queue, and table storage services for
+//          application data, backups, and static content hosting.
 //
 // Author: WildGrowth Team
 // Created: April 2025

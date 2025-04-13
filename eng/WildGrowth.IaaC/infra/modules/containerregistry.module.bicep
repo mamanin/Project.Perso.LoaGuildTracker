@@ -27,10 +27,9 @@ param tags object = {}
 @description('SKU for Container Registry')
 param sku string = 'Basic'
 
-// Resource naming
+// Define variable for resource name with trigram
 var containerRegistryName = '${prefix}acr${number}'
 
-// Deploy Container Registry
 resource containerRegistry 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
   name: containerRegistryName
   location: location
@@ -40,7 +39,11 @@ resource containerRegistry 'Microsoft.ContainerRegistry/registries@2023-07-01' =
   }
 }
 
-// Outputs
+@description('The resource ID of the Container Registry')
 output id string = containerRegistry.id
+
+@description('The name of the Container Registry')
 output name string = containerRegistry.name
+
+@description('The login server for the Container Registry')
 output loginServer string = containerRegistry.properties.loginServer
