@@ -10,15 +10,23 @@
 // Created: April 2025
 // =======================================================================
 
+@description('The name of the resource group to deploy to.')
 var location = resourceGroup().location
 
+@description('The name prefix of the resource to deploy.')
 var prefix = 'loawdg'
 
+@description('The tags to apply to all resources.')
 var tags ={
   application: prefix
-  'managed-by': 'Bicep'
+  'managed-by': 'bicep'
 }
 
+// -----------------------------------------------------------------------
+// Monitoring & Logging
+// -----------------------------------------------------------------------
+
+// Log Analytics workspace for centralized logging and monitoring
 module logAnalytics './modules/loganalytics.module.bicep' = {
   name: 'logAnalyticsDeploy'
   params: {
@@ -28,6 +36,7 @@ module logAnalytics './modules/loganalytics.module.bicep' = {
   }
 }
 
+// Application Insights for application performance monitoring
 module appInsights './modules/appinsights.module.bicep' = {
   name: 'appInsightsDeploy'
   params: {
@@ -38,6 +47,11 @@ module appInsights './modules/appinsights.module.bicep' = {
   }
 }
 
+// -----------------------------------------------------------------------
+// Security & Registry
+// -----------------------------------------------------------------------
+
+// Key Vault for storing application secrets and certificates
 module keyVault './modules/keyvault.module.bicep' = {
   name: 'keyVaultDeploy'
   params: {
@@ -47,6 +61,7 @@ module keyVault './modules/keyvault.module.bicep' = {
   }
 }
 
+// Container Registry for storing and managing Docker container images
 module containerRegistry './modules/containerregistry.module.bicep' = {
   name: 'containerRegistryDeploy'
   params: {
@@ -57,6 +72,11 @@ module containerRegistry './modules/containerregistry.module.bicep' = {
   }
 }
 
+// -----------------------------------------------------------------------
+// Storage Resources
+// -----------------------------------------------------------------------
+
+// Storage Account for blob storage and table storage
 module storageAccount './modules/storage.module.bicep' = {
   name: 'storageAccountDeploy'
   params: {
@@ -68,6 +88,7 @@ module storageAccount './modules/storage.module.bicep' = {
   }
 }
 
+// Storage Tables for structured data storage
 module storageTables './modules/storage.tables.module.bicep' = {
   name: 'storageTablesDeploy'
   params: {
@@ -82,6 +103,7 @@ module storageTables './modules/storage.tables.module.bicep' = {
   }
 }
 
+// Storage Blob containers for file storage
 module storageBlobs './modules/storage.blobs.module.bicep' = {
   name: 'storageBlobsDeploy'
   params: {
@@ -94,6 +116,11 @@ module storageBlobs './modules/storage.blobs.module.bicep' = {
   }
 }
 
+// -----------------------------------------------------------------------
+// Database Resources
+// -----------------------------------------------------------------------
+
+// Cosmos DB Account for NoSQL document storage
 module cosmosDb './modules/cosmos.module.bicep' = {
   name: 'cosmosDbDeploy'
   params: {
@@ -103,6 +130,7 @@ module cosmosDb './modules/cosmos.module.bicep' = {
   }
 }
 
+// Cosmos DB Database for WildGrowth application
 module cosmosDatabase './modules/cosmos.database.module.bicep' = {
   name: 'cosmosDatabaseDeploy'
   params: {
@@ -112,6 +140,7 @@ module cosmosDatabase './modules/cosmos.database.module.bicep' = {
   }
 }
 
+// Cosmos DB Containers for storing different types of documents
 module cosmosContainers './modules/cosmos.containers.module.bicep' = {
   name: 'cosmosContainersDeploy'
   params: {
@@ -132,6 +161,11 @@ module cosmosContainers './modules/cosmos.containers.module.bicep' = {
   }
 }
 
+// -----------------------------------------------------------------------
+// Real-time Communication
+// -----------------------------------------------------------------------
+
+// Web PubSub for real-time messaging between clients
 module webPubSub './modules/webpubsub.module.bicep' = {
   name: 'webPubSubDeploy'
   params: {
@@ -141,6 +175,12 @@ module webPubSub './modules/webpubsub.module.bicep' = {
   }
 }
 
+// -----------------------------------------------------------------------
+// Container App Resources
+// -----------------------------------------------------------------------
+
+// Creates a managed environment for hosting container apps
+// This environment is connected to the Log Analytics workspace for monitoring
 module containerAppEnvironment './modules/containerappenv.module.bicep' = {
   name: 'containerAppEnvironmentDeploy'
   params: {
@@ -151,6 +191,8 @@ module containerAppEnvironment './modules/containerappenv.module.bicep' = {
   }
 }
 
+// Deploys the main application container to the environment
+// Uses the container image from the Azure Container Registry
 module containerApp './modules/containerapp.module.bicep' = {
   name: 'containerAppDeploy'
   params: {
@@ -163,6 +205,11 @@ module containerApp './modules/containerapp.module.bicep' = {
   }
 }
 
+// TODO
+// // -----------------------------------------------------------------------
+// // Role Assignments
+// // -----------------------------------------------------------------------
+//
 // // Define role definition IDs
 // var roles = {
 //   storageBlobDataContributor: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'ba92f5b4-2d11-453d-a403-e96b0029c9fe')
