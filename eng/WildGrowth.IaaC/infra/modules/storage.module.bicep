@@ -32,6 +32,9 @@ param skuName string = 'Standard_LRS'
 @description('The kind of storage account')
 param kind string = 'StorageV2'
 
+@description('Indicates whether to allow blob public access')
+param blobPublicAccess bool = false
+
 resource storageAccount 'Microsoft.Storage/storageAccounts@2024-01-01' = {
   name: BuildResourceName(prefix, 'sto', number)
   location: location
@@ -42,7 +45,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2024-01-01' = {
   kind: kind
   properties: {
     accessTier: 'Hot'
-    allowBlobPublicAccess: false
+    allowBlobPublicAccess: blobPublicAccess
     allowSharedKeyAccess: false
     supportsHttpsTrafficOnly: true
     minimumTlsVersion: 'TLS1_2'

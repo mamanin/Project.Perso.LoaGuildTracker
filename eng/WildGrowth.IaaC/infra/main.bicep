@@ -65,6 +65,7 @@ module storageAccount './modules/storage.module.bicep' = {
     location: location
     tags: tags
     skuName: 'Standard_LRS'
+    blobPublicAccess: true
   }
 }
 
