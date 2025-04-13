@@ -30,7 +30,17 @@ param containerAppEnvironmentId string
 @description('The container image to deploy')
 param containerImage string = 'mcr.microsoft.com/dotnet/aspnet:9.0'
 
-@description('The number of CPU cores the container can use. Can be 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75 or 2.0')
+@description('The number of CPU cores the container can use.')
+@allowed([
+  '0.25'
+  '0.5'
+  '0.75'
+  '1.0'
+  '1.25'
+  '1.5'
+  '1.75'
+  '2.0'
+])
 param cpuCore string = '0.5'
 
 @description('The amount of memory (in GB) allocated to the container')
@@ -83,7 +93,6 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
       secrets: []
     }
     template: {
-      revisionSuffix: ''
       containers: [
         {
           name: containerAppName

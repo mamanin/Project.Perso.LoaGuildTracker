@@ -33,8 +33,8 @@ param kind string = 'StorageV2'
 @description('Enable hierarchical namespace for the storage account (required for Data Lake Storage)')
 param enableHierarchicalNamespace bool = false
 
-// Define variable for resource name with trigram - storage accounts can't have hyphens and must be lowercase
-var storageAccountName = replace(toLower('${prefix}sta${number}'), '-', '')
+// Define variable for resource name with trigram
+var storageAccountName = '${prefix}sto${number}'
 
 resource storageAccount 'Microsoft.Storage/storageAccounts@2022-09-01' = {
   name: storageAccountName

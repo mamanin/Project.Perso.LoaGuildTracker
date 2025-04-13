@@ -28,12 +28,12 @@ param tags object = {}
 param sku string = 'PerGB2018'
 
 @description('The number of days to retain logs')
-param retentionInDays int = 30
+param retentionInDays int = 15
 
 // Define variable for resource name with trigram
 var logAnalyticsName = '${prefix}log${number}'
 
-resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
+resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
   name: logAnalyticsName
   location: location
   tags: tags
@@ -46,7 +46,7 @@ resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
       enableLogAccessUsingOnlyResourcePermissions: true
     }
     workspaceCapping: {
-      dailyQuotaGb: -1
+      dailyQuotaGb: 2
     }
     publicNetworkAccessForIngestion: 'Enabled'
     publicNetworkAccessForQuery: 'Enabled'

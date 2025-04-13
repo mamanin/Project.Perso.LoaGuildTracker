@@ -13,13 +13,13 @@
 param location string = resourceGroup().location
 
 // Variables for naming convention
-// 'loawdg' prefix stands for Lost Ark Wild Growth
+@description('Prefix stands for Lost Ark Wild Growth')
 var prefix = 'loawdg'
 
 @description('Tags for all resources')
-param tags object = {
-  application: 'loawdg'
-  'iac-tool': 'bicep'
+var tags = {
+  application: prefix
+  'managed-by': 'bicep'
 }
 
 // =======================================================================
@@ -278,31 +278,3 @@ module acrRoleAssignment './modules/roleassignment.bicep' = {
     nameSuffix: 'acr-pull'
   }
 }
-
-// Define outputs that can be used by other processes or for information
-@description('The Container App name')
-output containerAppName string = containerApp.outputs.name
-
-@description('The Container App FQDN')
-output containerAppFqdn string = containerApp.outputs.fqdn
-
-@description('The CosmosDB endpoint')
-output cosmosDbEndpoint string = cosmosDb.outputs.documentEndpoint
-
-@description('The name of the deployed Key Vault')
-output keyVaultName string = keyVault.outputs.name
-
-@description('The Web PubSub endpoint')
-output webPubSubEndpoint string = webPubSub.outputs.endpoint
-
-@description('The Application Insights instrumentation key')
-output appInsightsInstrumentationKey string = appInsights.outputs.instrumentationKey
-
-@description('The Container Registry login server')
-output containerRegistryLoginServer string = containerRegistry.outputs.loginServer
-
-@description('The Container Registry name')
-output containerRegistryName string = containerRegistry.outputs.name
-
-@description('The resource group where all resources are deployed')
-output resourceGroupName string = resourceGroup().name
