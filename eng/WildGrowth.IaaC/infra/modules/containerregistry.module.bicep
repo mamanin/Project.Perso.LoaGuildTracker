@@ -1,8 +1,10 @@
 // =======================================================================
-// containerregistry.module.bicep
+// Container Registry Module
 // -----------------------------------------------------------------------
-// Deploys an Azure Container Registry (ACR) for storing container images
-// Used by the WildGrowth application to store and manage Docker images
+// Module: containerregistry.module.bicep
+// Description: Deploys an Azure Container Registry (ACR) for storing container images
+// Purpose: Used by the WildGrowth application to store and manage Docker images
+//          for deployment to container-based services.
 //
 // Author: WildGrowth Team
 // Created: April 2025

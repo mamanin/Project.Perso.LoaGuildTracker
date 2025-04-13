@@ -1,9 +1,10 @@
 // =======================================================================
-// storage.blobs.module.bicep
+// Storage Blobs Module
 // -----------------------------------------------------------------------
-// Deploys Azure Storage Blob Containers for the WildGrowth application
-// This module creates blob containers in an existing storage account for storing
-// unstructured data like files, images, documents, and backups.
+// Module: storage.blobs.module.bicep
+// Description: Deploys Azure Storage Blob Containers for the WildGrowth application
+// Purpose: Creates blob containers in an existing storage account for storing
+//          unstructured data like files, images, documents, and backups.
 //
 // Author: WildGrowth Team
 // Created: April 2025
@@ -15,7 +16,7 @@ param storageAccountName string
 @description('Array of blob container names to create')
 param containerNames string[]
 
-@description('Access type for blob containers')
+@description('Access type for blob containers (None, Blob, or Container)')
 @allowed([
   'None'
   'Blob'
@@ -41,4 +42,5 @@ resource blobContainers 'Microsoft.Storage/storageAccounts/blobServices/containe
   }
 }]
 
+@description('The endpoint URL for accessing the storage blobs')
 output storageBlobsEndpoint string = storageAccount.properties.primaryEndpoints.blob

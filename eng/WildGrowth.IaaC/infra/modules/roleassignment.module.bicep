@@ -1,8 +1,10 @@
 // =======================================================================
-// roleassignment.module.bicep
+// Role Assignment Module
 // -----------------------------------------------------------------------
-// Module for creating role assignments between a principal and Azure resources
-// This module standardizes the way role assignments are created
+// Module: roleassignment.module.bicep
+// Description: Creates role assignments between principals and Azure resources
+// Purpose: Standardizes the way role assignments are created to ensure
+//          consistent RBAC implementation across the application.
 //
 // Author: WildGrowth Team
 // Created: April 2025

@@ -1,9 +1,10 @@
 // =======================================================================
-// cosmos.database.module.bicep
+// Cosmos DB Database Module
 // -----------------------------------------------------------------------
-// Deploys a SQL Database within an Azure Cosmos DB account
-// This module creates a database to organize containers for
-// the WildGrowth application data.
+// Module: cosmos.database.module.bicep
+// Description: Deploys a SQL Database within an Azure Cosmos DB account
+// Purpose: Creates a database to organize containers for
+//          the WildGrowth application data.
 //
 // Author: WildGrowth Team
 // Created: April 2025

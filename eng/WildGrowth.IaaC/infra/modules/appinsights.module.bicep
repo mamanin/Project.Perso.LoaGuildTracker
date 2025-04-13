@@ -1,10 +1,10 @@
-// filepath: c:\Projects\Perso\LostArkGuild\eng\WildGrowth.IaaC\infra\modules\appinsights.bicep
 // =======================================================================
-// appinsights.module.bicep
+// Application Insights Module
 // -----------------------------------------------------------------------
-// Deploys Application Insights for the WildGrowth application
-// This resource provides application performance monitoring, usage analytics,
-// and error tracking for the web application and API services.
+// Module: appinsights.module.bicep
+// Description: Deploys Application Insights for the WildGrowth application
+// Purpose: Provides application performance monitoring, usage analytics,
+//          and error tracking for the web application and API services.
 //
 // Author: WildGrowth Team
 // Created: April 2025
@@ -21,7 +21,7 @@ param number string = '001'
 @description('The location of the Application Insights resource')
 param location string = resourceGroup().location
 
-@description('Resource tags')
+@description('Resource tags for logical grouping and organization')
 param tags object = {}
 
 @description('The ID of the Log Analytics workspace to which the data will be ingested')

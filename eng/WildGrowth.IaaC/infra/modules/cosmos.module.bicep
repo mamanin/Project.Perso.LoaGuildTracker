@@ -1,9 +1,10 @@
 // =======================================================================
-// cosmos.module.bicep
+// Cosmos DB Module
 // -----------------------------------------------------------------------
-// Deploys an Azure Cosmos DB account for the WildGrowth application
-// This resource provides a globally distributed, multi-model database
-// service for storing guild data, player information, and activity logs.
+// Module: cosmos.module.bicep
+// Description: Deploys an Azure Cosmos DB account for the WildGrowth application
+// Purpose: This resource provides a globally distributed, multi-model database
+//          service for storing guild data, player information, and activity logs.
 //
 // Author: WildGrowth Team
 // Created: April 2025

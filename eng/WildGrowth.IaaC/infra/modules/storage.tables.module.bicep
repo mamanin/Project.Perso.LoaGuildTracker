@@ -1,18 +1,19 @@
 // =======================================================================
-// storage.tables.module.bicep
+// Storage Tables Module
 // -----------------------------------------------------------------------
-// Deploys Azure Storage Tables for the WildGrowth application
-// This module creates tables in an existing storage account for storing
-// structured NoSQL data like player statistics, events, and guild records.
+// Module: storage.tables.module.bicep
+// Description: Deploys Azure Storage Tables for the WildGrowth application
+// Purpose: Creates tables in an existing storage account for storing
+//          structured NoSQL data like player statistics, events, and guild records.
 //
 // Author: WildGrowth Team
 // Created: April 2025
 // =======================================================================
 
-@description('The name of the existing storage account')
+@description('The name of the existing storage account where tables will be created')
 param storageAccountName string
 
-@description('Array of table names to create')
+@description('Array of table names to create in the storage account')
 param tableNames string[]
 
 resource storageAccount 'Microsoft.Storage/storageAccounts@2024-01-01' existing = {
@@ -31,4 +32,5 @@ resource table 'Microsoft.Storage/storageAccounts/tableServices/tables@2023-05-0
   }
 ]
 
+@description('The endpoint URL for accessing the storage tables')
 output storageTablesEndpoint string = storageAccount.properties.primaryEndpoints.table

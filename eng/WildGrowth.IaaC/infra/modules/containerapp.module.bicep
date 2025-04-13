@@ -1,10 +1,10 @@
-// filepath: c:\Projects\Perso\LostArkGuild\eng\WildGrowth.IaaC\infra\modules\containerapp.bicep
 // =======================================================================
-// containerapp.module.bicep
+// Container App Module
 // -----------------------------------------------------------------------
-// Deploys an Azure Container App for the WildGrowth application
-// This resource runs containerized microservices for the application backend,
-// providing automatic scaling, versioning, and secure HTTPS endpoints.
+// Module: containerapp.module.bicep
+// Description: Deploys an Azure Container App for the WildGrowth application
+// Purpose: Runs containerized microservices for the application backend,
+//          providing automatic scaling, versioning, and secure HTTPS endpoints.
 //
 // Author: WildGrowth Team
 // Created: April 2025

@@ -1,9 +1,10 @@
 // =======================================================================
-// cosmos.containers.module.bicep
+// Cosmos DB Containers Module
 // -----------------------------------------------------------------------
-// Deploys multiple containers within a Cosmos DB SQL Database
-// This module creates containers/collections for storing specific 
-// data entities in the WildGrowth application.
+// Module: cosmos.containers.module.bicep
+// Description: Deploys multiple containers within a Cosmos DB SQL Database
+// Purpose: Creates containers/collections for storing specific 
+//          data entities in the WildGrowth application.
 //
 // Author: WildGrowth Team
 // Created: April 2025
