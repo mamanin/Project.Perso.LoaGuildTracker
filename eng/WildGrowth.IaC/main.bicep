@@ -98,7 +98,7 @@ module storageTables './modules/storage.tables.module.bicep' = {
       'GuildCharacterRegistrations'
       'UserCharacterRegistrations'
       'UserGuildRegistrations'
-      'GuildSharedCode'
+      'GuildSharedCodes'
     ]
   }
 }
