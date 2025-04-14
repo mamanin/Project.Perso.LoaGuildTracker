@@ -48,7 +48,7 @@ module appInsights './modules/appinsights.module.bicep' = {
 }
 
 // -----------------------------------------------------------------------
-// Security & Registry
+// Application Support Infrastructure
 // -----------------------------------------------------------------------
 
 // Key Vault for storing application secrets and certificates
@@ -127,10 +127,6 @@ module storageBlobs './modules/storage.blobs.module.bicep' = {
   }
 }
 
-// -----------------------------------------------------------------------
-// Database Resources
-// -----------------------------------------------------------------------
-
 // Cosmos DB Account for NoSQL document storage
 module cosmosDb './modules/cosmos.module.bicep' = {
   name: 'cosmosDbDeploy'
@@ -183,6 +179,30 @@ module webPubSub './modules/webpubsub.module.bicep' = {
     prefix: prefix
     location: location
     tags: tags
+  }
+}
+
+// Service Bus namespace for asynchronous messaging between services
+module serviceBus './modules/servicebus.module.bicep' = {
+  name: 'serviceBusDeploy'
+  params: {
+    prefix: prefix
+    location: location
+    tags: tags
+    sku: 'Basic'
+  }
+}
+
+// Service Bus queues for message handling
+module serviceBusQueues './modules/servicebus.queues.module.bicep' = {
+  name: 'serviceBusQueuesDeploy'
+  params: {
+    serviceBusName: serviceBus.outputs.name
+    queues: [
+      {
+        name: 'character-reset'
+      }
+    ]
   }
 }
 

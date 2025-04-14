@@ -12,16 +12,16 @@
 
 import { BuildResourceName } from '../functions/core.bicep'
 
-@description('The Azure region for the Container Registry')
-param location string
-
-@description('Prefix to use for resource naming')
+@description('The naming prefix for resource naming')
 @minLength(4)
 param prefix string
 
-@description('Number suffix for resource')
+@description('The number for resource naming')
 @minLength(3)
 param number string = '001'
+
+@description('The Azure region for the Container Registry')
+param location string = resourceGroup().location
 
 @description('Tags to apply to the Container Registry')
 param tags object = {}

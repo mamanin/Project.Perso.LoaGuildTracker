@@ -19,6 +19,7 @@ param cosmosDbAccountName string
 param databaseName string
 
 @description('Array of container configurations to create')
+@minLength(1)
 param containers CosmosContainerType[]
 
 resource cosmosDbAccount 'Microsoft.DocumentDB/databaseAccounts@2024-11-15' existing = {
@@ -30,6 +31,7 @@ resource database 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases@2024-11-15
   parent: cosmosDbAccount
 }
 
+@batchSize(1)
 resource container 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers@2024-11-15' = [for container in containers: {
   name: container.name
   parent: database
