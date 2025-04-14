@@ -52,8 +52,8 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2024-01-01' = {
   }
 }
 
-@description('The name of the storage account')
-output name string = storageAccount.name
-
 @description('The ID of the storage account')
 output id string = storageAccount.id
+
+@description('The name of the storage account')
+output name string = storageAccount.name

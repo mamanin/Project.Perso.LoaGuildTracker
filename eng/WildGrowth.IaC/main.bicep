@@ -61,6 +61,17 @@ module keyVault './modules/keyvault.module.bicep' = {
   }
 }
 
+// App Configuration for centralized application settings and feature flags
+module appConfig './modules/appconfig.module.bicep' = {
+  name: 'appConfigDeploy'
+  params: {
+    prefix: prefix
+    location: location
+    tags: tags
+    sku: 'Standard'
+  }
+}
+
 // Container Registry for storing and managing Docker container images
 module containerRegistry './modules/containerregistry.module.bicep' = {
   name: 'containerRegistryDeploy'
@@ -219,7 +230,7 @@ module containerApp './modules/containerapp.module.bicep' = {
 //   acrPull: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '7f951dda-4ed3-4680-a7ca-43fe172d538d')
 //   logAnalyticsContributor: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '92aaf0da-9dab-42b6-94a3-d43ce8d16293')
 // }
-
+//
 // // Assign Storage Blob Data Contributor role to Container App for Storage Account access
 // module storageRoleAssignment './modules/roleassignment.module.bicep' = {
 //   name: 'storageRoleAssignment'
@@ -231,7 +242,7 @@ module containerApp './modules/containerapp.module.bicep' = {
 //     nameSuffix: 'storage-blob-data-contributor'
 //   }
 // }
-
+//
 // // Assign CosmosDB Data Contributor role to Container App for Cosmos DB access
 // module cosmosDbRoleAssignment './modules/roleassignment.module.bicep' = {
 //   name: 'cosmosDbRoleAssignment'
@@ -243,7 +254,7 @@ module containerApp './modules/containerapp.module.bicep' = {
 //     nameSuffix: 'documentdb-data-contributor'
 //   }
 // }
-
+//
 // // Assign Key Vault Secrets User role to Container App for Key Vault access
 // module keyVaultRoleAssignment './modules/roleassignment.module.bicep' = {
 //   name: 'keyVaultRoleAssignment'
@@ -255,7 +266,7 @@ module containerApp './modules/containerapp.module.bicep' = {
 //     nameSuffix: 'key-vault-secrets-user'
 //   }
 // }
-
+//
 // // Assign Web PubSub Reader and Publisher roles to Container App
 // module webPubSubRoleAssignment './modules/roleassignment.module.bicep' = {
 //   name: 'webPubSubRoleAssignment'
@@ -267,7 +278,7 @@ module containerApp './modules/containerapp.module.bicep' = {
 //     nameSuffix: 'webpubsub-server'
 //   }
 // }
-
+//
 // // Assign ACR Pull role to Container App for Container Registry access
 // module acrRoleAssignment './modules/roleassignment.module.bicep' = {
 //   name: 'acrRoleAssignment'

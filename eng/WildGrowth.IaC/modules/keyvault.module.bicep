@@ -44,11 +44,8 @@ resource keyVault 'Microsoft.KeyVault/vaults@2024-11-01' = {
   }
 }
 
-@description('The name of the Key Vault')
-output name string = keyVault.name
-
-@description('The URI of the Key Vault')
-output vaultUri string = keyVault.properties.vaultUri
-
 @description('The resource ID of the Key Vault')
 output id string = keyVault.id
+
+@description('The name of the Key Vault')
+output name string = keyVault.name

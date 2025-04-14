@@ -37,8 +37,8 @@ resource database 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases@2024-11-15
   }
 }
 
-@description('The name of the Cosmos DB database')
-output name string = database.name
-
 @description('The Resource ID of the Cosmos DB database')
 output id string = database.id
+
+@description('The name of the Cosmos DB database')
+output name string = database.name

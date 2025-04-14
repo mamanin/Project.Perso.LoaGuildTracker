@@ -46,14 +46,11 @@ resource webPubSub 'Microsoft.SignalRService/webPubSub@2024-03-01' = {
   }
 }
 
-@description('The host name of the Web PubSub service')
-output hostName string = webPubSub.properties.hostName
-
-@description('The endpoint of the Web PubSub service')
-output endpoint string = webPubSub.properties.externalIP
-
 @description('The resource ID of the Web PubSub service')
-output resourceId string = webPubSub.id
+output id string = webPubSub.id
 
 @description('The name of the Web PubSub service')
 output name string = webPubSub.name
+
+@description('The host name of the Web PubSub service')
+output hostName string = webPubSub.properties.hostName

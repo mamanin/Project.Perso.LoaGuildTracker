@@ -138,14 +138,14 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   }
 }
 
-@description('The FQDN of the Container App')
-output fqdn string = containerApp.properties.configuration.ingress.fqdn
+@description('The resource ID of the Container App')
+output id string = containerApp.id
 
 @description('The name of the Container App')
 output name string = containerApp.name
 
-@description('The resource ID of the Container App')
-output id string = containerApp.id
+@description('The FQDN of the Container App')
+output fqdn string = containerApp.properties.configuration.ingress.fqdn
 
 @description('The principal ID of the Container App system-assigned managed identity')
 output principalId string = enableSystemIdentity ? containerApp.identity.principalId : ''

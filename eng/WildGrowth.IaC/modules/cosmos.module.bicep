@@ -43,11 +43,8 @@ resource cosmosDbAccount 'Microsoft.DocumentDB/databaseAccounts@2024-11-15' = {
   }
 }
 
-@description('The URI of the Cosmos DB account')
-output documentEndpoint string = cosmosDbAccount.properties.documentEndpoint
+@description('The Resource ID of the Cosmos DB account')
+output id string = cosmosDbAccount.id
 
 @description('The name of the Cosmos DB account')
 output name string = cosmosDbAccount.name
-
-@description('The Resource ID of the Cosmos DB account')
-output id string = cosmosDbAccount.id
