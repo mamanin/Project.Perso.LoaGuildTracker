@@ -30,7 +30,7 @@ param tags object = {}
 param logAnalyticsWorkspaceId string
 
 resource containerAppEnvironment 'Microsoft.App/managedEnvironments@2024-03-01' = {
-  name: BuildResourceName(prefix, 'cae', number)
+  name: BuildResourceName(prefix, 'ace', number)
   location: location
   tags: tags
   properties: {

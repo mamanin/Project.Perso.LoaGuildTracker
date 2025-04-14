@@ -222,16 +222,32 @@ module containerAppEnvironment './modules/containerappenv.module.bicep' = {
   }
 }
 
-// Deploys the main application container to the environment
+// Deploys the api application container to the environment
 // Uses the container image from the Azure Container Registry
-module containerApp './modules/containerapp.module.bicep' = {
-  name: 'containerAppDeploy'
+module containerAppBackend './modules/containerapp.module.bicep' = {
+  name: 'containerAppBackendDeploy'
   params: {
     prefix: prefix
+    number: '001'
     location: location
-    tags: tags
+    tags: union(tags, { application: 'api' })
     containerAppEnvironmentId: containerAppEnvironment.outputs.id
     containerImage: '${containerRegistry.outputs.loginServer}/wildgrowth/api:latest'
+    environmentVariables: [] // TODO
+  }
+}
+
+// Deploys the client application container to the environment
+// Uses the container image from the Azure Container Registry
+module containerAppFrontend './modules/containerapp.module.bicep' = {
+  name: 'containerAppFrontendDeploy'
+  params: {
+    prefix: prefix
+    number: '002'
+    location: location
+    tags: union(tags, { application: 'client' })
+    containerAppEnvironmentId: containerAppEnvironment.outputs.id
+    containerImage: '${containerRegistry.outputs.loginServer}/wildgrowth/client:latest'
     environmentVariables: [] // TODO
   }
 }

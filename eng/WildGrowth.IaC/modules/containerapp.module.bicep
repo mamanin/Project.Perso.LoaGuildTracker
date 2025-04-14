@@ -66,7 +66,7 @@ param enableSystemIdentity bool = false
 @description('Target port for ingress traffic')
 param targetPort int = 80
 
-var containerAppName = BuildResourceName(prefix, 'cap', number)
+var containerAppName = BuildResourceName(prefix, 'aca', number)
 
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   name: containerAppName
