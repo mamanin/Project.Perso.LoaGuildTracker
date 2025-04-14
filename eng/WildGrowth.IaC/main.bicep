@@ -147,7 +147,7 @@ module cosmosDatabase './modules/cosmos.database.module.bicep' = {
   params: {
     cosmosDbAccountName: cosmosDb.outputs.name
     databaseName: 'WildGrowth'
-    throughput: 3000
+    throughput: 2000
   }
 }
 
@@ -160,12 +160,12 @@ module cosmosContainers './modules/cosmos.containers.module.bicep' = {
     containers: [
       {
         name: 'AppData'
-        partitionKeyPath: '/DocumentId'
+        partitionKey: '/DocumentId'
         throughput: 1000
       }
       {
         name: 'Configurations'
-        partitionKeyPath: '/Type'
+        partitionKey: '/Type'
         throughput: 1000
       }
     ]

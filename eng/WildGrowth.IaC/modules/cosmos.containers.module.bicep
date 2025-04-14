@@ -10,6 +10,8 @@
 // Created: April 2025
 // =======================================================================
 
+import { CosmosContainerType } from '../types/cosmos.container.type.bicep'
+
 @description('The name of the existing Cosmos DB account')
 param cosmosDbAccountName string
 
@@ -17,14 +19,7 @@ param cosmosDbAccountName string
 param databaseName string
 
 @description('Array of container configurations to create')
-param containers array = [
-  {
-    name: 'players'
-    partitionKey: '/id'
-    throughput: 400
-    indexingPolicy: {}
-  }
-]
+param containers CosmosContainerType[]
 
 resource cosmosDbAccount 'Microsoft.DocumentDB/databaseAccounts@2024-11-15' existing = {
   name: cosmosDbAccountName
@@ -47,7 +42,7 @@ resource container 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases/container
         ]
         kind: 'Hash'
       }
-      indexingPolicy: container.indexingPolicy
+      indexingPolicy: container.?indexingPolicy ?? {}
     }
     options: {
       throughput: container.throughput
