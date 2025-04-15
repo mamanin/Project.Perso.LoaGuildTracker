@@ -20,6 +20,28 @@ var rabcRoles = {
       description: 'Grants permission for read operations for App Configuration resources.'
     }
   }
+  cosmos: {
+    'Cosmos DB Account Reader Role': {
+      id: 'fbdf93bf-df7d-467e-a4d2-9458aa1360c8'
+      description: 'Can read account data but cannot read or write container or database data.'
+    }
+    'Cosmos DB Operator': {
+      id: '230815da-be43-4aae-9cb4-875f7bd000aa'
+      description: 'Can provision Cosmos DB accounts but cannot access account keys or connection strings.'
+    }
+    'DocumentDB Account Contributor': {
+      id: '5bd9cd88-fe45-4216-938b-f97437e15450'
+      description: 'Can manage Cosmos DB accounts, but not access to them.'
+    }
+    'Cosmos DB Built-in Data Contributor': {
+      id: '00000000-0000-0000-0000-000000000002'
+      description: 'Can read, write and delete Cosmos DB data in all databases, containers, and items in a Cosmos DB account.'
+    }
+    'Cosmos DB Built-in Data Reader': {
+      id: '00000000-0000-0000-0000-000000000001'
+      description: 'Can read Cosmos DB data in all databases, containers, and items in a Cosmos DB account.'
+    }
+  }
   keyvault: {
     'Key Vault Administrator': {
       id: '00482a5a-887f-4fb3-b363-3b7fe8e74483'

@@ -1,0 +1,36 @@
+// =======================================================================
+// Cosmos DB Role Assignment Module
+// -----------------------------------------------------------------------
+// Module: roleassignment.cosmos.module.bicep
+// Description: Creates role assignments for Cosmos DB resources
+// Purpose: Standardizes the way role assignments are created for Cosmos DB
+//          to ensure consistent RBAC implementation across the application.
+//
+// Author: WildGrowth Team
+// Created: April 2025
+// =======================================================================
+
+import { RbacRoleType } from '../../types/rbac.role.type.bicep'
+
+@description('The name of the Cosmos DB account')
+param name string
+
+@description('The principal ID to assign the role to')
+param principalId string
+
+@description('The roles to assign to the principal')
+param roles RbacRoleType[]
+
+resource cosmosDbAccount 'Microsoft.DocumentDB/databaseAccounts@2023-04-15' existing = {
+  name: name
+}
+
+resource roleAssignments 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for role in roles: {
+  name: guid(cosmosDbAccount.id, principalId, role.id)
+  scope: cosmosDbAccount
+  properties: {
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', role.id)
+    principalId: principalId
+    description: role.description
+  }
+}]
