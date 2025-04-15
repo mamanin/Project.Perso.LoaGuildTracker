@@ -10,6 +10,8 @@
 // Created: April 2025
 // =======================================================================
 
+import { rabcRoles } from './constants/rbac.role.constants.bicep'
+
 @description('The name of the resource group to deploy to.')
 var location = resourceGroup().location
 
@@ -88,7 +90,7 @@ module containerRegistry './modules/containerregistry.module.bicep' = {
 // -----------------------------------------------------------------------
 
 // Storage Account for blob storage and table storage
-module storageAccount './modules/storage.module.bicep' = {
+module storageAccount './modules/storageaccount.module.bicep' = {
   name: 'storageAccountDeploy'
   params: {
     prefix: prefix
@@ -100,7 +102,7 @@ module storageAccount './modules/storage.module.bicep' = {
 }
 
 // Storage Tables for structured data storage
-module storageTables './modules/storage.tables.module.bicep' = {
+module storageTables './modules/storageaccount.tables.module.bicep' = {
   name: 'storageTablesDeploy'
   params: {
     storageAccountName: storageAccount.outputs.name
@@ -115,7 +117,7 @@ module storageTables './modules/storage.tables.module.bicep' = {
 }
 
 // Storage Blob containers for file storage
-module storageBlobs './modules/storage.blobs.module.bicep' = {
+module storageBlobs './modules/storageaccount.blobs.module.bicep' = {
   name: 'storageBlobsDeploy'
   params: {
     storageAccountName: storageAccount.outputs.name
@@ -296,39 +298,28 @@ module containerAppFrontend './modules/containerapp.module.bicep' = {
 // Role Assignments
 // -----------------------------------------------------------------------
 
-// Define role definition IDs
-var roles = {
-  storageBlobDataContributor: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'ba92f5b4-2d11-453d-a403-e96b0029c9fe')
-  storageTableDataContributor: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '0a9a7e1f-b9d0-4cc4-a60d-0319b160aaa3')
-  cosmosDbDataContributor: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '00000000-0000-0000-0000-000000000002')
-  keyVaultSecretsUser: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '4633458b-17de-408a-b874-0445c86b69e6')
-  webPubSubServer: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'a7dd0454-cbdd-472d-b526-55c957b0a285')
-  acrPull: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '7f951dda-4ed3-4680-a7ca-43fe172d538d')
-  logAnalyticsContributor: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '92aaf0da-9dab-42b6-94a3-d43ce8d16293')
-}
-
-// Assign Storage Blob Data Contributor role to Container App for Storage Account access
-module storageRoleAssignment './modules/roleassignment.module.bicep' = {
+module storageRoleAssignment './modules/rabc/roleassignment.appconfig.storage.module.bicep' = {
   name: 'storageRoleAssignment'
   params: {
-    scopeId: storageAccount.outputs.id
+    name: storageAccount.outputs.name
     principalId: apiIdentity.outputs.principalId
-    roleDefinitionId: roles.storageBlobDataContributor
-    desc: 'Allows Container App to access Storage Account blob data'
+    roles: [
+      rabcRoles.appconfig['App Configuration Data Reader']
+    ]
   }
 }
 
-// Assign Storage Table Data Contributor role to Container App for Storage Account access
-module storageTableRoleAssignment './modules/roleassignment.module.bicep' = {
-  name: 'storageTableRoleAssignment'
-  params: {
-    scopeId: storageAccount.outputs.id
-    principalId: apiIdentity.outputs.principalId
-    roleDefinitionId: roles.storageTableDataContributor
-    desc: 'Allows Container App to access Storage Account table data'
-  }
-}
-
+// // Assign Storage Table Data Contributor role to Container App for Storage Account access
+// module storageTableRoleAssignment './modules/roleassignment.module.bicep' = {
+//   name: 'storageTableRoleAssignment'
+//   params: {
+//     scopeId: storageAccount.outputs.id
+//     principalId: apiIdentity.outputs.principalId
+//     roleDefinitionId: roles.storageTableDataContributor
+//     desc: 'Allows Container App to access Storage Account table data'
+//   }
+// }
+//
 // // Assign CosmosDB Data Contributor role to Container App for Cosmos DB access
 // module cosmosDbRoleAssignment './modules/roleassignment.module.bicep' = {
 //   name: 'cosmosDbRoleAssignment'
