@@ -32,7 +32,7 @@ stages:
       displayName: 'Build and Push container image'
       inputs:
         containerRegistry: '$(acrServiceConnectionName)'
-        repository: '$(containerImageName)'
+        repository: 'wildgrowth/api'
         command: 'buildAndPush'
         Dockerfile: 'src/WildGrowth.Api/Dockerfile'
         buildContext: '$(Build.SourcesDirectory)'

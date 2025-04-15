@@ -10,6 +10,8 @@
 // Created: April 2025
 // =======================================================================
 
+import { KeyValueType } from '../types/keyvalue.type.bicep'
+import { ContainerAppProbesType } from '../types/containerapp.probes.type.bicep'
 import { BuildResourceName } from '../functions/core.bicep'
 
 @description('The naming prefix for resource naming')
@@ -26,11 +28,17 @@ param location string = resourceGroup().location
 @description('Resource tags')
 param tags object = {}
 
+@description('The user assigned identity to use for the Container App')
+param managedIdentityId string
+
 @description('The Container App Environment ID')
 param containerAppEnvironmentId string
 
+@description('The Azure Container Registry server URL')
+param containerServer string
+
 @description('The container image to deploy')
-param containerImage string = 'mcr.microsoft.com/dotnet/aspnet:9.0'
+param containerImage string
 
 @description('The number of CPU cores the container can use.')
 @allowed([
@@ -46,7 +54,7 @@ param containerImage string = 'mcr.microsoft.com/dotnet/aspnet:9.0'
 param cpuCore string = '0.5'
 
 @description('The amount of memory (in GB) allocated to the container')
-param memorySize string = '1.0'
+param memorySize string = '0.5'
 
 @description('Min replicas')
 param minReplicas int = 0
@@ -54,17 +62,17 @@ param minReplicas int = 0
 @description('Max replicas')
 param maxReplicas int = 2
 
-@description('Application port')
-param applicationPort int = 80
+@description('Environment variables for the container')
+param env KeyValueType[] = []
 
 @description('Environment variables for the container')
-param environmentVariables array = []
-
-@description('Whether to enable system-assigned identity')
-param enableSystemIdentity bool = false
+param probes ContainerAppProbesType[] = []
 
 @description('Target port for ingress traffic')
-param targetPort int = 80
+param targetPort int = 8080
+
+@description('Target port for the application')
+param applicationPort int = 8080
 
 var containerAppName = BuildResourceName(prefix, 'aca', number)
 
@@ -72,9 +80,12 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   name: containerAppName
   location: location
   tags: tags
-  identity: enableSystemIdentity ? {
-    type: 'SystemAssigned'
-  } : null
+  identity: {
+    type: 'UserAssigned'
+    userAssignedIdentities: {
+      '${managedIdentityId}': {}
+    }
+  }
   properties: {
     managedEnvironmentId: containerAppEnvironmentId
     configuration: {
@@ -82,57 +93,40 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
         external: true
         targetPort: targetPort
         allowInsecure: false
-        traffic: [
-          {
-            latestRevision: true
-            weight: 100
-          }
-        ]
-        transport: 'auto'
       }
-      registries: []
-      secrets: []
+      registries: [
+        {
+          server: containerServer
+          identity: managedIdentityId
+        }
+      ]
     }
     template: {
       containers: [
         {
           name: containerAppName
-          image: containerImage
+          image: '${containerServer}${containerImage}'
           resources: {
             cpu: json(cpuCore)
             memory: '${memorySize}Gi'
           }
-          env: environmentVariables
-          probes: [
-            {
-              type: 'Liveness'
-              httpGet: {
-                path: '/health'
-                port: applicationPort
-                scheme: 'HTTP'
-              }
-              initialDelaySeconds: 10
-              periodSeconds: 30
-              failureThreshold: 3
-              successThreshold: 1
-              timeoutSeconds: 1
+          env: env
+          probes: [for prob in probes: {
+            type: prob.type
+            initialDelaySeconds: 60
+            periodSeconds: 60
+            timeoutSeconds: 1
+            httpGet: {
+              port: applicationPort
+              path: prob.path
+              scheme: 'HTTPS'
             }
-          ]
+          }]
         }
       ]
       scale: {
         minReplicas: minReplicas
         maxReplicas: maxReplicas
-        rules: [
-          {
-            name: 'http-rule'
-            http: {
-              metadata: {
-                concurrentRequests: '100'
-              }
-            }
-          }
-        ]
       }
     }
   }
@@ -146,6 +140,3 @@ output name string = containerApp.name
 
 @description('The FQDN of the Container App')
 output fqdn string = containerApp.properties.configuration.ingress.fqdn
-
-@description('The principal ID of the Container App system-assigned managed identity')
-output principalId string = enableSystemIdentity ? containerApp.identity.principalId : ''
