@@ -20,6 +20,24 @@ var rabcRoles = {
       description: 'Grants permission for read operations for App Configuration resources.'
     }
   }
+  containerregistry : {
+    'Acr Delete': {
+      id: 'c2f4ef07-c644-48eb-af81-4b1b4947fb11'
+      description: 'Delete repositories, tags, or manifests from a container registry.'
+    }
+    'Acr Image Signer': {
+      id: '6cef56e8-d556-48e5-a04f-b8e64114680f'
+      description: 'Push trusted images to or pull trusted images from a container registry enabled for content trust.'
+    }
+    'Acr Pull': {
+      id: '7f951dda-4ed3-4680-a7ca-43fe172d538d'
+      description: 'Pull artifacts from a container registry.'
+    }
+    'Acr Push': {
+      id: '8311e382-0749-4cb8-b61a-304f252e45ec'
+      description: 'Push artifacts to or pull artifacts from a container registry.'
+    }
+  }
   cosmos: {
     'Cosmos DB Account Reader Role': {
       id: 'fbdf93bf-df7d-467e-a4d2-9458aa1360c8'
