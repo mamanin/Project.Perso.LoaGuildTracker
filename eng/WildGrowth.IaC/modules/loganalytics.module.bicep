@@ -27,6 +27,13 @@ param location string = resourceGroup().location
 param tags object = {}
 
 @description('The sku of the Log Analytics workspace')
+@allowed([
+  'PerGB2018'
+  'Free'
+  'Standalone'
+  'PerNode'
+  'CapacityReservation'
+])
 param sku string = 'PerGB2018'
 
 @description('The number of days to retain logs')

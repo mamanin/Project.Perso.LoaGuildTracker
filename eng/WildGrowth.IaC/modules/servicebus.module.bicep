@@ -30,6 +30,7 @@ param tags object = {}
 @allowed([
   'Basic'
   'Standard'
+  'Premium'
 ])
 param sku string = 'Basic'
 

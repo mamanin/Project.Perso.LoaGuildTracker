@@ -27,6 +27,10 @@ param location string = resourceGroup().location
 param tags object = {}
 
 @description('The SKU name for the Key Vault')
+@allowed([
+  'standard'
+  'premium'
+])
 param skuName string = 'standard'
 
 resource keyVault 'Microsoft.KeyVault/vaults@2024-11-01' = {

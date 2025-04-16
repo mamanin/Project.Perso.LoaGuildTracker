@@ -53,7 +53,7 @@ param containerImage string
 ])
 param cpuCore string = '0.5'
 
-@description('The amount of memory (in GB) allocated to the container')
+@description('The amount of memory (in Gi) allocated to the container')
 param memorySize string = '0.5'
 
 @description('Min replicas')

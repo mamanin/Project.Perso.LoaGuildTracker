@@ -27,6 +27,11 @@ param location string = resourceGroup().location
 param tags object = {}
 
 @description('SKU for Container Registry')
+@allowed([
+  'Basic'
+  'Standard'
+  'Premium'
+])
 param sku string = 'Basic'
 
 resource containerRegistry 'Microsoft.ContainerRegistry/registries@2023-07-01' = {

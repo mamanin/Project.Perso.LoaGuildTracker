@@ -27,9 +27,23 @@ param location string = resourceGroup().location
 param tags object = {}
 
 @description('The SKU name for the storage account')
+@allowed([
+  'Standard_LRS'
+  'Standard_GRS'
+  'Standard_RAGRS'
+  'Standard_ZRS'
+  'Premium_LRS'
+  'Premium_ZRS'
+])
 param skuName string = 'Standard_LRS'
 
 @description('The kind of storage account')
+@allowed([
+  'StorageV2'
+  'BlobStorage'
+  'FileStorage'
+  'BlockBlobStorage'
+])
 param kind string = 'StorageV2'
 
 @description('Indicates whether to allow blob public access')
