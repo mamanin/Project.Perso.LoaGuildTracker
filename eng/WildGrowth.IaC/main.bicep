@@ -85,6 +85,17 @@ module containerRegistry './modules/containerregistry.module.bicep' = {
   }
 }
 
+// Managed environment for hosting container apps
+module containerAppEnvironment './modules/containerappenv.module.bicep' = {
+  name: 'containerAppEnvironmentDeploy'
+  params: {
+    prefix: prefix
+    location: location
+    tags: tags
+    logAnalyticsWorkspaceId: logAnalytics.outputs.customerId
+  }
+}
+
 // -----------------------------------------------------------------------
 // Storage Resources
 // -----------------------------------------------------------------------
@@ -101,9 +112,9 @@ module storageAccount './modules/storageaccount.module.bicep' = {
   }
 }
 
-// Storage Tables for structured data storage
-module storageTables './modules/storageaccount.tables.module.bicep' = {
-  name: 'storageTablesDeploy'
+// Storage Account Tables for structured data storage
+module storageAccountTables './modules/storageaccount.tables.module.bicep' = {
+  name: 'storageAccountTablesDeploy'
   params: {
     storageAccountName: storageAccount.outputs.name
     tableNames: [
@@ -116,9 +127,9 @@ module storageTables './modules/storageaccount.tables.module.bicep' = {
   }
 }
 
-// Storage Blob containers for file storage
-module storageBlobs './modules/storageaccount.blobs.module.bicep' = {
-  name: 'storageBlobsDeploy'
+// Storage Account Blob containers for file storage
+module storageAccountBlobs './modules/storageaccount.blobs.module.bicep' = {
+  name: 'storageAccountBlobsDeploy'
   params: {
     storageAccountName: storageAccount.outputs.name
     containerNames: [
@@ -209,24 +220,12 @@ module serviceBusQueues './modules/servicebus.queues.module.bicep' = {
 }
 
 // -----------------------------------------------------------------------
-// Container App Resources
+// Backend Core
 // -----------------------------------------------------------------------
 
-// Creates a managed environment for hosting container apps
-// This environment is connected to the Log Analytics workspace for monitoring
-module containerAppEnvironment './modules/containerappenv.module.bicep' = {
-  name: 'containerAppEnvironmentDeploy'
-  params: {
-    prefix: prefix
-    location: location
-    tags: tags
-    logAnalyticsWorkspaceId: logAnalytics.outputs.customerId
-  }
-}
-
-// Deploys the API application identity for the container app
-module apiIdentity './modules/identity.userassigned.module.bicep' = {
-  name: 'apiIdentityDeploy'
+// User assigned identity for the backend container app
+module backendIdentity './modules/identity.userassigned.module.bicep' = {
+  name: 'backendIdentityDeploy'
   params: {
     prefix: prefix
     number: '001'
@@ -235,8 +234,7 @@ module apiIdentity './modules/identity.userassigned.module.bicep' = {
   }
 }
 
-// Deploys the api application container to the environment
-// Uses the container image from the Azure Container Registry
+// Application container containing the API
 module containerAppBackend './modules/containerapp.module.bicep' = {
   name: 'containerAppBackendDeploy'
   params: {
@@ -244,7 +242,7 @@ module containerAppBackend './modules/containerapp.module.bicep' = {
     number: '001'
     location: location
     tags: union(tags, { application: 'api' })
-    managedIdentityId: apiIdentity.outputs.id
+    managedIdentityId: backendIdentity.outputs.id
     containerAppEnvironmentId: containerAppEnvironment.outputs.id
     containerServer: containerRegistry.outputs.loginServer
     containerImage: '/wildgrowth/api:latest'
@@ -266,9 +264,69 @@ module containerAppBackend './modules/containerapp.module.bicep' = {
   }
 }
 
-// Deploys the API application identity for the container app
-module clientIdentity './modules/identity.userassigned.module.bicep' = {
-  name: 'clientIdentityDeploy'
+module backendStorageAccountRoleAssignment './modules/rabc/rbac.appconfig.module.bicep' = {
+  name: 'backendStorageAccountRoleAssignmentDeploy'
+  params: {
+    name: storageAccount.outputs.name
+    principalId: backendIdentity.outputs.principalId
+    roles: [
+      rabcRoles.appconfig['App Configuration Data Reader']
+    ]
+  }
+}
+
+module backendContainerRegistryRoleAssignment './modules/rabc/rbac.containerregistry.module.bicep' = {
+  name: 'backendContainerRegistryRoleAssignmentDeploy'
+  params: {
+    name: containerRegistry.outputs.name
+    principalId: backendIdentity.outputs.principalId
+    roles: [
+      rabcRoles.containerregistry['Acr Pull']
+    ]
+  }
+}
+
+module backendCosmosRoleAssignment './modules/rabc/rbac.cosmos.module.bicep' = {
+  name: 'backendCosmosRoleAssignmentDeploy'
+  params: {
+    name: cosmosDb.outputs.name
+    principalId: backendIdentity.outputs.principalId
+    roles: [
+      rabcRoles.cosmos['Cosmos DB Built-in Data Contributor']
+    ]
+  }
+}
+
+module backendKeyVaultRoleAssignment './modules/rabc/rbac.keyvault.module.bicep' = {
+  name: 'backendKeyVaultRoleAssignmentDeploy'
+  params: {
+    name: keyVault.outputs.name
+    principalId: backendIdentity.outputs.principalId
+    roles: [
+      rabcRoles.keyvault['Key Vault Secrets User']
+    ]
+  }
+}
+
+module backendServiceBusRoleAssignment './modules/rabc/rbac.servicebus.module.bicep' = {
+  name: 'backendServiceBusRoleAssignmentDeploy'
+  params: {
+    name: serviceBus.outputs.name
+    principalId: backendIdentity.outputs.principalId
+    roles: [
+      rabcRoles.servicebus['Azure Service Bus Data Sender']
+      rabcRoles.servicebus['Azure Service Bus Data Receiver']
+    ]
+  }
+}
+
+// -----------------------------------------------------------------------
+// Frontend Core
+// -----------------------------------------------------------------------
+
+// User assigned identity for the frontend container app
+module frontendIdentity './modules/identity.userassigned.module.bicep' = {
+  name: 'frontendIdentityDeploy'
   params: {
     prefix: prefix
     number: '002'
@@ -277,8 +335,7 @@ module clientIdentity './modules/identity.userassigned.module.bicep' = {
   }
 }
 
-// Deploys the client application container to the environment
-// Uses the container image from the Azure Container Registry
+// Application container containing the client
 module containerAppFrontend './modules/containerapp.module.bicep' = {
   name: 'containerAppFrontendDeploy'
   params: {
@@ -286,84 +343,10 @@ module containerAppFrontend './modules/containerapp.module.bicep' = {
     number: '002'
     location: location
     tags: union(tags, { application: 'client' })
-    managedIdentityId: clientIdentity.outputs.id
+    managedIdentityId: frontendIdentity.outputs.id
     containerAppEnvironmentId: containerAppEnvironment.outputs.id
     containerServer: containerRegistry.outputs.loginServer
     containerImage: '/wildgrowth/client:latest'
     env: [] // TODO
   }
 }
-
-// -----------------------------------------------------------------------
-// Role Assignments
-// -----------------------------------------------------------------------
-
-module storageRoleAssignment './modules/rabc/rbac.appconfig.module.bicep' = {
-  name: 'storageRoleAssignment'
-  params: {
-    name: storageAccount.outputs.name
-    principalId: apiIdentity.outputs.principalId
-    roles: [
-      rabcRoles.appconfig['App Configuration Data Reader']
-    ]
-  }
-}
-
-// // Assign Storage Table Data Contributor role to Container App for Storage Account access
-// module storageTableRoleAssignment './modules/roleassignment.module.bicep' = {
-//   name: 'storageTableRoleAssignment'
-//   params: {
-//     scopeId: storageAccount.outputs.id
-//     principalId: apiIdentity.outputs.principalId
-//     roleDefinitionId: roles.storageTableDataContributor
-//     desc: 'Allows Container App to access Storage Account table data'
-//   }
-// }
-//
-// // Assign CosmosDB Data Contributor role to Container App for Cosmos DB access
-// module cosmosDbRoleAssignment './modules/roleassignment.module.bicep' = {
-//   name: 'cosmosDbRoleAssignment'
-//   params: {
-//     principalId: containerApp.outputs.principalId
-//     principalType: 'ServicePrincipal'
-//     roleDefinitionId: roles.cosmosDbDataContributor
-//     desc: 'Allows Container App to access CosmosDB data'
-//     nameSuffix: 'documentdb-data-contributor'
-//   }
-// }
-//
-// // Assign Key Vault Secrets User role to Container App for Key Vault access
-// module keyVaultRoleAssignment './modules/roleassignment.module.bicep' = {
-//   name: 'keyVaultRoleAssignment'
-//   params: {
-//     principalId: containerApp.outputs.principalId
-//     principalType: 'ServicePrincipal'
-//     roleDefinitionId: roles.keyVaultSecretsUser
-//     desc: 'Allows Container App to access Key Vault secrets'
-//     nameSuffix: 'key-vault-secrets-user'
-//   }
-// }
-//
-// // Assign Web PubSub Reader and Publisher roles to Container App
-// module webPubSubRoleAssignment './modules/roleassignment.module.bicep' = {
-//   name: 'webPubSubRoleAssignment'
-//   params: {
-//     principalId: containerApp.outputs.principalId
-//     principalType: 'ServicePrincipal'
-//     roleDefinitionId: roles.webPubSubServer
-//     desc: 'Allows Container App to publish and receive Web PubSub messages'
-//     nameSuffix: 'webpubsub-server'
-//   }
-// }
-//
-// // Assign ACR Pull role to Container App for Container Registry access
-// module acrRoleAssignment './modules/roleassignment.module.bicep' = {
-//   name: 'acrRoleAssignment'
-//   params: {
-//     principalId: containerApp.outputs.principalId
-//     principalType: 'ServicePrincipal'
-//     roleDefinitionId: roles.acrPull
-//     desc: 'Allows Container App to pull images from Container Registry'
-//     nameSuffix: 'acr-pull'
-//   }
-// }
