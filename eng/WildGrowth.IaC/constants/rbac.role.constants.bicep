@@ -160,7 +160,7 @@ var rabcRoles = {
     }
     'SignalR/Web PubSub Contributor': {
       id: '8cf5e20a-e4b2-4e9d-b3a1-5ceb692c2761'
-      description: 'Create, Read, Update, and Delete SignalR service resources.'
+      description: 'Create, Read, Update, and Delete SignalR and Web PubSub service resources.'
     }
   }
 }
