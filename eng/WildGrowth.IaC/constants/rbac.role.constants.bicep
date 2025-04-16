@@ -50,13 +50,13 @@ var rabcRoles = {
       id: '5bd9cd88-fe45-4216-938b-f97437e15450'
       description: 'Can manage Cosmos DB accounts, but not access to them.'
     }
-    'Cosmos DB Built-in Data Contributor': {
-      id: '00000000-0000-0000-0000-000000000002'
-      description: 'Can read, write and delete Cosmos DB data in all databases, containers, and items in a Cosmos DB account.'
-    }
     'Cosmos DB Built-in Data Reader': {
       id: '00000000-0000-0000-0000-000000000001'
       description: 'Can read Cosmos DB data in all databases, containers, and items in a Cosmos DB account.'
+    }
+    'Cosmos DB Built-in Data Contributor': {
+      id: '00000000-0000-0000-0000-000000000002'
+      description: 'Can read, write and delete Cosmos DB data in all databases, containers, and items in a Cosmos DB account.'
     }
   }
   keyvault: {
@@ -111,10 +111,6 @@ var rabcRoles = {
     'Storage Account Contributor': {
       id: '17d1049b-9a84-46fb-8f53-869881c3d3ab'
       description: 'Manage storage accounts and access account keys for Shared Key authorization.'
-    }
-    'Storage Account Key Operator Service Role': {
-      id: '81a9662b-bebf-436f-a333-f67b29880f12'
-      description: 'List and regenerate storage account access keys.'
     }
     'Storage Blob Data Contributor': {
       id: 'ba92f5b4-2d11-453d-a403-e96b0029c9fe'
