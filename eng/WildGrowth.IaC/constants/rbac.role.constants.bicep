@@ -1,4 +1,3 @@
-// filepath: c:\Projects\Perso\LostArkGuild\eng\WildGrowth.IaC\constants\rbac.role.constants.bicep
 @description('The built-in role definition IDs to assign to the principal')
 @export()
 var rabcRoles = {

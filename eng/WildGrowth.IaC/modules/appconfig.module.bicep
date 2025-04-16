@@ -1,4 +1,3 @@
-// filepath: c:\Projects\Perso\LostArkGuild\eng\WildGrowth.IaC\modules\appconfig.module.bicep
 // =======================================================================
 // App Configuration Module
 // -----------------------------------------------------------------------

@@ -1,4 +1,3 @@
-// filepath: c:\Projects\Perso\LostArkGuild\eng\WildGrowth.IaC\modules\identity.userassigned.module.bicep
 // =======================================================================
 // User Assigned Identity Module
 // -----------------------------------------------------------------------
