@@ -298,7 +298,7 @@ module containerAppFrontend './modules/containerapp.module.bicep' = {
 // Role Assignments
 // -----------------------------------------------------------------------
 
-module storageRoleAssignment './modules/rabc/rbac.appconfig.storage.module.bicep' = {
+module storageRoleAssignment './modules/rabc/rbac.appconfig.module.bicep' = {
   name: 'storageRoleAssignment'
   params: {
     name: storageAccount.outputs.name

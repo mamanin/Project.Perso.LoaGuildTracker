@@ -10,7 +10,7 @@
 // Created: April 2025
 // =======================================================================
 
-import { BuildResourceName } from '../functions/core.bicep'
+import { BuildResourceName } from '../functions/core.functions.bicep'
 
 @description('The naming prefix for resource naming')
 @minLength(4)
