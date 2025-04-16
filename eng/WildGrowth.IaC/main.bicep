@@ -264,10 +264,10 @@ module containerAppBackend './modules/containerapp.module.bicep' = {
   }
 }
 
-module backendStorageAccountRoleAssignment './modules/rabc/rbac.appconfig.module.bicep' = {
-  name: 'backendStorageAccountRoleAssignmentDeploy'
+module backendAppConfigRoleAssignment './modules/rabc/rbac.appconfig.module.bicep' = {
+  name: 'backendAppConfigRoleAssignmentDeploy'
   params: {
-    name: storageAccount.outputs.name
+    name: appConfig.outputs.name
     principalId: backendIdentity.outputs.principalId
     roles: [
       rabcRoles.appconfig['App Configuration Data Reader']
@@ -316,6 +316,29 @@ module backendServiceBusRoleAssignment './modules/rabc/rbac.servicebus.module.bi
     roles: [
       rabcRoles.servicebus['Azure Service Bus Data Sender']
       rabcRoles.servicebus['Azure Service Bus Data Receiver']
+    ]
+  }
+}
+
+module backendStorageAccountRoleAssignment './modules/rabc/rbac.storageaccount.module.bicep' = {
+  name: 'backendStorageAccountRoleAssignmentDeploy'
+  params: {
+    name: storageAccount.outputs.name
+    principalId: backendIdentity.outputs.principalId
+    roles: [
+      rabcRoles.storageaccount['Storage Blob Data Reader']
+      rabcRoles.storageaccount['Storage Table Data Contributor']
+    ]
+  }
+}
+
+module backendWebPubSubRoleAssignment './modules/rabc/rbac.webpubsub.module.bicep' = {
+  name: 'backendWebPubSubRoleAssignmentDeploy'
+  params: {
+    name: webPubSub.outputs.name
+    principalId: backendIdentity.outputs.principalId
+    roles: [
+      rabcRoles.webpubsub['SignalR/Web PubSub Contributor']
     ]
   }
 }
