@@ -45,6 +45,9 @@ resource keyVault 'Microsoft.KeyVault/vaults@2024-11-01' = {
     }
     enableRbacAuthorization: true
     accessPolicies: []
+    softDeleteRetentionInDays: 30
+    enableSoftDelete: true
+    enablePurgeProtection: true
   }
 }
 

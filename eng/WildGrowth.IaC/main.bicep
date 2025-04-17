@@ -19,7 +19,7 @@ var location = resourceGroup().location
 var prefix = 'loawdg'
 
 @description('The tags to apply to all resources.')
-var tags ={
+var tags = {
   application: prefix
   'managed-by': 'bicep'
 }
@@ -370,6 +370,5 @@ module containerAppFrontend './modules/containerapp.module.bicep' = {
     containerAppEnvironmentId: containerAppEnvironment.outputs.id
     containerServer: containerRegistry.outputs.loginServer
     containerImage: '/wildgrowth/client:latest'
-    env: [] // TODO
   }
 }
