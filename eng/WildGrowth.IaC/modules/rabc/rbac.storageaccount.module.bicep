@@ -22,14 +22,11 @@ param principalId string
 @description('The roles to assign to the principal')
 param roles RbacRoleType[]
 
-@description('The list of role definitions to assignable to the principal')
-var availableRoleIds = map(items(rabcRoles.storageaccount), item => item.value.id)
-
 resource storageAccount 'Microsoft.Storage/storageAccounts@2024-01-01' existing = {
   name: name
 }
 
-resource roleAssignments 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for role in roles: if(contains(availableRoleIds, role.id)) {
+resource roleAssignments 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for role in roles: {
   name: guid(storageAccount.id, principalId, role.id)
   scope: storageAccount
   properties: {

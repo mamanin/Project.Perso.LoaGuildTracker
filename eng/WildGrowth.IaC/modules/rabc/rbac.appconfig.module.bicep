@@ -22,14 +22,11 @@ param principalId string
 @description('The roles to assign to the principal')
 param roles RbacRoleType[]
 
-@description('The list of role definitions to assignable to the principal')
-var availableRoleIds = map(items(rabcRoles.appconfig), item => item.value.id)
-
 resource appConfig 'Microsoft.AppConfiguration/configurationStores@2024-05-01' existing = {
   name: name
 }
 
-resource roleAssignments 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for role in roles: if(contains(availableRoleIds, role.id)) {
+resource roleAssignments 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for role in roles: {
   name: guid(appConfig.id, principalId, role.id)
   scope: appConfig
   properties: {

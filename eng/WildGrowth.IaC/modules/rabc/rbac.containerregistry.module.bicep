@@ -23,13 +23,10 @@ param principalId string
 @description('The roles to assign to the principal')
 param roles RbacRoleType[]
 
-@description('The list of role definitions to assignable to the principal')
-var availableRoleIds = map(items(rabcRoles.containerregistry), item => item.value.id)
-
 resource containerRegistry 'Microsoft.ContainerRegistry/registries@2023-07-01' existing = {
   name: name
 }
-resource roleAssignments 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for role in roles: if(contains(availableRoleIds, role.id)) {
+resource roleAssignments 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for role in roles: {
   name: guid(containerRegistry.id, principalId, role.id)
   scope: containerRegistry
   properties: {

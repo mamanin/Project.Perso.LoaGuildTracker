@@ -372,3 +372,25 @@ module containerAppFrontend './modules/containerapp.module.bicep' = {
     containerImage: '/wildgrowth/client:latest'
   }
 }
+
+module frontendContainerRegistryRoleAssignment './modules/rabc/rbac.containerregistry.module.bicep' = {
+  name: 'frontendContainerRegistryRoleAssignmentDeploy'
+  params: {
+    name: containerRegistry.outputs.name
+    principalId: frontendIdentity.outputs.principalId
+    roles: [
+      rabcRoles.containerregistry['Acr Pull']
+    ]
+  }
+}
+
+module frontendWebPubSubRoleAssignment './modules/rabc/rbac.webpubsub.module.bicep' = {
+  name: 'frontendWebPubSubRoleAssignmentDeploy'
+  params: {
+    name: webPubSub.outputs.name
+    principalId: frontendIdentity.outputs.principalId
+    roles: [
+      rabcRoles.webpubsub['SignalR/Web PubSub Contributor']
+    ]
+  }
+}
