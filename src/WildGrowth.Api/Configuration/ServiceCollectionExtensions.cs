@@ -42,8 +42,8 @@ public static class ServiceCollectionExtensions
         services.AddEndpointsApiExplorer();
 
         // Add API documentation
-        services.AddOpenApi("spec");
-        services.AddSwaggerGen();
+        services.AddOpenApi("spec");    // /openapi/spec.json
+        services.AddSwaggerGen();       // /swagger/index.html
 
         // Request context for user information and others
         services.AddHttpContextAccessor();
@@ -134,7 +134,7 @@ public static class ServiceCollectionExtensions
 
         // Add repositories
         services.AddScoped<IUserRepository, UserRepository>();
-        services.AddScoped<IUserPreferencesRepository, IUserPreferencesRepository>();
+        services.AddScoped<IUserPreferencesRepository, UserPreferencesRepository>();
         services.AddScoped<ICharacterRepository, CharacterRepository>();
         services.AddScoped<IGuildRepository, GuildRepository>();
         
