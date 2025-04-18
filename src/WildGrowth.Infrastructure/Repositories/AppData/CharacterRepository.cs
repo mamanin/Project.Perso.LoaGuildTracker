@@ -1,6 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using WildGrowth.Application.Mappers;
-using WildGrowth.Application.Models.Responses;
 using WildGrowth.Domain.Entities.Abstractions.Types;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Extensions;
@@ -44,12 +43,11 @@ public class CharacterRepository : ICharacterRepository
             .ToArrayAsync(cancellationToken);
 
     /// <inheritdoc />
-    public async Task<CharacterResponse> CreateAsync(Character character, CancellationToken cancellationToken = default)
+    public async Task<Character> CreateAsync(Character character, CancellationToken cancellationToken = default)
     {
         var result = await _characters
             .AddAsync(character, cancellationToken);
 
-        return result.Entity
-            .MapTo<CharacterResponse>(_mapperProvider);
+        return result.Entity;
     }
 }

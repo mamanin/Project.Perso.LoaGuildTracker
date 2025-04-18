@@ -16,14 +16,27 @@ public class UserTrackerResponse
 
     [JsonIgnore]
     public IEnumerable<Guid> CharactersIds { get; set; } = [];
+}
 
-    public static UserTrackerResponse Create(UserTrackerResponse user, GuildCharacterRelation[] characters, CharacterDetailsResponse[] charactersDetailsB)
+/// <summary>
+///     Extension for the <see cref="UserTrackerResponse"/>.
+/// </summary>
+public static class UserTrackerResponseExtension
+{
+    /// <summary>
+    ///     Register the characters for the <see cref="UserTrackerResponse"/>.
+    /// </summary>
+    /// <param name="user"></param>
+    /// <param name="characters"></param>
+    /// <param name="charactersDetails"></param>
+    /// <returns></returns>
+    public static UserTrackerResponse RegisterCharacters(this UserTrackerResponse user, GuildCharacterRelation[] characters, CharacterDetailsResponse[] charactersDetails)
     {
         user.CharactersIds = characters
             .Where(x => x.UserId == user.UserId)
             .Select(x => x.CharacterId);
 
-        user.Characters = charactersDetailsB
+        user.Characters = charactersDetails
             .Where(x => user.CharactersIds.Any(y => y == x.Id))
             .OrderByDescending(x => x.ILvl);
 

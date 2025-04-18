@@ -27,7 +27,7 @@ public class GuildCharacterRegistrationCreatedEventHandler : INotificationHandle
         _userAccessRoleRepository.CreateMany(
             _userAccessRoleFactory.Create(notification)
         );
-        
+
         return Task.CompletedTask;
     }
 }

@@ -3,15 +3,15 @@ using WildGrowth.Application;
 using WildGrowth.Application.Commands;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Queries;
-using WildGrowth.Configuration.Constants;
 using WildGrowth.Constants;
+using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Endpoints.Abstractions;
 using WildGrowth.Endpoints.Handlers;
 
 namespace WildGrowth.Endpoints;
 
 /// <summary>
-///     Endpoint for character related operations.
+///     Endpoint for <see cref="Character"/> related operations.
 /// </summary>
 public class CharacterEndpoint : IEndpoint
 {
@@ -19,7 +19,7 @@ public class CharacterEndpoint : IEndpoint
     public static void Register(IEndpointRouteBuilder endpoints)
     {
         var characters = endpoints
-            .MapGroup(RoutesSegments.Characters)
+            .MapGroup("characters")
             .RequireAuthorization();
 
         characters
@@ -42,8 +42,8 @@ public class CharacterEndpoint : IEndpoint
             .Authorize(ActionType.List, Permissions.Character)
             .Validate<GetCharactersQuery>()
             .Produces(StatusCodes.Status200OK)
-            .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
             .WithName(nameof(GetCharactersQuery))
             .WithSummary("Get all characters.")
             .WithDescription("Get all the characters of the authenticated user.");
@@ -67,9 +67,9 @@ public class CharacterEndpoint : IEndpoint
             .InjectObjectId()
             .Authorize(Permissions.Character)
             .Validate<CreateCharacterCommand>()
-            .Produces(StatusCodes.Status200OK)
-            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .Produces(StatusCodes.Status201Created)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
             .WithName(nameof(CreateCharacterCommand))
             .WithSummary("Create character.")
             .WithDescription("Create a new character for the authenticated user.");
@@ -93,8 +93,8 @@ public class CharacterEndpoint : IEndpoint
             .Authorize(Permissions.Character)
             .Validate<UpdateCharacterCommand>()
             .Produces(StatusCodes.Status200OK)
-            .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status404NotFound)
             .WithName(nameof(UpdateCharacterCommand))
             .WithSummary("Update character.")
@@ -102,7 +102,7 @@ public class CharacterEndpoint : IEndpoint
 
         characters
             .MapPut(
-                $"/{{CharacterId:guid}}/{RoutesSegments.Tracker}",
+                "/{CharacterId:guid}/trackers",
                 async (
                     [AsParameters] UpdateCharacterTrackerCommand command,
                     ICommandBus bus,
@@ -119,8 +119,8 @@ public class CharacterEndpoint : IEndpoint
             .Authorize(Permissions.CharacterTracker)
             .Validate<UpdateCharacterTrackerCommand>()
             .Produces(StatusCodes.Status200OK)
-            .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status404NotFound)
             .WithName(nameof(UpdateCharacterTrackerCommand))
             .WithSummary("Update character tracker.")

@@ -37,8 +37,6 @@ public record Class : ConfigurationDocumentEntity
     /// </summary>
     public required ICollection<Link> Links { get; init; } = default!;
 
-    /// <summary>
-    ///     EF Private constructor.
-    /// </summary>
+    // EF Private constructor.
     private Class() { }
 }

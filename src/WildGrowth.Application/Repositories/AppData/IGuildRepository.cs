@@ -1,5 +1,4 @@
-﻿using WildGrowth.Application.Models.Responses;
-using WildGrowth.Domain.Entities.AppData;
+﻿using WildGrowth.Domain.Entities.AppData;
 
 namespace WildGrowth.Repositories.AppData;
 
@@ -9,12 +8,21 @@ namespace WildGrowth.Repositories.AppData;
 public interface IGuildRepository
 {
     /// <summary>
-    ///     Get a <see cref="Guild"/> entity by its id.
+    ///     Retrieve a <see cref="Guild"/> entities by id.
     /// </summary>
     /// <param name="id"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<GuildResponse?> GetAsync(Guid id, CancellationToken cancellationToken = default);
+    Task<Guild?> GetEntityAsync(Guid id, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    ///     Get a <see cref="Guild"/> entity by its id.
+    /// </summary>
+    /// <param name="id"></param>
+    /// <param name="cancellationToken"></param>
+    /// <typeparam name="T"></typeparam>
+    /// <returns></returns>
+    Task<T?> GetAsync<T>(Guid id, CancellationToken cancellationToken = default);
 
     /// <summary>
     ///     Add a <see cref="Guild"/> entities.
@@ -22,5 +30,5 @@ public interface IGuildRepository
     /// <param name="guild"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<GuildResponse> CreateAsync(Guild guild, CancellationToken cancellationToken = default);
+    Task<Guild> CreateAsync(Guild guild, CancellationToken cancellationToken = default);
 }

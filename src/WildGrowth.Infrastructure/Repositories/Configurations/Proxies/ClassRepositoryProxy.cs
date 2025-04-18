@@ -11,6 +11,7 @@ namespace WildGrowth.Repositories.Configurations.Proxies;
 public class ClassRepositoryProxy : ClassRepository
 {
     private const string ClassesKey = "classes";
+    private const string ClassExistsKey = "class-exists-{0}";
 
     private readonly HybridCache _hybridCache;
 
@@ -21,10 +22,18 @@ public class ClassRepositoryProxy : ClassRepository
     }
 
     /// <inheritdoc />
+    public override async Task<bool> ExistsAsync(string classType, CancellationToken cancellationToken = default)
+        => await _hybridCache.GetOrCreateAsync(
+            string.Format(ClassExistsKey, classType),
+            async cancel => await base.ExistsAsync(classType, cancel),
+            cancellationToken: cancellationToken
+        );
+
+    /// <inheritdoc />
     public override async Task<ConfigurationListResponse<ClassResponse>> GetAllAsync(CancellationToken cancellationToken = default)
-        => await _hybridCache
-            .GetOrCreateAsync(
-                ClassesKey,
-                async cancel => await base.GetAllAsync(cancel),
-                cancellationToken: cancellationToken);
+        => await _hybridCache.GetOrCreateAsync(
+            ClassesKey,
+            async cancel => await base.GetAllAsync(cancel),
+            cancellationToken: cancellationToken
+        );
 }

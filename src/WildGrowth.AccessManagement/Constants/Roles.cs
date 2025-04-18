@@ -6,6 +6,11 @@
 public static class Roles
 {
     /// <summary>
+    ///     Role for self user.
+    /// </summary>
+    public const string UserDefault = nameof(UserDefault);
+
+    /// <summary>
     ///     Role for configuration reader.
     /// </summary>
     public const string ConfigurationReader = nameof(ConfigurationReader);
@@ -19,11 +24,6 @@ public static class Roles
     ///     Default role for guild management.
     /// </summary>
     public const string GuildDefault = nameof(GuildDefault);
-
-    /// <summary>
-    ///     Role for self user.
-    /// </summary>
-    public const string UserBase = nameof(UserBase);
 
     /// <summary>
     ///     Role for character owner.

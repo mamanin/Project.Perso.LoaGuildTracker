@@ -71,14 +71,14 @@ public class RegisterToGuildCommandHandler : IRequestHandler<RegisterToGuildComm
             throw new NotFoundException($"Unable to find a {nameof(Guild)} with the code {request.Body.SharedCode}");
 
         var user = await _userRepository
-            .GetAsync(request.ObjectId!.Value, cancellationToken);
+            .GetEntityAsync(request.UserId, cancellationToken);
 
         if (user is null)
-            throw new NotFoundException(nameof(User), request.ObjectId.Value);
+            throw new NotFoundException(nameof(User), request.UserId);
 
         _userGuildRelationRepository.Create(
             UserGuildRelation.Create(
-                user.Id,
+                user.UserId,
                 guild.GuildId,
                 user.Pseudo,
                 guild.GuildName,

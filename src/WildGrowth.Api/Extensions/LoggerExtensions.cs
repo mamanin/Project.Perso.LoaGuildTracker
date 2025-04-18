@@ -54,10 +54,7 @@
 ///                 <description>AccessManagement: 05</description>
 ///             </item>
 ///             <item>
-///                 <description>Configuration: 06</description>
-///             </item>
-///             <item>
-///                 <description>Api: 07</description>
+///                 <description>Api: 06</description>
 ///             </item>
 ///         </list>
 ///     </para>
@@ -65,7 +62,7 @@
 public static partial class LoggerExtension
 {
     [LoggerMessage(
-        207001,
+        206001,
         LogLevel.Information,
         "The application is starting.",
         EventName = nameof(InfoApplicationStarting)
@@ -73,7 +70,7 @@ public static partial class LoggerExtension
     public static partial void InfoApplicationStarting(this ILogger logger);
 
     [LoggerMessage(
-        207002,
+        206002,
         LogLevel.Information,
         "The application configuration is done.",
         EventName = nameof(InfoApplicationConfigurationDone)
@@ -81,7 +78,7 @@ public static partial class LoggerExtension
     public static partial void InfoApplicationConfigurationDone(this ILogger logger);
 
     [LoggerMessage(
-        207003,
+        206003,
         LogLevel.Information,
         "The application is ready to serve requests.",
         EventName = nameof(InfoApplicationReady)

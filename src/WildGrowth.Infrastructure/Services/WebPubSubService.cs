@@ -1,4 +1,5 @@
 ﻿using System.Text.Json;
+using Azure;
 using Azure.Core;
 using Azure.Messaging.WebPubSub;
 using Microsoft.Extensions.Logging;
@@ -42,7 +43,11 @@ public class WebPubSubService : IBusinessEventService
         return _webPubSubServiceClient.SendToGroupAsync(
             channel,
             JsonSerializer.Serialize(businessEvent, _jsonOptions),
-            ContentType.ApplicationJson
+            ContentType.ApplicationJson,
+            context: new RequestContext
+            {
+                CancellationToken = cancellationToken
+            }
         );
     }
 }

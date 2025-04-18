@@ -44,16 +44,16 @@ public class AuthenticationService : IAuthenticationService
                 .Matches(path ?? string.Empty)
                 .Select((_, index) =>
                     ("/" + string.Join(
-                        "/", 
-                        RegexUtil
-                            .PathRegex()
-                            .Matches(path ?? string.Empty)
-                            .Take(index + 1)
-                            .Select(m => m.Value)
+                            "/",
+                            RegexUtil
+                                .PathRegex()
+                                .Matches(path ?? string.Empty)
+                                .Take(index + 1)
+                                .Select(m => m.Value)
                         )
                     )
                     .Replace("/", "%2F"))
-                    .ToArray(),
+                .ToArray(),
             cancellationToken
         );
 
@@ -69,6 +69,6 @@ public class AuthenticationService : IAuthenticationService
                     && permissionTypes
                         .Any(type => type == actionType)
                 )
-            );
+        );
     }
 }

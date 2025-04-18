@@ -44,7 +44,8 @@ public class GetGuildQueryHandler : IQueryHandler<GetGuildQuery, GuildResponse>
     /// <inheritdoc />
     public async Task<GuildResponse> HandleAsync(GetGuildQuery query, CancellationToken cancellationToken = default)
     {
-        var result = await _guildRepository.GetAsync(query.GuildId, cancellationToken);
+        var result = await _guildRepository
+            .GetAsync<GuildResponse>(query.GuildId, cancellationToken);
 
         return result ?? throw new NotFoundException(nameof(Guild), query.GuildId);
     }

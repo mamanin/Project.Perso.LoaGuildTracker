@@ -11,7 +11,7 @@ public interface ITableSet
     ///     Checks if the client has a transaction.
     /// </summary>
     bool HasTransactionActions { get; }
-    
+
     /// <summary>
     ///     The entities to be submitted in a transaction.
     /// </summary>
@@ -56,11 +56,24 @@ public interface ITableSet<T> : ITableSet where T : class, ITableEntity
     void Create(T entity);
 
     /// <summary>
+    ///     Updates an entity.
+    /// </summary>
+    /// <param name="entity"></param>
+    void Update(T entity);
+
+    /// <summary>
     ///     Removes an entity.
     /// </summary>
     /// <param name="entity"></param>
     /// <returns></returns>
     void Remove(T entity);
+
+    /// <summary>
+    ///     Registers an action to be executed in a transaction.
+    /// </summary>
+    /// <param name="actionType"></param>
+    /// <param name="entity"></param>
+    public void RegisterAction(TableTransactionActionType actionType, T entity);
 
     /// <summary>
     ///     Registers actions to be executed in a transaction.
@@ -69,11 +82,4 @@ public interface ITableSet<T> : ITableSet where T : class, ITableEntity
     /// <param name="entities"></param>
     /// <returns></returns>
     void RegisterActions(TableTransactionActionType actionType, IEnumerable<T> entities);
-
-    /// <summary>
-    ///     Registers actions to be executed in a transaction.
-    /// </summary>
-    /// <param name="transactionActions"></param>
-    /// <returns></returns>
-    void RegisterActions(IEnumerable<TableTransactionAction> transactionActions);
 }

@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using MediatR;
+using WildGrowth.Application.Mappers;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Domain.Entities.AppData;
@@ -30,25 +31,32 @@ public class GetOrCreateUserCommandValidator : AbstractValidator<GetOrCreateUser
 /// </summary>
 public class GetOrCreateUserCommandHandler : IRequestHandler<GetOrCreateUserCommand, UserResponse>
 {
+    private readonly IMapperProvider _mapperProvider;
     private readonly IUserRepository _userRepository;
 
-    public GetOrCreateUserCommandHandler(IUserRepository userRepository)
+    public GetOrCreateUserCommandHandler(
+        IMapperProvider mapperProvider,
+        IUserRepository userRepository)
     {
+        _mapperProvider = mapperProvider ?? throw new ArgumentNullException(nameof(mapperProvider));
         _userRepository = userRepository ?? throw new ArgumentNullException(nameof(userRepository));
     }
 
     /// <inheritdoc />
     public async Task<UserResponse> Handle(GetOrCreateUserCommand request, CancellationToken cancellationToken = default)
     {
-        var user = await _userRepository
-            .GetAsync(request.ObjectId!.Value, cancellationToken);
+        var result = await _userRepository
+            .GetAsync<UserResponse>(request.UserId, cancellationToken);
 
-        if (user is not null)
-            return user;
+        if (result is not null)
+            return result;
 
-        return await _userRepository.CreateAsync(
-            User.Create(request.ObjectId!.Value),
+        var user = await _userRepository.CreateAsync(
+            User.Create(request.UserId),
             cancellationToken
         );
+
+        return user
+            .MapTo<UserResponse>(_mapperProvider);
     }
 }

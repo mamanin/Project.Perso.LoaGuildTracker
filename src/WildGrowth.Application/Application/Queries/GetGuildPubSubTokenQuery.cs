@@ -47,7 +47,7 @@ public class GetGuildPubSubTokenQueryHandler : IQueryHandler<GetGuildPubSubToken
     /// <inheritdoc />
     public async Task<PubSubConnexionResponse> HandleAsync(GetGuildPubSubTokenQuery query, CancellationToken cancellationToken = default)
     {
-        var uri = await _serviceClient.GetClientChannelAccessUriAsync(query.ObjectId!.Value.ToString(), query.GuildId.ToString(), cancellationToken);
+        var uri = await _serviceClient.GetClientChannelAccessUriAsync(query.UserId.ToString(), query.GuildId.ToString(), cancellationToken);
 
         return new PubSubConnexionResponse
         {

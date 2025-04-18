@@ -11,7 +11,7 @@ namespace WildGrowth.Repositories.Tables;
 public class GuildSharedCodeRepository : BaseTableRepository, IGuildSharedCodeRepository
 {
     private readonly ITableSet<GuildSharedCode> _client;
-    
+
     public GuildSharedCodeRepository(ITableContext context)
     {
         _client = context.GuildSharedCodes;
