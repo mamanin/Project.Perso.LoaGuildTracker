@@ -42,8 +42,8 @@ public static class ServiceCollectionExtensions
         services.AddEndpointsApiExplorer();
 
         // Add API documentation
-        services.AddOpenApi("spec");
-        services.AddSwaggerGen();
+        services.AddOpenApi("spec");    // /openapi/spec.json
+        services.AddSwaggerGen();       // /swagger/index.html
 
         // Request context for user information and others
         services.AddHttpContextAccessor();
@@ -128,16 +128,19 @@ public static class ServiceCollectionExtensions
         );
         services.AddScoped<IApplicationContext>(provider => provider.GetRequiredService<ApplicationContext>());
         services.AddScoped<IUnitOfWorkApplicationBehavior>(provider => provider.GetRequiredService<ApplicationContext>());
-        
+
         // Add mappers
         services.AddSingleton<IMapperProvider, MapperProvider>();
 
         // Add repositories
         services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<IUserPreferencesRepository, UserPreferencesRepository>();
         services.AddScoped<ICharacterRepository, CharacterRepository>();
         services.AddScoped<IGuildRepository, GuildRepository>();
+        
         services.AddScoped<IRaidRepository, RaidRepositoryProxy>();
         services.AddScoped<IClassRepository, ClassRepositoryProxy>();
+        
         services.AddScoped<IUserAccessRoleRepository, UserAccessRoleRepository>();
         services.AddScoped<IUserCharacterRelationRepository, UserCharacterRelationRepository>();
         services.AddScoped<IUserGuildRelationRepository, UserGuildRelationRepository>();

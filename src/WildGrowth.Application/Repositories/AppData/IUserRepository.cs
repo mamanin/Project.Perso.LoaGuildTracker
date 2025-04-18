@@ -1,5 +1,4 @@
-﻿using WildGrowth.Application.Models.Responses;
-using WildGrowth.Domain.Entities.AppData;
+﻿using WildGrowth.Domain.Entities.AppData;
 
 namespace WildGrowth.Repositories.AppData;
 
@@ -9,12 +8,21 @@ namespace WildGrowth.Repositories.AppData;
 public interface IUserRepository
 {
     /// <summary>
-    ///     Get a <see cref="User"/> entity by its id.
+    ///     Retrieve a <see cref="User"/> entities by id.
     /// </summary>
-    /// <param name="userId"></param>
+    /// <param name="id"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<UserResponse?> GetAsync(Guid userId, CancellationToken cancellationToken = default);
+    Task<User?> GetEntityAsync(Guid id, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    ///     Get a <see cref="User"/> entity by its id.
+    /// </summary>
+    /// <param name="id"></param>
+    /// <param name="cancellationToken"></param>
+    /// <typeparam name="T"></typeparam>
+    /// <returns></returns>
+    Task<T?> GetAsync<T>(Guid id, CancellationToken cancellationToken = default);
 
     /// <summary>
     ///     Create a new <see cref="User"/> entity.
@@ -22,5 +30,5 @@ public interface IUserRepository
     /// <param name="user"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<UserResponse> CreateAsync(User user, CancellationToken cancellationToken = default);
+    Task<User> CreateAsync(User user, CancellationToken cancellationToken = default);
 }

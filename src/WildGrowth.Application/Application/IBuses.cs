@@ -55,15 +55,6 @@ public interface ICommandBus
     /// <summary>
     ///     Send a command asynchronously to the handler.
     /// </summary>
-    /// <typeparam name="TRequest"></typeparam>
-    /// <param name="command"></param>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
-    Task SendCommandAsync<TRequest>(TRequest command, CancellationToken cancellationToken = default) where TRequest : IRequest;
-
-    /// <summary>
-    ///     Send a command asynchronously to the handler.
-    /// </summary>
     /// <typeparam name="TResponse"></typeparam>
     /// <param name="command"></param>
     /// <param name="cancellationToken"></param>

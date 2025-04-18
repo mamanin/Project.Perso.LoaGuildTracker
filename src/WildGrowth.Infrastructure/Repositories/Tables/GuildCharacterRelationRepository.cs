@@ -11,7 +11,7 @@ namespace WildGrowth.Repositories.Tables;
 public class GuildCharacterRelationRepository : BaseTableRepository, IGuildCharacterRelationRepository
 {
     private readonly ITableSet<GuildCharacterRelation> _client;
-    
+
     public GuildCharacterRelationRepository(ITableContext context)
     {
         _client = context.GuildCharacterRelations;
@@ -26,7 +26,7 @@ public class GuildCharacterRelationRepository : BaseTableRepository, IGuildChara
         => await _client
             .QueryAsync(
                 CreateQueryFilter(filter => filter.Where(nameof(GuildCharacterRelation.PartitionKey), guildId.ToString())),
-                cancellationToken) 
+                cancellationToken)
             .ToArrayAsync(cancellationToken);
 
     /// <inheritdoc />

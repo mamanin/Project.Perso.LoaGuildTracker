@@ -28,7 +28,7 @@ public class GuildCharacterRegistrationRemovedEventHandler : INotificationHandle
     {
         var character = await _characterRepository
             .GetAsync<CharacterDetailsPayload>(notification.CharacterId, cancellationToken);
-        
+
         if (character is null)
             return;
 

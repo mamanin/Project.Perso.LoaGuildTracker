@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using WildGrowth.Domain.Entities.Abstractions.Types;
+using WildGrowth.Repositories.Configurations;
 
 namespace WildGrowth.Application.Models.Requests;
 
@@ -19,11 +20,12 @@ public class UpdateCharacterTrackerRequest
 /// </summary>
 public class UpdateCharacterTrackerRequestValidator : AbstractValidator<UpdateCharacterTrackerRequest>
 {
-    public UpdateCharacterTrackerRequestValidator()
+    public UpdateCharacterTrackerRequestValidator(IRaidRepository raidRepository)
     {
         RuleFor(x => x.RaidType)
             .NotNull()
-            .NotEmpty();
+            .NotEmpty()
+            .MustAsync(raidRepository.ExistsAsync);
 
         RuleFor(x => x.Progress)
             .NotNull()

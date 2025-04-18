@@ -22,6 +22,14 @@ public class RaidRepository : IRaidRepository
     }
 
     /// <inheritdoc />
+    public virtual async Task<bool> ExistsAsync(string raidType, CancellationToken cancellationToken = default)
+#pragma warning disable CA1828 // EfCore does not support AnyAsync with CosmosDb
+        => await _raids
+            .Where(x => x.Type == raidType)
+            .CountAsync(cancellationToken) > 0;
+#pragma warning restore CA1828
+
+    /// <inheritdoc />
     public virtual Task<ConfigurationListResponse<RaidResponse>> GetAllAsync(CancellationToken cancellationToken = default)
         => _raids
             .AsNoTracking()

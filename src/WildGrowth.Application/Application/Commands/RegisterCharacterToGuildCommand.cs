@@ -62,17 +62,19 @@ public class RegisterCharacterToGuildCommandHandler : IRequestHandler<RegisterCh
     public async Task<Unit> Handle(RegisterCharacterToGuildCommand request, CancellationToken cancellationToken = default)
     {
         var relation = await _userCharacterRelationRepository
-            .GetAsync(request.ObjectId!.Value, request.Body.CharacterId, cancellationToken);
+            .GetAsync(request.UserId, request.Body.CharacterId, cancellationToken);
 
         if (relation is null)
             throw new ForbiddenException();
+        
+        // TODO: check <6 characters in guild
 
         _guildCharacterRelationRepository.Create(
             GuildCharacterRelation.Create(
                 request.GuildId,
                 request.Body.CharacterId,
                 relation.CharacterName,
-                request.ObjectId.Value)
+                request.UserId)
         );
 
         return Unit.Value;

@@ -46,10 +46,13 @@ public static class RolesPermissionsConfiguration
                 }
             },
             {
-                Roles.UserBase, new Dictionary<string, IReadOnlyCollection<ActionType>>
+                Roles.UserDefault, new Dictionary<string, IReadOnlyCollection<ActionType>>
                 {
                     {
                         Permissions.UserSelf, [ActionType.Create, ActionType.Update]
+                    },
+                    {
+                        Permissions.UserPreferences, [ActionType.Get, ActionType.Update]
                     }
                 }
             },

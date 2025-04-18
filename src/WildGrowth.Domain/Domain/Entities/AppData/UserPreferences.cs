@@ -22,12 +22,32 @@ public record UserPreferences : DocumentEntity
     }
 
     /// <summary>
+    ///     List of raids preferences.
+    /// </summary>
+    public required ICollection<RaidPreferences> RaidsPreferences { get; init; } = default!;
+
+    /// <summary>
     ///     List of characters preferences.
     /// </summary>
     public required ICollection<CharacterPreferences> CharactersPreferences { get; init; } = default!;
 
-    /// <summary>
-    ///     EF Private constructor.
-    /// </summary>
+    // EF Private constructor.
     private UserPreferences() { }
+
+    /// <summary>
+    ///     Create a new <see cref="UserPreferences"/>.
+    /// </summary>
+    /// <param name="userId"></param>
+    /// <returns></returns>
+    public static UserPreferences Create(Guid userId)
+    {
+        var userPreferences = new UserPreferences
+        {
+            UserId = userId,
+            RaidsPreferences = [],
+            CharactersPreferences = []
+        };
+
+        return userPreferences;
+    }
 }

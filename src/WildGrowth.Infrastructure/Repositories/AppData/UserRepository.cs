@@ -1,6 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using WildGrowth.Application.Mappers;
-using WildGrowth.Application.Models.Responses;
 using WildGrowth.Domain.Entities.Abstractions.Types;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Extensions;
@@ -23,19 +22,23 @@ public class UserRepository : IUserRepository
     }
 
     /// <inheritdoc />
-    public Task<UserResponse?> GetAsync(Guid userId, CancellationToken cancellationToken = default)
+    public async Task<User?> GetEntityAsync(Guid id, CancellationToken cancellationToken = default)
+        => await _users
+            .FindAsync([$"{DocumentType.UserDocument}|{id}"], cancellationToken);
+
+    /// <inheritdoc />
+    public Task<T?> GetAsync<T>(Guid id, CancellationToken cancellationToken = default)
         => _users
-            .Where(x => x.Id == $"{DocumentType.UserDocument}|{userId}")
-            .ProjectTo<UserResponse>(_mapperProvider)
+            .Where(x => x.Id == $"{DocumentType.UserDocument}|{id}")
+            .ProjectTo<T>(_mapperProvider)
             .SingleOrDefaultAsync(cancellationToken);
 
     /// <inheritdoc />
-    public async Task<UserResponse> CreateAsync(User user, CancellationToken cancellationToken = default)
+    public async Task<User> CreateAsync(User user, CancellationToken cancellationToken = default)
     {
         var result = await _users
             .AddAsync(user, cancellationToken);
 
-        return result.Entity
-            .MapTo<UserResponse>(_mapperProvider);
+        return result.Entity;
     }
 }

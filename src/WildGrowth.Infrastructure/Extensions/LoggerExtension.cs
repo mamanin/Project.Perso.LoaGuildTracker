@@ -56,10 +56,7 @@ namespace WildGrowth.Extensions;
 ///                 <description>AccessManagement: 05</description>
 ///             </item>
 ///             <item>
-///                 <description>Configuration: 06</description>
-///             </item>
-///             <item>
-///                 <description>Api: 07</description>
+///                 <description>Api: 06</description>
 ///             </item>
 ///         </list>
 ///     </para>

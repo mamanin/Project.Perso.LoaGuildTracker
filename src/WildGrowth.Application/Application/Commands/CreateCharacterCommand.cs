@@ -1,6 +1,7 @@
 ﻿using FluentValidation;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using WildGrowth.Application.Mappers;
 using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
@@ -40,21 +41,30 @@ public class CreateCharacterCommandValidator : AbstractValidator<CreateCharacter
 /// </summary>
 public class CreateCharacterCommandHandler : IRequestHandler<CreateCharacterCommand, CharacterResponse>
 {
+    private readonly IMapperProvider _mapperProvider;
     private readonly ICharacterRepository _characterRepository;
 
-    public CreateCharacterCommandHandler(ICharacterRepository characterRepository)
+    public CreateCharacterCommandHandler(
+        IMapperProvider mapperProvider,
+        ICharacterRepository characterRepository)
     {
+        _mapperProvider = mapperProvider ?? throw new ArgumentNullException(nameof(mapperProvider));
         _characterRepository = characterRepository ?? throw new ArgumentNullException(nameof(characterRepository));
     }
 
     /// <inheritdoc />
-    public Task<CharacterResponse> Handle(CreateCharacterCommand request, CancellationToken cancellationToken = default)
-        => _characterRepository.CreateAsync(
+    public async Task<CharacterResponse> Handle(CreateCharacterCommand request, CancellationToken cancellationToken = default)
+    {
+        var character = await _characterRepository.CreateAsync(
             Character.Create(
-                request.ObjectId!.Value,
+                request.UserId,
                 request.Body.Name,
                 request.Body.ClassType,
                 request.Body.ILvl),
             cancellationToken
         );
+
+        return character
+            .MapTo<CharacterResponse>(_mapperProvider);
+    }
 }

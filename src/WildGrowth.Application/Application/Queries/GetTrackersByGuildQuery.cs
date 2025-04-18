@@ -54,24 +54,26 @@ public class GetTrackersByGuildQueryHandler : IQueryHandler<GetTrackersByGuildQu
     /// <inheritdoc />
     public async Task<IEnumerable<UserTrackerResponse>> HandleAsync(GetTrackersByGuildQuery query, CancellationToken cancellationToken = default)
     {
-        var usersTask = _userGuildRelationRepository
+        var usersRelationTask = _userGuildRelationRepository
             .GetByGuildAsync(query.GuildId, cancellationToken);
 
-        var charactersTask = _guildCharacterRelationRepository
+        var charactersRelationTask = _guildCharacterRelationRepository
             .GetByGuildIdAsync(query.GuildId, cancellationToken);
 
-        await Task.WhenAll(usersTask, charactersTask);
+        await Task.WhenAll(usersRelationTask, charactersRelationTask);
 
-        var users = await usersTask;
-        var characters = await charactersTask;
+        var usersRelation = await usersRelationTask;
+        var charactersRelation = await charactersRelationTask;
 
-        var charactersDetails = await _characterRepository
-            .GetManyAsync<CharacterDetailsResponse>(
-                characters.Select(x => x.CharacterId),
-                cancellationToken);
+        var charactersDetails = await _characterRepository.GetManyAsync<CharacterDetailsResponse>(
+            charactersRelation.Select(x => x.CharacterId),
+            cancellationToken
+        );
 
-        return users
-            .Select(user => UserTrackerResponse
-                .Create(user.MapTo<UserTrackerResponse>(_mapperProvider), characters, charactersDetails));
+        return usersRelation.Select(
+            user => user
+                .MapTo<UserTrackerResponse>(_mapperProvider)
+                .RegisterCharacters(charactersRelation, charactersDetails)
+        );
     }
 }

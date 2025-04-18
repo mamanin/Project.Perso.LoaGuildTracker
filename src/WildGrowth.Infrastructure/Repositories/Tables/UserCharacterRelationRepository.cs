@@ -11,7 +11,7 @@ namespace WildGrowth.Repositories.Tables;
 public class UserCharacterRelationRepository : BaseTableRepository, IUserCharacterRelationRepository
 {
     private readonly ITableSet<UserCharacterRelation> _client;
-    
+
     public UserCharacterRelationRepository(ITableContext context)
     {
         _client = context.UserCharacterRelations;

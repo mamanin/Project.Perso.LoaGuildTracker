@@ -26,9 +26,7 @@ public record User : DocumentEntity
     /// </summary>
     public required string Pseudo { get; init; }
 
-    /// <summary>
-    ///     EF Private constructor.
-    /// </summary>
+    // EF Private constructor.
     private User() { }
 
     /// <summary>

@@ -1,6 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using WildGrowth.Application.Mappers;
-using WildGrowth.Application.Models.Responses;
 using WildGrowth.Domain.Entities.Abstractions.Types;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Extensions;
@@ -23,19 +22,23 @@ public class GuildRepository : IGuildRepository
     }
 
     /// <inheritdoc />
-    public Task<GuildResponse?> GetAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<Guild?> GetEntityAsync(Guid id, CancellationToken cancellationToken = default)
+        => await _guilds
+            .FindAsync([$"{DocumentType.GuildDocument}|{id}"], cancellationToken);
+
+    /// <inheritdoc />
+    public Task<T?> GetAsync<T>(Guid id, CancellationToken cancellationToken = default)
         => _guilds
             .Where(x => x.Id == $"{DocumentType.GuildDocument}|{id}")
-            .ProjectTo<GuildResponse>(_mapperProvider)
+            .ProjectTo<T>(_mapperProvider)
             .SingleOrDefaultAsync(cancellationToken);
 
     /// <inheritdoc />
-    public async Task<GuildResponse> CreateAsync(Guild guild, CancellationToken cancellationToken = default)
+    public async Task<Guild> CreateAsync(Guild guild, CancellationToken cancellationToken = default)
     {
         var result = await _guilds
             .AddAsync(guild, cancellationToken);
 
-        return result.Entity
-            .MapTo<GuildResponse>(_mapperProvider);
+        return result.Entity;
     }
 }

@@ -1,7 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <ItemGroup>
-        <ProjectReference Include="..\WildGrowth.Configuration\WildGrowth.Configuration.csproj"/>
         <ProjectReference Include="..\WildGrowth.Domain\WildGrowth.Domain.csproj"/>
     </ItemGroup>
 

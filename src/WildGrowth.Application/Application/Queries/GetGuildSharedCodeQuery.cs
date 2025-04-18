@@ -40,7 +40,7 @@ public class GetGuildSharedCodeQueryHandler : IQueryHandler<GetGuildSharedCodeQu
     private readonly IMapperProvider _mapperProvider;
 
     public GetGuildSharedCodeQueryHandler(
-        IGuildSharedCodeRepository guildSharedCodeRepository, 
+        IGuildSharedCodeRepository guildSharedCodeRepository,
         IMapperProvider mapperProvider)
     {
         _guildSharedCodeRepository = guildSharedCodeRepository ?? throw new ArgumentNullException(nameof(guildSharedCodeRepository));

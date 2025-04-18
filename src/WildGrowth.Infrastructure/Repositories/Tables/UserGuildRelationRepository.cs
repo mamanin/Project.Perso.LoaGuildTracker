@@ -11,7 +11,7 @@ namespace WildGrowth.Repositories.Tables;
 public class UserGuildRelationRepository : BaseTableRepository, IUserGuildRelationRepository
 {
     private readonly ITableSet<UserGuildRelation> _client;
-    
+
     public UserGuildRelationRepository(ITableContext context)
     {
         _client = context.UserGuildRelations;

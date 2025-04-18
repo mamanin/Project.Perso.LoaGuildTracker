@@ -1,15 +1,15 @@
 ﻿using WildGrowth.Application;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Queries;
-using WildGrowth.Configuration.Constants;
 using WildGrowth.Constants;
+using WildGrowth.Domain.Entities.Configurations.Abstractions;
 using WildGrowth.Endpoints.Abstractions;
 using WildGrowth.Endpoints.Handlers;
 
 namespace WildGrowth.Endpoints;
 
 /// <summary>
-///     Endpoint for configuration related operations.
+///     Endpoint for <see cref="ConfigurationDocumentEntity"/> related operations.
 /// </summary>
 public class ConfigurationEndpoint : IEndpoint
 {
@@ -17,12 +17,12 @@ public class ConfigurationEndpoint : IEndpoint
     public static void Register(IEndpointRouteBuilder endpoints)
     {
         var configs = endpoints
-            .MapGroup(RoutesSegments.Configuration)
+            .MapGroup("configs")
             .RequireAuthorization();
 
         configs
             .MapGet(
-                $"/{RoutesSegments.Raids}",
+                "/raids",
                 async (
                     [AsParameters] GetRaidsConfigurationQuery query,
                     IQueryBus bus,
@@ -39,15 +39,15 @@ public class ConfigurationEndpoint : IEndpoint
             .Authorize(Permissions.ConfigRaids)
             .Validate<GetRaidsConfigurationQuery>()
             .Produces(StatusCodes.Status200OK)
-            .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
             .WithName(nameof(GetRaidsConfigurationQuery))
             .WithSummary("Retrieve raids configuration.")
             .WithDescription("Retrieve the list of the known raids with their configuration.");
 
         configs
             .MapGet(
-                $"/{RoutesSegments.Classes}",
+                "/classes",
                 async (
                     [AsParameters] GetClassesConfigurationQuery query,
                     IQueryBus bus,
@@ -64,8 +64,8 @@ public class ConfigurationEndpoint : IEndpoint
             .Authorize(Permissions.ConfigClasses)
             .Validate<GetClassesConfigurationQuery>()
             .Produces(StatusCodes.Status200OK)
-            .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
             .WithName(nameof(GetClassesConfigurationQuery))
             .WithSummary("Retrieve classes configuration.")
             .WithDescription("Retrieve the list of the known classes with their configuration.");

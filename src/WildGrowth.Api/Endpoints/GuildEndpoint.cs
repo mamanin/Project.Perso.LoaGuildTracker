@@ -3,15 +3,15 @@ using WildGrowth.Application;
 using WildGrowth.Application.Commands;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Queries;
-using WildGrowth.Configuration.Constants;
 using WildGrowth.Constants;
+using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Endpoints.Abstractions;
 using WildGrowth.Endpoints.Handlers;
 
 namespace WildGrowth.Endpoints;
 
 /// <summary>
-///     Endpoint for character related operations.
+///     Endpoint for <see cref="Guild"/> related operations.
 /// </summary>
 public class GuildEndpoint : IEndpoint
 {
@@ -19,7 +19,7 @@ public class GuildEndpoint : IEndpoint
     public static void Register(IEndpointRouteBuilder endpoints)
     {
         var guilds = endpoints
-            .MapGroup(RoutesSegments.Guilds)
+            .MapGroup("guilds")
             .RequireAuthorization();
 
         guilds
@@ -32,7 +32,7 @@ public class GuildEndpoint : IEndpoint
                 ) =>
                 {
                     var result = await bus.SendQueryAsync<GetGuildsQuery, Dictionary<Guid, string>>(
-                        query, 
+                        query,
                         cancellationToken
                     );
 
@@ -42,8 +42,8 @@ public class GuildEndpoint : IEndpoint
             .Authorize(ActionType.List, Permissions.Guild)
             .Validate<GetGuildsQuery>()
             .Produces(StatusCodes.Status200OK)
-            .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status404NotFound)
             .WithName(nameof(GetGuildsQuery))
             .WithSummary("Get all guilds.")
@@ -59,7 +59,7 @@ public class GuildEndpoint : IEndpoint
                 ) =>
                 {
                     var result = await bus.SendQueryAsync<GetGuildQuery, GuildResponse>(
-                        query, 
+                        query,
                         cancellationToken
                     );
 
@@ -68,8 +68,8 @@ public class GuildEndpoint : IEndpoint
             .Authorize(Permissions.Guild)
             .Validate<GetGuildQuery>()
             .Produces(StatusCodes.Status200OK)
-            .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status404NotFound)
             .WithName(nameof(GetGuildQuery))
             .WithSummary("Get guild.")
@@ -77,7 +77,7 @@ public class GuildEndpoint : IEndpoint
 
         guilds
             .MapGet(
-                $"{{GuildId:guid}}/{RoutesSegments.Code}",
+                "/{GuildId:guid}/code",
                 async (
                     [AsParameters] GetGuildSharedCodeQuery query,
                     IQueryBus bus,
@@ -94,8 +94,8 @@ public class GuildEndpoint : IEndpoint
             .Authorize(Permissions.GuildCode)
             .Validate<GetGuildSharedCodeQuery>()
             .Produces(StatusCodes.Status200OK)
-            .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status404NotFound)
             .WithName(nameof(GetGuildSharedCodeQuery))
             .WithSummary("Get guild shared code.")
@@ -103,7 +103,7 @@ public class GuildEndpoint : IEndpoint
 
         guilds
             .MapGet(
-                $"{{GuildId:guid}}/{RoutesSegments.Characters}",
+                "/{GuildId:guid}/characters",
                 async (
                     [AsParameters] GetUserCharactersByGuildQuery query,
                     IQueryBus bus,
@@ -121,15 +121,15 @@ public class GuildEndpoint : IEndpoint
             .Authorize(ActionType.List, Permissions.GuildCharacter)
             .Validate<GetUserCharactersByGuildQuery>()
             .Produces(StatusCodes.Status200OK)
-            .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
             .WithName(nameof(GetUserCharactersByGuildQuery))
             .WithSummary("Get character in guild.")
             .WithDescription("Get characters of the authenticated user with the given guild identifier.");
 
         guilds
             .MapGet(
-                $"{{GuildId:guid}}/{RoutesSegments.Trackers}",
+                "/{GuildId:guid}/trackers",
                 async (
                     [AsParameters] GetTrackersByGuildQuery query,
                     IQueryBus bus,
@@ -146,15 +146,15 @@ public class GuildEndpoint : IEndpoint
             .Authorize(ActionType.List, Permissions.GuildTracker)
             .Validate<GetTrackersByGuildQuery>()
             .Produces(StatusCodes.Status200OK)
-            .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
             .WithName(nameof(GetTrackersByGuildQuery))
             .WithSummary("Get trackers.")
             .WithDescription("Get characters tracker with the given guild identifier.");
 
         guilds
             .MapGet(
-                $"{{GuildId:guid}}/{RoutesSegments.PubSub}/{RoutesSegments.Token}",
+                "/{GuildId:guid}/pubsub/token",
                 async (
                     [AsParameters] GetGuildPubSubTokenQuery query,
                     IQueryBus bus,
@@ -172,8 +172,8 @@ public class GuildEndpoint : IEndpoint
             .Authorize(Permissions.GuildPubSubToken)
             .Validate<GetGuildPubSubTokenQuery>()
             .Produces(StatusCodes.Status200OK)
-            .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
             .WithName(nameof(GetGuildPubSubTokenQuery))
             .WithSummary("Get guild connexion informations.")
             .WithDescription("Get the connexion information to connect to the guild channel with the given guild identifier.");
@@ -197,16 +197,16 @@ public class GuildEndpoint : IEndpoint
             .InjectObjectId()
             .Authorize(Permissions.Guild)
             .Validate<CreateGuildCommand>()
-            .Produces(StatusCodes.Status200OK)
-            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .Produces(StatusCodes.Status201Created)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
             .WithName(nameof(CreateGuildCommand))
             .WithSummary("Create guild.")
             .WithDescription("Create a new guild owns by the authenticated user.");
 
         guilds
             .MapPost(
-                $"/{RoutesSegments.Register}",
+                "/register",
                 async (
                     [AsParameters] RegisterToGuildCommand command,
                     ICommandBus bus,
@@ -223,9 +223,9 @@ public class GuildEndpoint : IEndpoint
             .InjectObjectId()
             .Authorize(Permissions.GuildRegister)
             .Validate<RegisterToGuildCommand>()
-            .Produces(StatusCodes.Status200OK)
-            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .Produces(StatusCodes.Status201Created)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status404NotFound)
             .WithName(nameof(RegisterToGuildCommand))
             .WithSummary("Register to guild.")
@@ -233,7 +233,7 @@ public class GuildEndpoint : IEndpoint
 
         guilds
             .MapPost(
-                $"{{GuildId:guid}}/{RoutesSegments.Register}",
+                "/{GuildId:guid}/register",
                 async (
                     [AsParameters] RegisterCharacterToGuildCommand command,
                     ICommandBus bus,
@@ -250,17 +250,16 @@ public class GuildEndpoint : IEndpoint
             .InjectObjectId()
             .Authorize(Permissions.GuildCharacterRegister)
             .Validate<RegisterCharacterToGuildCommand>()
-            .Produces(StatusCodes.Status200OK)
-            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .Produces(StatusCodes.Status201Created)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
-            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
             .WithName(nameof(RegisterCharacterToGuildCommand))
             .WithSummary("Register character to guild.")
             .WithDescription("Register the given character to the given guild.");
 
         guilds
             .MapDelete(
-                $"{{GuildId:guid}}/{RoutesSegments.Characters}/{{CharacterId:guid}}",
+                "/{GuildId:guid}/characters/{CharacterId:guid}",
                 async (
                     [AsParameters] RemoveCharacterFromGuildCommand command,
                     ICommandBus bus,
@@ -278,8 +277,8 @@ public class GuildEndpoint : IEndpoint
             .Authorize(Permissions.GuildCharacter)
             .Validate<RemoveCharacterFromGuildCommand>()
             .Produces(StatusCodes.Status200OK)
-            .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
             .WithName(nameof(RemoveCharacterFromGuildCommand))
             .WithSummary("Remove character from guild.")
             .WithDescription("Remove the given character from the given guild.");

@@ -31,9 +31,7 @@ public record Guild : DocumentEntity
     /// </summary>
     public Guid Owner { get; init; }
 
-    /// <summary>
-    ///     EF Private constructor.
-    /// </summary>
+    // EF Private constructor.
     private Guild() { }
 
     /// <summary>

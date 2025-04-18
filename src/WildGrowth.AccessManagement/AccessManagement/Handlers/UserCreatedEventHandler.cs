@@ -27,7 +27,7 @@ public class UserCreatedEventHandler : INotificationHandler<UserCreatedEvent>
         _userAccessRoleRepository.CreateMany(
             _userAccessRoleFactory.Create(notification)
         );
-        
+
         return Task.CompletedTask;
     }
 }
