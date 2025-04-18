@@ -2,6 +2,7 @@
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
+using WildGrowth.Options;
 
 namespace WildGrowth.Configuration;
 
@@ -23,15 +24,14 @@ public static class OpenTelemetryExtensions
     /// <param name="builder"></param>
     /// <param name="configuration"></param>
     /// <returns></returns>
-    public static WebApplicationBuilder AddOpenTelemetry(this WebApplicationBuilder builder, IConfiguration configuration)
+    public static void AddOpenTelemetry(this WebApplicationBuilder builder, IConfiguration configuration)
     {
         var resourceBuilder = ResourceBuilder
             .CreateDefault()
             .AddService(builder.Environment.ApplicationName);
-
-        // TODO: Add the application insights connection string to the configuration
-        var applicationInsightsConnectionString =
-            configuration.GetRequiredString("ConfigurationKeys.ApplicationInsightsConnectionString");
+        
+        var appInsightsOptions = configuration
+            .GetRequiredSection<ApplicationInsightsOptions>();
 
         builder
             .Logging
@@ -40,7 +40,7 @@ public static class OpenTelemetryExtensions
                 {
                     c.SetResourceBuilder(resourceBuilder);
                     c.AddAzureMonitorLogExporter(
-                        config => config.ConnectionString = applicationInsightsConnectionString);
+                        config => config.ConnectionString = appInsightsOptions.ConnectionString);
                 }
             );
 
@@ -68,26 +68,21 @@ public static class OpenTelemetryExtensions
                             );
                         }
                     );
-                    c.AddAzureMonitorMetricExporter(config
-                        => config.ConnectionString = applicationInsightsConnectionString);
+                    c.AddAzureMonitorMetricExporter(
+                        config => config.ConnectionString = appInsightsOptions.ConnectionString);
                 }
             )
             .WithTracing(
                 c =>
                 {
                     c.SetResourceBuilder(resourceBuilder);
-                    //c.AddSource(Observability.MetricsName);
-                    c.SetSampler(
-                        new AlwaysOnSampler()
-                    ); // We need to use AlwaysSampler to record spans from Todo.Web.Server, because there it no OpenTelemetry instrumentation
+                    c.SetSampler(new AlwaysOnSampler());
                     c.AddAspNetCoreInstrumentation();
                     c.AddHttpClientInstrumentation();
                     c.AddEntityFrameworkCoreInstrumentation();
-                    c.AddAzureMonitorTraceExporter(config
-                        => config.ConnectionString = applicationInsightsConnectionString);
+                    c.AddAzureMonitorTraceExporter(
+                        config => config.ConnectionString = appInsightsOptions.ConnectionString);
                 }
             );
-
-        return builder;
     }
 }

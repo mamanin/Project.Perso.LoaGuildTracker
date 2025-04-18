@@ -60,26 +60,24 @@ public static class ServiceCollectionExtensions
         services.AddAuthentication(configuration);
 
         // Add caching
-        services.AddHybridCache(options =>
+        services.AddHybridCache(options => options.DefaultEntryOptions = new HybridCacheEntryOptions
         {
-            options.DefaultEntryOptions = new HybridCacheEntryOptions
-            {
-                Expiration = TimeSpan.FromDays(1)
-            };
+            Expiration = TimeSpan.FromDays(1)
         });
 
         // Add CORS
         services.AddCors(options =>
         {
-            options.AddPolicy(ApplicationOptions.AllowCorsClientApp,
+            var applicationOptions = configuration
+                .GetRequiredSection<ApplicationOptions>();
+
+            options.AddPolicy(
+                ApplicationOptions.AllowCorsClientApp,
                 policy => policy
-                    .WithOrigins(
-                        configuration
-                            .GetSection(ApplicationOptions.OptionsKey)
-                            .Get<ApplicationOptions>()!
-                            .ClientAppUrl)
+                    .WithOrigins(applicationOptions.ClientAppUrl)
                     .AllowAnyHeader()
-                    .AllowAnyMethod());
+                    .AllowAnyMethod()
+            );
         });
 
         // Add Azure services
@@ -88,19 +86,25 @@ public static class ServiceCollectionExtensions
             // Define Azure identity credential for all clients
             builder
                 .UseCredential(credentials);
-
+            
             // Add table service client
-            builder
-                .AddNotifyingTableServiceClient(
-                    configuration
-                        .GetSection(TableStorageOptions.OptionsKey)
-                        .Get<TableStorageOptions>()!
-                        .ConnectionString);
+            var storageOptions = configuration
+                .GetRequiredSection<TableStorageOptions>();
+            
+            builder.AddTableSetServiceClient(
+                new Uri(storageOptions.Endpoint),
+                credentials
+            );
+            
+            // Add Web PubSub service client
+            var webPubSubOptions = configuration
+                .GetRequiredSection<WebPubSubOptions>();
 
-            builder
-                .AddWebPubSubServiceClient(
-                    configuration
-                        .GetSection(WebPubSubOptions.OptionsKey));
+            builder.AddWebPubSubServiceClient(
+                new Uri(webPubSubOptions.Endpoint),
+                webPubSubOptions.Hub,
+                credentials
+            );
         });
 
         // Add table related services and table context
@@ -109,23 +113,21 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IUnitOfWorkTableBehavior>(provider => provider.GetRequiredService<TableContext>());
 
         // Add database related services and application context
-        services.AddDbContext<ApplicationContext>(
-            (serviceProvider, contextOptions) =>
-            {
-                var cosmosOptions = serviceProvider.GetRequiredService<IOptions<CosmosOptions>>().Value;
+        services.AddDbContext<ApplicationContext>((serviceProvider, contextOptions) =>
+        {
+            var cosmosOptions = serviceProvider.GetRequiredService<IOptions<CosmosOptions>>().Value;
 
-                contextOptions.UseCosmos(
-                    cosmosOptions.ConnectionString,
-                    cosmosOptions.DatabaseName,
-                    options =>
-                    {
-                        options.ConnectionMode(ConnectionMode.Direct);
-                        options.MaxRequestsPerTcpConnection(16);
-                        options.MaxTcpConnectionsPerEndpoint(32);
-                    }
-                );
-            }
-        );
+            contextOptions.UseCosmos(
+                cosmosOptions.ConnectionString,
+                cosmosOptions.DatabaseName,
+                options =>
+                {
+                    options.ConnectionMode(ConnectionMode.Direct);
+                    options.MaxRequestsPerTcpConnection(16);
+                    options.MaxTcpConnectionsPerEndpoint(32);
+                }
+            );
+        });
         services.AddScoped<IApplicationContext>(provider => provider.GetRequiredService<ApplicationContext>());
         services.AddScoped<IUnitOfWorkApplicationBehavior>(provider => provider.GetRequiredService<ApplicationContext>());
 

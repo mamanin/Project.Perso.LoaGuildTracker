@@ -1,24 +1,25 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using WildGrowth.Options.Abstractions;
 
 namespace WildGrowth.Options;
 
 /// <summary>
 ///     Options for the application.
 /// </summary>
-public class ApplicationOptions
+public class ApplicationOptions : ISettingOptions
 {
     /// <summary>
     ///		The options key.
     /// </summary>
-    public const string OptionsKey = "Application";
+    public static string OptionsKey => "Application";
 
     /// <summary>
-    ///		The options key.
+    ///		Allow CORS for the client app.
     /// </summary>
     public const string AllowCorsClientApp = "AllowCorsClientApp";
 
     /// <summary>
-    ///     The tenant id.
+    ///     The client app URL.
     /// </summary>
     [Required]
     public required string ClientAppUrl { get; init; }

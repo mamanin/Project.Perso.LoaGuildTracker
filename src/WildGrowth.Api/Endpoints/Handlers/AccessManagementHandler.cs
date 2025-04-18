@@ -2,7 +2,6 @@
 using WildGrowth.AccessManagement.Services;
 using WildGrowth.AccessManagement.Types;
 using WildGrowth.Application.Models.Exceptions;
-using WildGrowth.Extensions;
 using WildGrowth.Utils;
 
 namespace WildGrowth.Endpoints.Handlers;

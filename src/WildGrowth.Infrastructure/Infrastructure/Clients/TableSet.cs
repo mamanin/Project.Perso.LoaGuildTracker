@@ -1,4 +1,5 @@
 ﻿using Azure;
+using Azure.Core;
 using Azure.Data.Tables;
 using WildGrowth.Extensions;
 using WildGrowth.Repositories.Tables.Clients;
@@ -30,24 +31,26 @@ public class TableSet<T> : TableClient, ITableSet<T> where T : class, ITableEnti
     /// <summary>
     ///     Initializes a new instance of the <see cref="TableSet{T}"/> class.
     /// </summary>
-    /// <param name="connectionString"></param>
+    /// <param name="endpoint"></param>
     /// <param name="tableName"></param>
+    /// <param name="credential"></param>
     /// <param name="options"></param>
     /// <exception cref="ArgumentException"></exception>
-    private TableSet(string connectionString, string tableName, TableClientOptions? options = null)
-        : base(connectionString, tableName, options) { }
+    private TableSet(Uri endpoint, string tableName, TokenCredential credential, TableClientOptions? options = null)
+        : base(endpoint, tableName, credential, options) { }
 
     /// <summary>
     ///     Creates a new instance of the <see cref="TableSet{T}"/> class.
     /// </summary>
-    /// <param name="connectionString"></param>
+    /// <param name="endpoint"></param>
     /// <param name="tableName"></param>
+    /// <param name="credential"></param>
     /// <param name="options"></param>
     /// <typeparam name="TEntity"></typeparam>
     /// <returns></returns>
-    public static TableSet<TEntity> Create<TEntity>(string connectionString, string tableName, TableClientOptions? options = null)
+    public static TableSet<TEntity> Create<TEntity>(Uri endpoint, string tableName, TokenCredential credential, TableClientOptions? options = null)
         where TEntity : class, ITableEntity
-        => new(connectionString, tableName, options);
+        => new(endpoint, tableName, credential, options);
 
     #region Get Methods
 

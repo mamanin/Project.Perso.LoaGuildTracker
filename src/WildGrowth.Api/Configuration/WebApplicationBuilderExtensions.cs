@@ -1,6 +1,5 @@
 ﻿using Azure.Identity;
 using WildGrowth.Extensions;
-using WildGrowth.Options;
 
 namespace WildGrowth.Configuration;
 
@@ -16,27 +15,24 @@ public static class WebApplicationBuilderExtensions
     /// <returns></returns>
     public static void ConfigureApplication(this WebApplicationBuilder builder)
     {
-        // Create an Azure default identity
-        var credentialOptions = new DefaultAzureCredentialOptions
-        {
-            TenantId = builder
-                .Configuration
-                .GetSection(AzureOptions.OptionsKey)
-                .Get<AzureOptions>()!
-                .TenantId
-        };
-
-        var credentials = new DefaultAzureCredential(credentialOptions);
-
         // Add console output to support default logging solution at container level
         builder.Logging.AddConsole();
 
+        // Create an Azure default identity
+        DefaultAzureCredential credentials = new();
+        
+        // Add Azure App Configuration
+        builder.Configuration.AddAzureAppConfiguration(options =>
+            options
+                .Connect(new Uri(builder.Configuration["AppConfig:Endpoint"]!), credentials)
+                .ConfigureKeyVault(kv => kv.SetCredential(credentials))
+        );
+        
         // Add options
         builder.Services.AddApplicationOptions(builder.Configuration);
 
-        // TODO: Uncomment the following line to add logging through Application Insights
-        // // Add monitoring through OpenTelemetry
-        // builder.AddOpenTelemetry(builder.Configuration);
+        // Add monitoring through OpenTelemetry
+        builder.AddOpenTelemetry(builder.Configuration);
 
         // Add all application specific services
         builder.Services.AddApplicationServices(builder.Configuration, credentials);

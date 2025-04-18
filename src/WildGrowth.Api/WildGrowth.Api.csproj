@@ -14,6 +14,7 @@
         <PackageReference Include="Microsoft.AspNetCore.OpenApi"/>
         <PackageReference Include="Microsoft.EntityFrameworkCore.Cosmos"/>
         <PackageReference Include="Microsoft.Extensions.Azure"/>
+        <PackageReference Include="Microsoft.Extensions.Configuration.AzureAppConfiguration" />
         <PackageReference Include="Microsoft.Extensions.DependencyInjection"/>
         <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore"/>
         <PackageReference Include="Microsoft.Extensions.Logging"/>

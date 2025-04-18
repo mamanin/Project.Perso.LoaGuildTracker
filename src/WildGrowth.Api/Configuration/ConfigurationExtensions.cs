@@ -1,4 +1,5 @@
 ﻿using System.Globalization;
+using WildGrowth.Options.Abstractions;
 
 namespace WildGrowth.Configuration;
 
@@ -101,7 +102,6 @@ public static class ConfigurationExtensions
     /// <param name="key">The key corresponding to the requested property.</param>
     /// <returns></returns>
     /// <exception cref="ArgumentException">If the key does not exist.</exception>
-    /// ,
     public static string GetRequiredStringFromList(this IConfiguration configuration, char splitCharacter, int index, string key)
     {
         var entries = configuration
@@ -131,5 +131,25 @@ public static class ConfigurationExtensions
             throw new ArgumentException($"The parameter \"{key}\" is missing.");
 
         return value;
+    }
+    
+    /// <summary>
+    ///     Retrieve the section corresponding to the given <see cref="ISettingOptions"/>.
+    ///     If the section is not found, throw a <see cref="ArgumentException" />.
+    /// </summary>
+    /// <param name="configuration"></param>
+    /// <typeparam name="T"></typeparam>
+    /// <returns></returns>
+    /// <exception cref="ArgumentException">If the key does not exist.</exception>
+    public static T GetRequiredSection<T>(this IConfiguration configuration) where T : ISettingOptions
+    {
+        var section = configuration
+            .GetSection(T.OptionsKey)
+            .Get<T>();
+        
+        if (section is null)
+            throw new ArgumentException($"The section \"{T.OptionsKey}\" is missing.");
+
+        return section;
     }
 }

@@ -1,25 +1,26 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using WildGrowth.Options.Abstractions;
 
 namespace WildGrowth.Options;
 
 /// <summary>
 ///     Options for the web pub sub service.
 /// </summary>
-public class WebPubSubOptions
+public class WebPubSubOptions : ISettingOptions
 {
     /// <summary>
     ///		The options key.
     /// </summary>
-    public const string OptionsKey = "WebPubSub";
+    public static string OptionsKey => "WebPubSub";
 
     /// <summary>
-    ///		Connection string to the web pub sub service.
+    ///		Endpoint to the web pub sub service.
     /// </summary>
     [Required]
-    public required string ConnectionString { get; init; }
+    public required string Endpoint { get; init; }
 
     /// <summary>
-    ///		Connection string to the web pub sub service.
+    ///		Hub name for the web pub sub service.
     /// </summary>
     [Required]
     public required string Hub { get; init; }

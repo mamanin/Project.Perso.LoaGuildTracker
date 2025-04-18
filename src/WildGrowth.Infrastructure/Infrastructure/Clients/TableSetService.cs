@@ -1,4 +1,5 @@
-﻿using Azure.Data.Tables;
+﻿using Azure.Core;
+using Azure.Data.Tables;
 
 namespace WildGrowth.Infrastructure.Clients;
 
@@ -8,9 +9,14 @@ namespace WildGrowth.Infrastructure.Clients;
 public class TableSetService
 {
     /// <summary>
-    ///     The connection string used to connect to the Azure Table Service.
+    ///     The url of the Azure Table Service endpoint.
     /// </summary>
-    private readonly string _connectionString;
+    private readonly Uri _endpoint;
+    
+    /// <summary>
+    ///     The credential used to authenticate requests sent to the Azure Table Service.
+    /// </summary>
+    private readonly TokenCredential _credential;
 
     /// <summary>
     ///     The options used to configure the requests sent to the Azure Table Service.
@@ -20,11 +26,13 @@ public class TableSetService
     /// <summary>
     ///     Initializes a new instance of the <see cref="TableSetService"/> class.
     /// </summary>
-    /// <param name="connectionString"></param>
+    /// <param name="endpoint"></param>
+    /// <param name="credential"></param>
     /// <param name="options"></param>
-    public TableSetService(string connectionString, TableClientOptions options = null!)
+    public TableSetService(Uri endpoint, TokenCredential credential, TableClientOptions options = null!)
     {
-        _connectionString = connectionString ?? throw new ArgumentNullException(nameof(connectionString));
+        _endpoint = endpoint ?? throw new ArgumentNullException(nameof(endpoint));
+        _credential = credential ?? throw new ArgumentNullException(nameof(credential));
         _options = options ?? throw new ArgumentNullException(nameof(options));
     }
 
@@ -34,5 +42,5 @@ public class TableSetService
     /// <param name="tableName"></param>
     /// <returns></returns>
     public TableSet<T> GetTableClient<T>(string tableName) where T : class, ITableEntity
-        => TableSet<T>.Create<T>(_connectionString, tableName, _options);
+        => TableSet<T>.Create<T>(_endpoint, tableName, _credential, _options);
 }

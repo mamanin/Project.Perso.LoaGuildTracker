@@ -1,23 +1,24 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using WildGrowth.Domain.Entities.Tables;
+using WildGrowth.Options.Abstractions;
 
 namespace WildGrowth.Options;
 
 /// <summary>
 ///     Options for the table storage.
 /// </summary>
-public class TableStorageOptions
+public class TableStorageOptions : ISettingOptions
 {
     /// <summary>
     ///		The options key.
     /// </summary>
-    public const string OptionsKey = "TableStorage";
+    public static string OptionsKey => "TableStorage";
 
     /// <summary>
-    ///		Connection string to the table storage.
+    ///		Endpoint to the table storage service.
     /// </summary>
     [Required]
-    public required string ConnectionString { get; init; }
+    public required string Endpoint { get; init; }
 
     /// <summary>
     ///     Name of the table where <see cref="UserAccessRole"/> are stored.

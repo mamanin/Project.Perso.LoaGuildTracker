@@ -1,4 +1,5 @@
-﻿using Azure.Core.Extensions;
+﻿using Azure.Core;
+using Azure.Core.Extensions;
 using Azure.Data.Tables;
 using WildGrowth.Infrastructure.Clients;
 
@@ -13,12 +14,13 @@ public static class TableClientBuilderExtensions
     ///     Adds a <see cref="TableSetService"/> to the <see cref="IAzureClientBuilder{TClient, TOptions}"/>.
     /// </summary>
     /// <param name="builder"></param>
-    /// <param name="connectionString"></param>
+    /// <param name="endpoint"></param>
+    /// <param name="credential"></param>
     /// <typeparam name="TBuilder"></typeparam>
     /// <returns></returns>
-    public static void AddNotifyingTableServiceClient<TBuilder>(this TBuilder builder, string connectionString)
+    public static void AddTableSetServiceClient<TBuilder>(this TBuilder builder, Uri endpoint, TokenCredential credential)
         where TBuilder : IAzureClientFactoryBuilder
     {
-        builder.RegisterClientFactory<TableSetService, TableClientOptions>(options => new TableSetService(connectionString, options));
+        builder.RegisterClientFactory<TableSetService, TableClientOptions>(options => new TableSetService(endpoint, credential, options));
     }
 }
