@@ -15,14 +15,14 @@ public static class OptionsExtensions
     public static void AddApplicationOptions(this IServiceCollection services, IConfiguration configuration)
     {
         services
-            .AddOptions<ApplicationOptions>()
-            .Bind(configuration.GetSection(ApplicationOptions.OptionsKey))
-            .ValidateDataAnnotations()
-            .ValidateOnStart();
-
-        services
             .AddOptions<AzureOptions>()
             .Bind(configuration.GetSection(AzureOptions.OptionsKey))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+        
+        services
+            .AddOptions<ApplicationOptions>()
+            .Bind(configuration.GetSection(ApplicationOptions.OptionsKey))
             .ValidateDataAnnotations()
             .ValidateOnStart();
 

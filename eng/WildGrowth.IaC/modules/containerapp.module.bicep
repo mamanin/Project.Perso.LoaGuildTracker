@@ -110,7 +110,15 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
             cpu: json(cpuCore)
             memory: '${memorySize}Gi'
           }
-          env: env
+          env: concat(
+            env,
+            [
+              {
+                name: 'AZURE_TENANT_ID'
+                value: subscription().tenantId
+              }
+            ]
+          )
           probes: [for prob in probes: {
             type: prob.type
             initialDelaySeconds: 60
