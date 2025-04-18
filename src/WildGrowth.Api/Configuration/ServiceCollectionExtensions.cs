@@ -42,8 +42,8 @@ public static class ServiceCollectionExtensions
         services.AddEndpointsApiExplorer();
 
         // Add API documentation
-        services.AddOpenApi("spec");    // /openapi/spec.json
-        services.AddSwaggerGen();       // /swagger/index.html
+        services.AddOpenApi("spec"); // /openapi/spec.json
+        services.AddSwaggerGen(); // /swagger/index.html
 
         // Request context for user information and others
         services.AddHttpContextAccessor();
@@ -86,16 +86,16 @@ public static class ServiceCollectionExtensions
             // Define Azure identity credential for all clients
             builder
                 .UseCredential(credentials);
-            
+
             // Add table service client
             var storageOptions = configuration
                 .GetRequiredSection<TableStorageOptions>();
-            
+
             builder.AddTableSetServiceClient(
                 new Uri(storageOptions.Endpoint),
                 credentials
             );
-            
+
             // Add Web PubSub service client
             var webPubSubOptions = configuration
                 .GetRequiredSection<WebPubSubOptions>();
@@ -118,7 +118,8 @@ public static class ServiceCollectionExtensions
             var cosmosOptions = serviceProvider.GetRequiredService<IOptions<CosmosOptions>>().Value;
 
             contextOptions.UseCosmos(
-                cosmosOptions.ConnectionString,
+                cosmosOptions.Endpoint,
+                credentials,
                 cosmosOptions.DatabaseName,
                 options =>
                 {
@@ -139,10 +140,10 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IUserPreferencesRepository, UserPreferencesRepository>();
         services.AddScoped<ICharacterRepository, CharacterRepository>();
         services.AddScoped<IGuildRepository, GuildRepository>();
-        
+
         services.AddScoped<IRaidRepository, RaidRepositoryProxy>();
         services.AddScoped<IClassRepository, ClassRepositoryProxy>();
-        
+
         services.AddScoped<IUserAccessRoleRepository, UserAccessRoleRepository>();
         services.AddScoped<IUserCharacterRelationRepository, UserCharacterRelationRepository>();
         services.AddScoped<IUserGuildRelationRepository, UserGuildRelationRepository>();

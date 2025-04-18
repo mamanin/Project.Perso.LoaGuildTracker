@@ -14,10 +14,10 @@ public class CosmosOptions : ISettingOptions
     public static string OptionsKey => "CosmosDB";
 
     /// <summary>
-    ///		Connection string to the cosmos database.
+    ///		Endpoint of the database.
     /// </summary>
     [Required]
-    public required string ConnectionString { get; init; }
+    public required string Endpoint { get; init; }
 
     /// <summary>
     ///		Database name.
