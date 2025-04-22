@@ -30,10 +30,18 @@ stages:
 - stage: BuildAndPublish
   displayName: 'Build and Publish Docker Image'
   jobs:
-  # Build and Publish the Docker image
   - job: BuildAndPushDockerImage
     displayName: 'Build and Push Docker image'
     steps:
+    - task: AzureCLI@2
+      displayName: 'Login to Azure Container Registry'
+      inputs:
+        azureSubscription: '$(armServiceConnectionName)'
+        scriptType: 'ps'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          az acr login --name $(acrName)
+          
     - task: Docker@2
       displayName: 'Build and Push container image'
       inputs:
@@ -49,11 +57,9 @@ stages:
 - stage: DeployBackendInfrastructure
   displayName: 'Deploy Backend Infrastructure'
   jobs:
-  # Deploy the infrastructure of the backend application
   - job: DeployBicep
     displayName: 'Deploy Bicep Backend Infrastructure'
     steps:
-      # Validate the Bicep template
       - task: AzureResourceManagerTemplateDeployment@3
         displayName: 'Validate Backend Bicep template'
         inputs:
@@ -72,7 +78,6 @@ stages:
             -b2cName "$(b2cAuthenticationName)"
             -signUpSignInPolicyId "$(b2cAuthenticationSignUpSignInPolicyId)"
 
-      # Deploy the Bicep template
       - task: AzureResourceManagerTemplateDeployment@3
         displayName: 'Deploy Backend Bicep template'
         inputs:
