@@ -195,86 +195,87 @@ module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bice
   params: {
     appConfigName: appConfig.name
     tags: tags
+    app: 'Api'
     configurations: [
       // B2cAuthentication settings
       {
-        name: 'Api:B2cAuthentication:Instance'
+        name: 'B2cAuthentication:Instance'
         value: 'https://${b2cName}.b2clogin.com'
       }
       {
-        name: 'Api:B2cAuthentication:TenantId'
+        name: 'B2cAuthentication:TenantId'
         value: '@Microsoft.KeyVault(SecretUri=${keyVault.properties.vaultUri}/secrets/B2cAuthentication--TenantId)'
       }
       {
-        name: 'Api:B2cAuthentication:Domain'
+        name: 'B2cAuthentication:Domain'
         value: '${b2cName}.onmicrosoft.com'
       }
       {
-        name: 'Api:B2cAuthentication:SignUpSignInPolicyId'
+        name: 'B2cAuthentication:SignUpSignInPolicyId'
         value: signUpSignInPolicyId
       }
       {
-        name: 'Api:B2cAuthentication:ClientId'
+        name: 'B2cAuthentication:ClientId'
         value: '@Microsoft.KeyVault(SecretUri=${keyVault.properties.vaultUri}/secrets/B2cAuthentication--BackendClientId)'
       }
       
       // WebPubSub settings
       {
-        name: 'Api:WebPubSub:Endpoint'
+        name: 'WebPubSub:Endpoint'
         value: 'https://${webPubSub.properties.hostName}'
       }
       {
-        name: 'Api:WebPubSub:Hub'
+        name: 'WebPubSub:Hub'
         value: 'GuildTrackerHub'
       }
 
       // TableStorage settings
       {
-        name: 'Api:TableStorage:Endpoint'
+        name: 'TableStorage:Endpoint'
         value: storageAccount.properties.primaryEndpoints.table
       }
       {
-        name: 'Api:TableStorage:UserAccessRolesTableName'
+        name: 'TableStorage:UserAccessRolesTableName'
         value: 'UserAccessRoles'
       }
       {
-        name: 'Api:TableStorage:GuildCharacterRegistrationsTableName'
+        name: 'TableStorage:GuildCharacterRegistrationsTableName'
         value: 'GuildCharacterRegistrations'
       }
       {
-        name: 'Api:TableStorage:UserCharacterRegistrationsTableName'
+        name: 'TableStorage:UserCharacterRegistrationsTableName'
         value: 'UserCharacterRegistrations'
       }
       {
-        name: 'Api:TableStorage:UserGuildRegistrationsTableName'
+        name: 'TableStorage:UserGuildRegistrationsTableName'
         value: 'UserGuildRegistrations'
       }
       {
-        name: 'Api:TableStorage:GuildSharedCodesTableName'
+        name: 'TableStorage:GuildSharedCodesTableName'
         value: 'GuildSharedCodes'
       }
       
       // CosmosDB settings
       {
-        name: 'Api:CosmosDB:Endpoint'
+        name: 'CosmosDB:Endpoint'
         value: cosmosDb.properties.documentEndpoint
       }
       {
-        name: 'Api:CosmosDB:DatabaseName'
+        name: 'CosmosDB:DatabaseName'
         value: 'WildGrowth'
       }
       {
-        name: 'Api:CosmosDB:ConfigurationContainerName'
+        name: 'CosmosDB:ConfigurationContainerName'
         value: 'Configurations'
       }
       {
-        name: 'Api:CosmosDB:DataContainerName'
+        name: 'CosmosDB:DataContainerName'
         value: 'AppData'
       }
       
       // ApplicationInsights settings
       {
-        name: 'Api:ApplicationInsights:ConnectionString'
+        name: 'ApplicationInsights:ConnectionString'
         value: '@Microsoft.KeyVault(SecretUri=${keyVault.properties.vaultUri}/secrets/AppInsights--ConnectionString)'
       }
     ]

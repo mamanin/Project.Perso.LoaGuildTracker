@@ -18,6 +18,9 @@ param appConfigName string
 @description('Resource tags')
 param tags object = {}
 
+@description('The name of the application to be used in the keys base')
+param app string
+
 @description('The key-value pairs to deploy to the App Configuration service')
 @minLength(1)
 param configurations KeyValueType[]
@@ -36,7 +39,7 @@ resource configEntries 'Microsoft.AppConfiguration/configurationStores/keyValues
   parent: appConfig
   name: item.name
   properties: {
-    value: item.value
+    value: '${app}:${item.value}'
     contentType: 'text/plain'
     tags: tags
   }
