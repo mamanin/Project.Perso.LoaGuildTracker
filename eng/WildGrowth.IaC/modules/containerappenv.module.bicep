@@ -26,8 +26,12 @@ param location string = resourceGroup().location
 @description('Resource tags')
 param tags object = {}
 
-@description('Log Analytics workspace ID')
-param logAnalyticsWorkspaceId string
+@description('Log Analytics workspace name')
+param logAnalyticsWorkspaceName string
+
+resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2023-09-01' existing = {
+  name: logAnalyticsWorkspaceName
+}
 
 resource containerAppEnvironment 'Microsoft.App/managedEnvironments@2024-03-01' = {
   name: BuildResourceName(prefix, 'ace', number)
@@ -37,7 +41,8 @@ resource containerAppEnvironment 'Microsoft.App/managedEnvironments@2024-03-01' 
     appLogsConfiguration: {
       destination: 'log-analytics'
       logAnalyticsConfiguration: {
-        customerId: logAnalyticsWorkspaceId
+        customerId: logAnalytics.properties.customerId
+        sharedKey: logAnalytics.listKeys().primarySharedKey
       }
     }
     zoneRedundant: false

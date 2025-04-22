@@ -138,7 +138,7 @@ module containerAppEnvironment './modules/containerappenv.module.bicep' = {
     prefix: prefix
     location: location
     tags: tags
-    logAnalyticsWorkspaceId: logAnalytics.outputs.customerId
+    logAnalyticsWorkspaceName: logAnalytics.outputs.name
   }
 }
 
