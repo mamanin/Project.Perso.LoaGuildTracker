@@ -275,7 +275,7 @@ module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bice
       // ApplicationInsights settings
       {
         name: 'Api:ApplicationInsights:ConnectionString'
-        value: '@Microsoft.KeyVault(SecretUri=${keyVault.properties.vaultUri}/secrets/AppInsights--ConnectionString)' // TODO
+        value: '@Microsoft.KeyVault(SecretUri=${keyVault.properties.vaultUri}/secrets/AppInsights--ConnectionString)'
       }
     ]
   }
