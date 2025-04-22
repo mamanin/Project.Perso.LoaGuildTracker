@@ -92,7 +92,7 @@ public static class ServiceCollectionExtensions
                 .GetRequiredSection<TableStorageOptions>();
 
             builder.AddTableSetServiceClient(
-                new Uri(storageOptions.Endpoint),
+                storageOptions.Endpoint.GetRequiredUri(),
                 credentials
             );
 
@@ -101,7 +101,7 @@ public static class ServiceCollectionExtensions
                 .GetRequiredSection<WebPubSubOptions>();
 
             builder.AddWebPubSubServiceClient(
-                new Uri(webPubSubOptions.Endpoint),
+                webPubSubOptions.Endpoint.GetRequiredUri(),
                 webPubSubOptions.Hub,
                 credentials
             );

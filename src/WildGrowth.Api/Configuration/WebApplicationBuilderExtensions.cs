@@ -24,7 +24,7 @@ public static class WebApplicationBuilderExtensions
         // Add Azure App Configuration
         builder.Configuration.AddAzureAppConfiguration(options =>
             options
-                .Connect(new Uri(builder.Configuration.GetRequiredString("AppConfig:Endpoint")), credentials)
+                .Connect(builder.Configuration.GetRequiredString("AppConfig:Endpoint").GetRequiredUri(), credentials)
                 .ConfigureKeyVault(kv => kv.SetCredential(credentials))
         );
         
