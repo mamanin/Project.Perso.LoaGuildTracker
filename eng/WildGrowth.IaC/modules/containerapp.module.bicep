@@ -51,7 +51,7 @@ param containerImage string
   '1.75'
   '2.0'
 ])
-param cpuCore string = '0.5'
+param cpuCore string = '0.25'
 
 @description('The amount of memory (in Gi) allocated to the container')
 param memorySize string = '0.5'
