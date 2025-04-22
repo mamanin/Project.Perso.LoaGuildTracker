@@ -234,35 +234,7 @@ module backendIdentity './modules/identity.userassigned.module.bicep' = {
   }
 }
 
-// Application container containing the API
-module containerAppBackend './modules/containerapp.module.bicep' = {
-  name: 'containerAppBackendDeploy'
-  params: {
-    prefix: prefix
-    number: '001'
-    location: location
-    tags: union(tags, { application: 'api' })
-    managedIdentityId: backendIdentity.outputs.id
-    containerAppEnvironmentId: containerAppEnvironment.outputs.id
-    containerServer: containerRegistry.outputs.loginServer
-    containerImage: '/wildgrowth/api:latest'
-    env: [] // TODO
-    probes: [
-      {
-        type: 'Startup'
-        path: '/healthz/startup'
-      }
-      {
-        type: 'Readiness'
-        path: '/healthz/readiness'
-      }
-      {
-        type: 'Liveness'
-        path: '/healthz/liveness'
-      }
-    ]
-  }
-}
+// ---- Role assignments for the backend identity ----
 
 module backendAppConfigRoleAssignment './modules/rabc/rbac.appconfig.module.bicep' = {
   name: 'backendAppConfigRoleAssignmentDeploy'
@@ -343,6 +315,36 @@ module backendWebPubSubRoleAssignment './modules/rabc/rbac.webpubsub.module.bice
   }
 }
 
+// Application container containing the API
+module containerAppBackend './modules/containerapp.module.bicep' = {
+  name: 'containerAppBackendDeploy'
+  params: {
+    prefix: prefix
+    number: '001'
+    location: location
+    tags: union(tags, { application: 'api' })
+    managedIdentityId: backendIdentity.outputs.id
+    containerAppEnvironmentId: containerAppEnvironment.outputs.id
+    containerServer: containerRegistry.outputs.loginServer
+    containerImage: '/wildgrowth/api:latest'
+    env: [] // TODO
+    probes: [
+      {
+        type: 'Startup'
+        path: '/healthz/startup'
+      }
+      {
+        type: 'Readiness'
+        path: '/healthz/readiness'
+      }
+      {
+        type: 'Liveness'
+        path: '/healthz/liveness'
+      }
+    ]
+  }
+}
+
 // -----------------------------------------------------------------------
 // Frontend Core
 // -----------------------------------------------------------------------
@@ -358,20 +360,7 @@ module frontendIdentity './modules/identity.userassigned.module.bicep' = {
   }
 }
 
-// Application container containing the client
-module containerAppFrontend './modules/containerapp.module.bicep' = {
-  name: 'containerAppFrontendDeploy'
-  params: {
-    prefix: prefix
-    number: '002'
-    location: location
-    tags: union(tags, { application: 'client' })
-    managedIdentityId: frontendIdentity.outputs.id
-    containerAppEnvironmentId: containerAppEnvironment.outputs.id
-    containerServer: containerRegistry.outputs.loginServer
-    containerImage: '/wildgrowth/client:latest'
-  }
-}
+// ---- Role assignments for the frontend identity ----
 
 module frontendContainerRegistryRoleAssignment './modules/rabc/rbac.containerregistry.module.bicep' = {
   name: 'frontendContainerRegistryRoleAssignmentDeploy'
@@ -392,5 +381,20 @@ module frontendWebPubSubRoleAssignment './modules/rabc/rbac.webpubsub.module.bic
     roles: [
       rabcRoles.webpubsub['SignalR/Web PubSub Contributor']
     ]
+  }
+}
+
+// Application container containing the client
+module containerAppFrontend './modules/containerapp.module.bicep' = {
+  name: 'containerAppFrontendDeploy'
+  params: {
+    prefix: prefix
+    number: '002'
+    location: location
+    tags: union(tags, { application: 'client' })
+    managedIdentityId: frontendIdentity.outputs.id
+    containerAppEnvironmentId: containerAppEnvironment.outputs.id
+    containerServer: containerRegistry.outputs.loginServer
+    containerImage: '/wildgrowth/client:latest'
   }
 }
