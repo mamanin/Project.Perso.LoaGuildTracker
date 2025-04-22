@@ -47,7 +47,6 @@ resource container 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases/container
       indexingPolicy: container.?indexingPolicy ?? {}
     }
     options: {
-      throughput: container.throughput
       autoscaleSettings: {
         maxThroughput: (container.throughput) * 10
       }
