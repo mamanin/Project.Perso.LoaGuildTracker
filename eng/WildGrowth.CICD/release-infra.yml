@@ -39,9 +39,9 @@ stages:
           deploymentName: '$(deploymentName)'
           overrideParameters: >-
             -b2cName "$(b2cAuthenticationName)"
-            -backendTenantId "$(b2cAuthenticationBackendTenantId)"
-            -frontendTenantId "$(b2cAuthenticationFrontendTenantId)"
-            -clientId "$(b2cAuthenticationClientId)"
+            -tenantId "$(b2cAuthenticationTenantId)"
+            -backendClientId "$(b2cAuthenticationBackendClientId)"
+            -frontendClientId "$(b2cAuthenticationFrontendClientId)"
             -signUpSignInPolicyId "$(b2cAuthenticationSignUpSignInPolicyId)"
 
       # Deploy the Bicep template
