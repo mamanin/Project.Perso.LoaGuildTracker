@@ -37,6 +37,12 @@ stages:
           templateLocation: 'Linked artifact'
           csmFile: '$(bicepFilePath)'
           deploymentName: '$(deploymentName)'
+          overrideParameters: >-
+            -b2cName "$(b2cAuthenticationName)"
+            -backendTenantId "$(b2cAuthenticationBackendTenantId)"
+            -frontendTenantId "$(b2cAuthenticationFrontendTenantId)"
+            -clientId "$(b2cAuthenticationClientId)"
+            -signUpSignInPolicyId "$(b2cAuthenticationSignUpSignInPolicyId)"
 
       # Deploy the Bicep template
       - task: AzureResourceManagerTemplateDeployment@3
@@ -52,3 +58,9 @@ stages:
           templateLocation: 'Linked artifact'
           csmFile: '$(bicepFilePath)'
           deploymentName: '$(deploymentName)'
+          overrideParameters: >-
+            -b2cName "$(b2cAuthenticationName)"
+            -tenantId "$(b2cAuthenticationTenantId)"
+            -backendClientId "$(b2cAuthenticationBackendClientId)"
+            -frontendClientId "$(b2cAuthenticationFrontendClientId)"
+            -signUpSignInPolicyId "$(b2cAuthenticationSignUpSignInPolicyId)"

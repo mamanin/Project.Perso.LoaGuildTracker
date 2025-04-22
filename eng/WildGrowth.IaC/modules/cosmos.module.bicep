@@ -48,3 +48,6 @@ output id string = cosmosDbAccount.id
 
 @description('The name of the Cosmos DB account')
 output name string = cosmosDbAccount.name
+
+@description('The endpoint of the Cosmos DB account')
+output endpoint string = cosmosDbAccount.properties.documentEndpoint

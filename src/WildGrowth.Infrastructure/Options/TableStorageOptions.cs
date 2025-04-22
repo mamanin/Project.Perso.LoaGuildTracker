@@ -9,9 +9,7 @@ namespace WildGrowth.Options;
 /// </summary>
 public class TableStorageOptions : ISettingOptions
 {
-    /// <summary>
-    ///		The options key.
-    /// </summary>
+    /// <inheritdoc />
     public static string OptionsKey => "TableStorage";
 
     /// <summary>

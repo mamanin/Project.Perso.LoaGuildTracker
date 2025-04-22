@@ -48,3 +48,6 @@ output id string = appInsights.id
 
 @description('The name of the Application Insights resource')
 output name string = appInsights.name
+
+@description('The name of the Application Insights resource')
+output connectionString string = appInsights.properties.ConnectionString

@@ -12,6 +12,25 @@
 
 import { rabcRoles } from './constants/rbac.role.constants.bicep'
 
+// -----------------------------------------------------------------------
+// Parameters and Variables
+// -----------------------------------------------------------------------
+
+@description('The name of the Azure B2C tenant.')
+param b2cName string
+
+@description('The id of the Azure B2C tenant.')
+param tenantId string
+
+@description('The client id of the Azure B2C user flow used by the backend.')
+param backendClientId string
+
+@description('The client id of the Azure B2C user flow used by the frontend.')
+param frontendClientId string
+
+@description('The policy id of the Azure B2C user flow.')
+param signUpSignInPolicyId string
+
 @description('The name of the resource group to deploy to.')
 var location = resourceGroup().location
 
@@ -60,6 +79,33 @@ module keyVault './modules/keyvault.module.bicep' = {
     prefix: prefix
     location: location
     tags: tags
+  }
+}
+
+// Key Vault Secrets
+module keyVaultSecrets './modules/keyvault.secrets.module.bicep' = {
+  name: 'keyVaultSecretsDeploy'
+  params: {
+    keyVaultName: keyVault.outputs.name
+    tags: tags
+    secrets: [
+      {
+        name: 'B2cAuthentication--TenantId'
+        value: tenantId
+      }
+      {
+        name: 'B2cAuthentication--BackendClientId'
+        value: backendClientId
+      }
+      {
+        name: 'B2cAuthentication--FrontendClientId'
+        value: frontendClientId
+      }
+      {
+        name: 'AppInsights--ConnectionString'
+        value: appInsights.outputs.connectionString
+      }
+    ]
   }
 }
 
@@ -117,7 +163,7 @@ module storageAccountTables './modules/storageaccount.tables.module.bicep' = {
   name: 'storageAccountTablesDeploy'
   params: {
     storageAccountName: storageAccount.outputs.name
-    tableNames: [
+    tableNames: [ // TODO - refacto based with the key values in appConfig
       'UserAccessRoles'
       'GuildCharacterRegistrations'
       'UserCharacterRegistrations'
@@ -396,5 +442,113 @@ module containerAppFrontend './modules/containerapp.module.bicep' = {
     containerAppEnvironmentId: containerAppEnvironment.outputs.id
     containerServer: containerRegistry.outputs.loginServer
     containerImage: '/wildgrowth/client:latest'
+  }
+}
+
+// -----------------------------------------------------------------------
+// Configuration and Key-Value Pairs
+// -----------------------------------------------------------------------
+
+// Api configurations
+module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bicep' = {
+  name: 'appConfigBackendConfigurationsDeploy'
+  params: {
+    appConfigName: appConfig.outputs.name
+    tags: union(tags, { application: 'api' })
+    configurations: [
+      // B2cAuthentication settings
+      {
+        name: 'Api:B2cAuthentication:Instance'
+        value: 'https://${b2cName}.b2clogin.com'
+      }
+      {
+        name: 'Api:B2cAuthentication:TenantId'
+        value: '@Microsoft.KeyVault(SecretUri=${keyVault.outputs.uri}/secrets/B2cAuthentication--TenantId)'
+      }
+      {
+        name: 'Api:B2cAuthentication:Domain'
+        value: '${b2cName}.onmicrosoft.com'
+      }
+      {
+        name: 'Api:B2cAuthentication:SignUpSignInPolicyId'
+        value: signUpSignInPolicyId
+      }
+      {
+        name: 'Api:B2cAuthentication:ClientId'
+        value: '@Microsoft.KeyVault(SecretUri=${keyVault.outputs.uri}/secrets/B2cAuthentication--BackendClientId)'
+      }
+      
+      // WebPubSub settings
+      {
+        name: 'Api:WebPubSub:Endpoint'
+        value: 'https://${webPubSub.outputs.hostName}'
+      }
+      {
+        name: 'Api:WebPubSub:Hub'
+        value: 'GuildTrackerHub'
+      }
+      
+      // TableStorage settings
+      {
+        name: 'Api:TableStorage:Endpoint'
+        value: storageAccount.outputs.tablesEnpoint
+      }
+      {
+        name: 'Api:TableStorage:UserAccessRolesTableName'
+        value: 'UserAccessRoles'
+      }
+      {
+        name: 'Api:TableStorage:GuildCharacterRegistrationsTableName'
+        value: 'GuildCharacterRegistrations'
+      }
+      {
+        name: 'Api:TableStorage:UserCharacterRegistrationsTableName'
+        value: 'UserCharacterRegistrations'
+      }
+      {
+        name: 'Api:TableStorage:UserGuildRegistrationsTableName'
+        value: 'UserGuildRegistrations'
+      }
+      {
+        name: 'Api:TableStorage:GuildSharedCodesTableName'
+        value: 'GuildSharedCodes'
+      }
+      
+      // CosmosDB settings
+      {
+        name: 'Api:CosmosDB:Endpoint'
+        value: cosmosDb.outputs.endpoint
+      }
+      {
+        name: 'Api:CosmosDB:DatabaseName'
+        value: cosmosDatabase.outputs.name
+      }
+      {
+        name: 'Api:CosmosDB:ConfigurationContainerName'
+        value: 'Configurations'
+      }
+      {
+        name: 'Api:CosmosDB:DataContainerName'
+        value: 'AppData'
+      }
+      
+      // Client settings
+      {
+        name: 'Api:Application:ClientAppUrl'
+        value: 'https://${containerAppFrontend.outputs.fqdn}' // TODO - ?
+      }
+      
+      // ApplicationInsights settings
+      {
+        name: 'Api:ApplicationInsights:ConnectionString'
+        value: '@Microsoft.KeyVault(SecretUri=${keyVault.outputs.uri}/secrets/AppInsights--ConnectionString)' // TODO
+      }
+
+      // Api sentinel settings
+      {
+        name: 'Api:Settings:Sentinel'
+        value: guid(uniqueString(resourceGroup().id, deployment().name))
+      }
+    ]
   }
 }

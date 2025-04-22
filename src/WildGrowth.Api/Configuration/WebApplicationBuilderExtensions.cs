@@ -1,4 +1,5 @@
 ﻿using Azure.Identity;
+using Microsoft.Extensions.Configuration.AzureAppConfiguration;
 using WildGrowth.Extensions;
 
 namespace WildGrowth.Configuration;
@@ -25,7 +26,9 @@ public static class WebApplicationBuilderExtensions
         builder.Configuration.AddAzureAppConfiguration(options =>
             options
                 .Connect(builder.Configuration.GetRequiredString("AppConfig:Endpoint").GetRequiredUri(), credentials)
+                .Select(KeyFilter.Any, "Api")
                 .ConfigureKeyVault(kv => kv.SetCredential(credentials))
+                .ConfigureRefresh(ro => ro.Register("Api:Settings:Sentinel", refreshAll: true))
         );
         
         // Add options

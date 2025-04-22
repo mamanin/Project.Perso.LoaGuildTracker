@@ -71,3 +71,15 @@ output id string = storageAccount.id
 
 @description('The name of the storage account')
 output name string = storageAccount.name
+
+@description('The tables endpoint of the storage account')
+output tablesEnpoint string = storageAccount.properties.primaryEndpoints.table
+
+@description('The blobs endpoint of the storage account')
+output blobsEnpoint string = storageAccount.properties.primaryEndpoints.blob
+
+@description('The files endpoint of the storage account')
+output filesEnpoint string = storageAccount.properties.primaryEndpoints.file
+
+@description('The queues endpoint of the storage account')
+output queuesEnpoint string = storageAccount.properties.primaryEndpoints.queue

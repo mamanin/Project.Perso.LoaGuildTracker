@@ -8,9 +8,7 @@ namespace WildGrowth.Options;
 /// </summary>
 public class CosmosOptions : ISettingOptions
 {
-    /// <summary>
-    ///		The options key.
-    /// </summary>
+    /// <inheritdoc />
     public static string OptionsKey => "CosmosDB";
 
     /// <summary>

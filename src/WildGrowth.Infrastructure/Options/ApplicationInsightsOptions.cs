@@ -8,9 +8,7 @@ namespace WildGrowth.Options;
 /// </summary>
 public class ApplicationInsightsOptions : ISettingOptions
 {
-    /// <summary>
-    ///     The options key.
-    /// </summary>
+    /// <inheritdoc />
     public static string OptionsKey => "ApplicationInsights";
 
     /// <summary>

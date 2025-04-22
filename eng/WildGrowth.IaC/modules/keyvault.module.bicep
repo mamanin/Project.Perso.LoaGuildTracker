@@ -56,3 +56,6 @@ output id string = keyVault.id
 
 @description('The name of the Key Vault')
 output name string = keyVault.name
+
+@description('The uri of the Key Vault')
+output uri string = keyVault.properties.vaultUri

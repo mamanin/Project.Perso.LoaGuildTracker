@@ -8,9 +8,7 @@ namespace WildGrowth.Options;
 /// </summary>
 public class Adb2cOptions : ISettingOptions
 {
-    /// <summary>
-    ///		The options key.
-    /// </summary>
+    /// <inheritdoc />
     public static string OptionsKey => "B2cAuthentication";
 
     /// <summary>
