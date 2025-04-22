@@ -28,7 +28,7 @@ public static class WebApplicationBuilderExtensions
                 .Connect(builder.Configuration.GetRequiredString("AppConfig:Endpoint").GetRequiredUri(), credentials)
                 .Select(KeyFilter.Any, "Api")
                 .ConfigureKeyVault(kv => kv.SetCredential(credentials))
-                .ConfigureRefresh(ro => ro.Register("Api:Settings:Sentinel", refreshAll: true))
+                .ConfigureRefresh(ro => ro.Register("Settings:Sentinel", refreshAll: true))
         );
         
         // Add options
@@ -40,7 +40,7 @@ public static class WebApplicationBuilderExtensions
         // Add all application specific services
         builder.Services.AddApplicationServices(builder.Configuration, credentials);
 
-        // Add ProblemDetails format error : https://learn.microsoft.com/fr-fr/aspnet/core/fundamentals/minimal-apis/handle-errrors?view=aspnetcore-7.0#problem-details
+        // Add ProblemDetails format error : https://learn.microsoft.com/fr-fr/aspnet/core/fundamentals/minimal-apis/handle-errrors#problem-details
         builder.Services.AddProblemDetails();
         builder.Services.AddExceptionHandler<ExceptionHandlerExtension>();
     }
