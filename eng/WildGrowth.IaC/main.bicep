@@ -39,7 +39,7 @@ var prefix = 'loawdg'
 
 @description('The tags to apply to all resources.')
 var tags = {
-  application: prefix
+  project: prefix
   'managed-by': 'bicep'
 }
 
