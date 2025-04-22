@@ -208,12 +208,12 @@ module cosmosContainers './modules/cosmos.containers.module.bicep' = {
       {
         name: 'AppData'
         partitionKey: '/DocumentId'
-        maxThroughput: 500
+        maxThroughput: 1000
       }
       {
         name: 'Configurations'
         partitionKey: '/Type'
-        maxThroughput: 500
+        maxThroughput: 1000
       }
     ]
   }
