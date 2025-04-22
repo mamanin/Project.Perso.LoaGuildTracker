@@ -1,0 +1,92 @@
+# Release Backend Code Pipeline
+# This pipeline builds and deploys the backend application code
+
+# Manual trigger only
+trigger: none
+
+parameters:
+  - name: version
+    displayName: 'Application Version'
+    type: string
+    default: '1.0.0-alpha'
+
+pool:
+  vmImage: 'windows-latest'
+
+variables:
+  - group: loawdg
+  - name: solution
+    value: 'WildGrowth.sln'
+  - name: apiProjectPath
+    value: 'src/WildGrowth.Api/WildGrowth.Api.csproj'
+  - name: location
+    value: 'France Central'
+  - name: bicepFilePath
+    value: 'eng/WildGrowth.IaC/deploy-api.bicep'
+  - name: deploymentName
+    value: 'ReleaseInfra-$(Build.BuildId)'
+
+stages:
+- stage: BuildAndPublish
+  displayName: 'Build and Publish Docker Image'
+  jobs:
+  # Build and Publish the Docker image
+  - job: BuildAndPushDockerImage
+    displayName: 'Build and Push Docker image'
+    steps:
+    - task: Docker@2
+      displayName: 'Build and Push container image'
+      inputs:
+        containerRegistry: '$(acrServiceConnectionName)'
+        repository: 'wildgrowth/api'
+        command: 'buildAndPush'
+        Dockerfile: 'src/WildGrowth.Api/Dockerfile'
+        buildContext: '$(Build.SourcesDirectory)'
+        tags: |
+          ${{ parameters.version }}
+          latest
+
+- stage: DeployBackendInfrastructure
+  displayName: 'Deploy Backend Infrastructure'
+  jobs:
+  # Deploy the infrastructure of the backend application
+  - job: DeployBicep
+    displayName: 'Deploy Bicep Backend Infrastructure'
+    steps:
+      # Validate the Bicep template
+      - task: AzureResourceManagerTemplateDeployment@3
+        displayName: 'Validate Backend Bicep template'
+        inputs:
+          deploymentMode: 'Validation'
+          deploymentScope: 'Resource Group'
+          azureResourceManagerConnection: '$(armServiceConnectionName)'
+          subscriptionId: '$(subscriptionId)'
+          action: 'Create Or Update Resource Group'
+          resourceGroupName: '$(resourceGroupName)'
+          location: '$(location)'
+          templateLocation: 'Linked artifact'
+          csmFile: '$(bicepFilePath)'
+          deploymentName: '$(deploymentName)'
+          overrideParameters: >-
+            -version "${{ parameters.version }}"
+            -b2cName "$(b2cAuthenticationName)"
+            -signUpSignInPolicyId "$(b2cAuthenticationSignUpSignInPolicyId)"
+
+      # Deploy the Bicep template
+      - task: AzureResourceManagerTemplateDeployment@3
+        displayName: 'Deploy Backend Bicep template'
+        inputs:
+          deploymentMode: 'Incremental'
+          deploymentScope: 'Resource Group'
+          azureResourceManagerConnection: '$(armServiceConnectionName)'
+          subscriptionId: '$(subscriptionId)'
+          action: 'Create Or Update Resource Group'
+          resourceGroupName: '$(resourceGroupName)'
+          location: '$(location)'
+          templateLocation: 'Linked artifact'
+          csmFile: '$(bicepFilePath)'
+          deploymentName: '$(deploymentName)'
+          overrideParameters: >-
+            -version "${{ parameters.version }}"
+            -b2cName "$(b2cAuthenticationName)"
+            -signUpSignInPolicyId "$(b2cAuthenticationSignUpSignInPolicyId)"

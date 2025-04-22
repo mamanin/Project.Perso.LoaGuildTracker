@@ -10,7 +10,7 @@ pool:
 variables:
   - group: loawdg
   - name: location
-    value: 'West Europe'
+    value: 'France Central'
   - name: bicepFilePath
     value: 'eng/WildGrowth.IaC/main.bicep'
   - name: deploymentName
@@ -20,6 +20,7 @@ stages:
 - stage: DeployInfrastructure
   displayName: 'Deploy Infrastructure'
   jobs:
+  # Deploy the infrastructure of the application
   - job: DeployBicep
     displayName: 'Deploy Bicep Infrastructure'
     steps:
