@@ -194,7 +194,7 @@ module cosmosDatabase './modules/cosmos.database.module.bicep' = {
   params: {
     cosmosDbAccountName: cosmosDb.outputs.name
     databaseName: 'WildGrowth'
-    maxThroughput: 2000
+    maxThroughput: 1000
   }
 }
 
@@ -208,12 +208,12 @@ module cosmosContainers './modules/cosmos.containers.module.bicep' = {
       {
         name: 'AppData'
         partitionKey: '/DocumentId'
-        maxThroughput: 1000
+        maxThroughput: 500
       }
       {
         name: 'Configurations'
         partitionKey: '/Type'
-        maxThroughput: 1000
+        maxThroughput: 500
       }
     ]
   }
