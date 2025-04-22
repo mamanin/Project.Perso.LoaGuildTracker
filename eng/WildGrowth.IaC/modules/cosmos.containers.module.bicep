@@ -48,7 +48,7 @@ resource container 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases/container
     }
     options: {
       autoscaleSettings: {
-        maxThroughput: (container.throughput) * 10
+        maxThroughput: container.maxThroughput
       }
     }
   }

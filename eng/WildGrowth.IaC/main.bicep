@@ -10,14 +10,9 @@
 // Created: April 2025
 // =======================================================================
 
-import { rabcRoles } from './constants/rbac.role.constants.bicep'
-
 // -----------------------------------------------------------------------
 // Parameters and Variables
 // -----------------------------------------------------------------------
-
-@description('The name of the Azure B2C tenant.')
-param b2cName string
 
 @description('The id of the Azure B2C tenant.')
 param tenantId string
@@ -27,9 +22,6 @@ param backendClientId string
 
 @description('The client id of the Azure B2C user flow used by the frontend.')
 param frontendClientId string
-
-@description('The policy id of the Azure B2C user flow.')
-param signUpSignInPolicyId string
 
 @description('The name of the resource group to deploy to.')
 var location = resourceGroup().location
@@ -202,7 +194,7 @@ module cosmosDatabase './modules/cosmos.database.module.bicep' = {
   params: {
     cosmosDbAccountName: cosmosDb.outputs.name
     databaseName: 'WildGrowth'
-    throughput: 2000
+    maxThroughput: 2000
   }
 }
 
@@ -216,12 +208,12 @@ module cosmosContainers './modules/cosmos.containers.module.bicep' = {
       {
         name: 'AppData'
         partitionKey: '/DocumentId'
-        throughput: 1000
+        maxThroughput: 1000
       }
       {
         name: 'Configurations'
         partitionKey: '/Type'
-        throughput: 1000
+        maxThroughput: 1000
       }
     ]
   }
@@ -260,294 +252,6 @@ module serviceBusQueues './modules/servicebus.queues.module.bicep' = {
     queues: [
       {
         name: 'character-reset'
-      }
-    ]
-  }
-}
-
-// -----------------------------------------------------------------------
-// Backend Core
-// -----------------------------------------------------------------------
-
-// User assigned identity for the backend container app
-module backendIdentity './modules/identity.userassigned.module.bicep' = {
-  name: 'backendIdentityDeploy'
-  params: {
-    prefix: prefix
-    number: '001'
-    location: location
-    tags: union(tags, { application: 'api' })
-  }
-}
-
-// ---- Role assignments for the backend identity ----
-
-module backendAppConfigRoleAssignment './modules/rabc/rbac.appconfig.module.bicep' = {
-  name: 'backendAppConfigRoleAssignmentDeploy'
-  params: {
-    name: appConfig.outputs.name
-    principalId: backendIdentity.outputs.principalId
-    roles: [
-      rabcRoles.appconfig['App Configuration Data Reader']
-    ]
-  }
-}
-
-module backendContainerRegistryRoleAssignment './modules/rabc/rbac.containerregistry.module.bicep' = {
-  name: 'backendContainerRegistryRoleAssignmentDeploy'
-  params: {
-    name: containerRegistry.outputs.name
-    principalId: backendIdentity.outputs.principalId
-    roles: [
-      rabcRoles.containerregistry['Acr Pull']
-    ]
-  }
-}
-
-module backendCosmosRoleAssignment './modules/rabc/rbac.cosmos.module.bicep' = {
-  name: 'backendCosmosRoleAssignmentDeploy'
-  params: {
-    name: cosmosDb.outputs.name
-    principalId: backendIdentity.outputs.principalId
-    roles: [
-      rabcRoles.cosmos['Cosmos DB Built-in Data Contributor']
-    ]
-  }
-}
-
-module backendKeyVaultRoleAssignment './modules/rabc/rbac.keyvault.module.bicep' = {
-  name: 'backendKeyVaultRoleAssignmentDeploy'
-  params: {
-    name: keyVault.outputs.name
-    principalId: backendIdentity.outputs.principalId
-    roles: [
-      rabcRoles.keyvault['Key Vault Secrets User']
-    ]
-  }
-}
-
-module backendServiceBusRoleAssignment './modules/rabc/rbac.servicebus.module.bicep' = {
-  name: 'backendServiceBusRoleAssignmentDeploy'
-  params: {
-    name: serviceBus.outputs.name
-    principalId: backendIdentity.outputs.principalId
-    roles: [
-      rabcRoles.servicebus['Azure Service Bus Data Sender']
-      rabcRoles.servicebus['Azure Service Bus Data Receiver']
-    ]
-  }
-}
-
-module backendStorageAccountRoleAssignment './modules/rabc/rbac.storageaccount.module.bicep' = {
-  name: 'backendStorageAccountRoleAssignmentDeploy'
-  params: {
-    name: storageAccount.outputs.name
-    principalId: backendIdentity.outputs.principalId
-    roles: [
-      rabcRoles.storageaccount['Storage Blob Data Reader']
-      rabcRoles.storageaccount['Storage Table Data Contributor']
-    ]
-  }
-}
-
-module backendWebPubSubRoleAssignment './modules/rabc/rbac.webpubsub.module.bicep' = {
-  name: 'backendWebPubSubRoleAssignmentDeploy'
-  params: {
-    name: webPubSub.outputs.name
-    principalId: backendIdentity.outputs.principalId
-    roles: [
-      rabcRoles.webpubsub['SignalR/Web PubSub Contributor']
-    ]
-  }
-}
-
-// Application container containing the API
-module containerAppBackend './modules/containerapp.module.bicep' = {
-  name: 'containerAppBackendDeploy'
-  params: {
-    prefix: prefix
-    number: '001'
-    location: location
-    tags: union(tags, { application: 'api' })
-    managedIdentityId: backendIdentity.outputs.id
-    containerAppEnvironmentId: containerAppEnvironment.outputs.id
-    containerServer: containerRegistry.outputs.loginServer
-    containerImage: '/wildgrowth/api:latest'
-    env: [] // TODO
-    probes: [
-      {
-        type: 'Startup'
-        path: '/healthz/startup'
-      }
-      {
-        type: 'Readiness'
-        path: '/healthz/readiness'
-      }
-      {
-        type: 'Liveness'
-        path: '/healthz/liveness'
-      }
-    ]
-  }
-}
-
-// -----------------------------------------------------------------------
-// Frontend Core
-// -----------------------------------------------------------------------
-
-// User assigned identity for the frontend container app
-module frontendIdentity './modules/identity.userassigned.module.bicep' = {
-  name: 'frontendIdentityDeploy'
-  params: {
-    prefix: prefix
-    number: '002'
-    location: location
-    tags: union(tags, { application: 'client' })
-  }
-}
-
-// ---- Role assignments for the frontend identity ----
-
-module frontendContainerRegistryRoleAssignment './modules/rabc/rbac.containerregistry.module.bicep' = {
-  name: 'frontendContainerRegistryRoleAssignmentDeploy'
-  params: {
-    name: containerRegistry.outputs.name
-    principalId: frontendIdentity.outputs.principalId
-    roles: [
-      rabcRoles.containerregistry['Acr Pull']
-    ]
-  }
-}
-
-module frontendWebPubSubRoleAssignment './modules/rabc/rbac.webpubsub.module.bicep' = {
-  name: 'frontendWebPubSubRoleAssignmentDeploy'
-  params: {
-    name: webPubSub.outputs.name
-    principalId: frontendIdentity.outputs.principalId
-    roles: [
-      rabcRoles.webpubsub['SignalR/Web PubSub Contributor']
-    ]
-  }
-}
-
-// Application container containing the client
-module containerAppFrontend './modules/containerapp.module.bicep' = {
-  name: 'containerAppFrontendDeploy'
-  params: {
-    prefix: prefix
-    number: '002'
-    location: location
-    tags: union(tags, { application: 'client' })
-    managedIdentityId: frontendIdentity.outputs.id
-    containerAppEnvironmentId: containerAppEnvironment.outputs.id
-    containerServer: containerRegistry.outputs.loginServer
-    containerImage: '/wildgrowth/client:latest'
-  }
-}
-
-// -----------------------------------------------------------------------
-// Configuration and Key-Value Pairs
-// -----------------------------------------------------------------------
-
-// Api configurations
-module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bicep' = {
-  name: 'appConfigBackendConfigurationsDeploy'
-  params: {
-    appConfigName: appConfig.outputs.name
-    tags: union(tags, { application: 'api' })
-    configurations: [
-      // B2cAuthentication settings
-      {
-        name: 'Api:B2cAuthentication:Instance'
-        value: 'https://${b2cName}.b2clogin.com'
-      }
-      {
-        name: 'Api:B2cAuthentication:TenantId'
-        value: '@Microsoft.KeyVault(SecretUri=${keyVault.outputs.uri}/secrets/B2cAuthentication--TenantId)'
-      }
-      {
-        name: 'Api:B2cAuthentication:Domain'
-        value: '${b2cName}.onmicrosoft.com'
-      }
-      {
-        name: 'Api:B2cAuthentication:SignUpSignInPolicyId'
-        value: signUpSignInPolicyId
-      }
-      {
-        name: 'Api:B2cAuthentication:ClientId'
-        value: '@Microsoft.KeyVault(SecretUri=${keyVault.outputs.uri}/secrets/B2cAuthentication--BackendClientId)'
-      }
-      
-      // WebPubSub settings
-      {
-        name: 'Api:WebPubSub:Endpoint'
-        value: 'https://${webPubSub.outputs.hostName}'
-      }
-      {
-        name: 'Api:WebPubSub:Hub'
-        value: 'GuildTrackerHub'
-      }
-      
-      // TableStorage settings
-      {
-        name: 'Api:TableStorage:Endpoint'
-        value: storageAccount.outputs.tablesEnpoint
-      }
-      {
-        name: 'Api:TableStorage:UserAccessRolesTableName'
-        value: 'UserAccessRoles'
-      }
-      {
-        name: 'Api:TableStorage:GuildCharacterRegistrationsTableName'
-        value: 'GuildCharacterRegistrations'
-      }
-      {
-        name: 'Api:TableStorage:UserCharacterRegistrationsTableName'
-        value: 'UserCharacterRegistrations'
-      }
-      {
-        name: 'Api:TableStorage:UserGuildRegistrationsTableName'
-        value: 'UserGuildRegistrations'
-      }
-      {
-        name: 'Api:TableStorage:GuildSharedCodesTableName'
-        value: 'GuildSharedCodes'
-      }
-      
-      // CosmosDB settings
-      {
-        name: 'Api:CosmosDB:Endpoint'
-        value: cosmosDb.outputs.endpoint
-      }
-      {
-        name: 'Api:CosmosDB:DatabaseName'
-        value: cosmosDatabase.outputs.name
-      }
-      {
-        name: 'Api:CosmosDB:ConfigurationContainerName'
-        value: 'Configurations'
-      }
-      {
-        name: 'Api:CosmosDB:DataContainerName'
-        value: 'AppData'
-      }
-      
-      // Client settings
-      {
-        name: 'Api:Application:ClientAppUrl'
-        value: 'https://${containerAppFrontend.outputs.fqdn}' // TODO - ?
-      }
-      
-      // ApplicationInsights settings
-      {
-        name: 'Api:ApplicationInsights:ConnectionString'
-        value: '@Microsoft.KeyVault(SecretUri=${keyVault.outputs.uri}/secrets/AppInsights--ConnectionString)' // TODO
-      }
-
-      // Api sentinel settings
-      {
-        name: 'Api:Settings:Sentinel'
-        value: guid(uniqueString(resourceGroup().id, deployment().name))
       }
     ]
   }

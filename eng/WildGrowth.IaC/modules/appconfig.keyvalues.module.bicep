@@ -22,12 +22,17 @@ param tags object = {}
 @minLength(1)
 param configurations KeyValueType[]
 
+var sentinel = {
+  name: 'Settings:Sentinel'
+  value: guid(uniqueString(resourceGroup().id, deployment().name))
+}
+
 resource appConfig 'Microsoft.AppConfiguration/configurationStores@2024-05-01' existing = {
   name: appConfigName
 }
 
 @batchSize(50)
-resource configEntries 'Microsoft.AppConfiguration/configurationStores/keyValues@2024-05-01' = [for item in configurations: {
+resource configEntries 'Microsoft.AppConfiguration/configurationStores/keyValues@2024-05-01' = [for item in concat(configurations, [sentinel]): {
   parent: appConfig
   name: item.name
   properties: {

@@ -16,9 +16,9 @@ param cosmosDbAccountName string
 @description('The name of the database to create')
 param databaseName string
 
-@description('The throughput for the database (RU/s)')
+@description('The max throughput for the database (RU/s)')
 @minValue(400)
-param throughput int = 400
+param maxThroughput int = 400
 
 resource cosmosDbAccount 'Microsoft.DocumentDB/databaseAccounts@2024-11-15' existing = {
   name: cosmosDbAccountName
@@ -32,7 +32,9 @@ resource database 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases@2024-11-15
       id: databaseName
     }
     options: {
-      throughput: throughput
+      autoscaleSettings: {
+        maxThroughput: maxThroughput
+      }
     }
   }
 }

@@ -1,0 +1,282 @@
+import { rabcRoles } from './constants/rbac.role.constants.bicep'
+import { BuildResourceName } from 'functions/core.functions.bicep'
+
+// -----------------------------------------------------------------------
+// Parameters and Variables
+// -----------------------------------------------------------------------
+
+@description('The version of the application to deploy.')
+param version string
+
+@description('The name of the Azure B2C tenant.')
+param b2cName string
+
+@description('The policy id of the Azure B2C user flow.')
+param signUpSignInPolicyId string
+
+@description('The name of the resource group to deploy to.')
+var location = resourceGroup().location
+
+@description('The name prefix of the resource to deploy.')
+var prefix = 'loawdg'
+
+@description('The tags to apply to all resources.')
+var tags = {
+  project: prefix
+  'managed-by': 'bicep'
+  application: 'api'
+}
+
+// -----------------------------------------------------------------------
+// Retrieving existing resources
+// -----------------------------------------------------------------------
+
+resource appConfig 'Microsoft.AppConfiguration/configurationStores@2024-05-01' existing = {
+  name: BuildResourceName(prefix, 'cfg', '001')
+}
+
+resource containerRegistry 'Microsoft.ContainerRegistry/registries@2023-07-01' existing = {
+  name: BuildResourceName(prefix, 'acr', '001')
+}
+
+resource cosmosDb 'Microsoft.DocumentDB/databaseAccounts@2024-11-15' existing = {
+  name: BuildResourceName(prefix, 'cdb', '001')
+}
+
+resource keyVault 'Microsoft.KeyVault/vaults@2024-11-01' existing = {
+  name: BuildResourceName(prefix, 'kvt', '001')
+}
+
+resource serviceBus 'Microsoft.ServiceBus/namespaces@2024-01-01' existing = {
+  name: BuildResourceName(prefix, 'sbn', '001')
+}
+
+resource storageAccount 'Microsoft.Storage/storageAccounts@2024-01-01' existing = {
+  name: BuildResourceName(prefix, 'sto', '001')
+}
+
+resource webPubSub 'Microsoft.SignalRService/webPubSub@2024-03-01' existing = {
+  name: BuildResourceName(prefix, 'wps', '001')
+}
+
+resource containerAppEnvironment 'Microsoft.App/managedEnvironments@2024-03-01' existing = {
+  name: BuildResourceName(prefix, 'ace', '001')
+}
+
+// -----------------------------------------------------------------------
+// Backend Core
+// -----------------------------------------------------------------------
+
+// User assigned identity for the backend container app
+module backendIdentity './modules/identity.userassigned.module.bicep' = {
+  name: 'backendIdentityDeploy'
+  params: {
+    prefix: prefix
+    number: '001'
+    location: location
+    tags: tags
+  }
+}
+
+// ---- Role assignments for the backend identity ----
+
+module backendAppConfigRoleAssignment './modules/rabc/rbac.appconfig.module.bicep' = {
+  name: 'backendAppConfigRoleAssignmentDeploy'
+  params: {
+    name: appConfig.name
+    principalId: backendIdentity.outputs.principalId
+    roles: [
+      rabcRoles.appconfig['App Configuration Data Reader']
+    ]
+  }
+}
+
+module backendContainerRegistryRoleAssignment './modules/rabc/rbac.containerregistry.module.bicep' = {
+  name: 'backendContainerRegistryRoleAssignmentDeploy'
+  params: {
+    name: containerRegistry.name
+    principalId: backendIdentity.outputs.principalId
+    roles: [
+      rabcRoles.containerregistry['Acr Pull']
+    ]
+  }
+}
+
+module backendCosmosRoleAssignment './modules/rabc/rbac.cosmos.module.bicep' = {
+  name: 'backendCosmosRoleAssignmentDeploy'
+  params: {
+    name: cosmosDb.name
+    principalId: backendIdentity.outputs.principalId
+    roles: [
+      rabcRoles.cosmos['Cosmos DB Built-in Data Contributor']
+    ]
+  }
+}
+
+module backendKeyVaultRoleAssignment './modules/rabc/rbac.keyvault.module.bicep' = {
+  name: 'backendKeyVaultRoleAssignmentDeploy'
+  params: {
+    name: keyVault.name
+    principalId: backendIdentity.outputs.principalId
+    roles: [
+      rabcRoles.keyvault['Key Vault Secrets User']
+    ]
+  }
+}
+
+module backendServiceBusRoleAssignment './modules/rabc/rbac.servicebus.module.bicep' = {
+  name: 'backendServiceBusRoleAssignmentDeploy'
+  params: {
+    name: serviceBus.name
+    principalId: backendIdentity.outputs.principalId
+    roles: [
+      rabcRoles.servicebus['Azure Service Bus Data Sender']
+      rabcRoles.servicebus['Azure Service Bus Data Receiver']
+    ]
+  }
+}
+
+module backendStorageAccountRoleAssignment './modules/rabc/rbac.storageaccount.module.bicep' = {
+  name: 'backendStorageAccountRoleAssignmentDeploy'
+  params: {
+    name: storageAccount.name
+    principalId: backendIdentity.outputs.principalId
+    roles: [
+      rabcRoles.storageaccount['Storage Blob Data Reader']
+      rabcRoles.storageaccount['Storage Table Data Contributor']
+    ]
+  }
+}
+
+module backendWebPubSubRoleAssignment './modules/rabc/rbac.webpubsub.module.bicep' = {
+  name: 'backendWebPubSubRoleAssignmentDeploy'
+  params: {
+    name: webPubSub.name
+    principalId: backendIdentity.outputs.principalId
+    roles: [
+      rabcRoles.webpubsub['SignalR/Web PubSub Contributor']
+    ]
+  }
+}
+
+// Application container containing the API
+module containerAppBackend './modules/containerapp.module.bicep' = {
+  name: 'containerAppBackendDeploy'
+  params: {
+    prefix: prefix
+    number: '001'
+    location: location
+    tags: tags
+    managedIdentityId: backendIdentity.outputs.id
+    containerAppEnvironmentId: containerAppEnvironment.id
+    containerServer: containerRegistry.properties.loginServer
+    containerImage: '/wildgrowth/api:${version}'
+    env: [] // TODO
+    probes: [
+      {
+        type: 'Startup'
+        path: '/healthz/startup'
+      }
+      {
+        type: 'Readiness'
+        path: '/healthz/readiness'
+      }
+      {
+        type: 'Liveness'
+        path: '/healthz/liveness'
+      }
+    ]
+  }
+}
+
+// Api configurations
+module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bicep' = {
+  name: 'appConfigBackendConfigurationsDeploy'
+  params: {
+    appConfigName: appConfig.name
+    tags: tags
+    configurations: [
+      // B2cAuthentication settings
+      {
+        name: 'Api:B2cAuthentication:Instance'
+        value: 'https://${b2cName}.b2clogin.com'
+      }
+      {
+        name: 'Api:B2cAuthentication:TenantId'
+        value: '@Microsoft.KeyVault(SecretUri=${keyVault.properties.vaultUri}/secrets/B2cAuthentication--TenantId)'
+      }
+      {
+        name: 'Api:B2cAuthentication:Domain'
+        value: '${b2cName}.onmicrosoft.com'
+      }
+      {
+        name: 'Api:B2cAuthentication:SignUpSignInPolicyId'
+        value: signUpSignInPolicyId
+      }
+      {
+        name: 'Api:B2cAuthentication:ClientId'
+        value: '@Microsoft.KeyVault(SecretUri=${keyVault.properties.vaultUri}/secrets/B2cAuthentication--BackendClientId)'
+      }
+      
+      // WebPubSub settings
+      {
+        name: 'Api:WebPubSub:Endpoint'
+        value: 'https://${webPubSub.properties.hostName}'
+      }
+      {
+        name: 'Api:WebPubSub:Hub'
+        value: 'GuildTrackerHub'
+      }
+
+      // TableStorage settings
+      {
+        name: 'Api:TableStorage:Endpoint'
+        value: storageAccount.properties.primaryEndpoints.table
+      }
+      {
+        name: 'Api:TableStorage:UserAccessRolesTableName'
+        value: 'UserAccessRoles'
+      }
+      {
+        name: 'Api:TableStorage:GuildCharacterRegistrationsTableName'
+        value: 'GuildCharacterRegistrations'
+      }
+      {
+        name: 'Api:TableStorage:UserCharacterRegistrationsTableName'
+        value: 'UserCharacterRegistrations'
+      }
+      {
+        name: 'Api:TableStorage:UserGuildRegistrationsTableName'
+        value: 'UserGuildRegistrations'
+      }
+      {
+        name: 'Api:TableStorage:GuildSharedCodesTableName'
+        value: 'GuildSharedCodes'
+      }
+      
+      // CosmosDB settings
+      {
+        name: 'Api:CosmosDB:Endpoint'
+        value: cosmosDb.properties.documentEndpoint
+      }
+      {
+        name: 'Api:CosmosDB:DatabaseName'
+        value: 'WildGrowth'
+      }
+      {
+        name: 'Api:CosmosDB:ConfigurationContainerName'
+        value: 'Configurations'
+      }
+      {
+        name: 'Api:CosmosDB:DataContainerName'
+        value: 'AppData'
+      }
+      
+      // ApplicationInsights settings
+      {
+        name: 'Api:ApplicationInsights:ConnectionString'
+        value: '@Microsoft.KeyVault(SecretUri=${keyVault.properties.vaultUri}/secrets/AppInsights--ConnectionString)' // TODO
+      }
+    ]
+  }
+}
