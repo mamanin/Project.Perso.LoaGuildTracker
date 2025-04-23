@@ -5,10 +5,22 @@
 trigger: none
 
 parameters:
-  - name: version
-    displayName: 'Application Version'
+  - name: majorVersion
+    displayName: 'Major Version {X.0.0}'
     type: string
-    default: '1.0.0-alpha'
+    default: '1'
+  - name: minorVersion
+    displayName: 'Minor Version {0.Y.0}'
+    type: string
+    default: '0'
+  - name: patchVersion
+    displayName: 'Patch Version {0.0.Z}'
+    type: string
+    default: '0'
+  - name: versionSuffix
+    displayName: 'Version Suffix {X.Y.Z-(e.g.: alpha, beta, rc1)}'
+    type: string
+    default: ''
 
 pool:
   vmImage: 'windows-latest'
@@ -25,6 +37,15 @@ variables:
     value: 'eng/WildGrowth.IaC/deploy-api.bicep'
   - name: deploymentName
     value: 'ReleaseInfra-$(Build.BuildId)'
+  - name: baseVersion # Base version without suffix
+    value: '${{ parameters.majorVersion }}.${{ parameters.minorVersion }}.${{ parameters.patchVersion }}'
+  - name: appVersion # Full version with conditional suffix
+    ${{ if eq(parameters.versionSuffix, '') }} :
+      value: '$(baseVersion)'
+    ${{ else }}:
+      value: '$(baseVersion)-${{ parameters.versionSuffix }}'
+  - name: assemblyVersion # For assembly version
+    value: '$(baseVersion).0'
 
 stages:
 - stage: BuildAndPublish
@@ -38,7 +59,7 @@ stages:
       inputs:
         command: login 
         containerRegistry: $(acrServiceConnectionName)
-
+        
     - task: Docker@2
       displayName: 'Build and Push container image'
       inputs:
@@ -48,8 +69,12 @@ stages:
         dockerfile: 'src/WildGrowth.Api/Dockerfile'
         buildContext: '$(Build.SourcesDirectory)'
         tags: |
-          ${{ parameters.version }}
+          $(appVersion)
           latest
+        arguments: >-
+          --build-arg VERSION=$(baseVersion)
+          --build-arg VERSION_SUFFIX=${{ parameters.versionSuffix }}
+          --build-arg ASSEMBLY_VERSION=$(assemblyVersion)
 
 - stage: DeployBackendInfrastructure
   displayName: 'Deploy Backend Infrastructure'
@@ -71,7 +96,7 @@ stages:
           csmFile: '$(bicepFilePath)'
           deploymentName: '$(deploymentName)'
           overrideParameters: >-
-            -version "${{ parameters.version }}"
+            -version "$(appVersion)"
             -b2cName "$(b2cAuthenticationName)"
             -signUpSignInPolicyId "$(b2cAuthenticationSignUpSignInPolicyId)"
 
@@ -89,6 +114,6 @@ stages:
           csmFile: '$(bicepFilePath)'
           deploymentName: '$(deploymentName)'
           overrideParameters: >-
-            -version "${{ parameters.version }}"
+            -version "$(appVersion)"
             -b2cName "$(b2cAuthenticationName)"
             -signUpSignInPolicyId "$(b2cAuthenticationSignUpSignInPolicyId)"

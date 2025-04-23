@@ -1,13 +1,15 @@
-FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS base
+FROM mcr.microsoft.com/dotnet/runtime:9.0 AS base
 WORKDIR /app
 EXPOSE 8080
 EXPOSE 8081
 
 FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 ARG BUILD_CONFIGURATION=Release
-# Version arguments with default values
+# Application version number, can be overridden by CI/CD pipeline (--build-arg VERSION=X.Y.Z)
 ARG VERSION=1.0.0
-ARG VERSION_SUFFIX=
+# Optional suffix for pre-release versions (alpha, beta, rc1, etc.)
+ARG VERSION_SUFFIX=alpha
+# .NET Assembly version in the format Major.Minor.Build.Revision
 ARG ASSEMBLY_VERSION=1.0.0.0
 WORKDIR /src
 COPY ["Directory.Build.props", "."]
