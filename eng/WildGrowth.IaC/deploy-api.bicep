@@ -176,7 +176,7 @@ module containerAppBackend './modules/containerapp.module.bicep' = {
         name: 'AppConfig__Endpoint'
         value: appConfig.properties.endpoint
       }
-    ] // TODO
+    ]
     probes: [
       {
         type: 'Startup'
