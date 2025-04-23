@@ -20,7 +20,7 @@ parameters:
   - name: versionSuffix
     displayName: 'Version Suffix {X.Y.Z-(e.g.: alpha, beta, rc1)}'
     type: string
-    default: ''
+    default: ' '
 
 pool:
   vmImage: 'windows-latest'
@@ -40,10 +40,10 @@ variables:
   - name: baseVersion # Base version without suffix
     value: '${{ parameters.majorVersion }}.${{ parameters.minorVersion }}.${{ parameters.patchVersion }}'
   - name: appVersion # Full version with conditional suffix
-    ${{ if eq(parameters.versionSuffix, '') }} :
+    ${{ if eq(trim(parameters.versionSuffix), ' ') }} :
       value: '$(baseVersion)'
     ${{ else }}:
-      value: '$(baseVersion)-${{ parameters.versionSuffix }}'
+      value: '$(baseVersion)-${{ trim(parameters.versionSuffix) }}'
   - name: assemblyVersion # For assembly version
     value: '$(baseVersion).0'
 
