@@ -18,7 +18,6 @@ COPY ["src/WildGrowth.Api/WildGrowth.Api.csproj", "src/WildGrowth.Api/"]
 COPY ["src/WildGrowth.AccessManagement/WildGrowth.AccessManagement.csproj", "src/WildGrowth.AccessManagement/"]
 COPY ["src/WildGrowth.Application/WildGrowth.Application.csproj", "src/WildGrowth.Application/"]
 COPY ["src/WildGrowth.BusinessEvents/WildGrowth.BusinessEvents.csproj", "src/WildGrowth.BusinessEvents/"]
-COPY ["src/WildGrowth.Configuration/WildGrowth.Configuration.csproj", "src/WildGrowth.Configuration/"]
 COPY ["src/WildGrowth.Domain/WildGrowth.Domain.csproj", "src/WildGrowth.Domain/"]
 COPY ["src/WildGrowth.Infrastructure/WildGrowth.Infrastructure.csproj", "src/WildGrowth.Infrastructure/"]
 RUN dotnet restore "src/WildGrowth.Api/WildGrowth.Api.csproj"
