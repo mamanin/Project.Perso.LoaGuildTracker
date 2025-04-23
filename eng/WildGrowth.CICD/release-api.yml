@@ -20,7 +20,7 @@ parameters:
   - name: versionSuffix
     displayName: 'Version Suffix {X.Y.Z-(e.g.: alpha, beta, rc1)}'
     type: string
-    default: ''
+    required: false
 
 pool:
   vmImage: 'windows-latest'
