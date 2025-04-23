@@ -13,7 +13,7 @@ trigger:
       - 'Directory.Packages.props'
 
 pool:
-  vmImage: "ubuntu-latest"
+  vmImage: 'ubuntu-latest'
 
 variables:
   buildConfiguration: 'Release'

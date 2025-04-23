@@ -23,7 +23,7 @@ parameters:
     default: ' '
 
 pool:
-  vmImage: "ubuntu-latest"
+  vmImage: 'ubuntu-latest'
 
 variables:
   - group: loawdg
