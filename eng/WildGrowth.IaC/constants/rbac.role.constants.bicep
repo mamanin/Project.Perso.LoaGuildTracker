@@ -51,14 +51,6 @@ var rabcRoles = {
       id: '5bd9cd88-fe45-4216-938b-f97437e15450'
       description: 'Can manage Cosmos DB accounts, but not access to them.'
     }
-    'Cosmos DB Built-in Data Reader': {
-      id: '00000000-0000-0000-0000-000000000001'
-      description: 'Can read Cosmos DB data in all databases, containers, and items in a Cosmos DB account.'
-    }
-    'Cosmos DB Built-in Data Contributor': {
-      id: '00000000-0000-0000-0000-000000000002'
-      description: 'Can read, write and delete Cosmos DB data in all databases, containers, and items in a Cosmos DB account.'
-    }
   }
   keyvault: {
     'Key Vault Administrator': {

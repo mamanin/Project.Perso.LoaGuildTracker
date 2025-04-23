@@ -108,7 +108,7 @@ module backendCosmosRoleAssignment './modules/rabc/rbac.cosmos.module.bicep' = {
     name: cosmosDb.name
     principalId: backendIdentity.outputs.principalId
     roles: [
-      rabcRoles.cosmos['Cosmos DB Built-in Data Contributor']
+      rabcRoles.cosmos['Cosmos DB Account Reader Role']
     ]
   }
 }
