@@ -11,7 +11,7 @@ parameters:
     default: '1.0.0-alpha'
 
 pool:
-  vmImage: 'windows-latest'
+  vmImage: "ubuntu-latest"
 
 variables:
   - group: loawdg
