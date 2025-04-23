@@ -26,7 +26,6 @@ public static class WebApplicationBuilderExtensions
         builder.Configuration.AddAzureAppConfiguration(options =>
             options
                 .Connect(builder.Configuration.GetRequiredString("AppConfig:Endpoint").GetRequiredUri(), credentials)
-                .Select(KeyFilter.Any, "Api")
                 .ConfigureKeyVault(kv => kv.SetCredential(credentials))
                 .ConfigureRefresh(ro => ro.Register("Settings:Sentinel", refreshAll: true))
         );

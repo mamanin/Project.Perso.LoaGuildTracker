@@ -208,7 +208,6 @@ module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bice
   params: {
     appConfigName: appConfig.name
     tags: tags
-    app: 'Api'
     configurations: [
       // B2cAuthentication settings
       {

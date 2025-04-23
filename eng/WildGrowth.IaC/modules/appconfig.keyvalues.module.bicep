@@ -18,9 +18,6 @@ param appConfigName string
 @description('Resource tags')
 param tags object = {}
 
-@description('The name of the application to be used in the keys base')
-param app string
-
 @description('The key-value pairs to deploy to the App Configuration service')
 @minLength(1)
 param configurations KeyValueType[]
@@ -37,7 +34,7 @@ resource appConfig 'Microsoft.AppConfiguration/configurationStores@2024-05-01' e
 @batchSize(50)
 resource configEntries 'Microsoft.AppConfiguration/configurationStores/keyValues@2024-05-01' = [for item in concat(configurations, [sentinel]): {
   parent: appConfig
-  name: '${app}:${item.name}'
+  name: item.name
   properties: {
     value: item.value
     contentType: 'text/plain'
