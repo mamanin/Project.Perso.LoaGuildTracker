@@ -5,11 +5,9 @@ EXPOSE 8081
 
 FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 ARG BUILD_CONFIGURATION=Release
-# Application version number, can be overridden by CI/CD pipeline (--build-arg VERSION=X.Y.Z)
+# Arguments override by CI/CD pipeline
 ARG VERSION=1.0.0
-# Optional suffix for pre-release versions (alpha, beta, rc1, etc.)
 ARG VERSION_SUFFIX=alpha
-# .NET Assembly version in the format Major.Minor.Build.Revision
 ARG ASSEMBLY_VERSION=1.0.0.0
 WORKDIR /src
 COPY ["Directory.Build.props", "."]
