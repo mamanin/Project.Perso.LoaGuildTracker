@@ -71,10 +71,10 @@ stages:
         tags: |
           $(appVersion)
           latest
-        arguments: >-
-          --build-arg VERSION=$(baseVersion)
-          --build-arg VERSION_SUFFIX=${{ parameters.versionSuffix }}
-          --build-arg ASSEMBLY_VERSION=$(assemblyVersion)
+        buildArgs: |
+          VERSION=$(baseVersion)
+          VERSION_SUFFIX=${{ parameters.versionSuffix }}
+          ASSEMBLY_VERSION=$(assemblyVersion)
 
 - stage: DeployBackendInfrastructure
   displayName: 'Deploy Backend Infrastructure'
