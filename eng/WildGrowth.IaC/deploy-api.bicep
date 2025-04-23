@@ -173,6 +173,14 @@ module containerAppBackend './modules/containerapp.module.bicep' = {
     containerImage: '/wildgrowth/api:${version}'
     env: [
       {
+        name: 'AZURE_TENANT_ID'
+        value: subscription().tenantId
+      }
+      {
+        name: 'AZURE_CLIENT_ID'
+        value: backendIdentity.outputs.clientId
+      }
+      {
         name: 'AppConfig__Endpoint'
         value: appConfig.properties.endpoint
       }
