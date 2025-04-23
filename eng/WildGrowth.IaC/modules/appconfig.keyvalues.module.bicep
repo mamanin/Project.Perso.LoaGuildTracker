@@ -37,9 +37,9 @@ resource appConfig 'Microsoft.AppConfiguration/configurationStores@2024-05-01' e
 @batchSize(50)
 resource configEntries 'Microsoft.AppConfiguration/configurationStores/keyValues@2024-05-01' = [for item in concat(configurations, [sentinel]): {
   parent: appConfig
-  name: item.name
+  name: '${app}:${item.name}'
   properties: {
-    value: '${app}:${item.value}'
+    value: item.value
     contentType: 'text/plain'
     tags: tags
   }
