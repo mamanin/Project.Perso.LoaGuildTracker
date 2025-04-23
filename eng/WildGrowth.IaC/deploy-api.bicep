@@ -171,7 +171,12 @@ module containerAppBackend './modules/containerapp.module.bicep' = {
     containerAppEnvironmentId: containerAppEnvironment.id
     containerServer: containerRegistry.properties.loginServer
     containerImage: '/wildgrowth/api:${version}'
-    env: [] // TODO
+    env: [
+      {
+        name: 'AppConfig:Endpoint'
+        value: appConfig.properties.endpoint
+      }
+    ] // TODO
     probes: [
       {
         type: 'Startup'
