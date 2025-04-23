@@ -173,7 +173,7 @@ module containerAppBackend './modules/containerapp.module.bicep' = {
     containerImage: '/wildgrowth/api:${version}'
     env: [
       {
-        name: 'AppConfig:Endpoint'
+        name: 'AppConfig__Endpoint'
         value: appConfig.properties.endpoint
       }
     ] // TODO
