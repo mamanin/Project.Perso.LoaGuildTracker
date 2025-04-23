@@ -217,7 +217,7 @@ module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bice
       }
       {
         name: 'B2cAuthentication:TenantId'
-        value: '@Microsoft.KeyVault(SecretUri=${keyVault.properties.vaultUri}/secrets/B2cAuthentication--TenantId)'
+        value: '@Microsoft.KeyVault(SecretUri=${keyVault.properties.vaultUri}secrets/B2cAuthentication--TenantId)'
       }
       {
         name: 'B2cAuthentication:Domain'
@@ -229,7 +229,7 @@ module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bice
       }
       {
         name: 'B2cAuthentication:ClientId'
-        value: '@Microsoft.KeyVault(SecretUri=${keyVault.properties.vaultUri}/secrets/B2cAuthentication--BackendClientId)'
+        value: '@Microsoft.KeyVault(SecretUri=${keyVault.properties.vaultUri}secrets/B2cAuthentication--BackendClientId)'
       }
       
       // WebPubSub settings
@@ -289,7 +289,7 @@ module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bice
       // ApplicationInsights settings
       {
         name: 'ApplicationInsights:ConnectionString'
-        value: '@Microsoft.KeyVault(SecretUri=${keyVault.properties.vaultUri}/secrets/AppInsights--ConnectionString)'
+        value: '@Microsoft.KeyVault(SecretUri=${keyVault.properties.vaultUri}secrets/AppInsights--ConnectionString)'
       }
     ]
   }
