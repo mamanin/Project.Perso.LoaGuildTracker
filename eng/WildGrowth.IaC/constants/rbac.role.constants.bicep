@@ -1,3 +1,4 @@
+// https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles
 @description('The built-in role definition IDs to assign to the principal')
 @export()
 var rabcRoles = {
