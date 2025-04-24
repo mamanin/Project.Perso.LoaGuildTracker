@@ -10,7 +10,7 @@
 // Created: April 2025
 // =======================================================================
 
-import { KeyValueType } from '../types/keyvalue.type.bicep'
+import { AppConfigKeyValueType } from '../types/appconfig.keyvalue.type.bicep'
 
 @description('The name of the App Configuration service')
 param appConfigName string
@@ -20,7 +20,7 @@ param tags object = {}
 
 @description('The key-value pairs to deploy to the App Configuration service')
 @minLength(1)
-param configurations KeyValueType[]
+param configurations AppConfigKeyValueType[]
 
 var sentinel = {
   name: 'Settings:Sentinel'

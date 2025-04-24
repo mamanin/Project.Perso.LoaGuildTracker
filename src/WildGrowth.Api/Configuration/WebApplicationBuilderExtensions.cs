@@ -20,14 +20,14 @@ public static class WebApplicationBuilderExtensions
         builder.Logging.AddConsole();
 
         // Create an Azure default identity
-        DefaultAzureCredential credentials = new();
-        
+        var credentials = new DefaultAzureCredential();
+
         // Add Azure App Configuration
-        builder.Configuration.AddAzureAppConfiguration(options =>
-            options
+        builder.Configuration.AddAzureAppConfiguration(
+            options => options
                 .Connect(builder.Configuration.GetRequiredString("AppConfig:Endpoint").GetRequiredUri(), credentials)
-                .ConfigureKeyVault(kv => kv.SetCredential(credentials))
                 .ConfigureRefresh(ro => ro.Register("Settings:Sentinel", refreshAll: true))
+                .ConfigureKeyVault(kv => kv.SetCredential(credentials))
         );
         
         // Add options
