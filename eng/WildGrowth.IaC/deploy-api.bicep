@@ -212,7 +212,7 @@ module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bice
       // ApplicationInsights settings
       {
         name: 'ApplicationInsights:ConnectionString'
-        value: '@Microsoft.KeyVault(VaultName=${keyVault.name};SecretName=AppInsights--ConnectionString)'
+        value: '{"uri":"${keyVault.properties.vaultUri}secrets/AppInsights--ConnectionString"}'
         contentType: 'application/vnd.microsoft.appconfig.keyvaultref+json'
       }
 
@@ -223,7 +223,7 @@ module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bice
       }
       {
         name: 'B2cAuthentication:TenantId'
-        value: '@Microsoft.KeyVault(VaultName=${keyVault.name};SecretName=B2cAuthentication--TenantId)'
+        value: '{"uri":"${keyVault.properties.vaultUri}secrets/B2cAuthentication--TenantId"}'
         contentType: 'application/vnd.microsoft.appconfig.keyvaultref+json'
       }
       {
@@ -233,10 +233,9 @@ module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bice
       {
         name: 'B2cAuthentication:SignUpSignInPolicyId'
         value: signUpSignInPolicyId
-      }
-      {
+      },      {
         name: 'B2cAuthentication:ClientId'
-        value: '@Microsoft.KeyVault(VaultName=${keyVault.name};SecretName=B2cAuthentication--BackendClientId)'
+        value: '{"uri":"${keyVault.properties.vaultUri}secrets/B2cAuthentication--BackendClientId"}'
         contentType: 'application/vnd.microsoft.appconfig.keyvaultref+json'
       }
       

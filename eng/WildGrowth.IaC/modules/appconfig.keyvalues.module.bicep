@@ -37,7 +37,7 @@ resource configEntries 'Microsoft.AppConfiguration/configurationStores/keyValues
   name: item.name
   properties: {
     value: item.value
-    contentType: 'text/plain'
+    contentType: item.contentType ?? 'text/plain'
     tags: tags
   }
 }]
