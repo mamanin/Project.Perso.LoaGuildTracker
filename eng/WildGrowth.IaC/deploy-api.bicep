@@ -147,7 +147,7 @@ module backendStorageAccountRoleAssignment './modules/rabc/rbac.storageaccount.m
     name: storageAccount.name
     principalId: backendIdentity.outputs.principalId
     roles: [
-      rabcRoles.storageaccount['Storage Blob Data Reader']
+      rabcRoles.storageaccount['Storage Blob Data Contributor']
       rabcRoles.storageaccount['Storage Table Data Contributor']
     ]
   }
