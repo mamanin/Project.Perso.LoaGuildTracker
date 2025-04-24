@@ -49,5 +49,11 @@ public static class OptionsExtensions
             .Bind(configuration.GetSection(WebPubSubOptions.OptionsKey))
             .ValidateDataAnnotations()
             .ValidateOnStart();
+
+        services
+            .AddOptions<DataProtectionOptions>()
+            .Bind(configuration.GetSection(DataProtectionOptions.OptionsKey))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
     }
 }
