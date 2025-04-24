@@ -63,11 +63,6 @@ resource containerAppEnvironment 'Microsoft.App/managedEnvironments@2024-03-01' 
   name: BuildResourceName(prefix, 'ace', '001')
 }
 
-resource dataProtectionKey 'Microsoft.KeyVault/vaults/keys@2024-11-01' existing = {
-  parent: keyVault
-  name: 'data-protection-key'
-}
-
 // -----------------------------------------------------------------------
 // Backend Core
 // -----------------------------------------------------------------------
@@ -305,7 +300,7 @@ module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bice
       }
       {
         name: 'DataProtection:KeyVaultKeyUri'
-        value: dataProtectionKey.properties.keyUri
+        value: '${keyVault.properties.vaultUri}keys/data-protection-key'
       }
     ]
   }
