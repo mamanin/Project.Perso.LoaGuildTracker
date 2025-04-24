@@ -74,6 +74,26 @@ module keyVault './modules/keyvault.module.bicep' = {
   }
 }
 
+// Key Vault Keys for encryption
+module keyVaultKeys './modules/keyvault.keys.module.bicep' = {
+  name: 'keyVaultKeysDeploy'
+  params: {
+    keyVaultName: keyVault.outputs.name
+    tags: tags
+    keys: [
+      {
+        name: 'data-protection-key'
+        type: 'RSA'
+        size: 2048
+        ops: [
+          'encrypt'
+          'decrypt'
+        ]
+      }
+    ]
+  }
+}
+
 // Key Vault Secrets
 module keyVaultSecrets './modules/keyvault.secrets.module.bicep' = {
   name: 'keyVaultSecretsDeploy'
@@ -170,11 +190,20 @@ module storageAccountBlobs './modules/storageaccount.blobs.module.bicep' = {
   name: 'storageAccountBlobsDeploy'
   params: {
     storageAccountName: storageAccount.outputs.name
-    containerNames: [
-      'classes-images'
-      'classes-icons'
+    blobs: [
+      {
+        name: 'classes-images'
+        publicAccess: 'Blob'
+      }
+      {
+        name: 'classes-icons'
+        publicAccess: 'Blob'
+      }
+      {
+        name: 'data-protection-keys'
+        publicAccess: 'None'
+      }
     ]
-    defaultPublicAccess: 'Blob'
   }
 }
 

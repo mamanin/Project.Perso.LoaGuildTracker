@@ -1,5 +1,5 @@
 ﻿using Azure.Identity;
-using Microsoft.Extensions.Configuration.AzureAppConfiguration;
+using Microsoft.AspNetCore.DataProtection;
 using WildGrowth.Extensions;
 
 namespace WildGrowth.Configuration;
@@ -29,6 +29,17 @@ public static class WebApplicationBuilderExtensions
                 .ConfigureRefresh(ro => ro.Register("Settings:Sentinel", refreshAll: true))
                 .ConfigureKeyVault(kv => kv.SetCredential(credentials))
         );
+        
+        // Add Data Protection
+        builder.Services.AddDataProtection()
+            .PersistKeysToAzureBlobStorage(
+                builder.Configuration.GetRequiredString("DataProtection:BlobStorageUri").GetRequiredUri(),
+                credentials
+            )
+            .ProtectKeysWithAzureKeyVault(
+                builder.Configuration.GetRequiredString("DataProtection:KeyVaultKeyUri").GetRequiredUri(),
+                credentials
+            );
         
         // Add options
         builder.Services.AddApplicationOptions(builder.Configuration);

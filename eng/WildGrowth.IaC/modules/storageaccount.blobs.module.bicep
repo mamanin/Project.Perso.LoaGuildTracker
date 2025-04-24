@@ -10,19 +10,13 @@
 // Created: April 2025
 // =======================================================================
 
+import { StorageAccountBlobType } from '../types/storageaccount.blob.type.bicep'
+
 @description('The name of the existing storage account')
 param storageAccountName string
 
-@description('Array of blob container names to create')
-param containerNames string[]
-
-@description('Access type for blob containers (None, Blob, or Container)')
-@allowed([
-  'None'
-  'Blob'
-  'Container'
-])
-param defaultPublicAccess string = 'None'
+@description('Array of blob to create')
+param blobs StorageAccountBlobType[]
 
 resource storageAccount 'Microsoft.Storage/storageAccounts@2024-01-01' existing = {
   name: storageAccountName
@@ -33,11 +27,11 @@ resource blobService 'Microsoft.Storage/storageAccounts/blobServices@2024-01-01'
   parent: storageAccount
 }
 
-resource blobContainers 'Microsoft.Storage/storageAccounts/blobServices/containers@2024-01-01' = [for containerName in containerNames: {
-  name: containerName
+resource blobContainers 'Microsoft.Storage/storageAccounts/blobServices/containers@2024-01-01' = [for blob in blobs: {
+  name: blob.name
   parent: blobService
   properties: {
-    publicAccess: defaultPublicAccess
+    publicAccess: blob.publicAccess
     metadata: {}
   }
 }]

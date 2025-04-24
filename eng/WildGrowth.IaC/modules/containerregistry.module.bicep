@@ -23,7 +23,7 @@ param number string = '001'
 @description('The Azure region for the Container Registry')
 param location string = resourceGroup().location
 
-@description('Tags to apply to the Container Registry')
+@description('Resource tags')
 param tags object = {}
 
 @description('SKU for Container Registry')

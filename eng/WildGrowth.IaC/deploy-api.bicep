@@ -238,7 +238,7 @@ module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bice
         value: '{"uri":"${keyVault.properties.vaultUri}secrets/B2cAuthentication--BackendClientId"}'
         contentType: 'application/vnd.microsoft.appconfig.keyvaultref+json;charset=utf-8'
       }
-      
+
       // WebPubSub settings
       {
         name: 'WebPubSub:Endpoint'
@@ -274,7 +274,7 @@ module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bice
         name: 'TableStorage:GuildSharedCodesTableName'
         value: 'GuildSharedCodes'
       }
-      
+
       // CosmosDB settings
       {
         name: 'CosmosDB:Endpoint'
@@ -291,6 +291,16 @@ module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bice
       {
         name: 'CosmosDB:DataContainerName'
         value: 'AppData'
+      }
+
+      // Data Protection settings
+      {
+        name: 'DataProtection:BlobStorageUri'
+        value: '${storageAccount.properties.primaryEndpoints.blob}data-protection-keys/'
+      }
+      {
+        name: 'DataProtection:KeyVaultKeyUri'
+        value: '${keyVault.properties.vaultUri}keys/data-protection-key'
       }
     ]
   }
