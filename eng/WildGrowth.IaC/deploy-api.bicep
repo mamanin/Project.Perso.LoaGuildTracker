@@ -213,7 +213,7 @@ module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bice
       {
         name: 'ApplicationInsights:ConnectionString'
         value: '{"uri":"${keyVault.properties.vaultUri}secrets/AppInsights--ConnectionString"}'
-        contentType: 'application/vnd.microsoft.appconfig.keyvaultref+json'
+        contentType: 'application/vnd.microsoft.appconfig.keyvaultref+json;charset=utf-8'
       }
 
       // B2cAuthentication settings
@@ -224,7 +224,7 @@ module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bice
       {
         name: 'B2cAuthentication:TenantId'
         value: '{"uri":"${keyVault.properties.vaultUri}secrets/B2cAuthentication--TenantId"}'
-        contentType: 'application/vnd.microsoft.appconfig.keyvaultref+json'
+        contentType: 'application/vnd.microsoft.appconfig.keyvaultref+json;charset=utf-8'
       }
       {
         name: 'B2cAuthentication:Domain'
@@ -236,7 +236,7 @@ module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bice
       },      {
         name: 'B2cAuthentication:ClientId'
         value: '{"uri":"${keyVault.properties.vaultUri}secrets/B2cAuthentication--BackendClientId"}'
-        contentType: 'application/vnd.microsoft.appconfig.keyvaultref+json'
+        contentType: 'application/vnd.microsoft.appconfig.keyvaultref+json;charset=utf-8'
       }
       
       // WebPubSub settings

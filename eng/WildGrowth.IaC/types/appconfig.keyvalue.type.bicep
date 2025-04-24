@@ -12,9 +12,8 @@ type AppConfigKeyValueType = {
     | 'text/plain' // Used for plain text data
     | 'application/json' // Used for JSON data
     | 'application/xml' // Used for XML data
-    | 'application/vnd.microsoft.appconfig.keyvaultref+json' // Used for Key Vault references
-    | 'application/vnd.microsoft.appconfig.ff+json' // Used for feature flag configuration
-    | 'application/vnd.microsoft.appconfig.kvset+json' // Used for key-value snapshot metadata
+    | 'application/vnd.microsoft.appconfig.keyvaultref+json;charset=utf-8' // Used for Key Vault references
+    | 'application/vnd.microsoft.appconfig.ff+json;charset=utf-8' // Used for feature flag configuration
     | 'application/octet-stream' // Used for binary data
     | null // Will be set to 'text/plain' by default
 }
