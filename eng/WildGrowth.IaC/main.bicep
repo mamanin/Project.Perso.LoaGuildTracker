@@ -155,7 +155,7 @@ module storageAccountTables './modules/storageaccount.tables.module.bicep' = {
   name: 'storageAccountTablesDeploy'
   params: {
     storageAccountName: storageAccount.outputs.name
-    tableNames: [ // TODO - refacto based with the key values in appConfig
+    tableNames: [
       'UserAccessRoles'
       'GuildCharacterRegistrations'
       'UserCharacterRegistrations'

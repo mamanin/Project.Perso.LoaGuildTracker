@@ -46,5 +46,5 @@ public class TableStorageOptions : ISettingOptions
     ///     Name of the table where <see cref="GuildSharedCode"/> are stored.
     /// </summary>
     [Required]
-    public required string GuildSharedCodeTableName { get; init; }
+    public required string GuildSharedCodesTableName { get; init; }
 }

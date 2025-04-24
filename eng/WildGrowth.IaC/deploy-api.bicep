@@ -259,15 +259,15 @@ module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bice
         value: 'UserAccessRoles'
       }
       {
-        name: 'TableStorage:GuildCharacterRegistrationsTableName'
+        name: 'TableStorage:GuildCharacterTableName'
         value: 'GuildCharacterRegistrations'
       }
       {
-        name: 'TableStorage:UserCharacterRegistrationsTableName'
+        name: 'TableStorage:UserCharacterTableName'
         value: 'UserCharacterRegistrations'
       }
       {
-        name: 'TableStorage:UserGuildRegistrationsTableName'
+        name: 'TableStorage:UserGuildTableName'
         value: 'UserGuildRegistrations'
       }
       {
