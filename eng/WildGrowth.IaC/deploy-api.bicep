@@ -119,6 +119,7 @@ module backendKeyVaultRoleAssignment './modules/rabc/rbac.keyvault.module.bicep'
     name: keyVault.name
     principalId: backendIdentity.outputs.principalId
     roles: [
+      rabcRoles.keyvault['Key Vault Crypto User']
       rabcRoles.keyvault['Key Vault Secrets User']
     ]
   }
