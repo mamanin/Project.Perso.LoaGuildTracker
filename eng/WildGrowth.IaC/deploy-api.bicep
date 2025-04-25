@@ -1,4 +1,5 @@
 import { rabcRoles } from './constants/rbac.role.constants.bicep'
+import { sqlrabcRoles } from './constants/sqlrbac.role.constants.bicep'
 import { BuildResourceName } from 'functions/core.functions.bicep'
 
 // -----------------------------------------------------------------------
@@ -109,6 +110,17 @@ module backendCosmosRoleAssignment './modules/rabc/rbac.cosmos.module.bicep' = {
     principalId: backendIdentity.outputs.principalId
     roles: [
       rabcRoles.cosmos['Cosmos DB Account Reader Role']
+    ]
+  }
+}
+
+module backendCosmosSqlRoleAssignment './modules/rabc/sqlrbac.cosmos.module.bicep' = {
+  name: 'backendCosmosSqlRoleAssignmentDeploy'
+  params: {
+    name: cosmosDb.name
+    principalId: backendIdentity.outputs.principalId
+    roles: [
+      sqlrabcRoles.cosmos['Cosmos DB Built-in Data Contributor']
     ]
   }
 }
