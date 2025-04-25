@@ -25,21 +25,16 @@ public static class WebApplicationBuilderExtensions
         // Add Azure App Configuration
         builder.Configuration.AddAzureAppConfiguration(
             options => options
-                .Connect(builder.Configuration.GetRequiredString("AppConfig:Endpoint").GetRequiredUri(), credentials)
+                .Connect(builder.Configuration.GetRequiredUri("AppConfig:Endpoint"), credentials)
                 .ConfigureRefresh(ro => ro.Register("Settings:Sentinel", refreshAll: true))
                 .ConfigureKeyVault(kv => kv.SetCredential(credentials))
         );
         
         // Add Data Protection
-        builder.Services.AddDataProtection()
-            .PersistKeysToAzureBlobStorage(
-                builder.Configuration.GetRequiredString("DataProtection:BlobStorageUri").GetRequiredUri(),
-                credentials
-            )
-            .ProtectKeysWithAzureKeyVault(
-                builder.Configuration.GetRequiredString("DataProtection:KeyVaultKeyUri").GetRequiredUri(),
-                credentials
-            );
+        builder.Services
+            .AddDataProtection()
+            .PersistKeysToAzureBlobStorage(builder.Configuration.GetRequiredUri("DataProtection:BlobStorageUri"), credentials)
+            .ProtectKeysWithAzureKeyVault(builder.Configuration.GetRequiredUri("DataProtection:KeyVaultKeyUri"), credentials);
         
         // Add options
         builder.Services.AddApplicationOptions(builder.Configuration);

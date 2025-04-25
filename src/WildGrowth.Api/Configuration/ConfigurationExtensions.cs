@@ -15,10 +15,31 @@ public static class ConfigurationExtensions
     /// <returns></returns>
     /// <exception cref="ArgumentException"></exception>
     public static Uri GetRequiredUri(this string value)
+        => ToUri(value);
+
+    /// <summary>
+    ///     Retrieve the URI property corresponding to the given value.
+    ///     If the key is not found, throw a <see cref="ArgumentException" />.
+    /// </summary>
+    /// <param name="configuration">Application configuration properties.</param>
+    /// <param name="value">The value to be converted to a URI.</param>
+    /// <returns></returns>
+    /// <exception cref="ArgumentException"></exception>
+    public static Uri GetRequiredUri(this IConfiguration configuration, string value)
+        => configuration.GetRequiredString(value).ToUri();
+    
+    /// <summary>
+    ///     Try to transfrom the given value into a <see cref="Uri" />.
+    ///     If the value is not in the expected format, throw a <see cref="ArgumentException" />.
+    /// </summary>
+    /// <param name="value">The value to convert.</param>
+    /// <returns></returns>
+    /// <exception cref="ArgumentException"></exception>
+    private static Uri ToUri(this string value)
     {
         if (!Uri.TryCreate(value[^1] == '/' ? value : $"{value}/", UriKind.RelativeOrAbsolute, out var uri))
             throw new ArgumentException($"The parameter \"{value}\" was not in the expected uri format");
-        
+
         return uri;
     }
 
