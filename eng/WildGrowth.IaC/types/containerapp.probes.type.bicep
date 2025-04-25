@@ -2,7 +2,7 @@
 @export()
 type ContainerAppProbesType = {
   @description('Type of the probe')
-  type: 'Startup' | 'Liveness' | 'Readiness'
+  type: 'StartUp' | 'Liveness' | 'Readiness'
 
   @description('Path for the probe')
   path: string

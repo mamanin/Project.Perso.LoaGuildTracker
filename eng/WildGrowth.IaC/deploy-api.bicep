@@ -200,7 +200,7 @@ module containerAppBackend './modules/containerapp.module.bicep' = {
     ]
     probes: [
       {
-        type: 'Startup'
+        type: 'StartUp'
         path: '/healthz/startup'
       }
       {
