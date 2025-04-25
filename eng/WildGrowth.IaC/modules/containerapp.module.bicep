@@ -117,7 +117,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
             periodSeconds: 30
             timeoutSeconds: 5
             httpGet: {
-              port: applicationPort
+              port: 8080
               path: prob.path
               scheme: 'HTTP'
             }
