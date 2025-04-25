@@ -65,14 +65,14 @@ param maxReplicas int = 2
 @description('Environment variables for the container')
 param env KeyValueType[] = []
 
-@description('Environment variables for the container')
-param probes ContainerAppProbesType[] = []
+// @description('Environment variables for the container')
+// param probes ContainerAppProbesType[] = []
 
 @description('Target port for ingress traffic')
-param targetPort int = 8081
+param targetPort int = 0
 
-@description('Target port for the application')
-param applicationPort int = 8081
+// @description('Target port for the application')
+// param applicationPort int = 8081
 
 var containerAppName = BuildResourceName(prefix, 'aca', number)
 
