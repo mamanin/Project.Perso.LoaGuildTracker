@@ -89,6 +89,7 @@ module keyVaultKeys './modules/keyvault.keys.module.bicep' = {
           'encrypt'
           'decrypt'
           'wrapKey'
+          'unwrapKey'
         ]
       }
     ]
