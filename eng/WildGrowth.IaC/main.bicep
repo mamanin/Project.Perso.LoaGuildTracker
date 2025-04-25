@@ -193,7 +193,7 @@ module storageAccountBlobs './modules/storageaccount.blobs.module.bicep' = {
     blobs: [
       {
         name: 'data-protection-keys'
-        publicAccess: 'Container'
+        publicAccess: 'None'
       }
       {
         name: 'classes-images'
