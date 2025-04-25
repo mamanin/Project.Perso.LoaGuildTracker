@@ -69,10 +69,10 @@ param env KeyValueType[] = []
 param probes ContainerAppProbesType[] = []
 
 @description('Target port for ingress traffic')
-param targetPort int = 8080
+param targetPort int = 0
 
 @description('Target port for the application')
-param applicationPort int = 8080
+param applicationPort int = 8081
 
 var containerAppName = BuildResourceName(prefix, 'aca', number)
 
@@ -91,7 +91,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
     configuration: {
       ingress: {
         external: true
-        targetPort: 0
+        targetPort: targetPort
         allowInsecure: false
       }
       registries: [
@@ -111,17 +111,17 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
             memory: '${memorySize}Gi'
           }
           env: env
-          // probes: [for prob in probes: {
-          //   type: prob.type
-          //   initialDelaySeconds: 60
-          //   periodSeconds: 60
-          //   timeoutSeconds: 60
-          //   httpGet: {
-          //     port: applicationPort
-          //     path: prob.path
-          //     scheme: 'HTTPS'
-          //   }
-          // }]
+          probes: [for prob in probes: {
+            type: prob.type
+            initialDelaySeconds: 60
+            periodSeconds: 60
+            timeoutSeconds: 60
+            httpGet: {
+              port: applicationPort
+              path: prob.path
+              scheme: 'HTTPS'
+            }
+          }]
         }
       ]
       scale: {
