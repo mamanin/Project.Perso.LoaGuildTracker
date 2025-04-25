@@ -40,7 +40,7 @@ param containerServer string
 @description('The container image to deploy')
 param containerImage string
 
-@description('The number of CPU cores the container can use.')
+@description('The number of CPU cores the container can use')
 @allowed([
   '0.25'
   '0.5'
@@ -68,9 +68,6 @@ param env KeyValueType[] = []
 @description('Environment variables for the container')
 param probes ContainerAppProbesType[] = []
 
-@description('Target port for ingress traffic')
-param targetPort int = 0
-
 @description('Target port for the application')
 param applicationPort int = 8081
 
@@ -94,7 +91,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
     configuration: {
       ingress: {
         external: true
-        targetPort: targetPort
+        targetPort: applicationPort
         allowInsecure: false
       }
       registries: [
@@ -120,9 +117,9 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
             periodSeconds: 30
             timeoutSeconds: 1
             httpGet: {
-              port: applicationPublicPort
+              port: prob.usePublic ? applicationPublicPort : applicationPort
               path: prob.path
-              scheme: 'HTTP'
+              scheme: prob.usePublic ? 'HTTP' : 'HTTPS'
             }
           }]
         }

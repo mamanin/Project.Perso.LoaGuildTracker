@@ -14,22 +14,22 @@
 // Parameters and Variables
 // -----------------------------------------------------------------------
 
-@description('The id of the Azure B2C tenant.')
+@description('The id of the Azure B2C tenant')
 param tenantId string
 
-@description('The client id of the Azure B2C user flow used by the backend.')
+@description('The client id of the Azure B2C user flow used by the backend')
 param backendClientId string
 
-@description('The client id of the Azure B2C user flow used by the frontend.')
+@description('The client id of the Azure B2C user flow used by the frontend')
 param frontendClientId string
 
-@description('The name of the resource group to deploy to.')
+@description('The name of the resource group to deploy to')
 var location = resourceGroup().location
 
-@description('The name prefix of the resource to deploy.')
+@description('The name prefix of the resource to deploy')
 var prefix = 'loawdg'
 
-@description('The tags to apply to all resources.')
+@description('The tags to apply to all resources')
 var tags = {
   project: prefix
   'managed-by': 'bicep'

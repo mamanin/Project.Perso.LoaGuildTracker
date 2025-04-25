@@ -6,22 +6,22 @@ import { BuildResourceName } from 'functions/core.functions.bicep'
 // Parameters and Variables
 // -----------------------------------------------------------------------
 
-@description('The version of the application to deploy.')
+@description('The version of the application to deploy')
 param version string
 
-@description('The name of the Azure B2C tenant.')
+@description('The name of the Azure B2C tenant')
 param b2cName string
 
-@description('The policy id of the Azure B2C user flow.')
+@description('The policy id of the Azure B2C user flow')
 param signUpSignInPolicyId string
 
-@description('The name of the resource group to deploy to.')
+@description('The name of the resource group to deploy to')
 var location = resourceGroup().location
 
-@description('The name prefix of the resource to deploy.')
+@description('The name prefix of the resource to deploy')
 var prefix = 'loawdg'
 
-@description('The tags to apply to all resources.')
+@description('The tags to apply to all resources')
 var tags = {
   project: prefix
   'managed-by': 'bicep'
@@ -202,14 +202,17 @@ module containerAppBackend './modules/containerapp.module.bicep' = {
       {
         type: 'StartUp'
         path: '/healthz/startup'
+        usePublic: true
       }
       {
         type: 'Readiness'
         path: '/healthz/readiness'
+        usePublic: false
       }
       {
         type: 'Liveness'
         path: '/healthz/liveness'
+        usePublic: true
       }
     ]
   }

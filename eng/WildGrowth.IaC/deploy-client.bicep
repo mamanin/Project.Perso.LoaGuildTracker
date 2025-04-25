@@ -5,16 +5,16 @@ import { BuildResourceName } from 'functions/core.functions.bicep'
 // Parameters and Variables
 // -----------------------------------------------------------------------
 
-@description('The version of the application to deploy.')
+@description('The version of the application to deploy')
 param version string
 
-@description('The name of the resource group to deploy to.')
+@description('The name of the resource group to deploy to')
 var location = resourceGroup().location
 
-@description('The name prefix of the resource to deploy.')
+@description('The name prefix of the resource to deploy')
 var prefix = 'loawdg'
 
-@description('The tags to apply to all resources.')
+@description('The tags to apply to all resources')
 var tags = {
   project: prefix
   'managed-by': 'bicep'
