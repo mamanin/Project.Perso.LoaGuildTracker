@@ -6,7 +6,4 @@ type ContainerAppProbesType = {
 
   @description('Path for the probe')
   path: string
-
-  @description('If the probe is public')
-  usePublic: bool
 }

@@ -117,9 +117,9 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
             periodSeconds: 30
             timeoutSeconds: 1
             httpGet: {
-              port: prob.usePublic ? applicationPublicPort : applicationPort
+              port: applicationPublicPort
               path: prob.path
-              scheme: prob.usePublic ? 'HTTP' : 'HTTPS'
+              scheme: 'HTTP'
             }
           }]
         }

@@ -202,17 +202,14 @@ module containerAppBackend './modules/containerapp.module.bicep' = {
       {
         type: 'StartUp'
         path: '/healthz/startup'
-        usePublic: true
       }
       {
         type: 'Readiness'
         path: '/healthz/readiness'
-        usePublic: false
       }
       {
         type: 'Liveness'
         path: '/healthz/liveness'
-        usePublic: true
       }
     ]
   }
