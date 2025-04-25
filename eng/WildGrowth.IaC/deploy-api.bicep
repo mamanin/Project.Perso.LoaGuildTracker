@@ -301,7 +301,7 @@ module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bice
       }
       {
         name: 'DataProtection:KeyVaultKeyUri'
-        value: '${keyVault.properties.vaultUri}keys/data-protection-key'
+        value: '${keyVault.properties.vaultUri}keys/data-protection-key/api-key-file'
       }
     ]
   }
