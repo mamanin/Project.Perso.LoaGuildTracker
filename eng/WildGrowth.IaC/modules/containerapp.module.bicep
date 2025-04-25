@@ -69,7 +69,7 @@ param env KeyValueType[] = []
 param probes ContainerAppProbesType[] = []
 
 @description('Target port for ingress traffic')
-param targetPort int = 0
+param targetPort int = 8081
 
 @description('Target port for the application')
 param applicationPort int = 8081
