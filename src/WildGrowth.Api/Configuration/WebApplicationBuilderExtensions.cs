@@ -30,11 +30,11 @@ public static class WebApplicationBuilderExtensions
                 .ConfigureKeyVault(kv => kv.SetCredential(credentials))
         );
         
-        // Add Data Protection
-        builder.Services
-            .AddDataProtection()
-            .PersistKeysToAzureBlobStorage(builder.Configuration.GetRequiredUri("DataProtection:BlobStorageUri"), credentials)
-            .ProtectKeysWithAzureKeyVault(builder.Configuration.GetRequiredUri("DataProtection:KeyVaultKeyUri"), credentials);
+        // // Add Data Protection
+        // builder.Services
+        //     .AddDataProtection()
+        //     .PersistKeysToAzureBlobStorage(builder.Configuration.GetRequiredUri("DataProtection:BlobStorageUri"), credentials)
+        //     .ProtectKeysWithAzureKeyVault(builder.Configuration.GetRequiredUri("DataProtection:KeyVaultKeyUri"), credentials);
         
         // Add options
         builder.Services.AddApplicationOptions(builder.Configuration);
