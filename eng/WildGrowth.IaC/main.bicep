@@ -186,11 +186,11 @@ module storageAccountTables './modules/storageaccount.tables.module.bicep' = {
 }
 
 // Storage Account Blob containers for file storage
-module storageAccountBlobs './modules/storageaccount.blobs.module.bicep' = {
+module storageAccountBlobs './modules/storageaccount.containers.module.bicep' = {
   name: 'storageAccountBlobsDeploy'
   params: {
     storageAccountName: storageAccount.outputs.name
-    blobs: [
+    containers: [
       {
         name: 'data-protection-keys'
         publicAccess: 'None'
