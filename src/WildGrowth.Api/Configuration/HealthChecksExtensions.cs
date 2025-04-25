@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using WildGrowth.Persistence;
 
@@ -31,9 +32,10 @@ public static class HealthChecksExtensions
                 HealthCheckSelfName,
                 () => HealthCheckResult.Healthy()
             )
-            .AddDbContextCheck<ApplicationContext>(
+            .AddDbContextCheck(
                 failureStatus: HealthStatus.Unhealthy,
-                tags: TagsDbContext
+                tags: TagsDbContext,
+                customTestQuery: PerformCosmosHealthCheck()
             );
     }
 
@@ -101,4 +103,23 @@ public static class HealthChecksExtensions
             }
         );
     }
+
+    /// <summary>
+    ///     Perform a health check on the Cosmos DB client.
+    /// </summary>
+    /// <returns></returns>
+    private static Func<ApplicationContext, CancellationToken, Task<bool>> PerformCosmosHealthCheck()
+        => async (context, _) =>
+        {
+            try
+            {
+                await context.Database.GetCosmosClient().ReadAccountAsync().ConfigureAwait(false);
+            }
+            catch (HttpRequestException)
+            {
+                return false;
+            }
+
+            return true;
+        };
 }
