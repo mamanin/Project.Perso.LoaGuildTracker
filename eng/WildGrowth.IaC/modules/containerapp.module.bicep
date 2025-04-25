@@ -115,7 +115,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
             type: prob.type
             initialDelaySeconds: 60
             periodSeconds: 60
-            timeoutSeconds: 60
+            timeoutSeconds: 1
             httpGet: {
               port: applicationPort
               path: prob.path
