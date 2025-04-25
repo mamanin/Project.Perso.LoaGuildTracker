@@ -297,11 +297,11 @@ module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bice
       // Data Protection settings
       {
         name: 'DataProtection:BlobStorageUri'
-        value: '${storageAccount.properties.primaryEndpoints.blob}data-protection-keys'
+        value: '${storageAccount.properties.primaryEndpoints.blob}data-protection-keys/api-key-file'
       }
       {
         name: 'DataProtection:KeyVaultKeyUri'
-        value: '${keyVault.properties.vaultUri}keys/data-protection-key/api-key-file'
+        value: '${keyVault.properties.vaultUri}keys/data-protection-key'
       }
     ]
   }
