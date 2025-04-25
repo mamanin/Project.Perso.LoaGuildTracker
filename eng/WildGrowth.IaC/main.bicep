@@ -192,16 +192,16 @@ module storageAccountBlobs './modules/storageaccount.blobs.module.bicep' = {
     storageAccountName: storageAccount.outputs.name
     blobs: [
       {
+        name: 'data-protection-keys'
+        publicAccess: 'Container'
+      }
+      {
         name: 'classes-images'
         publicAccess: 'Blob'
       }
       {
         name: 'classes-icons'
         publicAccess: 'Blob'
-      }
-      {
-        name: 'data-protection-keys'
-        publicAccess: 'Container'
       }
     ]
   }
