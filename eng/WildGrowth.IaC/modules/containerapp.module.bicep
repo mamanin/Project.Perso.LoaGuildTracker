@@ -111,17 +111,17 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
             memory: '${memorySize}Gi'
           }
           env: env
-          // probes: [for prob in probes: {
-          //   type: prob.type
-          //   initialDelaySeconds: 60
-          //   periodSeconds: 60
-          //   timeoutSeconds: 1
-          //   httpGet: {
-          //     port: applicationPort
-          //     path: prob.path
-          //     scheme: 'HTTPS'
-          //   }
-          // }]
+          probes: [for prob in probes: {
+            type: prob.type
+            initialDelaySeconds: 60
+            periodSeconds: 60
+            timeoutSeconds: 10
+            httpGet: {
+              port: applicationPort
+              path: prob.path
+              scheme: 'HTTPS'
+            }
+          }]
         }
       ]
       scale: {
