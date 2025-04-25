@@ -74,6 +74,9 @@ param targetPort int = 0
 @description('Target port for the application')
 param applicationPort int = 8081
 
+@description('Target public port for the application')
+param applicationPublicPort int = 8080
+
 var containerAppName = BuildResourceName(prefix, 'aca', number)
 
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
@@ -113,11 +116,11 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
           env: env
           probes: [for prob in probes: {
             type: prob.type
-            initialDelaySeconds: 10
+            initialDelaySeconds: 15
             periodSeconds: 30
-            timeoutSeconds: 5
+            timeoutSeconds: 1
             httpGet: {
-              port: 8080
+              port: applicationPublicPort
               path: prob.path
               scheme: 'HTTP'
             }
