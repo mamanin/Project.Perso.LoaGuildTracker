@@ -201,7 +201,7 @@ module storageAccountBlobs './modules/storageaccount.blobs.module.bicep' = {
       }
       {
         name: 'data-protection-keys'
-        publicAccess: 'None'
+        publicAccess: 'Container'
       }
     ]
   }
