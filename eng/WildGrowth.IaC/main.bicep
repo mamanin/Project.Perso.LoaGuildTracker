@@ -130,7 +130,7 @@ module appConfig './modules/appconfig.module.bicep' = {
     prefix: prefix
     location: location
     tags: tags
-    sku: 'Free'
+    sku: 'Developer'
   }
 }
 

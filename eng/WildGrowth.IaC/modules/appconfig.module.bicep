@@ -29,6 +29,7 @@ param tags object = {}
 @description('The SKU name for the App Configuration service')
 @allowed([
   'Free'
+  'Developer'
   'Standard'
 ])
 param sku string = 'Standard'
