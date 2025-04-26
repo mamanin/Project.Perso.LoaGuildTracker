@@ -1,4 +1,5 @@
-﻿using System.Reflection;
+﻿using System.Collections.Frozen;
+using System.Reflection;
 using WildGrowth.Application.Mappers;
 
 namespace WildGrowth.Application;
@@ -6,44 +7,31 @@ namespace WildGrowth.Application;
 /// <inheritdoc />
 public class MapperProvider : IMapperProvider
 {
-    private readonly IReadOnlyList<MethodInfo> _methodInfos;
+    private readonly IReadOnlyDictionary<(Type tIn, Type tOut), MethodInfo> _mappers;
 
     public MapperProvider()
     {
-        var mappers = typeof(ApplicationTargetAssembly)
+        _mappers = typeof(ApplicationTargetAssembly)
             .Assembly
             .GetTypes()
             .Where(t =>
                 t.GetCustomAttributes<ProjectableAttribute>(false).Any())
-            .ToList();
-
-        _methodInfos = mappers
             .SelectMany(mapperType =>
                 mapperType
                     .GetMethods()
                     .Where(m =>
-                        m.GetParameters().Length == 1
+                        m.GetParameters().Length is 1
                         && m.ReturnType != typeof(void)
                         && m.ReturnType != typeof(Task<>)))
-            .ToList();
+            .ToFrozenDictionary(
+                x => (x.GetParameters()[0].ParameterType, x.ReturnType),
+                x => x
+            );
     }
 
     /// <inheritdoc />
     public MethodInfo RetrieveMapperMethod<TOut>(Type tIn)
-    {
-        var methods = _methodInfos
-            .Where(m =>
-                m.GetParameters()[0].ParameterType == tIn
-                && m.ReturnType == typeof(TOut))
-            .ToList();
-
-        return methods.Count switch
-        {
-            1 => methods.First(),
-            0 => throw new InvalidOperationException(
-                $"No mapper found, for the mapping from {tIn.Name} to {typeof(TOut).Name}."),
-            _ => throw new InvalidOperationException(
-                $"Multiple mappers found, for the mapping from {tIn.Name} to {typeof(TOut).Name}.")
-        };
-    }
+        => _mappers.TryGetValue((tIn, typeof(TOut)), out var mapper)
+            ? mapper
+            : throw new InvalidOperationException($"No mapper found, for the mapping from {tIn.Name} to {typeof(TOut).Name}.");
 }
