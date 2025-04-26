@@ -28,8 +28,8 @@ resource keyVault 'Microsoft.KeyVault/vaults@2024-11-01' existing = {
 
 @batchSize(1)
 resource keyVaultSecret 'Microsoft.KeyVault/vaults/secrets@2024-11-01' = [for secret in secrets: {
-  parent: keyVault
   name: secret.name
+  parent: keyVault
   tags: tags
   properties: {
     value: secret.value

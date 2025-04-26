@@ -27,8 +27,8 @@ resource cosmosDbAccount 'Microsoft.DocumentDB/databaseAccounts@2024-11-15' exis
 }
 
 resource roleAssignments 'Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments@2024-11-15' = [for role in roles: {
-  parent: cosmosDbAccount
   name: guid(cosmosDbAccount.id, principalId, role.id)
+  parent: cosmosDbAccount
   properties: {
     roleDefinitionId: resourceId('Microsoft.DocumentDB/databaseAccounts/sqlRoleDefinitions', name, role.id)
     principalId: principalId

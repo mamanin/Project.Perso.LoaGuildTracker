@@ -25,8 +25,8 @@ resource keyVault 'Microsoft.KeyVault/vaults@2024-11-01' existing = {
 }
 
 resource keyVaultKey 'Microsoft.KeyVault/vaults/keys@2024-11-01' = [for key in keys: {
-  parent: keyVault
   name: key.name
+  parent: keyVault
   tags: tags
   properties: {
     kty: key.type
