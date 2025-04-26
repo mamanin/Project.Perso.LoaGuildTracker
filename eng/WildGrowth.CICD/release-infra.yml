@@ -12,7 +12,7 @@ variables:
   - name: location
     value: 'France Central'
   - name: bicepFilePath
-    value: 'eng/WildGrowth.IaC/main.bicep'
+    value: 'eng/WildGrowth.IaC/deploy-infra.bicep'
   - name: deploymentName
     value: 'ReleaseInfra-$(Build.BuildId)'
 

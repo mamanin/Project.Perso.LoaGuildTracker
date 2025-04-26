@@ -1,7 +1,7 @@
 // =======================================================================
 // WildGrowth Main Infrastructure Deployment
 // -----------------------------------------------------------------------
-// Module: main.bicep
+// Module: deploy-infra.bicep
 // Description: Main deployment file for WildGrowth application infrastructure
 // Purpose: Orchestrates the deployment of all Azure resources required for
 //          the WildGrowth application.
