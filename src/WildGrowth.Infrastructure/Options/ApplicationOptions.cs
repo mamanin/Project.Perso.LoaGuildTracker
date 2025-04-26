@@ -20,5 +20,5 @@ public class ApplicationOptions : ISettingOptions
     ///     The client app URL.
     /// </summary>
     [Required]
-    public required string ClientAppUrl { get; init; }
+    public required string ClientAppUrl { get; init; } = "*";
 }
