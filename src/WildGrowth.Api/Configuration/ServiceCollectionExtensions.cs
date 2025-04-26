@@ -8,7 +8,6 @@ using Microsoft.Extensions.Options;
 using WildGrowth.AccessManagement.Factory;
 using WildGrowth.AccessManagement.Services;
 using WildGrowth.Application;
-using WildGrowth.Application.Mappers;
 using WildGrowth.Extensions;
 using WildGrowth.Infrastructure.Behaviors;
 using WildGrowth.Options;
@@ -70,12 +69,12 @@ public static class ServiceCollectionExtensions
         services.AddCors(options =>
         {
             var applicationOptions = configuration
-                .GetRequiredSection<ApplicationOptions>();
+                .GetRequiredSection<ClientApplicationOptions>();
 
             options.AddPolicy(
-                ApplicationOptions.AllowCorsClientApp,
+                ClientApplicationOptions.AllowCorsClientApp,
                 policy => policy
-                    .WithOrigins(applicationOptions.ClientAppUrl)
+                    .WithOrigins(applicationOptions.Endpoint)
                     .AllowAnyHeader()
                     .AllowAnyMethod()
             );

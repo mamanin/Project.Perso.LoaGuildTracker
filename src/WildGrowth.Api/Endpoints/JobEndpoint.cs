@@ -11,7 +11,7 @@ public class JobEndpoint : IEndpoint
 
         jobs
             .MapGet(
-                "/trigger",
+                "/cron",
                 async (
                     ILogger<JobEndpoint> logger,
                     CancellationToken cancellationToken = default
@@ -26,7 +26,7 @@ public class JobEndpoint : IEndpoint
                     return Results.Ok("Job triggered successfully.");
                 })
             .Produces(StatusCodes.Status200OK)
-            .WithName("JobTrigger");
+            .WithName("CronJob");
 
         jobs
             .MapGet(
@@ -45,6 +45,6 @@ public class JobEndpoint : IEndpoint
                     return Results.Ok("Job queue processed successfully.");
                 })
             .Produces(StatusCodes.Status200OK)
-            .WithName("JobQueue");
+            .WithName("QueueJob");
     }
 }
