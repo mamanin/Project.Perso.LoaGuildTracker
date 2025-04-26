@@ -2,6 +2,7 @@
 using WildGrowth.Application.Mappers;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Persistence;
+using WildGrowth.Providers;
 
 namespace WildGrowth.Repositories.Configurations.Proxies;
 

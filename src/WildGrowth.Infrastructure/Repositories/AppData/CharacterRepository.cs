@@ -4,6 +4,7 @@ using WildGrowth.Domain.Entities.Abstractions.Types;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Extensions;
 using WildGrowth.Persistence;
+using WildGrowth.Providers;
 
 namespace WildGrowth.Repositories.AppData;
 

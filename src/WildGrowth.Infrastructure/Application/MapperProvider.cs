@@ -1,18 +1,18 @@
 ﻿using System.Collections.Frozen;
 using System.Reflection;
 using WildGrowth.Application.Mappers;
+using WildGrowth.Providers;
 
 namespace WildGrowth.Application;
 
 /// <inheritdoc />
 public class MapperProvider : IMapperProvider
 {
-    private readonly IReadOnlyDictionary<(Type tIn, Type tOut), MethodInfo> _mappers;
+    private readonly FrozenDictionary<(Type tIn, Type tOut), MethodInfo> _mappers;
 
     public MapperProvider()
     {
-        _mappers = typeof(ApplicationTargetAssembly)
-            .Assembly
+        _mappers = typeof(ApplicationTargetAssembly).Assembly
             .GetTypes()
             .Where(t =>
                 t.GetCustomAttributes<ProjectableAttribute>(false).Any())
