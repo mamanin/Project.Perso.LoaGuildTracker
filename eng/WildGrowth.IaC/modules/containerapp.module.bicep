@@ -100,6 +100,14 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
           identity: managedIdentityId
         }
       ]
+      dapr: {
+        enabled: true
+        appId: containerAppName
+        appPort: 3000
+        appProtocol: 'HTTP'
+        enableApiLogging: true
+        logLevel: 'debug' // TODO: Change to 'info'
+      }
     }
     template: {
       containers: [
