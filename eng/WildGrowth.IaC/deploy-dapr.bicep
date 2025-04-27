@@ -23,13 +23,51 @@ resource containerAppBackend 'Microsoft.App/containerApps@2024-03-01' existing =
 // Dapr Components
 // -----------------------------------------------------------------------
 
-module resetCronDaprComponent './components/dapr.cron.component.bicep' = {
-  name: 'cronDaprComponentDeploy'
+module resetCronDaprComponent1 './components/dapr.cron.component.bicep' = {
+  name: 'cronDaprComponent1Deploy'
   params: {
-    name: 'reset-tracker-trigger'
+    name: 'reset-tracker-trigger-1'
     containerAppEnvironmentName: containerAppEnvironment.name
     schedule: '30 * * * * *' // every 30s
     endpoint: '/api/jobs/cron'
+    additionalMetadata: [
+      {
+        name: 'httpMetadata.headers.Loawdg-Dapr-Api-Key'
+        value: 'my-test-api-key'
+      }
+    ]
+    appIds: [
+      containerAppBackend.properties.configuration.dapr.appId
+    ]
+  }
+}
+
+module resetCronDaprComponent2 './components/dapr.cron.component.bicep' = {
+  name: 'cronDaprComponent2Deploy'
+  params: {
+    name: 'reset-tracker-trigger-2'
+    containerAppEnvironmentName: containerAppEnvironment.name
+    schedule: '30 * * * * *' // every 30s
+    endpoint: '/jobs/cron'
+    additionalMetadata: [
+      {
+        name: 'httpMetadata.headers.Loawdg-Dapr-Api-Key'
+        value: 'my-test-api-key'
+      }
+    ]
+    appIds: [
+      containerAppBackend.properties.configuration.dapr.appId
+    ]
+  }
+}
+
+module resetCronDaprComponent3 './components/dapr.cron.component.bicep' = {
+  name: 'cronDaprComponent3Deploy'
+  params: {
+    name: 'reset-tracker-trigger-3'
+    containerAppEnvironmentName: containerAppEnvironment.name
+    schedule: '30 * * * * *' // every 30s
+    endpoint: '/cron'
     additionalMetadata: [
       {
         name: 'httpMetadata.headers.Loawdg-Dapr-Api-Key'
