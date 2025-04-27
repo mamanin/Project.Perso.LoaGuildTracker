@@ -1,0 +1,52 @@
+# Release Backend Code Pipeline
+# This pipeline builds and deploys the backend application code
+
+# Manual trigger only
+trigger: none
+
+pool:
+  vmImage: 'ubuntu-22.04'
+
+variables:
+  - group: loawdg
+  - name: location
+    value: 'France Central'
+  - name: bicepFilePath
+    value: 'eng/WildGrowth.IaC/deploy-dapr.bicep'
+  - name: deploymentName
+    value: 'ReleaseDapr-$(Build.BuildId)'
+
+stages:
+- stage: DeployBackendInfrastructure
+  displayName: 'Deploy Backend Infrastructure'
+  jobs:
+  - job: DeployBicep
+    displayName: 'Deploy Bicep Backend Infrastructure'
+    steps:
+      - task: AzureResourceManagerTemplateDeployment@3
+        displayName: 'Validate Backend Bicep template'
+        inputs:
+          deploymentMode: 'Validation'
+          deploymentScope: 'Resource Group'
+          azureResourceManagerConnection: '$(armServiceConnectionName)'
+          subscriptionId: '$(subscriptionId)'
+          action: 'Create Or Update Resource Group'
+          resourceGroupName: '$(resourceGroupName)'
+          location: '$(location)'
+          templateLocation: 'Linked artifact'
+          csmFile: '$(bicepFilePath)'
+          deploymentName: '$(deploymentName)'
+
+      - task: AzureResourceManagerTemplateDeployment@3
+        displayName: 'Deploy Backend Bicep template'
+        inputs:
+          deploymentMode: 'Incremental'
+          deploymentScope: 'Resource Group'
+          azureResourceManagerConnection: '$(armServiceConnectionName)'
+          subscriptionId: '$(subscriptionId)'
+          action: 'Create Or Update Resource Group'
+          resourceGroupName: '$(resourceGroupName)'
+          location: '$(location)'
+          templateLocation: 'Linked artifact'
+          csmFile: '$(bicepFilePath)'
+          deploymentName: '$(deploymentName)'

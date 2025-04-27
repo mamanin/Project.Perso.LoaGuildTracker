@@ -36,7 +36,7 @@ variables:
   - name: bicepFilePath
     value: 'eng/WildGrowth.IaC/deploy-api.bicep'
   - name: deploymentName
-    value: 'ReleaseInfra-$(Build.BuildId)'
+    value: 'ReleaseApi-$(Build.BuildId)'
   - name: baseVersion # Base version without suffix
     value: '${{ parameters.majorVersion }}.${{ parameters.minorVersion }}.${{ parameters.patchVersion }}'
   - name: appVersion # Full version with conditional suffix

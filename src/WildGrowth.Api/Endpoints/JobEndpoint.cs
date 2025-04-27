@@ -1,4 +1,5 @@
-﻿using WildGrowth.Endpoints.Abstractions;
+﻿using Microsoft.AspNetCore.Mvc;
+using WildGrowth.Endpoints.Abstractions;
 
 namespace WildGrowth.Endpoints;
 
@@ -10,14 +11,21 @@ public class JobEndpoint : IEndpoint
             .MapGroup("jobs");
 
         jobs
-            .MapGet(
+            .MapPost(
                 "/cron",
                 async (
+                    [FromHeader(Name = "Loawdg-Dapr-Api-Key")] string apiKey,
                     ILogger<JobEndpoint> logger,
                     CancellationToken cancellationToken = default
                 ) =>
                 {
                     logger.LogInformation("Job trigger started.");
+                    
+                    logger.LogInformation("Dapr key : {0}.", apiKey);
+                    logger.LogInformation("Dapr key : {0}.", apiKey);
+                    logger.LogInformation("Dapr key : {0}.", apiKey);
+                    logger.LogInformation("Dapr key : {0}.", apiKey);
+                    logger.LogInformation("Dapr key : {0}.", apiKey);
                     
                     await Task.Delay(1000, cancellationToken);
                     
@@ -29,7 +37,7 @@ public class JobEndpoint : IEndpoint
             .WithName("CronJob");
 
         jobs
-            .MapGet(
+            .MapPost(
                 "/queue",
                 async (
                     ILogger<JobEndpoint> logger,
