@@ -9,9 +9,6 @@ param containerAppEnvironmentName string
 @description('The cron schedule expression')
 param schedule string = '0 0 * * *' // Default: daily at midnight
 
-@description('The cron schedule expression')
-param endpoint string
-
 @description('The additional metadata for the Dapr component')
 param additionalMetadata AppConfigKeyValueType[] = []
 
@@ -36,10 +33,6 @@ resource cron 'Microsoft.App/managedEnvironments/daprComponents@2024-03-01' = {
       {
         name: 'direction'
         value: 'input'
-      }
-      {
-        name: 'route'
-        value: endpoint
       }
     ], additionalMetadata)
     scopes: appIds

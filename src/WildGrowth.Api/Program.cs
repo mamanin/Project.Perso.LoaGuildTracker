@@ -20,6 +20,16 @@ app
     .MapGroup("api")
     .MapAllEndpoints();
 
+// Add direct Dapr endpoint for testing
+app.MapPost("/reset-tracker-trigger", async (ILogger<Program> logger, CancellationToken cancellationToken) => {
+    logger.LogInformation("Direct cron endpoint triggered!");
+    logger.LogInformation("Direct cron endpoint triggered!");
+    logger.LogInformation("Direct cron endpoint triggered!");
+    logger.LogInformation("Direct cron endpoint triggered!");
+    await Task.Delay(100, cancellationToken);
+    return Results.Ok("Direct cron endpoint success");
+});
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
