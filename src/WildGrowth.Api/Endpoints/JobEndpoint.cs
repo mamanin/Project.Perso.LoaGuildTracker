@@ -14,11 +14,12 @@ public class JobEndpoint : IEndpoint
             .MapPost(
                 "/cron",
                 async (
-                    [FromHeader(Name = "Loawdg-Dapr-Api-Key")] string apiKey,
                     ILogger<JobEndpoint> logger,
                     CancellationToken cancellationToken = default
                 ) =>
                 {
+                    var apiKey = "my-test-api-key";
+                    
                     logger.LogInformation("Job trigger started.");
                     
                     logger.LogInformation("Dapr key : {0}.", apiKey);
