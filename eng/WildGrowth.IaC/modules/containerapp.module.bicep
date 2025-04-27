@@ -91,7 +91,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
     configuration: {
       ingress: {
         external: true
-        targetPort: 0
+        targetPort: applicationPublicPort
         allowInsecure: false
       }
       registries: [
