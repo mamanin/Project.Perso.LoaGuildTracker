@@ -1,5 +1,5 @@
-# Release Backend Code Pipeline
-# This pipeline builds and deploys the backend application code
+# Release Dapr Components Pipeline
+# This pipeline deploys the dapr components
 
 # Manual trigger only
 trigger: none
@@ -17,14 +17,14 @@ variables:
     value: 'ReleaseDapr-$(Build.BuildId)'
 
 stages:
-- stage: DeployBackendInfrastructure
-  displayName: 'Deploy Backend Infrastructure'
+- stage: DeployDaprComponents
+  displayName: 'Deploy Dapr Components'
   jobs:
   - job: DeployBicep
-    displayName: 'Deploy Bicep Backend Infrastructure'
+    displayName: 'Deploy Bicep Dapr Components'
     steps:
       - task: AzureResourceManagerTemplateDeployment@3
-        displayName: 'Validate Backend Bicep template'
+        displayName: 'Validate Dapr Bicep template'
         inputs:
           deploymentMode: 'Validation'
           deploymentScope: 'Resource Group'
@@ -38,7 +38,7 @@ stages:
           deploymentName: '$(deploymentName)'
 
       - task: AzureResourceManagerTemplateDeployment@3
-        displayName: 'Deploy Backend Bicep template'
+        displayName: 'Deploy Dapr Bicep template'
         inputs:
           deploymentMode: 'Incremental'
           deploymentScope: 'Resource Group'
