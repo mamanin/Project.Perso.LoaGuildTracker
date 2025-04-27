@@ -28,7 +28,7 @@ module resetCronDaprComponent './components/dapr.cron.component.bicep' = {
   params: {
     name: 'reset-tracker-trigger'
     containerAppEnvironmentName: containerAppEnvironment.name
-    schedule: '0 1 * * * *' // every minute
+    schedule: '30 * * * * *' // every 30s
     endpoint: '/api/jobs/cron'
     additionalMetadata: [
       {
