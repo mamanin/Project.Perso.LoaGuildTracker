@@ -68,11 +68,8 @@ param env KeyValueType[] = []
 @description('Environment variables for the container')
 param probes ContainerAppProbesType[] = []
 
-// @description('Target port for the application')
-// param applicationPort int = 8081
-
-@description('Target public port for the application')
-param applicationPublicPort int = 8080
+@description('Target port for the application')
+param applicationPort int = 8081
 
 var containerAppName = BuildResourceName(prefix, 'aca', number)
 
@@ -91,7 +88,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
     configuration: {
       ingress: {
         external: true
-        targetPort: applicationPublicPort
+        targetPort: applicationPort
         allowInsecure: false
       }
       registries: [
@@ -103,7 +100,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
       dapr: {
         enabled: true
         appId: containerAppName
-        appPort: 3501
+        appPort: applicationPort
         appProtocol: 'HTTP'
         enableApiLogging: true
         logLevel: 'debug' // TODO: Change to 'info'
@@ -125,7 +122,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
             periodSeconds: 30
             timeoutSeconds: 1
             httpGet: {
-              port: applicationPublicPort
+              port: applicationPort
               path: prob.path
               scheme: 'HTTP'
             }
