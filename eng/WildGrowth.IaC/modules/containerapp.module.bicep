@@ -118,8 +118,8 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
           env: env
           probes: [for prob in probes: {
             type: prob.type
-            initialDelaySeconds: 15
-            periodSeconds: 30
+            initialDelaySeconds: 30
+            periodSeconds: prob.period
             timeoutSeconds: 1
             httpGet: {
               port: applicationPort

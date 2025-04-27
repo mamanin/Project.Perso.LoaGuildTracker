@@ -6,4 +6,7 @@ type ContainerAppProbesType = {
 
   @description('Path for the probe')
   path: string
+
+  @description('Period in seconds between probe checks')
+  period: int
 }
