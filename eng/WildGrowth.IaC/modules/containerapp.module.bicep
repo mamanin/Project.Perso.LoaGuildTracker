@@ -57,7 +57,7 @@ param cpuCore string = '0.25'
 param memorySize string = '0.5'
 
 @description('Min replicas')
-param minReplicas int = 1 // TODO: Change to 0 after testing
+param minReplicas int = 1
 
 @description('Max replicas')
 param maxReplicas int = 2
@@ -97,14 +97,6 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
           identity: managedIdentityId
         }
       ]
-      dapr: {
-        enabled: true
-        appId: containerAppName
-        appPort: applicationPort
-        appProtocol: 'http'
-        enableApiLogging: true
-        logLevel: 'debug' // TODO: Change to 'info'
-      }
     }
     template: {
       containers: [

@@ -21,28 +21,6 @@ app
     .MapGroup("api")
     .MapAllEndpoints();
 
-// Add direct Dapr endpoint for testing
-app.MapPost("/reset-tracker-trigger", async ([FromHeader(Name = "Loawdg-Dapr-Api-Key")] string apiKey, ILogger<Program> plogger, CancellationToken cancellationToken) => {
-    plogger.LogInformation("Direct cron endpoint triggered!");
-
-    if (string.IsNullOrWhiteSpace(apiKey))
-    {
-        plogger.LogInformation("Header Loawdg-Dapr-Api-Key is empty!");
-    }
-    else
-    {
-        plogger.LogInformation($"Header Loawdg-Dapr-Api-Key : {apiKey} !");
-        plogger.LogInformation($"Header Loawdg-Dapr-Api-Key : {apiKey} !");
-        plogger.LogInformation($"Header Loawdg-Dapr-Api-Key : {apiKey} !");
-        plogger.LogInformation($"Header Loawdg-Dapr-Api-Key : {apiKey} !");
-    }
-    
-    plogger.LogInformation("Direct cron endpoint ended!");
-    
-    await Task.Delay(100, cancellationToken);
-    return Results.Ok("Direct cron endpoint success");
-});
-
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
