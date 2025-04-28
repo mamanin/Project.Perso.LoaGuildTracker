@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Configuration;
 using WildGrowth.Endpoints.Abstractions;
 using WildGrowth.Extensions;
@@ -21,20 +22,19 @@ app
     .MapAllEndpoints();
 
 // Add direct Dapr endpoint for testing
-app.MapPost("/reset-tracker-trigger", async (ILogger<Program> plogger, HttpContext context, CancellationToken cancellationToken) => {
+app.MapPost("/reset-tracker-trigger", async ([FromHeader(Name = "Loawdg-Dapr-Api-Key")] string apiKey, ILogger<Program> plogger, CancellationToken cancellationToken) => {
     plogger.LogInformation("Direct cron endpoint triggered!");
 
-    try {
-        var test = context.Response.Headers["Loawdg-Dapr-Api-Key"];
-        
-        plogger.LogInformation($"Dapr key : {test} !");
-        plogger.LogInformation($"Dapr key : {test} !");
-        plogger.LogInformation($"Dapr key : {test} !");
-        plogger.LogInformation($"Dapr key : {test} !");
-    }
-    catch (Exception e)
+    if (string.IsNullOrWhiteSpace(apiKey))
     {
-        plogger.LogInformation($"Error in direct cron endpoint: {e.Message}");
+        plogger.LogInformation("Header Loawdg-Dapr-Api-Key is empty!");
+    }
+    else
+    {
+        plogger.LogInformation($"Header Loawdg-Dapr-Api-Key : {apiKey} !");
+        plogger.LogInformation($"Header Loawdg-Dapr-Api-Key : {apiKey} !");
+        plogger.LogInformation($"Header Loawdg-Dapr-Api-Key : {apiKey} !");
+        plogger.LogInformation($"Header Loawdg-Dapr-Api-Key : {apiKey} !");
     }
     
     plogger.LogInformation("Direct cron endpoint ended!");
