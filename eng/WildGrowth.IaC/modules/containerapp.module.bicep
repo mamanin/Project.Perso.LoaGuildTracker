@@ -100,8 +100,8 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
       dapr: {
         enabled: true
         appId: containerAppName
-        appPort: 3501
-        appProtocol: 'HTTP'
+        appPort: applicationPort
+        appProtocol: 'http'
         enableApiLogging: true
         logLevel: 'debug' // TODO: Change to 'info'
       }
