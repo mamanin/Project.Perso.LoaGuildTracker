@@ -3,6 +3,7 @@ using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
 using WildGrowth.Options;
+using System.Reflection;
 
 namespace WildGrowth.Configuration;
 
@@ -28,7 +29,11 @@ public static class OpenTelemetryExtensions
     {
         var resourceBuilder = ResourceBuilder
             .CreateDefault()
-            .AddService(builder.Environment.ApplicationName);
+            .AddService(
+                serviceName: builder.Environment.ApplicationName,
+                serviceVersion: Assembly.GetAssembly(typeof(ApiTargetAssembly))?.GetName().Version?.ToString(),
+                serviceInstanceId: Environment.MachineName
+            );
         
         var appInsightsOptions = configuration
             .GetRequiredSection<ApplicationInsightsOptions>();
@@ -39,8 +44,10 @@ public static class OpenTelemetryExtensions
                 c =>
                 {
                     c.SetResourceBuilder(resourceBuilder);
-                    c.AddAzureMonitorLogExporter(
-                        config => config.ConnectionString = appInsightsOptions.ConnectionString);
+                    c.AddAzureMonitorLogExporter(config => 
+                    {
+                        config.ConnectionString = appInsightsOptions.ConnectionString;
+                    });
                 }
             );
 
@@ -52,24 +59,13 @@ public static class OpenTelemetryExtensions
                 {
                     c.SetResourceBuilder(resourceBuilder);
                     c.AddAspNetCoreInstrumentation();
-                    c.AddRuntimeInstrumentation();
                     c.AddHttpClientInstrumentation();
-                    c.AddEventCountersInstrumentation(
-                        options =>
-                        {
-                            // https://learn.microsoft.com/en-us/dotnet/core/diagnostics/available-counters
-                            options.AddEventSources(
-                                "Microsoft.AspNetCore.Hosting",
-                                "Microsoft-AspNetCore-Server-Kestrel",
-                                "System.Net.Http",
-                                "System.Net.Sockets",
-                                "System.Net.NameResolution",
-                                "System.Net.Security"
-                            );
-                        }
-                    );
-                    c.AddAzureMonitorMetricExporter(
-                        config => config.ConnectionString = appInsightsOptions.ConnectionString);
+                    c.AddRuntimeInstrumentation();
+                    c.AddEventCountersInstrumentation();
+                    c.AddAzureMonitorMetricExporter(config => 
+                    {
+                        config.ConnectionString = appInsightsOptions.ConnectionString;
+                    });
                 }
             )
             .WithTracing(
@@ -79,9 +75,11 @@ public static class OpenTelemetryExtensions
                     c.SetSampler(new AlwaysOnSampler());
                     c.AddAspNetCoreInstrumentation();
                     c.AddHttpClientInstrumentation();
-                    c.AddEntityFrameworkCoreInstrumentation();
-                    c.AddAzureMonitorTraceExporter(
-                        config => config.ConnectionString = appInsightsOptions.ConnectionString);
+                    c.AddEntityFrameworkCoreInstrumentation(); 
+                    c.AddAzureMonitorTraceExporter(config => 
+                    {
+                        config.ConnectionString = appInsightsOptions.ConnectionString;
+                    });
                 }
             );
     }
