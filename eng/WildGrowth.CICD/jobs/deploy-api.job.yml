@@ -1,0 +1,46 @@
+# Deploy API Job Template
+# Handles building and publishing Docker container images for the WildGrowth API
+
+parameters:
+    # Root directory for Docker build context
+  - name: buildContext
+    type: string
+    # Path to the Dockerfile
+  - name: dockerfilePath
+    type: string
+    # Target repository name in the container registry
+  - name: repository
+    type: string
+    # Connection to the Azure Container Registry
+  - name: containerRegistryConnection
+    type: string
+    # Tags to apply to the built image
+  - name: tags
+    type: string
+    # Additional build arguments for Docker
+  - name: buildArgs
+    type: string
+    default: ''
+
+jobs:
+- job: BuildAndPushDockerImage
+  displayName: 'Build and Push Docker image'
+  steps:
+  # Authenticate with container registry
+  - task: Docker@2
+    displayName: 'Login'
+    inputs:
+      command: login 
+      containerRegistry: ${{ parameters.containerRegistryConnection }}
+      
+  # Build and push the container image
+  - task: Docker@2
+    displayName: 'Build and Push container image'
+    inputs:
+      command: 'buildAndPush'
+      containerRegistry: '${{ parameters.containerRegistryConnection }}'
+      repository: '${{ parameters.repository }}'
+      dockerfile: '${{ parameters.dockerfilePath }}'
+      buildContext: '${{ parameters.buildContext }}'
+      tags: ${{ parameters.tags }}
+      buildArgs: ${{ parameters.buildArgs }}
