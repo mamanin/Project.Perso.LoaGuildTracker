@@ -57,7 +57,7 @@ param cpuCore string = '0.25'
 param memorySize string = '0.5'
 
 @description('Min replicas')
-param minReplicas int = 1
+param minReplicas int = 0
 
 @description('Max replicas')
 param maxReplicas int = 2

@@ -184,6 +184,8 @@ module containerAppBackend './modules/containerapp.module.bicep' = {
     containerAppEnvironmentId: containerAppEnvironment.id
     containerServer: containerRegistry.properties.loginServer
     containerImage: '/wildgrowth/api:${version}'
+    // Jobs and queue subscriptions require at least 1 replica to be running
+    minReplicas: 1
     env: [
       {
         name: 'AZURE_TENANT_ID'
