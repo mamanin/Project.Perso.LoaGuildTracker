@@ -1,6 +1,5 @@
 ﻿using FluentValidation;
 using MediatR;
-using WildGrowth.Application.Mappers;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Domain.Entities.AppData;

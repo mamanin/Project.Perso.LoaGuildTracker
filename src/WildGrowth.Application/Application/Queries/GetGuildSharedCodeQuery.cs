@@ -1,6 +1,5 @@
 ﻿using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
-using WildGrowth.Application.Mappers;
 using WildGrowth.Application.Models.Exceptions;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Domain.Entities.AppData;

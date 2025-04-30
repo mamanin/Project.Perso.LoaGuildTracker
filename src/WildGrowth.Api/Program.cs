@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Configuration;
 using WildGrowth.Endpoints.Abstractions;
 using WildGrowth.Extensions;

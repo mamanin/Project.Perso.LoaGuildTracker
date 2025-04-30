@@ -204,16 +204,16 @@ module containerAppBackend './modules/containerapp.module.bicep' = {
       {
         type: 'StartUp'
         path: '/healthz/startup'
-        period: 30
-      }
-      {
-        type: 'Readiness'
-        path: '/healthz/readiness'
-        period: 45
+        period: 5
       }
       {
         type: 'Liveness'
         path: '/healthz/liveness'
+        period: 60
+      }
+      {
+        type: 'Readiness'
+        path: '/healthz/readiness'
         period: 120
       }
     ]

@@ -6,6 +6,9 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <PackageReference Include="AspNetCore.HealthChecks.Azure.Data.Tables" />
+        <PackageReference Include="AspNetCore.HealthChecks.Azure.Messaging.EventHubs" />
+        <PackageReference Include="AspNetCore.HealthChecks.Azure.Storage.Blobs" />
         <PackageReference Include="Azure.Data.Tables"/>
         <PackageReference Include="Azure.Extensions.AspNetCore.DataProtection.Blobs" />
         <PackageReference Include="Azure.Extensions.AspNetCore.DataProtection.Keys" />

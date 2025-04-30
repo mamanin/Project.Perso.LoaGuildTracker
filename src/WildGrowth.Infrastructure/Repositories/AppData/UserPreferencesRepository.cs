@@ -1,5 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using WildGrowth.Application.Mappers;
 using WildGrowth.Domain.Entities.Abstractions.Types;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Extensions;
