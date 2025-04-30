@@ -209,12 +209,7 @@ module containerAppBackend './modules/containerapp.module.bicep' = {
       {
         type: 'Liveness'
         path: '/healthz/liveness'
-        period: 60
-      }
-      {
-        type: 'Readiness'
-        path: '/healthz/readiness'
-        period: 120
+        period: 90
       }
     ]
   }
