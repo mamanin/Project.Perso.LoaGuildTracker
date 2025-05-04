@@ -3,7 +3,7 @@ WORKDIR /app
 COPY src/WildGrowth.Client/wildgrowth-client/package*.json ./
 RUN npm install
 
-COPY ["src/WildGrowth.Client/wildgrowth-client", "."]
+COPY src/WildGrowth.Client/wildgrowth-client/. ./
 RUN npm run build
 
 FROM nginx:alpine
