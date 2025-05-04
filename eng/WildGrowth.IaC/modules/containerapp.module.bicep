@@ -69,7 +69,7 @@ param env KeyValueType[] = []
 param probes ContainerAppProbesType[] = []
 
 @description('Target port for the application')
-param applicationPort int = 8080
+param applicationPort int
 
 var containerAppName = BuildResourceName(prefix, 'aca', number)
 

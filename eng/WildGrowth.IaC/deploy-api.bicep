@@ -184,6 +184,7 @@ module containerAppBackend './modules/containerapp.module.bicep' = {
     containerAppEnvironmentId: containerAppEnvironment.id
     containerServer: containerRegistry.properties.loginServer
     containerImage: '/wildgrowth/api:${version}'
+    applicationPort: 8080
     // Jobs and queue subscriptions require at least 1 replica to be running
     minReplicas: 1
     env: [

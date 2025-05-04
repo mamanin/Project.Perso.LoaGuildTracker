@@ -105,6 +105,7 @@ module containerAppFrontend './modules/containerapp.module.bicep' = {
     containerAppEnvironmentId: containerAppEnvironment.id
     containerServer: containerRegistry.properties.loginServer
     containerImage: '/wildgrowth/client:${version}'
+    applicationPort: 80
     env:[
       // Backend url
       {
