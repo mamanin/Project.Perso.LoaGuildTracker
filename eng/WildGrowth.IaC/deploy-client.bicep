@@ -8,6 +8,15 @@ import { BuildResourceName } from 'functions/core.functions.bicep'
 @description('The version of the application to deploy')
 param version string
 
+@description('The B2C authentication name')
+param b2cAuthenticationName string
+
+@description('The B2C authentication frontend client ID')
+param b2cAuthenticationFrontendClientId string
+
+@description('The B2C authentication sign up sign in policy ID')
+param b2cAuthenticationSignUpSignInPolicyId string
+
 @description('The name of the resource group to deploy to')
 var location = resourceGroup().location
 
@@ -39,6 +48,10 @@ resource webPubSub 'Microsoft.SignalRService/webPubSub@2024-03-01' existing = {
 
 resource containerAppEnvironment 'Microsoft.App/managedEnvironments@2024-03-01' existing = {
   name: BuildResourceName(prefix, 'ace', '001')
+}
+
+resource containerAppBackend 'Microsoft.App/containerApps@2024-03-01' existing = {
+  name: BuildResourceName(prefix, 'aca', '001')
 }
 
 // -----------------------------------------------------------------------
@@ -92,6 +105,35 @@ module containerAppFrontend './modules/containerapp.module.bicep' = {
     containerAppEnvironmentId: containerAppEnvironment.id
     containerServer: containerRegistry.properties.loginServer
     containerImage: '/wildgrowth/client:${version}'
+    env:[
+      // Backend url
+      {
+        name: 'WILDGROWTH_APP_API_URL'
+        value: 'https://${containerAppBackend.properties.configuration.ingress.fqdn}/api'
+      }
+      
+      // B2cAuthentication settings
+      {
+        name: 'WILDGROWTH_APP_AUTH_CLIENT_ID'
+        value: b2cAuthenticationFrontendClientId
+      }
+      {
+        name: 'WILDGROWTH_APP_AUTH_DOMAIN'
+        value: '${b2cAuthenticationName}.b2clogin.com'
+      }
+      {
+        name: 'WILDGROWTH_APP_AUTH_POLICY_SIGNUP_SIGNIN'
+        value: b2cAuthenticationSignUpSignInPolicyId
+      }
+      {
+        name: 'WILDGROWTH_APP_AUTH_BASE_SCOPE_URL'
+        value: 'https://${b2cAuthenticationName}.onmicrosoft.com/api'
+      }
+      {
+        name: 'WILDGROWTH_APP_AUTH_AUTHORITY'
+        value: 'https://${b2cAuthenticationName}.b2clogin.com/${b2cAuthenticationName}.onmicrosoft.com/${b2cAuthenticationSignUpSignInPolicyId}'
+      }
+    ]
   }
 }
 

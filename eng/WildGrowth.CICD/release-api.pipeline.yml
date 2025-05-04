@@ -68,7 +68,7 @@ stages:
   displayName: 'Build and Publish Docker Image'
   jobs:
   # Create and publish the container image of the backend application
-  - template: jobs/deploy-api.job.yml
+  - template: jobs/deploy-app.job.yml
     parameters:
       buildContext: '$(Build.SourcesDirectory)'
       dockerfilePath: 'src/WildGrowth.Api/Dockerfile'
