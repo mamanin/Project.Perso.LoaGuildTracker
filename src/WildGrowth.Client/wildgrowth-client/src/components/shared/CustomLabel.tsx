@@ -1,10 +1,9 @@
-import { Theme, Typography } from '@mui/material';
-import { Variant } from '@mui/material/styles/createTypography';
+import { Theme, Typography, TypographyVariant } from '@mui/material';
 import { SxProps } from '@mui/system';
 
 type CustomLabelProps = {
   value: string;
-  variant?: Variant | undefined;
+  variant?: TypographyVariant;
   style?: SxProps<Theme>;
 }
 

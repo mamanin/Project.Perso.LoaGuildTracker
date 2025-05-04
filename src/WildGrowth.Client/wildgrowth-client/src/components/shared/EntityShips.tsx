@@ -1,12 +1,11 @@
 import React from "react";
-import { Box, Typography } from "@mui/material";
-import { Variant } from "@mui/material/styles/createTypography";
+import { Box, Typography, TypographyVariant } from "@mui/material";
 import colorConfig from "../../core/configs/colorConfig.ts";
 
 type EntityShipsProps = {
   label: string;
   toolTip?: string;
-  variant?: Variant | undefined;
+  variant?: TypographyVariant;
   prepends?: React.JSX.Element | undefined;
   actions?: React.JSX.Element;
 }

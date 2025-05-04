@@ -1,5 +1,4 @@
-import { TextField, Theme } from '@mui/material';
-import { Variant } from '@mui/material/styles/createTypography';
+import { TextField, Theme, TypographyVariant } from '@mui/material';
 import { SxProps } from "@mui/system";
 
 type TextInputFieldProps = {
@@ -10,7 +9,7 @@ type TextInputFieldProps = {
   placeholder?: string;
   disabled?: boolean;
   isDefaultFocus?: boolean;
-  variant?: Variant;
+  variant?: TypographyVariant;
   style?: SxProps<Theme>;
   fullwidth?: boolean;
 }
@@ -27,8 +26,10 @@ const TextInputField = (props: TextInputFieldProps) => {
       value={props.value}
       onChange={e => props.setValueAction(e.target.value)}
       sx={props.style}
-      InputProps={{
-        className: `${props.variant ? `MuiInputBase-input-${props.variant}` : ''}`
+      slotProps={{
+          input: {
+            className: `${props.variant ? `MuiInputBase-input-${props.variant}` : ''}`
+          }
       }}
       fullWidth={props.fullwidth}/>
   );
