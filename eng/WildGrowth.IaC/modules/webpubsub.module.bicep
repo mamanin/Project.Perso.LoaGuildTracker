@@ -27,10 +27,11 @@ param location string = resourceGroup().location
 param tags object = {}
 
 @description('The SKU of the Web PubSub service')
-param sku object = {
-  name: 'Standard_S1'
-  capacity: 1
-}
+@allowed([
+  'Free_F1'
+  'Standard_S1'
+])
+param sku string = 'Standard_S1'
 
 resource webPubSub 'Microsoft.SignalRService/webPubSub@2024-03-01' = {
   name: BuildResourceName(prefix, 'wps', number)
@@ -38,8 +39,8 @@ resource webPubSub 'Microsoft.SignalRService/webPubSub@2024-03-01' = {
   tags: tags
   kind: 'WebPubSub'
   sku: {
-    name: sku.name
-    capacity: sku.capacity
+    name: sku
+    capacity: 1
   }
   identity: {
     type: 'SystemAssigned'

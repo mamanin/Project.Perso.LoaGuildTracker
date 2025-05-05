@@ -261,6 +261,7 @@ module webPubSub './modules/webpubsub.module.bicep' = {
     prefix: prefix
     location: location
     tags: tags
+    sku: 'Free_F1'
   }
 }
 
