@@ -147,7 +147,7 @@ module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bice
     configurations: [
       // Register the client app with the backend to set cors
       {
-        name: 'Application:ClientAppUrl'
+        name: 'ClientApp:Endpoint'
         value: 'https://${containerAppFrontend.outputs.fqdn}'
       }
     ]
