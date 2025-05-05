@@ -12,7 +12,8 @@ public class MapperProvider : IMapperProvider
 
     public MapperProvider()
     {
-        _mappers = typeof(ApplicationTargetAssembly).Assembly
+        _mappers = typeof(ApplicationTargetAssembly)
+            .Assembly
             .GetTypes()
             .Where(t =>
                 t.GetCustomAttributes<ProjectableAttribute>(false).Any())
@@ -22,7 +23,9 @@ public class MapperProvider : IMapperProvider
                     .Where(m =>
                         m.GetParameters().Length is 1
                         && m.ReturnType != typeof(void)
-                        && m.ReturnType != typeof(Task<>)))
+                        && m is { IsStatic: true, IsPublic: true }
+                    )
+            )
             .ToFrozenDictionary(
                 x => (x.GetParameters()[0].ParameterType, x.ReturnType),
                 x => x
