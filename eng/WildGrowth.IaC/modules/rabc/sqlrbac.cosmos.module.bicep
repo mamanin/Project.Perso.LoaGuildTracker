@@ -42,8 +42,8 @@ resource container 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases/container
   parent: database
 }
 
-@description('The scope of the role assignment. If a container name is provided, the scope is the container. If a database name is provided, the scope is the database. Otherwise, the scope is the Cosmos DB account.')
-var scope = !empty(containerName) ? container.id : (!empty(databaseName) ? database.id : cosmosDbAccount.id)
+@description('The scope of the role assignment. If a container name is provided, the scope is /dbs/{databaseName}/colls/{containerName}. If a database name is provided, the scope is /dbs/{databaseName}. Otherwise, the scope is /.')
+var scope = !empty(containerName) ? '/dbs/${database.name}/colls/${container.name}' : (!empty(databaseName) ? '/dbs/${database.name}' : '/')
 
 resource roleAssignmentsDatabase 'Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments@2024-11-15' = [for role in roles: {
   name: guid(scope, principalId, role.id)
