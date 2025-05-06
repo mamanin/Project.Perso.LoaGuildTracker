@@ -14,7 +14,13 @@ import { RbacRoleType } from '../../types/rbac.role.type.bicep'
 import { rabcRoles } from '../../constants/rbac.role.constants.bicep'
 
 @description('The name of the Cosmos DB account')
-param name string
+param accountName string
+
+@description('The name of the Cosmos DB SQL database (optional). If not provided, assignments are applied at the account level.')
+param databaseName string = ''
+
+@description('The name of the Cosmos DB SQL database (optional). If not provided, assignments are applied at the account level.')
+param containerName string = ''
 
 @description('The principal ID to assign the role to')
 param principalId string
@@ -23,15 +29,28 @@ param principalId string
 param roles RbacRoleType[]
 
 resource cosmosDbAccount 'Microsoft.DocumentDB/databaseAccounts@2024-11-15' existing = {
-  name: name
+  name: accountName
 }
 
-resource roleAssignments 'Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments@2024-11-15' = [for role in roles: {
-  name: guid(cosmosDbAccount.id, principalId, role.id)
+resource database 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases@2024-11-15' existing = if (!empty(databaseName)) {
+  name: databaseName
+  parent: cosmosDbAccount
+}
+
+resource container 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers@2024-11-15' existing = if (!empty(containerName)) {
+  name: containerName
+  parent: database
+}
+
+@description('The scope of the role assignment. If a container name is provided, the scope is the container. If a database name is provided, the scope is the database. Otherwise, the scope is the Cosmos DB account.')
+var scope = !empty(containerName) ? container.id : (!empty(databaseName) ? database.id : cosmosDbAccount.id)
+
+resource roleAssignmentsDatabase 'Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments@2024-11-15' = [for role in roles: {
+  name: guid(scope, principalId, role.id)
   parent: cosmosDbAccount
   properties: {
-    roleDefinitionId: resourceId('Microsoft.DocumentDB/databaseAccounts/sqlRoleDefinitions', name, role.id)
+    roleDefinitionId: resourceId('Microsoft.DocumentDB/databaseAccounts/sqlRoleDefinitions', accountName, role.id)
     principalId: principalId
-    scope: cosmosDbAccount.id
+    scope: scope
   }
 }]

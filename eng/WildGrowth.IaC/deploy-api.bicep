@@ -44,6 +44,21 @@ resource cosmosDb 'Microsoft.DocumentDB/databaseAccounts@2024-11-15' existing = 
   name: BuildResourceName(prefix, 'cdb', '001')
 }
 
+resource database 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases@2024-11-15' existing = {
+  name: 'WildGrowth'
+  parent: cosmosDb
+}
+
+resource configurationsContainer 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers@2024-11-15' existing = {
+  name: 'Configurations'
+  parent: database
+}
+
+resource appDataContainer 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers@2024-11-15' existing = {
+  name: 'AppData'
+  parent: database
+}
+
 resource keyVault 'Microsoft.KeyVault/vaults@2024-11-01' existing = {
   name: BuildResourceName(prefix, 'kvt', '001')
 }
@@ -114,10 +129,25 @@ module backendCosmosRoleAssignment './modules/rabc/rbac.cosmos.module.bicep' = {
   }
 }
 
-module backendCosmosSqlRoleAssignment './modules/rabc/sqlrbac.cosmos.module.bicep' = {
-  name: 'backendCosmosSqlRoleAssignmentDeploy'
+module backendCosmosSqlConfigurationsRoleAssignment './modules/rabc/sqlrbac.cosmos.module.bicep' = {
+  name: 'backendCosmosSqlConfigurationsRoleAssignmentDeploy'
   params: {
-    name: cosmosDb.name
+    accountName: cosmosDb.name
+    databaseName: database.name
+    containerName: configurationsContainer.name
+    principalId: backendIdentity.outputs.principalId
+    roles: [
+      sqlrabcRoles.cosmos['Cosmos DB Built-in Data Reader']
+    ]
+  }
+}
+
+module backendCosmosSqlAppDataRoleAssignment './modules/rabc/sqlrbac.cosmos.module.bicep' = {
+  name: 'backendCosmosSqlAppDataRoleAssignmentDeploy'
+  params: {
+    accountName: cosmosDb.name
+    databaseName: database.name
+    containerName: appDataContainer.name
     principalId: backendIdentity.outputs.principalId
     roles: [
       sqlrabcRoles.cosmos['Cosmos DB Built-in Data Contributor']
