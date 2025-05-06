@@ -1,0 +1,87 @@
+# WildGrowth Assets Release Pipeline
+# Handles deploying the game assets to Azure Blob Storage
+
+trigger: none
+
+pool:
+  vmImage: 'windows-latest'
+
+variables:
+  # Shared secrets and configuration values
+  - group: loawdg
+  
+  # Default assets folder path
+  - name: assetsPath
+    value: '$(Build.SourcesDirectory)/eng/WildGrowth.Archives/Assets/Classes/Images'
+    
+  # Deployment name for tracking
+  - name: deploymentName
+    value: 'ReleaseAssets-$(Build.BuildId)'
+
+stages:
+# Deploy assets to Azure Blob Storage
+- stage: DeployAssets
+  displayName: 'Deploy Assets to Azure Storage'
+  jobs:
+  - job: UploadAssets
+    displayName: 'Upload Assets to Blob Storage'
+    steps:
+      # Install required Az modules for PowerShell
+      - task: PowerShell@2
+        displayName: 'Install Azure PowerShell Modules'
+        inputs:
+          targetType: 'inline'
+          script: |
+            Install-Module -Name Az.Accounts -Force -AllowClobber -Scope CurrentUser
+            Install-Module -Name Az.Storage -Force -AllowClobber -Scope CurrentUser
+      
+      # Log in to Azure using service principal
+      - task: AzurePowerShell@5
+        displayName: 'Connect to Azure'
+        inputs:
+          azureSubscription: '$(armServiceConnectionName)'
+          ScriptType: 'InlineScript'
+          Inline: |
+            # Display subscription info
+            $context = Get-AzContext
+            Write-Output "Connected to subscription: $($context.Subscription.Name) ($($context.Subscription.Id))"
+          azurePowerShellVersion: 'LatestVersion'
+
+      # Validate assets folder exists
+      - task: PowerShell@2
+        displayName: 'Validate Assets Folder'
+        inputs:
+          targetType: 'inline'
+          script: |
+            $assetsPath = "$(assetsPath)"
+            if (-not (Test-Path -Path $assetsPath)) {
+                Write-Error "Assets folder does not exist: $assetsPath"
+                exit 1
+            }
+            
+            $fileCount = (Get-ChildItem -Path $assetsPath -File | Measure-Object).Count
+            Write-Output "Found $fileCount files in assets folder"
+            
+            if ($fileCount -eq 0) {
+                Write-Warning "No files found in the assets folder"
+            }
+      
+      # Upload assets to blob storage
+      - task: AzurePowerShell@5
+        displayName: 'Upload Assets to Blob Storage'
+        inputs:
+          azureSubscription: '$(armServiceConnectionName)'
+          ScriptPath: '$(Build.SourcesDirectory)/eng/WildGrowth.CICD/scripts/upload-assets.ps1'
+          ScriptArguments: >-
+            -StorageAccountName "$(storageAccountName)"
+            -ContainerName "$(storageContainerName)"
+            -AssetsFolderPath "$(assetsPath)"
+          azurePowerShellVersion: 'LatestVersion'
+          
+      # Upload results file as artifact
+      - task: PublishBuildArtifacts@1
+        displayName: 'Publish Upload Results'
+        inputs:
+          PathtoPublish: '$(Build.SourcesDirectory)/upload-results.csv'
+          ArtifactName: 'AssetUploadResults'
+          publishLocation: 'Container'
