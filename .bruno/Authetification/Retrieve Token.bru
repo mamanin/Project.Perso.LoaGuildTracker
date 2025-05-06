@@ -1,0 +1,25 @@
+meta {
+  name: Retrieve Token
+  type: http
+  seq: 2
+}
+
+post {
+  url: https://{{adb2c-tenantName}}.b2clogin.com/{{adb2c-tenantName}}.onmicrosoft.com/oauth2/v2.0/authorize?p={{adb2c-userFlowName}}&client_id={{adb2c-clientId}}&redirect_uri=https://jwt.ms/&response_type=id_token token&prompt=login&scope={{adb2c-scope}} openid&nonce=defaultNonce
+  body: formUrlEncoded
+  auth: none
+}
+
+params:query {
+  p: {{adb2c-userFlowName}}
+  client_id: {{adb2c-clientId}}
+  redirect_uri: https://jwt.ms/
+  response_type: id_token token
+  prompt: login
+  scope: {{adb2c-scope}} openid
+  nonce: defaultNonce
+}
+
+body:form-urlencoded {
+  scope: {{adb2c-scope}}
+}

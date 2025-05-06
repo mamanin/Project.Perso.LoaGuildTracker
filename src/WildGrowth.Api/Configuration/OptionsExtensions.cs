@@ -15,14 +15,14 @@ public static class OptionsExtensions
     public static void AddApplicationOptions(this IServiceCollection services, IConfiguration configuration)
     {
         services
-            .AddOptions<ApplicationOptions>()
-            .Bind(configuration.GetSection(ApplicationOptions.OptionsKey))
+            .AddOptions<ApplicationInsightsOptions>()
+            .Bind(configuration.GetSection(ApplicationInsightsOptions.OptionsKey))
             .ValidateDataAnnotations()
             .ValidateOnStart();
-
+        
         services
-            .AddOptions<AzureOptions>()
-            .Bind(configuration.GetSection(AzureOptions.OptionsKey))
+            .AddOptions<ClientApplicationOptions>()
+            .Bind(configuration.GetSection(ClientApplicationOptions.OptionsKey))
             .ValidateDataAnnotations()
             .ValidateOnStart();
 
@@ -47,6 +47,12 @@ public static class OptionsExtensions
         services
             .AddOptions<WebPubSubOptions>()
             .Bind(configuration.GetSection(WebPubSubOptions.OptionsKey))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
+        services
+            .AddOptions<DataProtectionOptions>()
+            .Bind(configuration.GetSection(DataProtectionOptions.OptionsKey))
             .ValidateDataAnnotations()
             .ValidateOnStart();
     }

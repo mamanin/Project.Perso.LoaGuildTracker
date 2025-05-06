@@ -1,6 +1,0 @@
-@WildGrowth.App.HostAddress = http://localhost:5041
-
-GET {{WildGrowth.App.HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

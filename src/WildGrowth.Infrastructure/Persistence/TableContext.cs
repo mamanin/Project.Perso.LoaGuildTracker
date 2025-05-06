@@ -43,7 +43,7 @@ public class TableContext : StorageAccountContext, ITableContext, IUnitOfWorkTab
     public ITableSet<UserCharacterRelation> UserCharacterRelations => Set<UserCharacterRelation>(_options.Value.UserCharacterTableName);
 
     /// <inheritdoc />
-    public ITableSet<GuildSharedCode> GuildSharedCodes => Set<GuildSharedCode>(_options.Value.GuildSharedCodeTableName);
+    public ITableSet<GuildSharedCode> GuildSharedCodes => Set<GuildSharedCode>(_options.Value.GuildSharedCodesTableName);
 
     /// <inheritdoc />
     public ITableSet<UserAccessRole> UserAccessRoles => Set<UserAccessRole>(_options.Value.UserAccessRolesTableName);

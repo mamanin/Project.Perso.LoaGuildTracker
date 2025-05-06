@@ -201,7 +201,6 @@ public class TransactionActionsExtensionsTests
 
         // Assert
         var transaction = result
-            .Single()
             .SingleOrDefault();
 
         transaction

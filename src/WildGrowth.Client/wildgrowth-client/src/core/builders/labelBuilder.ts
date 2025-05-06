@@ -1,12 +1,11 @@
 import TableCellModel from '../models/common/TableCellModel.ts';
 import { createElement } from 'react';
 import CustomLabel from '../../components/shared/CustomLabel.tsx';
-import { Variant } from '@mui/material/styles/createTypography';
 import { SxProps } from '@mui/system';
-import { Theme } from '@mui/material';
+import { Theme, TypographyVariant } from '@mui/material';
 
 export type LabelBuilderOptionsItem = {
-  variant?: Variant | undefined;
+  variant?: TypographyVariant;
   style?: SxProps<Theme>;
 }
 

@@ -1,7 +1,9 @@
-﻿namespace WildGrowth.Application.Mappers;
+﻿using WildGrowth.Providers;
+
+namespace WildGrowth.Extensions;
 
 /// <summary>
-///     Extensions for <see cref="Mappers" />.
+///     Extensions for mappers.
 /// </summary>
 public static class MapperExtensions
 {

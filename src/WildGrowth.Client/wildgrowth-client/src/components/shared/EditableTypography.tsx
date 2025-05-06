@@ -1,5 +1,4 @@
-import { Box, Typography } from '@mui/material';
-import { Variant } from '@mui/material/styles/createTypography';
+import { Box, Typography, TypographyVariant } from '@mui/material';
 import TextInputField from "./TextInputField.tsx";
 
 type EditableTypographyProps = {
@@ -10,7 +9,7 @@ type EditableTypographyProps = {
   placeholder?: string;
   disabled?: boolean;
   isDefaultFocus?: boolean;
-  variant?: Variant;
+  variant?: TypographyVariant;
 }
 
 const EditableTypography = (props: EditableTypographyProps) => {

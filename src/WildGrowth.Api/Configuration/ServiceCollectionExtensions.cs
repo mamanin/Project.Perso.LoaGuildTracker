@@ -8,11 +8,11 @@ using Microsoft.Extensions.Options;
 using WildGrowth.AccessManagement.Factory;
 using WildGrowth.AccessManagement.Services;
 using WildGrowth.Application;
-using WildGrowth.Application.Mappers;
 using WildGrowth.Extensions;
 using WildGrowth.Infrastructure.Behaviors;
 using WildGrowth.Options;
 using WildGrowth.Persistence;
+using WildGrowth.Providers;
 using WildGrowth.Repositories.AppData;
 using WildGrowth.Repositories.Configurations;
 using WildGrowth.Repositories.Configurations.Proxies;
@@ -42,8 +42,8 @@ public static class ServiceCollectionExtensions
         services.AddEndpointsApiExplorer();
 
         // Add API documentation
-        services.AddOpenApi("spec");    // /openapi/spec.json
-        services.AddSwaggerGen();       // /swagger/index.html
+        services.AddOpenApi("spec"); // /openapi/spec.json
+        services.AddSwaggerGen(); // /swagger/index.html
 
         // Request context for user information and others
         services.AddHttpContextAccessor();
@@ -60,26 +60,24 @@ public static class ServiceCollectionExtensions
         services.AddAuthentication(configuration);
 
         // Add caching
-        services.AddHybridCache(options =>
+        services.AddHybridCache(options => options.DefaultEntryOptions = new HybridCacheEntryOptions
         {
-            options.DefaultEntryOptions = new HybridCacheEntryOptions
-            {
-                Expiration = TimeSpan.FromDays(1)
-            };
+            Expiration = TimeSpan.FromDays(1)
         });
 
         // Add CORS
         services.AddCors(options =>
         {
-            options.AddPolicy(ApplicationOptions.AllowCorsClientApp,
+            var applicationOptions = configuration
+                .GetRequiredSection<ClientApplicationOptions>();
+
+            options.AddPolicy(
+                ClientApplicationOptions.AllowCorsClientApp,
                 policy => policy
-                    .WithOrigins(
-                        configuration
-                            .GetSection(ApplicationOptions.OptionsKey)
-                            .Get<ApplicationOptions>()!
-                            .ClientAppUrl)
+                    .WithOrigins(applicationOptions.Endpoint)
                     .AllowAnyHeader()
-                    .AllowAnyMethod());
+                    .AllowAnyMethod()
+            );
         });
 
         // Add Azure services
@@ -90,17 +88,23 @@ public static class ServiceCollectionExtensions
                 .UseCredential(credentials);
 
             // Add table service client
-            builder
-                .AddNotifyingTableServiceClient(
-                    configuration
-                        .GetSection(TableStorageOptions.OptionsKey)
-                        .Get<TableStorageOptions>()!
-                        .ConnectionString);
+            var storageOptions = configuration
+                .GetRequiredSection<TableStorageOptions>();
 
-            builder
-                .AddWebPubSubServiceClient(
-                    configuration
-                        .GetSection(WebPubSubOptions.OptionsKey));
+            builder.AddTableSetServiceClient(
+                storageOptions.Endpoint.GetRequiredUri(),
+                credentials
+            );
+
+            // Add Web PubSub service client
+            var webPubSubOptions = configuration
+                .GetRequiredSection<WebPubSubOptions>();
+
+            builder.AddWebPubSubServiceClient(
+                webPubSubOptions.Endpoint.GetRequiredUri(),
+                webPubSubOptions.Hub,
+                credentials
+            );
         });
 
         // Add table related services and table context
@@ -109,23 +113,22 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IUnitOfWorkTableBehavior>(provider => provider.GetRequiredService<TableContext>());
 
         // Add database related services and application context
-        services.AddDbContext<ApplicationContext>(
-            (serviceProvider, contextOptions) =>
-            {
-                var cosmosOptions = serviceProvider.GetRequiredService<IOptions<CosmosOptions>>().Value;
+        services.AddDbContext<ApplicationContext>((serviceProvider, contextOptions) =>
+        {
+            var cosmosOptions = serviceProvider.GetRequiredService<IOptions<CosmosOptions>>().Value;
 
-                contextOptions.UseCosmos(
-                    cosmosOptions.ConnectionString,
-                    cosmosOptions.DatabaseName,
-                    options =>
-                    {
-                        options.ConnectionMode(ConnectionMode.Direct);
-                        options.MaxRequestsPerTcpConnection(16);
-                        options.MaxTcpConnectionsPerEndpoint(32);
-                    }
-                );
-            }
-        );
+            contextOptions.UseCosmos(
+                cosmosOptions.Endpoint,
+                credentials,
+                cosmosOptions.DatabaseName,
+                options =>
+                {
+                    options.ConnectionMode(ConnectionMode.Direct);
+                    options.MaxRequestsPerTcpConnection(16);
+                    options.MaxTcpConnectionsPerEndpoint(32);
+                }
+            );
+        });
         services.AddScoped<IApplicationContext>(provider => provider.GetRequiredService<ApplicationContext>());
         services.AddScoped<IUnitOfWorkApplicationBehavior>(provider => provider.GetRequiredService<ApplicationContext>());
 
@@ -137,10 +140,10 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IUserPreferencesRepository, UserPreferencesRepository>();
         services.AddScoped<ICharacterRepository, CharacterRepository>();
         services.AddScoped<IGuildRepository, GuildRepository>();
-        
+
         services.AddScoped<IRaidRepository, RaidRepositoryProxy>();
         services.AddScoped<IClassRepository, ClassRepositoryProxy>();
-        
+
         services.AddScoped<IUserAccessRoleRepository, UserAccessRoleRepository>();
         services.AddScoped<IUserCharacterRelationRepository, UserCharacterRelationRepository>();
         services.AddScoped<IUserGuildRelationRepository, UserGuildRelationRepository>();

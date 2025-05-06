@@ -1,5 +1,4 @@
-import { Box, FormControl, Typography } from '@mui/material';
-import { Variant } from '@mui/material/styles/createTypography';
+import { Box, FormControl, Typography, TypographyVariant } from '@mui/material';
 import SelectOptionsModel from '../../core/models/common/SelectOptionsModel.ts';
 import SelectInputField from './SelectInputField.tsx';
 import useSelectField from "../../core/hooks/shared/selectFieldHook.ts";
@@ -11,7 +10,7 @@ type EditableSelectProps<T> = {
   isEditing?: boolean;
   placeholder?: string;
   disabled?: boolean;
-  variant?: Variant;
+  variant?: TypographyVariant;
 }
 
 const EditableSelect = <T, >(props: EditableSelectProps<T>) => {

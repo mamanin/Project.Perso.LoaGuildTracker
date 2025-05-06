@@ -17,7 +17,7 @@ const config: Configuration = {
     clientId: import.meta.env.VITE_AUTH_CLIENT_ID,
     authority: b2cPolicies.authorities.signUpSignIn.authority,
     knownAuthorities: [b2cPolicies.authorityDomain],
-    redirectUri: import.meta.env.VITE_APP_URL
+    redirectUri: document.location.origin
   },
   cache: {
     cacheLocation: 'localStorage',
@@ -31,7 +31,7 @@ const config: Configuration = {
 };
 
 const scopes: string[] = [
-  `${import.meta.env.VITE_BASE_SCOPE_URL}/WildGrowth.ClientApp`
+  `${import.meta.env.VITE_AUTH_BASE_SCOPE_URL}/WildGrowth.ClientApp`
 ];
 
 export const msalConfig = {

@@ -1,6 +1,5 @@
-import { MenuItem, Select, Theme, Typography } from '@mui/material';
+import { MenuItem, Select, Theme, Typography, TypographyVariant } from '@mui/material';
 import SelectOptionsModel from '../../core/models/common/SelectOptionsModel.ts';
-import { Variant } from '@mui/material/styles/createTypography';
 import zIndexConfig from '../../core/configs/zIndexConfig.ts';
 import React from 'react';
 import { SxProps } from "@mui/system";
@@ -13,7 +12,7 @@ type SelectInputField<T> = {
   size?: 'small' | 'medium';
   placeholder?: string;
   disabled?: boolean;
-  variant?: Variant;
+  variant?: TypographyVariant;
   actions?: React.JSX.Element;
   additionalItems?: React.JSX.Element[];
   style?: SxProps<Theme>;

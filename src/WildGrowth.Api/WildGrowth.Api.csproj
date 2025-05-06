@@ -7,6 +7,8 @@
 
     <ItemGroup>
         <PackageReference Include="Azure.Data.Tables"/>
+        <PackageReference Include="Azure.Extensions.AspNetCore.DataProtection.Blobs" />
+        <PackageReference Include="Azure.Extensions.AspNetCore.DataProtection.Keys" />
         <PackageReference Include="Azure.Messaging.WebPubSub"/>
         <PackageReference Include="Azure.Monitor.OpenTelemetry.Exporter"/>
         <PackageReference Include="FluentValidation"/>
@@ -14,6 +16,7 @@
         <PackageReference Include="Microsoft.AspNetCore.OpenApi"/>
         <PackageReference Include="Microsoft.EntityFrameworkCore.Cosmos"/>
         <PackageReference Include="Microsoft.Extensions.Azure"/>
+        <PackageReference Include="Microsoft.Extensions.Configuration.AzureAppConfiguration" />
         <PackageReference Include="Microsoft.Extensions.DependencyInjection"/>
         <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore"/>
         <PackageReference Include="Microsoft.Extensions.Logging"/>

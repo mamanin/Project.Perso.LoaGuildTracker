@@ -2,6 +2,8 @@
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
+using WildGrowth.Options;
+using System.Reflection;
 
 namespace WildGrowth.Configuration;
 
@@ -23,15 +25,18 @@ public static class OpenTelemetryExtensions
     /// <param name="builder"></param>
     /// <param name="configuration"></param>
     /// <returns></returns>
-    public static WebApplicationBuilder AddOpenTelemetry(this WebApplicationBuilder builder, IConfiguration configuration)
+    public static void AddOpenTelemetry(this WebApplicationBuilder builder, IConfiguration configuration)
     {
         var resourceBuilder = ResourceBuilder
             .CreateDefault()
-            .AddService(builder.Environment.ApplicationName);
-
-        // TODO: Add the application insights connection string to the configuration
-        var applicationInsightsConnectionString =
-            configuration.GetRequiredString("ConfigurationKeys.ApplicationInsightsConnectionString");
+            .AddService(
+                serviceName: builder.Environment.ApplicationName,
+                serviceVersion: Assembly.GetAssembly(typeof(ApiTargetAssembly))?.GetName().Version?.ToString(),
+                serviceInstanceId: Environment.MachineName
+            );
+        
+        var appInsightsOptions = configuration
+            .GetRequiredSection<ApplicationInsightsOptions>();
 
         builder
             .Logging
@@ -39,8 +44,10 @@ public static class OpenTelemetryExtensions
                 c =>
                 {
                     c.SetResourceBuilder(resourceBuilder);
-                    c.AddAzureMonitorLogExporter(
-                        config => config.ConnectionString = applicationInsightsConnectionString);
+                    c.AddAzureMonitorLogExporter(config => 
+                    {
+                        config.ConnectionString = appInsightsOptions.ConnectionString;
+                    });
                 }
             );
 
@@ -52,42 +59,28 @@ public static class OpenTelemetryExtensions
                 {
                     c.SetResourceBuilder(resourceBuilder);
                     c.AddAspNetCoreInstrumentation();
-                    c.AddRuntimeInstrumentation();
                     c.AddHttpClientInstrumentation();
-                    c.AddEventCountersInstrumentation(
-                        options =>
-                        {
-                            // https://learn.microsoft.com/en-us/dotnet/core/diagnostics/available-counters
-                            options.AddEventSources(
-                                "Microsoft.AspNetCore.Hosting",
-                                "Microsoft-AspNetCore-Server-Kestrel",
-                                "System.Net.Http",
-                                "System.Net.Sockets",
-                                "System.Net.NameResolution",
-                                "System.Net.Security"
-                            );
-                        }
-                    );
-                    c.AddAzureMonitorMetricExporter(config
-                        => config.ConnectionString = applicationInsightsConnectionString);
+                    c.AddRuntimeInstrumentation();
+                    c.AddEventCountersInstrumentation();
+                    c.AddAzureMonitorMetricExporter(config => 
+                    {
+                        config.ConnectionString = appInsightsOptions.ConnectionString;
+                    });
                 }
             )
             .WithTracing(
                 c =>
                 {
                     c.SetResourceBuilder(resourceBuilder);
-                    //c.AddSource(Observability.MetricsName);
-                    c.SetSampler(
-                        new AlwaysOnSampler()
-                    ); // We need to use AlwaysSampler to record spans from Todo.Web.Server, because there it no OpenTelemetry instrumentation
+                    c.SetSampler(new AlwaysOnSampler());
                     c.AddAspNetCoreInstrumentation();
                     c.AddHttpClientInstrumentation();
-                    c.AddEntityFrameworkCoreInstrumentation();
-                    c.AddAzureMonitorTraceExporter(config
-                        => config.ConnectionString = applicationInsightsConnectionString);
+                    c.AddEntityFrameworkCoreInstrumentation(); 
+                    c.AddAzureMonitorTraceExporter(config => 
+                    {
+                        config.ConnectionString = appInsightsOptions.ConnectionString;
+                    });
                 }
             );
-
-        return builder;
     }
 }

@@ -1,0 +1,35 @@
+# WildGrowth API Build Pipeline
+# This pipeline builds and tests the API components when changes are made to the codebase
+
+trigger:
+  branches:
+    include:
+      - main # Run on changes to the main branch
+  paths:
+    include:
+      - 'src/**'
+      - 'tests/**'
+      - 'Directory.Build.props'
+      - 'Directory.Packages.props'
+
+pool:
+  vmImage: 'ubuntu-22.04'
+
+variables:
+  # Release configuration for optimized builds
+  buildConfiguration: 'Release'
+  # .NET SDK version for building the application
+  dotnetVersion: '9.0.x'
+  # Main solution file path
+  solution: 'WildGrowth.sln'
+
+stages:
+- stage: Build
+  displayName: 'Build and Test'
+  jobs:
+  # Execute the API build and test job
+  - template: jobs/build-api.job.yml
+    parameters:
+      buildConfiguration: ${{ variables.buildConfiguration }}
+      dotnetVersion: ${{ variables.dotnetVersion }} 
+      solution: ${{ variables.solution }}

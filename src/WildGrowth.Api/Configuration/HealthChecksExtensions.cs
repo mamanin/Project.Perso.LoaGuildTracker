@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
-using WildGrowth.Persistence;
 
 namespace WildGrowth.Configuration;
 
@@ -9,14 +8,15 @@ namespace WildGrowth.Configuration;
 /// </summary>
 public static class HealthChecksExtensions
 {
-    private const string ServicesName = "services";
+    // Group name for health checks
     private const string HealthCheckName = "healthz";
-    private const string HealthCheckSelfName = "self";
+    
+    // Tags for health checks
     private const string HealthCheckStartupName = "startup";
-    private const string HealthCheckReadinessName = "readiness";
     private const string HealthCheckLivenessName = "liveness";
-
-    private static readonly string[] TagsDbContext = [ServicesName];
+    
+    // Self name for health checks
+    private const string HealthCheckSelfName = "self";
 
     /// <summary>
     ///     Add health checks services corresponding to the application dependancies.
@@ -29,18 +29,14 @@ public static class HealthChecksExtensions
             .AddHealthChecks()
             .AddCheck(
                 HealthCheckSelfName,
-                () => HealthCheckResult.Healthy()
-            )
-            .AddDbContextCheck<ApplicationContext>(
-                failureStatus: HealthStatus.Unhealthy,
-                tags: TagsDbContext
+                () => HealthCheckResult.Healthy(),
+                tags: [HealthCheckStartupName, HealthCheckLivenessName]
             );
     }
 
     /// <summary>
     ///     Use health checks endpoints to set up application states :
     ///     - healtz/startup : Determine if the application has started
-    ///     - healtz/readiness : Determine if the application is ready to receive requests
     ///     - healtz/liveness : Determine if the application is up and running
     /// </summary>
     /// <param name="applicationBuilder"></param>
@@ -79,22 +75,11 @@ public static class HealthChecksExtensions
 
                 healthCheckGroup
                     .MapHealthChecks(
-                        HealthCheckReadinessName,
-                        new HealthCheckOptions
-                        {
-                            ResultStatusCodes = resultStatusCodes,
-                            Predicate = r => r.Tags.Contains(ServicesName)
-                        }
-                    )
-                    .AllowAnonymous();
-
-                healthCheckGroup
-                    .MapHealthChecks(
                         HealthCheckLivenessName,
                         new HealthCheckOptions
                         {
                             ResultStatusCodes = resultStatusCodes,
-                            Predicate = r => r.Tags.Contains(ServicesName)
+                            Predicate = r => r.Tags.Contains(HealthCheckLivenessName)
                         }
                     )
                     .AllowAnonymous();

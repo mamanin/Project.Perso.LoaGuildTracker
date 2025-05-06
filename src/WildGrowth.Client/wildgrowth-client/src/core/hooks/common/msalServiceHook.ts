@@ -13,7 +13,7 @@ const useMsalService = () => {
 
   const logoutRequest = useMemo(() => ({
     account: account,
-    postLogoutRedirectUri: import.meta.env.VITE_APP_URL
+    postLogoutRedirectUri: document.location.origin
   }), [account]);
   
   const login = useCallback(async () => {

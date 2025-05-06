@@ -1,16 +1,15 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using WildGrowth.Options.Abstractions;
 
 namespace WildGrowth.Options;
 
 /// <summary>
 ///     Options for the authorization.
 /// </summary>
-public class Adb2cOptions
+public class Adb2cOptions : ISettingOptions
 {
-    /// <summary>
-    ///		The options key.
-    /// </summary>
-    public const string OptionsKey = "B2cAuthentication";
+    /// <inheritdoc />
+    public static string OptionsKey => "B2cAuthentication";
 
     /// <summary>
     ///     ADB2c instance.

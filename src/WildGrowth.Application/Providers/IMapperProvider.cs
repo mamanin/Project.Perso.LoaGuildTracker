@@ -1,6 +1,7 @@
 ﻿using System.Reflection;
+using WildGrowth.Application.Mappers;
 
-namespace WildGrowth.Application.Mappers;
+namespace WildGrowth.Providers;
 
 /// <summary>
 ///     Provider for mappers.

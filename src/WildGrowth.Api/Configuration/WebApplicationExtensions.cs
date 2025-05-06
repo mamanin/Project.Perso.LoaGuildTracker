@@ -16,7 +16,7 @@ public static class WebApplicationExtensions
     public static void ConfigureMiddlewares(this WebApplication app)
     {
         // Use the CORS middleware.
-        app.UseCors(ApplicationOptions.AllowCorsClientApp);
+        app.UseCors(ClientApplicationOptions.AllowCorsClientApp);
 
         // Use the result middlewares.
         app.UseHttpsRedirection();

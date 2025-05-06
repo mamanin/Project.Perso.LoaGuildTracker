@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using WildGrowth.Application.Mappers;
 using WildGrowth.Application.Models.Responses;
+using WildGrowth.Providers;
 
 namespace WildGrowth.Extensions;
 

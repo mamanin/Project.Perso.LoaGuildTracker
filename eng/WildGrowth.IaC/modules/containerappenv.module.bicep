@@ -1,0 +1,62 @@
+// =======================================================================
+// Container App Environment Module
+// -----------------------------------------------------------------------
+// Module: containerappenv.module.bicep
+// Description: Deploys an Azure Container App Environment for the WildGrowth application
+// Purpose: This resource provides a fully managed environment for running containerized
+//          applications with built-in orchestration, scaling, and networking features.
+//
+// Author: WildGrowth Team
+// Created: April 2025
+// =======================================================================
+
+import { BuildResourceName } from '../functions/core.functions.bicep'
+
+@description('The naming prefix for resource naming')
+@minLength(4)
+param prefix string
+
+@description('The number for resource naming')
+@minLength(3)
+param number string = '001'
+
+@description('The location of the Container App Environment')
+param location string = resourceGroup().location
+
+@description('Resource tags')
+param tags object = {}
+
+@description('Log Analytics workspace name')
+param logAnalyticsWorkspaceName string
+
+resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2023-09-01' existing = {
+  name: logAnalyticsWorkspaceName
+}
+
+resource containerAppEnvironment 'Microsoft.App/managedEnvironments@2024-03-01' = {
+  name: BuildResourceName(prefix, 'ace', number)
+  location: location
+  tags: tags
+  properties: {
+    appLogsConfiguration: {
+      destination: 'log-analytics'
+      logAnalyticsConfiguration: {
+        customerId: logAnalytics.properties.customerId
+        sharedKey: logAnalytics.listKeys().primarySharedKey
+      }
+    }
+    zoneRedundant: false
+    workloadProfiles: [
+      {
+        name: 'Consumption'
+        workloadProfileType: 'Consumption'
+      }
+    ]
+  }
+}
+
+@description('The ID of the Container App Environment')
+output id string = containerAppEnvironment.id
+
+@description('The name of the Container App Environment')
+output name string = containerAppEnvironment.name

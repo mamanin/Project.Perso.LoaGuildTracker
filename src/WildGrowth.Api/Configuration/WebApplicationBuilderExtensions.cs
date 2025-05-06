@@ -1,6 +1,6 @@
 ﻿using Azure.Identity;
+using Microsoft.AspNetCore.DataProtection;
 using WildGrowth.Extensions;
-using WildGrowth.Options;
 
 namespace WildGrowth.Configuration;
 
@@ -16,32 +16,39 @@ public static class WebApplicationBuilderExtensions
     /// <returns></returns>
     public static void ConfigureApplication(this WebApplicationBuilder builder)
     {
-        // Create an Azure default identity
-        var credentialOptions = new DefaultAzureCredentialOptions
-        {
-            TenantId = builder
-                .Configuration
-                .GetSection(AzureOptions.OptionsKey)
-                .Get<AzureOptions>()!
-                .TenantId
-        };
-
-        var credentials = new DefaultAzureCredential(credentialOptions);
-
         // Add console output to support default logging solution at container level
         builder.Logging.AddConsole();
 
+        // Create an Azure default identity
+        var credentials = new DefaultAzureCredential();
+
+        // Add Azure App Configuration
+        builder.Configuration.AddAzureAppConfiguration(
+            options => options
+                .Connect(builder.Configuration.GetRequiredUri("AppConfig:Endpoint"), credentials)
+                .ConfigureRefresh(ro => ro.Register("Settings:Sentinel", refreshAll: true))
+                .ConfigureKeyVault(kv => kv.SetCredential(credentials))
+        );
+
+        // Add Data Protection in production
+        if (builder.Environment.IsProduction())
+        {
+            builder.Services
+                .AddDataProtection()
+                .PersistKeysToAzureBlobStorage(builder.Configuration.GetRequiredUri("DataProtection:BlobStorageUri"), credentials)
+                .ProtectKeysWithAzureKeyVault(builder.Configuration.GetRequiredUri("DataProtection:KeyVaultKeyUri"), credentials);
+        }
+        
         // Add options
         builder.Services.AddApplicationOptions(builder.Configuration);
 
-        // TODO: Uncomment the following line to add logging through Application Insights
-        // // Add monitoring through OpenTelemetry
-        // builder.AddOpenTelemetry(builder.Configuration);
+        // Add monitoring through OpenTelemetry
+        builder.AddOpenTelemetry(builder.Configuration);
 
         // Add all application specific services
         builder.Services.AddApplicationServices(builder.Configuration, credentials);
 
-        // Add ProblemDetails format error : https://learn.microsoft.com/fr-fr/aspnet/core/fundamentals/minimal-apis/handle-errrors?view=aspnetcore-7.0#problem-details
+        // Add ProblemDetails format error : https://learn.microsoft.com/fr-fr/aspnet/core/fundamentals/minimal-apis/handle-errrors#problem-details
         builder.Services.AddProblemDetails();
         builder.Services.AddExceptionHandler<ExceptionHandlerExtension>();
     }
