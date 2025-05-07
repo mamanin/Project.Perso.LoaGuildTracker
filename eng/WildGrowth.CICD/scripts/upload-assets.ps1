@@ -1,6 +1,42 @@
 #!/usr/bin/env pwsh
 # Script to upload assets to Azure Storage Account 
 
+# -----------------------------------------------------------------------
+# Helper functions
+# -----------------------------------------------------------------------
+
+# Helper function to get MIME type based on file extension
+function Get-MimeType {
+    param (
+        [Parameter(Mandatory=$true)]
+        [string]$FileName
+    )
+
+    $extension = [System.IO.Path]::GetExtension($FileName).ToLower()
+    
+    switch ($extension) {
+        ".jpg"  { return "image/jpeg" }
+        ".jpeg" { return "image/jpeg" }
+        ".png"  { return "image/png" }
+        ".gif"  { return "image/gif" }
+        ".bmp"  { return "image/bmp" }
+        ".svg"  { return "image/svg+xml" }
+        ".webp" { return "image/webp" }
+        ".pdf"  { return "application/pdf" }
+        ".zip"  { return "application/zip" }
+        ".json" { return "application/json" }
+        ".txt"  { return "text/plain" }
+        ".html" { return "text/html" }
+        ".css"  { return "text/css" }
+        ".js"   { return "application/javascript" }
+        default { return "application/octet-stream" }
+    }
+}
+
+# -----------------------------------------------------------------------
+# Parameters
+# -----------------------------------------------------------------------
+
 param (
     [Parameter(Mandatory=$true)]
     [string]$RessourceGroupName,
@@ -15,13 +51,17 @@ param (
     [string]$AssetsFolderPath
 )
 
+# -----------------------------------------------------------------------
+# Main script logic
+# -----------------------------------------------------------------------
+
 # Import Azure PowerShell modules
 Import-Module Az.Accounts
 Import-Module Az.Storage
 
 # Output parameters for debugging
 Write-Output "Parameters:"
-Write-Output "  Ressource Group Name: $RessourceGroupName"
+Write-Output "  Resource Group Name: $RessourceGroupName"
 Write-Output "  Storage Account: $StorageAccountName"
 Write-Output "  Container: $ContainerName"
 Write-Output "  Assets Folder: $AssetsFolderPath"
@@ -119,31 +159,3 @@ Write-Output "  Failed: $errorCount"
 
 # Export results to CSV
 $results | Export-Csv -Path "upload-results.csv" -NoTypeInformation
-
-# Helper function to get MIME type based on file extension
-function Get-MimeType {
-    param (
-        [Parameter(Mandatory=$true)]
-        [string]$FileName
-    )
-
-    $extension = [System.IO.Path]::GetExtension($FileName).ToLower()
-    
-    switch ($extension) {
-        ".jpg"  { return "image/jpeg" }
-        ".jpeg" { return "image/jpeg" }
-        ".png"  { return "image/png" }
-        ".gif"  { return "image/gif" }
-        ".bmp"  { return "image/bmp" }
-        ".svg"  { return "image/svg+xml" }
-        ".webp" { return "image/webp" }
-        ".pdf"  { return "application/pdf" }
-        ".zip"  { return "application/zip" }
-        ".json" { return "application/json" }
-        ".txt"  { return "text/plain" }
-        ".html" { return "text/html" }
-        ".css"  { return "text/css" }
-        ".js"   { return "application/javascript" }
-        default { return "application/octet-stream" }
-    }
-}
