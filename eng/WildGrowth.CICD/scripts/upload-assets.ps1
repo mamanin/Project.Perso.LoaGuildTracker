@@ -51,10 +51,6 @@ function Get-MimeType {
     }
 }
 
-    [Parameter(Mandatory=$true)]
-    [string]$AssetsFolderPath
-)
-
 # -----------------------------------------------------------------------
 # Main script logic
 # -----------------------------------------------------------------------
