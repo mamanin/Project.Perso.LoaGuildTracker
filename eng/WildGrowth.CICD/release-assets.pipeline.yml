@@ -14,6 +14,10 @@ variables:
   - name: assetsPath
     value: '$(Build.SourcesDirectory)/eng/WildGrowth.Archives/Assets/Classes/Images'
     
+  # JSON configuration files path
+  - name: configsPath
+    value: '$(Build.SourcesDirectory)/eng/WildGrowth.Archives/Configurations/Classes'
+    
   # Deployment name for tracking
   - name: deploymentName
     value: 'ReleaseAssets-$(Build.BuildId)'
@@ -26,17 +30,21 @@ stages:
   - job: UploadAssets
     displayName: 'Upload Assets to Blob Storage'
     steps:
-      # Assign "Storage Blob Data Contributor" role to service principal
-      - task: AzureCLI@2
-        displayName: 'Assign Storage Blob Data Contributor Role'
+      # Assign required roles to service principal
+      - task: AzurePowerShell@5
+        displayName: 'Assign Required Azure Roles'
         inputs:
           azureSubscription: '$(armServiceConnectionName)'
-          scriptType: 'ps'
-          scriptLocation: 'inlineScript'
-          inlineScript: |
-            # Get the current service principal ID using environment variables
-            Write-Output "Getting service principal ID from Azure CLI..."
-            $clientId = $env:servicePrincipalId
+          ScriptType: 'InlineScript'
+          Inline: |
+            # Get the current service principal ID
+            $spnConnection = Get-AutomationVariable -Name 'AzureRunAsConnection'
+            $clientId = $spnConnection.ApplicationId
+            if (-not $clientId) {
+              # Try to get it from service principal environment
+              $clientId = $env:servicePrincipalId
+            }
+            
             Write-Output "Service Principal Client ID: $clientId"
             
             if (-not $clientId) {
@@ -44,19 +52,33 @@ stages:
               exit 1
             }
             
-            # Assign Storage Blob Data Reader role
-            $storageAccountId = az storage account show --name "$(storageAccountName)" --resource-group "$(resourceGroupName)" --query "id" -o tsv
+            # Assign Storage Blob Data Contributor role for Blob Storage
+            $storageAccount = Get-AzStorageAccount -ResourceGroupName "$(resourceGroupName)" -Name "$(storageAccountName)"
+            $storageAccountId = $storageAccount.Id
             Write-Output "Storage Account ID: $storageAccountId"
             
-            # Create role assignment with appropiate role ID for Storage Blob Data Contributor
-            az role assignment create --assignee $clientId --role "ba92f5b4-2d11-453d-a403-e96b0029c9fe" --scope $storageAccountId
+            Write-Output "Assigning Storage Blob Data Contributor role..."
+            # Storage Blob Data Contributor role ID: ba92f5b4-2d11-453d-a403-e96b0029c9fe
+            New-AzRoleAssignment -ObjectId $clientId -RoleDefinitionName "Storage Blob Data Contributor" -Scope $storageAccountId
             Write-Output "Role 'Storage Blob Data Contributor' assigned successfully"
+            # Assign Cosmos DB roles for document operations
+            $cosmosDbAccount = Get-AzCosmosDBAccount -ResourceGroupName "$(resourceGroupName)" -Name "$(cosmosDbAccountName)"
+            Write-Output "Cosmos DB Account: $($cosmosDbAccount.Name)"
+            
+            Write-Output "Assigning Cosmos DB Built-in Data Contributor role..."
+            # Cosmos DB Built-in Data Contributor role ID: 00000000-0000-0000-0000-000000000002
+            $roleDefinitionId = "00000000-0000-0000-0000-000000000002"
+            $cosmosRoleAssignment = New-AzCosmosDBSqlRoleAssignment -AccountName $cosmosDbAccount.Name -ResourceGroupName "$(resourceGroupName)" -RoleDefinitionId $roleDefinitionId -PrincipalId $clientId -Scope "/"
+            Write-Output "Role 'Cosmos DB Built-in Data Contributor' assigned successfully with assignment ID: $($cosmosRoleAssignment.Id)"
+            
+            # Store the role assignment ID for cleanup
+            Write-Output "##vso[task.setvariable variable=CosmosDbRoleAssignmentId;isOutput=true]$($cosmosRoleAssignment.Id)"
             
             # Store the service principal ID for cleanup
             Write-Output "##vso[task.setvariable variable=ServicePrincipalId;isOutput=true]$clientId"
-          addSpnToEnvironment: true
+          azurePowerShellVersion: 'LatestVersion'
         name: SetRoleStep
-      
+
       # Install required Az modules for PowerShell
       - task: PowerShell@2
         displayName: 'Install Azure PowerShell Modules'
@@ -65,7 +87,9 @@ stages:
           script: |
             Install-Module -Name Az.Accounts -Force -AllowClobber -Scope CurrentUser
             Install-Module -Name Az.Storage -Force -AllowClobber -Scope CurrentUser
-      
+            Install-Module -Name Az.CosmosDB -Force -AllowClobber -Scope CurrentUser
+            Install-Module -Name CosmosDB -Force -AllowClobber -Scope CurrentUser
+
       # Log in to Azure using service principal
       - task: AzurePowerShell@5
         displayName: 'Connect to Azure'
@@ -118,23 +142,76 @@ stages:
           ArtifactName: 'AssetUploadResults'
           publishLocation: 'Container'
 
-      # Remove the Storage Blob Data Contributor role from service principal
-      - task: AzureCLI@2
-        displayName: 'Remove Storage Blob Data Contributor Role'
+      # Update JSON files with blob URLs and upload to Cosmos DB
+      - task: AzurePowerShell@5
+        displayName: 'Update JSON and Upload to Cosmos DB'
         inputs:
           azureSubscription: '$(armServiceConnectionName)'
-          scriptType: 'ps'
-          scriptLocation: 'inlineScript'
-          inlineScript: |
+          ScriptPath: '$(Build.SourcesDirectory)/eng/WildGrowth.CICD/scripts/update-and-upload-json.ps1'
+          ScriptArguments: >-
+            -RessourceGroupName "$(resourceGroupName)"
+            -CosmosDbAccountName "$(cosmosDbAccountName)"
+            -DatabaseName "$(cosmosDbDatabaseName)"
+            -ContainerName "$(cosmosDbContainerName)"
+            -ConfigsPath "$(configsPath)"
+            -UploadResultsFile "$(Build.SourcesDirectory)/upload-results.csv"
+          azurePowerShellVersion: 'LatestVersion'
+
+      # Upload JSON update results file as artifact
+      - task: PublishBuildArtifacts@1
+        displayName: 'Publish JSON Update Results'
+        inputs:
+          PathtoPublish: '$(Build.SourcesDirectory)/json-upload-results.csv'
+          ArtifactName: 'JsonUpdateResults'
+          publishLocation: 'Container'
+    
+      # Remove all assigned roles from service principal
+      - task: AzurePowerShell@5
+        displayName: 'Remove Azure Roles'
+        inputs:
+          azureSubscription: '$(armServiceConnectionName)'
+          ScriptType: 'InlineScript'
+          Inline: |
             # Get service principal ID from output of previous step
             $servicePrincipal = "$(SetRoleStep.ServicePrincipalId)"
             Write-Output "Service Principal ID for cleanup: $servicePrincipal"
             
             # Get storage account ID
-            $storageAccountId = az storage account show --name "$(storageAccountName)" --resource-group "$(resourceGroupName)" --query "id" -o tsv
+            $storageAccount = Get-AzStorageAccount -ResourceGroupName "$(resourceGroupName)" -Name "$(storageAccountName)"
+            $storageAccountId = $storageAccount.Id
             Write-Output "Storage Account ID: $storageAccountId"
             
-            # Remove the role assignment
-            az role assignment delete --assignee $servicePrincipal --role "ba92f5b4-2d11-453d-a403-e96b0029c9fe" --scope $storageAccountId
+            # Remove the Storage Blob Data Contributor role assignment
+            Write-Output "Removing Storage Blob Data Contributor role..."
+            $storageRoleAssignments = Get-AzRoleAssignment -ObjectId $servicePrincipal -RoleDefinitionName "Storage Blob Data Contributor" -Scope $storageAccountId
+            foreach ($assignment in $storageRoleAssignments) {
+                Remove-AzRoleAssignment -ObjectId $servicePrincipal -RoleDefinitionName "Storage Blob Data Contributor" -Scope $storageAccountId
+            }
             Write-Output "Role 'Storage Blob Data Contributor' removed successfully"
-          addSpnToEnvironment: true
+              # Get Cosmos DB account
+            $cosmosDbAccount = Get-AzCosmosDBAccount -ResourceGroupName "$(resourceGroupName)" -Name "$(cosmosDbAccountName)"
+            Write-Output "Cosmos DB Account: $($cosmosDbAccount.Name)"
+            
+            # Remove the Cosmos DB Built-in Data Contributor role assignment
+            Write-Output "Removing Cosmos DB Built-in Data Contributor role..."
+            $roleAssignmentId = "$(SetRoleStep.CosmosDbRoleAssignmentId)"
+            
+            if ([string]::IsNullOrEmpty($roleAssignmentId)) {
+                Write-Output "No Cosmos DB role assignment ID found. Will attempt to find and remove role assignments for the service principal..."
+                $roleAssignments = Get-AzCosmosDBSqlRoleAssignment -AccountName $cosmosDbAccount.Name -ResourceGroupName "$(resourceGroupName)"
+                $principalAssignments = $roleAssignments | Where-Object { $_.PrincipalId -eq $servicePrincipal }
+                
+                if ($principalAssignments) {
+                    foreach ($assignment in $principalAssignments) {
+                        Write-Output "Removing role assignment with ID: $($assignment.Id)"
+                        Remove-AzCosmosDBSqlRoleAssignment -AccountName $cosmosDbAccount.Name -ResourceGroupName "$(resourceGroupName)" -Id $assignment.Id
+                    }
+                    Write-Output "All Cosmos DB role assignments for service principal removed successfully"
+                } else {
+                    Write-Output "No Cosmos DB role assignments found for the service principal"
+                }
+            } else {
+                Remove-AzCosmosDBSqlRoleAssignment -AccountName $cosmosDbAccount.Name -ResourceGroupName "$(resourceGroupName)" -Id $roleAssignmentId
+                Write-Output "Role assignment with ID $roleAssignmentId removed successfully"
+            }
+          azurePowerShellVersion: 'LatestVersion'
