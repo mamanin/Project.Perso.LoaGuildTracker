@@ -83,7 +83,7 @@ if ($jsonFiles.Count -eq 0) {
 }
 Write-Output "Found $($jsonFiles.Count) JSON files to update"
 
-# Retrieve the Cosmos DB informations
+# Retrieve the Cosmos DB information
 $cosmosDbContext = Get-AzCosmosDBAccount -ResourceGroupName $ResourceGroupName -Name $CosmosDbAccountName
 if ($null -eq $cosmosDbContext) {
     Write-Error "Failed to get Cosmos DB account context"
@@ -91,7 +91,25 @@ if ($null -eq $cosmosDbContext) {
 }
 
 $cosmosDbUri = $cosmosDbContext.DocumentEndpoint
-$cosmosDbKey = Get-AzCosmosDBAccountKey -ResourceGroupName $ResourceGroupName -Name $CosmosDbAccountName -Type "Keys" | Select-Object -ExpandProperty PrimaryMasterKey
+
+# Get the Azure context from the service connection
+$azContext = Get-AzContext
+Write-Output "Using Azure context: $($azContext.Name)"
+Write-Output "Account: $($azContext.Account.Id)"
+Write-Output "Tenant: $($azContext.Tenant.Id)"
+
+# Use Azure AD token-based authentication for Cosmos DB
+try {
+    # Get a token for the Cosmos DB resource
+    $token = Get-AzAccessToken -ResourceUrl "https://cosmos.azure.com/"
+    Write-Output "Successfully acquired Azure AD token for Cosmos DB"
+    $authToken = $token.Token
+}
+catch {
+    $errorMessage = "Failed to acquire Azure AD token for Cosmos DB: $_"
+    Write-Error $errorMessage
+    throw $errorMessage
+}
 $restEndpoint = "$cosmosDbUri/dbs/$DatabaseName/colls/$ContainerName/docs"
 Write-Output "Rest endpoint for document: $restEndpoint"
 
@@ -153,21 +171,13 @@ foreach ($jsonFile in $jsonFiles) {
         $documentUri = "$restEndpoint/$documentId"
         $dateUtc = [DateTime]::UtcNow.ToString("r")
         $jsonString = $jsonContent | ConvertTo-Json -Depth 10
-        $authHeader = "type=master&ver=1.0&sig=" + [System.Web.HttpUtility]::UrlEncode(
-            [System.Convert]::ToBase64String(
-                [System.Security.Cryptography.HMACSHA256]::new(
-                    [System.Convert]::FromBase64String($cosmosDbKey)
-                ).ComputeHash(
-                    [System.Text.Encoding]::UTF8.GetBytes("put`ndocs`n$ContainerName`n$documentId`n" + $dateUtc.ToLower())
-                )
-            )
-        )
+          # Create headers with Azure AD token authentication
         $headers = @{
-            "Authorization"             = $authHeader
             "x-ms-version"              = "2018-12-31"
             "x-ms-date"                 = $dateUtc
             "x-ms-documentdb-is-upsert" = "true"
-        }  
+            "Authorization"             = "Bearer $authToken"
+        }
         
         # Send the document to Cosmos DB with upsert operation
         Write-Output "Upload document with ID: $documentId"
