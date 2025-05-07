@@ -74,37 +74,23 @@ if (-not (Test-Path -Path $AssetsFolderPath)) {
 
 # Get all files in the assets folder
 $assetFiles = Get-ChildItem -Path $AssetsFolderPath -File -Recurse
-
 if ($assetFiles.Count -eq 0) {
     Write-Warning "No files found in the assets folder: $AssetsFolderPath"
     exit 0
 }
-
 Write-Output "Found $($assetFiles.Count) files to upload"
 
 # Get storage account context
 $storageContext = (Get-AzStorageAccount -ResourceGroupName $RessourceGroupName -Name $StorageAccountName).Context
-
 if ($null -eq $storageContext) {
     Write-Error "Failed to get storage account context"
     exit 1
 }
 
 # Ensure container exists
-try {
-    $container = Get-AzStorageContainer -Name $ContainerName -Context $storageContext -ErrorAction SilentlyContinue
-
-    if ($null -eq $container) {
-        Write-Output "Container '$ContainerName' does not exist. Creating it..."
-        New-AzStorageContainer -Name $ContainerName -Context $storageContext -Permission Blob
-        Write-Output "Container created successfully"
-    }
-    else {
-        Write-Output "Container '$ContainerName' already exists"
-    }
-}
-catch {
-    Write-Error "Error checking/creating container: $_"
+$container = Get-AzStorageContainer -Name $ContainerName -Context $storageContext -ErrorAction SilentlyContinue
+if ($null -eq $container) {
+    Write-Error "Failed to get blob container context"
     exit 1
 }
 

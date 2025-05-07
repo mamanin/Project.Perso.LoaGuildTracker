@@ -67,17 +67,14 @@ foreach ($result in $uploadResults) {
         $blobUrlMap[$fileName] = $result.BlobUrl
     }
 }
-
 Write-Output "Created mapping for $($blobUrlMap.Count) successfully uploaded files"
 
 # Get all JSON files in the configs folder
 $jsonFiles = Get-ChildItem -Path $ConfigsPath -Filter "*.json" -Recurse
-
 if ($jsonFiles.Count -eq 0) {
     Write-Warning "No JSON files found in the configurations folder: $ConfigsPath"
     exit 0
 }
-
 Write-Output "Found $($jsonFiles.Count) JSON files to update"
 
 # Initialize results tracking
@@ -86,30 +83,30 @@ $uploadedCount = 0
 $errorCount = 0
 $results = @()
 
-# Get Cosmos DB context
-try {
-    $cosmosDbContext = Get-AzCosmosDBAccount -ResourceGroupName $RessourceGroupName -Name $CosmosDbAccountName
-    
-    if ($null -eq $cosmosDbContext) {
-        Write-Error "Failed to get Cosmos DB account context"
-        exit 1
-    }
-    
-    Write-Output "Connected to Cosmos DB account: $CosmosDbAccountName"
-    Write-Output "Using existing database '$DatabaseName' and container '$ContainerName'"
-}
-catch {
-    Write-Error "Error setting up Cosmos DB: $_"
+# Retrieve the Cosmos DB informations
+$cosmosDbContext = Get-AzCosmosDBAccount -ResourceGroupName $RessourceGroupName -Name $CosmosDbAccountName
+if ($null -eq $cosmosDbContext) {
+    Write-Error "Failed to get Cosmos DB account context"
     exit 1
 }
+
+$cosmosDbUri = $cosmosDbContext.DocumentEndpoint
+$cosmosDbKey = Get-AzCosmosDBAccountKey -ResourceGroupName $RessourceGroupName -Name $CosmosDbAccountName -Type "Keys" | Select-Object -ExpandProperty PrimaryMasterKey
+$restEndpoint = "$cosmosDbUri/dbs/$DatabaseName/colls/$ContainerName/docs"
+Write-Output "Rest endpoint for document: $restEndpoint"
 
 # Process each JSON file
 foreach ($jsonFile in $jsonFiles) {
     try {
-        Write-Output "Processing file: $($jsonFile.Name)"
-        
         # Read the JSON content
+        Write-Output "Processing file: $($jsonFile.Name)"
         $jsonContent = Get-Content -Path $jsonFile.FullName -Raw | ConvertFrom-Json
+        
+        # Get and validate the document ID
+        $documentId = $jsonContent.id
+        if ([string]::IsNullOrEmpty($documentId)) {
+            throw "Document ID is missing in $($jsonFile.Name). The JSON document must have an 'id' property."
+        }
         
         # Get the base filename without extension
         $baseFileName = [System.IO.Path]::GetFileNameWithoutExtension($jsonFile.Name)
@@ -128,14 +125,6 @@ foreach ($jsonFile in $jsonFiles) {
                 $updated = $false
             }
             
-            # Also update IconUrl if it exists and has a placeholder
-            if (Get-Member -InputObject $jsonContent -Name "IconUrl" -MemberType Properties -ErrorAction SilentlyContinue) {
-                if ($jsonContent.IconUrl -eq "{{BlobIconUrl}}") {
-                    # For now, use the same URL since we don't have separate icon uploads
-                    $jsonContent.IconUrl = $blobUrl
-                }
-            }
-            
             if ($updated) {
                 # Save the updated JSON file
                 $jsonContent | ConvertTo-Json -Depth 10 | Set-Content -Path $jsonFile.FullName
@@ -148,50 +137,37 @@ foreach ($jsonFile in $jsonFiles) {
             $updated = $false
         }
         
-        # Upload the document to Cosmos DB
-        $documentId = $jsonContent.DocumentId
-        if (-not $documentId) {
-            $documentId = [Guid]::NewGuid().ToString()
-        }
-
-        # Get the Cosmos DB endpoint
-        $cosmosDbUri = $cosmosDbContext.DocumentEndpoint
-        
-        # Get the Cosmos DB primary key
-        $cosmosDbKey = Get-AzCosmosDBAccountKey -ResourceGroupName $RessourceGroupName -Name $CosmosDbAccountName -Type "Keys" | Select-Object -ExpandProperty PrimaryMasterKey
-        
-        # Create a Cosmos DB context
-        $cosmosCtx = New-CosmosDbContext -Account $CosmosDbAccountName -Database $DatabaseName -Key $cosmosDbKey
-        
-        # Create a document in Cosmos DB
-        $jsonString = $jsonContent | ConvertTo-Json -Depth 10
-        
-        # Get REST API endpoint for document
-        $restEndpoint = "$cosmosDbUri/dbs/$DatabaseName/colls/$ContainerName/docs"
+        # Always use upsert operation to create or replace the document
+        $documentUri = "$restEndpoint/$documentId"
         
         # Calculate the date in UTC
         $dateUtc = [DateTime]::UtcNow.ToString("r")
         
-        # Create the authorization header
+        # Create a document
+        $jsonString = $jsonContent | ConvertTo-Json -Depth 10
+        
+        # Create the authorization header for the upsert operation
         $authHeader = "type=master&ver=1.0&sig=" + [System.Web.HttpUtility]::UrlEncode(
             [System.Convert]::ToBase64String(
                 [System.Security.Cryptography.HMACSHA256]::new(
                     [System.Convert]::FromBase64String($cosmosDbKey)
                 ).ComputeHash(
-                    [System.Text.Encoding]::UTF8.GetBytes("post`ndocs`n$ContainerName`n" + $dateUtc.ToLower())
+                    [System.Text.Encoding]::UTF8.GetBytes("put`ndocs`n$ContainerName`n$documentId`n" + $dateUtc.ToLower())
                 )
             )
         )
 
-        # Create the headers
+        # Create the headers with upsert flag
         $headers = @{
             "Authorization" = $authHeader
             "x-ms-version" = "2018-12-31"
             "x-ms-date" = $dateUtc
+            "x-ms-documentdb-is-upsert" = "true"
         }
         
-        # Send the document to Cosmos DB
-        $response = Invoke-RestMethod -Uri $restEndpoint -Method Post -Headers $headers -Body $jsonString -ContentType "application/json"
+        # Send the document to Cosmos DB with upsert operation
+        Write-Output "Upload document with ID: $documentId"
+        $response = Invoke-RestMethod -Uri $documentUri -Method Put -Headers $headers -Body $jsonString -ContentType "application/json"
         
         $results += [PSCustomObject]@{
             FileName = $jsonFile.Name
@@ -206,7 +182,7 @@ foreach ($jsonFile in $jsonFiles) {
     catch {
         $results += [PSCustomObject]@{
             FileName = $jsonFile.Name
-            DocumentId = ""
+            DocumentId = $documentId
             Status = "Error: $_"
             Updated = $false
         }
