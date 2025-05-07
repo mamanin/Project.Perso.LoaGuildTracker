@@ -26,6 +26,34 @@ stages:
   - job: UploadAssets
     displayName: 'Upload Assets to Blob Storage'
     steps:
+      # Assign "Storage Blob Data Reader" role to service principal
+      - task: AzureCLI@2
+        displayName: 'Assign Storage Blob Data Reader Role'
+        inputs:
+          azureSubscription: '$(armServiceConnectionName)'
+          scriptType: 'ps'
+          scriptLocation: 'inlineScript'
+          inlineScript: |
+            # Get service principal ID from the service connection
+            $servicePrincipal = az ad sp list --display-name $(armServiceConnectionName) --query "[0].id" -o tsv
+            if (-not $servicePrincipal) {
+              Write-Output "Getting service principal from current connection..."
+              $servicePrincipal = az ad signed-in-user show --query id -o tsv
+            }
+            Write-Output "Service Principal ID: $servicePrincipal"
+            
+            # Assign Storage Blob Data Reader role
+            $storageAccountId = az storage account show --name "$(storageAccountName)" --resource-group "$(resourceGroupName)" --query "id" -o tsv
+            Write-Output "Storage Account ID: $storageAccountId"
+            
+            az role assignment create --assignee $servicePrincipal --role "2a2b9908-6ea1-4ae2-8e65-a410df84e7d1" --scope $storageAccountId
+            Write-Output "Role 'Storage Blob Data Reader' assigned successfully"
+            
+            # Store the service principal ID for cleanup
+            Write-Output "##vso[task.setvariable variable=ServicePrincipalId;isOutput=true]$servicePrincipal"
+          addSpnToEnvironment: true
+        name: SetRoleStep
+      
       # Install required Az modules for PowerShell
       - task: PowerShell@2
         displayName: 'Install Azure PowerShell Modules'
@@ -78,7 +106,7 @@ stages:
             -ContainerName "$(storageContainerName)"
             -AssetsFolderPath "$(assetsPath)"
           azurePowerShellVersion: 'LatestVersion'
-          
+      
       # Upload results file as artifact
       - task: PublishBuildArtifacts@1
         displayName: 'Publish Upload Results'
@@ -86,3 +114,24 @@ stages:
           PathtoPublish: '$(Build.SourcesDirectory)/upload-results.csv'
           ArtifactName: 'AssetUploadResults'
           publishLocation: 'Container'
+      
+      # Remove the Storage Blob Data Reader role from service principal
+      - task: AzureCLI@2
+        displayName: 'Remove Storage Blob Data Reader Role'
+        inputs:
+          azureSubscription: '$(armServiceConnectionName)'
+          scriptType: 'ps'
+          scriptLocation: 'inlineScript'
+          inlineScript: |
+            # Get service principal ID from output of previous step
+            $servicePrincipal = "$(SetRoleStep.ServicePrincipalId)"
+            Write-Output "Service Principal ID for cleanup: $servicePrincipal"
+            
+            # Get storage account ID
+            $storageAccountId = az storage account show --name "$(storageAccountName)" --resource-group "$(resourceGroupName)" --query "id" -o tsv
+            Write-Output "Storage Account ID: $storageAccountId"
+            
+            # Remove the role assignment
+            az role assignment delete --assignee $servicePrincipal --role "2a2b9908-6ea1-4ae2-8e65-a410df84e7d1" --scope $storageAccountId
+            Write-Output "Role 'Storage Blob Data Reader' removed successfully"
+          addSpnToEnvironment: true
