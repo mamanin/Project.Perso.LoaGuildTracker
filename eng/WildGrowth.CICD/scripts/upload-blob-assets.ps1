@@ -52,7 +52,7 @@ function Get-MimeType {
 }
 
 # -----------------------------------------------------------------------
-# Main script logic
+# Setup
 # -----------------------------------------------------------------------
 
 # Import Azure PowerShell modules
@@ -94,7 +94,10 @@ if ($null -eq $container) {
     exit 1
 }
 
+# -----------------------------------------------------------------------
 # Upload files to the container
+# -----------------------------------------------------------------------
+
 $uploadCount = 0
 $errorCount = 0
 $results = @()
@@ -119,7 +122,8 @@ foreach ($file in $assetFiles) {
         $results += [PSCustomObject]@{
             FileName = $file.Name
             BlobUrl  = $blobUrl
-            Status   = "Success"
+            IsSuccess = $true
+            ErrorMessage = $null
         }
         
         Write-Output "Uploaded: $($file.Name) -> $blobUrl"
@@ -129,7 +133,8 @@ foreach ($file in $assetFiles) {
         $results += [PSCustomObject]@{
             FileName = $file.Name
             BlobUrl  = ""
-            Status   = "Error: $_"
+            IsSuccess = $false
+            ErrorMessage = "Error: $_"
         }
         
         Write-Error "Failed to upload $($file.Name): $_"
@@ -137,11 +142,16 @@ foreach ($file in $assetFiles) {
     }
 }
 
+# -----------------------------------------------------------------------
+# Output Results
+# -----------------------------------------------------------------------
+
 # Summary
 Write-Output "Upload summary:"
 Write-Output "  Total files: $($assetFiles.Count)"
 Write-Output "  Uploaded: $uploadCount"
 Write-Output "  Failed: $errorCount"
 
-# Export results to CSV
-$results | Export-Csv -Path "upload-results.csv" -NoTypeInformation
+# Convert results to JSON and store as Azure DevOps variable
+$jsonResults = $results | ConvertTo-Json -Compress
+Write-Output "##vso[task.setvariable variable=BlobUploadResults;isOutput=true]$jsonResults"

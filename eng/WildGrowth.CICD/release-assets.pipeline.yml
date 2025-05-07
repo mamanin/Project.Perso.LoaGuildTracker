@@ -97,7 +97,7 @@ stages:
             Write-Output "##vso[task.setvariable variable=ServicePrincipalId;isOutput=true]$clientId"
           azurePowerShellVersion: 'LatestVersion'
         name: SetRoleStep
-      
+        
       # Upload assets to blob storage
       - task: AzurePowerShell@5
         displayName: 'Upload Assets to Blob Storage'
@@ -110,14 +110,7 @@ stages:
             -ContainerName "$(storageContainerName)"
             -AssetsFolderPath "$(assetsPath)"
           azurePowerShellVersion: 'LatestVersion'
-
-      # Upload results file as artifact
-      - task: PublishBuildArtifacts@1
-        displayName: 'Publish Upload Results'
-        inputs:
-          PathtoPublish: '$(Build.SourcesDirectory)/upload-results.csv'
-          ArtifactName: 'AssetUploadResults'
-          publishLocation: 'Container'
+        name: UploadImagesAssetsStep
 
       # Update JSON files with blob URLs and upload to Cosmos DB
       - task: AzurePowerShell@5
@@ -131,12 +124,12 @@ stages:
             -DatabaseName "$(cosmosDbDatabaseName)"
             -ContainerName "$(cosmosDbConfigContainerName)"
             -ConfigsPath "$(configsPath)"
-            -UploadResultsFile "$(Build.SourcesDirectory)/upload-results.csv"
+            -ImagesBlobUploadResultsJson '$(UploadImagesAssetsStep.BlobUploadResults)'
           azurePowerShellVersion: 'LatestVersion'
-
-      # Upload JSON update results file as artifact
+      
+      # Upload update results to build artifacts
       - task: PublishBuildArtifacts@1
-        displayName: 'Publish JSON Update Results'
+        displayName: 'Publish Update Results'
         inputs:
           PathtoPublish: '$(Build.SourcesDirectory)/json-upload-results.csv'
           ArtifactName: 'JsonUpdateResults'
