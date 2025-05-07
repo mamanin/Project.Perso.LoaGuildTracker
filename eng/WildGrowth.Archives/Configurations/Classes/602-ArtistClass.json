@@ -7,8 +7,8 @@
   "Type": "ArtistClass",
   "Role": "Support",
   "Group": "Specialist",
-  "ImageUrl": "https://...",
-  "IconUrl": "https://...",
+  "ImageUrl": "{{BlobImageUrl}}",
+  "IconUrl": "{{BlobIconUrl}}",
   "Links": [
     {
       "Label": "Nexus",

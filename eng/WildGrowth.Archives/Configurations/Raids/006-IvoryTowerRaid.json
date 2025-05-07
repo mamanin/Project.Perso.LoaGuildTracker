@@ -6,7 +6,7 @@
   "Label": "Ivory Tower",
   "Type": "IvoryTowerRaid",
   "Order": 6,
-  "ImageUrl": "https://...",
+  "ImageUrl": "{{BlobImageUrl}}",
   "GatesPersistence": [
     {
       "Key": "Solo",

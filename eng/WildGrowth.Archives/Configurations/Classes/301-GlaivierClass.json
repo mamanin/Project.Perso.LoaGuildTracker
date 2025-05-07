@@ -7,8 +7,8 @@
   "Type": "GlaivierClass",
   "Role": "DamageDealer",
   "Group": "MartialArtist",
-  "ImageUrl": "https://...",
-  "IconUrl": "https://...",
+  "ImageUrl": "{{BlobImageUrl}}",
+  "IconUrl": "{{BlobIconUrl}}",
   "Links": [
     {
       "Label": "Nexus",

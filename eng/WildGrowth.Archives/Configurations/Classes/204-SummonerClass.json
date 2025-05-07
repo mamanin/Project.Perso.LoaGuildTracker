@@ -7,8 +7,8 @@
   "Type": "SummonerClass",
   "Role": "DamageDealer",
   "Group": "Mage",
-  "ImageUrl": "https://...",
-  "IconUrl": "https://...",
+  "ImageUrl": "{{BlobImageUrl}}",
+  "IconUrl": "{{BlobIconUrl}}",
   "Links": [
     {
       "Label": "Nexus",

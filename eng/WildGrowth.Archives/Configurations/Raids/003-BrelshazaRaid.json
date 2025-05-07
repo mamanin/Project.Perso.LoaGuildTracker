@@ -6,7 +6,7 @@
   "Label": "Brelshaza",
   "Type": "BrelshazaRaid",
   "Order": 3,
-  "ImageUrl": "https://...",
+  "ImageUrl": "{{BlobImageUrl}}",
   "GatesPersistence": [
     {
       "Key": "Solo",

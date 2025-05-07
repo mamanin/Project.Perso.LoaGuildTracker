@@ -6,7 +6,7 @@
   "Label": "Aegir",
   "Type": "AegirRaid",
   "Order": 10,
-  "ImageUrl": "https://...",
+  "ImageUrl": "{{BlobImageUrl}}",
   "GatesPersistence": [
     {
       "Key": "Normal",

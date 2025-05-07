@@ -6,7 +6,7 @@
   "Label": "Behemoth",
   "Type": "BehemothRaid",
   "Order": 9,
-  "ImageUrl": "https://...",
+  "ImageUrl": "{{BlobImageUrl}}",
   "GatesPersistence": [
     {
       "Key": "Normal",

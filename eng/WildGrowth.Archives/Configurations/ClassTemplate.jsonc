@@ -14,8 +14,8 @@
   "Role": "Support/DamageDealer",
   // TODO: Select a class group
   "Group": "Warrior/Mage/MartialArtist/Gunner/Assassin/Specialist",
-  "ImageUrl": "https://...",
-  "IconUrl": "https://...",
+  "ImageUrl": "{{BlobImageUrl}}",
+  "IconUrl": "{{BlobIconUrl}}",
   "Links": [
     {
       // TODO: Set link details

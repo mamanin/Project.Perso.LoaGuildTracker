@@ -7,8 +7,8 @@
   "Type": "BardClass",
   "Role": "Support",
   "Group": "Mage",
-  "ImageUrl": "https://...",
-  "IconUrl": "https://...",
+  "ImageUrl": "{{BlobImageUrl}}",
+  "IconUrl": "{{BlobIconUrl}}",
   "Links": [
     {
       "Label": "Nexus",

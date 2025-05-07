@@ -6,7 +6,7 @@
   "Label": "Thaemine",
   "Type": "ThaemineRaid",
   "Order": 7,
-  "ImageUrl": "https://...",
+  "ImageUrl": "{{BlobImageUrl}}",
   "GatesPersistence": [
     {
       "Key": "Normal",

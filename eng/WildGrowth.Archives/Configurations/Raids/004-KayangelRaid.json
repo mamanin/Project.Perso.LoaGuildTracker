@@ -6,7 +6,7 @@
   "Label": "Kayangel",
   "Type": "KayangelRaid",
   "Order": 4,
-  "ImageUrl": "https://...",
+  "ImageUrl": "{{BlobImageUrl}}",
   "GatesPersistence": [
     {
       "Key": "Solo",

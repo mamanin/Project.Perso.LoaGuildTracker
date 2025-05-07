@@ -6,7 +6,7 @@
   "Label": "Valtan",
   "Type": "ValtanRaid",
   "Order": 1,
-  "ImageUrl": "https://...",
+  "ImageUrl": "{{BlobImageUrl}}",
   "GatesPersistence": [
     {
       "Key": "Solo",

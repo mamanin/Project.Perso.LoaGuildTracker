@@ -7,8 +7,8 @@
   "Type": "GunslingerClass",
   "Role": "DamageDealer",
   "Group": "Gunner",
-  "ImageUrl": "https://...",
-  "IconUrl": "https://...",
+  "ImageUrl": "{{BlobImageUrl}}",
+  "IconUrl": "{{BlobIconUrl}}",
   "Links": [
     {
       "Label": "Nexus",

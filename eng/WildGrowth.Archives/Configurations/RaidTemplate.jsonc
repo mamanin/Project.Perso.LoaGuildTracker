@@ -12,7 +12,7 @@
   "Type": "",
   // TODO: Set raid order for the tracker
   "Order": 0,
-  "ImageUrl": "https://...",
+  "ImageUrl": "{{BlobImageUrl}}",
   "GatesPersistence": [
     {
       // TODO: Select a gate mode

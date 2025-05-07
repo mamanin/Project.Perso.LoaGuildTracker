@@ -7,8 +7,8 @@
   "Type": "ReaperClass",
   "Role": "DamageDealer",
   "Group": "Assassin",
-  "ImageUrl": "https://...",
-  "IconUrl": "https://...",
+  "ImageUrl": "{{BlobImageUrl}}",
+  "IconUrl": "{{BlobIconUrl}}",
   "Links": [
     {
       "Label": "Nexus",

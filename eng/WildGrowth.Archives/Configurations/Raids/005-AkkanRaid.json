@@ -6,7 +6,7 @@
   "Label": "Akkan",
   "Type": "AkkanRaid",
   "Order": 5,
-  "ImageUrl": "https://...",
+  "ImageUrl": "{{BlobImageUrl}}",
   "GatesPersistence": [
     {
       "Key": "Solo",

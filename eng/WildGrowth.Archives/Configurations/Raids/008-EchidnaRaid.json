@@ -6,7 +6,7 @@
   "Label": "Echidna",
   "Type": "EchidnaRaid",
   "Order": 8,
-  "ImageUrl": "https://...",
+  "ImageUrl": "{{BlobImageUrl}}",
   "GatesPersistence": [
     {
       "Key": "Normal",

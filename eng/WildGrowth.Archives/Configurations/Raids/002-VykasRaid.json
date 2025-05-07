@@ -6,7 +6,7 @@
   "Label": "Vykas",
   "Type": "VykasRaid",
   "Order": 2,
-  "ImageUrl": "https://...",
+  "ImageUrl": "{{BlobImageUrl}}",
   "GatesPersistence": [
     {
       "Key": "Solo",

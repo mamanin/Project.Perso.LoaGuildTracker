@@ -7,8 +7,8 @@
   "Type": "AeromancerClass",
   "Role": "DamageDealer",
   "Group": "Specialist",
-  "ImageUrl": "https://...",
-  "IconUrl": "https://...",
+  "ImageUrl": "{{BlobImageUrl}}",
+  "IconUrl": "{{BlobIconUrl}}",
   "Links": [
     {
       "Label": "Nexus",
