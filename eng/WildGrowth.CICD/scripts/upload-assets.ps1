@@ -2,6 +2,24 @@
 # Script to upload assets to Azure Storage Account 
 
 # -----------------------------------------------------------------------
+# Parameters
+# -----------------------------------------------------------------------
+
+param (
+    [Parameter(Mandatory=$true)]
+    [string]$RessourceGroupName,
+
+    [Parameter(Mandatory=$true)]
+    [string]$StorageAccountName,
+
+    [Parameter(Mandatory=$true)]
+    [string]$ContainerName,
+
+    [Parameter(Mandatory=$true)]
+    [string]$AssetsFolderPath
+)
+
+# -----------------------------------------------------------------------
 # Helper functions
 # -----------------------------------------------------------------------
 
@@ -32,20 +50,6 @@ function Get-MimeType {
         default { return "application/octet-stream" }
     }
 }
-
-# -----------------------------------------------------------------------
-# Parameters
-# -----------------------------------------------------------------------
-
-param (
-    [Parameter(Mandatory=$true)]
-    [string]$RessourceGroupName,
-
-    [Parameter(Mandatory=$true)]
-    [string]$StorageAccountName,
-
-    [Parameter(Mandatory=$true)]
-    [string]$ContainerName,
 
     [Parameter(Mandatory=$true)]
     [string]$AssetsFolderPath
