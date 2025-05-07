@@ -60,13 +60,24 @@ stages:
               azureSubscription: "$(armServiceConnectionName)"
               ScriptType: "InlineScript"
               Inline: |
-                # Get the current service principal ID
-                $clientId = (Get-AzContext).Account.Id
+                # Get the current service principal ID and lookup Object ID
+                $servicePrincipalClientId = (Get-AzContext).Account.Id
 
-                Write-Output "Service Principal Client ID: $clientId"
+                Write-Output "Service Principal Client ID: $servicePrincipalClientId"
 
-                if (-not $clientId) {
-                  Write-Error "Could not determine service principal ID"
+                if (-not $servicePrincipalClientId) {
+                  Write-Error "Could not determine service principal client ID"
+                  exit 1
+                }
+
+                # Get the service principal's object ID using the client ID
+                $servicePrincipal = Get-AzADServicePrincipal -ApplicationId $servicePrincipalClientId
+                $objectId = $servicePrincipal.Id
+
+                Write-Output "Service Principal Object ID: $objectId"
+
+                if (-not $objectId) {
+                  Write-Error "Could not determine service principal object ID"
                   exit 1
                 }
 
@@ -76,24 +87,21 @@ stages:
                 Write-Output "Storage Account ID: $storageAccountId"
 
                 Write-Output "Assigning Storage Blob Data Contributor role..."
-                New-AzRoleAssignment -ObjectId $clientId -RoleDefinitionName "Storage Blob Data Contributor" -Scope $storageAccountId
+                New-AzRoleAssignment -ObjectId $objectId -RoleDefinitionName "Storage Blob Data Contributor" -Scope $storageAccountId
                 Write-Output "Role 'Storage Blob Data Contributor' assigned successfully"
 
                 # Assign Cosmos DB roles for document operations
                 $cosmosDbAccount = Get-AzCosmosDBAccount -ResourceGroupName "$(resourceGroupName)" -Name "$(cosmosDbAccountName)"
                 Write-Output "Cosmos DB Account: $($cosmosDbAccount.Name)"
 
-                Write-Output "Assigning Cosmos DB Built-in Data Contributor role..."
-                # Cosmos DB Built-in Data Contributor role ID: 00000000-0000-0000-0000-000000000002
+                Write-Output "Assigning Cosmos DB Built-in Data Contributor role..."                # Cosmos DB Built-in Data Contributor role ID: 00000000-0000-0000-0000-000000000002
                 $roleDefinitionId = "00000000-0000-0000-0000-000000000002"
-                $cosmosRoleAssignment = New-AzCosmosDBSqlRoleAssignment -AccountName $cosmosDbAccount.Name -ResourceGroupName "$(resourceGroupName)" -RoleDefinitionId $roleDefinitionId -PrincipalId $clientId -Scope "/"
+                $cosmosRoleAssignment = New-AzCosmosDBSqlRoleAssignment -AccountName $cosmosDbAccount.Name -ResourceGroupName "$(resourceGroupName)" -RoleDefinitionId $roleDefinitionId -PrincipalId $objectId -Scope "/"
                 Write-Output "Role 'Cosmos DB Built-in Data Contributor' assigned successfully with assignment ID: $($cosmosRoleAssignment.Id)"
 
                 # Store the role assignment ID for cleanup
-                Write-Output "##vso[task.setvariable variable=CosmosDbRoleAssignmentId;isOutput=true]$($cosmosRoleAssignment.Id)"
-
-                # Store the service principal ID for cleanup
-                Write-Output "##vso[task.setvariable variable=ServicePrincipalId;isOutput=true]$clientId"
+                Write-Output "##vso[task.setvariable variable=CosmosDbRoleAssignmentId;isOutput=true]$($cosmosRoleAssignment.Id)"                # Store the service principal ID for cleanup
+                Write-Output "##vso[task.setvariable variable=ServicePrincipalId;isOutput=true]$objectId"
               azurePowerShellVersion: "LatestVersion"
             name: SetRoleStep
 
