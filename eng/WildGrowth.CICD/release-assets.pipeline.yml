@@ -126,7 +126,7 @@ stages:
         displayName: 'Upload Assets to Blob Storage'
         inputs:
           azureSubscription: '$(armServiceConnectionName)'
-          ScriptPath: '$(Build.SourcesDirectory)/eng/WildGrowth.CICD/scripts/upload-assets.ps1'
+          ScriptPath: '$(Build.SourcesDirectory)/eng/WildGrowth.CICD/scripts/upload-blob-assets.ps1'
           ScriptArguments: >-
             -RessourceGroupName "$(resourceGroupName)"
             -StorageAccountName "$(storageAccountName)"
@@ -147,7 +147,7 @@ stages:
         displayName: 'Update JSON and Upload to Cosmos DB'
         inputs:
           azureSubscription: '$(armServiceConnectionName)'
-          ScriptPath: '$(Build.SourcesDirectory)/eng/WildGrowth.CICD/scripts/update-and-upload-json.ps1'
+          ScriptPath: '$(Build.SourcesDirectory)/eng/WildGrowth.CICD/scripts/upload-document-config.ps1'
           ScriptArguments: >-
             -RessourceGroupName "$(resourceGroupName)"
             -CosmosDbAccountName "$(cosmosDbAccountName)"
