@@ -6,96 +6,96 @@ trigger: none
 parameters:
   #The major version of the application
   - name: majorVersion
-    displayName: 'Major Version {X.0.0}'
+    displayName: "Major Version {X.0.0}"
     type: string
-    default: '1'
+    default: "1"
   # The minor version of the application
   - name: minorVersion
-    displayName: 'Minor Version {0.Y.0}'
+    displayName: "Minor Version {0.Y.0}"
     type: string
-    default: '0'
+    default: "0"
   # The patch version of the application
   - name: patchVersion
-    displayName: 'Patch Version {0.0.Z}'
+    displayName: "Patch Version {0.0.Z}"
     type: string
-    default: '0'
+    default: "0"
   # The version suffix for pre-release versions
   - name: versionSuffix
-    displayName: 'Version Suffix {X.Y.Z-(e.g.: alpha, beta, rc1)}'
+    displayName: "Version Suffix {X.Y.Z-(e.g.: alpha, beta, rc1)}"
     type: string
-    default: ' '
+    default: " "
 
 pool:
-  vmImage: 'ubuntu-22.04'
+  vmImage: "ubuntu-22.04"
 
 variables:
   # Shared secrets and configuration values
   - group: loawdg
-  
+
   # Main solution file path
   - name: solution
-    value: 'WildGrowth.sln'
+    value: "WildGrowth.sln"
   # Path to API project
   - name: apiProjectPath
-    value: 'src/WildGrowth.Api/WildGrowth.Api.csproj'
-  
+    value: "src/WildGrowth.Api/WildGrowth.Api.csproj"
+
   # Azure region for deployment
   - name: location
-    value: 'France Central'
+    value: "France Central"
   # Infrastructure as Code template
   - name: bicepFilePath
-    value: 'eng/WildGrowth.IaC/deploy-api.bicep'
+    value: "eng/WildGrowth.IaC/deploy-api.bicep"
   # Unique deployment identifier
   - name: deploymentName
-    value: 'ReleaseApi-$(Build.BuildId)'
-  
+    value: "ReleaseApi-$(Build.BuildId)"
+
   # Base version without suffix (X.Y.Z)
   - name: baseVersion
-    value: '${{ parameters.majorVersion }}.${{ parameters.minorVersion }}.${{ parameters.patchVersion }}'
+    value: "${{ parameters.majorVersion }}.${{ parameters.minorVersion }}.${{ parameters.patchVersion }}"
   # Full application version (with or without suffix)
   - name: appVersion
     ${{ if eq(trim(parameters.versionSuffix), ' ') }}:
-      value: '$(baseVersion)'
+      value: "$(baseVersion)"
     ${{ else }}:
-      value: '$(baseVersion)-${{ trim(parameters.versionSuffix) }}'
+      value: "$(baseVersion)-${{ trim(parameters.versionSuffix) }}"
   # .NET assembly version (four-part)
   - name: assemblyVersion
-    value: '$(baseVersion).0'
+    value: "$(baseVersion).0"
 
 stages:
-# Build and package the application
-- stage: BuildAndPublish
-  displayName: 'Build and Publish Docker Image'
-  jobs:
-  # Create and publish the container image of the backend application
-  - template: jobs/deploy-app.job.yml
-    parameters:
-      buildContext: '$(Build.SourcesDirectory)'
-      dockerfilePath: 'src/WildGrowth.Api/Dockerfile'
-      repository: 'wildgrowth/api'
-      containerRegistryConnection: $(acrServiceConnectionName)
-      tags: |
-        $(appVersion)
-        latest
-      buildArgs: |
-        VERSION=$(baseVersion)
-        VERSION_SUFFIX=${{ parameters.versionSuffix }}
-        ASSEMBLY_VERSION=$(assemblyVersion)
+  # Build and package the application
+  - stage: BuildAndPublish
+    displayName: "Build and Publish Docker Image"
+    jobs:
+      # Create and publish the container image of the backend application
+      - template: jobs/deploy-app.job.yml
+        parameters:
+          buildContext: "$(Build.SourcesDirectory)"
+          dockerfilePath: "src/WildGrowth.Api/Dockerfile"
+          repository: "wildgrowth/api"
+          containerRegistryConnection: $(acrServiceConnectionName)
+          tags: |
+            $(appVersion)
+            latest
+          buildArgs: |
+            VERSION=$(baseVersion)
+            VERSION_SUFFIX=${{ parameters.versionSuffix }}
+            ASSEMBLY_VERSION=$(assemblyVersion)
 
-# Deploy the backend infrastructure
-- stage: DeployBackendInfrastructure
-  displayName: 'Deploy Backend Infrastructure'
-  jobs:
-  # Deploy the Bicep template for the backend infrastructure
-  - template: jobs/deploy-infra.job.yml
-    parameters:
-      deploymentName: $(deploymentName)
-      subscriptionId: $(subscriptionId)
-      resourceGroupName: $(resourceGroupName)
-      location: $(location)
-      bicepFilePath: $(bicepFilePath)
-      armServiceConnectionName: $(armServiceConnectionName)
-      overrideParameters: >-
-        -version "$(appVersion)"
-        -b2cName "$(b2cAuthenticationName)"
-        -signUpSignInPolicyId "$(b2cAuthenticationSignUpSignInPolicyId)"
+  # Deploy the backend infrastructure
+  - stage: DeployBackendInfrastructure
+    displayName: "Deploy Backend Infrastructure"
+    jobs:
+      # Deploy the Bicep template for the backend infrastructure
+      - template: jobs/deploy-infra.job.yml
+        parameters:
+          deploymentName: $(deploymentName)
+          subscriptionId: $(subscriptionId)
+          resourceGroupName: $(resourceGroupName)
+          location: $(location)
+          bicepFilePath: $(bicepFilePath)
+          armServiceConnectionName: $(armServiceConnectionName)
+          overrideParameters: >-
+            -version "$(appVersion)"
+            -b2cName "$(b2cAuthenticationName)"
+            -signUpSignInPolicyId "$(b2cAuthenticationSignUpSignInPolicyId)"

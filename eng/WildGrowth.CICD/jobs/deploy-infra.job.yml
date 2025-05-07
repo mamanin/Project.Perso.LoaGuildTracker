@@ -2,7 +2,7 @@
 # Handles the deployment of Azure resources using Bicep templates
 
 parameters:
-    # Unique identifier for this deployment
+  # Unique identifier for this deployment
   - name: deploymentName
     type: string
     # Target Azure subscription ID
@@ -23,40 +23,40 @@ parameters:
     # Parameters to override in the Bicep template
   - name: overrideParameters
     type: string
-    default: ''
+    default: ""
 
 jobs:
-- job: DeployInfrastructure
-  displayName: 'Deploy Infrastructure'
-  steps:
-    # Validate the Bicep template before deployment
-    - task: AzureResourceManagerTemplateDeployment@3
-      displayName: 'Validate Bicep template'
-      inputs:
-        deploymentMode: 'Validation'
-        deploymentScope: 'Resource Group'
-        azureResourceManagerConnection: '${{ parameters.armServiceConnectionName }}'
-        subscriptionId: '${{ parameters.subscriptionId }}'
-        action: 'Create Or Update Resource Group'
-        resourceGroupName: '${{ parameters.resourceGroupName }}'
-        location: '${{ parameters.location }}'
-        templateLocation: 'Linked artifact'
-        csmFile: '${{ parameters.bicepFilePath }}'
-        deploymentName: '${{ parameters.deploymentName }}'
-        overrideParameters: ${{ parameters.overrideParameters }}
+  - job: DeployInfrastructure
+    displayName: "Deploy Infrastructure"
+    steps:
+      # Validate the Bicep template before deployment
+      - task: AzureResourceManagerTemplateDeployment@3
+        displayName: "Validate Bicep template"
+        inputs:
+          deploymentMode: "Validation"
+          deploymentScope: "Resource Group"
+          azureResourceManagerConnection: "${{ parameters.armServiceConnectionName }}"
+          subscriptionId: "${{ parameters.subscriptionId }}"
+          action: "Create Or Update Resource Group"
+          resourceGroupName: "${{ parameters.resourceGroupName }}"
+          location: "${{ parameters.location }}"
+          templateLocation: "Linked artifact"
+          csmFile: "${{ parameters.bicepFilePath }}"
+          deploymentName: "${{ parameters.deploymentName }}"
+          overrideParameters: ${{ parameters.overrideParameters }}
 
-    # Deploy the validated Bicep template
-    - task: AzureResourceManagerTemplateDeployment@3
-      displayName: 'Deploy Bicep template'
-      inputs:
-        deploymentMode: 'Incremental'
-        deploymentScope: 'Resource Group'
-        azureResourceManagerConnection: '${{ parameters.armServiceConnectionName }}'
-        subscriptionId: '${{ parameters.subscriptionId }}'
-        action: 'Create Or Update Resource Group'
-        resourceGroupName: '${{ parameters.resourceGroupName }}'
-        location: '${{ parameters.location }}'
-        templateLocation: 'Linked artifact'
-        csmFile: '${{ parameters.bicepFilePath }}'
-        deploymentName: '${{ parameters.deploymentName }}'
-        overrideParameters: ${{ parameters.overrideParameters }}
+      # Deploy the validated Bicep template
+      - task: AzureResourceManagerTemplateDeployment@3
+        displayName: "Deploy Bicep template"
+        inputs:
+          deploymentMode: "Incremental"
+          deploymentScope: "Resource Group"
+          azureResourceManagerConnection: "${{ parameters.armServiceConnectionName }}"
+          subscriptionId: "${{ parameters.subscriptionId }}"
+          action: "Create Or Update Resource Group"
+          resourceGroupName: "${{ parameters.resourceGroupName }}"
+          location: "${{ parameters.location }}"
+          templateLocation: "Linked artifact"
+          csmFile: "${{ parameters.bicepFilePath }}"
+          deploymentName: "${{ parameters.deploymentName }}"
+          overrideParameters: ${{ parameters.overrideParameters }}

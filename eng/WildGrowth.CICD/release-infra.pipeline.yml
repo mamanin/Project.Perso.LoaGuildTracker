@@ -4,37 +4,37 @@
 trigger: none
 
 pool:
-  vmImage: 'ubuntu-22.04'
+  vmImage: "ubuntu-22.04"
 
 variables:
   # Variable group containing shared secrets
   - group: loawdg
-  
+
   # Azure deployment region
   - name: location
-    value: 'France Central'
+    value: "France Central"
   # Infrastructure as Code template path
   - name: bicepFilePath
-    value: 'eng/WildGrowth.IaC/deploy-infra.bicep'
+    value: "eng/WildGrowth.IaC/deploy-infra.bicep"
   # Unique identifier for this deployment
   - name: deploymentName
-    value: 'ReleaseInfra-$(Build.BuildId)'
+    value: "ReleaseInfra-$(Build.BuildId)"
 
 stages:
-# Deploy Azure infrastructure resources
-- stage: DeployInfrastructure
-  displayName: 'Deploy Infrastructure'
-  jobs:
-  # Deploy the Bicep template for the infrastructure
-  - template: jobs/deploy-infra.job.yml
-    parameters:
-      deploymentName: $(deploymentName)
-      subscriptionId: $(subscriptionId)
-      resourceGroupName: $(resourceGroupName)
-      location: $(location)
-      bicepFilePath: $(bicepFilePath)
-      armServiceConnectionName: $(armServiceConnectionName)
-      overrideParameters: >-
-        -tenantId "$(b2cAuthenticationTenantId)"
-        -backendClientId "$(b2cAuthenticationBackendClientId)"
-        -frontendClientId "$(b2cAuthenticationFrontendClientId)"
+  # Deploy Azure infrastructure resources
+  - stage: DeployInfrastructure
+    displayName: "Deploy Infrastructure"
+    jobs:
+      # Deploy the Bicep template for the infrastructure
+      - template: jobs/deploy-infra.job.yml
+        parameters:
+          deploymentName: $(deploymentName)
+          subscriptionId: $(subscriptionId)
+          resourceGroupName: $(resourceGroupName)
+          location: $(location)
+          bicepFilePath: $(bicepFilePath)
+          armServiceConnectionName: $(armServiceConnectionName)
+          overrideParameters: >-
+            -tenantId "$(b2cAuthenticationTenantId)"
+            -backendClientId "$(b2cAuthenticationBackendClientId)"
+            -frontendClientId "$(b2cAuthenticationFrontendClientId)"
