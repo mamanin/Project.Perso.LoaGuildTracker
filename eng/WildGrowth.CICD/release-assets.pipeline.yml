@@ -26,31 +26,34 @@ stages:
   - job: UploadAssets
     displayName: 'Upload Assets to Blob Storage'
     steps:
-      # Assign "Storage Blob Data Reader" role to service principal
+      # Assign "Storage Blob Data Contributor" role to service principal
       - task: AzureCLI@2
-        displayName: 'Assign Storage Blob Data Reader Role'
+        displayName: 'Assign Storage Blob Data Contributor Role'
         inputs:
           azureSubscription: '$(armServiceConnectionName)'
           scriptType: 'ps'
           scriptLocation: 'inlineScript'
           inlineScript: |
-            # Get service principal ID from the service connection
-            $servicePrincipal = az ad sp list --display-name $(armServiceConnectionName) --query "[0].id" -o tsv
-            if (-not $servicePrincipal) {
-              Write-Output "Getting service principal from current connection..."
-              $servicePrincipal = az ad signed-in-user show --query id -o tsv
+            # Get the current service principal ID using environment variables
+            Write-Output "Getting service principal ID from Azure CLI..."
+            $clientId = $env:servicePrincipalId
+            Write-Output "Service Principal Client ID: $clientId"
+            
+            if (-not $clientId) {
+              Write-Error "Could not determine service principal ID"
+              exit 1
             }
-            Write-Output "Service Principal ID: $servicePrincipal"
             
             # Assign Storage Blob Data Reader role
             $storageAccountId = az storage account show --name "$(storageAccountName)" --resource-group "$(resourceGroupName)" --query "id" -o tsv
             Write-Output "Storage Account ID: $storageAccountId"
             
-            az role assignment create --assignee $servicePrincipal --role "2a2b9908-6ea1-4ae2-8e65-a410df84e7d1" --scope $storageAccountId
-            Write-Output "Role 'Storage Blob Data Reader' assigned successfully"
+            # Create role assignment with appropiate role ID for Storage Blob Data Contributor
+            az role assignment create --assignee $clientId --role "ba92f5b4-2d11-453d-a403-e96b0029c9fe" --scope $storageAccountId
+            Write-Output "Role 'Storage Blob Data Contributor' assigned successfully"
             
             # Store the service principal ID for cleanup
-            Write-Output "##vso[task.setvariable variable=ServicePrincipalId;isOutput=true]$servicePrincipal"
+            Write-Output "##vso[task.setvariable variable=ServicePrincipalId;isOutput=true]$clientId"
           addSpnToEnvironment: true
         name: SetRoleStep
       
@@ -106,7 +109,7 @@ stages:
             -ContainerName "$(storageContainerName)"
             -AssetsFolderPath "$(assetsPath)"
           azurePowerShellVersion: 'LatestVersion'
-      
+
       # Upload results file as artifact
       - task: PublishBuildArtifacts@1
         displayName: 'Publish Upload Results'
@@ -114,10 +117,10 @@ stages:
           PathtoPublish: '$(Build.SourcesDirectory)/upload-results.csv'
           ArtifactName: 'AssetUploadResults'
           publishLocation: 'Container'
-      
-      # Remove the Storage Blob Data Reader role from service principal
+
+      # Remove the Storage Blob Data Contributor role from service principal
       - task: AzureCLI@2
-        displayName: 'Remove Storage Blob Data Reader Role'
+        displayName: 'Remove Storage Blob Data Contributor Role'
         inputs:
           azureSubscription: '$(armServiceConnectionName)'
           scriptType: 'ps'
@@ -132,6 +135,6 @@ stages:
             Write-Output "Storage Account ID: $storageAccountId"
             
             # Remove the role assignment
-            az role assignment delete --assignee $servicePrincipal --role "2a2b9908-6ea1-4ae2-8e65-a410df84e7d1" --scope $storageAccountId
-            Write-Output "Role 'Storage Blob Data Reader' removed successfully"
+            az role assignment delete --assignee $servicePrincipal --role "ba92f5b4-2d11-453d-a403-e96b0029c9fe" --scope $storageAccountId
+            Write-Output "Role 'Storage Blob Data Contributor' removed successfully"
           addSpnToEnvironment: true
