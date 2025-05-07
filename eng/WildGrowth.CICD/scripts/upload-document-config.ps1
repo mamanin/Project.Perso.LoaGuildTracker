@@ -6,22 +6,22 @@
 # -----------------------------------------------------------------------
 
 param (
-    [Parameter(Mandatory=$true)]
-    [string]$RessourceGroupName,
+    [Parameter(Mandatory = $true)]
+    [string]$ResourceGroupName,
 
-    [Parameter(Mandatory=$true)]
+    [Parameter(Mandatory = $true)]
     [string]$CosmosDbAccountName,
 
-    [Parameter(Mandatory=$true)]
+    [Parameter(Mandatory = $true)]
     [string]$DatabaseName,
 
-    [Parameter(Mandatory=$true)]
+    [Parameter(Mandatory = $true)]
     [string]$ContainerName,
 
-    [Parameter(Mandatory=$true)]
+    [Parameter(Mandatory = $true)]
     [string]$ConfigsPath,
     
-    [Parameter(Mandatory=$true)]
+    [Parameter(Mandatory = $true)]
     [string]$ImagesBlobUploadResultsJson
 )
 
@@ -33,9 +33,12 @@ param (
 Import-Module Az.Accounts
 Import-Module Az.CosmosDB
 
+# Add System.Web assembly for HttpUtility
+Add-Type -AssemblyName System.Web
+
 # Output parameters for debugging
 Write-Output "Parameters:"
-Write-Output "  Resource Group Name: $RessourceGroupName"
+Write-Output "  Resource Group Name: $ResourceGroupName"
 Write-Output "  Cosmos DB Account: $CosmosDbAccountName"
 Write-Output "  Database Name: $DatabaseName"
 Write-Output "  Container Name: $ContainerName"
@@ -65,8 +68,8 @@ foreach ($result in $imageUploadResults) {
     # Get the base filename without extension
     $fileName = [System.IO.Path]::GetFileNameWithoutExtension($result.FileName)
     $imageBlobInfoMap[$fileName] = @{
-        BlobUrl = $result.BlobUrl
-        IsSuccess = $result.IsSuccess
+        BlobUrl      = $result.BlobUrl
+        IsSuccess    = $result.IsSuccess
         ErrorMessage = $result.ErrorMessage
     }
 }
@@ -81,14 +84,14 @@ if ($jsonFiles.Count -eq 0) {
 Write-Output "Found $($jsonFiles.Count) JSON files to update"
 
 # Retrieve the Cosmos DB informations
-$cosmosDbContext = Get-AzCosmosDBAccount -ResourceGroupName $RessourceGroupName -Name $CosmosDbAccountName
+$cosmosDbContext = Get-AzCosmosDBAccount -ResourceGroupName $ResourceGroupName -Name $CosmosDbAccountName
 if ($null -eq $cosmosDbContext) {
     Write-Error "Failed to get Cosmos DB account context"
     exit 1
 }
 
 $cosmosDbUri = $cosmosDbContext.DocumentEndpoint
-$cosmosDbKey = Get-AzCosmosDBAccountKey -ResourceGroupName $RessourceGroupName -Name $CosmosDbAccountName -Type "Keys" | Select-Object -ExpandProperty PrimaryMasterKey
+$cosmosDbKey = Get-AzCosmosDBAccountKey -ResourceGroupName $ResourceGroupName -Name $CosmosDbAccountName -Type "Keys" | Select-Object -ExpandProperty PrimaryMasterKey
 $restEndpoint = "$cosmosDbUri/dbs/$DatabaseName/colls/$ContainerName/docs"
 Write-Output "Rest endpoint for document: $restEndpoint"
 
@@ -102,50 +105,50 @@ $errorCount = 0
 $results = @()
 
 foreach ($jsonFile in $jsonFiles) {
+    # Read the JSON content
+    Write-Output "Processing file: $($jsonFile.Name)"
+    $jsonContent = Get-Content -Path $jsonFile.FullName -Raw | ConvertFrom-Json
+    
+    # Get and validate the document ID
+    $documentId = $jsonContent.id
+    if ([string]::IsNullOrEmpty($documentId)) {
+        throw "Document ID is missing in $($jsonFile.Name). The JSON document must have an 'id' property."
+    }
+    
+    # Get the base filename without extension
+    $baseFileName = [System.IO.Path]::GetFileNameWithoutExtension($jsonFile.Name)
+    
+    # Update the ImageUrl field
+    $imageUpdated = $false
+
+    if ($imageBlobInfoMap.ContainsKey($baseFileName)) {
+        $imageBlobInfo = $imageBlobInfoMap[$baseFileName]
+        $imageBlobUrl = $imageBlobInfo.BlobUrl
+        $imageBlobIsSuccess = $imageBlobInfo.IsSuccess
+        $imageBlobError = $imageBlobInfo.ErrorMessage
+        
+        Write-Output "Found blob info for $baseFileName (Success: $imageBlobIsSuccess)"
+
+        if ($imageBlobIsSuccess -eq $true -and (Get-Member -InputObject $jsonContent -Name "ImageUrl" -MemberType Properties)) {
+            $jsonContent.ImageUrl = $imageBlobUrl
+            $imageUpdated = $true
+            Write-Output "Updated $($jsonFile.Name) with blob URL"
+        }
+        
+        if ($imageUpdated) {
+            # Save the updated JSON file
+            $jsonContent | ConvertTo-Json -Depth 10 | Set-Content -Path $jsonFile.FullName
+            $imageUpdatedCount++
+        }
+    }
+    else {
+        Write-Warning "No matching blob info found for $baseFileName"
+        $imageBlobUrl = $null
+        $imageBlobIsSuccess = $false
+        $imageBlobError = "No blob information found"
+    }
+
     try {
-        # Read the JSON content
-        Write-Output "Processing file: $($jsonFile.Name)"
-        $jsonContent = Get-Content -Path $jsonFile.FullName -Raw | ConvertFrom-Json
-        
-        # Get and validate the document ID
-        $documentId = $jsonContent.id
-        if ([string]::IsNullOrEmpty($documentId)) {
-            throw "Document ID is missing in $($jsonFile.Name). The JSON document must have an 'id' property."
-        }
-        
-        # Get the base filename without extension
-        $baseFileName = [System.IO.Path]::GetFileNameWithoutExtension($jsonFile.Name)
-        
-        # Update the ImageUrl field
-        $imageUpdated = $false
-
-        if ($imageBlobInfoMap.ContainsKey($baseFileName)) {
-            $imageBlobInfo = $imageBlobInfoMap[$baseFileName]
-            $imageBlobUrl = $imageBlobInfo.BlobUrl
-            $imageBlobIsSuccess = $imageBlobInfo.IsSuccess
-            $imageBlobError = $imageBlobInfo.ErrorMessage
-            
-            Write-Output "Found blob info for $baseFileName (Success: $imageBlobIsSuccess)"
-
-            if ($imageBlobIsSuccess -eq $true -and (Get-Member -InputObject $jsonContent -Name "ImageUrl" -MemberType Properties)) {
-                $jsonContent.ImageUrl = $imageBlobUrl
-                $imageUpdated = $true
-                Write-Output "Updated $($jsonFile.Name) with blob URL"
-            }
-            
-            if ($imageUpdated) {
-                # Save the updated JSON file
-                $jsonContent | ConvertTo-Json -Depth 10 | Set-Content -Path $jsonFile.FullName
-                $imageUpdatedCount++
-            }
-        }
-        else {
-            Write-Warning "No matching blob info found for $baseFileName"
-            $imageBlobUrl = $null
-            $imageBlobIsSuccess = $false
-            $imageBlobError = "No blob information found"
-        }
-        
         # Setup the request to upload the document to Cosmos DB
         $documentUri = "$restEndpoint/$documentId"
         $dateUtc = [DateTime]::UtcNow.ToString("r")
@@ -160,25 +163,28 @@ foreach ($jsonFile in $jsonFiles) {
             )
         )
         $headers = @{
-            "Authorization" = $authHeader
-            "x-ms-version" = "2018-12-31"
-            "x-ms-date" = $dateUtc
+            "Authorization"             = $authHeader
+            "x-ms-version"              = "2018-12-31"
+            "x-ms-date"                 = $dateUtc
             "x-ms-documentdb-is-upsert" = "true"
-        }
+        }  
         
         # Send the document to Cosmos DB with upsert operation
         Write-Output "Upload document with ID: $documentId"
         $response = Invoke-RestMethod -Uri $documentUri -Method Put -Headers $headers -Body $jsonString -ContentType "application/json"
+
+        # Check if the response contains an id property to confirm success
+        $isSuccess = $null -ne $response -and $null -ne $response.id -and $response.id -eq $documentId
         
         $results += [PSCustomObject]@{
-            FileName = $jsonFile.Name
-            DocumentId = $documentId
-            DocumentIsSuccess = $true
-            DocumentError = $null
-            ImageBlobUrl = $imageBlobUrl
+            FileName           = $jsonFile.Name
+            DocumentId         = $documentId
+            DocumentIsSuccess  = $isSuccess
+            DocumentError      = $null
+            ImageBlobUrl       = $imageBlobUrl
             ImageBlobIsSuccess = $imageBlobIsSuccess
-            ImageBlobError = $imageBlobError
-            IsImageUpdated = $imageUpdated
+            ImageBlobError     = $imageBlobError
+            IsImageUpdated     = $imageUpdated
         }
         
         Write-Output "Uploaded document to Cosmos DB with ID: $documentId"
@@ -189,14 +195,14 @@ foreach ($jsonFile in $jsonFiles) {
         Write-Error "Failed to process $($jsonFile.Name): $errorMessage"
         
         $results += [PSCustomObject]@{
-            FileName = $jsonFile.Name
-            DocumentId = $documentId
-            DocumentIsSuccess = $false
-            DocumentError = $errorMessage
-            ImageBlobUrl = $imageBlobUrl
+            FileName           = $jsonFile.Name
+            DocumentId         = $documentId
+            DocumentIsSuccess  = $false
+            DocumentError      = $errorMessage
+            ImageBlobUrl       = $imageBlobUrl
             ImageBlobIsSuccess = $imageBlobIsSuccess
-            ImageBlobError = $imageBlobError
-            IsImageUpdated = $imageUpdated
+            ImageBlobError     = $imageBlobError
+            IsImageUpdated     = $imageUpdated
         }
         
         $errorCount++
@@ -214,7 +220,5 @@ Write-Output "  Updated with blob URLs: $imageUpdatedCount"
 Write-Output "  Uploaded to Cosmos DB: $uploadedCount"
 Write-Output "  Failed: $errorCount"
 
-# Convert results to JSON and output as Azure DevOps task variable
-$jsonResults = $results | ConvertTo-Json -Depth 5 -Compress
-Write-Output "##vso[task.setvariable variable=DocumentUploadResults;isOutput=true]$jsonResults"
-Write-Output "Results exported to DocumentUploadResults task variable"
+# Export results to CSV for artifact publishing
+$results | Export-Csv -Path "$(Build.SourcesDirectory)/json-upload-results.csv" -NoTypeInformation

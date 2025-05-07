@@ -61,8 +61,7 @@ stages:
               ScriptType: "InlineScript"
               Inline: |
                 # Get the current service principal ID
-                $spnConnection = Get-AutomationVariable -Name 'AzureRunAsConnection'
-                $clientId = $spnConnection.ApplicationId
+                $clientId = (Get-AzContext).Account.Id
 
                 Write-Output "Service Principal Client ID: $clientId"
 
@@ -105,7 +104,7 @@ stages:
               azureSubscription: "$(armServiceConnectionName)"
               ScriptPath: "$(Build.SourcesDirectory)/eng/WildGrowth.CICD/scripts/upload-blob-assets.ps1"
               ScriptArguments: >-
-                -RessourceGroupName "$(resourceGroupName)"
+                -ResourceGroupName "$(resourceGroupName)"
                 -StorageAccountName "$(storageAccountName)"
                 -ContainerName "$(storageContainerName)"
                 -AssetsFolderPath "$(assetsPath)"
@@ -119,7 +118,7 @@ stages:
               azureSubscription: "$(armServiceConnectionName)"
               ScriptPath: "$(Build.SourcesDirectory)/eng/WildGrowth.CICD/scripts/upload-document-config.ps1"
               ScriptArguments: >-
-                -RessourceGroupName "$(resourceGroupName)"
+                -ResourceGroupName "$(resourceGroupName)"
                 -CosmosDbAccountName "$(cosmosDbAccountName)"
                 -DatabaseName "$(cosmosDbDatabaseName)"
                 -ContainerName "$(cosmosDbConfigContainerName)"

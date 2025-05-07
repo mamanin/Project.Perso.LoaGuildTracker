@@ -6,16 +6,16 @@
 # -----------------------------------------------------------------------
 
 param (
-    [Parameter(Mandatory=$true)]
-    [string]$RessourceGroupName,
+    [Parameter(Mandatory = $true)]
+    [string]$ResourceGroupName,
 
-    [Parameter(Mandatory=$true)]
+    [Parameter(Mandatory = $true)]
     [string]$StorageAccountName,
 
-    [Parameter(Mandatory=$true)]
+    [Parameter(Mandatory = $true)]
     [string]$ContainerName,
 
-    [Parameter(Mandatory=$true)]
+    [Parameter(Mandatory = $true)]
     [string]$AssetsFolderPath
 )
 
@@ -26,27 +26,27 @@ param (
 # Helper function to get MIME type based on file extension
 function Get-MimeType {
     param (
-        [Parameter(Mandatory=$true)]
+        [Parameter(Mandatory = $true)]
         [string]$FileName
     )
 
     $extension = [System.IO.Path]::GetExtension($FileName).ToLower()
     
     switch ($extension) {
-        ".jpg"  { return "image/jpeg" }
+        ".jpg" { return "image/jpeg" }
         ".jpeg" { return "image/jpeg" }
-        ".png"  { return "image/png" }
-        ".gif"  { return "image/gif" }
-        ".bmp"  { return "image/bmp" }
-        ".svg"  { return "image/svg+xml" }
+        ".png" { return "image/png" }
+        ".gif" { return "image/gif" }
+        ".bmp" { return "image/bmp" }
+        ".svg" { return "image/svg+xml" }
         ".webp" { return "image/webp" }
-        ".pdf"  { return "application/pdf" }
-        ".zip"  { return "application/zip" }
+        ".pdf" { return "application/pdf" }
+        ".zip" { return "application/zip" }
         ".json" { return "application/json" }
-        ".txt"  { return "text/plain" }
+        ".txt" { return "text/plain" }
         ".html" { return "text/html" }
-        ".css"  { return "text/css" }
-        ".js"   { return "application/javascript" }
+        ".css" { return "text/css" }
+        ".js" { return "application/javascript" }
         default { return "application/octet-stream" }
     }
 }
@@ -61,7 +61,7 @@ Import-Module Az.Storage
 
 # Output parameters for debugging
 Write-Output "Parameters:"
-Write-Output "  Resource Group Name: $RessourceGroupName"
+Write-Output "  Resource Group Name: $ResourceGroupName"
 Write-Output "  Storage Account: $StorageAccountName"
 Write-Output "  Container: $ContainerName"
 Write-Output "  Assets Folder: $AssetsFolderPath"
@@ -81,7 +81,7 @@ if ($assetFiles.Count -eq 0) {
 Write-Output "Found $($assetFiles.Count) files to upload"
 
 # Get storage account context
-$storageContext = (Get-AzStorageAccount -ResourceGroupName $RessourceGroupName -Name $StorageAccountName).Context
+$storageContext = (Get-AzStorageAccount -ResourceGroupName $ResourceGroupName -Name $StorageAccountName).Context
 if ($null -eq $storageContext) {
     Write-Error "Failed to get storage account context"
     exit 1
@@ -105,11 +105,11 @@ $results = @()
 foreach ($file in $assetFiles) {
     try {
         $blobProperties = @{
-            File      = $file.FullName
-            Container = $ContainerName
-            Blob      = $file.Name
-            Context   = $storageContext
-            Force     = true
+            File       = $file.FullName
+            Container  = $ContainerName
+            Blob       = $file.Name
+            Context    = $storageContext
+            Force      = true
             Properties = @{
                 ContentType = Get-MimeType -FileName $file.Name
             }
@@ -120,9 +120,9 @@ foreach ($file in $assetFiles) {
         $blobUrl = $blob.ICloudBlob.Uri.AbsoluteUri
         
         $results += [PSCustomObject]@{
-            FileName = $file.Name
-            BlobUrl  = $blobUrl
-            IsSuccess = $true
+            FileName     = $file.Name
+            BlobUrl      = $blobUrl
+            IsSuccess    = $true
             ErrorMessage = $null
         }
         
@@ -131,9 +131,9 @@ foreach ($file in $assetFiles) {
     }
     catch {
         $results += [PSCustomObject]@{
-            FileName = $file.Name
-            BlobUrl  = ""
-            IsSuccess = $false
+            FileName     = $file.Name
+            BlobUrl      = ""
+            IsSuccess    = $false
             ErrorMessage = "Error: $_"
         }
         
