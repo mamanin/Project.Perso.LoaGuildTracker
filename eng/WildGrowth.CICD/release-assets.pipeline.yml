@@ -73,6 +73,7 @@ stages:
           azureSubscription: '$(armServiceConnectionName)'
           ScriptPath: '$(Build.SourcesDirectory)/eng/WildGrowth.CICD/scripts/upload-assets.ps1'
           ScriptArguments: >-
+            -StorageAccountName "$(resourceGroupName)"
             -StorageAccountName "$(storageAccountName)"
             -ContainerName "$(storageContainerName)"
             -AssetsFolderPath "$(assetsPath)"

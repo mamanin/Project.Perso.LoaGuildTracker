@@ -3,6 +3,9 @@
 
 param (
     [Parameter(Mandatory=$true)]
+    [string]$RessourceGroupName,
+
+    [Parameter(Mandatory=$true)]
     [string]$StorageAccountName,
 
     [Parameter(Mandatory=$true)]
@@ -18,6 +21,7 @@ Import-Module Az.Storage
 
 # Output parameters for debugging
 Write-Output "Parameters:"
+Write-Output "  Ressource Group Name: $RessourceGroupName"
 Write-Output "  Storage Account: $StorageAccountName"
 Write-Output "  Container: $ContainerName"
 Write-Output "  Assets Folder: $AssetsFolderPath"
@@ -39,7 +43,7 @@ if ($assetFiles.Count -eq 0) {
 Write-Output "Found $($assetFiles.Count) files to upload"
 
 # Get storage account context
-$storageContext = (Get-AzStorageAccount -ResourceGroupName $env:RESOURCE_GROUP_NAME -Name $StorageAccountName).Context
+$storageContext = (Get-AzStorageAccount -ResourceGroupName $RessourceGroupName -Name $StorageAccountName).Context
 
 if ($null -eq $storageContext) {
     Write-Error "Failed to get storage account context"
