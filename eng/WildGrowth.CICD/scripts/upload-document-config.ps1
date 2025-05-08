@@ -185,11 +185,12 @@ foreach ($jsonFile in $jsonFiles) {
             CollectionId = $ContainerName
             DocumentBody = $jsonContent
             PartitionKey = $jsonContent.Type
+            Upsert       = $true
         }
         
         # Upload document to Cosmos DB using New-CosmosDbDocument
         Write-Output "Uploading document with ID: $documentId"
-        $response = New-CosmosDbDocument @cosmosParams
+        $response = New-CosmosDbDocument @cosmosParams -Debug -Verbose
 
         # Check if the response contains an id property to confirm success
         $isSuccess = $null -ne $response -and $null -ne $response.id -and $response.id -eq $documentId
