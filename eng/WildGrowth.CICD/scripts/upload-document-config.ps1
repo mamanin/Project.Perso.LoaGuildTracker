@@ -32,6 +32,7 @@ param (
 # Import Azure PowerShell modules
 Import-Module Az.Accounts
 Import-Module Az.CosmosDB
+Import-Module CosmosDB
 
 # Add System.Web assembly for HttpUtility
 Add-Type -AssemblyName System.Web
@@ -84,13 +85,11 @@ if ($jsonFiles.Count -eq 0) {
 Write-Output "Found $($jsonFiles.Count) JSON files to update"
 
 # Retrieve the Cosmos DB information
-$cosmosDbContext = Get-AzCosmosDBAccount -ResourceGroupName $ResourceGroupName -Name $CosmosDbAccountName
-if ($null -eq $cosmosDbContext) {
+$cosmosDbAccount = Get-AzCosmosDBAccount -ResourceGroupName $ResourceGroupName -Name $CosmosDbAccountName
+if ($null -eq $cosmosDbAccount) {
     Write-Error "Failed to get Cosmos DB account context"
     exit 1
 }
-
-$cosmosDbUri = $cosmosDbContext.DocumentEndpoint
 
 # Get the Azure context from the service connection
 $azContext = Get-AzContext
@@ -104,14 +103,33 @@ try {
     $token = Get-AzAccessToken -ResourceUrl "https://cosmos.azure.com/"
     Write-Output "Successfully acquired Azure AD token for Cosmos DB"
     $authToken = $token.Token
+    
+    # Create the Cosmos DB context using token-based authentication
+    # The URI format follows the pattern: https://<account>.documents.azure.com/
+    $cosmosDbUri = $cosmosDbAccount.DocumentEndpoint
+    
+    # Create the Cosmos DB context 
+    $cosmosDbContext = New-CosmosDbContext -Uri $cosmosDbUri -Database $DatabaseName -Token $authToken
+    
+    Write-Output "Successfully created Cosmos DB context using token authentication"
+    
+    # Check container existence first
+    try {
+        Get-CosmosDbCollection -Context $cosmosDbContext -Id $ContainerName -ErrorAction Stop | Out-Null
+        Write-Output "Verified container exists: $ContainerName"
+    }
+    catch {
+        Write-Error "Container '$ContainerName' does not exist in database '$DatabaseName' or access issue: $_"
+        throw
+    }
 }
 catch {
-    $errorMessage = "Failed to acquire Azure AD token for Cosmos DB: $_"
+    $errorMessage = "Failed to establish Cosmos DB connection: $_"
     Write-Error $errorMessage
     throw $errorMessage
 }
-$restEndpoint = "$cosmosDbUri/dbs/$DatabaseName/colls/$ContainerName/docs"
-Write-Output "Rest endpoint for document: $restEndpoint"
+
+Write-Output "Cosmos DB connection established for database: $DatabaseName, container: $ContainerName"
 
 # -----------------------------------------------------------------------
 # Update JSON files and upload to Cosmos DB
@@ -167,21 +185,16 @@ foreach ($jsonFile in $jsonFiles) {
     }
 
     try {
-        # Setup the request to upload the document to Cosmos DB
-        $documentUri = "$restEndpoint/$documentId"
-        $dateUtc = [DateTime]::UtcNow.ToString("r")
-        $jsonString = $jsonContent | ConvertTo-Json -Depth 10
-          # Create headers with Azure AD token authentication
-        $headers = @{
-            "x-ms-version"              = "2018-12-31"
-            "x-ms-date"                 = $dateUtc
-            "x-ms-documentdb-is-upsert" = "true"
-            "Authorization"             = "Bearer $authToken"
+        $cosmosParams = @{
+            Context      = $cosmosDbContext
+            CollectionId = $ContainerName
+            DocumentBody = $jsonContent
+            Upsert       = $true
         }
         
-        # Send the document to Cosmos DB with upsert operation
-        Write-Output "Upload document with ID: $documentId"
-        $response = Invoke-RestMethod -Uri $documentUri -Method Put -Headers $headers -Body $jsonString -ContentType "application/json"
+        # Upload document to Cosmos DB using New-CosmosDbDocument
+        Write-Output "Uploading document with ID: $documentId"
+        $response = New-CosmosDbDocument @cosmosParams
 
         # Check if the response contains an id property to confirm success
         $isSuccess = $null -ne $response -and $null -ne $response.id -and $response.id -eq $documentId
