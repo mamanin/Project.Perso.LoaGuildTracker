@@ -184,6 +184,7 @@ foreach ($jsonFile in $jsonFiles) {
             Context      = $cosmosDbContext
             CollectionId = $ContainerName
             DocumentBody = $jsonContent
+            PartitionKey = $jsonContent.Type
         }
         
         # Upload document to Cosmos DB using New-CosmosDbDocument
