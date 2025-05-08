@@ -99,15 +99,8 @@ Write-Output "Tenant: $($azContext.Tenant.Id)"
 
 # Use Azure AD token-based authentication for Cosmos DB
 try {
-    # Get a token for the Cosmos DB resource
-    $token = Get-AzAccessToken -ResourceUrl "https://cosmos.azure.com/"
-    $secureToken = ConvertTo-SecureString -String $token.Token -AsPlainText -Force
-    Write-Output "Successfully acquired Azure AD token for Cosmos DB"
-    
     # Create the Cosmos DB context
-    $currentDateTime = Get-Date
-    $cosmosToken = New-CosmosDbContextToken -Resource "dbs" -Token $secureToken -TimeStamp $currentDateTime
-    $cosmosDbContext = New-CosmosDbContext -Uri $cosmosDbAccount.DocumentEndpoint -Database $DatabaseName -Token $cosmosToken
+    $cosmosDbContext = New-CosmosDbContext -Account $cosmosDbAccount.DocumentEndpoint -Database $DatabaseName -ResourceGroupName $ResourceGroupName -MasterKeyType 'PrimaryMasterKey'
     Write-Output "Successfully created Cosmos DB context using token authentication"
     
     try {
