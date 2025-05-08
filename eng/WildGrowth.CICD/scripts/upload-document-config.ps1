@@ -104,16 +104,13 @@ try {
     Write-Output "Successfully acquired Azure AD token for Cosmos DB"
     $authToken = $token.Token
     
-    # Create the Cosmos DB context using token-based authentication
-    # The URI format follows the pattern: https://<account>.documents.azure.com/
+    #Create the Cosmos DB context
     $cosmosDbUri = $cosmosDbAccount.DocumentEndpoint
-    
-    # Create the Cosmos DB context 
-    $cosmosDbContext = New-CosmosDbContext -Uri $cosmosDbUri -Database $DatabaseName -Token $authToken
+    $cosmosToken = New-CosmosDbContextToken -Resource "dbs" -Token $authToken -TimeToLive 3600
+    $cosmosDbContext = New-CosmosDbContext -Uri $cosmosDbUri -Database $DatabaseName -Token $cosmosToken
     
     Write-Output "Successfully created Cosmos DB context using token authentication"
     
-    # Check container existence first
     try {
         Get-CosmosDbCollection -Context $cosmosDbContext -Id $ContainerName -ErrorAction Stop | Out-Null
         Write-Output "Verified container exists: $ContainerName"
