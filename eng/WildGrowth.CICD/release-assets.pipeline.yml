@@ -92,12 +92,7 @@ stages:
 
                 # Assign Cosmos DB roles for document operations
                 $cosmosDbAccount = Get-AzCosmosDBAccount -ResourceGroupName "$(resourceGroupName)" -Name "$(cosmosDbAccountName)"
-                $cosmosDbAccountId = $cosmosDbAccount.Id
-                Write-Output "Cosmos DB Account ID: $cosmosDbAccountId"
-
-                Write-Output "Assigning DocumentDB Account Contributor role..."
-                New-AzRoleAssignment -ObjectId $objectId -RoleDefinitionName "DocumentDB Account Contributor" -Scope $cosmosDbAccountId
-                Write-Output "Role 'DocumentDB Account Contributor' assigned successfully"
+                Write-Output "Cosmos DB Account: $($cosmosDbAccount.Name)"
 
                 Write-Output "Assigning Cosmos DB Built-in Data Contributor role..."
                 # Cosmos DB Built-in Data Contributor role ID: 00000000-0000-0000-0000-000000000002
@@ -181,17 +176,7 @@ stages:
                 Write-Output "Role 'Storage Blob Data Contributor' removed successfully"
                 # Get Cosmos DB account
                 $cosmosDbAccount = Get-AzCosmosDBAccount -ResourceGroupName "$(resourceGroupName)" -Name "$(cosmosDbAccountName)"
-                $cosmosDbAccountId = $cosmosDbAccount.Id
                 Write-Output "Cosmos DB Account: $($cosmosDbAccount.Name)"
-                Write-Output "Cosmos DB Account ID: $cosmosDbAccountId"
-                
-                # Remove the DocumentDB Account Contributor role assignment
-                Write-Output "Removing DocumentDB Account Contributor role..."
-                $docDbRoleAssignments = Get-AzRoleAssignment -ObjectId $servicePrincipal -RoleDefinitionName "DocumentDB Account Contributor" -Scope $cosmosDbAccountId
-                foreach ($assignment in $docDbRoleAssignments) {
-                    Remove-AzRoleAssignment -ObjectId $servicePrincipal -RoleDefinitionName "DocumentDB Account Contributor" -Scope $cosmosDbAccountId
-                }
-                Write-Output "Role 'DocumentDB Account Contributor' removed successfully"
                 
                 # Remove the Cosmos DB Built-in Data Contributor role assignment
                 Write-Output "Removing Cosmos DB Built-in Data Contributor role..."
