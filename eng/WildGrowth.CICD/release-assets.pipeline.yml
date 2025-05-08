@@ -144,8 +144,8 @@ stages:
           - task: PublishBuildArtifacts@1
             displayName: "Publish Update Results"
             inputs:
-              PathtoPublish: "$(Build.SourcesDirectory)/json-upload-results.csv"
-              ArtifactName: "JsonUpdateResults"
+              PathtoPublish: "$(Build.SourcesDirectory)/deploy-assets-result.csv"
+              ArtifactName: "AssetsDeployResult"
               publishLocation: "Container"
 
           # Remove all assigned roles from service principal

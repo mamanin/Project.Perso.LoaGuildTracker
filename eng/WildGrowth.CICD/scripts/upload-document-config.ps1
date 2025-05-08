@@ -244,4 +244,4 @@ Write-Output "  Uploaded to Cosmos DB: $uploadedCount"
 Write-Output "  Failed: $errorCount"
 
 # Export results to CSV for artifact publishing
-$results | Export-Csv -Path "$(Build.SourcesDirectory)/json-upload-results.csv" -NoTypeInformation
+$results | Export-Csv -Path "deploy-assets-result.csv" -NoTypeInformation
