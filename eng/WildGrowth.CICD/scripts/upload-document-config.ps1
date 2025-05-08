@@ -178,13 +178,18 @@ foreach ($jsonFile in $jsonFiles) {
         if ([string]::IsNullOrEmpty($documentId)) {
             throw "Document ID is missing or empty"
         }
+        
+        $jsonString = $jsonContent | ConvertTo-Json -Depth 10 -Compress
+        $cleanJsonContent = $jsonString | ConvertFrom-Json
+
+        Write-Output "Uploading document : $($jsonString)"
 
         # Set up parameters for Cosmos DB document upload
         $cosmosParams = @{
             Context      = $cosmosDbContext
             CollectionId = $ContainerName
-            DocumentBody = $jsonContent
-            PartitionKey = $jsonContent.Type
+            DocumentBody = $cleanJsonContent
+            PartitionKey = $cleanJsonContent.Type
             Upsert       = $true
         }
         
