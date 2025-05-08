@@ -104,8 +104,9 @@ try {
     $secureToken = ConvertTo-SecureString -String $token.Token -AsPlainText -Force
     Write-Output "Successfully acquired Azure AD token for Cosmos DB"
     
-    #Create the Cosmos DB context
-    $cosmosToken = New-CosmosDbContextToken -Resource "dbs" -Token $secureToken
+    # Create the Cosmos DB context
+    $currentDateTime = Get-Date
+    $cosmosToken = New-CosmosDbContextToken -Resource "dbs" -Token $secureToken -TimeStamp $currentDateTime
     $cosmosDbContext = New-CosmosDbContext -Uri $cosmosDbAccount.DocumentEndpoint -Database $DatabaseName -Token $cosmosToken
     Write-Output "Successfully created Cosmos DB context using token authentication"
     
