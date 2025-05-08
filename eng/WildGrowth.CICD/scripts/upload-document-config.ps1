@@ -34,9 +34,6 @@ Import-Module Az.Accounts
 Import-Module Az.CosmosDB
 Import-Module CosmosDB
 
-# Add System.Web assembly for HttpUtility
-Add-Type -AssemblyName System.Web
-
 # Output parameters for debugging
 Write-Output "Parameters:"
 Write-Output "  Resource Group Name: $ResourceGroupName"
@@ -102,20 +99,9 @@ try {
     # Create the Cosmos DB context
     $cosmosDbContext = New-CosmosDbContext -Account $CosmosDbAccountName -Database $DatabaseName -ResourceGroupName $ResourceGroupName -MasterKeyType 'PrimaryMasterKey'
     Write-Output "Successfully created Cosmos DB context"
-    
-    try {
-        Get-CosmosDbCollection -Context $cosmosDbContext -Id $ContainerName -ErrorAction Stop | Out-Null
-        Write-Output "Verified container exists: $ContainerName"
-    }
-    catch {
-        Write-Error "Container '$ContainerName' does not exist in database '$DatabaseName' or access issue: $_"
-        throw
-    }
 }
 catch {
-    $errorMessage = "Failed to establish Cosmos DB connection: $_"
-    Write-Error $errorMessage
-    throw $errorMessage
+    throw "Failed to establish Cosmos DB connection: $_"
 }
 
 Write-Output "Cosmos DB connection established for database: $DatabaseName, container: $ContainerName"
@@ -174,7 +160,6 @@ foreach ($jsonFile in $jsonFiles) {
     }
 
     try {
-        # Ensure the document has a valid ID
         if ([string]::IsNullOrEmpty($documentId)) {
             throw "Document ID is missing or empty"
         }
@@ -194,13 +179,13 @@ foreach ($jsonFile in $jsonFiles) {
         
         # Upload document to Cosmos DB using New-CosmosDbDocument
         Write-Output "Uploading document with ID: $documentId"
-        $response = New-CosmosDbDocument @cosmosParams -Debug -Verbose
+        $response = New-CosmosDbDocument @cosmosParams
 
         # Check if the response contains an id property to confirm success
         $isSuccess = $null -ne $response -and $null -ne $response.id -and $response.id -eq $documentId
         
         $results += [PSCustomObject]@{
-            FileName           = $jsonFile.Name
+            FileName           = $baseFileName
             DocumentId         = $documentId
             DocumentIsSuccess  = $isSuccess
             DocumentError      = $null
@@ -218,7 +203,7 @@ foreach ($jsonFile in $jsonFiles) {
         Write-Error "Failed to process $($jsonFile.Name): $errorMessage"
 
         $results += [PSCustomObject]@{
-            FileName           = $jsonFile.Name
+            FileName           = $baseFileName
             DocumentId         = $documentId
             DocumentIsSuccess  = $false
             DocumentError      = $errorMessage
@@ -235,13 +220,6 @@ foreach ($jsonFile in $jsonFiles) {
 # -----------------------------------------------------------------------
 # Output Results
 # -----------------------------------------------------------------------
-
-# Summary
-Write-Output "Update and upload summary:"
-Write-Output "  Total JSON files: $($jsonFiles.Count)"
-Write-Output "  Updated with blob URLs: $imageUpdatedCount"
-Write-Output "  Uploaded to Cosmos DB: $uploadedCount"
-Write-Output "  Failed: $errorCount"
 
 # Export results to CSV for artifact publishing
 $results | Export-Csv -Path "deploy-assets-result.csv" -NoTypeInformation
