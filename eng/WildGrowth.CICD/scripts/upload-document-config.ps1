@@ -101,7 +101,7 @@ Write-Output "Tenant: $($azContext.Tenant.Id)"
 try {
     # Create the Cosmos DB context
     $cosmosDbContext = New-CosmosDbContext -Account $CosmosDbAccountName -Database $DatabaseName -ResourceGroupName $ResourceGroupName -MasterKeyType 'PrimaryMasterKey'
-    Write-Output "Successfully created Cosmos DB context using token authentication"
+    Write-Output "Successfully created Cosmos DB context"
     
     try {
         Get-CosmosDbCollection -Context $cosmosDbContext -Id $ContainerName -ErrorAction Stop | Out-Null
@@ -174,10 +174,20 @@ foreach ($jsonFile in $jsonFiles) {
     }
 
     try {
+        # Ensure the document has a valid ID
+        if ([string]::IsNullOrEmpty($documentId)) {
+            throw "Document ID is missing or empty"
+        }
+
+        # Convert the document to JSON string and back to ensure it's valid JSON
+        $jsonString = $jsonContent | ConvertTo-Json -Depth 10
+        $cleanJsonContent = $jsonString | ConvertFrom-Json
+
+        # Set up parameters for Cosmos DB document upload
         $cosmosParams = @{
             Context      = $cosmosDbContext
             CollectionId = $ContainerName
-            DocumentBody = $jsonContent
+            DocumentBody = $cleanJsonContent
             Upsert       = $true
         }
         
@@ -203,8 +213,15 @@ foreach ($jsonFile in $jsonFiles) {
         $uploadedCount++
     }
     catch {
-        $errorMessage = $_.ToString()
+        $errorMessage = $_.Exception.Message
         Write-Error "Failed to process $($jsonFile.Name): $errorMessage"
+        
+        # Check for specific Cosmos DB errors
+        if ($errorMessage -match "400" -or $errorMessage -match "Bad Request") {
+            Write-Warning "Check if the document format is valid and all required properties are present"
+        } elseif ($errorMessage -match "403" -or $errorMessage -match "Forbidden") {
+            Write-Warning "Check if the service principal has the right permissions on Cosmos DB"
+        }
         
         $results += [PSCustomObject]@{
             FileName           = $jsonFile.Name
