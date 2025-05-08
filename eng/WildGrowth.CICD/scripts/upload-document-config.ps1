@@ -180,7 +180,6 @@ foreach ($jsonFile in $jsonFiles) {
         }
         
         $jsonString = $jsonContent | ConvertTo-Json -Depth 10 -Compress
-        $cleanJsonContent = $jsonString | ConvertFrom-Json
 
         Write-Output "Uploading document : $($jsonString)"
 
@@ -188,8 +187,8 @@ foreach ($jsonFile in $jsonFiles) {
         $cosmosParams = @{
             Context      = $cosmosDbContext
             CollectionId = $ContainerName
-            DocumentBody = $cleanJsonContent
-            PartitionKey = $cleanJsonContent.Type
+            DocumentBody = $jsonString
+            PartitionKey = $jsonContent.Type
             Upsert       = $true
         }
         
