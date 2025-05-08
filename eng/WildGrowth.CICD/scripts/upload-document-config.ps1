@@ -105,7 +105,7 @@ try {
     Write-Output "Successfully acquired Azure AD token for Cosmos DB"
     
     #Create the Cosmos DB context
-    $cosmosToken = New-CosmosDbContextToken -Resource "dbs" -Token $secureToken -TimeToLive 3600
+    $cosmosToken = New-CosmosDbContextToken -Resource "dbs" -Token $secureToken
     $cosmosDbContext = New-CosmosDbContext -Uri $cosmosDbAccount.DocumentEndpoint -Database $DatabaseName -Token $cosmosToken
     Write-Output "Successfully created Cosmos DB context using token authentication"
     
