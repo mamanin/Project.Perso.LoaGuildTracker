@@ -51,5 +51,8 @@ $cosmosRoleAssignment = New-AzCosmosDBSqlRoleAssignment -AccountName $cosmosDbAc
 # Output Results
 # -----------------------------------------------------------------------
 
+Write-Output "Service Principal ID: $($servicePrincipal.Id)"
+Write-Output "Cosmos DB Role Assignment ID: $($cosmosRoleAssignment.Id)"
+
 Write-Output "##vso[task.setvariable variable=ServicePrincipalId;isOutput=true]$($servicePrincipal.Id)"
 Write-Output "##vso[task.setvariable variable=CosmosDbRoleAssignmentId;isOutput=true]$($cosmosRoleAssignment.Id)"

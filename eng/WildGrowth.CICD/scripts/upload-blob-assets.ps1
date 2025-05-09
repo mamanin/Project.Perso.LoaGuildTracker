@@ -70,6 +70,7 @@ if ($assetFiles.Count -eq 0) {
     Write-Warning "No files found in the assets folder: $AssetsFolderPath"
     exit 0
 }
+Write-Debug "Found $($assetFiles.Count) files in the assets folder: $AssetsFolderPath"
 
 # Get storage account context
 $storageContext = (Get-AzStorageAccount -ResourceGroupName $ResourceGroupName -Name $StorageAccountName).Context
@@ -93,6 +94,8 @@ $results = @()
 
 foreach ($file in $assetFiles) {
     try {
+        Write-Debug "Processing file: $($file.FullName)"
+
         $blobProperties = @{
             File       = $file.FullName
             Container  = $ContainerName
@@ -104,7 +107,11 @@ foreach ($file in $assetFiles) {
             }
         }
 
+        Write-Debug "Uploading file: $($file.FullName) to blob: $($file.Name) with content type: $($blobProperties.Properties.ContentType)"
+
         $blob = Set-AzStorageBlobContent @blobProperties
+
+        Write-Debug "Uploaded file: $($file.FullName) to blob: $($blob.ICloudBlob.Uri.AbsoluteUri)"
 
         $results += [PSCustomObject]@{
             FileName     = $file.Name
@@ -114,6 +121,7 @@ foreach ($file in $assetFiles) {
         }
     }
     catch {
+        Write-Error "Failed to upload file: $($_.Exception.Message)"
         $results += [PSCustomObject]@{
             FileName     = $file.Name
             BlobUrl      = $null

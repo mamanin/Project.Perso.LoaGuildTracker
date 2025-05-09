@@ -26,8 +26,8 @@ param (
 # Setup
 # -----------------------------------------------------------------------
 
-if (-not $servicePrincipalClientId) {
-    Write-Error "Could not determine service principal client ID"
+if (-not $ServicePrincipalId) {
+    Write-Error "Could not determine service principal ID"
     exit 1
 }
 
