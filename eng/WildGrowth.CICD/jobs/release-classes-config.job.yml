@@ -63,7 +63,7 @@ jobs:
           azurePowerShellVersion: "LatestVersion"
         name: SetRoleStep
 
-      # Upload assets to blob storage
+      # Upload images assets to blob storage
       - task: AzurePowerShell@5
         displayName: "Upload Images Assets to Blob Storage"
         inputs:
@@ -76,6 +76,20 @@ jobs:
             -AssetsFolderPath "$(Build.SourcesDirectory)/eng/WildGrowth.Archives/Assets/Classes/Images"
           azurePowerShellVersion: "LatestVersion"
         name: UploadImagesAssetsStep
+
+      # Upload icons assets to blob storage
+      - task: AzurePowerShell@5
+        displayName: "Upload Icons Assets to Blob Storage"
+        inputs:
+          azureSubscription: "${{ parameters.azureSubscription }}"
+          ScriptPath: "$(Build.SourcesDirectory)/eng/WildGrowth.CICD/scripts/upload-blob-assets.ps1"
+          ScriptArguments: >-
+            -ResourceGroupName "${{ parameters.resourceGroupName }}"
+            -StorageAccountName "${{ parameters.storageAccountName }}"
+            -ContainerName "${{ parameters.storageContainerName }}"
+            -AssetsFolderPath "$(Build.SourcesDirectory)/eng/WildGrowth.Archives/Assets/Classes/Icons"
+          azurePowerShellVersion: "LatestVersion"
+        name: UploadIconsAssetsStep
 
       # Update JSON files with blob URLs and upload to Cosmos DB
       - task: AzurePowerShell@5
@@ -90,6 +104,7 @@ jobs:
             -ContainerName "${{ parameters.cosmosDbConfigContainerName }}"
             -ConfigsPath "$(Build.SourcesDirectory)/eng/WildGrowth.Archives/Configurations/Classes"
             -ImagesBlobUploadResultsJson '$(UploadImagesAssetsStep.BlobUploadResults)'
+            -IconsBlobUploadResultsJson '$(UploadIconsAssetsStep.BlobUploadResults)'
           azurePowerShellVersion: "LatestVersion"
 
       # Upload update results to build artifacts

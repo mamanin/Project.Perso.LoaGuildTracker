@@ -22,7 +22,10 @@ param (
     [string]$ConfigsPath,
     
     [Parameter(Mandatory = $true)]
-    [string]$ImagesBlobUploadResultsJson
+    [string]$ImagesBlobUploadResultsJson,
+    
+    [Parameter(Mandatory = $true)]
+    [string]$IconsBlobUploadResultsJson    
 )
 
 # -----------------------------------------------------------------------
@@ -61,7 +64,22 @@ foreach ($result in $imagesResult) {
     }
 }
 if ($imageBlobInfoMap.Count -eq 0) {
-    Write-Warning "No image upload results found in the provided JSON file: $ImagesBlobUploadResultsJson"
+    Write-Warning "No image upload results found in the provided JSON file."
+}
+
+# Retrieve the icons upload results from the task variable
+$iconBlobInfoMap = @{}
+$iconsResult = $IconsBlobUploadResultsJson | ConvertFrom-Json
+foreach ($result in $iconsResult) {
+    $fileName = [System.IO.Path]::GetFileNameWithoutExtension($result.FileName)
+    $iconBlobInfoMap[$fileName] = @{
+        BlobUrl      = $result.BlobUrl
+        IsSuccess    = $result.IsSuccess
+        ErrorMessage = $result.ErrorMessage
+    }
+}
+if ($iconBlobInfoMap.Count -eq 0) {
+    Write-Warning "No icon upload results found in the provided JSON file."
 }
 
 # Get all JSON files in the configs folder
@@ -99,6 +117,22 @@ foreach ($jsonFile in $jsonFiles) {
             ErrorMessage = "No blob information found for $baseFileName"
         }
     }
+
+    if ($iconBlobInfoMap.ContainsKey($baseFileName)) {
+        $iconBlobInfo = $iconBlobInfoMap[$baseFileName]
+
+        if ($iconBlobInfo.IsSuccess -eq $true -and (Get-Member -InputObject $jsonContent -Name "IconUrl" -MemberType Properties)) {
+            $jsonContent.IconUrl = $iconBlobInfo.BlobUrl
+            $updated = $true
+        }
+    }
+    else {
+        $iconBlobInfo = @{
+            BlobUrl      = $null
+            IsSuccess    = $false
+            ErrorMessage = "No blob information found for $baseFileName"
+        }
+    }
     
     # Save the updated JSON content back to the file if it was updated
     if ($updated) {
@@ -125,6 +159,9 @@ foreach ($jsonFile in $jsonFiles) {
             ImageBlobUrl          = $imageBlobInfo.BlobUrl
             IsImageReplaceSuccess = $imageBlobInfo.IsSuccess
             ImageReplaceError     = $imageBlobInfo.ErrorMessage
+            IconBlobUrl           = $iconBlobInfo.BlobUrl
+            IsIconReplaceSuccess  = $iconBlobInfo.IsSuccess
+            IconReplaceError      = $iconBlobInfo.ErrorMessage
         }
     }
     catch {
@@ -137,6 +174,9 @@ foreach ($jsonFile in $jsonFiles) {
             ImageBlobUrl          = $imageBlobInfo.BlobUrl
             IsImageReplaceSuccess = $imageBlobInfo.IsSuccess
             ImageReplaceError     = $imageBlobInfo.ErrorMessage
+            IconBlobUrl           = $iconBlobInfo.BlobUrl
+            IsIconReplaceSuccess  = $iconBlobInfo.IsSuccess
+            IconReplaceError      = $iconBlobInfo.ErrorMessage
         }
     }
 }
