@@ -129,4 +129,7 @@ foreach ($file in $assetFiles) {
 
 # Convert results to JSON and store as Azure DevOps variable
 $jsonResults = $results | ConvertTo-Json -Compress
+
+Write-Warning "jsonResults: $jsonResults"
+
 Write-Output "##vso[task.setvariable variable=BlobUploadResults;isOutput=true]$jsonResults"

@@ -83,14 +83,21 @@ foreach ($jsonFile in $jsonFiles) {
     # Replace the URL in the JSON content if it exists
     $updated = $false
 
+    Write-Warning "imageBlobInfoMap: $imageBlobInfoMap"
+
     if ($imageBlobInfoMap.ContainsKey($baseFileName)) {
         $imageBlobInfo = $imageBlobInfoMap[$baseFileName]
+        Write-Warning "imageBlobInfo: $imageBlobInfo"
+        Write-Warning "imageBlobInfo.IsSuccess: $($imageBlobInfo.IsSuccess)"
+        Write-Warning "imageBlobInfo.BlobUrl: $($imageBlobInfo.BlobUrl)"
+        Write-Warning "imageBlobInfo.ErrorMessage: $($imageBlobInfo.ErrorMessage)"
         
         if ($imageBlobInfo.IsSuccess -eq $true -and (Get-Member -InputObject $jsonContent -Name "ImageUrl" -MemberType Properties)) {
             $jsonContent.ImageUrl = $imageBlobInfo.BlobUrl
             $updated = $true
         }
-    } else {
+    }
+    else {
         $imageBlobInfo = @{
             BlobUrl      = $null
             IsSuccess    = $false
