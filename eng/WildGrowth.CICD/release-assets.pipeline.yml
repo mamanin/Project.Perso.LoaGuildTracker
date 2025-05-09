@@ -17,7 +17,6 @@ stages:
     jobs:
       - template: jobs/release-classes-config.job.yml
         parameters:
-          buildContext: "$(Build.SourcesDirectory)"
           azureSubscription: $(armServiceConnectionName)
           resourceGroupName: $(resourceGroupName)
           storageAccountName: $(storageAccountName)

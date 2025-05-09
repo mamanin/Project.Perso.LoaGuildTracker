@@ -1,9 +1,6 @@
 # Release classes configuration
 
 parameters:
-  # Root directory for Docker build context
-  - name: buildContext
-    type: string
   # Azure service connection name
   - name: azureSubscription
     type: string
@@ -25,15 +22,6 @@ parameters:
   # Azure Cosmos DB configuration container name
   - name: cosmosDbConfigContainerName
     type: string
-
-variables:
-  # Default assets folder path
-  - name: assetsPath
-    value: "$(Build.SourcesDirectory)/eng/WildGrowth.Archives/Assets/Classes/Images"
-
-  # JSON configuration files path
-  - name: configsPath
-    value: "$(Build.SourcesDirectory)/eng/WildGrowth.Archives/Configurations/Classes"
 
 jobs:
   - job: UploadClassAssets
@@ -85,7 +73,7 @@ jobs:
             -ResourceGroupName "${{ parameters.resourceGroupName }}"
             -StorageAccountName "${{ parameters.storageAccountName }}"
             -ContainerName "${{ parameters.storageContainerName }}"
-            -AssetsFolderPath "$(assetsPath)"
+            -AssetsFolderPath "$(Build.SourcesDirectory)/eng/WildGrowth.Archives/Assets/Classes/Images"
           azurePowerShellVersion: "LatestVersion"
         name: UploadImagesAssetsStep
 
@@ -100,7 +88,7 @@ jobs:
             -CosmosDbAccountName "${{ parameters.cosmosDbAccountName }}"
             -DatabaseName "${{ parameters.cosmosDbDatabaseName }}"
             -ContainerName "${{ parameters.cosmosDbConfigContainerName }}"
-            -ConfigsPath "$(configsPath)"
+            -ConfigsPath "$(Build.SourcesDirectory)/eng/WildGrowth.Archives/Configurations/Classes"
             -ImagesBlobUploadResultsJson '$(UploadImagesAssetsStep.BlobUploadResults)'
           azurePowerShellVersion: "LatestVersion"
 
