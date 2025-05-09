@@ -16,9 +16,6 @@ param (
     [string]$CosmosDbAccountName,
 
     [Parameter(Mandatory = $true)]
-    [string]$ServicePrincipalId,
-
-    [Parameter(Mandatory = $true)]
     [string]$CosmosDbRoleAssignmentId
 )
 
@@ -26,8 +23,17 @@ param (
 # Setup
 # -----------------------------------------------------------------------
 
-if (-not $ServicePrincipalId) {
-    Write-Error "Could not determine service principal ID"
+# Get the current service principal ID and lookup Object ID
+$servicePrincipalClientId = (Get-AzContext).Account.Id
+if (-not $servicePrincipalClientId) {
+    Write-Error "Could not determine service principal client ID"
+    exit 1
+}
+
+# Get the service principal's object ID using the client ID
+$servicePrincipal = Get-AzADServicePrincipal -ApplicationId $servicePrincipalClientId
+if (-not $servicePrincipal.Id) {
+    Write-Error "Could not determine service principal object ID"
     exit 1
 }
 
@@ -42,7 +48,7 @@ $cosmosDbAccount = Get-AzCosmosDBAccount -ResourceGroupName $ResourceGroupName -
 # -----------------------------------------------------------------------
 
 # Remove the Storage Blob Data Contributor role assignment
-Remove-AzRoleAssignment -ObjectId $ServicePrincipalId -RoleDefinitionName "Storage Blob Data Contributor" -Scope $storageAccount.Id
+Remove-AzRoleAssignment -ObjectId $servicePrincipal.Id -RoleDefinitionName "Storage Blob Data Contributor" -Scope $storageAccount.Id
 
 # Remove the Cosmos DB Built-in Data Contributor role assignment
 Remove-AzCosmosDBSqlRoleAssignment -AccountName $cosmosDbAccount.Name -ResourceGroupName $ResourceGroupName -Id $CosmosDbRoleAssignmentId

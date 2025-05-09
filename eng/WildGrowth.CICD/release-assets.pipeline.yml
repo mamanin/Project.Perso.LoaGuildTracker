@@ -53,18 +53,18 @@ stages:
                 Write-Output "Connected to subscription: $($context.Subscription.Name) ($($context.Subscription.Id))"
               azurePowerShellVersion: "LatestVersion"
 
-          # Assign required roles to service principal
-          - task: AzurePowerShell@5
-            displayName: "Assign Azure Roles"
-            inputs:
-              azureSubscription: "$(armServiceConnectionName)"
-              ScriptPath: "$(Build.SourcesDirectory)/eng/WildGrowth.CICD/scripts/set-data-rbac.ps1"
-              ScriptArguments: >-
-                -ResourceGroupName "$(resourceGroupName)"
-                -StorageAccountName "$(storageAccountName)"
-                -CosmosDbAccountName "$(cosmosDbAccountName)"
-              azurePowerShellVersion: "LatestVersion"
-            name: SetRoleStep
+          # # Assign required roles to service principal
+          # - task: AzurePowerShell@5
+          #   displayName: "Assign Azure Roles"
+          #   inputs:
+          #     azureSubscription: "$(armServiceConnectionName)"
+          #     ScriptPath: "$(Build.SourcesDirectory)/eng/WildGrowth.CICD/scripts/set-data-rbac.ps1"
+          #     ScriptArguments: >-
+          #       -ResourceGroupName "$(resourceGroupName)"
+          #       -StorageAccountName "$(storageAccountName)"
+          #       -CosmosDbAccountName "$(cosmosDbAccountName)"
+          #     azurePowerShellVersion: "LatestVersion"
+          #   name: SetRoleStep
 
           # Upload assets to blob storage
           - task: AzurePowerShell@5
@@ -114,6 +114,5 @@ stages:
                 -ResourceGroupName "$(resourceGroupName)"
                 -StorageAccountName "$(storageAccountName)"
                 -CosmosDbAccountName "$(cosmosDbAccountName)"
-                -ServicePrincipalId "$(SetRoleStep.ServicePrincipalId)"
                 -CosmosDbRoleAssignmentId "$(SetRoleStep.CosmosDbRoleAssignmentId)"
               azurePowerShellVersion: "LatestVersion"
