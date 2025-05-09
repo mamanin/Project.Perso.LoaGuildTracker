@@ -39,8 +39,8 @@ if (-not $servicePrincipal.Id) {
 # -----------------------------------------------------------------------
 
 # Assign Storage Blob Data Contributor role
-$storageAccount = Get-AzStorageAccount -ResourceGroupName $ResourceGroupName -Name $StorageAccountName
-New-AzRoleAssignment -ObjectId $servicePrincipal.Id -RoleDefinitionName "Storage Blob Data Contributor" -Scope $storageAccount.Id
+# $storageAccount = Get-AzStorageAccount -ResourceGroupName $ResourceGroupName -Name $StorageAccountName
+# New-AzRoleAssignment -ObjectId $servicePrincipal.Id -RoleDefinitionName "Storage Blob Data Contributor" -Scope $storageAccount.Id
 
 # Assign Cosmos DB Built-in Data Contributor role
 $cosmosDbAccount = Get-AzCosmosDBAccount -ResourceGroupName $ResourceGroupName -Name $CosmosDbAccountName
@@ -51,8 +51,5 @@ $cosmosRoleAssignment = New-AzCosmosDBSqlRoleAssignment -AccountName $cosmosDbAc
 # Output Results
 # -----------------------------------------------------------------------
 
-Write-Output "Service Principal ID: $($servicePrincipal.Id)"
 Write-Output "Cosmos DB Role Assignment ID: $($cosmosRoleAssignment.Id)"
-
-Write-Output "##vso[task.setvariable variable=ServicePrincipalId;isOutput=true]$($servicePrincipal.Id)"
 Write-Output "##vso[task.setvariable variable=CosmosDbRoleAssignmentId;isOutput=true]$($cosmosRoleAssignment.Id)"
