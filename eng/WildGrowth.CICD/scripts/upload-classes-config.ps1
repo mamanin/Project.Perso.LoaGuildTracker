@@ -1,5 +1,5 @@
 #!/usr/bin/env pwsh
-# Script to upload configuration files to Cosmos DB
+# Script to upload classes configuration files to Cosmos DB
 
 # -----------------------------------------------------------------------
 # Parameters
