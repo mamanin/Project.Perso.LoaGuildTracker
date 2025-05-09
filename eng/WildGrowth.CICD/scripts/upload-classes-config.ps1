@@ -59,6 +59,9 @@ foreach ($result in $ImagesBlobUploadResultsJson | ConvertFrom-Json) {
         ErrorMessage = $result.ErrorMessage
     }
 }
+if ($imageBlobInfoMap.Count -eq 0) {
+    Write-Warning "No image upload results found in the provided JSON file: $ImagesBlobUploadResultsJson"
+}
 
 # Get all JSON files in the configs folder
 $jsonFiles = Get-ChildItem -Path $ConfigsPath -Filter "*.json" -Recurse
@@ -66,7 +69,6 @@ if ($jsonFiles.Count -eq 0) {
     Write-Warning "No JSON files found in the configurations folder: $ConfigsPath"
     exit 0
 }
-Write-Output "Found $($jsonFiles.Count) JSON files to update"
 
 # -----------------------------------------------------------------------
 # Update JSON files and upload to Cosmos DB

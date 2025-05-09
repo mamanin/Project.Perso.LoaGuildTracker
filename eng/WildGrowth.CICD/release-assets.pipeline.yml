@@ -68,7 +68,7 @@ stages:
 
           # Upload assets to blob storage
           - task: AzurePowerShell@5
-            displayName: "Upload Assets to Blob Storage"
+            displayName: "Upload Images Assets to Blob Storage"
             inputs:
               azureSubscription: "$(armServiceConnectionName)"
               ScriptPath: "$(Build.SourcesDirectory)/eng/WildGrowth.CICD/scripts/upload-blob-assets.ps1"
@@ -82,7 +82,7 @@ stages:
 
           # Update JSON files with blob URLs and upload to Cosmos DB
           - task: AzurePowerShell@5
-            displayName: "Update JSON and Upload to Cosmos DB"
+            displayName: "Update Class Configurations to Cosmos DB"
             inputs:
               azureSubscription: "$(armServiceConnectionName)"
               ScriptPath: "$(Build.SourcesDirectory)/eng/WildGrowth.CICD/scripts/upload-classes-config.ps1"
