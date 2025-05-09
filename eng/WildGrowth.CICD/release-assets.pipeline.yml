@@ -19,6 +19,7 @@ stages:
         parameters:
           azureSubscription: $(armServiceConnectionName)
           resourceGroupName: $(resourceGroupName)
+          storageAccountName: $(storageAccountName)
           cosmosDbAccountName: $(cosmosDbAccountName)
           cosmosDbDatabaseName: $(cosmosDbDatabaseName)
           cosmosDbConfigContainerName: $(cosmosDbConfigContainerName)
