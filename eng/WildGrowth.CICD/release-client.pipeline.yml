@@ -87,7 +87,7 @@ stages:
           resourceGroupName: $(resourceGroupName)
           location: $(location)
           bicepFilePath: $(bicepFilePath)
-          armServiceConnectionName: $(armServiceConnectionName)
+          azureSubscription: $(armServiceConnectionName)
           overrideParameters: >-
             -version "$(appVersion)"
             -b2cAuthenticationName "$(b2cAuthenticationName)"

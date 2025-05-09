@@ -15,7 +15,7 @@ parameters:
   - name: location
     type: string
     # Azure Resource Manager service connection
-  - name: armServiceConnectionName
+  - name: azureSubscription
     type: string
     # Path to the Bicep infrastructure template
   - name: bicepFilePath
@@ -35,7 +35,7 @@ jobs:
         inputs:
           deploymentMode: "Validation"
           deploymentScope: "Resource Group"
-          azureResourceManagerConnection: "${{ parameters.armServiceConnectionName }}"
+          azureResourceManagerConnection: "${{ parameters.azureSubscription }}"
           subscriptionId: "${{ parameters.subscriptionId }}"
           action: "Create Or Update Resource Group"
           resourceGroupName: "${{ parameters.resourceGroupName }}"
@@ -51,7 +51,7 @@ jobs:
         inputs:
           deploymentMode: "Incremental"
           deploymentScope: "Resource Group"
-          azureResourceManagerConnection: "${{ parameters.armServiceConnectionName }}"
+          azureResourceManagerConnection: "${{ parameters.azureSubscription }}"
           subscriptionId: "${{ parameters.subscriptionId }}"
           action: "Create Or Update Resource Group"
           resourceGroupName: "${{ parameters.resourceGroupName }}"
