@@ -51,7 +51,9 @@ catch {
 
 # Retrieve the image upload results from the task variable
 $imageBlobInfoMap = @{}
-foreach ($result in $ImagesBlobUploadResultsJson | ConvertFrom-Json) {
+Write-Warning "ImagesBlobUploadResultsJson: $ImagesBlobUploadResultsJson"
+$imagesResult = $ImagesBlobUploadResultsJson | ConvertFrom-Json
+foreach ($result in $imagesResult) {
     $fileName = [System.IO.Path]::GetFileNameWithoutExtension($result.FileName)
     $imageBlobInfoMap[$fileName] = @{
         BlobUrl      = $result.BlobUrl
@@ -84,6 +86,13 @@ foreach ($jsonFile in $jsonFiles) {
     $updated = $false
 
     Write-Warning "imageBlobInfoMap: $imageBlobInfoMap"
+    foreach ($test in $imageBlobInfoMap) {
+        Write-Warning "test: $test"
+        Write-Warning "test.IsSuccess: $($test.IsSuccess)"
+        Write-Warning "test.BlobUrl: $($test.BlobUrl)"
+        Write-Warning "test.ErrorMessage: $($test.ErrorMessage)"
+    }
+
 
     if ($imageBlobInfoMap.ContainsKey($baseFileName)) {
         $imageBlobInfo = $imageBlobInfoMap[$baseFileName]
