@@ -55,16 +55,8 @@ function Get-MimeType {
 # Setup
 # -----------------------------------------------------------------------
 
-# Import Azure PowerShell modules
 Import-Module Az.Accounts
 Import-Module Az.Storage
-
-# Output parameters for debugging
-Write-Output "Parameters:"
-Write-Output "  Resource Group Name: $ResourceGroupName"
-Write-Output "  Storage Account: $StorageAccountName"
-Write-Output "  Container: $ContainerName"
-Write-Output "  Assets Folder: $AssetsFolderPath"
 
 # Verify assets folder exists
 if (-not (Test-Path -Path $AssetsFolderPath)) {
@@ -78,7 +70,6 @@ if ($assetFiles.Count -eq 0) {
     Write-Warning "No files found in the assets folder: $AssetsFolderPath"
     exit 0
 }
-Write-Output "Found $($assetFiles.Count) files to upload"
 
 # Get storage account context
 $storageContext = (Get-AzStorageAccount -ResourceGroupName $ResourceGroupName -Name $StorageAccountName).Context
@@ -98,8 +89,6 @@ if ($null -eq $container) {
 # Upload files to the container
 # -----------------------------------------------------------------------
 
-$uploadCount = 0
-$errorCount = 0
 $results = @()
 
 foreach ($file in $assetFiles) {
@@ -117,40 +106,26 @@ foreach ($file in $assetFiles) {
 
         $blob = Set-AzStorageBlobContent @blobProperties
 
-        $blobUrl = $blob.ICloudBlob.Uri.AbsoluteUri
-        
         $results += [PSCustomObject]@{
             FileName     = $file.Name
-            BlobUrl      = $blobUrl
+            BlobUrl      = $blob.ICloudBlob.Uri.AbsoluteUri
             IsSuccess    = $true
             ErrorMessage = $null
         }
-        
-        Write-Output "Uploaded: $($file.Name) -> $blobUrl"
-        $uploadCount++
     }
     catch {
         $results += [PSCustomObject]@{
             FileName     = $file.Name
-            BlobUrl      = ""
+            BlobUrl      = $null
             IsSuccess    = $false
             ErrorMessage = "Error: $_"
         }
-        
-        Write-Error "Failed to upload $($file.Name): $_"
-        $errorCount++
     }
 }
 
 # -----------------------------------------------------------------------
 # Output Results
 # -----------------------------------------------------------------------
-
-# Summary
-Write-Output "Upload summary:"
-Write-Output "  Total files: $($assetFiles.Count)"
-Write-Output "  Uploaded: $uploadCount"
-Write-Output "  Failed: $errorCount"
 
 # Convert results to JSON and store as Azure DevOps variable
 $jsonResults = $results | ConvertTo-Json -Compress
