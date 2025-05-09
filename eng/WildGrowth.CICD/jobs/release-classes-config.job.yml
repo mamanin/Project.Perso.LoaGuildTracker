@@ -11,7 +11,10 @@ parameters:
   - name: storageAccountName
     type: string
   # Azure storage container name
-  - name: storageContainerName
+  - name: classesImagesContainerName
+    type: string
+  # Azure storage container name
+  - name: classesIconsContainerName
     type: string
   # Azure Cosmos DB account name
   - name: cosmosDbAccountName
@@ -72,7 +75,7 @@ jobs:
           ScriptArguments: >-
             -ResourceGroupName "${{ parameters.resourceGroupName }}"
             -StorageAccountName "${{ parameters.storageAccountName }}"
-            -ContainerName "${{ parameters.storageContainerName }}"
+            -ContainerName "${{ parameters.classesImagesContainerName }}"
             -AssetsFolderPath "$(Build.SourcesDirectory)/eng/WildGrowth.Archives/Assets/Classes/Images"
           azurePowerShellVersion: "LatestVersion"
         name: UploadImagesAssetsStep
@@ -86,7 +89,7 @@ jobs:
           ScriptArguments: >-
             -ResourceGroupName "${{ parameters.resourceGroupName }}"
             -StorageAccountName "${{ parameters.storageAccountName }}"
-            -ContainerName "${{ parameters.storageContainerName }}"
+            -ContainerName "${{ parameters.classesIconsContainerName }}"
             -AssetsFolderPath "$(Build.SourcesDirectory)/eng/WildGrowth.Archives/Assets/Classes/Icons"
           azurePowerShellVersion: "LatestVersion"
         name: UploadIconsAssetsStep
