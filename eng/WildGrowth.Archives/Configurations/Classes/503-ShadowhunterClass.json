@@ -1,0 +1,18 @@
+﻿{
+  "id": "ClassDocument|0e57a0ba-e6bf-428c-9e79-595fb7a805fe",
+  "$type": "Class",
+  "DocumentId": "0e57a0ba-e6bf-428c-9e79-595fb7a805fe",
+  "DocumentType": "ClassDocument",
+  "Label": "Shadowhunter",
+  "Type": "ShadowhunterClass",
+  "Role": "DamageDealer",
+  "Group": "Assassin",
+  "ImageUrl": "{{BlobImageUrl}}",
+  "IconUrl": "{{BlobIconUrl}}",
+  "Links": [
+    {
+      "Label": "Nexus",
+      "Url": "https://docs.google.com/document/d/1WMZP4Gj-zAsPGUfJWR382uBNN7m4JHULMpN9tn6bCtA/edit?tab=t.0"
+    }
+  ]
+}

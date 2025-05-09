@@ -1,0 +1,27 @@
+{
+  "id": "RaidDocument|91dc7a5a-1e2f-4597-9e09-511f125e11fe",
+  "$type": "Raid",
+  "DocumentId": "91dc7a5a-1e2f-4597-9e09-511f125e11fe",
+  "DocumentType": "RaidDocument",
+  "Label": "Behemoth",
+  "Type": "BehemothRaid",
+  "Order": 9,
+  "ImageUrl": "{{BlobImageUrl}}",
+  "GatesPersistence": [
+    {
+      "Key": "Normal",
+      "Value": [
+        {
+          "Number": 1,
+          "Gold": 0,
+          "ILvlMin": "0"
+        },
+        {
+          "Number": 2,
+          "Gold": 0,
+          "ILvlMin": "0"
+        }
+      ]
+    }
+  ]
+}

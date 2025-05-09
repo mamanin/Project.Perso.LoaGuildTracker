@@ -1,0 +1,18 @@
+﻿{
+  "id": "ClassDocument|32d793e0-ca69-4b44-9e9b-235f33d96645",
+  "$type": "Class",
+  "DocumentId": "32d793e0-ca69-4b44-9e9b-235f33d96645",
+  "DocumentType": "ClassDocument",
+  "Label": "Deathblade",
+  "Type": "DeathbladeClass",
+  "Role": "DamageDealer",
+  "Group": "Assassin",
+  "ImageUrl": "{{BlobImageUrl}}",
+  "IconUrl": "{{BlobIconUrl}}",
+  "Links": [
+    {
+      "Label": "Nexus",
+      "Url": "https://docs.google.com/document/d/1ZLOhLB9bb9AN_Q7_eKukUnqI5E5w5Fb1oqryIA1ml8A/edit?tab=t.0"
+    }
+  ]
+}

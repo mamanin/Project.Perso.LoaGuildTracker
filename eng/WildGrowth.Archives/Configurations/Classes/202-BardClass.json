@@ -1,0 +1,18 @@
+{
+  "id": "ClassDocument|ae08a8bc-19de-48ce-96b2-58c93d104a20",
+  "$type": "Class",
+  "DocumentId": "ae08a8bc-19de-48ce-96b2-58c93d104a20",
+  "DocumentType": "ClassDocument",
+  "Label": "Bard",
+  "Type": "BardClass",
+  "Role": "Support",
+  "Group": "Mage",
+  "ImageUrl": "{{BlobImageUrl}}",
+  "IconUrl": "{{BlobIconUrl}}",
+  "Links": [
+    {
+      "Label": "Nexus",
+      "Url": "https://docs.google.com/document/d/1hgR9_xMPaB95NUPgEx0hwgE9vjAQQCeVK6S74ZDnR58/edit?tab=t.0"
+    }
+  ]
+}

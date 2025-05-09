@@ -1,3 +1,15 @@
+// =======================================================================
+// WildGrowth Client Deployment
+// -----------------------------------------------------------------------
+// Module: deploy-client.bicep
+// Description: Deployment file for WildGrowth client container app
+// Purpose: Orchestrates the deployment of the frontend client container app
+//          and its associated services and configurations.
+//
+// Author: WildGrowth Team
+// Created: April 2025
+// =======================================================================
+
 import { rabcRoles } from './constants/rbac.role.constants.bicep'
 import { BuildResourceName } from 'functions/core.functions.bicep'
 

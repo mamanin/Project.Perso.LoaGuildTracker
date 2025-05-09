@@ -1,0 +1,40 @@
+# WildGrowth Assets Release Pipeline
+# Handles deploying the game assets to Azure Blob Storage
+
+trigger: none
+
+pool:
+  vmImage: "windows-latest"
+
+variables:
+  # Shared secrets and configuration values
+  - group: loawdg
+
+stages:
+  # Deploy the raids assets
+  - stage: DeployRaidsAssets
+    displayName: "Deploy Raids Assets"
+    jobs:
+      - template: jobs/release-raids-config.job.yml
+        parameters:
+          azureSubscription: $(armServiceConnectionName)
+          resourceGroupName: $(resourceGroupName)
+          storageAccountName: $(storageAccountName)
+          cosmosDbAccountName: $(cosmosDbAccountName)
+          cosmosDbDatabaseName: $(cosmosDbDatabaseName)
+          cosmosDbConfigContainerName: $(cosmosDbConfigContainerName)
+
+  # Deploy the classes assets
+  - stage: DeployClassesAssets
+    displayName: "Deploy Classes Assets"
+    jobs:
+      - template: jobs/release-classes-config.job.yml
+        parameters:
+          azureSubscription: $(armServiceConnectionName)
+          resourceGroupName: $(resourceGroupName)
+          storageAccountName: $(storageAccountName)
+          classesImagesContainerName: $(classesImagesContainerName)
+          classesIconsContainerName: $(classesIconsContainerName)
+          cosmosDbAccountName: $(cosmosDbAccountName)
+          cosmosDbDatabaseName: $(cosmosDbDatabaseName)
+          cosmosDbConfigContainerName: $(cosmosDbConfigContainerName)

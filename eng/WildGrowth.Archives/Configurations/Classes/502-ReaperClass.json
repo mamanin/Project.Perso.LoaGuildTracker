@@ -1,0 +1,18 @@
+﻿{
+  "id": "ClassDocument|16965aca-48f8-4357-bbae-14b0e0fe457a",
+  "$type": "Class",
+  "DocumentId": "16965aca-48f8-4357-bbae-14b0e0fe457a",
+  "DocumentType": "ClassDocument",
+  "Label": "Reaper",
+  "Type": "ReaperClass",
+  "Role": "DamageDealer",
+  "Group": "Assassin",
+  "ImageUrl": "{{BlobImageUrl}}",
+  "IconUrl": "{{BlobIconUrl}}",
+  "Links": [
+    {
+      "Label": "Nexus",
+      "Url": "https://docs.google.com/document/d/1EsAOOw-QXbq5NiPxeAISsII3zE6ZSgyq1WIVgZ8-q7U/edit?tab=t.0"
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+# Release classes configuration
+
+parameters:
+  # Azure service connection name
+  - name: azureSubscription
+    type: string
+  # Azure resource group name
+  - name: resourceGroupName
+    type: string
+  # Azure storage account name
+  - name: storageAccountName
+    type: string
+  # Azure storage container name
+  - name: classesImagesContainerName
+    type: string
+  # Azure storage container name
+  - name: classesIconsContainerName
+    type: string
+  # Azure Cosmos DB account name
+  - name: cosmosDbAccountName
+    type: string
+  # Azure Cosmos DB database name
+  - name: cosmosDbDatabaseName
+    type: string
+  # Azure Cosmos DB configuration container name
+  - name: cosmosDbConfigContainerName
+    type: string
+
+jobs:
+  - job: UploadClassAssets
+    displayName: "Upload Class Assets"
+    steps:
+      # Install required Az modules for PowerShell
+      - task: PowerShell@2
+        displayName: "Install Azure PowerShell Modules"
+        inputs:
+          targetType: "inline"
+          script: |
+            Install-Module -Name Az.Accounts -Force -AllowClobber -Scope CurrentUser
+            Install-Module -Name Az.Storage -Force -AllowClobber -Scope CurrentUser
+            Install-Module -Name Az.CosmosDB -Force -AllowClobber -Scope CurrentUser
+            Install-Module -Name CosmosDB -Force -AllowClobber -Scope CurrentUser
+
+      # Log in to Azure using service principal
+      - task: AzurePowerShell@5
+        displayName: "Connect to Azure"
+        inputs:
+          azureSubscription: "${{ parameters.azureSubscription }}"
+          ScriptType: "InlineScript"
+          Inline: |
+            # Display subscription info
+            $context = Get-AzContext
+            Write-Output "Connected to subscription: $($context.Subscription.Name) ($($context.Subscription.Id))"
+          azurePowerShellVersion: "LatestVersion"
+
+      # Assign required roles to service principal
+      - task: AzurePowerShell@5
+        displayName: "Assign Azure Roles"
+        inputs:
+          azureSubscription: "${{ parameters.azureSubscription }}"
+          ScriptPath: "$(Build.SourcesDirectory)/eng/WildGrowth.CICD/scripts/set-data-rbac.ps1"
+          ScriptArguments: >-
+            -ResourceGroupName "${{ parameters.resourceGroupName }}"
+            -StorageAccountName "${{ parameters.storageAccountName }}"
+            -CosmosDbAccountName "${{ parameters.cosmosDbAccountName }}"
+          azurePowerShellVersion: "LatestVersion"
+        name: SetRoleStep
+
+      # Upload images assets to blob storage
+      - task: AzurePowerShell@5
+        displayName: "Upload Images Assets to Blob Storage"
+        inputs:
+          azureSubscription: "${{ parameters.azureSubscription }}"
+          ScriptPath: "$(Build.SourcesDirectory)/eng/WildGrowth.CICD/scripts/upload-blob-assets.ps1"
+          ScriptArguments: >-
+            -ResourceGroupName "${{ parameters.resourceGroupName }}"
+            -StorageAccountName "${{ parameters.storageAccountName }}"
+            -ContainerName "${{ parameters.classesImagesContainerName }}"
+            -AssetsFolderPath "$(Build.SourcesDirectory)/eng/WildGrowth.Archives/Assets/Classes/Images"
+          azurePowerShellVersion: "LatestVersion"
+        name: UploadImagesAssetsStep
+
+      # Upload icons assets to blob storage
+      - task: AzurePowerShell@5
+        displayName: "Upload Icons Assets to Blob Storage"
+        inputs:
+          azureSubscription: "${{ parameters.azureSubscription }}"
+          ScriptPath: "$(Build.SourcesDirectory)/eng/WildGrowth.CICD/scripts/upload-blob-assets.ps1"
+          ScriptArguments: >-
+            -ResourceGroupName "${{ parameters.resourceGroupName }}"
+            -StorageAccountName "${{ parameters.storageAccountName }}"
+            -ContainerName "${{ parameters.classesIconsContainerName }}"
+            -AssetsFolderPath "$(Build.SourcesDirectory)/eng/WildGrowth.Archives/Assets/Classes/Icons"
+          azurePowerShellVersion: "LatestVersion"
+        name: UploadIconsAssetsStep
+
+      # Update JSON files with blob URLs and upload to Cosmos DB
+      - task: AzurePowerShell@5
+        displayName: "Update Class Configurations to Cosmos DB"
+        inputs:
+          azureSubscription: "${{ parameters.azureSubscription }}"
+          ScriptPath: "$(Build.SourcesDirectory)/eng/WildGrowth.CICD/scripts/upload-classes-config.ps1"
+          ScriptArguments: >-
+            -ResourceGroupName "${{ parameters.resourceGroupName }}"
+            -CosmosDbAccountName "${{ parameters.cosmosDbAccountName }}"
+            -DatabaseName "${{ parameters.cosmosDbDatabaseName }}"
+            -ContainerName "${{ parameters.cosmosDbConfigContainerName }}"
+            -ConfigsPath "$(Build.SourcesDirectory)/eng/WildGrowth.Archives/Configurations/Classes"
+            -ImagesBlobUploadResultsJson '$(UploadImagesAssetsStep.BlobUploadResults)'
+            -IconsBlobUploadResultsJson '$(UploadIconsAssetsStep.BlobUploadResults)'
+          azurePowerShellVersion: "LatestVersion"
+
+      # Upload update results to build artifacts
+      - task: PublishBuildArtifacts@1
+        displayName: "Publish Update Results"
+        inputs:
+          PathtoPublish: "$(Build.SourcesDirectory)/deploy-classes-result.csv"
+          ArtifactName: "ClassesDeployResult"
+          publishLocation: "Container"
+
+      # Remove all assigned roles from service principal
+      - task: AzurePowerShell@5
+        displayName: "Remove Azure Roles"
+        condition: always()
+        inputs:
+          azureSubscription: "${{ parameters.azureSubscription }}"
+          ScriptPath: "$(Build.SourcesDirectory)/eng/WildGrowth.CICD/scripts/remove-data-rbac.ps1"
+          ScriptArguments: >-
+            -ResourceGroupName "${{ parameters.resourceGroupName }}"
+            -StorageAccountName "${{ parameters.storageAccountName }}"
+            -CosmosDbAccountName "${{ parameters.cosmosDbAccountName }}"
+            -CosmosDbRoleAssignmentId "$(SetRoleStep.CosmosDbRoleAssignmentId)"
+          azurePowerShellVersion: "LatestVersion"

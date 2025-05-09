@@ -1,0 +1,18 @@
+﻿{
+  "id": "ClassDocument|0b073872-5737-481c-a849-5b0a968e998b",
+  "$type": "Class",
+  "DocumentId": "0b073872-5737-481c-a849-5b0a968e998b",
+  "DocumentType": "ClassDocument",
+  "Label": "Wardancer",
+  "Type": "WardancerClass",
+  "Role": "DamageDealer",
+  "Group": "MartialArtist",
+  "ImageUrl": "{{BlobImageUrl}}",
+  "IconUrl": "{{BlobIconUrl}}",
+  "Links": [
+    {
+      "Label": "Nexus",
+      "Url": "https://docs.google.com/document/d/1EQD2Rt7XTDBDJMMz2zFK9Swcc1io4ycbicbEwauUaFg/edit?tab=t.0"
+    }
+  ]
+}

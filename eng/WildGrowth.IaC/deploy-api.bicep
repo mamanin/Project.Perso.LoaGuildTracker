@@ -1,3 +1,15 @@
+// =======================================================================
+// WildGrowth API Deployment
+// -----------------------------------------------------------------------
+// Module: deploy-api.bicep
+// Description: Deployment file for WildGrowth API container app
+// Purpose: Orchestrates the deployment of the backend API container app
+//          and its associated services and configurations.
+//
+// Author: WildGrowth Team
+// Created: April 2025
+// =======================================================================
+
 import { rabcRoles } from './constants/rbac.role.constants.bicep'
 import { sqlrabcRoles } from './constants/sqlrbac.role.constants.bicep'
 import { BuildResourceName } from 'functions/core.functions.bicep'

@@ -1,0 +1,18 @@
+﻿{
+  "id": "ClassDocument|ce055e4a-013a-4066-9797-6697c0fff108",
+  "$type": "Class",
+  "DocumentId": "ce055e4a-013a-4066-9797-6697c0fff108",
+  "DocumentType": "ClassDocument",
+  "Label": "Gunslinger",
+  "Type": "GunslingerClass",
+  "Role": "DamageDealer",
+  "Group": "Gunner",
+  "ImageUrl": "{{BlobImageUrl}}",
+  "IconUrl": "{{BlobIconUrl}}",
+  "Links": [
+    {
+      "Label": "Nexus",
+      "Url": "https://docs.google.com/document/d/1Dr4egW6_YR7JGkukK-pbPXg3ckbfE31iuMxOSSudD64/edit?tab=t.0"
+    }
+  ]
+}

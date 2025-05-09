@@ -7,29 +7,29 @@ trigger:
       - main # Run on changes to the main branch
   paths:
     include:
-      - 'src/**'
-      - 'tests/**'
-      - 'Directory.Build.props'
-      - 'Directory.Packages.props'
+      - "src/**"
+      - "tests/**"
+      - "Directory.Build.props"
+      - "Directory.Packages.props"
 
 pool:
-  vmImage: 'ubuntu-22.04'
+  vmImage: "ubuntu-22.04"
 
 variables:
   # Release configuration for optimized builds
-  buildConfiguration: 'Release'
+  buildConfiguration: "Release"
   # .NET SDK version for building the application
-  dotnetVersion: '9.0.x'
+  dotnetVersion: "9.0.x"
   # Main solution file path
-  solution: 'WildGrowth.sln'
+  solution: "WildGrowth.sln"
 
 stages:
-- stage: Build
-  displayName: 'Build and Test'
-  jobs:
-  # Execute the API build and test job
-  - template: jobs/build-api.job.yml
-    parameters:
-      buildConfiguration: ${{ variables.buildConfiguration }}
-      dotnetVersion: ${{ variables.dotnetVersion }} 
-      solution: ${{ variables.solution }}
+  - stage: Build
+    displayName: "Build and Test"
+    jobs:
+      # Execute the API build and test job
+      - template: jobs/build-api.job.yml
+        parameters:
+          buildConfiguration: ${{ variables.buildConfiguration }}
+          dotnetVersion: ${{ variables.dotnetVersion }}
+          solution: ${{ variables.solution }}

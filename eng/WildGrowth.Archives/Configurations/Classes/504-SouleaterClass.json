@@ -1,0 +1,18 @@
+﻿{
+  "id": "ClassDocument|283dae28-2fd6-4d8d-8ce9-8cc06ec71f05",
+  "$type": "Class",
+  "DocumentId": "283dae28-2fd6-4d8d-8ce9-8cc06ec71f05",
+  "DocumentType": "ClassDocument",
+  "Label": "Souleater",
+  "Type": "SouleaterClass",
+  "Role": "DamageDealer",
+  "Group": "Assassin",
+  "ImageUrl": "{{BlobImageUrl}}",
+  "IconUrl": "{{BlobIconUrl}}",
+  "Links": [
+    {
+      "Label": "Nexus",
+      "Url": "https://docs.google.com/document/d/1Da0MFsuencYbmcFMo6cUPBEGubavgsebeYtR7iCtaoQ/edit?tab=t.0"
+    }
+  ]
+}

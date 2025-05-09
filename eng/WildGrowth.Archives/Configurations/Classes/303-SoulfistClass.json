@@ -1,0 +1,18 @@
+{
+  "id": "ClassDocument|f736bbdf-2b61-403b-a8cf-b13db2dc9f16",
+  "$type": "Class",
+  "DocumentId": "f736bbdf-2b61-403b-a8cf-b13db2dc9f16",
+  "DocumentType": "ClassDocument",
+  "Label": "Soulfist",
+  "Type": "SoulfistClass",
+  "Role": "DamageDealer",
+  "Group": "MartialArtist",
+  "ImageUrl": "{{BlobImageUrl}}",
+  "IconUrl": "{{BlobIconUrl}}",
+  "Links": [
+    {
+      "Label": "Nexus",
+      "Url": "https://docs.google.com/document/d/12IcR8HrywQQhhThnGZxz-Gsq4KryrT5aKggGcgkX9bA/edit?tab=t.0"
+    }
+  ]
+}

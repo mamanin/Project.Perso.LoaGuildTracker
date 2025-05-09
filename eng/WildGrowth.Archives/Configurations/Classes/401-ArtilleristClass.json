@@ -1,0 +1,18 @@
+﻿{
+  "id": "ClassDocument|42c82061-fad2-4198-8176-cbbf9dc84ee1",
+  "$type": "Class",
+  "DocumentId": "42c82061-fad2-4198-8176-cbbf9dc84ee1",
+  "DocumentType": "ClassDocument",
+  "Label": "Artillerist",
+  "Type": "ArtilleristClass",
+  "Role": "DamageDealer",
+  "Group": "Gunner",
+  "ImageUrl": "{{BlobImageUrl}}",
+  "IconUrl": "{{BlobIconUrl}}",
+  "Links": [
+    {
+      "Label": "Nexus",
+      "Url": "https://docs.google.com/document/d/1tCijlx-0S31CBUS_at69RBtzYwu-2rMfXT2A6TbJzh8/edit?tab=t.0"
+    }
+  ]
+}
