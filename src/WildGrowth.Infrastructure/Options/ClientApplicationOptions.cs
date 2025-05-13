@@ -19,6 +19,5 @@ public class ClientApplicationOptions : ISettingOptions
     /// <summary>
     ///     The client app URL.
     /// </summary>
-    [Required]
-    public required string Endpoint { get; init; } = "*";
+    public required string[] Endpoint { get; init; } = ["*"];
 }

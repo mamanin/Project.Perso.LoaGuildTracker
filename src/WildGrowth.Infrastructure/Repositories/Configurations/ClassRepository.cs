@@ -30,7 +30,7 @@ public class ClassRepository : IClassRepository
 #pragma warning restore CA1828
 
     /// <inheritdoc />
-    public virtual Task<ConfigurationListResponse<ClassResponse>> GetAllAsync(CancellationToken cancellationToken = default)
+    public virtual Task<ConfigurationListResponse<ClassResponse>> ListAsync(CancellationToken cancellationToken = default)
         => _classes
             .AsNoTracking()
             .OrderBy(c => c.Type)
