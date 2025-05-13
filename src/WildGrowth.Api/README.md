@@ -1,20 +1,19 @@
-# WildGrowth Application
+# WildGrowth API
 
-This document provides instructions on how to run the WildGrowth application and details its configuration.
+This document provides instructions on how to run the WildGrowth API and details its configuration.
 
 ## How to Run
 
-To run the application locally, navigate to the API project directory and use the following .NET CLI command:
+To run the API locally, ensure you are in this project's root directory (where this README.md is located) and use the following .NET CLI command:
 
 ```shell
-cd src\WildGrowth.Api
 dotnet run --launch-profile https
 ```
-This command will start the application using the HTTPS launch profile. Ensure you are in the `src/WildGrowth.Api` directory before running this command. Do not use Docker for local development as it is intended for production environments only.
+This command will start the application using the HTTPS launch profile. Do not use Docker for local development as it is intended for production environments only.
 
 ## Configuration
 
-The application uses `appsettings.json` for general configuration and `appsettings.Development.json` for environment-specific overrides during development.
+The application uses `appsettings.json` for general configuration and `appsettings.Development.json` for environment-specific overrides during development. These files are located in this directory.
 
 ### `appsettings.json`
 
@@ -56,7 +55,7 @@ This file provides configuration settings that are specific to the development e
 ```json
 {
   "AppConfig": {
-    "Endpoint": ""
+    "Endpoint": "https://loawdgcfg001.azconfig.io"
   }
 }
 ```
