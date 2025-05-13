@@ -17,6 +17,7 @@ type TrackerPieSelectorManagerProps = {
   options: CharacterTrackerOptionsModel;
 };
 
+// TODO: refacto to hook patern
 const TrackerPieSelectorManager = (props: TrackerPieSelectorManagerProps) => {
   const { raids } = useSelector((state: RootState) => state.configState);
   const [trackerItem, setTrackerItem] = useState<TrackerItemModel | undefined>(undefined);

@@ -81,7 +81,7 @@ const BaseDialog = (props: BaseDialogProps) => {
                               variant="subtitle1"
                               className="clickable"
                               onClick={handleClose}>
-                              Annuler
+                              Cancel
                             </Typography>
                           ) : undefined
                         }
@@ -92,7 +92,7 @@ const BaseDialog = (props: BaseDialogProps) => {
                           {
                             props.resultTxt != undefined
                               ? props.resultTxt
-                              : 'Enregistrer'
+                              : 'Save'
                           }
                         </Button>
                       </Box>

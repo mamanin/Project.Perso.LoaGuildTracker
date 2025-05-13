@@ -23,14 +23,17 @@ const useAppGuard = () => {
       return;
     }
 
-    if (!isAuthenticated) {
-      inLocation(`/${routesConfig.AUTH.LOGIN}`)
-        ? renderApp()
-        : redirectTo(`/${routesConfig.AUTH.BASE}/${routesConfig.AUTH.LOGIN}`);
+    if (isAuthenticated) {
+      initializeAccount();
       return;
     }
 
-    initializeAccount();
+    if (inLocation(`/${routesConfig.AUTH.LOGIN}`)){
+      renderApp();
+      return;
+    }
+
+    redirectTo(`/${routesConfig.AUTH.BASE}/${routesConfig.AUTH.LOGIN}`);
 
     return () => setCanRender(false);
   }, [inProgress, isAuthenticated, accounts, instance, initializeAccount]);

@@ -23,9 +23,10 @@ export const guildStateSlice = createSlice({
     setGuildId: (state, action: PayloadAction<string | null>) => {
       state.guildId = action.payload;
 
-      state.guildId
-        ? localStorage.setItem(localStorageConfig.guildKey, state.guildId)
-        : localStorage.removeItem(localStorageConfig.guildKey);
+      if (state.guildId !== null)
+        localStorage.setItem(localStorageConfig.guildKey, state.guildId);
+      else
+        localStorage.removeItem(localStorageConfig.guildKey);
     },
     setGuildOptions: (state, action: PayloadAction<GuildOptionsModel[]>) => {
       state.guildOptions = action.payload;

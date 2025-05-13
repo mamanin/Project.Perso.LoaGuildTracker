@@ -29,8 +29,10 @@ const SelectInputField = <T, >(props: SelectInputField<T>) => {
       value={props.value ?? '' as string}
       defaultValue=""
       onChange={e => props.setValueAction(e.target.value as T)}
-      SelectDisplayProps={{
-        className: `${props.variant ? `MuiInputBase-input-${props.variant}` : ''}`
+      slotProps={{
+        input: {
+          className: `${props.variant ? `MuiInputBase-input-${props.variant}` : ''}`
+        }
       }}
       renderValue={() => (
         <Typography

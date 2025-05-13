@@ -34,6 +34,7 @@ const TrackerPieSelectorOptimizer = (props: TrackerPieSelectorOptimizerProps) =>
     ? props.children(false)
     : <TrackerPieSelector {...props}/>;
 
+// TODO: refacto to hook patern
 const TrackerPieSelector = (props: TrackerPieSelectorTestProps) => {
   const dispatch = useDispatch();
   const [isEditing, setIsEditing] = useState<boolean>(false);
