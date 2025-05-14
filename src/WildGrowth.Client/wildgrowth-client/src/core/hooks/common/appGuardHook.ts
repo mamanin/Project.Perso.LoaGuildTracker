@@ -28,7 +28,7 @@ const useAppGuard = () => {
       return;
     }
 
-    if (inLocation(`/${routesConfig.AUTH.LOGIN}`)){
+    if (inLocation(`/${routesConfig.AUTH.LOGIN}`)) {
       renderApp();
       return;
     }
