@@ -2,6 +2,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import UserTrackerDisplayModel from "../../models/tracker/UserTrackerDisplayModel.ts";
 import GuildMemberCharacterTrackerItemModel from "../../models/tracker/GuildMemberCharacterTrackerItemModel.ts";
 import TrackerItemModel from "../../models/tracker/TrackerItemModel.ts";
+import CharacterTrackerUpdatedEventModel from "../../models/tracker/CharacterTrackerUpdatedEventModel.ts";
 
 type trackerState = {
   isSelecting: boolean,
@@ -26,13 +27,14 @@ export const trackerStateSlice = createSlice({
     setGuildMemberTrackers: (state, action: PayloadAction<UserTrackerDisplayModel[]>) => {
       state.guildMemberTrackers = action.payload;
     },
-    updateCharacterTrackerItem: (state, action: PayloadAction<GuildMemberCharacterTrackerItemModel>) => {
+    updateCharacterTrackerItem: (state, action: PayloadAction<GuildMemberCharacterTrackerItemModel | CharacterTrackerUpdatedEventModel>) => {
       if (!state.userTracker || !state.guildMemberTrackers)
         return;
 
-      state.userTracker.userId === action.payload.userId
-        ? updateTrackerItem(action.payload.characterId, action.payload.trackerItem, state.userTracker)
-        : updateTrackerItem(action.payload.characterId, action.payload.trackerItem,
+      if (state.userTracker.userId === action.payload.userId)
+        updateTrackerItem(action.payload.characterId, action.payload.trackerItem, state.userTracker)
+      else
+        updateTrackerItem(action.payload.characterId, action.payload.trackerItem,
           state.guildMemberTrackers.find(item => item.userId === action.payload.userId));
     }
   }

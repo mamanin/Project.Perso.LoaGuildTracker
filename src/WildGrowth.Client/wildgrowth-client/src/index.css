@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" important;
 
 /* App style */
 body, html, #root {
@@ -71,6 +71,7 @@ input::-webkit-inner-spin-button {
 
 /* Firefox */
 input[type=number] {
+  appearance: textfield;
   -moz-appearance: textfield;
 }
 
@@ -84,7 +85,7 @@ input[type=number] {
   pointer-events: none;
 }
 
-.unClickable {
+.un-clickable {
   pointer-events: none;
 }
 

@@ -9,6 +9,7 @@ import { setGuildMemberTrackers, setUserTracker, updateCharacterTrackerItem } fr
 import PubSubEventModel from "../../models/common/PubSubEventModel.ts";
 import PubSubEventEnum from "../../models/common/PubSubEventEnum.ts";
 import { useCallback } from "react";
+import CharacterTrackerUpdatedEventModel from "../../models/tracker/CharacterTrackerUpdatedEventModel.ts";
 
 const useTrackerHandler = () => {
   const { user } = useSelector((state: RootState) => state.userState);
@@ -51,8 +52,11 @@ const useTrackerHandler = () => {
   const liveTrackerEvent =  useCallback((data: PubSubEventModel) => {
     switch (data.eventName) {
       case PubSubEventEnum.CharacterTrackerUpdated:
-        dispatch(updateCharacterTrackerItem(data));
+        dispatch(updateCharacterTrackerItem(data as CharacterTrackerUpdatedEventModel));
         break;
+      // TODO: event : new character in tracker
+      // TODO: event : remove character in tracker
+      // TODO: event : new user in tracker
       default:
         console.log("Unknown event type: ", data.eventName);
         break;

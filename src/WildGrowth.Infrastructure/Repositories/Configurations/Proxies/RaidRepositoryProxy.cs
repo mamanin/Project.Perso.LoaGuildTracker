@@ -10,8 +10,8 @@ namespace WildGrowth.Repositories.Configurations.Proxies;
 /// </summary>
 public class RaidRepositoryProxy : RaidRepository
 {
-    private const string RaidsKey = "raids";
-    private const string RaidExistsKey = "raid-exists-{0}";
+    private const string RaidsKey = "/config/raids";
+    private const string RaidExistsKey = "/config/raids/{0}/exists";
 
     private readonly HybridCache _hybridCache;
 
@@ -30,10 +30,10 @@ public class RaidRepositoryProxy : RaidRepository
         );
 
     /// <inheritdoc />
-    public override async Task<ConfigurationListResponse<RaidResponse>> GetAllAsync(CancellationToken cancellationToken = default)
+    public override async Task<ConfigurationListResponse<RaidResponse>> ListAsync(CancellationToken cancellationToken = default)
         => await _hybridCache.GetOrCreateAsync(
             RaidsKey,
-            async cancel => await base.GetAllAsync(cancel),
+            async cancel => await base.ListAsync(cancel),
             cancellationToken: cancellationToken
         );
 }

@@ -29,5 +29,5 @@ public class GetRaidsConfigurationQueryHandler : IQueryHandler<GetRaidsConfigura
     /// <inheritdoc />
     public Task<ConfigurationListResponse<RaidResponse>> HandleAsync(GetRaidsConfigurationQuery query, CancellationToken cancellationToken = default)
         => _raidRepository
-            .GetAllAsync(cancellationToken);
+            .ListAsync(cancellationToken);
 }

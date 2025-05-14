@@ -29,5 +29,5 @@ public class GetClassesConfigurationQueryHandler : IQueryHandler<GetClassesConfi
     /// <inheritdoc />
     public Task<ConfigurationListResponse<ClassResponse>> HandleAsync(GetClassesConfigurationQuery query, CancellationToken cancellationToken = default)
         => _classRepository
-            .GetAllAsync(cancellationToken);
+            .ListAsync(cancellationToken);
 }
