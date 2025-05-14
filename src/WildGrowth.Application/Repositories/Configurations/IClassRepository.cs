@@ -21,5 +21,5 @@ public interface IClassRepository
     /// </summary>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<ConfigurationListResponse<ClassResponse>> GetAllAsync(CancellationToken cancellationToken = default);
+    Task<ConfigurationListResponse<ClassResponse>> ListAsync(CancellationToken cancellationToken = default);
 }

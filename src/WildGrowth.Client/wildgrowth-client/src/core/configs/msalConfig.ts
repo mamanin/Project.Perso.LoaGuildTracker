@@ -20,8 +20,7 @@ const config: Configuration = {
     redirectUri: document.location.origin
   },
   cache: {
-    cacheLocation: 'localStorage',
-    storeAuthStateInCookie: true
+    cacheLocation: 'localStorage'
   },
   system: {
     loggerOptions: {

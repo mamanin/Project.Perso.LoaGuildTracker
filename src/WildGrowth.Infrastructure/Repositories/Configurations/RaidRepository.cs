@@ -30,7 +30,7 @@ public class RaidRepository : IRaidRepository
 #pragma warning restore CA1828
 
     /// <inheritdoc />
-    public virtual Task<ConfigurationListResponse<RaidResponse>> GetAllAsync(CancellationToken cancellationToken = default)
+    public virtual Task<ConfigurationListResponse<RaidResponse>> ListAsync(CancellationToken cancellationToken = default)
         => _raids
             .AsNoTracking()
             .OrderBy(r => r.Order)

@@ -21,5 +21,5 @@ public interface IRaidRepository
     /// </summary>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<ConfigurationListResponse<RaidResponse>> GetAllAsync(CancellationToken cancellationToken = default);
+    Task<ConfigurationListResponse<RaidResponse>> ListAsync(CancellationToken cancellationToken = default);
 }
