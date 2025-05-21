@@ -5,12 +5,11 @@ import sizeConfig from "../../../../core/configs/sizeConfig.ts";
 import GuildOptionsModel from "../../../../core/models/guild/GuildOptionsModel.ts";
 import GuildDetailsModel from "../../../../core/models/guild/GuildDetailsModel.ts";
 import useDialog from "../../../../core/hooks/common/dialogHook.ts";
-import RegisterGuildDialogCharactersSide from "./RegisterGuildDialog.CharactersSide.tsx";
-import RegisterGuildDialogGuildsSide from "./RegisterGuildDialog.GuildsSide.tsx";
+import CharactersSide from "./CharactersSide.tsx";
+import GuildsSide from "./GuildsSide.tsx";
 import GuildDialogRef from "../../../../core/models/common/GuildDialogRef.ts";
 
 type RegisterGuildDialogProps = {
-  isNew?: boolean;
   selectedGuild?: GuildOptionsModel;
   setSelectedGuild: (guild: GuildOptionsModel) => void;
 }
@@ -28,12 +27,12 @@ const RegisterGuildDialog = forwardRef((props: RegisterGuildDialogProps, ref: Fo
       hideTitle
       hideActions>
         <Box className={"h-full flex flex-wrap gap-x-8 gap-y-4 overflow-hidden"}>
-          <RegisterGuildDialogGuildsSide
-            isNew={props.isNew ?? false}
+          <GuildsSide
+            isNew={props.selectedGuild === undefined}
             selectedGuildDetails={selectedGuildDetails}/>
   
-          <RegisterGuildDialogCharactersSide
-            isNew={props.isNew ?? false}
+          <CharactersSide
+            isNew={props.selectedGuild === undefined}
             selectedGuildDetails={selectedGuildDetails}/>
         </Box>
     </BaseDialog>

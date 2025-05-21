@@ -6,14 +6,14 @@ import { RootState } from "../../../../core/stores/store.ts";
 import useFetchCharactersInGuild from "../../../../core/hooks/guild/fetchCharactersInGuildHook.ts";
 import GuildDetailsModel from "../../../../core/models/guild/GuildDetailsModel.ts";
 import useFetchRoster from "../../../../core/hooks/roster/fetchRosterHook.ts";
-import RegisterGuildDialogCharacterShips from "./RegisterGuildDialog.CharacterShips.tsx";
+import CharacterChip from "./CharacterChip.tsx";
 
-type RegisterGuildDialogCharactersSideProps = {
+type CharactersSideProps = {
   isNew: boolean;
   selectedGuildDetails: GuildDetailsModel | undefined;
 }
 
-const RegisterGuildDialogCharactersSide = (props: RegisterGuildDialogCharactersSideProps) => {
+const CharactersSide = (props: CharactersSideProps) => {
   const {
     rosterCharacters, isRosterLoading, isCharactersInGuildLoading
   } = useRegisterGuildDialogCharactersSide(props.isNew ?? false, props.selectedGuildDetails?.id);
@@ -28,7 +28,7 @@ const RegisterGuildDialogCharactersSide = (props: RegisterGuildDialogCharactersS
         isRosterLoading ? (
           <Loader/>
         ) : rosterCharacters && rosterCharacters.map((character) => (
-          <RegisterGuildDialogCharacterShips
+          <CharacterChip
             key={character.id}
             guildId={props.selectedGuildDetails?.id} 
             isActionEnable={!props.isNew}
@@ -53,4 +53,4 @@ const useRegisterGuildDialogCharactersSide = (isNew: boolean, guildId: string | 
   }
 }
 
-export default RegisterGuildDialogCharactersSide;
+export default CharactersSide;

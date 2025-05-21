@@ -13,7 +13,7 @@ const useCreateCharacter = (resetForm: () => void) => {
     (character: CharacterFormModel) => validateForm(createCharacterFormModelValidatorOptions(character)),
     []
   );
-  
+
   const { isPending, mutate } = useMutation({
     mutationFn: characterService.createCharacter,
     onSuccess: (result) => {

@@ -11,13 +11,13 @@ import useFetchGuilds from "../../../core/hooks/guild/fetchGuildsHook.ts";
 import useGuildHandler from "../../../core/stores/handlers/guildHandler.ts";
 
 const GuildSelector = () => {
-  const { isLoading, guildId, currentGuild, guildOptions, selectGuild } = useGuildSelector();
+  const { isLoading, currentGuild, guildOptions, selectGuild } = useGuildSelector();
   const { dialogRef: registerGuildDialog, handleDialog: handleRegisterGuildDialog } = useDialogParent();
   
   return !isLoading && (
     <>
       <SelectInputField<string>
-        value={guildId ?? undefined}
+        value={currentGuild?.value}
         options={guildOptions}
         setValueAction={selectGuild}
         placeholder={'Select a guild...'}
@@ -45,7 +45,6 @@ const GuildSelector = () => {
 
       <RegisterGuildDialog
         ref={registerGuildDialog}
-        isNew={currentGuild === undefined}
         selectedGuild={currentGuild}
         setSelectedGuild={option => selectGuild(option.value)}/>
     </>
@@ -70,7 +69,6 @@ const useGuildSelector = () => {
 
   return {
     isLoading,
-    guildId,
     currentGuild,
     guildOptions,
     selectGuild: selectHandler

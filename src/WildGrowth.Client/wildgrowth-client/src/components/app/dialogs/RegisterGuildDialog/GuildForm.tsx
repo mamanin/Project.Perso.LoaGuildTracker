@@ -3,7 +3,7 @@ import TextInputField from "../../../shared/TextInputField.tsx";
 import { nameof } from "ts-simple-nameof";
 import CreateGuildFormModel from "../../../../core/models/guild/CreateGuildFormModel.ts";
 import RegisterToGuildFormModel from "../../../../core/models/guild/RegisterToGuildFormModel.ts";
-import EntityShips from "../../../shared/EntityShips.tsx";
+import EntityChip from "../../../shared/EntityChip.tsx";
 import Loader from "../../../shared/Loader.tsx";
 import useCreateGuildFormModel from "../../../../core/hooks/guild/createGuildFormHook.ts";
 import useRegisterToGuildFormModel from "../../../../core/hooks/guild/registerToGuildFormHook.ts";
@@ -11,7 +11,7 @@ import useCreateGuild from "../../../../core/hooks/guild/createGuildHook.ts";
 import useRegisterToGuild from "../../../../core/hooks/guild/registerToGuildHook.ts";
 import { useCallback, useMemo } from "react";
 
-const RegisterGuildDialogGuildForm = () => {
+const GuildForm = () => {
   const { 
     isLoading, isCreateForm, isRegisterForm, createGuildState, registerToGuildState,
     handleCreateGuildChange, handleRegisterToGuildChange, action, validate
@@ -57,7 +57,7 @@ const RegisterGuildDialogGuildForm = () => {
 
       {
         isCreateForm && (
-          <EntityShips
+          <EntityChip
             label={createGuildState.name}
             variant={'h2'}
             toolTip="NEW GUILD !"/>
@@ -143,4 +143,4 @@ const useRegisterGuildDialogGuildForm = () => {
   }
 }
 
-export default RegisterGuildDialogGuildForm;
+export default GuildForm;

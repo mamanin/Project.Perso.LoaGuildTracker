@@ -1,4 +1,4 @@
-﻿import EntityShips from "../../../shared/EntityShips.tsx";
+﻿import EntityChip from "../../../shared/EntityChip.tsx";
 import CustomSvgIcon from "../../../shared/CustomSvgIcon.tsx";
 import Loader from "../../../shared/Loader.tsx";
 import RemoveIcon from "@mui/icons-material/Remove";
@@ -11,20 +11,20 @@ import { useCallback, useMemo } from "react";
 import useRegisterCharacterToGuild from "../../../../core/hooks/guild/registerCharacterToGuildHook.ts";
 import useRemoveCharacterFromGuild from "../../../../core/hooks/guild/removeCharacterFromGuildHook.ts";
 
-type RegisterGuildDialogCharacterShipsProps = {
+type CharacterChipProps = {
   guildId?: string;
   isActionEnable: boolean;
   isActionLoading: boolean;
   character: CharacterDisplayModel;
 }
 
-const RegisterGuildDialogCharacterShips = (props: RegisterGuildDialogCharacterShipsProps) => {
+const CharacterChip = (props: CharacterChipProps) => {
   const { 
     isLoading, isCharacterInGuild, handleRegisterCharacterToGuild, handleRemoveCharacterFromGuild 
-  } = useCharacterShips(props.character.id, props.guildId);
+  } = useCharacterChip(props.character.id, props.guildId);
   
   return (
-    <EntityShips
+    <EntityChip
       key={props.character.id}
       label={props.character.name}
       variant={'h4'}
@@ -57,7 +57,7 @@ const RegisterGuildDialogCharacterShips = (props: RegisterGuildDialogCharacterSh
   );
 }
 
-const useCharacterShips = (characterId: string, guildId?: string) => {
+const useCharacterChip = (characterId: string, guildId?: string) => {
   const { charactersInGuild } = useSelector((state: RootState) => state.guildState);
   
   const { isPending: isRegisterLoading, registerCharacterToGuild } = useRegisterCharacterToGuild();
@@ -92,4 +92,4 @@ const useCharacterShips = (characterId: string, guildId?: string) => {
   }
 }
 
-export default RegisterGuildDialogCharacterShips;
+export default CharacterChip;

@@ -98,4 +98,4 @@ For detailed information on the pipeline configurations, triggers, and steps, pl
 For any questions or inquiries regarding the WildGrowth project, please feel free to reach out to the development team:
 
 -   Guillaume Lor: <guillaume.lor@exakis-nelite.com>
--   Max Manin: <max.manin@example.com> (Replace with actual email)
+-   Max Manin: <max.manin@exakis-nelite.com>

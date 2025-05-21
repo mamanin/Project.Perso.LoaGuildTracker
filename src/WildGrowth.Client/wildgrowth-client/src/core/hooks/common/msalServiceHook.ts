@@ -29,18 +29,20 @@ const useMsalService = () => {
     const current = accounts
       .find((u) => u.environment === msalConfig.b2cPolicies.authorityDomain) ?? null;
 
-    if (!current) await logout();
+    if (!current)
+      await logout();
 
     instance.setActiveAccount(current);
   }, [accounts, instance, logout]);
 
   const acquireToken = useCallback(async () => {
-    await instance.initialize();
-
-    console.log("Acquiring token silently...");
+    await instance
+      .initialize();
 
     try {
-      const authResult = await instance.acquireTokenSilent(loginRequest);
+      console.log("Acquiring token silently...");
+      const authResult = await instance
+        .acquireTokenSilent(loginRequest);
 
       localStorage.setItem(localStorageConfig.tokenKey, authResult.accessToken);
     } catch (error) {
