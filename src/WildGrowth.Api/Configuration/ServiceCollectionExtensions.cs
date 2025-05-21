@@ -79,7 +79,7 @@ public static class ServiceCollectionExtensions
             options.AddPolicy(
                 ClientApplicationOptions.AllowCorsClientApp,
                 policy => policy
-                    .WithOrigins(builderEnvironment.IsProduction() ? applicationOptions.Endpoint : ["*"])
+                    .WithOrigins(builderEnvironment.IsDevelopment() ? ["*"] : applicationOptions.Endpoint)
                     .AllowAnyHeader()
                     .AllowAnyMethod()
             );
