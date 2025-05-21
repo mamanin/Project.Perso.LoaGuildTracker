@@ -46,7 +46,7 @@ public static class WebApplicationBuilderExtensions
         builder.AddOpenTelemetry(builder.Configuration);
 
         // Add all application specific services
-        builder.Services.AddApplicationServices(builder.Configuration, credentials);
+        builder.Services.AddApplicationServices(builder.Environment, builder.Configuration, credentials);
 
         // Add ProblemDetails format error : https://learn.microsoft.com/fr-fr/aspnet/core/fundamentals/minimal-apis/handle-errrors#problem-details
         builder.Services.AddProblemDetails();
