@@ -7,11 +7,7 @@ type ConfigurationProviderProps = {
 }
 
 const ConfigurationProvider = (props: ConfigurationProviderProps) => {
-  const { isReady, isError } = useConfigurationProvider();
-  
-  if (isError) {
-    return <>TODO: error load config</>;
-  }
+  const { isReady } = useConfigurationProvider();
   
   return isReady 
       ? props.children 
@@ -20,7 +16,6 @@ const ConfigurationProvider = (props: ConfigurationProviderProps) => {
 
 const useConfigurationProvider = () => {
   const [isReady, setIsReady] = useState<boolean>(false);
-  const [isError, setIsError] = useState<boolean>(false);
 
   const { isLoading: isClassesLoading, isSuccess: isClassesSuccess } = useFetchClasses();
   const { isLoading: isRaidsLoading, isSuccess: isRaidsSuccess } = useFetchRaids();
@@ -29,17 +24,11 @@ const useConfigurationProvider = () => {
     if (isClassesLoading && isRaidsLoading)
       return;
     
-    if (!isClassesSuccess || !isRaidsSuccess){
-      setIsError(true);
-      return;
-    }
-    
     setIsReady(true);
   }, [isClassesLoading, isClassesSuccess, isRaidsLoading, isRaidsSuccess]);
 
   return { 
-    isReady,
-    isError
+    isReady
   };
 };
 

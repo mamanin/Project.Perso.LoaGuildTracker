@@ -14,6 +14,9 @@ const useFetchRaids = () => {
   });
 
   useEffect(() => {
+    if (isLoading)
+      return;
+
     if (!isSuccess) {
       snackbarError(`Unable to retrieve the raid configurations.`);
       return;

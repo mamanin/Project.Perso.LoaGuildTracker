@@ -14,6 +14,9 @@ const useFetchClasses = () => {
   });
 
   useEffect(() => {
+    if (isLoading)
+      return;
+
     if (!isSuccess) {
       snackbarError(`Unable to retrieve the class configurations.`);
       return;
