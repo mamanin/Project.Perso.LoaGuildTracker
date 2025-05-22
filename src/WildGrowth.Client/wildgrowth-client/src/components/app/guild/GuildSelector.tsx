@@ -13,7 +13,7 @@ import useGuildHandler from "../../../core/stores/handlers/guildHandler.ts";
 const GuildSelector = () => {
   const { isLoading, currentGuild, guildOptions, selectGuild } = useGuildSelector();
   const { dialogRef: registerGuildDialog, handleDialog: handleRegisterGuildDialog } = useDialogParent();
-  
+
   return !isLoading && (
     <>
       <SelectInputField<string>
@@ -53,17 +53,17 @@ const GuildSelector = () => {
 
 const useGuildSelector = () => {
   const { guildId, guildOptions } = useSelector((state: RootState) => state.guildState);
-  
+
   const { isLoading } = useFetchGuilds();
   const { selectGuild } = useGuildHandler();
 
   const selectHandler = useCallback(
-    (value: string | undefined) => selectGuild(value ?? null), 
+    (value: string | undefined) => selectGuild(value ?? null),
     [selectGuild]
   );
-  
+
   const currentGuild = useMemo(
-    () => guildOptions.find(g => g.value === guildId), 
+    () => guildOptions.find(g => g.value === guildId),
     [guildId, guildOptions]
   );
 
@@ -72,7 +72,7 @@ const useGuildSelector = () => {
     currentGuild,
     guildOptions,
     selectGuild: selectHandler
-  }
-}
+  };
+};
 
 export default GuildSelector;

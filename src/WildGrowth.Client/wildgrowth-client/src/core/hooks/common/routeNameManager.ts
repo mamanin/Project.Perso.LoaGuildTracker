@@ -15,7 +15,7 @@ const useRouteNameManager = () => {
 
   return {
     route
-  }
-}
+  };
+};
 
 export default useRouteNameManager;

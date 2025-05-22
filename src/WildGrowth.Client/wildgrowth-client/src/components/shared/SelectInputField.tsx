@@ -45,7 +45,7 @@ const SelectInputField = <T, >(props: SelectInputFieldProps<T>) => {
         minWidth: '10rem',
         ...props.style
       }}>
-      <MenuItem value="" disabled sx={{display: 'none'}}/>
+      <MenuItem value="" disabled sx={{ display: 'none' }}/>
       {
         props.options.map((option) => (
           <MenuItem

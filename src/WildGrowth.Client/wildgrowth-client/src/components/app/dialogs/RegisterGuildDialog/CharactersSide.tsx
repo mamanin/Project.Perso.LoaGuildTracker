@@ -17,7 +17,7 @@ const CharactersSide = (props: CharactersSideProps) => {
   const {
     rosterCharacters, isRosterLoading, isCharactersInGuildLoading
   } = useRegisterGuildDialogCharactersSide(props.isNew ?? false, props.selectedGuildDetails?.id);
-  
+
   return (
     <Box
       className={"h-full hidden-auto-scroll flex-1 flex flex-col gap-2"}
@@ -30,15 +30,15 @@ const CharactersSide = (props: CharactersSideProps) => {
         ) : rosterCharacters && rosterCharacters.map((character) => (
           <CharacterChip
             key={character.id}
-            guildId={props.selectedGuildDetails?.id} 
+            guildId={props.selectedGuildDetails?.id}
             isActionEnable={!props.isNew}
             isActionLoading={isCharactersInGuildLoading}
-            character={character} />
+            character={character}/>
         ))
       }
     </Box>
-  )
-}
+  );
+};
 
 const useRegisterGuildDialogCharactersSide = (isNew: boolean, guildId: string | undefined) => {
   const { rosterCharacters } = useSelector((state: RootState) => state.rosterState);
@@ -49,8 +49,8 @@ const useRegisterGuildDialogCharactersSide = (isNew: boolean, guildId: string | 
   return {
     isRosterLoading,
     isCharactersInGuildLoading,
-    rosterCharacters,
-  }
-}
+    rosterCharacters
+  };
+};
 
 export default CharactersSide;

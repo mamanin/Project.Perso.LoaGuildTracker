@@ -14,14 +14,14 @@ const GuildManagement = (props: GuildManagementProps) => {
         label={props.selectedGuildDetails.name}
         variant={'h2'}/>
 
-      <Box className={"flex-1"} />
+      <Box className={"flex-1"}/>
 
       <Button
         variant="outlined"
         className="self-end w-[100px] align-bottom"
         onClick={undefined}
         sx={{
-          borderColor: `${colorConfig.colors.red} !important`,
+          borderColor: `${colorConfig.colors.red} !important`
         }}>
         {
           "TODO: leave guild"
@@ -29,6 +29,6 @@ const GuildManagement = (props: GuildManagementProps) => {
       </Button>
     </>
   );
-}
+};
 
 export default GuildManagement;

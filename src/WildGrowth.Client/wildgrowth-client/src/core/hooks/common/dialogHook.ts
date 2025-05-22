@@ -9,14 +9,14 @@ const useDialog = (ref: ForwardedRef<DialogRef | undefined>) => {
   }));
 
   const openDialog = useCallback(
-    () => setIsOpen(true), 
+    () => setIsOpen(true),
     []
   );
 
   return {
     isOpen,
     setIsOpen
-  }
+  };
 };
 
 export default useDialog;

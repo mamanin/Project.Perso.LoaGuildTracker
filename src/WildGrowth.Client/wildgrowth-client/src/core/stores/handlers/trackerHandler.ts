@@ -25,7 +25,7 @@ const useTrackerHandler = () => {
     ...userTracker,
     characters: userTracker.characters.map(toCharacterTrackerDisplayModel)
   }), [toCharacterTrackerDisplayModel]);
-  
+
   const setGuildTracker = useCallback((tracker: UserTrackerModel[]) => {
     const [userTracker, guildMemberTrackers] = tracker.reduce<[UserTrackerModel | undefined, UserTrackerModel[]]>(
       (acc, item) =>
@@ -49,7 +49,7 @@ const useTrackerHandler = () => {
     dispatch(setGuildMemberTrackers([]));
   }, [dispatch]);
 
-  const liveTrackerEvent =  useCallback((data: PubSubEventModel) => {
+  const liveTrackerEvent = useCallback((data: PubSubEventModel) => {
     switch (data.eventName) {
       case PubSubEventEnum.CharacterTrackerUpdated:
         dispatch(updateCharacterTrackerItem(data as CharacterTrackerUpdatedEventModel));

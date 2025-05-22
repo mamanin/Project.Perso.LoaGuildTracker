@@ -19,10 +19,10 @@ type CharacterChipProps = {
 }
 
 const CharacterChip = (props: CharacterChipProps) => {
-  const { 
-    isLoading, isCharacterInGuild, handleRegisterCharacterToGuild, handleRemoveCharacterFromGuild 
+  const {
+    isLoading, isCharacterInGuild, handleRegisterCharacterToGuild, handleRemoveCharacterFromGuild
   } = useCharacterChip(props.character.id, props.guildId);
-  
+
   return (
     <EntityChip
       key={props.character.id}
@@ -55,41 +55,41 @@ const CharacterChip = (props: CharacterChipProps) => {
         ) : undefined
       }/>
   );
-}
+};
 
 const useCharacterChip = (characterId: string, guildId?: string) => {
   const { charactersInGuild } = useSelector((state: RootState) => state.guildState);
-  
+
   const { isPending: isRegisterLoading, registerCharacterToGuild } = useRegisterCharacterToGuild();
   const { isPending: isRemoveLoading, removeCharacterFromGuild } = useRemoveCharacterFromGuild();
-  
+
   const isCharacterInGuild = useMemo(
-    () => charactersInGuild.includes(characterId), 
+    () => charactersInGuild.includes(characterId),
     [charactersInGuild, characterId]
   );
-  
+
   const handleRegisterCharacterToGuild = useCallback(
-    () => registerCharacterToGuild({ 
-      guildId: guildId!, 
+    () => registerCharacterToGuild({
+      guildId: guildId!,
       character: { characterId: characterId }
-    }), 
+    }),
     [registerCharacterToGuild, guildId, characterId]
   );
-  
+
   const handleRemoveCharacterFromGuild = useCallback(
     () => removeCharacterFromGuild({
-        guildId: guildId!,
-        characterId: characterId
-      }), 
+      guildId: guildId!,
+      characterId: characterId
+    }),
     [removeCharacterFromGuild, guildId, characterId]
   );
-  
+
   return {
     isLoading: isRegisterLoading || isRemoveLoading,
     isCharacterInGuild,
     handleRegisterCharacterToGuild,
     handleRemoveCharacterFromGuild
-  }
-}
+  };
+};
 
 export default CharacterChip;

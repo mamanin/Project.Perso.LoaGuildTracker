@@ -19,7 +19,7 @@ const useRenderCardList = (minWidth: number) => {
   return {
     containerId,
     itemsPerRow
-  }
-}
+  };
+};
 
 export default useRenderCardList;

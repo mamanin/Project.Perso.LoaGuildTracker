@@ -12,11 +12,11 @@ import useRegisterToGuild from "../../../../core/hooks/guild/registerToGuildHook
 import { useCallback, useMemo } from "react";
 
 const GuildForm = () => {
-  const { 
+  const {
     isLoading, isCreateForm, isRegisterForm, createGuildState, registerToGuildState,
     handleCreateGuildChange, handleRegisterToGuildChange, action, validate
   } = useRegisterGuildDialogGuildForm();
-  
+
   return (
     <>
       {
@@ -38,7 +38,7 @@ const GuildForm = () => {
       }
 
       {
-         !isCreateForm && (
+        !isCreateForm && (
           <Box className={"flex flex-col gap-3"}>
             <Typography
               variant="h2">
@@ -64,7 +64,7 @@ const GuildForm = () => {
         )
       }
 
-      <Box className={"flex-1"} />
+      <Box className={"flex-1"}/>
 
 
       {
@@ -88,20 +88,22 @@ const GuildForm = () => {
       }
     </>
   );
-}
+};
 
 const useRegisterGuildDialogGuildForm = () => {
-  const { createGuildState, handleChange: handleCreateGuildChange  } = useCreateGuildFormModel();
+  const { createGuildState, handleChange: handleCreateGuildChange } = useCreateGuildFormModel();
   const { registerToGuildState, handleChange: handleRegisterToGuildChange } = useRegisterToGuildFormModel();
-  
+
   const { isPending: isCreateGuildLoading, createGuild, validate: validateCreateGuild } = useCreateGuild();
-  const { isPending: isRegisterToGuildLoading, registerToGuild, validate: validateRegisterToGuild } = useRegisterToGuild();
-  
+  const {
+    isPending: isRegisterToGuildLoading, registerToGuild, validate: validateRegisterToGuild
+  } = useRegisterToGuild();
+
   const isCreateForm = useMemo(
     () => createGuildState.name !== "",
     [createGuildState]
   );
-  
+
   const isRegisterForm = useMemo(
     () => registerToGuildState.sharedCode !== "",
     [registerToGuildState]
@@ -115,20 +117,20 @@ const useRegisterGuildDialogGuildForm = () => {
     },
     [isCreateForm, isRegisterForm, validateCreateGuild, validateRegisterToGuild, createGuildState, registerToGuildState]
   );
-  
+
   const action = useCallback(
     () => {
       if (!validate.isValid) return undefined;
       if (isCreateForm) return createGuild(createGuildState);
       if (isRegisterForm) return registerToGuild(registerToGuildState);
       return undefined;
-    }, 
+    },
     [isCreateForm, isRegisterForm, createGuild, registerToGuild, createGuildState, registerToGuildState, validate]
   );
-  
+
   return {
     isLoading: isCreateGuildLoading || isRegisterToGuildLoading,
-    
+
     isCreateForm,
     isRegisterForm,
 
@@ -137,10 +139,10 @@ const useRegisterGuildDialogGuildForm = () => {
 
     handleCreateGuildChange,
     handleRegisterToGuildChange,
-    
+
     action,
     validate
-  }
-}
+  };
+};
 
 export default GuildForm;

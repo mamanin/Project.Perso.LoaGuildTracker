@@ -66,16 +66,17 @@ const useTrackerChip = (trackerItem: TrackerItemModel) => {
   );
 
   useEffect(
-    () => setAdvancementOption(progressOptions.find((item) => item.value === trackerItemSetup.progress)),
-    [trackerItemSetup]
+    () => setAdvancementOption(progressOptions.find(
+      (item) => item.value === trackerItemSetup.progress)
+    ), [trackerItemSetup]
   );
-  
+
   return {
     pieLabelRef,
     trackerItemSetup,
     setTrackerItemSetup,
     advancementOption
-  }
-}
+  };
+};
 
 export default TrackerChip;

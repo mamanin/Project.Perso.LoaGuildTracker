@@ -35,10 +35,10 @@ const useCustomSvgIcon = (url?: string) => {
       .then(svg =>
         setClassIcon(createSvgIcon(svg, iconName)));
   }, [url]);
-  
+
   return {
     ClassIcon
   };
-}
+};
 
 export default CustomSvgIcon;

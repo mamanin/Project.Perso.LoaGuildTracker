@@ -30,15 +30,15 @@ const useTrackerPage = () => {
   const { guildId } = useSelector((state: RootState) => state.guildState);
   const { isSelecting } = useSelector((state: RootState) => state.trackerState);
   const { userTracker } = useSelector((state: RootState) => state.trackerState);
-  
+
   const { isLoading } = useFetchGuildTracker(guildId);
   useGuildLiveTrackers(guildId);
-  
+
   return {
     isLoading,
     disableScroll: isSelecting,
     canRenderTable: guildId && userTracker
-  }
+  };
 };
 
 export default TrackerPage;

@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 
 const useFetchRoster = () => {
   const { setCharacters } = useRosterHandler();
-  
+
   const { isLoading, data, isSuccess } = useQuery({
     queryKey: ['roster'],
     queryFn: characterService.getRosterCharacters
@@ -13,7 +13,7 @@ const useFetchRoster = () => {
 
   useEffect(() => {
     if (!isSuccess) return;
-    
+
     setCharacters(data);
   }, [isSuccess, data, setCharacters]);
 

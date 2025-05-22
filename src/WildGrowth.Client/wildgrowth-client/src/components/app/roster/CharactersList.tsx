@@ -18,7 +18,7 @@ const CharactersList = () => {
           width: `calc((100%/${itemsPerRow}) - 0.5rem)`
         }
       }}>
-      
+
       {
         rosterCharacters.map((character) => (
           <UpsertCharacterCard
@@ -26,7 +26,7 @@ const CharactersList = () => {
             characterDetails={character}/>
         ))
       }
-      
+
       <UpsertCharacterCard
         isCreationCard={true}/>
     </Box>

@@ -4,12 +4,12 @@ import PubSubConnexionModel from "../../models/common/PubSubConnexionModel.ts";
 
 const useWebSocket = () => {
   const [, setWs] = useState<WebPubSubClient | undefined>(undefined);
-  
+
   const onConnect = useCallback(() => {
     console.log("Connected to WebPubSub...");
   }, []);
-  
-  const handleWebSocket = (client : WebPubSubClient | undefined) =>
+
+  const handleWebSocket = (client: WebPubSubClient | undefined) =>
     setWs(current => {
       if (current) current.stop();
 
@@ -32,7 +32,7 @@ const useWebSocket = () => {
 
   return {
     startConnection
-  }
+  };
 };
 
 export default useWebSocket;

@@ -9,11 +9,11 @@ const useDialogParent = () => {
 
     dialogRef.current!.openDialog();
   }, [dialogRef]);
-  
+
   return {
     dialogRef,
     handleDialog
-  }
-}
+  };
+};
 
 export default useDialogParent;

@@ -19,9 +19,9 @@ const usePageWrapper = (state?: string) => {
   useEffect(() => {
     if (!state)
       return;
-    
+
     dispatch(setPageView(state));
   }, [dispatch, state]);
-}
+};
 
 export default PageWrapper;

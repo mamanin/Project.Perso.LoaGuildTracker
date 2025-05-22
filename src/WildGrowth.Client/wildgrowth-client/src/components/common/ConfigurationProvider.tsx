@@ -8,10 +8,10 @@ type ConfigurationProviderProps = {
 
 const ConfigurationProvider = (props: ConfigurationProviderProps) => {
   const { isReady } = useConfigurationProvider();
-  
-  return isReady 
-      ? props.children 
-      : <>TODO: loader</>;
+
+  return isReady
+    ? props.children
+    : <>TODO: loader</>;
 };
 
 const useConfigurationProvider = () => {
@@ -23,11 +23,11 @@ const useConfigurationProvider = () => {
   useEffect(() => {
     if (isClassesLoading && isRaidsLoading)
       return;
-    
+
     setIsReady(true);
   }, [isClassesLoading, isClassesSuccess, isRaidsLoading, isRaidsSuccess]);
 
-  return { 
+  return {
     isReady
   };
 };

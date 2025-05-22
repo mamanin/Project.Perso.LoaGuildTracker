@@ -19,7 +19,7 @@ const useRegisterToGuildFormModel = () => {
     registerToGuildState: form,
     handleChange: handleStateChange,
     reset: resetState
-  }
-}
+  };
+};
 
 export default useRegisterToGuildFormModel;

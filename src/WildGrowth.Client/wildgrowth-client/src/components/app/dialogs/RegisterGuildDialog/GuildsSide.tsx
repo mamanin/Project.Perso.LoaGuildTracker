@@ -25,7 +25,7 @@ const GuildsSide = (props: GuildsSideProps) => {
         )
       }
     </Box>
-  )
-}
+  );
+};
 
 export default GuildsSide;

@@ -26,15 +26,15 @@ const RegisterGuildDialog = forwardRef((props: RegisterGuildDialogProps, ref: Fo
       height={sizeConfig.dialogs.guild.height}
       hideTitle
       hideActions>
-        <Box className={"h-full flex flex-wrap gap-x-8 gap-y-4 overflow-hidden"}>
-          <GuildsSide
-            isNew={props.selectedGuild === undefined}
-            selectedGuildDetails={selectedGuildDetails}/>
-  
-          <CharactersSide
-            isNew={props.selectedGuild === undefined}
-            selectedGuildDetails={selectedGuildDetails}/>
-        </Box>
+      <Box className={"h-full flex flex-wrap gap-x-8 gap-y-4 overflow-hidden"}>
+        <GuildsSide
+          isNew={props.selectedGuild === undefined}
+          selectedGuildDetails={selectedGuildDetails}/>
+
+        <CharactersSide
+          isNew={props.selectedGuild === undefined}
+          selectedGuildDetails={selectedGuildDetails}/>
+      </Box>
     </BaseDialog>
   );
 });
@@ -45,18 +45,18 @@ const useGuildsDialog = (isOpen: boolean, selectedGuild?: GuildOptionsModel) => 
   useEffect(() => {
     if (!isOpen)
       return;
-    
+
     setSelectedGuildDetails(selectedGuild ? {
       id: selectedGuild.value,
       name: selectedGuild.label
-    } : undefined)
+    } : undefined);
 
     return () => setSelectedGuildDetails(undefined);
   }, [isOpen, selectedGuild]);
 
   return {
     selectedGuildDetails
-  }
-}
+  };
+};
 
 export default RegisterGuildDialog;

@@ -23,13 +23,13 @@ const useCreateCharacter = (resetForm: () => void) => {
     },
     onError: (_, character) =>
       snackbarError(`Unable to create character ${character.name}.`)
-  })
-  
+  });
+
   return {
     isPending,
     create: mutate,
     validate
-  }
-}
+  };
+};
 
 export default useCreateCharacter;

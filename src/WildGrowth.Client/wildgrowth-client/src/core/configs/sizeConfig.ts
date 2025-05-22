@@ -30,7 +30,7 @@ const sizeConfig = {
       width: "min(calc(100% - 64px), 900px)",
       height: "350px",
       panel: {
-        width: "300px",
+        width: "300px"
       }
     }
   }

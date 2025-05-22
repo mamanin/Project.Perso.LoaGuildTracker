@@ -11,7 +11,7 @@ const useRegisterCharacterToGuild = () => {
       addCharacterToGuild(props.character.characterId),
     onError: (_, props) =>
       removeCharacterFromGuild(props.character.characterId)
-  })
+  });
 
   return {
     isPending,

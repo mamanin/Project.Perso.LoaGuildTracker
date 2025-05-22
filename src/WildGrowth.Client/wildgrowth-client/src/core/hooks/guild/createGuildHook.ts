@@ -21,7 +21,7 @@ const useCreateGuild = () => {
         value: guild.id
       })
   });
-  
+
   return {
     isPending,
     createGuild: mutate,

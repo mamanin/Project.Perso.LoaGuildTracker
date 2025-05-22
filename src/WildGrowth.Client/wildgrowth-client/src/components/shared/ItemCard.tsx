@@ -94,7 +94,7 @@ const useItemCard = (saveChanges: () => void, cancelChanges: () => void) => {
   const edit = () => {
     setIsEditing(true);
     setTimeout(
-      () => document.getElementById('focus-on-update')?.focus(), 
+      () => document.getElementById('focus-on-update')?.focus(),
       200
     );
   };
@@ -111,13 +111,13 @@ const useItemCard = (saveChanges: () => void, cancelChanges: () => void) => {
     cancelChanges();
     disableEditModeHandler();
   };
-  
+
   return {
     isEditing,
     edit,
     save,
     cancel
-  }
-}
+  };
+};
 
 export default ItemCard;

@@ -43,9 +43,9 @@ const useCurrentRaidManager = (cell: TableCellModel<CharacterTrackerDisplayModel
   }, [cell.key, raids]);
 
   return {
-    currentRaid,
-  }
-}
+    currentRaid
+  };
+};
 
 const useTrackerItemManager = (cell: TableCellModel<CharacterTrackerDisplayModel>) => {
   const [trackerItem, setTrackerItem] = useState<TrackerItemModel | undefined>(undefined);
@@ -67,7 +67,7 @@ const useTrackerItemManager = (cell: TableCellModel<CharacterTrackerDisplayModel
   return {
     trackerItem,
     setUserCharacterTrackerItem
-  }
-}
+  };
+};
 
 export default TrackerPieSelectorManager;

@@ -15,11 +15,11 @@ const useMsalService = () => {
     account: account,
     postLogoutRedirectUri: document.location.origin
   }), [account]);
-  
+
   const login = useCallback(async () => {
     await instance.loginRedirect(loginRequest);
   }, [instance, loginRequest]);
-  
+
   const logout = useCallback(async () => {
     localStorage.removeItem(localStorageConfig.tokenKey);
     await instance.logoutRedirect(logoutRequest);

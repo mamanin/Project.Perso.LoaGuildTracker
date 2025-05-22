@@ -13,7 +13,7 @@ const useAppGuard = () => {
   const { accounts, instance, inProgress } = useMsal();
   const isAuthenticated = useIsAuthenticated();
   const account = useAccount();
-  
+
   const { user } = useSelector((state: RootState) => state.userState);
   const [canRender, setCanRender] = useState<boolean>(false);
 

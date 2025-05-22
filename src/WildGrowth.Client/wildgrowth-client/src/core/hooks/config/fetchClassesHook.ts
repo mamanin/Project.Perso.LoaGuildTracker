@@ -10,7 +10,7 @@ const useFetchClasses = () => {
 
   const { isLoading, data, isSuccess } = useQuery({
     queryKey: ['config-classes'],
-    queryFn: configService.getClasses,
+    queryFn: configService.getClasses
   });
 
   useEffect(() => {

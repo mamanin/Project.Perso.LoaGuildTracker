@@ -10,7 +10,7 @@ const useFetchRaids = () => {
 
   const { isLoading, data, isSuccess } = useQuery({
     queryKey: ['config-raids'],
-    queryFn: configService.getRaids,
+    queryFn: configService.getRaids
   });
 
   useEffect(() => {

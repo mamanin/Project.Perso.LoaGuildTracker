@@ -14,7 +14,7 @@ const useGuildLiveTrackers = (guildId: string | null) => {
     enabled: !!guildId,
     queryFn: () => guildService.getGuildLiveTrackersConnexion(guildId!),
     retry: 3,
-    retryDelay: 5000,
+    retryDelay: 5000
   });
 
   useEffect(() => {
@@ -28,7 +28,7 @@ const useGuildLiveTrackers = (guildId: string | null) => {
 
   return {
     isLoading
-  }
-}
+  };
+};
 
 export default useGuildLiveTrackers;

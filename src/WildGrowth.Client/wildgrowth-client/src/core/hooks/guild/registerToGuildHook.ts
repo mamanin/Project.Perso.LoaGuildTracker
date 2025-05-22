@@ -12,7 +12,7 @@ const useRegisterToGuild = () => {
     (guild: RegisterToGuildFormModel) => validateForm(registerToGuildFormModelValidatorOptions(guild)),
     []
   );
-  
+
   const { isPending, mutate } = useMutation({
     mutationFn: guildService.registerToGuild,
     onSuccess: (guild) =>
@@ -20,7 +20,7 @@ const useRegisterToGuild = () => {
         label: guild.name,
         value: guild.id
       })
-  })
+  });
 
   return {
     isPending,

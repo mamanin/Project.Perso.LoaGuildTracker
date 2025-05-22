@@ -21,6 +21,6 @@ const useFetchGuildTracker = (guildId: string | null) => {
   return {
     isLoading
   };
-}
+};
 
 export default useFetchGuildTracker;

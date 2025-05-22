@@ -23,13 +23,13 @@ const useUpdateCharacter = () => {
     },
     onError: (_, props) =>
       snackbarError(`Unable to update character ${props.character.name}.`)
-  })
+  });
 
   return {
     isPending,
     update: mutate,
     validate
-  }
-}
+  };
+};
 
 export default useUpdateCharacter;

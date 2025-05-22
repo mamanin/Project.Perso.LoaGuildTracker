@@ -61,7 +61,7 @@ const useNavbar = () => {
 
   const swapSidebarCollapsed = () =>
     dispatch(setIsSidebarCollapsed());
-  
+
   return {
     swapSidebarCollapsed,
     instance,
