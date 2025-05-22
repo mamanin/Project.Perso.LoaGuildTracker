@@ -1,4 +1,4 @@
-import React, { CSSProperties, Dispatch, SetStateAction, useEffect, useState } from "react";
+import React, { CSSProperties, Dispatch, SetStateAction, useCallback, useEffect, useState } from "react";
 import ProgressOptionModel from "../../../core/models/tracker/ProgressOptionModel.ts";
 import TrackerItemModel from "../../../core/models/tracker/TrackerItemModel.ts";
 import TrackerPieSelectorStepsEnum from "../../../core/models/tracker/TrackerPieSelectorStepsEnum.ts";
@@ -56,22 +56,42 @@ const TrackerPieSelector = (props: TrackerPieSelectorTestProps) => {
     return () => setPieBtnCenterPoint(undefined);
   }, [isEditing, props.pieLabelRef]);
 
-  const goToModes = () =>
-    setPieOption(Object.keys(props.raidDetails.gates).map((mode) => ({
-      label: mode,
-      value: mode
-    })));
+  const goToModes = useCallback(
+    () => setPieOption(
+      Object
+        .keys(props.raidDetails.gates)
+        .map((mode) => ({
+          label: mode,
+          value: mode
+        }))),
+    [props.raidDetails.gates]
+  );
 
-  const goToGates = (value: string) =>
-    setPieOption(props.raidDetails.gates[value].map((item) => ({
-      label: `G${item.number}`,
-      value: item.number
-    })));
+  const goToGates = useCallback(
+    (value: string) => setPieOption(
+      props.raidDetails.gates[value]
+        .map((item) => ({
+          label: `G${item.number}`,
+          value: item.number
+        }))),
+    [props.raidDetails.gates]
+  );
 
-  const saveChanges = () => {
+  const setEditModeHandler = useCallback((value: boolean) => {
+    dispatch(setOpenSelector(value));
+    setIsEditing(value);
+  }, [dispatch]);
+
+  const resetSelector = useCallback(() => {
+    setEditModeHandler(false);
+    setPieOption(progressOptions);
+    setPieStep(TrackerPieSelectorStepsEnum.PROGRESS);
+  }, [setEditModeHandler]);
+
+  const saveChanges = useCallback(() => {
     props.saveChanges(props.trackerItemSetup);
     resetSelector();
-  };
+  }, [props, resetSelector]);
 
   useEffect(() => {
     switch (pieStep) {
@@ -104,17 +124,6 @@ const TrackerPieSelector = (props: TrackerPieSelectorTestProps) => {
       ...prevState,
       [TrackerPieSelectorStepsEnum[pieStep].toLowerCase()]: value
     }));
-  };
-
-  const resetSelector = () => {
-    setEditModeHandler(false);
-    setPieOption(progressOptions);
-    setPieStep(TrackerPieSelectorStepsEnum.PROGRESS);
-  };
-
-  const setEditModeHandler = (value: boolean) => {
-    dispatch(setOpenSelector(value));
-    setIsEditing(value);
   };
 
   const enableEditingHandler = () => {

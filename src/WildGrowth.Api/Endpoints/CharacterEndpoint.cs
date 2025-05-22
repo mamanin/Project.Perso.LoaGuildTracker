@@ -102,7 +102,7 @@ public class CharacterEndpoint : IEndpoint
 
         characters
             .MapPut(
-                "/{CharacterId:guid}/trackers",
+                "/{CharacterId:guid}/tracker",
                 async (
                     [AsParameters] UpdateCharacterTrackerCommand command,
                     ICommandBus bus,

@@ -21,7 +21,7 @@ type SelectInputFieldProps<T> = {
 const SelectInputField = <T, >(props: SelectInputFieldProps<T>) => {
   const { valueLabel } = useSelectField<T>(props.value, props.options);
 
-  return props.options.length > 0 && (
+  return (
     <Select
       displayEmpty
       size={props.size ?? 'medium'}
