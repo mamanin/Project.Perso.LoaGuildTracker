@@ -9,10 +9,11 @@ import zIndexConfig from "../../../core/configs/zIndexConfig.ts";
 import useDialogParent from "../../../core/hooks/common/dialogParentHook.ts";
 import useFetchGuilds from "../../../core/hooks/guild/fetchGuildsHook.ts";
 import useGuildHandler from "../../../core/stores/handlers/guildHandler.ts";
+import GuildDialogRef from "../../../core/models/guild/GuildDialogRef.ts";
 
 const GuildSelector = () => {
+  const { dialogRef: registerGuildDialog, handleDialog: handleRegisterGuildDialog } = useDialogParent<GuildDialogRef>();
   const { isLoading, currentGuild, guildOptions, selectGuild } = useGuildSelector();
-  const { dialogRef: registerGuildDialog, handleDialog: handleRegisterGuildDialog } = useDialogParent();
 
   return !isLoading && (
     <>

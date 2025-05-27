@@ -1,4 +1,4 @@
-﻿import useWebSocket from "../common/webSocketHook.ts";
+﻿import useWebSocket from "../shared/webSocketHook.ts";
 import useTrackerHandler from "../../stores/handlers/trackerHandler.ts";
 import { useEffect } from "react";
 import PubSubEventModel from "../../models/common/PubSubEventModel.ts";

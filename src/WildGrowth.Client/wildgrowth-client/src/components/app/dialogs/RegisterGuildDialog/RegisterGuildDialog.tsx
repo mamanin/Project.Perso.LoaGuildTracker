@@ -7,7 +7,7 @@ import GuildDetailsModel from "../../../../core/models/guild/GuildDetailsModel.t
 import useDialog from "../../../../core/hooks/common/dialogHook.ts";
 import CharactersSide from "./CharactersSide.tsx";
 import GuildsSide from "./GuildsSide.tsx";
-import GuildDialogRef from "../../../../core/models/common/GuildDialogRef.ts";
+import GuildDialogRef from "../../../../core/models/guild/GuildDialogRef.ts";
 
 type RegisterGuildDialogProps = {
   selectedGuild?: GuildOptionsModel;

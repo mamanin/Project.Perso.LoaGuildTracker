@@ -4,7 +4,7 @@ import CreateGuildFormModel, { initialCreateGuildFormModel } from "../../models/
 const useCreateGuildFormModel = () => {
   const [form, setForm] = useState<CreateGuildFormModel>(initialCreateGuildFormModel);
 
-  const handleStateChange = (name: string, value: any) =>
+  const handleStateChange = (name: string, value: string) =>
     setForm((prevState) => ({
       ...prevState,
       [name]: value

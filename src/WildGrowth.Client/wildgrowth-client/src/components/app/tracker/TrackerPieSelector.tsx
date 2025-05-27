@@ -11,7 +11,7 @@ import ClickHandler from "../../shared/ClickHandler.tsx";
 import { setOpenSelector } from "../../../core/stores/features/trackerStateSlice.ts";
 import RaidModel from "../../../core/models/config/RaidModel.ts";
 import { useDispatch } from "react-redux";
-import useCenteredPosition from "../../../core/hooks/common/centeredPositionHook.ts";
+import useCenteredPosition from "../../../core/hooks/shared/centeredPositionHook.ts";
 
 type TrackerPieSelectorTestProps = {
   raidDetails: RaidModel;
