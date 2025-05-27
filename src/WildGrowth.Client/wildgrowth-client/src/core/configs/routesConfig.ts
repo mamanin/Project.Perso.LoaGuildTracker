@@ -20,7 +20,13 @@ export const routesFeaturesConfig = Object.freeze({
   APP: {
     TRACKER: [
       "navbar:guild-selector"
-    ]
+    ],
+    BASE: [],
+    ROSTER: []
   },
-  AUTH: {}
+  AUTH: {
+    BASE: [],
+    LOGIN: [],
+    REGISTER: []
+  }
 } as const satisfies RoutesSatisfier);

@@ -58,7 +58,7 @@ const DataTable = <T extends object, B>(props: DataTableProps<T, B>) =>
               }
               {
                 body.data.map((row) => (
-                  <TableRow key={row[props.options._idRow]}>
+                  <TableRow key={row[props.options._idRow] as string}>
                     {
                       props.options._columns.map((col) => (
                         !col._options.isHidden && (

@@ -1,5 +1,5 @@
 enum TrackerPieSelectorStepsEnum {
-  PROGRESS = 0,
+  PROGRESS,
   MODE,
   GATE,
   SAVE

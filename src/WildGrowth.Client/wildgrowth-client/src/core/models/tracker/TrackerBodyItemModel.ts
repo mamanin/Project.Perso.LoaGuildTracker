@@ -1,10 +1,10 @@
 import { SxProps } from "@mui/system";
 import { Theme } from "@mui/material";
 
-type TrackerBodyItem = {
+type TrackerBodyItemModel = {
   pseudo: string;
   order: number;
   style: SxProps<Theme>;
 }
 
-export default TrackerBodyItem;
+export default TrackerBodyItemModel;
