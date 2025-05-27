@@ -73,6 +73,9 @@ const tableConfig = {
       }
     },
     icon: {
+      builder: {
+        size: 'small'
+      },
       style: {
         cells: {
           width: '2.5rem !important',

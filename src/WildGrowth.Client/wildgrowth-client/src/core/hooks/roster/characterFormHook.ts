@@ -10,7 +10,7 @@ const useCharacterFormModel = (initialState: CharacterDisplayModel | undefined) 
   const [character, setCharacter] = useState<CharacterFormModel>(initialState ?? initialCharacterFormModel);
   const { classes } = useSelector((state: RootState) => state.configState);
 
-  const handleStateChange = (name: string, value: any) =>
+  const handleStateChange = (name: string, value: string) =>
     setCharacter((prevState) => ({
       ...prevState,
       [name]: value,

@@ -44,12 +44,14 @@ const updateTrackerItem = (characterId: string, trackerItem: TrackerItemModel, t
   if (!tracker)
     return;
 
-  const character = tracker.characters.find((item: any) => item.id === characterId);
+  const character = tracker.characters.find(
+    (item) => item.id === characterId
+  );
 
   if (!character) return;
 
   const trackerIndex = character.tracker.findIndex(
-    (item: any) => item.raidType === trackerItem.raidType
+    (item) => item.raidType === trackerItem.raidType
   );
 
   if (trackerIndex === -1) {

@@ -59,7 +59,7 @@ const cols: TableColumnModel<CharacterTrackerDisplayModel>[] = [
   new TableColumnModel(
     nameof<CharacterTrackerDisplayModel>(x => x.icon) as keyof CharacterTrackerDisplayModel,
     '',
-    (cell) => svgIconBuilder.build<CharacterTrackerDisplayModel>(cell, {}),
+    (cell) => svgIconBuilder.build<CharacterTrackerDisplayModel>(cell, tableConfig.cell.icon.builder),
     tableConfig.cell.icon.style),
   new TableColumnModel(
     nameof<CharacterTrackerDisplayModel>(x => x.iLvl) as keyof CharacterTrackerDisplayModel,

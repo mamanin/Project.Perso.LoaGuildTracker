@@ -5,7 +5,7 @@ import { getSvgFromUrl } from '../../core/utils/svgUtil.ts';
 
 type CustomSvgIconProps = {
   url?: string;
-  size?: "small" | "medium" | undefined;
+  size?: "small" | "medium";
 }
 
 const CustomSvgIcon = (props: CustomSvgIconProps) => {
