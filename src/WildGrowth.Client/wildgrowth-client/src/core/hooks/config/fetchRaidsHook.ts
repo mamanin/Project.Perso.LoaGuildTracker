@@ -23,7 +23,7 @@ const useFetchRaids = () => {
     }
 
     dispatch(setRaids(data));
-  }, [data, dispatch, isSuccess]);
+  }, [data, dispatch, isLoading, isSuccess]);
 
   return {
     isLoading,

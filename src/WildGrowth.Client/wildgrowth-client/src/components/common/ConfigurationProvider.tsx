@@ -27,6 +27,7 @@ const useConfigurationProvider = () => {
     setIsReady(true);
   }, [isClassesLoading, isClassesSuccess, isRaidsLoading, isRaidsSuccess]);
 
+  // TODO: manage config errors
   return {
     isReady
   };

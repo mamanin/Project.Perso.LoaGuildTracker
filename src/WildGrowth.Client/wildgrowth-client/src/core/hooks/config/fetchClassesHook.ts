@@ -23,7 +23,7 @@ const useFetchClasses = () => {
     }
 
     dispatch(setClasses(data));
-  }, [data, dispatch, isSuccess]);
+  }, [data, dispatch, isLoading, isSuccess]);
 
   return {
     isLoading,
