@@ -1,7 +1,7 @@
 import { useAccount, useMsal } from "@azure/msal-react";
 import { msalConfig } from "../../configs/msalConfig.ts";
-import localStorageConfig from "../../configs/localStorageConfig.ts";
 import { useCallback, useMemo } from "react";
+import constantsConfig from "../../configs/constantsConfig.ts";
 
 const useMsalService = () => {
   const { accounts, instance } = useMsal();
@@ -21,7 +21,7 @@ const useMsalService = () => {
   }, [instance, loginRequest]);
 
   const logout = useCallback(async () => {
-    localStorage.removeItem(localStorageConfig.tokenKey);
+    localStorage.removeItem(constantsConfig.localStorage.tokenKey);
     await instance.logoutRedirect(logoutRequest);
   }, [instance, logoutRequest]);
 
@@ -44,7 +44,7 @@ const useMsalService = () => {
       const authResult = await instance
         .acquireTokenSilent(loginRequest);
 
-      localStorage.setItem(localStorageConfig.tokenKey, authResult.accessToken);
+      localStorage.setItem(constantsConfig.localStorage.tokenKey, authResult.accessToken);
     } catch (error) {
       console.error("Failed to acquire token silently:", error);
       await logout();
