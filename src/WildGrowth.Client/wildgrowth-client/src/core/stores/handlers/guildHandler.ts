@@ -17,8 +17,8 @@ const useGuildHandler = () => {
   }, [dispatch, clearGuildTracker]);
 
   const setGuilds = useCallback((guilds: GuildOptionsModel[]) => {
-    if(!guildId)
-      selectGuild(guilds[0]?.value ?? null)
+    if (!guildId)
+      selectGuild(guilds[0]?.value ?? null);
 
     if (!guilds.some(go => go.value === guildId))
       selectGuild(null);
@@ -30,7 +30,7 @@ const useGuildHandler = () => {
     dispatch(setGuildOptions([...guildOptions, guild]));
     dispatch(setGuildId(guild.value));
   }, [dispatch, guildOptions]);
-  
+
   const setCharactersInGuildFromDictionary = useCallback((charactersInGuild: DictionaryItemModel<string>) => {
     dispatch(setCharactersInGuild(Object.entries(charactersInGuild).map(([key]) => (key))));
   }, [dispatch]);

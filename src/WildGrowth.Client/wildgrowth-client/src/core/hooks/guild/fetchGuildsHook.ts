@@ -16,7 +16,7 @@ const useFetchGuilds = () => {
     if (!isSuccess)
       return;
 
-    setGuilds(ToSelectOptionsModel(data))
+    setGuilds(ToSelectOptionsModel(data));
   }, [data, isSuccess, setGuilds]);
 
   return {

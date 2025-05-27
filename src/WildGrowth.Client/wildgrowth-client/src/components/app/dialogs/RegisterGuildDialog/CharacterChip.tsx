@@ -1,4 +1,4 @@
-﻿import EntityShips from "../../../shared/EntityShips.tsx";
+﻿import EntityChip from "../../../shared/EntityChip.tsx";
 import CustomSvgIcon from "../../../shared/CustomSvgIcon.tsx";
 import Loader from "../../../shared/Loader.tsx";
 import RemoveIcon from "@mui/icons-material/Remove";
@@ -11,20 +11,20 @@ import { useCallback, useMemo } from "react";
 import useRegisterCharacterToGuild from "../../../../core/hooks/guild/registerCharacterToGuildHook.ts";
 import useRemoveCharacterFromGuild from "../../../../core/hooks/guild/removeCharacterFromGuildHook.ts";
 
-type RegisterGuildDialogCharacterShipsProps = {
+type CharacterChipProps = {
   guildId?: string;
   isActionEnable: boolean;
   isActionLoading: boolean;
   character: CharacterDisplayModel;
 }
 
-const RegisterGuildDialogCharacterShips = (props: RegisterGuildDialogCharacterShipsProps) => {
-  const { 
-    isLoading, isCharacterInGuild, handleRegisterCharacterToGuild, handleRemoveCharacterFromGuild 
-  } = useCharacterShips(props.character.id, props.guildId);
-  
+const CharacterChip = (props: CharacterChipProps) => {
+  const {
+    isLoading, isCharacterInGuild, handleRegisterCharacterToGuild, handleRemoveCharacterFromGuild
+  } = useCharacterChip(props.character.id, props.guildId);
+
   return (
-    <EntityShips
+    <EntityChip
       key={props.character.id}
       label={props.character.name}
       variant={'h4'}
@@ -55,41 +55,41 @@ const RegisterGuildDialogCharacterShips = (props: RegisterGuildDialogCharacterSh
         ) : undefined
       }/>
   );
-}
+};
 
-const useCharacterShips = (characterId: string, guildId?: string) => {
+const useCharacterChip = (characterId: string, guildId?: string) => {
   const { charactersInGuild } = useSelector((state: RootState) => state.guildState);
-  
+
   const { isPending: isRegisterLoading, registerCharacterToGuild } = useRegisterCharacterToGuild();
   const { isPending: isRemoveLoading, removeCharacterFromGuild } = useRemoveCharacterFromGuild();
-  
+
   const isCharacterInGuild = useMemo(
-    () => charactersInGuild.includes(characterId), 
+    () => charactersInGuild.includes(characterId),
     [charactersInGuild, characterId]
   );
-  
+
   const handleRegisterCharacterToGuild = useCallback(
-    () => registerCharacterToGuild({ 
-      guildId: guildId!, 
+    () => registerCharacterToGuild({
+      guildId: guildId!,
       character: { characterId: characterId }
-    }), 
+    }),
     [registerCharacterToGuild, guildId, characterId]
   );
-  
+
   const handleRemoveCharacterFromGuild = useCallback(
     () => removeCharacterFromGuild({
-        guildId: guildId!,
-        characterId: characterId
-      }), 
+      guildId: guildId!,
+      characterId: characterId
+    }),
     [removeCharacterFromGuild, guildId, characterId]
   );
-  
+
   return {
     isLoading: isRegisterLoading || isRemoveLoading,
     isCharacterInGuild,
     handleRegisterCharacterToGuild,
     handleRemoveCharacterFromGuild
-  }
-}
+  };
+};
 
-export default RegisterGuildDialogCharacterShips;
+export default CharacterChip;

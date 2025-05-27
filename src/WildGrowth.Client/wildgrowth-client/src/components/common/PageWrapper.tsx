@@ -17,13 +17,11 @@ const usePageWrapper = (state?: string) => {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    if (state)
-      dispatch(setPageView(state));
-  }, [dispatch, state]);
+    if (!state)
+      return;
 
-  return {
-    setPageView
-  };
-}
+    dispatch(setPageView(state));
+  }, [dispatch, state]);
+};
 
 export default PageWrapper;

@@ -30,7 +30,7 @@ const EditableTypography = (props: EditableTypographyProps) => {
           maxWidth: '100%',
           minWidth: '1.875rem',
           width: `calc(1ch + ${(props.value.length > 0 ? props.value.length : props.placeholder?.length)}ch) !important`
-        }} />
+        }}/>
     </Box>
   ) : (
     <Typography

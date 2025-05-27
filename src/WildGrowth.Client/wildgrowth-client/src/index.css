@@ -101,9 +101,8 @@ input[type=number] {
 }
 
 .default-shadow {
-  box-shadow:
-      3px 3px 15px -6px #000000,
-      -3px -3px 15px -6px #000000;
+  box-shadow: 3px 3px 15px -6px #000000,
+  -3px -3px 15px -6px #000000;
 }
 
 .icon-hover-shadow {
@@ -119,8 +118,8 @@ input[type=number] {
     2.5 rem : shadow size (40px)
   */
   transform: translate(
-      calc((1.5rem - 2.5rem) / 2),
-      calc((1.5rem - 2.5rem) / 2 + 0.07rem)
+    calc((1.5rem - 2.5rem) / 2),
+    calc((1.5rem - 2.5rem) / 2 + 0.07rem)
   );
   width: 2.5rem;
   height: 2.5rem;
@@ -128,15 +127,14 @@ input[type=number] {
   border-radius: 50%;
 }
 
-
 .icon-hover-shadow:has(.MuiSvgIcon-fontSizeSmall):hover::before {
   /*
     1.25rem : icon size (20px)
     2rem : shadow size (32px)
   */
   transform: translate(
-      0,
-      calc((1.25rem - 2rem) / 2)
+    0,
+    calc((1.25rem - 2rem) / 2)
   ) !important;
   width: 2rem !important;
   height: 2rem !important;

@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import localStorageConfig from "../../configs/localStorageConfig.ts";
 import GuildOptionsModel from "../../models/guild/GuildOptionsModel.ts";
+import constantsConfig from "../../configs/constantsConfig.ts";
 
 type guildState = {
   guildId: string | null,
@@ -9,9 +9,9 @@ type guildState = {
 };
 
 const initialState: guildState = {
-  guildId: localStorage.getItem(localStorageConfig.guildKey) === "undefined"
+  guildId: localStorage.getItem(constantsConfig.localStorage.guildKey) === "undefined"
     ? null
-    : localStorage.getItem(localStorageConfig.guildKey),
+    : localStorage.getItem(constantsConfig.localStorage.guildKey),
   guildOptions: [],
   charactersInGuild: []
 };
@@ -24,9 +24,9 @@ export const guildStateSlice = createSlice({
       state.guildId = action.payload;
 
       if (state.guildId !== null)
-        localStorage.setItem(localStorageConfig.guildKey, state.guildId);
+        localStorage.setItem(constantsConfig.localStorage.guildKey, state.guildId);
       else
-        localStorage.removeItem(localStorageConfig.guildKey);
+        localStorage.removeItem(constantsConfig.localStorage.guildKey);
     },
     setGuildOptions: (state, action: PayloadAction<GuildOptionsModel[]>) => {
       state.guildOptions = action.payload;

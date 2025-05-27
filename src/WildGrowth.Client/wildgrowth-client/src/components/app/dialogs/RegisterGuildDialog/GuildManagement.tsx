@@ -1,27 +1,27 @@
-﻿import EntityShips from "../../../shared/EntityShips.tsx";
+﻿import EntityChip from "../../../shared/EntityChip.tsx";
 import { Box, Button } from "@mui/material";
 import colorConfig from "../../../../core/configs/colorConfig.ts";
 import GuildDetailsModel from "../../../../core/models/guild/GuildDetailsModel.ts";
 
-type RegisterGuildDialogGuildManagementProps = {
+type GuildManagementProps = {
   selectedGuildDetails: GuildDetailsModel;
 }
 
-const RegisterGuildDialogGuildManagement = (props: RegisterGuildDialogGuildManagementProps) => {
+const GuildManagement = (props: GuildManagementProps) => {
   return (
     <>
-      <EntityShips
+      <EntityChip
         label={props.selectedGuildDetails.name}
         variant={'h2'}/>
 
-      <Box className={"flex-1"} />
+      <Box className={"flex-1"}/>
 
       <Button
         variant="outlined"
         className="self-end w-[100px] align-bottom"
         onClick={undefined}
         sx={{
-          borderColor: `${colorConfig.colors.red} !important`,
+          borderColor: `${colorConfig.colors.red} !important`
         }}>
         {
           "TODO: leave guild"
@@ -29,6 +29,6 @@ const RegisterGuildDialogGuildManagement = (props: RegisterGuildDialogGuildManag
       </Button>
     </>
   );
-}
+};
 
-export default RegisterGuildDialogGuildManagement;
+export default GuildManagement;

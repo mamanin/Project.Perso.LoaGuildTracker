@@ -4,7 +4,7 @@ type DefaultComponentProps = {
 
 const DefaultComponent = (props: DefaultComponentProps) => {
   console.log(props);
-  
+
   return (
     <></>
   );

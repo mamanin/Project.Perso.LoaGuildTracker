@@ -1,12 +1,9 @@
 import GuildSelector from "../app/guild/GuildSelector.tsx";
-import { useEffect, useState } from "react";
-import RoutesNamesModel from "../../core/models/common/RoutesNamesModel.ts";
-import { getRoutesSatisfierFromPath, hasFeature } from "../../core/utils/routesUtil.ts";
-import { useSelector } from "react-redux";
-import { RootState } from "../../core/stores/store.ts";
+import { hasFeature } from "../../core/utils/routesUtil.ts";
+import useRouteNameManager from "../../core/hooks/common/routeNameManager.ts";
 
 const NavbarContentManager = () => {
-  const { route } = useNavbarContentManager();
+  const { route } = useRouteNameManager();
 
   if (!route)
     return <></>;
@@ -16,19 +13,5 @@ const NavbarContentManager = () => {
 
   return <></>;
 };
-
-const useNavbarContentManager = () => {
-  const [route, setRoute] = useState<[keyof RoutesNamesModel, keyof RoutesNamesModel[keyof RoutesNamesModel]] | undefined>();
-  const { pageView } = useSelector((state: RootState) => state.appState);
-
-  useEffect(() => 
-    setRoute(getRoutesSatisfierFromPath(window.location)), 
-    [pageView]
-  );
-  
-  return {
-    route
-  }
-}
 
 export default NavbarContentManager;

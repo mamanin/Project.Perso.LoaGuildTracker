@@ -2,9 +2,9 @@
 import CreateGuildFormModel, { initialCreateGuildFormModel } from "../../models/guild/CreateGuildFormModel.ts";
 
 const useCreateGuildFormModel = () => {
-  const [form, setForm] = useState<CreateGuildFormModel>(initialCreateGuildFormModel)
+  const [form, setForm] = useState<CreateGuildFormModel>(initialCreateGuildFormModel);
 
-  const handleStateChange = (name: string, value: any) =>
+  const handleStateChange = (name: string, value: string) =>
     setForm((prevState) => ({
       ...prevState,
       [name]: value
@@ -14,12 +14,12 @@ const useCreateGuildFormModel = () => {
     () => setForm(initialCreateGuildFormModel),
     []
   );
-  
+
   return {
     createGuildState: form,
     handleChange: handleStateChange,
     reset: resetState
-  }
-}
+  };
+};
 
 export default useCreateGuildFormModel;

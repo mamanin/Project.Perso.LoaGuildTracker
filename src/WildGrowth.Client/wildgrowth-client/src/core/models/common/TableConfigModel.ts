@@ -13,15 +13,15 @@ export type TableConfigModel = {
 
 export type TableStyleConfigModel = {
   style: {
-    container: Record<string, any>;
+    container: object;
   };
 }
 
 export type TableCellStyleConfigModel = {
   builder: Partial<LabelBuilderOptionsItem | SvgIconBuilderOptionsItem | TrackerPieSelectorBuilderOptionsItem>;
   style: {
-    cells: Record<string, any>;
-    bodyCells: Record<string, any>;
+    cells: object;
+    bodyCells: object;
   };
 }
 
@@ -36,7 +36,7 @@ export type TableConfigModelSatisfier = Partial<{
 
 export type TableStyleConfigModelSatisfier = Partial<{
   [K in keyof TableStyleConfigModel]: Partial<{
-    [E in keyof TableStyleConfigModel[K]]: Record<string, any>;
+    [E in keyof TableStyleConfigModel[K]]: object;
   }>;
 }>;
 
@@ -46,7 +46,7 @@ export type TableCellStyleConfigModelSatisfier = Partial<{
     ? Partial<LabelBuilderOptionsItem | SvgIconBuilderOptionsItem | TrackerPieSelectorBuilderOptionsItem>
     : K extends 'style'
       ? Partial<{
-        [E in keyof TableCellStyleConfigModel[K]]: Record<string, any>
+        [E in keyof TableCellStyleConfigModel[K]]: object
       }>
       : never;
 }>;

@@ -30,10 +30,15 @@ public static class ServiceCollectionExtensions
     ///     Set up the services to let the application running as intended.
     /// </summary>
     /// <param name="services"></param>
+    /// <param name="builderEnvironment"></param>
     /// <param name="configuration"></param>
     /// <param name="credentials"></param>
     /// <returns></returns>
-    public static void AddApplicationServices(this IServiceCollection services, IConfiguration configuration, TokenCredential credentials)
+    public static void AddApplicationServices(
+        this IServiceCollection services,
+        IWebHostEnvironment builderEnvironment,
+        IConfiguration configuration,
+        TokenCredential credentials)
     {
         var applicationAssembly = typeof(ApplicationTargetAssembly).Assembly;
         var accessManagementAssembly = typeof(AccessManagementTargetAssembly).Assembly;
@@ -74,7 +79,7 @@ public static class ServiceCollectionExtensions
             options.AddPolicy(
                 ClientApplicationOptions.AllowCorsClientApp,
                 policy => policy
-                    .WithOrigins(applicationOptions.Endpoint)
+                    .WithOrigins(builderEnvironment.IsDevelopment() ? ["*"] : applicationOptions.Endpoint)
                     .AllowAnyHeader()
                     .AllowAnyMethod()
             );

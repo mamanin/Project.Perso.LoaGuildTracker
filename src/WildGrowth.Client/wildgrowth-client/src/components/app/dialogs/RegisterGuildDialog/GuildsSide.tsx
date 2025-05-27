@@ -1,15 +1,15 @@
 ﻿import { Box } from "@mui/material";
 import sizeConfig from "../../../../core/configs/sizeConfig.ts";
 import GuildDetailsModel from "../../../../core/models/guild/GuildDetailsModel.ts";
-import RegisterGuildDialogGuildForm from "./RegisterGuildDialog.GuildForm.tsx";
-import RegisterGuildDialogGuildManagement from "./RegisterGuildDialog.GuildManagement.tsx";
+import GuildForm from "./GuildForm.tsx";
+import GuildManagement from "./GuildManagement.tsx";
 
-type RegisterGuildDialogGuildsSideProps = {
+type GuildsSideProps = {
   isNew: boolean;
   selectedGuildDetails: GuildDetailsModel | undefined;
 }
 
-const RegisterGuildDialogGuildsSide = (props: RegisterGuildDialogGuildsSideProps) => {
+const GuildsSide = (props: GuildsSideProps) => {
   return (
     <Box
       className={"hidden-auto-scroll flex-1 flex flex-col gap-4"}
@@ -18,14 +18,14 @@ const RegisterGuildDialogGuildsSide = (props: RegisterGuildDialogGuildsSideProps
       }}>
       {
         props.isNew || props.selectedGuildDetails === undefined ? (
-          <RegisterGuildDialogGuildForm/>
+          <GuildForm/>
         ) : (
-          <RegisterGuildDialogGuildManagement
+          <GuildManagement
             selectedGuildDetails={props.selectedGuildDetails}/>
         )
       }
     </Box>
-  )
-}
+  );
+};
 
-export default RegisterGuildDialogGuildsSide;
+export default GuildsSide;

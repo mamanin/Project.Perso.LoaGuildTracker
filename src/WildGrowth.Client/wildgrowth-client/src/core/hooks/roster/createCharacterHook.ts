@@ -13,7 +13,7 @@ const useCreateCharacter = (resetForm: () => void) => {
     (character: CharacterFormModel) => validateForm(createCharacterFormModelValidatorOptions(character)),
     []
   );
-  
+
   const { isPending, mutate } = useMutation({
     mutationFn: characterService.createCharacter,
     onSuccess: (result) => {
@@ -23,13 +23,13 @@ const useCreateCharacter = (resetForm: () => void) => {
     },
     onError: (_, character) =>
       snackbarError(`Unable to create character ${character.name}.`)
-  })
-  
+  });
+
   return {
     isPending,
     create: mutate,
     validate
-  }
-}
+  };
+};
 
 export default useCreateCharacter;

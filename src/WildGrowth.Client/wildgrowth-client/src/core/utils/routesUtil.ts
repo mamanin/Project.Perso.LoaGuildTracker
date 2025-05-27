@@ -2,15 +2,12 @@ import RoutesNamesModel from "../models/common/RoutesNamesModel.ts";
 import { routesFeaturesConfig } from "../configs/routesConfig.ts";
 
 export const hasFeature = <
-  Base extends keyof RoutesNamesModel,
-  Route extends keyof RoutesNamesModel[Base]
+  Base extends keyof typeof routesFeaturesConfig,
+  Route extends keyof (typeof routesFeaturesConfig)[Base]
 >(
   route: [Base, Route],
   feature: string
-): boolean =>
-  // @ts-expect-error: Partial expected issue
-  (routesFeaturesConfig[route[0]]?.[route[1]] ?? [])
-    .includes(feature) ?? false;
+): boolean => (routesFeaturesConfig[route[0]][route[1]] as readonly string[]).includes(feature);
 
 export const getRoutesSatisfierFromPath = (location: Location):
   [keyof RoutesNamesModel, keyof RoutesNamesModel[keyof RoutesNamesModel]] | undefined =>

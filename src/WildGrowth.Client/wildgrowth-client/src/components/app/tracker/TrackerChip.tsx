@@ -16,21 +16,8 @@ type TrackerLabelProps = {
   saveChanges: (value: TrackerItemModel) => void;
 }
 
-const TrackerLabel = (props: TrackerLabelProps) => {
-  const pieLabelRef = useRef<HTMLDivElement | null>(null);
-
-  const [trackerItemSetup, setTrackerItemSetup] = useState<TrackerItemModel>(props.trackerItem);
-  const [advancementOption, setAdvancementOption] = useState<ProgressOptionModel | undefined>(undefined);
-
-  useEffect(
-    () => setTrackerItemSetup(props.trackerItem),
-    [props.trackerItem]
-  );
-
-  useEffect(
-    () => setAdvancementOption(progressOptions.find((item) => item.value === trackerItemSetup.progress)),
-    [trackerItemSetup]
-  );
+const TrackerChip = (props: TrackerLabelProps) => {
+  const { pieLabelRef, trackerItemSetup, setTrackerItemSetup, advancementOption } = useTrackerChip(props.trackerItem);
 
   return trackerItemSetup && advancementOption && (
     <TrackerPieSelectorOptimizer
@@ -67,4 +54,29 @@ const TrackerLabel = (props: TrackerLabelProps) => {
   );
 };
 
-export default TrackerLabel;
+const useTrackerChip = (trackerItem: TrackerItemModel) => {
+  const pieLabelRef = useRef<HTMLDivElement | null>(null);
+
+  const [trackerItemSetup, setTrackerItemSetup] = useState<TrackerItemModel>(trackerItem);
+  const [advancementOption, setAdvancementOption] = useState<ProgressOptionModel | undefined>(undefined);
+
+  useEffect(
+    () => setTrackerItemSetup(trackerItem),
+    [trackerItem]
+  );
+
+  useEffect(
+    () => setAdvancementOption(progressOptions.find(
+      (item) => item.value === trackerItemSetup.progress)
+    ), [trackerItemSetup]
+  );
+
+  return {
+    pieLabelRef,
+    trackerItemSetup,
+    setTrackerItemSetup,
+    advancementOption
+  };
+};
+
+export default TrackerChip;

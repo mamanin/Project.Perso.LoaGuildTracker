@@ -32,7 +32,7 @@ export const trackerStateSlice = createSlice({
         return;
 
       if (state.userTracker.userId === action.payload.userId)
-        updateTrackerItem(action.payload.characterId, action.payload.trackerItem, state.userTracker)
+        updateTrackerItem(action.payload.characterId, action.payload.trackerItem, state.userTracker);
       else
         updateTrackerItem(action.payload.characterId, action.payload.trackerItem,
           state.guildMemberTrackers.find(item => item.userId === action.payload.userId));
@@ -44,12 +44,14 @@ const updateTrackerItem = (characterId: string, trackerItem: TrackerItemModel, t
   if (!tracker)
     return;
 
-  const character = tracker.characters.find((item: any) => item.id === characterId);
-  
+  const character = tracker.characters.find(
+    (item) => item.id === characterId
+  );
+
   if (!character) return;
 
   const trackerIndex = character.tracker.findIndex(
-    (item: any) => item.raidType === trackerItem.raidType
+    (item) => item.raidType === trackerItem.raidType
   );
 
   if (trackerIndex === -1) {
@@ -57,7 +59,7 @@ const updateTrackerItem = (characterId: string, trackerItem: TrackerItemModel, t
   } else {
     character.tracker[trackerIndex] = trackerItem;
   }
-}
+};
 
 export const {
   setOpenSelector,

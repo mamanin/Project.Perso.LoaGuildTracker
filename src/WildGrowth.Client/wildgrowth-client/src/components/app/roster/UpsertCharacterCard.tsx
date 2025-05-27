@@ -23,7 +23,7 @@ type UpsertCharacterCardProps = {
 const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
   const { classes } = useSelector((state: RootState) => state.configState);
 
-  const { 
+  const {
     characterState, save, validate, reset, optionsDetail, handleChange
   } = useUpsertCharacterCard(props.isCreationCard ?? false, props.characterDetails);
 
@@ -96,7 +96,7 @@ const useUpsertCharacterCard = (isCreationCard: boolean, currentCharacter?: Char
   const { update, validate: validateUpdate } = useUpdateCharacter();
 
   useEffect(
-    () => setOptionsDetail(isCreationCard 
+    () => setOptionsDetail(isCreationCard
       ? upsertCharacterOptions.createCharacterOptions
       : upsertCharacterOptions.updateCharacterOptions
     ), [isCreationCard, currentCharacter]);
@@ -119,7 +119,7 @@ const useUpsertCharacterCard = (isCreationCard: boolean, currentCharacter?: Char
     },
     [characterState, create, currentCharacter, isCreationCard, update, validate]
   );
-  
+
   return {
     optionsDetail,
     characterState,

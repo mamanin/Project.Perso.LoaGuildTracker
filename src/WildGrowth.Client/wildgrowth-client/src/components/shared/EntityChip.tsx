@@ -2,7 +2,7 @@ import React from "react";
 import { Box, Typography, TypographyVariant } from "@mui/material";
 import colorConfig from "../../core/configs/colorConfig.ts";
 
-type EntityShipsProps = {
+type EntityChipProps = {
   label: string;
   toolTip?: string;
   variant?: TypographyVariant;
@@ -10,14 +10,14 @@ type EntityShipsProps = {
   actions?: React.JSX.Element;
 }
 
-const EntityShips = (props:EntityShipsProps) => {
+const EntityChip = (props: EntityChipProps) => {
   return (
     <Box
       className={"flex flex-row gap-3 w-full default-shadow px-6 py-3 rounded items-center"}
       sx={{
         backgroundColor: colorConfig.app.backgroundColor
       }}>
-      { props.prepends && props.prepends }
+      {props.prepends && props.prepends}
 
       <Box className={"flex flex-col gap-1 w-full"}>
         {
@@ -25,7 +25,7 @@ const EntityShips = (props:EntityShipsProps) => {
             <Typography
               variant={"caption"}
               color={"red"}>
-              { props.toolTip }
+              {props.toolTip}
             </Typography>
           )
         }
@@ -33,13 +33,13 @@ const EntityShips = (props:EntityShipsProps) => {
         <Typography
           variant={props.variant}
           className={'w-full overflow-hidden text-ellipsis'}>
-          { props.label }
+          {props.label}
         </Typography>
       </Box>
 
-      { props.actions && props.actions }
+      {props.actions && props.actions}
     </Box>
   );
 };
 
-export default EntityShips;
+export default EntityChip;

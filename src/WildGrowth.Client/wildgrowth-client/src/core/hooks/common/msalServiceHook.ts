@@ -1,7 +1,7 @@
 import { useAccount, useMsal } from "@azure/msal-react";
 import { msalConfig } from "../../configs/msalConfig.ts";
-import localStorageConfig from "../../configs/localStorageConfig.ts";
 import { useCallback, useMemo } from "react";
+import constantsConfig from "../../configs/constantsConfig.ts";
 
 const useMsalService = () => {
   const { accounts, instance } = useMsal();
@@ -15,13 +15,13 @@ const useMsalService = () => {
     account: account,
     postLogoutRedirectUri: document.location.origin
   }), [account]);
-  
+
   const login = useCallback(async () => {
     await instance.loginRedirect(loginRequest);
   }, [instance, loginRequest]);
-  
+
   const logout = useCallback(async () => {
-    localStorage.removeItem(localStorageConfig.tokenKey);
+    localStorage.removeItem(constantsConfig.localStorage.tokenKey);
     await instance.logoutRedirect(logoutRequest);
   }, [instance, logoutRequest]);
 
@@ -29,20 +29,22 @@ const useMsalService = () => {
     const current = accounts
       .find((u) => u.environment === msalConfig.b2cPolicies.authorityDomain) ?? null;
 
-    if (!current) await logout();
+    if (!current)
+      await logout();
 
     instance.setActiveAccount(current);
   }, [accounts, instance, logout]);
 
   const acquireToken = useCallback(async () => {
-    await instance.initialize();
-
-    console.log("Acquiring token silently...");
+    await instance
+      .initialize();
 
     try {
-      const authResult = await instance.acquireTokenSilent(loginRequest);
+      console.log("Acquiring token silently...");
+      const authResult = await instance
+        .acquireTokenSilent(loginRequest);
 
-      localStorage.setItem(localStorageConfig.tokenKey, authResult.accessToken);
+      localStorage.setItem(constantsConfig.localStorage.tokenKey, authResult.accessToken);
     } catch (error) {
       console.error("Failed to acquire token silently:", error);
       await logout();

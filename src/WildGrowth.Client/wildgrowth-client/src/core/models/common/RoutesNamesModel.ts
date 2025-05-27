@@ -14,7 +14,7 @@
 export default RoutesNamesModel;
 
 export type RoutesSatisfier = {
-  [BR in keyof RoutesNamesModel]: Partial<{
+  [BR in keyof RoutesNamesModel]: {
     [Key in keyof RoutesNamesModel[BR]]: string[];
-  }>;
+  };
 };

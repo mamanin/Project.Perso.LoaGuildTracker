@@ -235,7 +235,7 @@ const muiThemeConfig = createTheme({
           },
           '&.Mui-selected': {
             backgroundColor: `${colorConfig.app.backgroundColorLighter} !important`
-          },
+          }
         }
       }
     },

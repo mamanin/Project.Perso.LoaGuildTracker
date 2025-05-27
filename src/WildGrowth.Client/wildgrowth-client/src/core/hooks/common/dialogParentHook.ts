@@ -1,19 +1,19 @@
 ﻿import { useCallback, useRef } from "react";
-import GuildDialogRef from "../../models/common/GuildDialogRef.ts";
+import DialogRef from "../../models/common/DialogRef.ts";
 
-const useDialogParent = () => {
-  const dialogRef = useRef<GuildDialogRef>();
+const useDialogParent = <T extends DialogRef>() => {
+  const dialogRef = useRef<T>();
 
   const handleDialog = useCallback(() => {
     if (!dialogRef.current) return;
 
-    dialogRef.current!.openDialog();
+    dialogRef.current.openDialog();
   }, [dialogRef]);
-  
+
   return {
     dialogRef,
     handleDialog
-  }
-}
+  };
+};
 
 export default useDialogParent;

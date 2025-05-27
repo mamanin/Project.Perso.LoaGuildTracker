@@ -5,7 +5,7 @@ import React from 'react';
 import { SxProps } from "@mui/system";
 import useSelectField from "../../core/hooks/shared/selectFieldHook.ts";
 
-type SelectInputField<T> = {
+type SelectInputFieldProps<T> = {
   value?: T;
   options: SelectOptionsModel<T>[];
   setValueAction: (value: T) => void;
@@ -18,10 +18,10 @@ type SelectInputField<T> = {
   style?: SxProps<Theme>;
 }
 
-const SelectInputField = <T, >(props: SelectInputField<T>) => {
+const SelectInputField = <T, >(props: SelectInputFieldProps<T>) => {
   const { valueLabel } = useSelectField<T>(props.value, props.options);
 
-  return props.options.length > 0 && (
+  return (
     <Select
       displayEmpty
       size={props.size ?? 'medium'}
@@ -45,7 +45,7 @@ const SelectInputField = <T, >(props: SelectInputField<T>) => {
         minWidth: '10rem',
         ...props.style
       }}>
-      <MenuItem value="" disabled sx={{display: 'none'}}/>
+      <MenuItem value="" disabled sx={{ display: 'none' }}/>
       {
         props.options.map((option) => (
           <MenuItem

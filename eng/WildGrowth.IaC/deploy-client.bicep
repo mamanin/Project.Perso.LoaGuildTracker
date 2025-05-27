@@ -162,6 +162,7 @@ module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bice
       {
         name: 'ClientApp:Endpoint'
         value: '["https://${containerAppFrontend.outputs.fqdn}"]'
+        contentType: 'application/json'
       }
     ]
   }

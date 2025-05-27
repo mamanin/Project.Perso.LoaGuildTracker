@@ -27,9 +27,9 @@ const TextInputField = (props: TextInputFieldProps) => {
       onChange={e => props.setValueAction(e.target.value)}
       sx={props.style}
       slotProps={{
-          input: {
-            className: `${props.variant ? `MuiInputBase-input-${props.variant}` : ''}`
-          }
+        input: {
+          className: `${props.variant ? `MuiInputBase-input-${props.variant}` : ''}`
+        }
       }}
       fullWidth={props.fullwidth}/>
   );

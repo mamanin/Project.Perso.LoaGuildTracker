@@ -11,7 +11,7 @@ const useRemoveCharacterFromGuild = () => {
       removeCharacterFromGuild(props.characterId),
     onError: (_, props) =>
       addCharacterToGuild(props.characterId)
-  })
+  });
 
   return {
     isPending,

@@ -1,21 +1,41 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { InteractionStatus } from "@azure/msal-browser";
 import routesConfig from "../../configs/routesConfig.ts";
 import useMsalService from "./msalServiceHook.ts";
 import { useAccount, useIsAuthenticated, useMsal } from "@azure/msal-react";
 import { useSelector } from "react-redux";
 import { RootState } from "../../stores/store.ts";
-import useConfigurationGuard from "../config/configurationHook.ts";
+import useFetchUser from "../user/fetchUserHook.ts";
 
 const useAppGuard = () => {
-  const { loadConfiguration } = useConfigurationGuard();
+  const { fetch: getUser } = useFetchUser();
   const { acquireToken, initializeAccount } = useMsalService();
   const { accounts, instance, inProgress } = useMsal();
   const isAuthenticated = useIsAuthenticated();
   const account = useAccount();
-  const { user } = useSelector((state: RootState) => state.userState);
 
+  const { user } = useSelector((state: RootState) => state.userState);
   const [canRender, setCanRender] = useState<boolean>(false);
+
+  const inLocation = useCallback(
+    (path: string) => window.location.href.includes(path),
+    []
+  );
+
+  const redirectTo = useCallback((path: string) => {
+    console.log(`Redirecting to ${path}...`);
+    window.location.href = path;
+  }, []);
+
+  const startRendering = useCallback(() => {
+    console.log('Starting app rendering...');
+    setCanRender(true);
+  }, []);
+
+  const stopRendering = useCallback(() => {
+    console.log('Stopping app rendering...');
+    setCanRender(false);
+  }, []);
 
   useEffect(() => {
     if (inProgress !== InteractionStatus.None) {
@@ -29,22 +49,22 @@ const useAppGuard = () => {
     }
 
     if (inLocation(`/${routesConfig.AUTH.LOGIN}`)) {
-      renderApp();
+      startRendering();
       return;
     }
 
     redirectTo(`/${routesConfig.AUTH.BASE}/${routesConfig.AUTH.LOGIN}`);
 
-    return () => setCanRender(false);
-  }, [inProgress, isAuthenticated, accounts, instance, initializeAccount]);
+    return () => stopRendering();
+  }, [inProgress, isAuthenticated, accounts, instance, initializeAccount, inLocation, redirectTo, startRendering, stopRendering]);
 
   useEffect(() => {
     if (!account)
       return;
 
     acquireToken()
-      .then(() => loadConfiguration());
-  }, [account, acquireToken, loadConfiguration]);
+      .then(getUser);
+  }, [account, acquireToken, getUser]);
 
   useEffect(() => {
     if (!user)
@@ -58,21 +78,8 @@ const useAppGuard = () => {
       return;
     }
 
-    renderApp();
-  }, [user]);
-  
-  const inLocation = (path: string) =>
-    window.location.href.includes(path);
-
-  const redirectTo = (path: string) => {
-    console.log(`Redirecting to ${path}...`);
-    window.location.href = path;
-  };
-
-  const renderApp = () => {
-    console.log('Ready for rendering...');
-    setCanRender(true);
-  };
+    startRendering();
+  }, [inLocation, redirectTo, startRendering, user]);
 
   return {
     canRender

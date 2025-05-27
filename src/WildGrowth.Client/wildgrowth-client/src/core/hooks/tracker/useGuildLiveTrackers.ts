@@ -1,4 +1,4 @@
-﻿import useWebSocket from "../common/webSocketHook.ts";
+﻿import useWebSocket from "../shared/webSocketHook.ts";
 import useTrackerHandler from "../../stores/handlers/trackerHandler.ts";
 import { useEffect } from "react";
 import PubSubEventModel from "../../models/common/PubSubEventModel.ts";
@@ -14,7 +14,7 @@ const useGuildLiveTrackers = (guildId: string | null) => {
     enabled: !!guildId,
     queryFn: () => guildService.getGuildLiveTrackersConnexion(guildId!),
     retry: 3,
-    retryDelay: 5000,
+    retryDelay: 5000
   });
 
   useEffect(() => {
@@ -28,7 +28,7 @@ const useGuildLiveTrackers = (guildId: string | null) => {
 
   return {
     isLoading
-  }
-}
+  };
+};
 
 export default useGuildLiveTrackers;

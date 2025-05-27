@@ -14,7 +14,7 @@ const tableConfig = {
           }
         }
       }
-    },
+    }
   },
   cell: {
     leftFixed: {
@@ -39,7 +39,7 @@ const tableConfig = {
           width: '9rem !important',
           padding: '0.25rem 0.5rem'
         }
-      },
+      }
     },
     fitLabel: {
       builder: {
@@ -55,12 +55,12 @@ const tableConfig = {
         }
       }
     },
-    verticalLabel:{
+    verticalLabel: {
       builder: {
         variant: 'subtitle2',
         style: {
           maxHeight: '6rem',
-          textAlign: 'center',
+          textAlign: 'center'
         }
       },
       style: {
@@ -68,11 +68,14 @@ const tableConfig = {
           textAlign: '-webkit-center',
           writingMode: 'vertical-rl',
           transform: 'scale(-1, -1)',
-          padding: '0.5rem 0.25rem',
+          padding: '0.5rem 0.25rem'
         }
       }
     },
     icon: {
+      builder: {
+        size: 'small'
+      },
       style: {
         cells: {
           width: '2.5rem !important',

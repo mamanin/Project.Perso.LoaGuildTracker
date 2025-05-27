@@ -38,11 +38,11 @@ const useSnackBar = () => {
   const handleClose = () => {
     dispatch(closeSnackbarState());
   };
-  
+
   return {
     snackbarState,
     handleClose
-  }
-}
+  };
+};
 
 export default SnackBar;

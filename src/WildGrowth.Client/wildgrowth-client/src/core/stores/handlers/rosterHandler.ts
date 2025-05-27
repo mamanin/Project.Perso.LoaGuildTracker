@@ -20,7 +20,7 @@ const useRosterHandler = () => {
     dispatch(setRosterCharacters(characters.map(toCharacterDisplayModel)));
   }, [dispatch, toCharacterDisplayModel]);
 
-  const addCharacter =  useCallback((character: CharacterModel) => {
+  const addCharacter = useCallback((character: CharacterModel) => {
     dispatch(addRosterCharacter(toCharacterDisplayModel(character)));
   }, [dispatch, toCharacterDisplayModel]);
 
