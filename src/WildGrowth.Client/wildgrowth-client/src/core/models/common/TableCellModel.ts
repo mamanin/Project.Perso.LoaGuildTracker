@@ -1,4 +1,4 @@
-type TableCellModel<T extends Record<string, any>> = {
+type TableCellModel<T extends object> = {
   key: keyof T;
   item: T;
 }

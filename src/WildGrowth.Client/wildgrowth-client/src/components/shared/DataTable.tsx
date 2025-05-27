@@ -4,7 +4,7 @@ import { SxProps } from "@mui/system";
 import TableContentModel from "../../core/models/common/TableContentModel.ts";
 import React from "react";
 
-type DataTableProps<T extends Record<string, any>, B> = {
+type DataTableProps<T extends object, B> = {
   options: TableOptionModel<T>;
   content: TableContentModel<B, T>[];
   hideOverflow?: boolean;
@@ -12,7 +12,7 @@ type DataTableProps<T extends Record<string, any>, B> = {
   startBodyCell?: (item: B, bodyDataLength: number) => React.JSX.Element;
 }
 
-const DataTable = <T extends Record<string, any>, B>(props: DataTableProps<T, B>) =>
+const DataTable = <T extends object, B>(props: DataTableProps<T, B>) =>
   props.content.length && (
     <TableContainer
       className="h-fit w-full"

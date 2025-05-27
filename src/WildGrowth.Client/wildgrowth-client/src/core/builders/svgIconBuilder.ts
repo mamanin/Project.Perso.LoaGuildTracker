@@ -6,9 +6,9 @@ export type SvgIconBuilderOptionsItem = {
   size?: "small" | "medium";
 }
 
-const build = <T extends Record<string, any>>(cell: TableCellModel<T>, options: SvgIconBuilderOptionsItem) =>
+const build = <T extends object>(cell: TableCellModel<T>, options: SvgIconBuilderOptionsItem) =>
   createElement(CustomSvgIcon, {
-    url: cell.item[cell.key],
+    url: cell.item[cell.key] as string,
     ...options
   });
 
