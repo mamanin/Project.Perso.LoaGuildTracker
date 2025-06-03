@@ -20,7 +20,13 @@ public interface INotificationHandler;
 ///     Represents a handler for a notification.
 /// </summary>
 /// <typeparam name="TNotification"></typeparam>
-/// TODO: remark on wolverine workflow
+/// <remarks>
+///     <see cref="Wolverine"/> <b>does not</b> implement strict interface segregation for command handlers.
+///     It works using <b>code generation</b> so any methods naming convention will work.
+///     <para>
+///         For more information on the <b>rules and conventions for lifecycle namings</b> see : <see href="https://wolverinefx.net/guide/handlers"/>.
+///     </para>
+/// </remarks>
 public interface INotificationHandler<in TNotification> : INotificationHandler
     where TNotification : INotification
 {
