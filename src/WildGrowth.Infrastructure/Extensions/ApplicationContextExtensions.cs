@@ -21,9 +21,10 @@ public static class ApplicationContextExtensions
         var entityTypes = modelBuilder
             .Model
             .GetEntityTypes()
-            .Where(e => e.ClrType.Namespace != null
-                        && e.ClrType.Namespace.Equals($"{BaseNamespace}.{containerName}")
-                        && !e.IsOwned())
+            .Where(e =>
+                e.ClrType.Namespace is not null
+                && e.ClrType.Namespace.Equals($"{BaseNamespace}.{containerName}")
+                && !e.IsOwned())
             .ToList();
 
         foreach (var entityType in entityTypes)

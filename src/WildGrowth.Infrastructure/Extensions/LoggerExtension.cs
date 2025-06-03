@@ -81,6 +81,22 @@ public static partial class LoggerExtension
     public static partial void DebugPublishingDomainEvents(this ILogger logger);
 
     [LoggerMessage(
+        102003,
+        LogLevel.Debug,
+        "Starting transaction outboxing.",
+        EventName = nameof(DebugStartingTransaction)
+    )]
+    public static partial void DebugStartingTransaction(this ILogger logger);
+
+    [LoggerMessage(
+        102004,
+        LogLevel.Debug,
+        "Outboxing transaction completed.",
+        EventName = nameof(DebugTransactionCompleted)
+    )]
+    public static partial void DebugTransactionCompleted(this ILogger logger);
+
+    [LoggerMessage(
         202001,
         LogLevel.Information,
         "Publishing domain event: {eventName}.",

@@ -5,7 +5,7 @@ namespace WildGrowth.Core.TableSet.Abstractions;
 /// <summary>
 ///     Interface for interacting with a <see cref="TableClient" /> using <see cref="TableTransactionAction" />s.
 /// </summary>
-public interface ITableSet
+public interface ITableSet : IDisposable
 {
     /// <summary>
     ///     Checks if the client has a transaction.
