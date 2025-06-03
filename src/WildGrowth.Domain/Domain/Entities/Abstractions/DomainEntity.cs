@@ -31,10 +31,7 @@ public class DomainEventCollection : IReadOnlyCollection<IDomainEvent>
     /// <summary>
     ///     Gets the count of <see cref="DomainEvent" />.
     /// </summary>
-    public int Count
-    {
-        get => _domainEvents.Count;
-    }
+    public int Count => _domainEvents.Count;
 
     /// <summary>
     ///     Gets the enumerator.

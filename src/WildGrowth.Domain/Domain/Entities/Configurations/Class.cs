@@ -38,5 +38,5 @@ public record Class : ConfigurationDocumentEntity
     /// <summary>
     ///     Gates of the raid.
     /// </summary>
-    public required ICollection<Link> Links { get; init; } = default!;
+    public required ICollection<Link> Links { get; init; } = null!;
 }

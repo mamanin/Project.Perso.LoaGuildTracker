@@ -8,6 +8,9 @@ namespace WildGrowth.Options;
 /// </summary>
 public class WebPubSubOptions : ISettingOptions
 {
+    /// <inheritdoc />
+    public static string OptionsKey => "WebPubSub";
+
     /// <summary>
     ///     Endpoint to the web pub sub service.
     /// </summary>
@@ -19,10 +22,4 @@ public class WebPubSubOptions : ISettingOptions
     /// </summary>
     [Required]
     public required string Hub { get; init; }
-
-    /// <inheritdoc />
-    public static string OptionsKey
-    {
-        get => "WebPubSub";
-    }
 }

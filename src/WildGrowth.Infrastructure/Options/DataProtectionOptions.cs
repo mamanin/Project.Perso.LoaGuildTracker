@@ -8,6 +8,9 @@ namespace WildGrowth.Options;
 /// </summary>
 public class DataProtectionOptions : ISettingOptions
 {
+    /// <inheritdoc />
+    public static string OptionsKey => "DataProtection";
+
     /// <summary>
     ///     Blob storage URI for the data protection keys.
     /// </summary>
@@ -19,10 +22,4 @@ public class DataProtectionOptions : ISettingOptions
     /// </summary>
     [Required]
     public required string KeyVaultKeyUri { get; init; }
-
-    /// <inheritdoc />
-    public static string OptionsKey
-    {
-        get => "DataProtection";
-    }
 }

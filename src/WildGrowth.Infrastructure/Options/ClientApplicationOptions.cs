@@ -7,6 +7,9 @@ namespace WildGrowth.Options;
 /// </summary>
 public class ClientApplicationOptions : ISettingOptions
 {
+    /// <inheritdoc />
+    public static string OptionsKey => "ClientApp";
+
     /// <summary>
     ///     Allow CORS for the client app.
     /// </summary>
@@ -16,10 +19,4 @@ public class ClientApplicationOptions : ISettingOptions
     ///     The client app URL.
     /// </summary>
     public required string[] Endpoint { get; init; }
-
-    /// <inheritdoc />
-    public static string OptionsKey
-    {
-        get => "ClientApp";
-    }
 }

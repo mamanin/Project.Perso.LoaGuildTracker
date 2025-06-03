@@ -27,12 +27,12 @@ public record UserPreferences : DocumentEntity
     /// <summary>
     ///     List of raids preferences.
     /// </summary>
-    public required ICollection<RaidPreferences> RaidsPreferences { get; init; } = default!;
+    public required ICollection<RaidPreferences> RaidsPreferences { get; init; } = null!;
 
     /// <summary>
     ///     List of characters preferences.
     /// </summary>
-    public required ICollection<CharacterPreferences> CharactersPreferences { get; init; } = default!;
+    public required ICollection<CharacterPreferences> CharactersPreferences { get; init; } = null!;
 
     /// <summary>
     ///     Create a new <see cref="UserPreferences" />.

@@ -34,10 +34,7 @@ public class TableSet<T> : TableClient, ITableSet<T> where T : class, ITableEnti
     private List<TableTransactionAction> _transactionActions { get; } = [];
 
     /// <inheritdoc />
-    public bool HasTransactionActions
-    {
-        get => _transactionActions.Count is not 0;
-    }
+    public bool HasTransactionActions => _transactionActions.Count is not 0;
 
     /// <inheritdoc />
     public IEnumerable<ITableEntity> Entities => _transactionActions.Select(x => x.Entity);

@@ -42,40 +42,22 @@ public class ApplicationContext : DbContext, IUnitOfWorkApplicationBehavior, IAp
     }
 
     /// <inheritdoc />
-    public DbSet<User> Users
-    {
-        get => Set<User>();
-    }
+    public DbSet<User> Users => Set<User>();
 
     /// <inheritdoc />
-    public DbSet<UserPreferences> UsersPreferences
-    {
-        get => Set<UserPreferences>();
-    }
+    public DbSet<UserPreferences> UsersPreferences => Set<UserPreferences>();
 
     /// <inheritdoc />
-    public DbSet<Character> Characters
-    {
-        get => Set<Character>();
-    }
+    public DbSet<Character> Characters => Set<Character>();
 
     /// <inheritdoc />
-    public DbSet<Guild> Guilds
-    {
-        get => Set<Guild>();
-    }
+    public DbSet<Guild> Guilds => Set<Guild>();
 
     /// <inheritdoc />
-    public DbSet<Raid> Raids
-    {
-        get => Set<Raid>();
-    }
+    public DbSet<Raid> Raids => Set<Raid>();
 
     /// <inheritdoc />
-    public DbSet<Class> Classes
-    {
-        get => Set<Class>();
-    }
+    public DbSet<Class> Classes => Set<Class>();
 
     /// <inheritdoc />
     public async Task<int> SaveChangesAndPublishEventsAsync(CancellationToken cancellationToken = default)

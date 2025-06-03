@@ -9,6 +9,9 @@ namespace WildGrowth.Options;
 /// </summary>
 public class TableStorageOptions : ISettingOptions
 {
+    /// <inheritdoc />
+    public static string OptionsKey => "TableStorage";
+
     /// <summary>
     ///     Endpoint to the table storage service.
     /// </summary>
@@ -44,10 +47,4 @@ public class TableStorageOptions : ISettingOptions
     /// </summary>
     [Required]
     public required string GuildSharedCodesTableName { get; init; }
-
-    /// <inheritdoc />
-    public static string OptionsKey
-    {
-        get => "TableStorage";
-    }
 }

@@ -8,6 +8,9 @@ namespace WildGrowth.Options;
 /// </summary>
 public class CosmosOptions : ISettingOptions
 {
+    /// <inheritdoc />
+    public static string OptionsKey => "CosmosDB";
+
     /// <summary>
     ///     Endpoint of the database.
     /// </summary>
@@ -31,10 +34,4 @@ public class CosmosOptions : ISettingOptions
     /// </summary>
     [Required]
     public required string DataContainerName { get; init; }
-
-    /// <inheritdoc />
-    public static string OptionsKey
-    {
-        get => "CosmosDB";
-    }
 }

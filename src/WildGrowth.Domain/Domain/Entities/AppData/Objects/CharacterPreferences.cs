@@ -13,5 +13,5 @@ public record CharacterPreferences
     /// <summary>
     ///     List of tracker preferences.
     /// </summary>
-    public required ICollection<TrackerItem> TrackerPreferences { get; init; } = default!;
+    public required ICollection<TrackerItem> TrackerPreferences { get; init; } = null!;
 }

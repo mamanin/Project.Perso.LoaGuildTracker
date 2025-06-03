@@ -15,10 +15,7 @@ public class TableFilter
     /// <summary>
     ///     Filter.
     /// </summary>
-    public string Filter
-    {
-        get => string.Join(" ", FilterBuilder);
-    }
+    public string Filter => string.Join(" ", FilterBuilder);
 
     #region Core
 

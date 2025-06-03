@@ -31,10 +31,7 @@ public class StorageAccountContext
     /// <summary>
     ///     Gets registered the <see cref="ITableSet" />.
     /// </summary>
-    protected IEnumerable<ITableSet> TablesSets
-    {
-        get => (_tables ?? []).Values;
-    }
+    protected IEnumerable<ITableSet> TablesSets => (_tables ?? []).Values;
 
     /// <summary>
     ///     Gets a <see cref="ITableSet{T}" /> for the specified table.
