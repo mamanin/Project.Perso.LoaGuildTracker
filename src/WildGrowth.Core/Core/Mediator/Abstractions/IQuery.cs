@@ -1,26 +1,19 @@
-﻿namespace WildGrowth.Core.Mediator;
+﻿using WildGrowth.Core.Mediator.Busses;
+
+namespace WildGrowth.Core.Mediator.Abstractions;
 
 /// <summary>
-///     Represents the default query that can be handled by the mediator.
-/// </summary>
-/// <remarks>
-///     Use this interface for configuring the mediator to handle default queries.
-///     To implement a query, use the <see cref="IQuery{TResult}" /> interface.
-/// </remarks>
-public interface IQuery : IRequest;
-
-/// <summary>
-///     Represents a query that can be handled by the mediator.
+///     Represents a query that can be handled by the <see cref="RequestBus"/>.
 /// </summary>
 /// <typeparam name="TResult"></typeparam>
-public interface IQuery<out TResult>;
+public interface IQuery<out TResult> : IRequest<TResult>;
 
 /// <summary>
 ///     Represents the default handler for a query.
 /// </summary>
 /// <remarks>
-///     Use this interface for configuring the mediator.
-///     To implement a query handler, use the <see cref="IQueryHandler{TQuery, TResult}" /> interface.
+///     This interface is used for configuring the <see cref="Wolverine"/>.
+///     To implement a <see cref="IQuery{TResult}"/> handler, use the <see cref="IQueryHandler{TQuery, TResult}" /> interface.
 /// </remarks>
 public interface IQueryHandler;
 
@@ -29,11 +22,12 @@ public interface IQueryHandler;
 /// </summary>
 /// <typeparam name="TQuery"></typeparam>
 /// <typeparam name="TResult"></typeparam>
+/// TODO: remark on wolverine workflow
 public interface IQueryHandler<in TQuery, TResult> : IQueryHandler
     where TQuery : IQuery<TResult>
 {
     /// <summary>
-    ///     Handles the query and returns a result.
+    ///     Handles the <see cref="IQuery{TResult}"/> and returns a result.
     /// </summary>
     /// <param name="query"></param>
     /// <param name="cancellationToken"></param>

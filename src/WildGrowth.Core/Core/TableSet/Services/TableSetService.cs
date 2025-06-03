@@ -1,7 +1,7 @@
 ﻿using Azure.Core;
 using Azure.Data.Tables;
 
-namespace WildGrowth.Core.TableSet.Set;
+namespace WildGrowth.Core.TableSet.Services;
 
 /// <summary>
 ///     Override of <see cref="TableServiceClient" /> that provides a method to get a <see cref="TableSet{T}" />.

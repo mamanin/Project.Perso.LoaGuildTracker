@@ -1,9 +1,10 @@
-﻿using Wolverine;
+﻿using WildGrowth.Core.Mediator.Abstractions;
+using Wolverine;
 
 namespace WildGrowth.Core.Mediator.Busses;
 
 /// <summary>
-///     Interface for handling notifications in a decoupled way.
+///     Interface for handling <see cref="INotification"/> in a decoupled way.
 /// </summary>
 public interface INotificationBus
 {
@@ -13,7 +14,7 @@ public interface INotificationBus
     /// <param name="notification"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task PublishNotificationAsync(INotification notification, CancellationToken cancellationToken = default);
+    Task PublishAsync(INotification notification, CancellationToken cancellationToken = default);
 }
 
 /// <summary>
@@ -29,7 +30,7 @@ public class NotificationBus : INotificationBus
     }
 
     /// <inheritdoc />
-    public async Task PublishNotificationAsync(INotification notification, CancellationToken cancellationToken = default)
+    public async Task PublishAsync(INotification notification, CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
         await _messageBus.PublishAsync(notification);

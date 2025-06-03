@@ -1,6 +1,6 @@
 ﻿using Azure.Data.Tables;
+using WildGrowth.Core.TableSet.Abstractions;
 using WildGrowth.Core.TableSet.Models;
-using WildGrowth.Core.TableSet.Set.Abstractions;
 using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Persistence;
 using WildGrowth.Repositories.Tables.Abstractions;

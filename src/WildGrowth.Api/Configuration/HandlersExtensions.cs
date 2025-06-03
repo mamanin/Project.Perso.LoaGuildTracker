@@ -1,5 +1,6 @@
 ﻿using Azure.Core;
 using WildGrowth.Core.Mediator;
+using WildGrowth.Core.Mediator.Abstractions;
 using WildGrowth.Core.Mediator.Busses;
 using Wolverine;
 

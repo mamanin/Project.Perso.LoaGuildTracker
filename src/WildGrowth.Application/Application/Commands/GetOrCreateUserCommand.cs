@@ -2,6 +2,7 @@
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Core.Mediator;
+using WildGrowth.Core.Mediator.Abstractions;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Extensions;
 using WildGrowth.Providers;
@@ -44,16 +45,16 @@ public class GetOrCreateUserCommandHandler : ICommandHandler<GetOrCreateUserComm
     }
 
     /// <inheritdoc />
-    public async Task<UserResponse> HandleAsync(GetOrCreateUserCommand request, CancellationToken cancellationToken = default)
+    public async Task<UserResponse> HandleAsync(GetOrCreateUserCommand command, CancellationToken cancellationToken = default)
     {
         var result = await _userRepository
-            .GetAsync<UserResponse>(request.UserId, cancellationToken);
+            .GetAsync<UserResponse>(command.UserId, cancellationToken);
 
         if (result is not null)
             return result;
 
         var user = await _userRepository.CreateAsync(
-            User.Create(request.UserId),
+            User.Create(command.UserId),
             cancellationToken
         );
 

@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Core.Mediator;
+using WildGrowth.Core.Mediator.Abstractions;
 using WildGrowth.Core.Mediator.Models;
 using WildGrowth.Repositories.Tables;
 
@@ -54,10 +55,10 @@ public class RemoveCharacterFromGuildCommandHandler : ICommandHandler<RemoveChar
     }
 
     /// <inheritdoc />
-    public async Task<Unit> HandleAsync(RemoveCharacterFromGuildCommand request, CancellationToken cancellationToken = default)
+    public async Task<Unit> HandleAsync(RemoveCharacterFromGuildCommand command, CancellationToken cancellationToken = default)
     {
         var relation = await _guildCharacterRelationRepository
-            .GetAsync(request.GuildId, request.CharacterId, cancellationToken);
+            .GetAsync(command.GuildId, command.CharacterId, cancellationToken);
 
         if (relation is null)
             return Unit.Value;

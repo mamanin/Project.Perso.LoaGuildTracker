@@ -4,6 +4,7 @@ using WildGrowth.Application.Models.Exceptions;
 using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Core.Mediator;
+using WildGrowth.Core.Mediator.Abstractions;
 using WildGrowth.Core.Mediator.Models;
 using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Repositories.Tables;
@@ -60,10 +61,10 @@ public class RegisterCharacterToGuildCommandHandler : ICommandHandler<RegisterCh
     }
 
     /// <inheritdoc />
-    public async Task<Unit> HandleAsync(RegisterCharacterToGuildCommand request, CancellationToken cancellationToken = default)
+    public async Task<Unit> HandleAsync(RegisterCharacterToGuildCommand command, CancellationToken cancellationToken = default)
     {
         var relation = await _userCharacterRelationRepository
-            .GetAsync(request.UserId, request.Body.CharacterId, cancellationToken);
+            .GetAsync(command.UserId, command.Body.CharacterId, cancellationToken);
 
         if (relation is null)
             throw new ForbiddenException();
@@ -72,10 +73,10 @@ public class RegisterCharacterToGuildCommandHandler : ICommandHandler<RegisterCh
 
         _guildCharacterRelationRepository.Create(
             GuildCharacterRelation.Create(
-                request.GuildId,
-                request.Body.CharacterId,
+                command.GuildId,
+                command.Body.CharacterId,
                 relation.CharacterName,
-                request.UserId)
+                command.UserId)
         );
 
         return Unit.Value;

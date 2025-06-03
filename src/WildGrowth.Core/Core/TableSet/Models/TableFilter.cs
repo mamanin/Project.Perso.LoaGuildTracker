@@ -1,4 +1,5 @@
-﻿using WildGrowth.Core.TableSet.Models.Types;
+﻿using Azure.Data.Tables;
+using WildGrowth.Core.TableSet.Models.Types;
 
 namespace WildGrowth.Core.TableSet.Models;
 

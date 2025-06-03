@@ -10,7 +10,7 @@ public class Adb2cOptions : ISettingOptions
 {
     /// <inheritdoc />
     public static string OptionsKey => "B2cAuthentication";
-    
+
     /// <summary>
     ///     ADB2c instance.
     /// </summary>

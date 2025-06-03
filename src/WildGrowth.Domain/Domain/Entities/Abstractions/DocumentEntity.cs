@@ -18,6 +18,7 @@ public abstract record DocumentEntity : DomainEntity
         // EF Core private setter
         private init => _id = value;
     }
+
     private string? _id { get; init; }
 
     /// <summary>

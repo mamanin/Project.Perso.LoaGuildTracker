@@ -1,4 +1,4 @@
-﻿using WildGrowth.Core.TableSet.Set.Abstractions;
+﻿using WildGrowth.Core.TableSet.Abstractions;
 using WildGrowth.Domain.Entities.Tables;
 
 namespace WildGrowth.Persistence;

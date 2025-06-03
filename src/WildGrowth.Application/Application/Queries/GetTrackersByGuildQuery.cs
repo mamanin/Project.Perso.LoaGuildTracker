@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Core.Mediator;
+using WildGrowth.Core.Mediator.Abstractions;
 using WildGrowth.Extensions;
 using WildGrowth.Providers;
 using WildGrowth.Repositories.AppData;

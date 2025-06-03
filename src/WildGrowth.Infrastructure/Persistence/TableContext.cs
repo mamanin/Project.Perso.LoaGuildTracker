@@ -1,9 +1,10 @@
 ﻿using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using WildGrowth.Core.Mediator.Busses;
+using WildGrowth.Core.TableSet;
+using WildGrowth.Core.TableSet.Abstractions;
 using WildGrowth.Core.TableSet.Contexts;
-using WildGrowth.Core.TableSet.Set;
-using WildGrowth.Core.TableSet.Set.Abstractions;
+using WildGrowth.Core.TableSet.Services;
 using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Domain.Entities.Tables.Abstractions;
 using WildGrowth.Domain.Events.Abstractions;
@@ -91,7 +92,7 @@ public class TableContext : StorageAccountContext, ITableContext, IUnitOfWorkTab
         foreach (var domainEvent in notifyingTableEntities.SelectMany(e => e.DomainEvents))
         {
             _logger.InfoPublishingDomainEvent(domainEvent.GetType().Name);
-            await _bus.PublishNotificationAsync(domainEvent, cancellationToken);
+            await _bus.PublishAsync(domainEvent, cancellationToken);
         }
 
         foreach (var notifyingTableEntity in notifyingTableEntities)

@@ -70,7 +70,7 @@ public class ApplicationContext : DbContext, IUnitOfWorkApplicationBehavior, IAp
         foreach (var domainEvent in domainEntities.SelectMany(de => de.Entity.DomainEvents))
         {
             _logger.InfoPublishingDomainEvent(domainEvent.GetType().Name);
-            await _bus.PublishNotificationAsync(domainEvent, cancellationToken);
+            await _bus.PublishAsync(domainEvent, cancellationToken);
         }
 
         foreach (var domainEntity in domainEntities)

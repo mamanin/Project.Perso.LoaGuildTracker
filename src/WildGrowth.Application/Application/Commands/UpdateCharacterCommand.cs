@@ -4,6 +4,7 @@ using WildGrowth.Application.Models.Exceptions;
 using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Core.Mediator;
+using WildGrowth.Core.Mediator.Abstractions;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Extensions;
 using WildGrowth.Providers;
@@ -56,15 +57,15 @@ public class UpdateCharacterCommandHandler : ICommandHandler<UpdateCharacterComm
     }
 
     /// <inheritdoc />
-    public async Task<CharacterResponse> HandleAsync(UpdateCharacterCommand request, CancellationToken cancellationToken = default)
+    public async Task<CharacterResponse> HandleAsync(UpdateCharacterCommand command, CancellationToken cancellationToken = default)
     {
         var character = await _characterRepository
-            .GetEntityAsync(request.CharacterId, cancellationToken);
+            .GetEntityAsync(command.CharacterId, cancellationToken);
 
         if (character is null)
-            throw new NotFoundException(nameof(Character), request.CharacterId);
+            throw new NotFoundException(nameof(Character), command.CharacterId);
 
-        character.Update(request.Body.ILvl);
+        character.Update(command.Body.ILvl);
 
         return character
             .MapTo<CharacterResponse>(_mapperProvider);

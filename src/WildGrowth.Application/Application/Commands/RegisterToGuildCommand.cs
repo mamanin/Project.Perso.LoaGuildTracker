@@ -5,6 +5,7 @@ using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Core.Mediator;
+using WildGrowth.Core.Mediator.Abstractions;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Extensions;
@@ -63,19 +64,19 @@ public class RegisterToGuildCommandHandler : ICommandHandler<RegisterToGuildComm
     }
 
     /// <inheritdoc />
-    public async Task<GuildResponse> HandleAsync(RegisterToGuildCommand request, CancellationToken cancellationToken = default)
+    public async Task<GuildResponse> HandleAsync(RegisterToGuildCommand command, CancellationToken cancellationToken = default)
     {
         var guild = await _guildSharedCodeRepository
-            .GetByCodeAsync(request.Body.SharedCode, cancellationToken);
+            .GetByCodeAsync(command.Body.SharedCode, cancellationToken);
 
         if (guild is null)
-            throw new NotFoundException($"Unable to find a {nameof(Guild)} with the code {request.Body.SharedCode}");
+            throw new NotFoundException($"Unable to find a {nameof(Guild)} with the code {command.Body.SharedCode}");
 
         var user = await _userRepository
-            .GetEntityAsync(request.UserId, cancellationToken);
+            .GetEntityAsync(command.UserId, cancellationToken);
 
         if (user is null)
-            throw new NotFoundException(nameof(User), request.UserId);
+            throw new NotFoundException(nameof(User), command.UserId);
 
         _userGuildRelationRepository.Create(
             UserGuildRelation.Create(

@@ -1,10 +1,10 @@
 ﻿using Azure;
 using Azure.Core;
 using Azure.Data.Tables;
+using WildGrowth.Core.TableSet.Abstractions;
 using WildGrowth.Core.TableSet.Extensions;
-using WildGrowth.Core.TableSet.Set.Abstractions;
 
-namespace WildGrowth.Core.TableSet.Set;
+namespace WildGrowth.Core.TableSet;
 
 /// <summary>
 ///     Client for interacting with a <see cref="TableClient" /> using <see cref="TableTransactionAction" />s.

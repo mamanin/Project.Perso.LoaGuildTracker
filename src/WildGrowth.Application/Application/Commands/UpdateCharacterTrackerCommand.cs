@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Models.Exceptions;
 using WildGrowth.Application.Models.Requests;
 using WildGrowth.Core.Mediator;
+using WildGrowth.Core.Mediator.Abstractions;
 using WildGrowth.Core.Mediator.Models;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.AppData.Objects;
@@ -57,16 +58,16 @@ public class UpdateCharacterTrackerCommandHandler : ICommandHandler<UpdateCharac
     }
 
     /// <inheritdoc />
-    public async Task<Unit> HandleAsync(UpdateCharacterTrackerCommand request, CancellationToken cancellationToken = default)
+    public async Task<Unit> HandleAsync(UpdateCharacterTrackerCommand command, CancellationToken cancellationToken = default)
     {
         var character = await _characterRepository
-            .GetEntityAsync(request.CharacterId, cancellationToken);
+            .GetEntityAsync(command.CharacterId, cancellationToken);
 
         if (character is null)
-            throw new NotFoundException(nameof(Character), request.CharacterId);
+            throw new NotFoundException(nameof(Character), command.CharacterId);
 
         character.UpdateTracker(
-            request.Body.MapTo<TrackerItem>(_mapperProvider)
+            command.Body.MapTo<TrackerItem>(_mapperProvider)
         );
 
         return Unit.Value;

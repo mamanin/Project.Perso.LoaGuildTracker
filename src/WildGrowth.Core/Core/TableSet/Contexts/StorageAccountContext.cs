@@ -1,6 +1,6 @@
 ﻿using Azure.Data.Tables;
-using WildGrowth.Core.TableSet.Set;
-using WildGrowth.Core.TableSet.Set.Abstractions;
+using WildGrowth.Core.TableSet.Abstractions;
+using WildGrowth.Core.TableSet.Services;
 
 namespace WildGrowth.Core.TableSet.Contexts;
 

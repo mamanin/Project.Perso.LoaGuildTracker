@@ -30,7 +30,7 @@ public class CharacterEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result = await bus.SendQueryAsync(
+                    var result = await bus.InvokeAsync(
                         query,
                         cancellationToken
                     );
@@ -56,7 +56,7 @@ public class CharacterEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result = await bus.SendCommandAsync(
+                    var result = await bus.InvokeAsync(
                         command,
                         cancellationToken
                     );
@@ -82,7 +82,7 @@ public class CharacterEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result = await bus.SendCommandAsync(
+                    var result = await bus.InvokeAsync(
                         command,
                         cancellationToken
                     );
@@ -108,7 +108,7 @@ public class CharacterEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    await bus.SendCommandAsync(
+                    await bus.InvokeAsync(
                         command,
                         cancellationToken
                     );

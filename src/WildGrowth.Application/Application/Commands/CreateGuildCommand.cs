@@ -5,6 +5,7 @@ using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Core.Mediator;
+using WildGrowth.Core.Mediator.Abstractions;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Extensions;
 using WildGrowth.Providers;
@@ -58,19 +59,19 @@ public class CreateGuildCommandHandler : ICommandHandler<CreateGuildCommand, Gui
     }
 
     /// <inheritdoc />
-    public async Task<GuildResponse> HandleAsync(CreateGuildCommand request, CancellationToken cancellationToken = default)
+    public async Task<GuildResponse> HandleAsync(CreateGuildCommand command, CancellationToken cancellationToken = default)
     {
         var user = await _userRepository
-            .GetEntityAsync(request.UserId, cancellationToken);
+            .GetEntityAsync(command.UserId, cancellationToken);
 
         if (user is null)
-            throw new NotFoundException(nameof(User), request.UserId);
+            throw new NotFoundException(nameof(User), command.UserId);
 
         var guild = await _guildRepository.CreateAsync(
             Guild.Create(
                 user.UserId,
                 user.Pseudo,
-                request.Body.Name),
+                command.Body.Name),
             cancellationToken
         );
 

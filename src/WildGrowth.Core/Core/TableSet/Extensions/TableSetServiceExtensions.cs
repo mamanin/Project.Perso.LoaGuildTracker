@@ -1,7 +1,7 @@
 ﻿using Azure.Core;
 using Azure.Core.Extensions;
 using Azure.Data.Tables;
-using WildGrowth.Core.TableSet.Set;
+using WildGrowth.Core.TableSet.Services;
 
 namespace WildGrowth.Core.TableSet.Extensions;
 

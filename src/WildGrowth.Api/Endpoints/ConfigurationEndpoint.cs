@@ -28,7 +28,7 @@ public class ConfigurationEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result = await bus.SendQueryAsync(
+                    var result = await bus.InvokeAsync(
                         query,
                         cancellationToken
                     );
@@ -53,7 +53,7 @@ public class ConfigurationEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result = await bus.SendQueryAsync(
+                    var result = await bus.InvokeAsync(
                         query,
                         cancellationToken
                     );
