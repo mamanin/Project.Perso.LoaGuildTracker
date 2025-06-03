@@ -1,7 +1,6 @@
-﻿using Azure.Data.Tables;
-using WildGrowth.Infrastructure.Models.Types;
+﻿using WildGrowth.Core.TableSet.Models.Types;
 
-namespace WildGrowth.Infrastructure.Models;
+namespace WildGrowth.Core.TableSet.Models;
 
 /// <summary>
 ///     Table query filter builder for <see cref="TableClient" />.

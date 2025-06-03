@@ -1,10 +1,10 @@
 ﻿using Azure;
 using Azure.Core;
 using Azure.Data.Tables;
-using WildGrowth.Extensions;
-using WildGrowth.Repositories.Tables.Clients;
+using WildGrowth.Core.TableSet.Extensions;
+using WildGrowth.Core.TableSet.Set.Abstractions;
 
-namespace WildGrowth.Infrastructure.Clients;
+namespace WildGrowth.Core.TableSet.Set;
 
 /// <summary>
 ///     Client for interacting with a <see cref="TableClient" /> using <see cref="TableTransactionAction" />s.
@@ -40,10 +40,7 @@ public class TableSet<T> : TableClient, ITableSet<T> where T : class, ITableEnti
     }
 
     /// <inheritdoc />
-    public IEnumerable<ITableEntity> Entities
-    {
-        get => _transactionActions.Select(x => x.Entity);
-    }
+    public IEnumerable<ITableEntity> Entities => _transactionActions.Select(x => x.Entity);
 
     /// <inheritdoc />
     public Task SaveChangesAsync(CancellationToken cancellationToken = default)

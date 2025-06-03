@@ -1,4 +1,4 @@
-﻿using WildGrowth.Infrastructure.Models;
+﻿using WildGrowth.Core.TableSet.Models;
 
 namespace WildGrowth.Repositories.Tables.Abstractions;
 

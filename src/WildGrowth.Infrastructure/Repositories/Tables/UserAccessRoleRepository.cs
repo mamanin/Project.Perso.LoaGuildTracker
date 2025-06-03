@@ -1,9 +1,9 @@
 ﻿using Azure.Data.Tables;
+using WildGrowth.Core.TableSet.Models;
+using WildGrowth.Core.TableSet.Set.Abstractions;
 using WildGrowth.Domain.Entities.Tables;
-using WildGrowth.Infrastructure.Models;
 using WildGrowth.Persistence;
 using WildGrowth.Repositories.Tables.Abstractions;
-using WildGrowth.Repositories.Tables.Clients;
 
 namespace WildGrowth.Repositories.Tables;
 

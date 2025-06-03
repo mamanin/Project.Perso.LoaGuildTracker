@@ -1,5 +1,5 @@
-﻿using WildGrowth.Domain.Entities.Tables;
-using WildGrowth.Repositories.Tables.Clients;
+﻿using WildGrowth.Core.TableSet.Set.Abstractions;
+using WildGrowth.Domain.Entities.Tables;
 
 namespace WildGrowth.Persistence;
 

@@ -1,15 +1,15 @@
 ﻿using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using WildGrowth.Core.Mediator.Busses;
+using WildGrowth.Core.TableSet.Contexts;
+using WildGrowth.Core.TableSet.Set;
+using WildGrowth.Core.TableSet.Set.Abstractions;
 using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Domain.Entities.Tables.Abstractions;
 using WildGrowth.Domain.Events.Abstractions;
 using WildGrowth.Extensions;
-using WildGrowth.Infrastructure.Behaviors;
-using WildGrowth.Infrastructure.Clients;
-using WildGrowth.Infrastructure.Contexts;
+using WildGrowth.Infrastructure;
 using WildGrowth.Options;
-using WildGrowth.Repositories.Tables.Clients;
 
 namespace WildGrowth.Persistence;
 
@@ -54,34 +54,19 @@ public class TableContext : StorageAccountContext, ITableContext, IUnitOfWorkTab
     }
 
     /// <inheritdoc />
-    public ITableSet<GuildCharacterRelation> GuildCharacterRelations
-    {
-        get => Set<GuildCharacterRelation>(_options.Value.GuildCharacterTableName);
-    }
+    public ITableSet<GuildCharacterRelation> GuildCharacterRelations => Set<GuildCharacterRelation>(_options.Value.GuildCharacterTableName);
 
     /// <inheritdoc />
-    public ITableSet<UserGuildRelation> UserGuildRelations
-    {
-        get => Set<UserGuildRelation>(_options.Value.UserGuildTableName);
-    }
+    public ITableSet<UserGuildRelation> UserGuildRelations => Set<UserGuildRelation>(_options.Value.UserGuildTableName);
 
     /// <inheritdoc />
-    public ITableSet<UserCharacterRelation> UserCharacterRelations
-    {
-        get => Set<UserCharacterRelation>(_options.Value.UserCharacterTableName);
-    }
+    public ITableSet<UserCharacterRelation> UserCharacterRelations => Set<UserCharacterRelation>(_options.Value.UserCharacterTableName);
 
     /// <inheritdoc />
-    public ITableSet<GuildSharedCode> GuildSharedCodes
-    {
-        get => Set<GuildSharedCode>(_options.Value.GuildSharedCodesTableName);
-    }
+    public ITableSet<GuildSharedCode> GuildSharedCodes => Set<GuildSharedCode>(_options.Value.GuildSharedCodesTableName);
 
     /// <inheritdoc />
-    public ITableSet<UserAccessRole> UserAccessRoles
-    {
-        get => Set<UserAccessRole>(_options.Value.UserAccessRolesTableName);
-    }
+    public ITableSet<UserAccessRole> UserAccessRoles => Set<UserAccessRole>(_options.Value.UserAccessRolesTableName);
 
     /// <inheritdoc />
     public async Task SaveChangesAndPublishEventsAsync(CancellationToken cancellationToken = default)
@@ -106,7 +91,7 @@ public class TableContext : StorageAccountContext, ITableContext, IUnitOfWorkTab
         foreach (var domainEvent in notifyingTableEntities.SelectMany(e => e.DomainEvents))
         {
             _logger.InfoPublishingDomainEvent(domainEvent.GetType().Name);
-            await _bus.PublishNotificationAsync(domainEvent);
+            await _bus.PublishNotificationAsync(domainEvent, cancellationToken);
         }
 
         foreach (var notifyingTableEntity in notifyingTableEntities)

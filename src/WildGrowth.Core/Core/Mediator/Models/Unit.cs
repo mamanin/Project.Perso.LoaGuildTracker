@@ -1,4 +1,4 @@
-﻿namespace WildGrowth.Core;
+﻿namespace WildGrowth.Core.Mediator.Models;
 
 /// <summary>
 ///     Represents a void type, since <see cref="System.Void" /> is not a valid return type in C#.
@@ -10,10 +10,7 @@ public readonly struct Unit : IEquatable<Unit>, IComparable<Unit>, IComparable
     /// <summary>
     ///     Default and only value of the <see cref="Unit" /> type.
     /// </summary>
-    public static ref readonly Unit Value
-    {
-        get => ref _value;
-    }
+    public static ref readonly Unit Value => ref _value;
 
     /// <summary>
     ///     Task from a <see cref="Unit" /> type.

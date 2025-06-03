@@ -22,10 +22,7 @@ public abstract class InjectableObjectIdRequest
     ///     The user id.
     /// </summary>
     /// <exception cref="ArgumentNullException"></exception>
-    public Guid UserId
-    {
-        get => ObjectId ?? throw new ArgumentNullException(nameof(ObjectId));
-    }
+    public Guid UserId => ObjectId ?? throw new ArgumentNullException(nameof(ObjectId));
 }
 
 /// <summary>

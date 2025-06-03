@@ -7,7 +7,7 @@ using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.Configurations;
 using WildGrowth.Domain.Events.Abstractions;
 using WildGrowth.Extensions;
-using WildGrowth.Infrastructure.Behaviors;
+using WildGrowth.Infrastructure;
 using WildGrowth.Options;
 
 namespace WildGrowth.Persistence;
@@ -88,7 +88,7 @@ public class ApplicationContext : DbContext, IUnitOfWorkApplicationBehavior, IAp
         foreach (var domainEvent in domainEntities.SelectMany(de => de.Entity.DomainEvents))
         {
             _logger.InfoPublishingDomainEvent(domainEvent.GetType().Name);
-            await _bus.PublishNotificationAsync(domainEvent);
+            await _bus.PublishNotificationAsync(domainEvent, cancellationToken);
         }
 
         foreach (var domainEntity in domainEntities)

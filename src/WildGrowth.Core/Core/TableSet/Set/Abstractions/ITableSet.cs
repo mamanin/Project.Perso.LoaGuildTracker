@@ -1,6 +1,6 @@
 ﻿using Azure.Data.Tables;
 
-namespace WildGrowth.Repositories.Tables.Clients;
+namespace WildGrowth.Core.TableSet.Set.Abstractions;
 
 /// <summary>
 ///     Interface for interacting with a <see cref="TableClient" /> using <see cref="TableTransactionAction" />s.

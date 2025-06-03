@@ -1,6 +1,6 @@
 ﻿using Azure.Data.Tables;
 
-namespace WildGrowth.Extensions;
+namespace WildGrowth.Core.TableSet.Extensions;
 
 /// <summary>
 ///     Extension methods for <see cref="TableTransactionAction" />.

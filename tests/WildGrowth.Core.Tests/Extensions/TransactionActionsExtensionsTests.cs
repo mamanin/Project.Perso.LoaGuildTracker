@@ -1,7 +1,7 @@
 ﻿using AutoFixture;
 using Azure.Data.Tables;
 using FluentAssertions;
-using WildGrowth.Extensions;
+using WildGrowth.Core.TableSet.Extensions;
 using WildGrowth.Tests.Builders;
 
 namespace WildGrowth.Tests.Extensions;

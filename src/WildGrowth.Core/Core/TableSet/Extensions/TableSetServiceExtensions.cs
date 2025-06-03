@@ -1,18 +1,17 @@
 ﻿using Azure.Core;
 using Azure.Core.Extensions;
 using Azure.Data.Tables;
-using WildGrowth.Infrastructure.Clients;
+using WildGrowth.Core.TableSet.Set;
 
-namespace WildGrowth.Extensions;
+namespace WildGrowth.Core.TableSet.Extensions;
 
 /// <summary>
-///     Extension methods to add <see cref="TableSetService" /> to the <see cref="IAzureClientBuilder{TClient,TOptions}" />
-///     .
+///     Extension methods for <see cref="TableSetService" />.
 /// </summary>
-public static class TableClientBuilderExtensions
+public static class TableSetServiceExtensions
 {
     /// <summary>
-    ///     Adds a <see cref="TableSetService" /> to the <see cref="IAzureClientBuilder{TClient, TOptions}" />.
+    ///     Adds a <see cref="TableSetService" /> to the <see cref="IAzureClientBuilder{TClient,TOptions}" />.
     /// </summary>
     /// <param name="builder"></param>
     /// <param name="endpoint"></param>

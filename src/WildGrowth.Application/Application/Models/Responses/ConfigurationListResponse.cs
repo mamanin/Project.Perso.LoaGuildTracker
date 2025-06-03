@@ -23,8 +23,5 @@ public class ConfigurationListResponse<T>
     /// <summary>
     ///     Total number of items in the list.
     /// </summary>
-    public int Total
-    {
-        get => Items.Count;
-    }
+    public int Total => Items.Count;
 }

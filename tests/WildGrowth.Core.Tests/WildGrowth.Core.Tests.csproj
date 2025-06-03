@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <ItemGroup>
         <PackageReference Include="AutoFixture.Xunit2"/>
@@ -15,7 +15,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\..\src\WildGrowth.Infrastructure\WildGrowth.Infrastructure.csproj"/>
+        <ProjectReference Include="..\..\src\WildGrowth.Core\WildGrowth.Core.csproj"/>
         <ProjectReference Include="..\WildGrowth.Tests.Tools\WildGrowth.Tests.Tools.csproj"/>
     </ItemGroup>
 

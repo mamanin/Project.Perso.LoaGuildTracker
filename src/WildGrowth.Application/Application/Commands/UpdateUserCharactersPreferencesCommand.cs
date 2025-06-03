@@ -2,8 +2,8 @@
 using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Requests.Abstractions;
-using WildGrowth.Core;
 using WildGrowth.Core.Mediator;
+using WildGrowth.Core.Mediator.Models;
 
 namespace WildGrowth.Application.Commands;
 

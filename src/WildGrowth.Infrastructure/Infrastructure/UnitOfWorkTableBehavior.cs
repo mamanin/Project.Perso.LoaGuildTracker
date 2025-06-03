@@ -1,6 +1,6 @@
 ﻿using WildGrowth.Domain.Events.Abstractions;
 
-namespace WildGrowth.Infrastructure.Behaviors;
+namespace WildGrowth.Infrastructure;
 
 /// <summary>
 ///     Unit of work interface for publishing all the <see cref="IDomainEvent" />.
