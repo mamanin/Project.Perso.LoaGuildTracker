@@ -3,6 +3,7 @@ using Azure.Core;
 using Azure.Data.Tables;
 using WildGrowth.Core.TableSet.Abstractions;
 using WildGrowth.Core.TableSet.Extensions;
+using WildGrowth.Core.TableSet.Models;
 
 namespace WildGrowth.Core.TableSet;
 
@@ -15,6 +16,10 @@ public class TableSet<T> : TableClient, ITableSet<T> where T : class, ITableEnti
     /// <summary>
     ///     The operations batch size.
     /// </summary>
+    /// <remarks>
+    ///     The <see cref="TableClient"/> supports a maximum of 100 operations per transaction.
+    ///     See <see href="https://learn.microsoft.com/en-us/rest/api/storageservices/performing-entity-group-transactions"/> for more information.
+    /// </remarks>
     private const int _operationsBatchSize = 100;
 
     /// <summary>
@@ -31,13 +36,13 @@ public class TableSet<T> : TableClient, ITableSet<T> where T : class, ITableEnti
     /// <summary>
     ///     The transaction actions to be submitted.
     /// </summary>
-    private List<TableTransactionAction> _transactionActions { get; } = [];
+    private TransactionActionCollection _transactionActions { get; } = [];
 
     /// <inheritdoc />
-    public bool HasTransactionActions => _transactionActions.Count is not 0;
+    public bool HasTransactionActions => _transactionActions.Any;
 
     /// <inheritdoc />
-    public IEnumerable<ITableEntity> Entities => _transactionActions.Select(x => x.Entity);
+    public IEnumerable<ITableEntity> Entities => _transactionActions.Items;
 
     /// <inheritdoc />
     public Task SaveChangesAsync(CancellationToken cancellationToken = default)
@@ -100,6 +105,15 @@ public class TableSet<T> : TableClient, ITableSet<T> where T : class, ITableEnti
 
     #region Action Methods
 
+    /// <summary>
+    ///     Registers an action to be executed in a transaction.
+    /// </summary>
+    /// <param name="transactionAction"></param>
+    /// <returns></returns>
+    /// <exception cref="NotImplementedException"></exception>
+    private void RegisterAction(TableTransactionAction transactionAction)
+        => _transactionActions.Add(transactionAction);
+
     /// <inheritdoc />
     public void Create(T entity)
         => RegisterAction(TableTransactionActionType.Add, entity);
@@ -111,15 +125,6 @@ public class TableSet<T> : TableClient, ITableSet<T> where T : class, ITableEnti
     /// <inheritdoc />
     public void Remove(T entity)
         => RegisterAction(TableTransactionActionType.Delete, entity);
-
-    /// <summary>
-    ///     Registers an action to be executed in a transaction.
-    /// </summary>
-    /// <param name="transactionAction"></param>
-    /// <returns></returns>
-    /// <exception cref="NotImplementedException"></exception>
-    private void RegisterAction(TableTransactionAction transactionAction)
-        => _transactionActions.Add(transactionAction);
 
     /// <inheritdoc />
     public void RegisterAction(TableTransactionActionType actionType, T entity)
