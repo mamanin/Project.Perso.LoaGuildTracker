@@ -85,8 +85,7 @@ public static class ProblemDetailsResultsExtension
             "errors",
             validationResult
                 .Errors
-                .Select(
-                    e => new
+                .Select(e => new
                     {
                         Property = e.PropertyName,
                         Message = e.ErrorMessage,

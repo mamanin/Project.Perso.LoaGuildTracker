@@ -4,7 +4,7 @@ using WildGrowth.Persistence;
 namespace WildGrowth.Extensions;
 
 /// <summary>
-///     Extensions for <see cref="ApplicationContext"/>.
+///     Extensions for <see cref="ApplicationContext" />.
 /// </summary>
 public static class ApplicationContextExtensions
 {
@@ -15,7 +15,6 @@ public static class ApplicationContextExtensions
     /// </summary>
     /// <param name="modelBuilder"></param>
     /// <param name="containerName"></param>
-    /// <returns></returns>
     public static void SetEntityContainer(this ModelBuilder modelBuilder, string containerName)
     {
         // ⚠️ Add the model in the correct container to map the entities to the correct container

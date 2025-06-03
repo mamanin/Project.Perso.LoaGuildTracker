@@ -1,10 +1,10 @@
 ﻿using FluentValidation;
-using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Models.Exceptions;
 using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
+using WildGrowth.Core.Mediator;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Extensions;
@@ -17,7 +17,7 @@ namespace WildGrowth.Application.Commands;
 /// <summary>
 ///     Command to register a user to a guild.
 /// </summary>
-public class RegisterToGuildCommand : InjectableObjectIdRequest, IRequest<GuildResponse>
+public class RegisterToGuildCommand : InjectableObjectIdRequest, ICommand<GuildResponse>
 {
     [FromBody]
     public required RegisterToGuildRequest Body { get; init; }
@@ -43,12 +43,12 @@ public class RegisterToGuildCommandValidator : AbstractValidator<RegisterToGuild
 /// <summary>
 ///     Handler for the <see cref="RegisterToGuildCommand" />.
 /// </summary>
-public class RegisterToGuildCommandHandler : IRequestHandler<RegisterToGuildCommand, GuildResponse>
+public class RegisterToGuildCommandHandler : ICommandHandler<RegisterToGuildCommand, GuildResponse>
 {
     private readonly IGuildSharedCodeRepository _guildSharedCodeRepository;
-    private readonly IUserRepository _userRepository;
-    private readonly IUserGuildRelationRepository _userGuildRelationRepository;
     private readonly IMapperProvider _mapperProvider;
+    private readonly IUserGuildRelationRepository _userGuildRelationRepository;
+    private readonly IUserRepository _userRepository;
 
     public RegisterToGuildCommandHandler(
         IGuildSharedCodeRepository guildSharedCodeRepository,
@@ -63,7 +63,7 @@ public class RegisterToGuildCommandHandler : IRequestHandler<RegisterToGuildComm
     }
 
     /// <inheritdoc />
-    public async Task<GuildResponse> Handle(RegisterToGuildCommand request, CancellationToken cancellationToken = default)
+    public async Task<GuildResponse> HandleAsync(RegisterToGuildCommand request, CancellationToken cancellationToken = default)
     {
         var guild = await _guildSharedCodeRepository
             .GetByCodeAsync(request.Body.SharedCode, cancellationToken);

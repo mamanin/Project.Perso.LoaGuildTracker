@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Models.Exceptions;
 using WildGrowth.Application.Models.Responses;
+using WildGrowth.Core.Mediator;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Extensions;
@@ -11,7 +12,7 @@ using WildGrowth.Repositories.Tables;
 namespace WildGrowth.Application.Queries;
 
 /// <summary>
-///     Query to get the <see cref="GuildSharedCode"/> of a <see cref="Guild"/>.
+///     Query to get the <see cref="GuildSharedCode" /> of a <see cref="Guild" />.
 /// </summary>
 public class GetGuildSharedCodeQuery : IQuery<GuildSharedCodeResponse>
 {

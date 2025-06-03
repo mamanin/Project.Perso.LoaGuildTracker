@@ -1,15 +1,16 @@
 ﻿using FluentValidation;
-using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Requests.Abstractions;
+using WildGrowth.Core;
+using WildGrowth.Core.Mediator;
 
 namespace WildGrowth.Application.Commands;
 
 /// <summary>
 ///     Command to update the user raids preferences.
 /// </summary>
-public class UpdateUserRaidsPreferencesCommand : InjectableObjectIdRequest, IRequest<Unit>
+public class UpdateUserRaidsPreferencesCommand : InjectableObjectIdRequest, ICommand<Unit>
 {
     [FromBody]
     public required UpdateRaidsPreferencesRequest Body { get; init; }
@@ -31,8 +32,8 @@ public class UpdateUserRaidsPreferencesCommandValidator : AbstractValidator<Upda
 /// <summary>
 ///     Handler for the <see cref="UpdateUserRaidsPreferencesCommand" />.
 /// </summary>
-public class UpdateUserRaidsPreferencesCommandHandler : IRequestHandler<UpdateUserRaidsPreferencesCommand, Unit>
+public class UpdateUserRaidsPreferencesCommandHandler : ICommandHandler<UpdateUserRaidsPreferencesCommand, Unit>
 {
-    public Task<Unit> Handle(UpdateUserRaidsPreferencesCommand request, CancellationToken cancellationToken)
+    public Task<Unit> HandleAsync(UpdateUserRaidsPreferencesCommand request, CancellationToken cancellationToken)
         => throw new NotImplementedException();
 }

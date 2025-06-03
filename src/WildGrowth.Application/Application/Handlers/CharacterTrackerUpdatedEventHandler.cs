@@ -1,5 +1,5 @@
-﻿using MediatR;
-using WildGrowth.BusinessEvents;
+﻿using WildGrowth.BusinessEvents;
+using WildGrowth.Core.Mediator;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Events;
 using WildGrowth.Repositories.Tables;
@@ -8,12 +8,12 @@ using WildGrowth.Services;
 namespace WildGrowth.Application.Handlers;
 
 /// <summary>
-///     Handles the event of a <see cref="Character.Tracker"/> being updated.
+///     Handles the event of a <see cref="Character.Tracker" /> being updated.
 /// </summary>
 public class CharacterTrackerUpdatedEventHandler : INotificationHandler<CharacterTrackerUpdatedEvent>
 {
-    private readonly IGuildCharacterRelationRepository _guildCharacterRelationRepository;
     private readonly IBusinessEventService _businessEventService;
+    private readonly IGuildCharacterRelationRepository _guildCharacterRelationRepository;
 
     public CharacterTrackerUpdatedEventHandler(
         IGuildCharacterRelationRepository guildCharacterRelationRepository,
@@ -24,7 +24,7 @@ public class CharacterTrackerUpdatedEventHandler : INotificationHandler<Characte
     }
 
     /// <inheritdoc />
-    public async Task Handle(CharacterTrackerUpdatedEvent notification, CancellationToken cancellationToken = default)
+    public async Task HandleAsync(CharacterTrackerUpdatedEvent notification, CancellationToken cancellationToken = default)
     {
         var relations = await _guildCharacterRelationRepository
             .GetByCharacterIdAsync(notification.CharacterId, cancellationToken);

@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using WildGrowth.Application.Models.Responses;
+using WildGrowth.Core.Mediator;
 using WildGrowth.Repositories.Configurations;
 
 namespace WildGrowth.Application.Queries;
@@ -10,12 +11,12 @@ namespace WildGrowth.Application.Queries;
 public class GetClassesConfigurationQuery : IQuery<ConfigurationListResponse<ClassResponse>>;
 
 /// <summary>
-///     Validator for the <see cref="GetClassesConfigurationQuery"/>.
+///     Validator for the <see cref="GetClassesConfigurationQuery" />.
 /// </summary>
 public class GetClassesConfigurationQueryValidator : AbstractValidator<GetClassesConfigurationQuery>;
 
 /// <summary>
-///     Handler for the <see cref="GetClassesConfigurationQuery"/>.
+///     Handler for the <see cref="GetClassesConfigurationQuery" />.
 /// </summary>
 public class GetClassesConfigurationQueryHandler : IQueryHandler<GetClassesConfigurationQuery, ConfigurationListResponse<ClassResponse>>
 {

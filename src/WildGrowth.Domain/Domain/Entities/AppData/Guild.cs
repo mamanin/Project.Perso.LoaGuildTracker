@@ -9,6 +9,9 @@ namespace WildGrowth.Domain.Entities.AppData;
 /// </summary>
 public record Guild : DocumentEntity
 {
+    // EF Private constructor.
+    private Guild() { }
+
     /// <inheritdoc />
     public override DocumentType DocumentType { get; protected init; } = DocumentType.GuildDocument;
 
@@ -31,11 +34,8 @@ public record Guild : DocumentEntity
     /// </summary>
     public Guid Owner { get; init; }
 
-    // EF Private constructor.
-    private Guild() { }
-
     /// <summary>
-    ///     Create a new <see cref="Guild"/>.
+    ///     Create a new <see cref="Guild" />.
     /// </summary>
     /// <param name="userId"></param>
     /// <param name="pseudo"></param>

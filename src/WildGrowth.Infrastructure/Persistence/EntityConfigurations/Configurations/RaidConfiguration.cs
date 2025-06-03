@@ -5,7 +5,7 @@ using WildGrowth.Domain.Entities.Configurations;
 namespace WildGrowth.Persistence.EntityConfigurations.Configurations;
 
 /// <summary>
-///     Configuration for the <see cref="Raid"/> entity.
+///     Configuration for the <see cref="Raid" /> entity.
 /// </summary>
 public class RaidConfiguration : IEntityTypeConfiguration<Raid>
 {

@@ -8,7 +8,7 @@ using WildGrowth.Repositories.Tables.Clients;
 namespace WildGrowth.Repositories.Tables;
 
 /// <summary>
-///     Repository for the <see cref="UserAccessRole"/> entity.
+///     Repository for the <see cref="UserAccessRole" /> entity.
 /// </summary>
 public class UserAccessRoleRepository : BaseTableRepository, IUserAccessRoleRepository
 {

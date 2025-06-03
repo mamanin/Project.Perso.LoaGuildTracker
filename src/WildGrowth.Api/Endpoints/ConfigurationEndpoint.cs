@@ -1,7 +1,6 @@
-﻿using WildGrowth.Application;
-using WildGrowth.Application.Models.Responses;
-using WildGrowth.Application.Queries;
+﻿using WildGrowth.Application.Queries;
 using WildGrowth.Constants;
+using WildGrowth.Core.Mediator.Busses;
 using WildGrowth.Domain.Entities.Configurations.Abstractions;
 using WildGrowth.Endpoints.Abstractions;
 using WildGrowth.Endpoints.Handlers;
@@ -9,7 +8,7 @@ using WildGrowth.Endpoints.Handlers;
 namespace WildGrowth.Endpoints;
 
 /// <summary>
-///     Endpoint for <see cref="ConfigurationDocumentEntity"/> related operations.
+///     Endpoint for <see cref="ConfigurationDocumentEntity" /> related operations.
 /// </summary>
 public class ConfigurationEndpoint : IEndpoint
 {
@@ -25,11 +24,11 @@ public class ConfigurationEndpoint : IEndpoint
                 "/raids",
                 async (
                     [AsParameters] GetRaidsConfigurationQuery query,
-                    IQueryBus bus,
+                    IRequestBus bus,
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result = await bus.SendQueryAsync<GetRaidsConfigurationQuery, ConfigurationListResponse<RaidResponse>>(
+                    var result = await bus.SendQueryAsync(
                         query,
                         cancellationToken
                     );
@@ -50,11 +49,11 @@ public class ConfigurationEndpoint : IEndpoint
                 "/classes",
                 async (
                     [AsParameters] GetClassesConfigurationQuery query,
-                    IQueryBus bus,
+                    IRequestBus bus,
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result = await bus.SendQueryAsync<GetClassesConfigurationQuery, ConfigurationListResponse<ClassResponse>>(
+                    var result = await bus.SendQueryAsync(
                         query,
                         cancellationToken
                     );

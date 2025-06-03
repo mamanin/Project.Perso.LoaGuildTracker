@@ -5,7 +5,7 @@ using WildGrowth.Domain.Entities.AppData;
 namespace WildGrowth.Persistence.EntityConfigurations.AppData;
 
 /// <summary>
-///     Configuration for the <see cref="Guild"/> entity.
+///     Configuration for the <see cref="Guild" /> entity.
 /// </summary>
 public class GuildConfiguration : IEntityTypeConfiguration<Guild>
 {

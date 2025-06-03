@@ -4,7 +4,7 @@ using WildGrowth.Infrastructure.Models.Types;
 namespace WildGrowth.Infrastructure.Models;
 
 /// <summary>
-///     Table query filter builder for <see cref="TableClient"/>.
+///     Table query filter builder for <see cref="TableClient" />.
 /// </summary>
 public class TableFilter
 {
@@ -16,7 +16,10 @@ public class TableFilter
     /// <summary>
     ///     Filter.
     /// </summary>
-    public string Filter => string.Join(" ", FilterBuilder);
+    public string Filter
+    {
+        get => string.Join(" ", FilterBuilder);
+    }
 
     #region Core
 
@@ -165,11 +168,8 @@ public class TableFilter
         => WithCondition(
             string.Join(
                 $" {AndFilter()} ",
-                [
-                    WhereQuery(propertyName, startsWith, propertyType, QueryFilterComparisonsType.GreaterThanOrEqual),
-                    WhereQuery(propertyName, GetEndsWithValue(startsWith), propertyType, QueryFilterComparisonsType.LessThan)
-                ]
-            )
+                WhereQuery(propertyName, startsWith, propertyType, QueryFilterComparisonsType.GreaterThanOrEqual),
+                WhereQuery(propertyName, GetEndsWithValue(startsWith), propertyType, QueryFilterComparisonsType.LessThan))
         );
 
     #endregion

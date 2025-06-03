@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using WildGrowth.Core.Mediator;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Events;
 using WildGrowth.Repositories.AppData;
@@ -6,7 +6,7 @@ using WildGrowth.Repositories.AppData;
 namespace WildGrowth.Application.Handlers;
 
 /// <summary>
-///     Handler for <see cref="UserCreatedEvent"/>.
+///     Handler for <see cref="UserCreatedEvent" />.
 /// </summary>
 public class UserCreatedEventHandler : INotificationHandler<UserCreatedEvent>
 {
@@ -18,7 +18,7 @@ public class UserCreatedEventHandler : INotificationHandler<UserCreatedEvent>
     }
 
     /// <inheritdoc />
-    public Task Handle(UserCreatedEvent notification, CancellationToken cancellationToken = default)
+    public Task HandleAsync(UserCreatedEvent notification, CancellationToken cancellationToken = default)
         => _userPreferencesRepository.CreateAsync(
             UserPreferences.Create(notification.UserId),
             cancellationToken

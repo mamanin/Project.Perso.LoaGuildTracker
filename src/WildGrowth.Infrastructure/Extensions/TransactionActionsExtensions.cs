@@ -3,7 +3,7 @@
 namespace WildGrowth.Extensions;
 
 /// <summary>
-///     Extension methods for <see cref="TableTransactionAction"/>.
+///     Extension methods for <see cref="TableTransactionAction" />.
 /// </summary>
 public static class TransactionActionsExtensions
 {
@@ -14,7 +14,7 @@ public static class TransactionActionsExtensions
         $"{TableTransactionActionType.UpdateMerge} and {TableTransactionActionType.UpsertMerge} are unsupported on transaction.";
 
     /// <summary>
-    ///     Distinct the <see cref="TableTransactionAction"/>s by primary key.
+    ///     Distinct the <see cref="TableTransactionAction" />s by primary key.
     /// </summary>
     /// <param name="source"></param>
     /// <returns></returns>
@@ -42,7 +42,7 @@ public static class TransactionActionsExtensions
     }
 
     /// <summary>
-    ///     Merges the <see cref="TableTransactionAction"/>s by row key.
+    ///     Merges the <see cref="TableTransactionAction" />s by row key.
     /// </summary>
     /// <param name="group"></param>
     /// <returns></returns>
@@ -50,7 +50,7 @@ public static class TransactionActionsExtensions
         => group.Aggregate<TableTransactionAction, TableTransactionAction?>(null, MergeTransactionActions);
 
     /// <summary>
-    ///     Merges the <see cref="TableTransactionAction"/>s.
+    ///     Merges the <see cref="TableTransactionAction" />s.
     /// </summary>
     /// <param name="previous"></param>
     /// <param name="current"></param>
@@ -58,13 +58,13 @@ public static class TransactionActionsExtensions
     /// <returns></returns>
     /// <remarks>
     ///     <para>
-    ///         <see cref="TableTransactionActionType.Delete"/> will throw exception if the entity does not exist.
+    ///         <see cref="TableTransactionActionType.Delete" /> will throw exception if the entity does not exist.
     ///     </para>
     ///     <para>
-    ///         <see cref="TableTransactionActionType.UpdateMerge"/> is not supported.
+    ///         <see cref="TableTransactionActionType.UpdateMerge" /> is not supported.
     ///     </para>
     ///     <para>
-    ///         <see cref="TableTransactionActionType.UpsertMerge"/> is not supported.
+    ///         <see cref="TableTransactionActionType.UpsertMerge" /> is not supported.
     ///     </para>
     /// </remarks>
     private static TableTransactionAction? MergeTransactionActions(TableTransactionAction? previous, TableTransactionAction current)

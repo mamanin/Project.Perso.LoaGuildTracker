@@ -7,6 +7,15 @@
 public class ConfigurationListResponse<T>
 {
     /// <summary>
+    ///     Constructor for the <see cref="ConfigurationListResponse{T}" /> class.
+    /// </summary>
+    /// <param name="items"></param>
+    public ConfigurationListResponse(IReadOnlyCollection<T> items)
+    {
+        Items = items;
+    }
+
+    /// <summary>
     ///     List of items.
     /// </summary>
     public IReadOnlyCollection<T> Items { get; init; }
@@ -14,14 +23,8 @@ public class ConfigurationListResponse<T>
     /// <summary>
     ///     Total number of items in the list.
     /// </summary>
-    public int Total => Items.Count;
-
-    /// <summary>
-    ///     Constructor for the <see cref="ConfigurationListResponse{T}"/> class.
-    /// </summary>
-    /// <param name="items"></param>
-    public ConfigurationListResponse(IReadOnlyCollection<T> items)
+    public int Total
     {
-        Items = items;
+        get => Items.Count;
     }
 }

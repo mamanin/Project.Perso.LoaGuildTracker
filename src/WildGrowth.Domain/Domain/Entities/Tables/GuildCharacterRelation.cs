@@ -37,7 +37,7 @@ public record GuildCharacterRelation : NotifyingTableEntity
     public required Guid UserId { get; init; }
 
     /// <summary>
-    ///     Create a new <see cref="GuildCharacterRelation"/>.
+    ///     Create a new <see cref="GuildCharacterRelation" />.
     /// </summary>
     /// <param name="guildId"></param>
     /// <param name="characterId"></param>
@@ -69,7 +69,7 @@ public record GuildCharacterRelation : NotifyingTableEntity
     }
 
     /// <summary>
-    ///     Delete the <see cref="GuildCharacterRelation"/>.
+    ///     Delete the <see cref="GuildCharacterRelation" />.
     /// </summary>
     /// <returns></returns>
     public GuildCharacterRelation Delete()

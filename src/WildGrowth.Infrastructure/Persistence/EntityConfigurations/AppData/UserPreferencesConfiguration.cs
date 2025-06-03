@@ -1,12 +1,11 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using WildGrowth.Domain.Entities.AppData;
-using WildGrowth.Domain.Entities.AppData.Objects;
 
 namespace WildGrowth.Persistence.EntityConfigurations.AppData;
 
 /// <summary>
-///     Configuration for the <see cref="UserPreferences"/> entity.
+///     Configuration for the <see cref="UserPreferences" /> entity.
 /// </summary>
 public class UserPreferencesConfiguration : IEntityTypeConfiguration<UserPreferences>
 {
@@ -22,17 +21,16 @@ public class UserPreferencesConfiguration : IEntityTypeConfiguration<UserPrefere
             .HasConversion<string>();
 
         builder
-            .OwnsMany<RaidPreferences>(
-                e => e.RaidsPreferences
+            .OwnsMany(e => e.RaidsPreferences
             );
 
         builder
-            .OwnsMany<CharacterPreferences>(
+            .OwnsMany(
                 e => e.CharactersPreferences,
                 cpBuilder =>
                 {
                     cpBuilder
-                        .OwnsMany<TrackerItem>(
+                        .OwnsMany(
                             e => e.TrackerPreferences,
                             tpBuilder =>
                             {

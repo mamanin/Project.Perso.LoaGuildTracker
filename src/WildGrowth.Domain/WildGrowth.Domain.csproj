@@ -2,7 +2,10 @@
 
     <ItemGroup>
         <PackageReference Include="Azure.Data.Tables"/>
-        <PackageReference Include="MediatR.Contracts"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\WildGrowth.Core\WildGrowth.Core.csproj"/>
     </ItemGroup>
 
 </Project>

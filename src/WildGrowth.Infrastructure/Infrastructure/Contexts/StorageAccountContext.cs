@@ -10,22 +10,17 @@ namespace WildGrowth.Infrastructure.Contexts;
 public class StorageAccountContext
 {
     /// <summary>
-    ///     Service for creating <see cref="TableSet{T}"/>.
+    ///     Service for creating <see cref="TableSet{T}" />.
     /// </summary>
     private readonly TableSetService _setService;
 
     /// <summary>
-    ///     Dictionary of <see cref="ITableSet"/> for the specified tables.
+    ///     Dictionary of <see cref="ITableSet" /> for the specified tables.
     /// </summary>
     private Dictionary<(string TableName, Type Type), ITableSet>? _tables;
 
     /// <summary>
-    ///     Gets registered the <see cref="ITableSet"/>.
-    /// </summary>
-    protected IEnumerable<ITableSet> TablesSets => (_tables ?? []).Values;
-
-    /// <summary>
-    ///     Initializes a new instance of the <see cref="StorageAccountContext"/> class.
+    ///     Initializes a new instance of the <see cref="StorageAccountContext" /> class.
     /// </summary>
     /// <param name="tableSetService"></param>
     protected StorageAccountContext(TableSetService tableSetService)
@@ -34,7 +29,15 @@ public class StorageAccountContext
     }
 
     /// <summary>
-    ///     Gets a <see cref="ITableSet{T}"/> for the specified table.
+    ///     Gets registered the <see cref="ITableSet" />.
+    /// </summary>
+    protected IEnumerable<ITableSet> TablesSets
+    {
+        get => (_tables ?? []).Values;
+    }
+
+    /// <summary>
+    ///     Gets a <see cref="ITableSet{T}" /> for the specified table.
     /// </summary>
     /// <param name="tableName"></param>
     /// <typeparam name="TEntity"></typeparam>
@@ -43,7 +46,7 @@ public class StorageAccountContext
         => GetOrAddSet<TEntity>(tableName);
 
     /// <summary>
-    ///     Gets or create <see cref="ITableSet{T}"/> for the specified table.
+    ///     Gets or create <see cref="ITableSet{T}" /> for the specified table.
     /// </summary>
     /// <param name="tableName"></param>
     /// <typeparam name="TEntity"></typeparam>

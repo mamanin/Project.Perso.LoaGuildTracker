@@ -3,7 +3,7 @@
 namespace WildGrowth.Application.Models.Responses;
 
 /// <summary>
-///     Response for the <see cref="Character"/> entity.
+///     Response for the <see cref="Character" /> entity.
 /// </summary>
 public class CharacterResponse
 {

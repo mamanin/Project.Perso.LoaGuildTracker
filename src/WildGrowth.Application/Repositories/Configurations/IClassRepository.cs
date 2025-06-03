@@ -4,12 +4,12 @@ using WildGrowth.Domain.Entities.Configurations;
 namespace WildGrowth.Repositories.Configurations;
 
 /// <summary>
-///     Repository for the <see cref="Class"/> entity.
+///     Repository for the <see cref="Class" /> entity.
 /// </summary>
 public interface IClassRepository
 {
     /// <summary>
-    ///     Check if a <see cref="Class"/> entity exists by its <see cref="Class.Type"/>.
+    ///     Check if a <see cref="Class" /> entity exists by its <see cref="Class.Type" />.
     /// </summary>
     /// <param name="classType"></param>
     /// <param name="cancellationToken"></param>
@@ -17,7 +17,7 @@ public interface IClassRepository
     Task<bool> ExistsAsync(string classType, CancellationToken cancellationToken = default);
 
     /// <summary>
-    ///     Get all <see cref="Class"/> entities.
+    ///     Get all <see cref="Class" /> entities.
     /// </summary>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>

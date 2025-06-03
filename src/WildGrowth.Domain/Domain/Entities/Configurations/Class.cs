@@ -9,26 +9,29 @@ namespace WildGrowth.Domain.Entities.Configurations;
 /// </summary>
 public record Class : ConfigurationDocumentEntity
 {
+    // EF Private constructor.
+    private Class() { }
+
     /// <inheritdoc />
     public override DocumentType DocumentType { get; protected init; } = DocumentType.ClassDocument;
 
     /// <summary>
-    ///    Group of the class.
+    ///     Group of the class.
     /// </summary>
     public required ClassGroupType Group { get; init; }
 
     /// <summary>
-    ///    Role of the class.
+    ///     Role of the class.
     /// </summary>
     public required ClassRolesType Role { get; init; }
 
     /// <summary>
-    ///    ImageUrl of the class.
+    ///     ImageUrl of the class.
     /// </summary>
     public required string ImageUrl { get; init; }
 
     /// <summary>
-    ///    IconUrl of the class.
+    ///     IconUrl of the class.
     /// </summary>
     public required string IconUrl { get; init; }
 
@@ -36,7 +39,4 @@ public record Class : ConfigurationDocumentEntity
     ///     Gates of the raid.
     /// </summary>
     public required ICollection<Link> Links { get; init; } = default!;
-
-    // EF Private constructor.
-    private Class() { }
 }

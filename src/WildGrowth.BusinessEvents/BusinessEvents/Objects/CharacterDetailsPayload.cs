@@ -4,7 +4,7 @@ using WildGrowth.Domain.Entities.AppData.Objects;
 namespace WildGrowth.BusinessEvents.Objects;
 
 /// <summary>
-///     Payload for <see cref="Character"/> details.
+///     Payload for <see cref="Character" /> details.
 /// </summary>
 public class CharacterDetailsPayload
 {

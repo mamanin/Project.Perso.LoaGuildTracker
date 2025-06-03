@@ -8,12 +8,12 @@ using WildGrowth.Providers;
 namespace WildGrowth.Repositories.AppData;
 
 /// <summary>
-///     Repository for the <see cref="User"/> entity.
+///     Repository for the <see cref="User" /> entity.
 /// </summary>
 public class UserRepository : IUserRepository
 {
-    private readonly DbSet<User> _users;
     private readonly IMapperProvider _mapperProvider;
+    private readonly DbSet<User> _users;
 
     public UserRepository(IApplicationContext context, IMapperProvider mapperProvider)
     {

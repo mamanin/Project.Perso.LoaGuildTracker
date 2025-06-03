@@ -3,12 +3,13 @@
 namespace WildGrowth.Repositories.Tables;
 
 /// <summary>
-///     Represents a repository for a <see cref="UserAccessRole"/>.
+///     Represents a repository for a <see cref="UserAccessRole" />.
 /// </summary>
 public interface IUserAccessRoleRepository
 {
     /// <summary>
-    ///     Gets a list of <see cref="UserAccessRole"/> by its <see cref="UserAccessRole.UserId"/> for a given list of <see cref="UserAccessRole.Path"/>.
+    ///     Gets a list of <see cref="UserAccessRole" /> by its <see cref="UserAccessRole.UserId" /> for a given list of
+    ///     <see cref="UserAccessRole.Path" />.
     /// </summary>
     /// <param name="userId"></param>
     /// <param name="paths"></param>
@@ -17,7 +18,8 @@ public interface IUserAccessRoleRepository
     Task<UserAccessRole[]> GetUserAccessRolesAsync(Guid userId, string[] paths, CancellationToken cancellationToken = default);
 
     /// <summary>
-    ///     Gets a list of <see cref="UserAccessRole"/> by its <see cref="UserAccessRole.UserId"/> starting with a given list of <see cref="UserAccessRole.Path"/>.
+    ///     Gets a list of <see cref="UserAccessRole" /> by its <see cref="UserAccessRole.UserId" /> starting with a given list
+    ///     of <see cref="UserAccessRole.Path" />.
     /// </summary>
     /// <param name="userId"></param>
     /// <param name="paths"></param>
@@ -26,14 +28,14 @@ public interface IUserAccessRoleRepository
     Task<UserAccessRole[]> GetUserAccessRolesWithBaseAsync(Guid userId, string[] paths, CancellationToken cancellationToken = default);
 
     /// <summary>
-    ///     Creates multiple <see cref="UserAccessRole"/>.
+    ///     Creates multiple <see cref="UserAccessRole" />.
     /// </summary>
     /// <param name="userAccessRoles"></param>
     /// <returns></returns>
     void CreateMany(UserAccessRole[] userAccessRoles);
 
     /// <summary>
-    ///     Remove multiple <see cref="UserAccessRole"/>.
+    ///     Remove multiple <see cref="UserAccessRole" />.
     /// </summary>
     /// <param name="userAccessRoles"></param>
     /// <returns></returns>

@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using WildGrowth.Core.Mediator;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Domain.Events;
@@ -7,7 +7,7 @@ using WildGrowth.Repositories.Tables;
 namespace WildGrowth.Application.Handlers;
 
 /// <summary>
-///     Handles the event of a <see cref="Character"/> being created.
+///     Handles the event of a <see cref="Character" /> being created.
 /// </summary>
 public class CharacterCreatedEventHandler : INotificationHandler<CharacterCreatedEvent>
 {
@@ -19,7 +19,7 @@ public class CharacterCreatedEventHandler : INotificationHandler<CharacterCreate
     }
 
     /// <inheritdoc />
-    public Task Handle(CharacterCreatedEvent notification, CancellationToken cancellationToken = default)
+    public Task HandleAsync(CharacterCreatedEvent notification, CancellationToken cancellationToken = default)
     {
         _userCharacterRelationRepository.Create(
             UserCharacterRelation.Create(

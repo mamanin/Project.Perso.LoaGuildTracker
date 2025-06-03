@@ -1,6 +1,3 @@
 ﻿namespace WildGrowth.Application.Models.Requests;
 
-public class UpdateCharactersPreferencesRequest
-{
-    
-}
+public class UpdateCharactersPreferencesRequest { }

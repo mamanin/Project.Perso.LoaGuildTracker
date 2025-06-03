@@ -33,7 +33,6 @@ public static class ServiceCollectionExtensions
     /// <param name="builderEnvironment"></param>
     /// <param name="configuration"></param>
     /// <param name="credentials"></param>
-    /// <returns></returns>
     public static void AddApplicationServices(
         this IServiceCollection services,
         IWebHostEnvironment builderEnvironment,
@@ -41,7 +40,6 @@ public static class ServiceCollectionExtensions
         TokenCredential credentials)
     {
         var applicationAssembly = typeof(ApplicationTargetAssembly).Assembly;
-        var accessManagementAssembly = typeof(AccessManagementTargetAssembly).Assembly;
 
         // Add endpoints API explorer
         services.AddEndpointsApiExplorer();
@@ -55,11 +53,6 @@ public static class ServiceCollectionExtensions
 
         // Add validators
         services.AddValidatorsFromAssembly(applicationAssembly);
-
-        // Add handling buses
-        services.AddHandlingBuses();
-        services.AddHandlingBusesFromAssembly(applicationAssembly);
-        services.AddHandlingBusesFromAssembly(accessManagementAssembly);
 
         // Add authentication
         services.AddAuthentication(configuration);

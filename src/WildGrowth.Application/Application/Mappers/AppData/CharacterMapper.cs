@@ -8,13 +8,13 @@ using WildGrowth.Domain.Entities.AppData.Objects;
 namespace WildGrowth.Application.Mappers.AppData;
 
 /// <summary>
-///     Mapper for the <see cref="Character"/> entity.
+///     Mapper for the <see cref="Character" /> entity.
 /// </summary>
 [Projectable, Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
 public partial class CharacterMapper
 {
     /// <summary>
-    ///     Map a <see cref="Character"/> to a <see cref="CharacterResponse"/>.
+    ///     Map a <see cref="Character" /> to a <see cref="CharacterResponse" />.
     /// </summary>
     /// <param name="request"></param>
     /// <returns></returns>
@@ -22,7 +22,7 @@ public partial class CharacterMapper
     public static partial CharacterResponse MapToCharacterResponse(Character request);
 
     /// <summary>
-    ///     Map a <see cref="Character"/> to a <see cref="CharacterDetailsResponse"/>.
+    ///     Map a <see cref="Character" /> to a <see cref="CharacterDetailsResponse" />.
     /// </summary>
     /// <param name="request"></param>
     /// <returns></returns>
@@ -30,7 +30,7 @@ public partial class CharacterMapper
     public static partial CharacterDetailsResponse MapToCharacterDetailsResponse(Character request);
 
     /// <summary>
-    ///     Map a <see cref="Character"/> to a <see cref="CharacterDetailsPayload"/>.
+    ///     Map a <see cref="Character" /> to a <see cref="CharacterDetailsPayload" />.
     /// </summary>
     /// <param name="request"></param>
     /// <returns></returns>
@@ -38,7 +38,7 @@ public partial class CharacterMapper
     public static partial CharacterDetailsPayload MapToCharacterDetailsPayload(Character request);
 
     /// <summary>
-    ///     Map a <see cref="UpdateCharacterTrackerRequest"/> to a <see cref="TrackerItem"/>.
+    ///     Map a <see cref="UpdateCharacterTrackerRequest" /> to a <see cref="TrackerItem" />.
     /// </summary>
     /// <param name="request"></param>
     /// <returns></returns>

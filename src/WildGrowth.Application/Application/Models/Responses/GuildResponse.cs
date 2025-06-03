@@ -3,7 +3,7 @@
 namespace WildGrowth.Application.Models.Responses;
 
 /// <summary>
-///     Response for the <see cref="Guild"/> entity.
+///     Response for the <see cref="Guild" /> entity.
 /// </summary>
 public class GuildResponse
 {

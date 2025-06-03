@@ -6,7 +6,7 @@ using WildGrowth.Repositories.Tables.Clients;
 namespace WildGrowth.Repositories.Tables;
 
 /// <summary>
-///     Repository for the <see cref="GuildSharedCode"/> entity.
+///     Repository for the <see cref="GuildSharedCode" /> entity.
 /// </summary>
 public class GuildSharedCodeRepository : BaseTableRepository, IGuildSharedCodeRepository
 {

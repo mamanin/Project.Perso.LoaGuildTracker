@@ -47,7 +47,7 @@ public record UserGuildRelation : NotifyingTableEntity
     public required bool IsAdministrator { get; init; }
 
     /// <summary>
-    ///     Create a new <see cref="GuildSharedCode"/>.
+    ///     Create a new <see cref="GuildSharedCode" />.
     /// </summary>
     /// <param name="userId"></param>
     /// <param name="guildId"></param>

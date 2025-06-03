@@ -10,11 +10,11 @@ public static class HealthChecksExtensions
 {
     // Group name for health checks
     private const string HealthCheckName = "healthz";
-    
+
     // Tags for health checks
     private const string HealthCheckStartupName = "startup";
     private const string HealthCheckLivenessName = "liveness";
-    
+
     // Self name for health checks
     private const string HealthCheckSelfName = "self";
 
@@ -22,7 +22,6 @@ public static class HealthChecksExtensions
     ///     Add health checks services corresponding to the application dependancies.
     /// </summary>
     /// <param name="services"></param>
-    /// <returns></returns>
     public static void AddApplicationHealthChecks(this IServiceCollection services)
     {
         services
@@ -30,7 +29,7 @@ public static class HealthChecksExtensions
             .AddCheck(
                 HealthCheckSelfName,
                 () => HealthCheckResult.Healthy(),
-                tags: [HealthCheckStartupName, HealthCheckLivenessName]
+                [HealthCheckStartupName, HealthCheckLivenessName]
             );
     }
 
@@ -40,7 +39,6 @@ public static class HealthChecksExtensions
     ///     - healtz/liveness : Determine if the application is up and running
     /// </summary>
     /// <param name="applicationBuilder"></param>
-    /// <returns></returns>
     public static void UseHealthChecks(this IApplicationBuilder applicationBuilder)
     {
         var resultStatusCodes = new Dictionary<HealthStatus, int>
@@ -50,8 +48,7 @@ public static class HealthChecksExtensions
             [HealthStatus.Unhealthy] = StatusCodes.Status503ServiceUnavailable
         };
 
-        applicationBuilder.UseEndpoints(
-            endpoints =>
+        applicationBuilder.UseEndpoints(endpoints =>
             {
                 var healthCheckGroup = endpoints
                     .MapGroup(HealthCheckName)

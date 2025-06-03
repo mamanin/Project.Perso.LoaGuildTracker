@@ -13,5 +13,5 @@ public enum DocumentType
 
     // Configurations
     RaidDocument,
-    ClassDocument,
+    ClassDocument
 }

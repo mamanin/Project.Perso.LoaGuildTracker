@@ -9,7 +9,8 @@ namespace WildGrowth.Extensions;
 /// </summary>
 /// <remarks>
 ///     <para>
-///         In this layer logs should be formatted as follows {LogLevel}{Project}{XXX} with th two last digit representing the log id
+///         In this layer logs should be formatted as follows {LogLevel}{Project}{XXX} with th two last digit representing
+///         the log id
 ///     </para>
 ///     <para>
 ///         LogLevels:

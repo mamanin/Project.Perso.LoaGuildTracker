@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using WildGrowth.Application.Models.Requests.Abstractions;
+using WildGrowth.Core.Mediator;
 using WildGrowth.Repositories.Tables;
 
 namespace WildGrowth.Application.Queries;
@@ -7,7 +8,7 @@ namespace WildGrowth.Application.Queries;
 public class GetGuildsQuery : InjectableObjectIdRequest, IQuery<Dictionary<Guid, string>>;
 
 /// <summary>
-///     Validator for the <see cref="GetGuildsQuery"/>.
+///     Validator for the <see cref="GetGuildsQuery" />.
 /// </summary>
 public class GetGuildsQueryValidator : AbstractValidator<GetGuildsQuery>
 {
@@ -20,7 +21,7 @@ public class GetGuildsQueryValidator : AbstractValidator<GetGuildsQuery>
 }
 
 /// <summary>
-///     Handler for the <see cref="GetGuildsQuery"/>.
+///     Handler for the <see cref="GetGuildsQuery" />.
 /// </summary>
 public class GetGuildsQueryHandler : IQueryHandler<GetGuildsQuery, Dictionary<Guid, string>>
 {

@@ -7,7 +7,7 @@ using WildGrowth.Repositories.Tables.Clients;
 namespace WildGrowth.Infrastructure.Clients;
 
 /// <summary>
-///     Client for interacting with a <see cref="TableClient"/> using <see cref="TableTransactionAction"/>s.
+///     Client for interacting with a <see cref="TableClient" /> using <see cref="TableTransactionAction" />s.
 /// </summary>
 /// <typeparam name="T"></typeparam>
 public class TableSet<T> : TableClient, ITableSet<T> where T : class, ITableEntity
@@ -18,18 +18,7 @@ public class TableSet<T> : TableClient, ITableSet<T> where T : class, ITableEnti
     private const int _operationsBatchSize = 100;
 
     /// <summary>
-    ///     The transaction actions to be submitted.
-    /// </summary>
-    private List<TableTransactionAction> _transactionActions { get; } = [];
-
-    /// <inheritdoc />
-    public bool HasTransactionActions => _transactionActions.Count is not 0; 
-    
-    /// <inheritdoc />
-    public IEnumerable<ITableEntity> Entities => _transactionActions.Select(x => x.Entity);
-
-    /// <summary>
-    ///     Initializes a new instance of the <see cref="TableSet{T}"/> class.
+    ///     Initializes a new instance of the <see cref="TableSet{T}" /> class.
     /// </summary>
     /// <param name="endpoint"></param>
     /// <param name="tableName"></param>
@@ -40,7 +29,42 @@ public class TableSet<T> : TableClient, ITableSet<T> where T : class, ITableEnti
         : base(endpoint, tableName, credential, options) { }
 
     /// <summary>
-    ///     Creates a new instance of the <see cref="TableSet{T}"/> class.
+    ///     The transaction actions to be submitted.
+    /// </summary>
+    private List<TableTransactionAction> _transactionActions { get; } = [];
+
+    /// <inheritdoc />
+    public bool HasTransactionActions
+    {
+        get => _transactionActions.Count is not 0;
+    }
+
+    /// <inheritdoc />
+    public IEnumerable<ITableEntity> Entities
+    {
+        get => _transactionActions.Select(x => x.Entity);
+    }
+
+    /// <inheritdoc />
+    public Task SaveChangesAsync(CancellationToken cancellationToken = default)
+        => Task.WhenAll(
+            _transactionActions
+                .DistinctTransactionActionsByPrimaryKey()
+                .SelectMany(transactionActionsGroup =>
+                    transactionActionsGroup
+                        .Select((action, index) => (action, index))
+                        .GroupBy(x => x.index / _operationsBatchSize)
+                        .Select(group =>
+                            SubmitTransactionAsync(
+                                group.Select(x => x.action),
+                                cancellationToken
+                            )
+                        )
+                )
+        );
+
+    /// <summary>
+    ///     Creates a new instance of the <see cref="TableSet{T}" /> class.
     /// </summary>
     /// <param name="endpoint"></param>
     /// <param name="tableName"></param>
@@ -119,22 +143,4 @@ public class TableSet<T> : TableClient, ITableSet<T> where T : class, ITableEnti
         => RegisterActions(entities.Select(entity => new TableTransactionAction(actionType, entity)));
 
     #endregion
-
-    /// <inheritdoc />
-    public Task SaveChangesAsync(CancellationToken cancellationToken = default)
-        => Task.WhenAll(
-            _transactionActions
-                .DistinctTransactionActionsByPrimaryKey()
-                .SelectMany(transactionActionsGroup =>
-                    transactionActionsGroup
-                        .Select((action, index) => (action, index))
-                        .GroupBy(x => x.index / _operationsBatchSize)
-                        .Select(group =>
-                            SubmitTransactionAsync(
-                                group.Select(x => x.action),
-                                cancellationToken
-                            )
-                        )
-                )
-        );
 }

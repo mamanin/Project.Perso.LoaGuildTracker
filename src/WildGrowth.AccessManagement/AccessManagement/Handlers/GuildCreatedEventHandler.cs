@@ -1,12 +1,12 @@
-﻿using MediatR;
-using WildGrowth.AccessManagement.Factory;
+﻿using WildGrowth.AccessManagement.Factory;
+using WildGrowth.Core.Mediator;
 using WildGrowth.Domain.Events;
 using WildGrowth.Repositories.Tables;
 
 namespace WildGrowth.AccessManagement.Handlers;
 
 /// <summary>
-///     Handler for <see cref="GuildCreatedEvent"/>.
+///     Handler for <see cref="GuildCreatedEvent" />.
 /// </summary>
 public class GuildCreatedEventHandler : INotificationHandler<GuildCreatedEvent>
 {
@@ -22,7 +22,7 @@ public class GuildCreatedEventHandler : INotificationHandler<GuildCreatedEvent>
     }
 
     /// <inheritdoc />
-    public Task Handle(GuildCreatedEvent notification, CancellationToken cancellationToken = default)
+    public Task HandleAsync(GuildCreatedEvent notification, CancellationToken cancellationToken = default)
     {
         _userAccessRoleRepository.CreateMany(
             _userAccessRoleFactory.Create(notification)

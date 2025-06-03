@@ -5,7 +5,7 @@ using WildGrowth.Domain.Entities.Tables;
 namespace WildGrowth.Application.Models.Responses;
 
 /// <summary>
-///     Response for the <see cref="Character.Tracker"/> for a <see cref="User"/>.
+///     Response for the <see cref="Character.Tracker" /> for a <see cref="User" />.
 /// </summary>
 public class UserTrackerResponse
 {
@@ -19,12 +19,12 @@ public class UserTrackerResponse
 }
 
 /// <summary>
-///     Extension for the <see cref="UserTrackerResponse"/>.
+///     Extension for the <see cref="UserTrackerResponse" />.
 /// </summary>
 public static class UserTrackerResponseExtension
 {
     /// <summary>
-    ///     Register the characters for the <see cref="UserTrackerResponse"/>.
+    ///     Register the characters for the <see cref="UserTrackerResponse" />.
     /// </summary>
     /// <param name="user"></param>
     /// <param name="characters"></param>

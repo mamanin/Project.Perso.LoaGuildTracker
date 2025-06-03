@@ -11,7 +11,7 @@ public class CreateGuildRequest
 }
 
 /// <summary>
-///     Represents the validator for the <see cref="CreateGuildRequest"/>.
+///     Represents the validator for the <see cref="CreateGuildRequest" />.
 /// </summary>
 public class CreateGuildRequestValidator : AbstractValidator<CreateGuildRequest>
 {

@@ -14,7 +14,7 @@ public class CreateCharacterRequest
 }
 
 /// <summary>
-///     Represents the validator for the <see cref="CreateCharacterRequest"/>.
+///     Represents the validator for the <see cref="CreateCharacterRequest" />.
 /// </summary>
 public class CreateCharacterRequestValidator : AbstractValidator<CreateCharacterRequest>
 {

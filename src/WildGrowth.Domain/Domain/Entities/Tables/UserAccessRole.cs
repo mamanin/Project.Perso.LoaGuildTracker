@@ -42,7 +42,7 @@ public record UserAccessRole : NotifyingTableEntity
     public string RolesPersistence { get; init; } = string.Empty;
 
     /// <summary>
-    ///     Create a new <see cref="UserAccessRole"/>.
+    ///     Create a new <see cref="UserAccessRole" />.
     /// </summary>
     /// <param name="userId"></param>
     /// <param name="path"></param>

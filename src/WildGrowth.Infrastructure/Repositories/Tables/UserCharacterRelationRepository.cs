@@ -6,7 +6,7 @@ using WildGrowth.Repositories.Tables.Clients;
 namespace WildGrowth.Repositories.Tables;
 
 /// <summary>
-///     Repository for the <see cref="UserCharacterRelation"/> entity.
+///     Repository for the <see cref="UserCharacterRelation" /> entity.
 /// </summary>
 public class UserCharacterRelationRepository : BaseTableRepository, IUserCharacterRelationRepository
 {

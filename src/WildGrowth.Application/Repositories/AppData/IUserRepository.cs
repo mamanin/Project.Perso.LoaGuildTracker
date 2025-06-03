@@ -3,12 +3,12 @@
 namespace WildGrowth.Repositories.AppData;
 
 /// <summary>
-///     Interface for the <see cref="User"/> entity.
+///     Interface for the <see cref="User" /> entity.
 /// </summary>
 public interface IUserRepository
 {
     /// <summary>
-    ///     Retrieve a <see cref="User"/> entities by id.
+    ///     Retrieve a <see cref="User" /> entities by id.
     /// </summary>
     /// <param name="id"></param>
     /// <param name="cancellationToken"></param>
@@ -16,7 +16,7 @@ public interface IUserRepository
     Task<User?> GetEntityAsync(Guid id, CancellationToken cancellationToken = default);
 
     /// <summary>
-    ///     Get a <see cref="User"/> entity by its id.
+    ///     Get a <see cref="User" /> entity by its id.
     /// </summary>
     /// <param name="id"></param>
     /// <param name="cancellationToken"></param>
@@ -25,7 +25,7 @@ public interface IUserRepository
     Task<T?> GetAsync<T>(Guid id, CancellationToken cancellationToken = default);
 
     /// <summary>
-    ///     Create a new <see cref="User"/> entity.
+    ///     Create a new <see cref="User" /> entity.
     /// </summary>
     /// <param name="user"></param>
     /// <param name="cancellationToken"></param>

@@ -9,6 +9,9 @@ namespace WildGrowth.Domain.Entities.AppData;
 /// </summary>
 public record UserPreferences : DocumentEntity
 {
+    // EF Private constructor.
+    private UserPreferences() { }
+
     /// <inheritdoc />
     public override DocumentType DocumentType { get; protected init; } = DocumentType.UserPreferencesDocument;
 
@@ -31,11 +34,8 @@ public record UserPreferences : DocumentEntity
     /// </summary>
     public required ICollection<CharacterPreferences> CharactersPreferences { get; init; } = default!;
 
-    // EF Private constructor.
-    private UserPreferences() { }
-
     /// <summary>
-    ///     Create a new <see cref="UserPreferences"/>.
+    ///     Create a new <see cref="UserPreferences" />.
     /// </summary>
     /// <param name="userId"></param>
     /// <returns></returns>

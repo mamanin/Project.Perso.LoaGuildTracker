@@ -8,12 +8,12 @@ using WildGrowth.Providers;
 namespace WildGrowth.Repositories.Configurations;
 
 /// <summary>
-///     Repository for the <see cref="Raid"/> entity.
+///     Repository for the <see cref="Raid" /> entity.
 /// </summary>
 public class RaidRepository : IRaidRepository
 {
-    private readonly DbSet<Raid> _raids;
     private readonly IMapperProvider _mapperProvider;
+    private readonly DbSet<Raid> _raids;
 
     protected RaidRepository(IApplicationContext context, IMapperProvider mapperProvider)
     {

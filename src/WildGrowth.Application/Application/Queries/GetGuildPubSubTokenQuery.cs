@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
+using WildGrowth.Core.Mediator;
 using WildGrowth.Services;
 
 namespace WildGrowth.Application.Queries;
@@ -16,7 +17,7 @@ public class GetGuildPubSubTokenQuery : InjectableObjectIdRequest, IQuery<PubSub
 }
 
 /// <summary>
-///     Validator for the <see cref="GetGuildPubSubTokenQuery"/>.
+///     Validator for the <see cref="GetGuildPubSubTokenQuery" />.
 /// </summary>
 public class GetGuildPubSubTokenQueryValidator : AbstractValidator<GetGuildPubSubTokenQuery>
 {
@@ -33,7 +34,7 @@ public class GetGuildPubSubTokenQueryValidator : AbstractValidator<GetGuildPubSu
 }
 
 /// <summary>
-///     Handler for the <see cref="GetGuildPubSubTokenQuery"/>.
+///     Handler for the <see cref="GetGuildPubSubTokenQuery" />.
 /// </summary>
 public class GetGuildPubSubTokenQueryHandler : IQueryHandler<GetGuildPubSubTokenQuery, PubSubConnexionResponse>
 {

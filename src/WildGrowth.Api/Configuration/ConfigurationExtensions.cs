@@ -27,7 +27,7 @@ public static class ConfigurationExtensions
     /// <exception cref="ArgumentException"></exception>
     public static Uri GetRequiredUri(this IConfiguration configuration, string value)
         => configuration.GetRequiredString(value).ToUri();
-    
+
     /// <summary>
     ///     Try to transfrom the given value into a <see cref="Uri" />.
     ///     If the value is not in the expected format, throw a <see cref="ArgumentException" />.
@@ -71,9 +71,9 @@ public static class ConfigurationExtensions
 
         return value;
     }
-    
+
     /// <summary>
-    ///     Retrieve the section corresponding to the given <see cref="ISettingOptions"/>.
+    ///     Retrieve the section corresponding to the given <see cref="ISettingOptions" />.
     ///     If the section is not found, throw a <see cref="ArgumentException" />.
     /// </summary>
     /// <param name="configuration"></param>
@@ -86,7 +86,7 @@ public static class ConfigurationExtensions
             .Get<T>();
 
     /// <summary>
-    ///     Retrieve the section corresponding to the given <see cref="ISettingOptions"/>.
+    ///     Retrieve the section corresponding to the given <see cref="ISettingOptions" />.
     ///     If the section is not found, throw a <see cref="ArgumentException" />.
     /// </summary>
     /// <param name="configuration"></param>
@@ -98,7 +98,7 @@ public static class ConfigurationExtensions
         var section = configuration
             .GetSection(T.OptionsKey)
             .Get<T>();
-        
+
         if (section is null)
             throw new ArgumentException($"The section \"{T.OptionsKey}\" is missing.");
 

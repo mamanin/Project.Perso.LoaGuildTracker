@@ -1,11 +1,11 @@
 ﻿using FluentValidation;
-using MediatR;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace WildGrowth.Application.Models.Requests.Abstractions;
 
 /// <summary>
-///     Enable the <see cref="IQuery{TResponse}"/> or the <see cref="IRequest{TResponse}"/> to be able to inject the user id.
+///     Enable the <see cref="IQuery{TResponse}" /> or the <see cref="IRequest{TResponse}" /> to be able to inject the user
+///     id.
 ///     <see>
 ///         <cref>OidInjectorHandlerRouteHandlerBuilderExtensions.InjectObjectId</cref>
 ///     </see>
@@ -22,11 +22,14 @@ public abstract class InjectableObjectIdRequest
     ///     The user id.
     /// </summary>
     /// <exception cref="ArgumentNullException"></exception>
-    public Guid UserId => ObjectId ?? throw new ArgumentNullException(nameof(ObjectId));
+    public Guid UserId
+    {
+        get => ObjectId ?? throw new ArgumentNullException(nameof(ObjectId));
+    }
 }
 
 /// <summary>
-///     Validator for the <see cref="InjectableObjectIdRequest"/>.
+///     Validator for the <see cref="InjectableObjectIdRequest" />.
 /// </summary>
 public class InjectableUserIdRequestValidator : AbstractValidator<InjectableObjectIdRequest>
 {

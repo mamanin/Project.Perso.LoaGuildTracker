@@ -1,8 +1,9 @@
 ﻿using FluentValidation;
-using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Models.Exceptions;
 using WildGrowth.Application.Models.Requests;
+using WildGrowth.Core;
+using WildGrowth.Core.Mediator;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.AppData.Objects;
 using WildGrowth.Extensions;
@@ -14,7 +15,7 @@ namespace WildGrowth.Application.Commands;
 /// <summary>
 ///     Command to update a character tracker.
 /// </summary>
-public class UpdateCharacterTrackerCommand : IRequest<Unit>
+public class UpdateCharacterTrackerCommand : ICommand<Unit>
 {
     [FromRoute(Name = nameof(CharacterId))]
     public required Guid CharacterId { get; init; }
@@ -42,7 +43,7 @@ public class UpdateCharacterTrackerCommandValidator : AbstractValidator<UpdateCh
 /// <summary>
 ///     Handler for the <see cref="UpdateCharacterTrackerCommand" />.
 /// </summary>
-public class UpdateCharacterTrackerCommandHandler : IRequestHandler<UpdateCharacterTrackerCommand, Unit>
+public class UpdateCharacterTrackerCommandHandler : ICommandHandler<UpdateCharacterTrackerCommand, Unit>
 {
     private readonly ICharacterRepository _characterRepository;
     private readonly IMapperProvider _mapperProvider;
@@ -56,7 +57,7 @@ public class UpdateCharacterTrackerCommandHandler : IRequestHandler<UpdateCharac
     }
 
     /// <inheritdoc />
-    public async Task<Unit> Handle(UpdateCharacterTrackerCommand request, CancellationToken cancellationToken = default)
+    public async Task<Unit> HandleAsync(UpdateCharacterTrackerCommand request, CancellationToken cancellationToken = default)
     {
         var character = await _characterRepository
             .GetEntityAsync(request.CharacterId, cancellationToken);

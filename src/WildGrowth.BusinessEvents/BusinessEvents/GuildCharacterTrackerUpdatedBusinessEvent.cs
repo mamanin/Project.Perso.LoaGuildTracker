@@ -6,7 +6,7 @@ using WildGrowth.Domain.Entities.AppData.Objects;
 namespace WildGrowth.BusinessEvents;
 
 /// <summary>
-///     Event that is published when a <see cref="Character.Tracker"/> is updated.
+///     Event that is published when a <see cref="Character.Tracker" /> is updated.
 /// </summary>
 public class GuildCharacterTrackerUpdatedBusinessEvent : BusinessEvent
 {

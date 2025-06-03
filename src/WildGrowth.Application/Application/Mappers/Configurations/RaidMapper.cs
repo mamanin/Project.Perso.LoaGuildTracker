@@ -7,13 +7,13 @@ using WildGrowth.Domain.Entities.Configurations.Objects;
 namespace WildGrowth.Application.Mappers.Configurations;
 
 /// <summary>
-///     Mapper for the <see cref="Raid"/> entity.
+///     Mapper for the <see cref="Raid" /> entity.
 /// </summary>
 [Projectable, Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
 public partial class RaidMapper
 {
     /// <summary>
-    ///     Map a <see cref="Raid"/> entity to a <see cref="RaidResponse"/>.
+    ///     Map a <see cref="Raid" /> entity to a <see cref="RaidResponse" />.
     /// </summary>
     /// <param name="raid"></param>
     /// <returns></returns>
@@ -23,7 +23,7 @@ public partial class RaidMapper
     #region ToolMethods
 
     /// <summary>
-    ///     Map a <see cref="Raid"/> entity to a <see cref="RaidResponse"/>.
+    ///     Map a <see cref="Raid" /> entity to a <see cref="RaidResponse" />.
     /// </summary>
     /// <param name="gates"></param>
     /// <returns></returns>

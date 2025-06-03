@@ -1,9 +1,10 @@
 ﻿using FluentValidation;
-using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Models.Exceptions;
 using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Requests.Abstractions;
+using WildGrowth.Core;
+using WildGrowth.Core.Mediator;
 using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Repositories.Tables;
 
@@ -12,7 +13,7 @@ namespace WildGrowth.Application.Commands;
 /// <summary>
 ///     Command to register a character to a guild.
 /// </summary>
-public class RegisterCharacterToGuildCommand : InjectableObjectIdRequest, IRequest<Unit>
+public class RegisterCharacterToGuildCommand : InjectableObjectIdRequest, ICommand<Unit>
 {
     [FromRoute(Name = nameof(GuildId))]
     public required Guid GuildId { get; init; }
@@ -45,10 +46,10 @@ public class RegisterCharacterToGuildCommandValidator : AbstractValidator<Regist
 /// <summary>
 ///     Handler for the <see cref="RegisterCharacterToGuildCommand" />.
 /// </summary>
-public class RegisterCharacterToGuildCommandHandler : IRequestHandler<RegisterCharacterToGuildCommand, Unit>
+public class RegisterCharacterToGuildCommandHandler : ICommandHandler<RegisterCharacterToGuildCommand, Unit>
 {
-    private readonly IUserCharacterRelationRepository _userCharacterRelationRepository;
     private readonly IGuildCharacterRelationRepository _guildCharacterRelationRepository;
+    private readonly IUserCharacterRelationRepository _userCharacterRelationRepository;
 
     public RegisterCharacterToGuildCommandHandler(
         IUserCharacterRelationRepository userCharacterRelationRepository,
@@ -59,14 +60,14 @@ public class RegisterCharacterToGuildCommandHandler : IRequestHandler<RegisterCh
     }
 
     /// <inheritdoc />
-    public async Task<Unit> Handle(RegisterCharacterToGuildCommand request, CancellationToken cancellationToken = default)
+    public async Task<Unit> HandleAsync(RegisterCharacterToGuildCommand request, CancellationToken cancellationToken = default)
     {
         var relation = await _userCharacterRelationRepository
             .GetAsync(request.UserId, request.Body.CharacterId, cancellationToken);
 
         if (relation is null)
             throw new ForbiddenException();
-        
+
         // TODO: check <6 characters in guild
 
         _guildCharacterRelationRepository.Create(

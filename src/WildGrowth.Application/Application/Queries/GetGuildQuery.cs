@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Models.Exceptions;
 using WildGrowth.Application.Models.Responses;
+using WildGrowth.Core.Mediator;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Repositories.AppData;
 
@@ -17,7 +18,7 @@ public class GetGuildQuery : IQuery<GuildResponse>
 }
 
 /// <summary>
-///     Validator for the <see cref="GetGuildQuery"/>.
+///     Validator for the <see cref="GetGuildQuery" />.
 /// </summary>
 public class GetGuildQueryValidator : AbstractValidator<GetGuildQuery>
 {
@@ -30,7 +31,7 @@ public class GetGuildQueryValidator : AbstractValidator<GetGuildQuery>
 }
 
 /// <summary>
-///     Handler for the <see cref="GetGuildQuery"/>.
+///     Handler for the <see cref="GetGuildQuery" />.
 /// </summary>
 public class GetGuildQueryHandler : IQueryHandler<GetGuildQuery, GuildResponse>
 {

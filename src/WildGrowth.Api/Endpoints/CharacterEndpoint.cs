@@ -1,9 +1,8 @@
 ﻿using WildGrowth.AccessManagement.Types;
-using WildGrowth.Application;
 using WildGrowth.Application.Commands;
-using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Queries;
 using WildGrowth.Constants;
+using WildGrowth.Core.Mediator.Busses;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Endpoints.Abstractions;
 using WildGrowth.Endpoints.Handlers;
@@ -11,7 +10,7 @@ using WildGrowth.Endpoints.Handlers;
 namespace WildGrowth.Endpoints;
 
 /// <summary>
-///     Endpoint for <see cref="Character"/> related operations.
+///     Endpoint for <see cref="Character" /> related operations.
 /// </summary>
 public class CharacterEndpoint : IEndpoint
 {
@@ -27,11 +26,11 @@ public class CharacterEndpoint : IEndpoint
                 string.Empty,
                 async (
                     [AsParameters] GetCharactersQuery query,
-                    IQueryBus bus,
+                    IRequestBus bus,
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result = await bus.SendQueryAsync<GetCharactersQuery, IEnumerable<CharacterResponse>>(
+                    var result = await bus.SendQueryAsync(
                         query,
                         cancellationToken
                     );
@@ -53,7 +52,7 @@ public class CharacterEndpoint : IEndpoint
                 string.Empty,
                 async (
                     [AsParameters] CreateCharacterCommand command,
-                    ICommandBus bus,
+                    IRequestBus bus,
                     CancellationToken cancellationToken = default
                 ) =>
                 {
@@ -79,7 +78,7 @@ public class CharacterEndpoint : IEndpoint
                 "/{CharacterId:guid}",
                 async (
                     [AsParameters] UpdateCharacterCommand command,
-                    ICommandBus bus,
+                    IRequestBus bus,
                     CancellationToken cancellationToken = default
                 ) =>
                 {
@@ -105,7 +104,7 @@ public class CharacterEndpoint : IEndpoint
                 "/{CharacterId:guid}/tracker",
                 async (
                     [AsParameters] UpdateCharacterTrackerCommand command,
-                    ICommandBus bus,
+                    IRequestBus bus,
                     CancellationToken cancellationToken = default
                 ) =>
                 {

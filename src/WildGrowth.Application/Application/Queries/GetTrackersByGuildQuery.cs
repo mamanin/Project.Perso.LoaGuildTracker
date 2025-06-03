@@ -1,6 +1,7 @@
 ﻿using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Models.Responses;
+using WildGrowth.Core.Mediator;
 using WildGrowth.Extensions;
 using WildGrowth.Providers;
 using WildGrowth.Repositories.AppData;
@@ -37,8 +38,8 @@ public class GetTrackersByGuildQueryHandler : IQueryHandler<GetTrackersByGuildQu
 {
     private readonly ICharacterRepository _characterRepository;
     private readonly IGuildCharacterRelationRepository _guildCharacterRelationRepository;
-    private readonly IUserGuildRelationRepository _userGuildRelationRepository;
     private readonly IMapperProvider _mapperProvider;
+    private readonly IUserGuildRelationRepository _userGuildRelationRepository;
 
     public GetTrackersByGuildQueryHandler(
         IUserGuildRelationRepository userGuildRelationRepository,
@@ -71,10 +72,9 @@ public class GetTrackersByGuildQueryHandler : IQueryHandler<GetTrackersByGuildQu
             cancellationToken
         );
 
-        return usersRelation.Select(
-            user => user
-                .MapTo<UserTrackerResponse>(_mapperProvider)
-                .RegisterCharacters(charactersRelation, charactersDetails)
+        return usersRelation.Select(user => user
+            .MapTo<UserTrackerResponse>(_mapperProvider)
+            .RegisterCharacters(charactersRelation, charactersDetails)
         );
     }
 }

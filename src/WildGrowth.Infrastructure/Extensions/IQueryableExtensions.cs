@@ -5,7 +5,7 @@ using WildGrowth.Providers;
 namespace WildGrowth.Extensions;
 
 /// <summary>
-///     Extensions for <see cref="IQueryable{T}"/>.
+///     Extensions for <see cref="IQueryable{T}" />.
 /// </summary>
 public static class IQueryableExtensions
 {
@@ -41,11 +41,10 @@ public static class IQueryableExtensions
             .RetrieveMapperMethod<TOut>(source.ElementType);
 
         return source
-            .Select(
-                x => (TOut)method.Invoke(null,
-                    new[]
-                    {
-                        x
-                    })!);
+            .Select(x => (TOut)method.Invoke(null,
+                new[]
+                {
+                    x
+                })!);
     }
 }

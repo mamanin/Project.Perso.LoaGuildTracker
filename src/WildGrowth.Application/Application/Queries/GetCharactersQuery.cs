@@ -1,6 +1,7 @@
 ﻿using FluentValidation;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
+using WildGrowth.Core.Mediator;
 using WildGrowth.Repositories.AppData;
 using WildGrowth.Repositories.Tables;
 
@@ -12,7 +13,7 @@ namespace WildGrowth.Application.Queries;
 public class GetCharactersQuery : InjectableObjectIdRequest, IQuery<IEnumerable<CharacterResponse>>;
 
 /// <summary>
-///     Validator for the <see cref="GetCharactersQuery"/>.
+///     Validator for the <see cref="GetCharactersQuery" />.
 /// </summary>
 public class GetCharactersQueryValidator : AbstractValidator<GetCharactersQuery>
 {
@@ -24,12 +25,12 @@ public class GetCharactersQueryValidator : AbstractValidator<GetCharactersQuery>
 }
 
 /// <summary>
-///     Handler for the <see cref="GetCharactersQuery"/>.
+///     Handler for the <see cref="GetCharactersQuery" />.
 /// </summary>
 public class GetCharactersQueryHandler : IQueryHandler<GetCharactersQuery, IEnumerable<CharacterResponse>>
 {
-    private readonly IUserCharacterRelationRepository _userCharacterRepository;
     private readonly ICharacterRepository _characterRepository;
+    private readonly IUserCharacterRelationRepository _userCharacterRepository;
 
     public GetCharactersQueryHandler(
         IUserCharacterRelationRepository userCharacterRepository,

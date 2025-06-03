@@ -31,7 +31,7 @@ public record GuildSharedCode : NotifyingTableEntity
     public required Guid SharedCode { get; set; }
 
     /// <summary>
-    ///     Create a new <see cref="GuildSharedCode"/>.
+    ///     Create a new <see cref="GuildSharedCode" />.
     /// </summary>
     /// <param name="guildId"></param>
     /// <param name="guildName"></param>
@@ -41,6 +41,6 @@ public record GuildSharedCode : NotifyingTableEntity
         {
             GuildId = guildId,
             GuildName = guildName,
-            SharedCode = Guid.NewGuid(),
+            SharedCode = Guid.NewGuid()
         };
 }

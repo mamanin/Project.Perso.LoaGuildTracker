@@ -4,12 +4,12 @@ using WildGrowth.Domain.Entities.Tables;
 namespace WildGrowth.Repositories.Tables;
 
 /// <summary>
-///     Represents a repository for a <see cref="UserGuildRelation"/>.
+///     Represents a repository for a <see cref="UserGuildRelation" />.
 /// </summary>
 public interface IUserGuildRelationRepository
 {
     /// <summary>
-    ///     Get all <see cref="GuildCharacterRelation"/> for a given guild.
+    ///     Get all <see cref="GuildCharacterRelation" /> for a given guild.
     /// </summary>
     /// <param name="guildId"></param>
     /// <param name="cancellationToken"></param>
@@ -17,7 +17,7 @@ public interface IUserGuildRelationRepository
     Task<UserGuildRelation[]> GetByGuildAsync(Guid guildId, CancellationToken cancellationToken = default);
 
     /// <summary>
-    ///     Get the list of <see cref="Guild"/> related to a <see cref="User"/>.
+    ///     Get the list of <see cref="Guild" /> related to a <see cref="User" />.
     /// </summary>
     /// <param name="userId"></param>
     /// <param name="cancellationToken"></param>
@@ -25,7 +25,7 @@ public interface IUserGuildRelationRepository
     Task<Dictionary<Guid, string>> GetDictionaryByUserIdAsync(Guid userId, CancellationToken cancellationToken = default);
 
     /// <summary>
-    ///     Creates a new <see cref="UserGuildRelation"/>.
+    ///     Creates a new <see cref="UserGuildRelation" />.
     /// </summary>
     /// <param name="userGuild"></param>
     /// <returns></returns>

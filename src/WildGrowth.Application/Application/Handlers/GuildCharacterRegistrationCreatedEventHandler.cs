@@ -1,6 +1,6 @@
-﻿using MediatR;
-using WildGrowth.BusinessEvents;
+﻿using WildGrowth.BusinessEvents;
 using WildGrowth.BusinessEvents.Objects;
+using WildGrowth.Core.Mediator;
 using WildGrowth.Domain.Events;
 using WildGrowth.Repositories.AppData;
 using WildGrowth.Services;
@@ -8,12 +8,12 @@ using WildGrowth.Services;
 namespace WildGrowth.Application.Handlers;
 
 /// <summary>
-///     Handler for <see cref="GuildCharacterRegistrationCreatedEvent"/>.
+///     Handler for <see cref="GuildCharacterRegistrationCreatedEvent" />.
 /// </summary>
 public class GuildCharacterRegistrationCreatedEventHandler : INotificationHandler<GuildCharacterRegistrationCreatedEvent>
 {
-    private readonly ICharacterRepository _characterRepository;
     private readonly IBusinessEventService _businessEventService;
+    private readonly ICharacterRepository _characterRepository;
 
     public GuildCharacterRegistrationCreatedEventHandler(
         ICharacterRepository characterRepository,
@@ -24,7 +24,7 @@ public class GuildCharacterRegistrationCreatedEventHandler : INotificationHandle
     }
 
     /// <inheritdoc />
-    public async Task Handle(GuildCharacterRegistrationCreatedEvent notification, CancellationToken cancellationToken = default)
+    public async Task HandleAsync(GuildCharacterRegistrationCreatedEvent notification, CancellationToken cancellationToken = default)
     {
         var character = await _characterRepository
             .GetAsync<CharacterDetailsPayload>(notification.CharacterId, cancellationToken);

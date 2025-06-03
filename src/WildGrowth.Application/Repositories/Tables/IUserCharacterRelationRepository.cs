@@ -3,12 +3,12 @@
 namespace WildGrowth.Repositories.Tables;
 
 /// <summary>
-///     Represents a repository for a <see cref="UserCharacterRelation"/>.
+///     Represents a repository for a <see cref="UserCharacterRelation" />.
 /// </summary>
 public interface IUserCharacterRelationRepository
 {
     /// <summary>
-    ///     Retrieve a <see cref="UserCharacterRelation"/>.
+    ///     Retrieve a <see cref="UserCharacterRelation" />.
     /// </summary>
     /// <param name="userId"></param>
     /// <param name="characterId"></param>
@@ -17,7 +17,7 @@ public interface IUserCharacterRelationRepository
     Task<UserCharacterRelation?> GetAsync(Guid userId, Guid characterId, CancellationToken cancellationToken = default);
 
     /// <summary>
-    ///     Get all <see cref="UserCharacterRelation"/> for a given user.
+    ///     Get all <see cref="UserCharacterRelation" /> for a given user.
     /// </summary>
     /// <param name="userId"></param>
     /// <param name="cancellationToken"></param>
@@ -25,7 +25,7 @@ public interface IUserCharacterRelationRepository
     Task<UserCharacterRelation[]> GetByUserIdAsync(Guid userId, CancellationToken cancellationToken = default);
 
     /// <summary>
-    ///     Creates a new <see cref="UserCharacterRelation"/>.
+    ///     Creates a new <see cref="UserCharacterRelation" />.
     /// </summary>
     /// <param name="userCharacter"></param>
     /// <returns></returns>

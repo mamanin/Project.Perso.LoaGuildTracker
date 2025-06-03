@@ -10,6 +10,9 @@ namespace WildGrowth.Domain.Entities.Configurations;
 /// </summary>
 public record Raid : ConfigurationDocumentEntity
 {
+    // EF Private constructor.
+    private Raid() { }
+
     /// <inheritdoc />
     public override DocumentType DocumentType { get; protected init; } = DocumentType.RaidDocument;
 
@@ -27,7 +30,4 @@ public record Raid : ConfigurationDocumentEntity
     ///     Gates data of the raid.
     /// </summary>
     public required ICollection<StringValueEntity<ICollection<Gate>>> GatesPersistence { get; init; } = default!;
-
-    // EF Private constructor.
-    private Raid() { }
 }
