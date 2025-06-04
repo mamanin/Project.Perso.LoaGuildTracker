@@ -30,9 +30,6 @@ public class NotificationBus : INotificationBus
     }
 
     /// <inheritdoc />
-    public async Task PublishAsync(INotification notification, CancellationToken cancellationToken = default)
-    {
-        cancellationToken.ThrowIfCancellationRequested();
-        await _messageBus.PublishAsync(notification);
-    }
+    public Task PublishAsync(INotification notification, CancellationToken cancellationToken = default)
+        => _messageBus.InvokeAsync(notification, cancellationToken);
 }

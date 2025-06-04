@@ -23,24 +23,6 @@ public class TransactionalOutboxMiddleware : IMiddleware
     }
 
     /// <summary>
-    ///     Test method to simulate a delay before processing the request.
-    /// </summary>
-    public void Before()
-    {
-        Console.WriteLine("Before Transactional Outbox Middleware");
-    }
-
-    /// <summary>
-    ///     Test method to simulate a delay before processing the request.
-    /// </summary>
-    /// <param name="cancellationToken"></param>
-    public async Task BeforeAsync(CancellationToken cancellationToken = default)
-    {
-        await Task.Delay(1000, cancellationToken);
-        Console.WriteLine("BeforeAsync Transactional Outbox Middleware");
-    }
-
-    /// <summary>
     ///     Publishes <see cref="DomainEvent"/>s and saves changes after the request is completed.
     /// </summary>
     /// <param name="cancellationToken"></param>
@@ -59,7 +41,7 @@ public class TransactionalOutboxMiddleware : IMiddleware
 
         foreach (var behavior in _transactionalOutboxBehaviors)
         {
-            await behavior.SaveChangesAsync(cancellationToken);
+            await behavior.SaveDirectChangesAsync(cancellationToken);
         }
 
         _logger.DebugTransactionCompleted();

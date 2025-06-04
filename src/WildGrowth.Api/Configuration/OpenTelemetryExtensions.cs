@@ -15,10 +15,10 @@ public static class OpenTelemetryExtensions
     /// <summary>
     ///     Configures logging, distributed tracing, and metrics.
     ///     <list type="bullet">
-    ///         <item><term>Distributed tracing</term> uses the OTLP Exporter, which can be viewed with Jaeger</item>
-    ///         <item><term>Metrics</term> uses the Prometheus Exporter</item>
+    ///         <item><b>Distributed tracing</b> uses the OTLP Exporter, which can be viewed with Jaeger</item>
+    ///         <item><b>Metrics</b> uses the Prometheus Exporter</item>
     ///         <item>
-    ///             <term>Logging</term> can use the OTLP Exporter, but due to limited vendor support it is not enabled by
+    ///             <b>Logging</b> can use the OTLP Exporter, but due to limited vendor support it is not enabled by
     ///             default.
     ///         </item>
     ///     </list>
@@ -57,6 +57,7 @@ public static class OpenTelemetryExtensions
                     c.AddHttpClientInstrumentation();
                     c.AddRuntimeInstrumentation();
                     c.AddEventCountersInstrumentation();
+                    c.AddMeter(nameof(Wolverine));
                     c.AddAzureMonitorMetricExporter(config => { config.ConnectionString = appInsightsOptions.ConnectionString; });
                 }
             )
@@ -67,6 +68,7 @@ public static class OpenTelemetryExtensions
                     c.AddAspNetCoreInstrumentation();
                     c.AddHttpClientInstrumentation();
                     c.AddEntityFrameworkCoreInstrumentation();
+                    c.AddSource(nameof(Wolverine));
                     c.AddAzureMonitorTraceExporter(config => { config.ConnectionString = appInsightsOptions.ConnectionString; });
                 }
             );

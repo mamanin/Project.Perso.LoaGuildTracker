@@ -1,6 +1,8 @@
 ﻿using Azure.Identity;
 using Microsoft.AspNetCore.DataProtection;
 using WildGrowth.Extensions;
+using WildGrowth.Options;
+using DataProtectionOptions = WildGrowth.Options.DataProtectionOptions;
 
 namespace WildGrowth.Configuration;
 
@@ -21,12 +23,10 @@ public static class WebApplicationBuilderExtensions
         // Create an Azure default identity
         var credentials = new DefaultAzureCredential();
 
-        // TODO: USE KEY NAMES
-
         // Add Azure App Configuration
         builder.Configuration.AddAzureAppConfiguration(options => options
-            .Connect(builder.Configuration.GetRequiredUri("AppConfig:Endpoint"), credentials)
-            .ConfigureRefresh(ro => ro.Register("Settings:Sentinel", true))
+            .Connect(builder.Configuration.GetRequiredUri($"{AppConfigOptions.OptionsKey}:{nameof(AppConfigOptions.Endpoint)}"), credentials)
+            .ConfigureRefresh(ro => ro.Register($"{SettingsOptions.OptionsKey}:{nameof(SettingsOptions.Sentinel)}", true))
             .ConfigureKeyVault(kv => kv.SetCredential(credentials))
         );
 
@@ -36,8 +36,12 @@ public static class WebApplicationBuilderExtensions
             builder
                 .Services
                 .AddDataProtection()
-                .PersistKeysToAzureBlobStorage(builder.Configuration.GetRequiredUri("DataProtection:BlobStorageUri"), credentials)
-                .ProtectKeysWithAzureKeyVault(builder.Configuration.GetRequiredUri("DataProtection:KeyVaultKeyUri"), credentials);
+                .PersistKeysToAzureBlobStorage(
+                    builder.Configuration.GetRequiredUri($"{DataProtectionOptions.OptionsKey}:{nameof(DataProtectionOptions.BlobStorageUri)}"),
+                    credentials)
+                .ProtectKeysWithAzureKeyVault(
+                    builder.Configuration.GetRequiredUri($"{DataProtectionOptions.OptionsKey}:{nameof(DataProtectionOptions.KeyVaultKeyUri)}"),
+                    credentials);
         }
 
         // Add options

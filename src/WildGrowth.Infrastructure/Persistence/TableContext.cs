@@ -75,6 +75,13 @@ public class TableContext : StorageAccountContext, ITransactionalOutboxBehavior,
             await PublishEventsAsync(tableSet, cancellationToken);
     }
 
+    /// <inheritdoc />
+    public Task SaveDirectChangesAsync(CancellationToken cancellationToken = default)
+    {
+        // TODO: Add log
+        return SaveChangesAsync(cancellationToken);
+    }
+
     /// <summary>
     ///     Publishes <see cref="IDomainEvent" /> for a <see cref="ITableSet{T}" />.
     /// </summary>

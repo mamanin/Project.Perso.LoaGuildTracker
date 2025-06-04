@@ -15,6 +15,18 @@ public static class OptionsExtensions
     public static void AddApplicationOptions(this IServiceCollection services, IConfiguration configuration)
     {
         services
+            .AddOptions<AppConfigOptions>()
+            .Bind(configuration.GetSection(AppConfigOptions.OptionsKey))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
+        services
+            .AddOptions<SettingsOptions>()
+            .Bind(configuration.GetSection(SettingsOptions.OptionsKey))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
+        services
             .AddOptions<ApplicationInsightsOptions>()
             .Bind(configuration.GetSection(ApplicationInsightsOptions.OptionsKey))
             .ValidateDataAnnotations()

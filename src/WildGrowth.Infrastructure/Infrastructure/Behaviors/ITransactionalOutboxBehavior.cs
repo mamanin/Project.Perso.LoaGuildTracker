@@ -19,5 +19,5 @@ public interface ITransactionalOutboxBehavior : IDisposable
     /// </summary>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
+    Task SaveDirectChangesAsync(CancellationToken cancellationToken = default);
 }

@@ -80,6 +80,13 @@ public class ApplicationContext : DbContext, ITransactionalOutboxBehavior, IAppl
     }
 
     /// <inheritdoc />
+    public Task SaveDirectChangesAsync(CancellationToken cancellationToken = default)
+    {
+        // TODO: Add log
+        return SaveChangesAsync(true, cancellationToken);
+    }
+
+    /// <inheritdoc />
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         // Retrieve all IEntityTypeConfiguration implemented types in the current assembly

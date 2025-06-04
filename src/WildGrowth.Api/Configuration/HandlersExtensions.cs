@@ -1,5 +1,6 @@
 ﻿using Azure.Core;
 using JasperFx.CodeGeneration;
+using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Core.Mediator.Abstractions;
 using WildGrowth.Core.Mediator.Busses;
 using WildGrowth.Core.Mediator.Extensions;
@@ -40,7 +41,7 @@ public static class HandlersExtensions
             {
                 opts.CodeGeneration.TypeLoadMode = TypeLoadMode.Static;
             }
-            
+
             // Configure discovery
             opts
                 .Discovery
@@ -58,7 +59,22 @@ public static class HandlersExtensions
             opts
                 .Policies
                 .AddMiddleware<TransactionalOutboxMiddleware>(chain => chain.MessageType.IsCommand());
-            
+
+            // Configure logging
+            opts
+                .Policies
+                .LogMessageStarting(LogLevel.Information);
+            opts
+                .Policies
+                .MessageExecutionLogLevel(LogLevel.Information);
+            opts
+                .Policies
+                .MessageSuccessLogLevel(LogLevel.Information);
+            opts
+                .Policies
+                .ForMessagesOfType<InjectableObjectIdRequest>()
+                .Audit(x => x.UserId);
+
             // TODO: validation middleware
 
             // TODO: Configure sb queue
