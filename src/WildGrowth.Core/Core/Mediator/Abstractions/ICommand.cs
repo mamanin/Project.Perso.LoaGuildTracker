@@ -2,14 +2,11 @@
 
 namespace WildGrowth.Core.Mediator.Abstractions;
 
-// TODO: doc
-public interface ICommand;
-
 /// <summary>
 ///     Represents a command that can be handled by the <see cref="RequestBus"/>.
 /// </summary>
 /// <typeparam name="TResult"></typeparam>
-public interface ICommand<out TResult> : ICommand, IRequest<TResult>;
+public interface ICommand<out TResult> : IRequest<TResult>;
 
 /// <summary>
 ///     Represents the default handler for a command.

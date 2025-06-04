@@ -2,6 +2,7 @@
 using JasperFx.CodeGeneration;
 using WildGrowth.Core.Mediator.Abstractions;
 using WildGrowth.Core.Mediator.Busses;
+using WildGrowth.Core.Mediator.Extensions;
 using WildGrowth.Infrastructure.Middlewares;
 using Wolverine;
 
@@ -56,8 +57,7 @@ public static class HandlersExtensions
             // Configure middlewares
             opts
                 .Policies
-                .ForMessagesOfType<ICommand>()
-                .AddMiddleware<TransactionalOutboxMiddleware>();
+                .AddMiddleware<TransactionalOutboxMiddleware>(chain => chain.MessageType.IsCommand());
             
             // TODO: validation middleware
 
