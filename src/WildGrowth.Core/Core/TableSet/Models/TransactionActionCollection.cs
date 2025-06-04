@@ -22,7 +22,7 @@ public class TransactionActionCollection : IReadOnlyCollection<TableTransactionA
     ///     Checks if the collection contains any <see cref="TableTransactionAction"/>s.
     /// </summary>
     public bool Any => _actions.Count is not 0;
-    
+
     public IEnumerable<ITableEntity> Items => _actions.Select(x => x.Entity);
 
     /// <summary>
