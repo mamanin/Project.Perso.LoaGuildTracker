@@ -16,10 +16,10 @@ public class TransactionalOutboxMiddleware : IMiddleware
 
     public TransactionalOutboxMiddleware(
         ILogger<TransactionalOutboxMiddleware> logger,
-        IReadOnlyCollection<ITransactionalOutboxBehavior> transactionalOutboxBehaviors)
+        IEnumerable<ITransactionalOutboxBehavior> transactionalOutboxBehaviors)
     {
         _logger = logger;
-        _transactionalOutboxBehaviors = transactionalOutboxBehaviors;
+        _transactionalOutboxBehaviors = transactionalOutboxBehaviors.ToList();
     }
 
     /// <summary>
