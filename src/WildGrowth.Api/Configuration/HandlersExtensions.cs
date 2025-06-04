@@ -1,5 +1,4 @@
-﻿using System.Windows.Input;
-using Azure.Core;
+﻿using Azure.Core;
 using JasperFx.CodeGeneration;
 using WildGrowth.Core.Mediator.Abstractions;
 using WildGrowth.Core.Mediator.Busses;
@@ -59,6 +58,8 @@ public static class HandlersExtensions
                 .Policies
                 .ForMessagesOfType<ICommand>()
                 .AddMiddleware<TransactionalOutboxMiddleware>();
+            
+            // TODO: validation middleware
 
             // TODO: Configure sb queue
         });
