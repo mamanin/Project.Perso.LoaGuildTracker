@@ -1,6 +1,5 @@
 ﻿using WildGrowth.BusinessEvents;
 using WildGrowth.BusinessEvents.Objects;
-using WildGrowth.Core.Mediator;
 using WildGrowth.Core.Mediator.Abstractions;
 using WildGrowth.Domain.Events;
 using WildGrowth.Repositories.AppData;

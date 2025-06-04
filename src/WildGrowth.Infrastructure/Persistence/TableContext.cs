@@ -1,7 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using WildGrowth.Core.Mediator.Busses;
-using WildGrowth.Core.TableSet;
 using WildGrowth.Core.TableSet.Abstractions;
 using WildGrowth.Core.TableSet.Contexts;
 using WildGrowth.Core.TableSet.Services;
@@ -9,16 +8,16 @@ using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Domain.Entities.Tables.Abstractions;
 using WildGrowth.Domain.Events.Abstractions;
 using WildGrowth.Extensions;
-using WildGrowth.Infrastructure;
+using WildGrowth.Infrastructure.Behaviors;
 using WildGrowth.Options;
 
 namespace WildGrowth.Persistence;
 
 /// <summary>
-///     Implementation of <see cref="ITableContext" /> and <see cref="IUnitOfWorkTableBehavior" /> that provides a way to
+///     Implementation of <see cref="ITableContext" /> and <see cref="ITransactionalOutboxBehavior" /> that provides a way to
 ///     register and publish <see cref="DomainEvent" />.
 /// </summary>
-public class TableContext : StorageAccountContext, ITableContext, IUnitOfWorkTableBehavior
+public class TableContext : StorageAccountContext, ITransactionalOutboxBehavior, ITableContext
 {
     /// <summary>
     ///     Publisher for the <see cref="TableContext" />.
@@ -55,26 +54,30 @@ public class TableContext : StorageAccountContext, ITableContext, IUnitOfWorkTab
     }
 
     /// <inheritdoc />
-    public ITableSet<GuildCharacterRelation> GuildCharacterRelations => Set<GuildCharacterRelation>(_options.Value.GuildCharacterTableName);
+    public ITableSet<GuildCharacterRelation> GuildCharacterRelations
+        => Set<GuildCharacterRelation>(_options.Value.GuildCharacterTableName);
 
     /// <inheritdoc />
-    public ITableSet<UserGuildRelation> UserGuildRelations => Set<UserGuildRelation>(_options.Value.UserGuildTableName);
+    public ITableSet<UserGuildRelation> UserGuildRelations
+        => Set<UserGuildRelation>(_options.Value.UserGuildTableName);
 
     /// <inheritdoc />
-    public ITableSet<UserCharacterRelation> UserCharacterRelations => Set<UserCharacterRelation>(_options.Value.UserCharacterTableName);
+    public ITableSet<UserCharacterRelation> UserCharacterRelations
+        => Set<UserCharacterRelation>(_options.Value.UserCharacterTableName);
 
     /// <inheritdoc />
-    public ITableSet<GuildSharedCode> GuildSharedCodes => Set<GuildSharedCode>(_options.Value.GuildSharedCodesTableName);
+    public ITableSet<GuildSharedCode> GuildSharedCodes
+        => Set<GuildSharedCode>(_options.Value.GuildSharedCodesTableName);
 
     /// <inheritdoc />
-    public ITableSet<UserAccessRole> UserAccessRoles => Set<UserAccessRole>(_options.Value.UserAccessRolesTableName);
+    public ITableSet<UserAccessRole> UserAccessRoles
+        => Set<UserAccessRole>(_options.Value.UserAccessRolesTableName);
 
     /// <inheritdoc />
-    public async Task SaveChangesAndPublishEventsAsync(CancellationToken cancellationToken = default)
+    public async Task PublishEventsAsync(CancellationToken cancellationToken = default)
     {
-        await Task.WhenAll(TablesSets.Select(tableSet => PublishEventsAsync(tableSet, cancellationToken)));
-
-        await SaveChangesAsync(cancellationToken);
+        foreach (var tableSet in TablesSets)
+            await PublishEventsAsync(tableSet, cancellationToken);
     }
 
     /// <summary>
@@ -99,5 +102,11 @@ public class TableContext : StorageAccountContext, ITableContext, IUnitOfWorkTab
         {
             notifyingTableEntity.DomainEvents.Clear();
         }
+    }
+
+    /// <inheritdoc />
+    ~TableContext()
+    {
+        Dispose();
     }
 }

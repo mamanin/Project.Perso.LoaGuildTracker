@@ -1,7 +1,8 @@
-﻿using Azure.Core;
-using WildGrowth.Core.Mediator;
+﻿using System.Windows.Input;
+using Azure.Core;
 using WildGrowth.Core.Mediator.Abstractions;
 using WildGrowth.Core.Mediator.Busses;
+using WildGrowth.Infrastructure.Middlewares;
 using Wolverine;
 
 namespace WildGrowth.Configuration;
@@ -30,7 +31,7 @@ public static class HandlersExtensions
         // Add Wolverine for handling commands, queries and notifications
         host.UseWolverine(opts =>
         {
-            // Configure Wolverine to use the specified assemblies and types for discovery
+            // Configure discovery
             opts
                 .Discovery
                 .DisableConventionalDiscovery()
@@ -43,7 +44,11 @@ public static class HandlersExtensions
                     discovery.Includes.Implements<INotificationHandler>();
                 });
 
-            // TODO: Configure middlewares and behaviors
+            // Configure middlewares
+            opts
+                .Policies
+                .ForMessagesOfType<ICommand>()
+                .AddMiddleware<TransactionalOutboxMiddleware>();
 
             // TODO: Configure sb queue
         });

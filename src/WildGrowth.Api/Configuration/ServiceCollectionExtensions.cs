@@ -9,7 +9,7 @@ using WildGrowth.AccessManagement.Factory;
 using WildGrowth.AccessManagement.Services;
 using WildGrowth.Application;
 using WildGrowth.Core.TableSet.Extensions;
-using WildGrowth.Infrastructure;
+using WildGrowth.Infrastructure.Behaviors;
 using WildGrowth.Options;
 using WildGrowth.Persistence;
 using WildGrowth.Providers;
@@ -108,7 +108,7 @@ public static class ServiceCollectionExtensions
         // Add table related services and table context
         services.AddScoped<TableContext>();
         services.AddScoped<ITableContext>(provider => provider.GetRequiredService<TableContext>());
-        services.AddScoped<IUnitOfWorkTableBehavior>(provider => provider.GetRequiredService<TableContext>());
+        services.AddScoped<ITransactionalOutboxBehavior>(provider => provider.GetRequiredService<TableContext>());
 
         // Add database related services and application context
         services.AddDbContext<ApplicationContext>((serviceProvider, contextOptions) =>
@@ -128,7 +128,7 @@ public static class ServiceCollectionExtensions
             );
         });
         services.AddScoped<IApplicationContext>(provider => provider.GetRequiredService<ApplicationContext>());
-        services.AddScoped<IUnitOfWorkApplicationBehavior>(provider => provider.GetRequiredService<ApplicationContext>());
+        services.AddScoped<ITransactionalOutboxBehavior>(provider => provider.GetRequiredService<ApplicationContext>());
 
         // Add mappers
         services.AddSingleton<IMapperProvider, MapperProvider>();

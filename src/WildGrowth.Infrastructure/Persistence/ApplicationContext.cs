@@ -7,16 +7,16 @@ using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.Configurations;
 using WildGrowth.Domain.Events.Abstractions;
 using WildGrowth.Extensions;
-using WildGrowth.Infrastructure;
+using WildGrowth.Infrastructure.Behaviors;
 using WildGrowth.Options;
 
 namespace WildGrowth.Persistence;
 
 /// <summary>
-///     Implementation of the <see cref="IApplicationContext" /> and <see cref="IUnitOfWorkApplicationBehavior" /> that
+///     Implementation of the <see cref="IApplicationContext" /> and <see cref="ITransactionalOutboxBehavior" /> that
 ///     provides a way to register and publish <see cref="DomainEvent" />.
 /// </summary>
-public class ApplicationContext : DbContext, IUnitOfWorkApplicationBehavior, IApplicationContext
+public class ApplicationContext : DbContext, ITransactionalOutboxBehavior, IApplicationContext
 {
     private readonly INotificationBus _bus;
     private readonly CosmosOptions _cosmosOptions;
@@ -60,7 +60,7 @@ public class ApplicationContext : DbContext, IUnitOfWorkApplicationBehavior, IAp
     public DbSet<Class> Classes => Set<Class>();
 
     /// <inheritdoc />
-    public async Task<int> SaveChangesAndPublishEventsAsync(CancellationToken cancellationToken = default)
+    public async Task PublishEventsAsync(CancellationToken cancellationToken = default)
     {
         var domainEntities = ChangeTracker
             .Entries<DomainEntity>()
@@ -77,17 +77,7 @@ public class ApplicationContext : DbContext, IUnitOfWorkApplicationBehavior, IAp
         {
             domainEntity.Entity.DomainEvents.Clear();
         }
-
-        return await SaveChangesDirectAsync(cancellationToken);
     }
-
-    /// <summary>
-    ///     Save changes directly to the database.
-    /// </summary>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
-    private Task<int> SaveChangesDirectAsync(CancellationToken cancellationToken = default)
-        => base.SaveChangesAsync(true, cancellationToken);
 
     /// <inheritdoc />
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -104,6 +94,7 @@ public class ApplicationContext : DbContext, IUnitOfWorkApplicationBehavior, IAp
         base.OnModelCreating(modelBuilder);
     }
 
+    /// <inheritdoc />
     ~ApplicationContext()
     {
         Dispose();
