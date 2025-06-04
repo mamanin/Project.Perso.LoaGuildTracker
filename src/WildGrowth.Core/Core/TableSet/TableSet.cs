@@ -22,7 +22,7 @@ public sealed class TableSet<T> : TableClient, ITableSet<T> where T : class, ITa
     ///     <see href="https://learn.microsoft.com/en-us/rest/api/storageservices/performing-entity-group-transactions">
     ///         Microsoft table storage transaction documentation
     ///     </see>
-    ///     for more information.
+    ///     for more details.
     /// </remarks>
     private const int _operationsBatchSize = 100;
 

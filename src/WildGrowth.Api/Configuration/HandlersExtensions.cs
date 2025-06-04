@@ -1,5 +1,6 @@
 ﻿using System.Windows.Input;
 using Azure.Core;
+using JasperFx.CodeGeneration;
 using WildGrowth.Core.Mediator.Abstractions;
 using WildGrowth.Core.Mediator.Busses;
 using WildGrowth.Infrastructure.Middlewares;
@@ -17,11 +18,13 @@ public static class HandlersExtensions
     /// </summary>
     /// <param name="services"></param>
     /// <param name="host"></param>
+    /// <param name="builderEnvironment"></param>
     /// <param name="configuration"></param>
     /// <param name="credentials"></param>
     public static void AddHandlingBuses(
         this IServiceCollection services,
         IHostBuilder host,
+        IWebHostEnvironment builderEnvironment,
         IConfiguration configuration,
         TokenCredential credentials)
     {
@@ -31,6 +34,13 @@ public static class HandlersExtensions
         // Add Wolverine for handling commands, queries and notifications
         host.UseWolverine(opts =>
         {
+            // Configure the code generation load mode
+            // See https://wolverine.netlify.app/guide/codegen.html for more details
+            if (builderEnvironment.IsProduction())
+            {
+                opts.CodeGeneration.TypeLoadMode = TypeLoadMode.Static;
+            }
+            
             // Configure discovery
             opts
                 .Discovery

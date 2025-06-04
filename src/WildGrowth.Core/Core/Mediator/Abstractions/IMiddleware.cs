@@ -21,7 +21,7 @@
 ///         Can be static classes for performance or instance classes with constructor injection.
 ///     </para>
 ///     <para>
-///         For more information, see the <see href="https://wolverinefx.net/guide/handlers/middleware.html#middleware">Wolverine documentation</see>.
+///         For more details, see the <see href="https://wolverinefx.net/guide/handlers/middleware.html#middleware">Wolverine documentation</see>.
 ///     </para>
 /// </remarks>
 public interface IMiddleware;

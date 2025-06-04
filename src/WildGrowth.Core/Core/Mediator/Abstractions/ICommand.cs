@@ -26,7 +26,7 @@ public interface ICommandHandler;
 ///     <see cref="Wolverine"/> <b>does not</b> implement strict interface segregation for command handlers.
 ///     It works using <b>code generation</b> so any methods naming convention will work.
 ///     <para>
-///         For more information on the <b>rules and conventions for lifecycle namings</b> see the
+///         For more details on the <b>rules and conventions for lifecycle namings</b> see the
 ///         <see href="https://wolverinefx.net/guide/handlers">Wolverine handlers documentation</see>.
 ///     </para>
 /// </remarks>
