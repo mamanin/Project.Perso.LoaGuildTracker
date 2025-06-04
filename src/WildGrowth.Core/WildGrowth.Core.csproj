@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
     <ItemGroup>
-        <PackageReference Include="Azure.Data.Tables" />
+        <PackageReference Include="Azure.Data.Tables"/>
         <PackageReference Include="WolverineFx"/>
     </ItemGroup>
 </Project>

@@ -17,8 +17,12 @@ public sealed class TableSet<T> : TableClient, ITableSet<T> where T : class, ITa
     ///     The operations batch size.
     /// </summary>
     /// <remarks>
-    ///     The <see cref="TableClient"/> supports a maximum of 100 operations per transaction.
-    ///     See <see href="https://learn.microsoft.com/en-us/rest/api/storageservices/performing-entity-group-transactions"/> for more information.
+    ///     The <see cref="TableClient" /> supports a maximum of 100 operations per transaction.
+    ///     See the
+    ///     <see href="https://learn.microsoft.com/en-us/rest/api/storageservices/performing-entity-group-transactions">
+    ///         Microsoft table storage transaction documentation
+    ///     </see>
+    ///     for more information.
     /// </remarks>
     private const int _operationsBatchSize = 100;
 
@@ -144,7 +148,7 @@ public sealed class TableSet<T> : TableClient, ITableSet<T> where T : class, ITa
     #endregion
 
     #region Dispose
-    
+
     /// <summary>
     ///     Indicates whether the resources used by the <see cref="TableSet{T}" /> have been disposed.
     /// </summary>

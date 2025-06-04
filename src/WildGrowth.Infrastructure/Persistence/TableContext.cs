@@ -54,24 +54,19 @@ public class TableContext : StorageAccountContext, ITransactionalOutboxBehavior,
     }
 
     /// <inheritdoc />
-    public ITableSet<GuildCharacterRelation> GuildCharacterRelations
-        => Set<GuildCharacterRelation>(_options.Value.GuildCharacterTableName);
+    public ITableSet<GuildCharacterRelation> GuildCharacterRelations => Set<GuildCharacterRelation>(_options.Value.GuildCharacterTableName);
 
     /// <inheritdoc />
-    public ITableSet<UserGuildRelation> UserGuildRelations
-        => Set<UserGuildRelation>(_options.Value.UserGuildTableName);
+    public ITableSet<UserGuildRelation> UserGuildRelations => Set<UserGuildRelation>(_options.Value.UserGuildTableName);
 
     /// <inheritdoc />
-    public ITableSet<UserCharacterRelation> UserCharacterRelations
-        => Set<UserCharacterRelation>(_options.Value.UserCharacterTableName);
+    public ITableSet<UserCharacterRelation> UserCharacterRelations => Set<UserCharacterRelation>(_options.Value.UserCharacterTableName);
 
     /// <inheritdoc />
-    public ITableSet<GuildSharedCode> GuildSharedCodes
-        => Set<GuildSharedCode>(_options.Value.GuildSharedCodesTableName);
+    public ITableSet<GuildSharedCode> GuildSharedCodes => Set<GuildSharedCode>(_options.Value.GuildSharedCodesTableName);
 
     /// <inheritdoc />
-    public ITableSet<UserAccessRole> UserAccessRoles
-        => Set<UserAccessRole>(_options.Value.UserAccessRolesTableName);
+    public ITableSet<UserAccessRole> UserAccessRoles => Set<UserAccessRole>(_options.Value.UserAccessRolesTableName);
 
     /// <inheritdoc />
     public async Task PublishEventsAsync(CancellationToken cancellationToken = default)
@@ -106,7 +101,5 @@ public class TableContext : StorageAccountContext, ITransactionalOutboxBehavior,
 
     /// <inheritdoc />
     ~TableContext()
-    {
-        Dispose();
-    }
+        => Dispose();
 }

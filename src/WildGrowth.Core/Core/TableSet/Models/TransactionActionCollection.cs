@@ -52,9 +52,9 @@ public sealed class TransactionActionCollection : IReadOnlyCollection<TableTrans
     /// <param name="transactionActions"></param>
     public void AddRange(IEnumerable<TableTransactionAction> transactionActions)
         => _actions.AddRange(transactionActions);
-    
+
     #region Dispose
-    
+
     /// <summary>
     ///     Indicates whether the resources used by the <see cref="TransactionActionCollection"/> have been disposed.
     /// </summary>
@@ -78,6 +78,6 @@ public sealed class TransactionActionCollection : IReadOnlyCollection<TableTrans
 
         _disposed = true;
     }
-    
+
     #endregion
 }

@@ -96,7 +96,5 @@ public class ApplicationContext : DbContext, ITransactionalOutboxBehavior, IAppl
 
     /// <inheritdoc />
     ~ApplicationContext()
-    {
-        Dispose();
-    }
+        => Dispose();
 }

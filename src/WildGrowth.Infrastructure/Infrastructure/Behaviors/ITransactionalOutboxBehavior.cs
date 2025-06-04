@@ -13,7 +13,7 @@ public interface ITransactionalOutboxBehavior : IDisposable
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
     Task PublishEventsAsync(CancellationToken cancellationToken = default);
-    
+
     /// <summary>
     ///     Save changes to the database and publish.
     /// </summary>

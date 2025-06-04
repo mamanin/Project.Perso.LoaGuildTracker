@@ -107,9 +107,7 @@ public class StorageAccountContext : IDisposable
         {
             // TODO: use collection of TableSet
             foreach (var set in TablesSets)
-            {
                 set.Dispose();
-            }
         }
 
         _disposed = true;
