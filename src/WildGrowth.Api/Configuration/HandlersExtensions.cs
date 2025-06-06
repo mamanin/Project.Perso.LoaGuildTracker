@@ -58,7 +58,7 @@ public static class HandlersExtensions
             // Configure middlewares
             opts
                 .Policies
-                .AddMiddleware<TransactionalOutboxMiddleware>(chain => chain.MessageType.IsCommand());
+                .AddMiddleware<TransactionalOutboxMiddleware>(chain => chain.IsInstanceOf(typeof(ICommand<>)));
 
             // Configure logging
             opts

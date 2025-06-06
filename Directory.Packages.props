@@ -29,7 +29,6 @@
     <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="11.11.0" />
   </ItemGroup>
   <ItemGroup Label="Application">
-    <PackageVersion Include="WolverineFx" Version="4.0.0" />
     <PackageVersion Include="Microsoft.AspNetCore.Mvc.Core" Version="2.3.0" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="9.0.4" />
     <PackageVersion Include="Riok.Mapperly" Version="4.2.0" />
@@ -38,6 +37,7 @@
   <ItemGroup Label="BusinessEvents">
   </ItemGroup>
   <ItemGroup Label="Core">
+      <PackageVersion Include="WolverineFx" Version="4.0.0" />
   </ItemGroup>
   <ItemGroup Label="Domain">
   </ItemGroup>
