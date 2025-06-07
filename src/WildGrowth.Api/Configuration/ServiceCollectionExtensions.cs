@@ -58,9 +58,12 @@ public static class ServiceCollectionExtensions
         services.AddAuthentication(configuration);
 
         // Add caching
-        services.AddHybridCache(options => options.DefaultEntryOptions = new HybridCacheEntryOptions
+        services.AddHybridCache(options =>
         {
-            Expiration = TimeSpan.FromDays(1)
+            options.DefaultEntryOptions = new HybridCacheEntryOptions
+            {
+                Expiration = TimeSpan.FromDays(1)
+            };
         });
 
         // Add CORS

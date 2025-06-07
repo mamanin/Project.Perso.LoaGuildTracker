@@ -45,7 +45,6 @@ public static class HandlersExtensions
             // Configure discovery
             opts
                 .Discovery
-                .DisableConventionalDiscovery()
                 .IncludeAssembly(applicationAssembly)
                 .IncludeAssembly(accessManagementAssembly)
                 .CustomizeHandlerDiscovery(discovery =>
