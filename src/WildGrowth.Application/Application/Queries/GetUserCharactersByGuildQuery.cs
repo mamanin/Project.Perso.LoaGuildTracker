@@ -1,7 +1,7 @@
 ﻿using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Models.Requests.Abstractions;
-using WildGrowth.Core.Mediator.Abstractions;
+using WildGrowth.Core.Mediator;
 using WildGrowth.Repositories.Tables;
 
 namespace WildGrowth.Application.Queries;

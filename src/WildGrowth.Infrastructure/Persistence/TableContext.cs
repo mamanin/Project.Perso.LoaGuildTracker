@@ -1,33 +1,26 @@
-﻿using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
-using WildGrowth.Core.Mediator.Busses;
+﻿using Microsoft.Extensions.Options;
+using WildGrowth.Core.Mediator.Buses;
 using WildGrowth.Core.TableSet.Abstractions;
 using WildGrowth.Core.TableSet.Contexts;
 using WildGrowth.Core.TableSet.Services;
 using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Domain.Entities.Tables.Abstractions;
 using WildGrowth.Domain.Events.Abstractions;
-using WildGrowth.Extensions;
-using WildGrowth.Infrastructure.Behaviors;
+using WildGrowth.Infrastructure;
 using WildGrowth.Options;
 
 namespace WildGrowth.Persistence;
 
 /// <summary>
-///     Implementation of <see cref="ITableContext" /> and <see cref="ITransactionalOutboxBehavior" /> that provides a way to
+///     Implementation of <see cref="ITableContext" /> and <see cref="ITransactionalOutboxHandler" /> that provides a way to
 ///     register and publish <see cref="DomainEvent" />.
 /// </summary>
-public class TableContext : StorageAccountContext, ITransactionalOutboxBehavior, ITableContext
+public class TableContext : StorageAccountContext, ITransactionalOutboxHandler, ITableContext
 {
     /// <summary>
     ///     Publisher for the <see cref="TableContext" />.
     /// </summary>
     private readonly INotificationBus _bus;
-
-    /// <summary>
-    ///     Logger for the <see cref="TableContext" />.
-    /// </summary>
-    private readonly ILogger<TableContext> _logger;
 
     /// <summary>
     ///     Options for the <see cref="TableContext" />.
@@ -38,17 +31,14 @@ public class TableContext : StorageAccountContext, ITransactionalOutboxBehavior,
     ///     Initializes a new instance of the <see cref="TableContext" /> class.
     /// </summary>
     /// <param name="tableSetService"></param>
-    /// <param name="logger"></param>
     /// <param name="bus"></param>
     /// <param name="options"></param>
     public TableContext(
         TableSetService tableSetService,
-        ILogger<TableContext> logger,
         INotificationBus bus,
         IOptions<TableStorageOptions> options)
         : base(tableSetService)
     {
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
         _bus = bus ?? throw new ArgumentNullException(nameof(bus));
         _options = options ?? throw new ArgumentNullException(nameof(options));
     }
@@ -77,10 +67,7 @@ public class TableContext : StorageAccountContext, ITransactionalOutboxBehavior,
 
     /// <inheritdoc />
     public Task SaveDirectChangesAsync(CancellationToken cancellationToken = default)
-    {
-        // TODO: Add log
-        return SaveChangesAsync(cancellationToken);
-    }
+        => SaveChangesAsync(cancellationToken);
 
     /// <summary>
     ///     Publishes <see cref="IDomainEvent" /> for a <see cref="ITableSet{T}" />.
@@ -96,7 +83,6 @@ public class TableContext : StorageAccountContext, ITransactionalOutboxBehavior,
 
         foreach (var domainEvent in notifyingTableEntities.SelectMany(e => e.DomainEvents))
         {
-            _logger.InfoPublishingDomainEvent(domainEvent.GetType().Name);
             await _bus.PublishAsync(domainEvent, cancellationToken);
         }
 

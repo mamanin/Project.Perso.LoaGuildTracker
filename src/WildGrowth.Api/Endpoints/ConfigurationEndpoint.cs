@@ -1,6 +1,7 @@
-﻿using WildGrowth.Application.Queries;
+﻿using WildGrowth.Application.Models.Responses;
+using WildGrowth.Application.Queries;
 using WildGrowth.Constants;
-using WildGrowth.Core.Mediator.Busses;
+using WildGrowth.Core.Mediator.Buses;
 using WildGrowth.Domain.Entities.Configurations.Abstractions;
 using WildGrowth.Endpoints.Abstractions;
 using WildGrowth.Endpoints.Handlers;
@@ -24,11 +25,11 @@ public class ConfigurationEndpoint : IEndpoint
                 "/raids",
                 async (
                     [AsParameters] GetRaidsConfigurationQuery query,
-                    IRequestBus bus,
+                    IQueryBus bus,
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result = await bus.InvokeAsync(
+                    var result = await bus.InvokeAsync<GetRaidsConfigurationQuery, ConfigurationListResponse<RaidResponse>>(
                         query,
                         cancellationToken
                     );
@@ -49,11 +50,11 @@ public class ConfigurationEndpoint : IEndpoint
                 "/classes",
                 async (
                     [AsParameters] GetClassesConfigurationQuery query,
-                    IRequestBus bus,
+                    IQueryBus bus,
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result = await bus.InvokeAsync(
+                    var result = await bus.InvokeAsync<GetClassesConfigurationQuery, ConfigurationListResponse<ClassResponse>>(
                         query,
                         cancellationToken
                     );

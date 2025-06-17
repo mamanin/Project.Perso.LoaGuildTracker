@@ -24,9 +24,17 @@ public readonly struct Unit : IEquatable<Unit>, IComparable<Unit>, IComparable
     /// <returns>
     ///     A value that indicates the relative order of the objects being compared.
     ///     The return value has the following meanings:
-    ///     - Less than zero: This object is less than the <paramref name="other" /> parameter.
-    ///     - Zero: This object is equal to <paramref name="other" />.
-    ///     - Greater than zero: This object is greater than <paramref name="other" />.
+    ///     <list type="bullet">
+    ///         <item>
+    ///             <description>Less than zero: This object is less than the <paramref name="other" /> parameter.</description>
+    ///         </item>
+    ///         <item>
+    ///             <description>Zero: This object is equal to <paramref name="other" />.</description>
+    ///         </item>
+    ///         <item>
+    ///             <description>Greater than zero: This object is greater than <paramref name="other" />.</description>
+    ///         </item>
+    ///     </list>
     /// </returns>
     public int CompareTo(Unit other)
         => 0;
@@ -39,9 +47,17 @@ public readonly struct Unit : IEquatable<Unit>, IComparable<Unit>, IComparable
     /// <returns>
     ///     A value that indicates the relative order of the objects being compared.
     ///     The return value has these meanings:
-    ///     - Less than zero: This instance precedes <paramref name="obj" /> in the sort order.
-    ///     - Zero: This instance occurs in the same position in the sort order as <paramref name="obj" />.
-    ///     - Greater than zero: This instance follows <paramref name="obj" /> in the sort order.
+    ///     <list type="bullet">
+    ///         <item>
+    ///             <description>Less than zero: This instance precedes <paramref name="obj" /> in the sort order.</description>
+    ///         </item>
+    ///         <item>
+    ///             <description>Zero: This instance occurs in the same position in the sort order as <paramref name="obj" />.</description>
+    ///         </item>
+    ///         <item>
+    ///             <description>Greater than zero: This instance follows <paramref name="obj" /> in the sort order.</description>
+    ///         </item>
+    ///     </list>
     /// </returns>
     int IComparable.CompareTo(object? obj)
         => 0;

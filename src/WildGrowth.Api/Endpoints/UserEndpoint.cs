@@ -1,7 +1,9 @@
 ﻿using WildGrowth.Application.Commands;
+using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Queries;
 using WildGrowth.Constants;
-using WildGrowth.Core.Mediator.Busses;
+using WildGrowth.Core.Mediator.Buses;
+using WildGrowth.Core.Mediator.Models;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Endpoints.Abstractions;
 using WildGrowth.Endpoints.Handlers;
@@ -25,11 +27,11 @@ public class UserEndpoint : IEndpoint
                 "/me",
                 async (
                     [AsParameters] GetOrCreateUserCommand command,
-                    IRequestBus bus,
+                    ICommandBus bus,
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result = await bus.InvokeAsync(
+                    var result = await bus.InvokeAsync<GetOrCreateUserCommand, UserResponse>(
                         command,
                         cancellationToken
                     );
@@ -50,11 +52,11 @@ public class UserEndpoint : IEndpoint
                 "/preferences/raids",
                 async (
                     [AsParameters] GetUserRaidsPreferencesQuery query,
-                    IRequestBus bus,
+                    IQueryBus bus,
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result = await bus.InvokeAsync(
+                    var result = await bus.InvokeAsync<GetUserRaidsPreferencesQuery, UserRaidsPreferencesResponse>(
                         query,
                         cancellationToken
                     );
@@ -77,11 +79,11 @@ public class UserEndpoint : IEndpoint
                 "/preferences/characters",
                 async (
                     [AsParameters] GetUserCharactersPreferencesQuery query,
-                    IRequestBus bus,
+                    IQueryBus bus,
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result = await bus.InvokeAsync(
+                    var result = await bus.InvokeAsync<GetUserCharactersPreferencesQuery, UserCharactersPreferencesResponse>(
                         query,
                         cancellationToken
                     );
@@ -104,11 +106,11 @@ public class UserEndpoint : IEndpoint
                 "/preferences/raids/{RaidType}",
                 async (
                     [AsParameters] UpdateUserRaidsPreferencesCommand command,
-                    IRequestBus bus,
+                    ICommandBus bus,
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result = await bus.InvokeAsync(
+                    var result = await bus.InvokeAsync<UpdateUserRaidsPreferencesCommand, Unit>(
                         command,
                         cancellationToken
                     );
@@ -130,11 +132,11 @@ public class UserEndpoint : IEndpoint
                 "/preferences/characters",
                 async (
                     [AsParameters] UpdateUserCharactersPreferencesCommand command,
-                    IRequestBus bus,
+                    ICommandBus bus,
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result = await bus.InvokeAsync(
+                    var result = await bus.InvokeAsync<UpdateUserCharactersPreferencesCommand, Unit>(
                         command,
                         cancellationToken
                     );

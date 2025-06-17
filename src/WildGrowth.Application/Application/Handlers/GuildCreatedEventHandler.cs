@@ -1,4 +1,4 @@
-﻿using WildGrowth.Core.Mediator.Abstractions;
+﻿using WildGrowth.Core.Mediator;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Domain.Events;

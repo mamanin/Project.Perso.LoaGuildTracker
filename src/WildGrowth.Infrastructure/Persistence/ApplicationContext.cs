@@ -1,42 +1,37 @@
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using WildGrowth.Core.Mediator.Busses;
+using WildGrowth.Core.Mediator.Buses;
 using WildGrowth.Domain.Entities.Abstractions;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.Configurations;
 using WildGrowth.Domain.Events.Abstractions;
 using WildGrowth.Extensions;
-using WildGrowth.Infrastructure.Behaviors;
+using WildGrowth.Infrastructure;
 using WildGrowth.Options;
 
 namespace WildGrowth.Persistence;
 
 /// <summary>
-///     Implementation of the <see cref="IApplicationContext" /> and <see cref="ITransactionalOutboxBehavior" /> that
+///     Implementation of the <see cref="IApplicationContext" /> and <see cref="ITransactionalOutboxHandler" /> that
 ///     provides a way to register and publish <see cref="DomainEvent" />.
 /// </summary>
-public class ApplicationContext : DbContext, ITransactionalOutboxBehavior, IApplicationContext
+public class ApplicationContext : DbContext, ITransactionalOutboxHandler, IApplicationContext
 {
     private readonly INotificationBus _bus;
     private readonly CosmosOptions _cosmosOptions;
-    private readonly ILogger<ApplicationContext> _logger;
 
     /// <summary>
     ///     Obtain a new instance of <see cref="ApplicationContext" />.
     /// </summary>
-    /// <param name="logger"></param>
     /// <param name="options"></param>
-    /// <param name="bus"></param>
     /// <param name="cosmosOptions"></param>
+    /// <param name="bus"></param>
     public ApplicationContext(
-        ILogger<ApplicationContext> logger,
-        DbContextOptions<ApplicationContext> options,
         INotificationBus bus,
-        IOptions<CosmosOptions> cosmosOptions)
+        IOptions<CosmosOptions> cosmosOptions,
+        DbContextOptions<ApplicationContext> options)
         : base(options)
     {
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
         _bus = bus ?? throw new ArgumentNullException(nameof(bus));
         _cosmosOptions = cosmosOptions.Value ?? throw new ArgumentNullException(nameof(cosmosOptions));
     }
@@ -69,7 +64,6 @@ public class ApplicationContext : DbContext, ITransactionalOutboxBehavior, IAppl
 
         foreach (var domainEvent in domainEntities.SelectMany(de => de.Entity.DomainEvents))
         {
-            _logger.InfoPublishingDomainEvent(domainEvent.GetType().Name);
             await _bus.PublishAsync(domainEvent, cancellationToken);
         }
 
@@ -81,10 +75,7 @@ public class ApplicationContext : DbContext, ITransactionalOutboxBehavior, IAppl
 
     /// <inheritdoc />
     public Task SaveDirectChangesAsync(CancellationToken cancellationToken = default)
-    {
-        // TODO: Add log
-        return SaveChangesAsync(true, cancellationToken);
-    }
+        => SaveChangesAsync(true, cancellationToken);
 
     /// <inheritdoc />
     protected override void OnModelCreating(ModelBuilder modelBuilder)

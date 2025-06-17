@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Models.Exceptions;
 using WildGrowth.Application.Models.Responses;
-using WildGrowth.Core.Mediator.Abstractions;
+using WildGrowth.Core.Mediator;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Extensions;

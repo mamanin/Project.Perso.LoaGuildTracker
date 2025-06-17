@@ -1,5 +1,5 @@
 ﻿using WildGrowth.AccessManagement.Factory;
-using WildGrowth.Core.Mediator.Abstractions;
+using WildGrowth.Core.Mediator;
 using WildGrowth.Domain.Events;
 using WildGrowth.Repositories.Tables;
 

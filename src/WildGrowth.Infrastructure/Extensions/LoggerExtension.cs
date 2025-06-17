@@ -99,14 +99,6 @@ public static partial class LoggerExtension
     [LoggerMessage(
         202001,
         LogLevel.Information,
-        "Publishing domain event: {eventName}.",
-        EventName = nameof(InfoPublishingDomainEvent)
-    )]
-    public static partial void InfoPublishingDomainEvent(this ILogger logger, string eventName);
-
-    [LoggerMessage(
-        202002,
-        LogLevel.Information,
         "Publishing business event: {eventName}.",
         EventName = nameof(InfoPublishingBusinessEvent)
     )]

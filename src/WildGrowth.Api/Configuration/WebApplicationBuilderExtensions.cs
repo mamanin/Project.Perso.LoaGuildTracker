@@ -54,7 +54,7 @@ public static class WebApplicationBuilderExtensions
         builder.Services.AddApplicationServices(builder.Environment, builder.Configuration, credentials);
 
         // Add all handling buses
-        builder.Services.AddHandlingBuses(builder.Host, builder.Environment, builder.Configuration, credentials);
+        builder.Services.AddHandlingBuses();
 
         // Add ProblemDetails format error : https://learn.microsoft.com/fr-fr/aspnet/core/fundamentals/minimal-apis/handle-errrors#problem-details
         builder.Services.AddProblemDetails();

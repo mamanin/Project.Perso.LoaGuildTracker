@@ -1,4 +1,4 @@
-using WildGrowth.Core.Mediator.Abstractions;
+using WildGrowth.Core.Mediator;
 
 namespace WildGrowth.Domain.Events.Abstractions;
 

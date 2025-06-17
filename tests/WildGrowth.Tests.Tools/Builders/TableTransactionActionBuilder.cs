@@ -8,12 +8,17 @@ public static class TableTransactionActionBuilder
     public static IEnumerable<TableTransactionAction> CreateTableTransactionsConcurrency(
         this Fixture fixture,
         IEnumerable<TableTransactionActionType> types)
-        => types.Select(item => new TableTransactionAction(
+    {
+        var partitionKey = fixture.Create<string>();
+        var rowKey = fixture.Create<string>();
+
+        return types.Select(item => new TableTransactionAction(
             item,
             fixture
                 .Build<TableEntity>()
-                .With(x => x.PartitionKey, fixture.Create<string>())
-                .With(x => x.RowKey, fixture.Create<string>())
+                .With(x => x.PartitionKey, partitionKey)
+                .With(x => x.RowKey, rowKey)
                 .Create()
         ));
+    }
 }

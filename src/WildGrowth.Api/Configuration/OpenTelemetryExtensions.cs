@@ -57,7 +57,6 @@ public static class OpenTelemetryExtensions
                     c.AddHttpClientInstrumentation();
                     c.AddRuntimeInstrumentation();
                     c.AddEventCountersInstrumentation();
-                    c.AddMeter(nameof(Wolverine));
                     c.AddAzureMonitorMetricExporter(config => { config.ConnectionString = appInsightsOptions.ConnectionString; });
                 }
             )
@@ -68,7 +67,6 @@ public static class OpenTelemetryExtensions
                     c.AddAspNetCoreInstrumentation();
                     c.AddHttpClientInstrumentation();
                     c.AddEntityFrameworkCoreInstrumentation();
-                    c.AddSource(nameof(Wolverine));
                     c.AddAzureMonitorTraceExporter(config => { config.ConnectionString = appInsightsOptions.ConnectionString; });
                 }
             );
