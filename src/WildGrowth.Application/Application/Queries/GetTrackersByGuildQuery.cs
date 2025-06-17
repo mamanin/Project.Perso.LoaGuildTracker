@@ -36,10 +36,10 @@ public class GetTrackersByGuildQueryValidator : AbstractValidator<GetTrackersByG
 /// </summary>
 public class GetTrackersByGuildQueryHandler : IQueryHandler<GetTrackersByGuildQuery, IEnumerable<UserTrackerResponse>>
 {
-    private readonly ICharacterRepository _characterRepository;
-    private readonly IGuildCharacterRelationRepository _guildCharacterRelationRepository;
-    private readonly IMapperProvider _mapperProvider;
     private readonly IUserGuildRelationRepository _userGuildRelationRepository;
+    private readonly IGuildCharacterRelationRepository _guildCharacterRelationRepository;
+    private readonly ICharacterRepository _characterRepository;
+    private readonly IMapperProvider _mapperProvider;
 
     public GetTrackersByGuildQueryHandler(
         IUserGuildRelationRepository userGuildRelationRepository,
