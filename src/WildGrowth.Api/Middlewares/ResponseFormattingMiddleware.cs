@@ -50,7 +50,5 @@ public static class ResponseFormattingMiddlewareExtensions
     /// </summary>
     /// <param name="app"></param>
     public static void UseResponseFormatting(this IApplicationBuilder app)
-    {
-        app.UseMiddleware<ResponseFormattingMiddleware>();
-    }
+        => app.UseMiddleware<ResponseFormattingMiddleware>();
 }
