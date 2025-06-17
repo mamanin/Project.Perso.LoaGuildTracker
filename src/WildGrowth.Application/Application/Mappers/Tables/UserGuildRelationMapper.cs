@@ -15,6 +15,7 @@ public partial class UserGuildRelationMapper
     /// </summary>
     /// <param name="characterCreatedEvent"></param>
     /// <returns></returns>
-    [MapperIgnoreTarget(nameof(UserTrackerResponse.Characters)), MapperIgnoreTarget(nameof(UserTrackerResponse.CharactersIds))]
+    [MapperIgnoreTarget(nameof(UserTrackerResponse.Characters))]
+    [MapperIgnoreTarget(nameof(UserTrackerResponse.CharactersIds))]
     public static partial UserTrackerResponse MapToUserTrackerResponse(UserGuildRelation characterCreatedEvent);
 }

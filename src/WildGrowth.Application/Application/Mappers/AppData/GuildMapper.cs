@@ -24,7 +24,8 @@ public partial class GuildMapper
     /// </summary>
     /// <param name="request"></param>
     /// <returns></returns>
-    [MapProperty(nameof(GuildSharedCode.GuildId), nameof(GuildResponse.Id)), MapProperty(nameof(GuildSharedCode.GuildName), nameof(GuildResponse.Name)),
-     MapperIgnoreTarget(nameof(GuildResponse.Owner))]
+    [MapProperty(nameof(GuildSharedCode.GuildId), nameof(GuildResponse.Id))]
+    [MapProperty(nameof(GuildSharedCode.GuildName), nameof(GuildResponse.Name))]
+    [MapperIgnoreTarget(nameof(GuildResponse.Owner))]
     public static partial GuildResponse MapToGuildResponse(GuildSharedCode request);
 }
