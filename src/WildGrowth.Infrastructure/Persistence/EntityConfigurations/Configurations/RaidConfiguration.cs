@@ -21,7 +21,8 @@ public class RaidConfiguration : IEntityTypeConfiguration<Raid>
             .HasConversion<string>();
 
         builder
-            .OwnsMany(e => e.GatesPersistence,
+            .OwnsMany(
+                e => e.GatesPersistence,
                 kvBuilder =>
                 {
                     kvBuilder

@@ -21,8 +21,7 @@ public class UserPreferencesConfiguration : IEntityTypeConfiguration<UserPrefere
             .HasConversion<string>();
 
         builder
-            .OwnsMany(e => e.RaidsPreferences
-            );
+            .OwnsMany(e => e.RaidsPreferences);
 
         builder
             .OwnsMany(
