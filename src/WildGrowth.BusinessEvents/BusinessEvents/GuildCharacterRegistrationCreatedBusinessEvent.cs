@@ -6,7 +6,7 @@ using WildGrowth.Domain.Entities.AppData;
 namespace WildGrowth.BusinessEvents;
 
 /// <summary>
-///     Event that is published when a <see cref="Character" /> is registered to a <see cref="Guild" />
+///     Event that is published when a <see cref="Character"/> is registered to a <see cref="Guild"/>
 /// </summary>
 public class GuildCharacterRegistrationCreatedBusinessEvent : BusinessEvent
 {

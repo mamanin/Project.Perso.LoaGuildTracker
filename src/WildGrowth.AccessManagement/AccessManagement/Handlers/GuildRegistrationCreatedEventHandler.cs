@@ -6,7 +6,7 @@ using WildGrowth.Repositories.Tables;
 namespace WildGrowth.AccessManagement.Handlers;
 
 /// <summary>
-///     Handler for <see cref="GuildRegistrationCreatedEvent" />.
+///     Handler for <see cref="GuildRegistrationCreatedEvent"/>.
 /// </summary>
 public class GuildRegistrationCreatedEventHandler : INotificationHandler<GuildRegistrationCreatedEvent>
 {

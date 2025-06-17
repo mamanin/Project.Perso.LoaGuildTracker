@@ -6,7 +6,7 @@ using WildGrowth.Providers;
 namespace WildGrowth.Repositories.Configurations.Proxies;
 
 /// <summary>
-///     Proxy for the <see cref="RaidRepository" /> class.
+///     Proxy for the <see cref="RaidRepository"/> class.
 /// </summary>
 public class RaidRepositoryProxy : RaidRepository
 {

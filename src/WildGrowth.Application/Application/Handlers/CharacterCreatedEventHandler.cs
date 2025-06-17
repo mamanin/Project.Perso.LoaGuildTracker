@@ -7,7 +7,7 @@ using WildGrowth.Repositories.Tables;
 namespace WildGrowth.Application.Handlers;
 
 /// <summary>
-///     Handles the event of a <see cref="Character" /> being created.
+///     Handles the event of a <see cref="Character"/> being created.
 /// </summary>
 public class CharacterCreatedEventHandler : INotificationHandler<CharacterCreatedEvent>
 {

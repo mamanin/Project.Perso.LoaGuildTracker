@@ -12,23 +12,23 @@ using WildGrowth.Options;
 namespace WildGrowth.Persistence;
 
 /// <summary>
-///     Implementation of <see cref="ITableContext" /> and <see cref="ITransactionalOutboxHandler" /> that provides a way to
-///     register and publish <see cref="DomainEvent" />.
+///     Implementation of <see cref="ITableContext"/> and <see cref="ITransactionalOutboxHandler"/> that provides a way to
+///     register and publish <see cref="DomainEvent"/>.
 /// </summary>
 public class TableContext : StorageAccountContext, ITransactionalOutboxHandler, ITableContext
 {
     /// <summary>
-    ///     Publisher for the <see cref="TableContext" />.
+    ///     Publisher for the <see cref="TableContext"/>.
     /// </summary>
     private readonly INotificationBus _bus;
 
     /// <summary>
-    ///     Options for the <see cref="TableContext" />.
+    ///     Options for the <see cref="TableContext"/>.
     /// </summary>
     private readonly IOptions<TableStorageOptions> _options;
 
     /// <summary>
-    ///     Initializes a new instance of the <see cref="TableContext" /> class.
+    ///     Initializes a new instance of the <see cref="TableContext"/> class.
     /// </summary>
     /// <param name="tableSetService"></param>
     /// <param name="bus"></param>
@@ -70,7 +70,7 @@ public class TableContext : StorageAccountContext, ITransactionalOutboxHandler, 
         => SaveChangesAsync(cancellationToken);
 
     /// <summary>
-    ///     Publishes <see cref="IDomainEvent" /> for a <see cref="ITableSet{T}" />.
+    ///     Publishes <see cref="IDomainEvent"/> for a <see cref="ITableSet{T}"/>.
     /// </summary>
     /// <param name="tableSet"></param>
     /// <param name="cancellationToken"></param>

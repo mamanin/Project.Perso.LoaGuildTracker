@@ -8,8 +8,8 @@ namespace WildGrowth.Core.Mediator;
 /// <typeparam name="TResult"></typeparam>
 /// <remarks>
 ///     <para>
-///         This interfaces should not be implemented directly. Instead, use the <see cref="IQuery{TResult}" />
-///         or the <see cref="ICommand{TResult}" /> interfaces. 
+///         This interfaces should not be implemented directly. Instead, use the <see cref="IQuery{TResult}"/>
+///         or the <see cref="ICommand{TResult}"/> interfaces. 
 ///     </para>
 ///     <para>
 ///         This interface is used to configure the <see cref="IPipelineBehavior{TRequest,TResult}"/>, so it can be

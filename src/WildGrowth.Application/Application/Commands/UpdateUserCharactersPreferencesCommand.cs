@@ -17,7 +17,7 @@ public class UpdateUserCharactersPreferencesCommand : InjectableObjectIdRequest,
 }
 
 /// <summary>
-///     Validator for the <see cref="UpdateUserCharactersPreferencesCommand" />.
+///     Validator for the <see cref="UpdateUserCharactersPreferencesCommand"/>.
 /// </summary>
 public class UpdateUserCharactersPreferencesCommandValidator : AbstractValidator<UpdateUserCharactersPreferencesCommand>
 {
@@ -30,7 +30,7 @@ public class UpdateUserCharactersPreferencesCommandValidator : AbstractValidator
 }
 
 /// <summary>
-///     Handler for the <see cref="UpdateUserCharactersPreferencesCommand" />.
+///     Handler for the <see cref="UpdateUserCharactersPreferencesCommand"/>.
 /// </summary>
 public class UpdateUserCharactersPreferencesCommandHandler : ICommandHandler<UpdateUserCharactersPreferencesCommand, Unit>
 {

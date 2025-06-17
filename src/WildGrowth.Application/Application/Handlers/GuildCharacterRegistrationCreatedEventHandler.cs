@@ -8,7 +8,7 @@ using WildGrowth.Services;
 namespace WildGrowth.Application.Handlers;
 
 /// <summary>
-///     Handler for <see cref="GuildCharacterRegistrationCreatedEvent" />.
+///     Handler for <see cref="GuildCharacterRegistrationCreatedEvent"/>.
 /// </summary>
 public class GuildCharacterRegistrationCreatedEventHandler : INotificationHandler<GuildCharacterRegistrationCreatedEvent>
 {

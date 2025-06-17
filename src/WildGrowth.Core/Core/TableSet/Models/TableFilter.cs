@@ -4,7 +4,7 @@ using WildGrowth.Core.TableSet.Models.Types;
 namespace WildGrowth.Core.TableSet.Models;
 
 /// <summary>
-///     Table query filter builder for <see cref="TableClient" />.
+///     Table query filter builder for <see cref="TableClient"/>.
 /// </summary>
 public class TableFilter
 {

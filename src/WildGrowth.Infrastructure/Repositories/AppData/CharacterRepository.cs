@@ -8,7 +8,7 @@ using WildGrowth.Providers;
 namespace WildGrowth.Repositories.AppData;
 
 /// <summary>
-///     Repository for the <see cref="Character" /> entity.
+///     Repository for the <see cref="Character"/> entity.
 /// </summary>
 public class CharacterRepository : ICharacterRepository
 {

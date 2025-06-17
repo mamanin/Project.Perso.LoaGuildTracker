@@ -3,12 +3,12 @@
 namespace WildGrowth.Repositories.Tables;
 
 /// <summary>
-///     Represents a repository for a <see cref="GuildCharacterRelation" />.
+///     Represents a repository for a <see cref="GuildCharacterRelation"/>.
 /// </summary>
 public interface IGuildCharacterRelationRepository
 {
     /// <summary>
-    ///     Get a <see cref="GuildCharacterRelation" /> by its primary key.
+    ///     Get a <see cref="GuildCharacterRelation"/> by its primary key.
     /// </summary>
     /// <param name="guildId"></param>
     /// <param name="characterId"></param>
@@ -17,7 +17,7 @@ public interface IGuildCharacterRelationRepository
     Task<GuildCharacterRelation?> GetAsync(Guid guildId, Guid characterId, CancellationToken cancellationToken = default);
 
     /// <summary>
-    ///     Get all <see cref="GuildCharacterRelation" /> for a given guild.
+    ///     Get all <see cref="GuildCharacterRelation"/> for a given guild.
     /// </summary>
     /// <param name="guildId"></param>
     /// <param name="cancellationToken"></param>
@@ -25,7 +25,7 @@ public interface IGuildCharacterRelationRepository
     Task<GuildCharacterRelation[]> GetByGuildIdAsync(Guid guildId, CancellationToken cancellationToken = default);
 
     /// <summary>
-    ///     Get all <see cref="GuildCharacterRelation" /> for a given character.
+    ///     Get all <see cref="GuildCharacterRelation"/> for a given character.
     /// </summary>
     /// <param name="characterId"></param>
     /// <param name="cancellationToken"></param>
@@ -33,7 +33,7 @@ public interface IGuildCharacterRelationRepository
     Task<GuildCharacterRelation[]> GetByCharacterIdAsync(Guid characterId, CancellationToken cancellationToken = default);
 
     /// <summary>
-    ///     Get all <see cref="GuildCharacterRelation" /> for a given user in a guild.
+    ///     Get all <see cref="GuildCharacterRelation"/> for a given user in a guild.
     /// </summary>
     /// <param name="guildId"></param>
     /// <param name="userId"></param>
@@ -42,14 +42,14 @@ public interface IGuildCharacterRelationRepository
     Task<Dictionary<Guid, string>> GetDictionaryByUserIdAsync(Guid guildId, Guid userId, CancellationToken cancellationToken = default);
 
     /// <summary>
-    ///     Create a new <see cref="GuildCharacterRelation" />.
+    ///     Create a new <see cref="GuildCharacterRelation"/>.
     /// </summary>
     /// <param name="guildCharacter"></param>
     /// <returns></returns>
     void Create(GuildCharacterRelation guildCharacter);
 
     /// <summary>
-    ///     Remove a <see cref="GuildCharacterRelation" />.
+    ///     Remove a <see cref="GuildCharacterRelation"/>.
     /// </summary>
     /// <param name="guildCharacter"></param>
     /// <returns></returns>

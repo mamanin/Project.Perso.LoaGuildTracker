@@ -4,7 +4,7 @@ using WildGrowth.Domain.Entities.Configurations.Objects;
 namespace WildGrowth.Application.Models.Responses;
 
 /// <summary>
-///     Response for the <see cref="Raid" /> entity.
+///     Response for the <see cref="Raid"/> entity.
 /// </summary>
 public class RaidResponse
 {

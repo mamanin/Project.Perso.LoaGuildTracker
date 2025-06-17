@@ -35,7 +35,7 @@ public record Guild : DocumentEntity
     public Guid Owner { get; init; }
 
     /// <summary>
-    ///     Create a new <see cref="Guild" />.
+    ///     Create a new <see cref="Guild"/>.
     /// </summary>
     /// <param name="userId"></param>
     /// <param name="pseudo"></param>

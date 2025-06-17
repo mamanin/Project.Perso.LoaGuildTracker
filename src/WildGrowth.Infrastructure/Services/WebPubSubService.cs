@@ -9,7 +9,7 @@ using WildGrowth.Extensions;
 namespace WildGrowth.Services;
 
 /// <summary>
-///     Service for publishing <see cref="BusinessEvents" /> to Azure Web PubSub.
+///     Service for publishing <see cref="BusinessEvents"/> to Azure Web PubSub.
 /// </summary>
 public class WebPubSubService : IBusinessEventService
 {

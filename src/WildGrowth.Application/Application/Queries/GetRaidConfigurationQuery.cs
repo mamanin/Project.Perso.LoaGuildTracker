@@ -11,12 +11,12 @@ namespace WildGrowth.Application.Queries;
 public class GetRaidsConfigurationQuery : IQuery<ConfigurationListResponse<RaidResponse>>;
 
 /// <summary>
-///     Validator for the <see cref="GetRaidsConfigurationQuery" />.
+///     Validator for the <see cref="GetRaidsConfigurationQuery"/>.
 /// </summary>
 public class GetRaidsConfigurationQueryValidator : AbstractValidator<GetRaidsConfigurationQuery>;
 
 /// <summary>
-///     Handler for the <see cref="GetRaidsConfigurationQuery" />.
+///     Handler for the <see cref="GetRaidsConfigurationQuery"/>.
 /// </summary>
 public class GetRaidsConfigurationQueryHandler : IQueryHandler<GetRaidsConfigurationQuery, ConfigurationListResponse<RaidResponse>>
 {

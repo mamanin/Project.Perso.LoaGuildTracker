@@ -41,12 +41,12 @@ public class ResponseFormattingMiddleware
 }
 
 /// <summary>
-///     Extension methods for <see cref="ResponseFormattingMiddleware" />
+///     Extension methods for <see cref="ResponseFormattingMiddleware"/>
 /// </summary>
 public static class ResponseFormattingMiddlewareExtensions
 {
     /// <summary>
-    ///     Use the <see cref="ResponseFormattingMiddleware" />
+    ///     Use the <see cref="ResponseFormattingMiddleware"/>
     /// </summary>
     /// <param name="app"></param>
     public static void UseResponseFormatting(this IApplicationBuilder app)

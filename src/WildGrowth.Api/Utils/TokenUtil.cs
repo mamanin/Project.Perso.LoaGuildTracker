@@ -13,7 +13,7 @@ public static class TokenUtil
     private const string OidClaimType = "/objectidentifier";
 
     /// <summary>
-    ///     Get the user id from the <see cref="ClaimsPrincipal" />.
+    ///     Get the user id from the <see cref="ClaimsPrincipal"/>.
     /// </summary>
     /// <param name="claimsPrincipal"></param>
     /// <returns></returns>

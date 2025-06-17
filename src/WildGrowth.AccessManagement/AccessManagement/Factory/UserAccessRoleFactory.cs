@@ -6,19 +6,19 @@ using WildGrowth.Domain.Events.Abstractions;
 namespace WildGrowth.AccessManagement.Factory;
 
 /// <summary>
-///     Interface to create <see cref="UserAccessRole" /> from <see cref="DomainEvent" />.
+///     Interface to create <see cref="UserAccessRole"/> from <see cref="DomainEvent"/>.
 /// </summary>
 public interface IUserAccessRoleFactory
 {
     /// <summary>
-    ///     Create <see cref="UserAccessRole" /> from <see cref="DomainEvent" />.
+    ///     Create <see cref="UserAccessRole"/> from <see cref="DomainEvent"/>.
     /// </summary>
     /// <param name="event"></param>
     /// <returns></returns>
     UserAccessRole[] Create(DomainEvent @event);
 
     /// <summary>
-    ///     Create <see cref="UserAccessRole" /> from <see cref="DomainEvent" /> for removing.
+    ///     Create <see cref="UserAccessRole"/> from <see cref="DomainEvent"/> for removing.
     /// </summary>
     /// <param name="event"></param>
     /// <returns></returns>
@@ -26,7 +26,7 @@ public interface IUserAccessRoleFactory
 }
 
 /// <summary>
-///     Factory to create <see cref="UserAccessRole" /> from <see cref="DomainEvent" />.
+///     Factory to create <see cref="UserAccessRole"/> from <see cref="DomainEvent"/>.
 /// </summary>
 public class UserAccessRoleFactory : IUserAccessRoleFactory
 {

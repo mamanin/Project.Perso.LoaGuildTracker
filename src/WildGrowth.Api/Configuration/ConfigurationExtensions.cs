@@ -9,7 +9,7 @@ public static class ConfigurationExtensions
 {
     /// <summary>
     ///     Retrieve the URI property corresponding to the given value.
-    ///     If the key is not found, throw a <see cref="ArgumentException" />.
+    ///     If the key is not found, throw a <see cref="ArgumentException"/>.
     /// </summary>
     /// <param name="value">The value to be converted to a URI.</param>
     /// <returns></returns>
@@ -19,7 +19,7 @@ public static class ConfigurationExtensions
 
     /// <summary>
     ///     Retrieve the URI property corresponding to the given value.
-    ///     If the key is not found, throw a <see cref="ArgumentException" />.
+    ///     If the key is not found, throw a <see cref="ArgumentException"/>.
     /// </summary>
     /// <param name="configuration">Application configuration properties.</param>
     /// <param name="value">The value to be converted to a URI.</param>
@@ -29,8 +29,8 @@ public static class ConfigurationExtensions
         => configuration.GetRequiredString(value).ToUri();
 
     /// <summary>
-    ///     Try to transfrom the given value into a <see cref="Uri" />.
-    ///     If the value is not in the expected format, throw a <see cref="ArgumentException" />.
+    ///     Try to transfrom the given value into a <see cref="Uri"/>.
+    ///     If the value is not in the expected format, throw a <see cref="ArgumentException"/>.
     /// </summary>
     /// <param name="value">The value to convert.</param>
     /// <returns></returns>
@@ -56,7 +56,7 @@ public static class ConfigurationExtensions
 
     /// <summary>
     ///     Retrieve the string property corresponding to the given key.
-    ///     If the key is not found, throw a <see cref="ArgumentException" />.
+    ///     If the key is not found, throw a <see cref="ArgumentException"/>.
     /// </summary>
     /// <param name="configuration">Application configuration properties.</param>
     /// <param name="key">The key corresponding to the requested property.</param>
@@ -73,8 +73,8 @@ public static class ConfigurationExtensions
     }
 
     /// <summary>
-    ///     Retrieve the section corresponding to the given <see cref="ISettingOptions" />.
-    ///     If the section is not found, throw a <see cref="ArgumentException" />.
+    ///     Retrieve the section corresponding to the given <see cref="ISettingOptions"/>.
+    ///     If the section is not found, throw a <see cref="ArgumentException"/>.
     /// </summary>
     /// <param name="configuration"></param>
     /// <typeparam name="T"></typeparam>
@@ -86,8 +86,8 @@ public static class ConfigurationExtensions
             .Get<T>();
 
     /// <summary>
-    ///     Retrieve the section corresponding to the given <see cref="ISettingOptions" />.
-    ///     If the section is not found, throw a <see cref="ArgumentException" />.
+    ///     Retrieve the section corresponding to the given <see cref="ISettingOptions"/>.
+    ///     If the section is not found, throw a <see cref="ArgumentException"/>.
     /// </summary>
     /// <param name="configuration"></param>
     /// <typeparam name="T"></typeparam>

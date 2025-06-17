@@ -24,7 +24,7 @@ public class UpdateCharacterCommand : ICommand<CharacterResponse>
 }
 
 /// <summary>
-///     Validator for the <see cref="UpdateCharacterCommand" />.
+///     Validator for the <see cref="UpdateCharacterCommand"/>.
 /// </summary>
 public class UpdateCharacterCommandValidator : AbstractValidator<UpdateCharacterCommand>
 {
@@ -40,7 +40,7 @@ public class UpdateCharacterCommandValidator : AbstractValidator<UpdateCharacter
 }
 
 /// <summary>
-///     Handler for the <see cref="UpdateCharacterCommand" />.
+///     Handler for the <see cref="UpdateCharacterCommand"/>.
 /// </summary>
 public class UpdateCharacterCommandHandler : ICommandHandler<UpdateCharacterCommand, CharacterResponse>
 {

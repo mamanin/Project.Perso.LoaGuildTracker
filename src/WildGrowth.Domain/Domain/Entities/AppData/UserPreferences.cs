@@ -35,7 +35,7 @@ public record UserPreferences : DocumentEntity
     public required ICollection<CharacterPreferences> CharactersPreferences { get; init; } = null!;
 
     /// <summary>
-    ///     Create a new <see cref="UserPreferences" />.
+    ///     Create a new <see cref="UserPreferences"/>.
     /// </summary>
     /// <param name="userId"></param>
     /// <returns></returns>

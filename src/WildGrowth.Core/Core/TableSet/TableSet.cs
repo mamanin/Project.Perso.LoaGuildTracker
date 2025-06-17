@@ -8,7 +8,7 @@ using WildGrowth.Core.TableSet.Models;
 namespace WildGrowth.Core.TableSet;
 
 /// <summary>
-///     Client for interacting with a <see cref="TableClient" /> using <see cref="TableTransactionAction" />s.
+///     Client for interacting with a <see cref="TableClient"/> using <see cref="TableTransactionAction"/>s.
 /// </summary>
 /// <typeparam name="T"></typeparam>
 public sealed class TableSet<T> : TableClient, ITableSet<T> where T : class, ITableEntity
@@ -17,7 +17,7 @@ public sealed class TableSet<T> : TableClient, ITableSet<T> where T : class, ITa
     ///     The operations batch size.
     /// </summary>
     /// <remarks>
-    ///     The <see cref="TableClient" /> supports a maximum of 100 operations per transaction.
+    ///     The <see cref="TableClient"/> supports a maximum of 100 operations per transaction.
     ///     See the
     ///     <see href="https://learn.microsoft.com/en-us/rest/api/storageservices/performing-entity-group-transactions">
     ///         Microsoft table storage transaction documentation
@@ -27,7 +27,7 @@ public sealed class TableSet<T> : TableClient, ITableSet<T> where T : class, ITa
     private const int _operationsBatchSize = 100;
 
     /// <summary>
-    ///     Initializes a new instance of the <see cref="TableSet{T}" /> class.
+    ///     Initializes a new instance of the <see cref="TableSet{T}"/> class.
     /// </summary>
     /// <param name="endpoint"></param>
     /// <param name="tableName"></param>
@@ -67,7 +67,7 @@ public sealed class TableSet<T> : TableClient, ITableSet<T> where T : class, ITa
         );
 
     /// <summary>
-    ///     Creates a new instance of the <see cref="TableSet{T}" /> class.
+    ///     Creates a new instance of the <see cref="TableSet{T}"/> class.
     /// </summary>
     /// <param name="endpoint"></param>
     /// <param name="tableName"></param>
@@ -150,7 +150,7 @@ public sealed class TableSet<T> : TableClient, ITableSet<T> where T : class, ITa
     #region Dispose
 
     /// <summary>
-    ///     Indicates whether the resources used by the <see cref="TableSet{T}" /> have been disposed.
+    ///     Indicates whether the resources used by the <see cref="TableSet{T}"/> have been disposed.
     /// </summary>
     private bool _disposed;
 
@@ -159,7 +159,7 @@ public sealed class TableSet<T> : TableClient, ITableSet<T> where T : class, ITa
         => Dispose(true);
 
     /// <summary>
-    ///     Disposes the resources used by the <see cref="TableSet{T}" />.
+    ///     Disposes the resources used by the <see cref="TableSet{T}"/>.
     /// </summary>
     /// <param name="disposing"></param>
     private void Dispose(bool disposing)

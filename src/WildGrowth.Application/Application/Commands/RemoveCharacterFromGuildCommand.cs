@@ -20,7 +20,7 @@ public class RemoveCharacterFromGuildCommand : InjectableObjectIdRequest, IComma
 }
 
 /// <summary>
-///     Validator for the <see cref="RemoveCharacterFromGuildCommand" />.
+///     Validator for the <see cref="RemoveCharacterFromGuildCommand"/>.
 /// </summary>
 public class RemoveCharacterFromGuildCommandValidator : AbstractValidator<RemoveCharacterFromGuildCommand>
 {
@@ -41,7 +41,7 @@ public class RemoveCharacterFromGuildCommandValidator : AbstractValidator<Remove
 }
 
 /// <summary>
-///     Handler for the <see cref="RemoveCharacterFromGuildCommand" />.
+///     Handler for the <see cref="RemoveCharacterFromGuildCommand"/>.
 /// </summary>
 public class RemoveCharacterFromGuildCommandHandler : ICommandHandler<RemoveCharacterFromGuildCommand, Unit>
 {

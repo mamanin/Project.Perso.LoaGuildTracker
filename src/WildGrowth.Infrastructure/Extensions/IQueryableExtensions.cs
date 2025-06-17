@@ -5,7 +5,7 @@ using WildGrowth.Providers;
 namespace WildGrowth.Extensions;
 
 /// <summary>
-///     Extensions for <see cref="IQueryable{T}" />.
+///     Extensions for <see cref="IQueryable{T}"/>.
 /// </summary>
 public static class IQueryableExtensions
 {

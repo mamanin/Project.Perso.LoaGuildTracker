@@ -3,7 +3,7 @@
 namespace WildGrowth.Core.TableSet.Abstractions;
 
 /// <summary>
-///     Interface for interacting with a <see cref="TableClient" /> using <see cref="TableTransactionAction" />s.
+///     Interface for interacting with a <see cref="TableClient"/> using <see cref="TableTransactionAction"/>s.
 /// </summary>
 public interface ITableSet : IDisposable
 {
@@ -26,7 +26,7 @@ public interface ITableSet : IDisposable
 }
 
 /// <summary>
-///     Interface for interacting with a <see cref="TableClient" /> using <see cref="TableTransactionAction" />s.
+///     Interface for interacting with a <see cref="TableClient"/> using <see cref="TableTransactionAction"/>s.
 /// </summary>
 /// <typeparam name="T"></typeparam>
 public interface ITableSet<T> : ITableSet where T : class, ITableEntity

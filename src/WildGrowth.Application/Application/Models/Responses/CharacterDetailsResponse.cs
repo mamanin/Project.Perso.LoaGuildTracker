@@ -4,7 +4,7 @@ using WildGrowth.Domain.Entities.AppData.Objects;
 namespace WildGrowth.Application.Models.Responses;
 
 /// <summary>
-///     Response for the <see cref="Character" /> entity with tracker.
+///     Response for the <see cref="Character"/> entity with tracker.
 /// </summary>
 public class CharacterDetailsResponse
 {

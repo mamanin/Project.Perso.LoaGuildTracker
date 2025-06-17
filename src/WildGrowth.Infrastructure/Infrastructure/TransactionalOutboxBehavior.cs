@@ -7,12 +7,12 @@ using WildGrowth.Extensions;
 namespace WildGrowth.Infrastructure;
 
 /// <summary>
-///     Transactional outbox behavior interface for publishing all the <see cref="IDomainEvent" />.
+///     Transactional outbox behavior interface for publishing all the <see cref="IDomainEvent"/>.
 /// </summary>
 public interface ITransactionalOutboxHandler : IDisposable
 {
     /// <summary>
-    ///     Publish the <see cref="IDomainEvent" /> registered in the unit of work scope.
+    ///     Publish the <see cref="IDomainEvent"/> registered in the unit of work scope.
     /// </summary>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>

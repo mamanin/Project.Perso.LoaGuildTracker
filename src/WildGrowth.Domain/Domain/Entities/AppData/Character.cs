@@ -52,7 +52,7 @@ public record Character : DocumentEntity
     public required ICollection<TrackerItem> Tracker { get; init; } = [];
 
     /// <summary>
-    ///     Create a new <see cref="Character" />.
+    ///     Create a new <see cref="Character"/>.
     /// </summary>
     /// <param name="userId"></param>
     /// <param name="name"></param>
@@ -82,7 +82,7 @@ public record Character : DocumentEntity
     }
 
     /// <summary>
-    ///     Update the <see cref="Character" />.
+    ///     Update the <see cref="Character"/>.
     /// </summary>
     /// <param name="iLvl"></param>
     public void Update(string iLvl)
@@ -98,7 +98,7 @@ public record Character : DocumentEntity
     }
 
     /// <summary>
-    ///     Update the tracker of the <see cref="Character" />.
+    ///     Update the tracker of the <see cref="Character"/>.
     /// </summary>
     /// <param name="item"></param>
     public void UpdateTracker(TrackerItem item)

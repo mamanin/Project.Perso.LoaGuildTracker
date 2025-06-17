@@ -12,7 +12,7 @@ using WildGrowth.Endpoints.Handlers;
 namespace WildGrowth.Endpoints;
 
 /// <summary>
-///     Endpoint for <see cref="Guild" /> related operations.
+///     Endpoint for <see cref="Guild"/> related operations.
 /// </summary>
 public class GuildEndpoint : IEndpoint
 {

@@ -17,7 +17,7 @@ public class UpdateUserRaidsPreferencesCommand : InjectableObjectIdRequest, ICom
 }
 
 /// <summary>
-///     Validator for the <see cref="UpdateUserRaidsPreferencesCommand" />.
+///     Validator for the <see cref="UpdateUserRaidsPreferencesCommand"/>.
 /// </summary>
 public class UpdateUserRaidsPreferencesCommandValidator : AbstractValidator<UpdateUserRaidsPreferencesCommand>
 {
@@ -30,7 +30,7 @@ public class UpdateUserRaidsPreferencesCommandValidator : AbstractValidator<Upda
 }
 
 /// <summary>
-///     Handler for the <see cref="UpdateUserRaidsPreferencesCommand" />.
+///     Handler for the <see cref="UpdateUserRaidsPreferencesCommand"/>.
 /// </summary>
 public class UpdateUserRaidsPreferencesCommandHandler : ICommandHandler<UpdateUserRaidsPreferencesCommand, Unit>
 {

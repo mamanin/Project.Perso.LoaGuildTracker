@@ -22,7 +22,7 @@ public class CreateGuildCommand : InjectableObjectIdRequest, ICommand<GuildRespo
 }
 
 /// <summary>
-///     Validator for the <see cref="CreateGuildCommand" />.
+///     Validator for the <see cref="CreateGuildCommand"/>.
 /// </summary>
 public class CreateGuildCommandValidator : AbstractValidator<CreateGuildCommand>
 {
@@ -39,7 +39,7 @@ public class CreateGuildCommandValidator : AbstractValidator<CreateGuildCommand>
 }
 
 /// <summary>
-///     Handler for the <see cref="CreateGuildCommand" />.
+///     Handler for the <see cref="CreateGuildCommand"/>.
 /// </summary>
 public class CreateGuildCommandHandler : ICommandHandler<CreateGuildCommand, GuildResponse>
 {

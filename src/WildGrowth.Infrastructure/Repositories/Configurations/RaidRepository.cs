@@ -8,7 +8,7 @@ using WildGrowth.Providers;
 namespace WildGrowth.Repositories.Configurations;
 
 /// <summary>
-///     Repository for the <see cref="Raid" /> entity.
+///     Repository for the <see cref="Raid"/> entity.
 /// </summary>
 public class RaidRepository : IRaidRepository
 {

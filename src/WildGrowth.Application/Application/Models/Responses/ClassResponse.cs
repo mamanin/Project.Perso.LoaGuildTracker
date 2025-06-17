@@ -5,7 +5,7 @@ using WildGrowth.Domain.Entities.Configurations.Objects;
 namespace WildGrowth.Application.Models.Responses;
 
 /// <summary>
-///     Response for the <see cref="Class" /> entity.
+///     Response for the <see cref="Class"/> entity.
 /// </summary>
 public class ClassResponse
 {

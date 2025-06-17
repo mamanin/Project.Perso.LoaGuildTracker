@@ -11,7 +11,7 @@ using WildGrowth.Endpoints.Handlers;
 namespace WildGrowth.Endpoints;
 
 /// <summary>
-///     Endpoint for <see cref="User" /> and <see cref="UserPreferences" /> related operations.
+///     Endpoint for <see cref="User"/> and <see cref="UserPreferences"/> related operations.
 /// </summary>
 public class UserEndpoint : IEndpoint
 {

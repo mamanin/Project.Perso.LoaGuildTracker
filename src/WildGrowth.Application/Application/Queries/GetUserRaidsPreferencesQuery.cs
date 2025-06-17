@@ -14,7 +14,7 @@ namespace WildGrowth.Application.Queries;
 public class GetUserRaidsPreferencesQuery : InjectableObjectIdRequest, IQuery<UserRaidsPreferencesResponse>;
 
 /// <summary>
-///     Validator for the <see cref="GetUserRaidsPreferencesQuery" />.
+///     Validator for the <see cref="GetUserRaidsPreferencesQuery"/>.
 /// </summary>
 public class GetUserRaidsPreferencesQueryValidator : AbstractValidator<GetUserRaidsPreferencesQuery>
 {
@@ -27,7 +27,7 @@ public class GetUserRaidsPreferencesQueryValidator : AbstractValidator<GetUserRa
 }
 
 /// <summary>
-///     Handler for the <see cref="GetUserRaidsPreferencesQuery" />.
+///     Handler for the <see cref="GetUserRaidsPreferencesQuery"/>.
 /// </summary>
 public class GetUserRaidsPreferencesQueryHandler : IQueryHandler<GetUserRaidsPreferencesQuery, UserRaidsPreferencesResponse>
 {

@@ -4,7 +4,7 @@ using Azure.Data.Tables;
 namespace WildGrowth.Core.TableSet.Services;
 
 /// <summary>
-///     Override of <see cref="TableServiceClient" /> that provides a method to get a <see cref="TableSet{T}" />.
+///     Override of <see cref="TableServiceClient"/> that provides a method to get a <see cref="TableSet{T}"/>.
 /// </summary>
 public class TableSetService
 {
@@ -24,7 +24,7 @@ public class TableSetService
     private readonly TableClientOptions _options;
 
     /// <summary>
-    ///     Initializes a new instance of the <see cref="TableSetService" /> class.
+    ///     Initializes a new instance of the <see cref="TableSetService"/> class.
     /// </summary>
     /// <param name="endpoint"></param>
     /// <param name="credential"></param>
@@ -37,7 +37,7 @@ public class TableSetService
     }
 
     /// <summary>
-    ///     Gets a <see cref="TableSet{T}" /> for the specified table.
+    ///     Gets a <see cref="TableSet{T}"/> for the specified table.
     /// </summary>
     /// <param name="tableName"></param>
     /// <returns></returns>

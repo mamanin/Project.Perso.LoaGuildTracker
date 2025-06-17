@@ -4,8 +4,8 @@ using WildGrowth.Domain.Entities.AppData.Objects;
 namespace WildGrowth.Application.Models.Responses;
 
 /// <summary>
-///     Response for the <see cref="UserPreferences" /> entity including the
-///     <see cref="UserPreferences.CharactersPreferences" />.
+///     Response for the <see cref="UserPreferences"/> entity including the
+///     <see cref="UserPreferences.CharactersPreferences"/>.
 /// </summary>
 public class UserCharactersPreferencesResponse
 {

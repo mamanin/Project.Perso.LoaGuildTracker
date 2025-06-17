@@ -16,7 +16,7 @@ public class GetUserCharactersByGuildQuery : InjectableObjectIdRequest, IQuery<D
 }
 
 /// <summary>
-///     Validator for the <see cref="GetUserCharactersByGuildQuery" />.
+///     Validator for the <see cref="GetUserCharactersByGuildQuery"/>.
 /// </summary>
 public class GetUserCharactersByGuildQueryValidator : AbstractValidator<GetUserCharactersByGuildQuery>
 {
@@ -33,7 +33,7 @@ public class GetUserCharactersByGuildQueryValidator : AbstractValidator<GetUserC
 }
 
 /// <summary>
-///     Handler for the <see cref="GetUserCharactersByGuildQuery" />.
+///     Handler for the <see cref="GetUserCharactersByGuildQuery"/>.
 /// </summary>
 public class GetUserCharactersByGuildQueryHandler : IQueryHandler<GetUserCharactersByGuildQuery, Dictionary<Guid, string>>
 {

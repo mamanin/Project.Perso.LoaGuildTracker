@@ -3,12 +3,12 @@
 namespace WildGrowth.Repositories.AppData;
 
 /// <summary>
-///     Interface for the <see cref="UserPreferences" /> entity.
+///     Interface for the <see cref="UserPreferences"/> entity.
 /// </summary>
 public interface IUserPreferencesRepository
 {
     /// <summary>
-    ///     Get a <see cref="UserPreferences" /> entity by the user id.
+    ///     Get a <see cref="UserPreferences"/> entity by the user id.
     /// </summary>
     /// <param name="id"></param>
     /// <param name="cancellationToken"></param>
@@ -17,7 +17,7 @@ public interface IUserPreferencesRepository
     Task<T?> GetAsync<T>(Guid id, CancellationToken cancellationToken);
 
     /// <summary>
-    ///     Add a <see cref="UserPreferences" /> entities.
+    ///     Add a <see cref="UserPreferences"/> entities.
     /// </summary>
     /// <param name="userPreferences"></param>
     /// <param name="cancellationToken"></param>

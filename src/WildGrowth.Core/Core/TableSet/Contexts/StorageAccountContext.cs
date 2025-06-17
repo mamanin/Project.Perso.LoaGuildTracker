@@ -10,17 +10,17 @@ namespace WildGrowth.Core.TableSet.Contexts;
 public class StorageAccountContext : IDisposable
 {
     /// <summary>
-    ///     Service for creating <see cref="TableSet{T}" />.
+    ///     Service for creating <see cref="TableSet{T}"/>.
     /// </summary>
     private readonly TableSetService _setService;
 
     /// <summary>
-    ///     Dictionary of <see cref="ITableSet" /> for the specified tables.
+    ///     Dictionary of <see cref="ITableSet"/> for the specified tables.
     /// </summary>
     private Dictionary<(string TableName, Type Type), ITableSet>? _tables; // TODO: TableSetCollection += Dispose
 
     /// <summary>
-    ///     Initializes a new instance of the <see cref="StorageAccountContext" /> class.
+    ///     Initializes a new instance of the <see cref="StorageAccountContext"/> class.
     /// </summary>
     /// <param name="tableSetService"></param>
     protected StorageAccountContext(TableSetService tableSetService)
@@ -29,12 +29,12 @@ public class StorageAccountContext : IDisposable
     }
 
     /// <summary>
-    ///     Gets registered the <see cref="ITableSet" />.
+    ///     Gets registered the <see cref="ITableSet"/>.
     /// </summary>
     protected ICollection<ITableSet> TablesSets => (_tables ?? []).Values;
 
     /// <summary>
-    ///     Gets a <see cref="ITableSet{T}" /> for the specified table.
+    ///     Gets a <see cref="ITableSet{T}"/> for the specified table.
     /// </summary>
     /// <param name="tableName"></param>
     /// <typeparam name="TEntity"></typeparam>
@@ -43,7 +43,7 @@ public class StorageAccountContext : IDisposable
         => GetOrAddSet<TEntity>(tableName);
 
     /// <summary>
-    ///     Gets or create <see cref="ITableSet{T}" /> for the specified table.
+    ///     Gets or create <see cref="ITableSet{T}"/> for the specified table.
     /// </summary>
     /// <param name="tableName"></param>
     /// <typeparam name="TEntity"></typeparam>
@@ -83,7 +83,7 @@ public class StorageAccountContext : IDisposable
     #region Dispose
 
     /// <summary>
-    ///     Indicates whether the resources used by the <see cref="StorageAccountContext" /> have been disposed.
+    ///     Indicates whether the resources used by the <see cref="StorageAccountContext"/> have been disposed.
     /// </summary>
     private bool _disposed;
 
@@ -95,7 +95,7 @@ public class StorageAccountContext : IDisposable
     }
 
     /// <summary>
-    ///     Disposes the resources used by the <see cref="TableSet{T}" />.
+    ///     Disposes the resources used by the <see cref="TableSet{T}"/>.
     /// </summary>
     /// <param name="disposing"></param>
     private void Dispose(bool disposing)

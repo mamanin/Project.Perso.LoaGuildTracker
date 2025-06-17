@@ -16,7 +16,7 @@ public class AccessManagementHandler : IEndpointFilter
     private readonly string[] _permission;
 
     /// <summary>
-    ///     Obtain an instance of <see cref="AccessManagementHandler" />.
+    ///     Obtain an instance of <see cref="AccessManagementHandler"/>.
     /// </summary>
     /// <param name="authenticationService"></param>
     /// <param name="actionType"></param>
@@ -56,7 +56,7 @@ public class AccessManagementHandler : IEndpointFilter
 }
 
 /// <summary>
-///     Extension methods for <see cref="RouteHandlerBuilder" /> to add access management handler.
+///     Extension methods for <see cref="RouteHandlerBuilder"/> to add access management handler.
 /// </summary>
 public static class AccessManagementHandlerRouteHandlerBuilderExtensions
 {

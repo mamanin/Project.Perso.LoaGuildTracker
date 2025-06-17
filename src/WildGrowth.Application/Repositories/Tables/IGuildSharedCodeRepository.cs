@@ -4,12 +4,12 @@ using WildGrowth.Domain.Entities.Tables;
 namespace WildGrowth.Repositories.Tables;
 
 /// <summary>
-///     Represents a repository for a <see cref="GuildSharedCode" />.
+///     Represents a repository for a <see cref="GuildSharedCode"/>.
 /// </summary>
 public interface IGuildSharedCodeRepository
 {
     /// <summary>
-    ///     Gets a <see cref="GuildSharedCode" /> by its <see cref="GuildSharedCode.SharedCode" />.
+    ///     Gets a <see cref="GuildSharedCode"/> by its <see cref="GuildSharedCode.SharedCode"/>.
     /// </summary>
     /// <param name="sharedCode"></param>
     /// <param name="cancellationToken"></param>
@@ -17,7 +17,7 @@ public interface IGuildSharedCodeRepository
     Task<GuildSharedCode?> GetByCodeAsync(Guid sharedCode, CancellationToken cancellationToken = default);
 
     /// <summary>
-    ///     Gets a <see cref="GuildSharedCode" /> by its <see cref="Guild.GuildId" />.
+    ///     Gets a <see cref="GuildSharedCode"/> by its <see cref="Guild.GuildId"/>.
     /// </summary>
     /// <param name="guildId"></param>
     /// <param name="cancellationToken"></param>
@@ -25,7 +25,7 @@ public interface IGuildSharedCodeRepository
     Task<GuildSharedCode?> GetCodeAsync(Guid guildId, CancellationToken cancellationToken = default);
 
     /// <summary>
-    ///     Creates a new <see cref="GuildSharedCode" />.
+    ///     Creates a new <see cref="GuildSharedCode"/>.
     /// </summary>
     /// <param name="guildSharedCode"></param>
     /// <returns></returns>

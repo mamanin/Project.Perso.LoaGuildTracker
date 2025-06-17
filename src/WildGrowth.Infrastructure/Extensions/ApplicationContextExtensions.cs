@@ -4,7 +4,7 @@ using WildGrowth.Persistence;
 namespace WildGrowth.Extensions;
 
 /// <summary>
-///     Extensions for <see cref="ApplicationContext" />.
+///     Extensions for <see cref="ApplicationContext"/>.
 /// </summary>
 public static class ApplicationContextExtensions
 {

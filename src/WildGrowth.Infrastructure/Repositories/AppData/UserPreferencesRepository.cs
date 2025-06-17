@@ -8,7 +8,7 @@ using WildGrowth.Providers;
 namespace WildGrowth.Repositories.AppData;
 
 /// <summary>
-///     Repository for the <see cref="UserPreferences" /> entity.
+///     Repository for the <see cref="UserPreferences"/> entity.
 /// </summary>
 public class UserPreferencesRepository : IUserPreferencesRepository
 {

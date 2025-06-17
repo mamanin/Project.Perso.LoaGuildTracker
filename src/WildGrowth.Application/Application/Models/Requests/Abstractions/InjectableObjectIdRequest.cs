@@ -5,7 +5,7 @@ using WildGrowth.Core.Mediator;
 namespace WildGrowth.Application.Models.Requests.Abstractions;
 
 /// <summary>
-///     Enable the <see cref="IQuery{TResult}" /> or the <see cref="IRequest{TResponse}" /> to be able to inject the user
+///     Enable the <see cref="IQuery{TResult}"/> or the <see cref="IRequest{TResponse}"/> to be able to inject the user
 ///     id.
 ///     <see>
 ///         <cref>OidInjectorHandlerRouteHandlerBuilderExtensions.InjectObjectId</cref>
@@ -27,7 +27,7 @@ public abstract class InjectableObjectIdRequest
 }
 
 /// <summary>
-///     Validator for the <see cref="InjectableObjectIdRequest" />.
+///     Validator for the <see cref="InjectableObjectIdRequest"/>.
 /// </summary>
 public class InjectableUserIdRequestValidator : AbstractValidator<InjectableObjectIdRequest>
 {

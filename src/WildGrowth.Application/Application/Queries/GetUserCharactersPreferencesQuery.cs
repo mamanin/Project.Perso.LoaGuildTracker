@@ -14,7 +14,7 @@ namespace WildGrowth.Application.Queries;
 public class GetUserCharactersPreferencesQuery : InjectableObjectIdRequest, IQuery<UserCharactersPreferencesResponse>;
 
 /// <summary>
-///     Validator for the <see cref="GetUserCharactersPreferencesQuery" />.
+///     Validator for the <see cref="GetUserCharactersPreferencesQuery"/>.
 /// </summary>
 public class GetUserCharactersPreferencesQueryValidator : AbstractValidator<GetUserCharactersPreferencesQuery>
 {
@@ -27,7 +27,7 @@ public class GetUserCharactersPreferencesQueryValidator : AbstractValidator<GetU
 }
 
 /// <summary>
-///     Handler for the <see cref="GetUserCharactersPreferencesQuery" />.
+///     Handler for the <see cref="GetUserCharactersPreferencesQuery"/>.
 /// </summary>
 public class GetUserCharactersPreferencesQueryHandler : IQueryHandler<GetUserCharactersPreferencesQuery, UserCharactersPreferencesResponse>
 {

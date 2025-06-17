@@ -24,7 +24,7 @@ public class RegisterToGuildCommand : InjectableObjectIdRequest, ICommand<GuildR
 }
 
 /// <summary>
-///     Validator for the <see cref="RegisterToGuildCommand" />.
+///     Validator for the <see cref="RegisterToGuildCommand"/>.
 /// </summary>
 public class RegisterToGuildCommandValidator : AbstractValidator<RegisterToGuildCommand>
 {
@@ -41,7 +41,7 @@ public class RegisterToGuildCommandValidator : AbstractValidator<RegisterToGuild
 }
 
 /// <summary>
-///     Handler for the <see cref="RegisterToGuildCommand" />.
+///     Handler for the <see cref="RegisterToGuildCommand"/>.
 /// </summary>
 public class RegisterToGuildCommandHandler : ICommandHandler<RegisterToGuildCommand, GuildResponse>
 {

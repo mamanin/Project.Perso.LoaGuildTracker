@@ -19,7 +19,7 @@ public class GetTrackersByGuildQuery : IQuery<IEnumerable<UserTrackerResponse>>
 }
 
 /// <summary>
-///     Validator for the <see cref="GetTrackersByGuildQuery" />.
+///     Validator for the <see cref="GetTrackersByGuildQuery"/>.
 /// </summary>
 public class GetTrackersByGuildQueryValidator : AbstractValidator<GetTrackersByGuildQuery>
 {
@@ -32,7 +32,7 @@ public class GetTrackersByGuildQueryValidator : AbstractValidator<GetTrackersByG
 }
 
 /// <summary>
-///     Handler for the <see cref="GetTrackersByGuildQuery" />.
+///     Handler for the <see cref="GetTrackersByGuildQuery"/>.
 /// </summary>
 public class GetTrackersByGuildQueryHandler : IQueryHandler<GetTrackersByGuildQuery, IEnumerable<UserTrackerResponse>>
 {

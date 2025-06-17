@@ -3,7 +3,7 @@
 namespace WildGrowth.Application.Models.Responses;
 
 /// <summary>
-///     Response containing the shared code of a <see cref="Guild" />
+///     Response containing the shared code of a <see cref="Guild"/>
 /// </summary>
 public class GuildSharedCodeResponse
 {

@@ -16,7 +16,7 @@ public class UpdateCharacterTrackerRequest
 }
 
 /// <summary>
-///     Represents the validator for the <see cref="UpdateCharacterTrackerRequest" />.
+///     Represents the validator for the <see cref="UpdateCharacterTrackerRequest"/>.
 /// </summary>
 public class UpdateCharacterTrackerRequestValidator : AbstractValidator<UpdateCharacterTrackerRequest>
 {

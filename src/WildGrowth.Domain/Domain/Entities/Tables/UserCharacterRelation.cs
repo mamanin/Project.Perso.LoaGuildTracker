@@ -31,7 +31,7 @@ public record UserCharacterRelation : NotifyingTableEntity
     public required string CharacterName { get; init; }
 
     /// <summary>
-    ///     Create a new <see cref="UserCharacterRelation" />.
+    ///     Create a new <see cref="UserCharacterRelation"/>.
     /// </summary>
     /// <param name="userId"></param>
     /// <param name="characterId"></param>

@@ -25,7 +25,7 @@ public class UpdateCharacterTrackerCommand : ICommand<Unit>
 }
 
 /// <summary>
-///     Validator for the <see cref="UpdateCharacterTrackerCommand" />.
+///     Validator for the <see cref="UpdateCharacterTrackerCommand"/>.
 /// </summary>
 public class UpdateCharacterTrackerCommandValidator : AbstractValidator<UpdateCharacterTrackerCommand>
 {
@@ -41,7 +41,7 @@ public class UpdateCharacterTrackerCommandValidator : AbstractValidator<UpdateCh
 }
 
 /// <summary>
-///     Handler for the <see cref="UpdateCharacterTrackerCommand" />.
+///     Handler for the <see cref="UpdateCharacterTrackerCommand"/>.
 /// </summary>
 public class UpdateCharacterTrackerCommandHandler : ICommandHandler<UpdateCharacterTrackerCommand, Unit>
 {

@@ -7,7 +7,7 @@
 public class ConfigurationListResponse<T>
 {
     /// <summary>
-    ///     Constructor for the <see cref="ConfigurationListResponse{T}" /> class.
+    ///     Constructor for the <see cref="ConfigurationListResponse{T}"/> class.
     /// </summary>
     /// <param name="items"></param>
     public ConfigurationListResponse(IReadOnlyCollection<T> items)

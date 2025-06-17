@@ -5,7 +5,7 @@ using WildGrowth.Domain.Entities.Configurations;
 namespace WildGrowth.Persistence.EntityConfigurations.Configurations;
 
 /// <summary>
-///     Configuration for the <see cref="Class" /> entity.
+///     Configuration for the <see cref="Class"/> entity.
 /// </summary>
 public class ClassConfiguration : IEntityTypeConfiguration<Class>
 {

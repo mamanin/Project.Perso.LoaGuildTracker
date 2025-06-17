@@ -30,7 +30,7 @@ public record User : DocumentEntity
     public required string Pseudo { get; init; }
 
     /// <summary>
-    ///     Create a new <see cref="User" />.
+    ///     Create a new <see cref="User"/>.
     /// </summary>
     /// <param name="userId"></param>
     /// <returns></returns>

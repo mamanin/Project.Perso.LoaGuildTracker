@@ -1,19 +1,19 @@
 ﻿namespace WildGrowth.Core.Mediator.Models;
 
 /// <summary>
-///     Represents a void type, since <see cref="System.Void" /> is not a valid return type in C#.
+///     Represents a void type, since <see cref="System.Void"/> is not a valid return type in C#.
 /// </summary>
 public readonly struct Unit : IEquatable<Unit>, IComparable<Unit>, IComparable
 {
     private static readonly Unit _value = new();
 
     /// <summary>
-    ///     Default and only value of the <see cref="Unit" /> type.
+    ///     Default and only value of the <see cref="Unit"/> type.
     /// </summary>
     public static ref readonly Unit Value => ref _value;
 
     /// <summary>
-    ///     Task from a <see cref="Unit" /> type.
+    ///     Task from a <see cref="Unit"/> type.
     /// </summary>
     public static Task<Unit> Task { get; } = System.Threading.Tasks.Task.FromResult(_value);
 
@@ -26,13 +26,13 @@ public readonly struct Unit : IEquatable<Unit>, IComparable<Unit>, IComparable
     ///     The return value has the following meanings:
     ///     <list type="bullet">
     ///         <item>
-    ///             <description>Less than zero: This object is less than the <paramref name="other" /> parameter.</description>
+    ///             <description>Less than zero: This object is less than the <paramref name="other"/> parameter.</description>
     ///         </item>
     ///         <item>
-    ///             <description>Zero: This object is equal to <paramref name="other" />.</description>
+    ///             <description>Zero: This object is equal to <paramref name="other"/>.</description>
     ///         </item>
     ///         <item>
-    ///             <description>Greater than zero: This object is greater than <paramref name="other" />.</description>
+    ///             <description>Greater than zero: This object is greater than <paramref name="other"/>.</description>
     ///         </item>
     ///     </list>
     /// </returns>
@@ -49,13 +49,13 @@ public readonly struct Unit : IEquatable<Unit>, IComparable<Unit>, IComparable
     ///     The return value has these meanings:
     ///     <list type="bullet">
     ///         <item>
-    ///             <description>Less than zero: This instance precedes <paramref name="obj" /> in the sort order.</description>
+    ///             <description>Less than zero: This instance precedes <paramref name="obj"/> in the sort order.</description>
     ///         </item>
     ///         <item>
-    ///             <description>Zero: This instance occurs in the same position in the sort order as <paramref name="obj" />.</description>
+    ///             <description>Zero: This instance occurs in the same position in the sort order as <paramref name="obj"/>.</description>
     ///         </item>
     ///         <item>
-    ///             <description>Greater than zero: This instance follows <paramref name="obj" /> in the sort order.</description>
+    ///             <description>Greater than zero: This instance follows <paramref name="obj"/> in the sort order.</description>
     ///         </item>
     ///     </list>
     /// </returns>
@@ -76,49 +76,49 @@ public readonly struct Unit : IEquatable<Unit>, IComparable<Unit>, IComparable
     /// </summary>
     /// <param name="other">An object to compare with this object.</param>
     /// <returns>
-    ///     <c>true</c> if the current object is equal to the <paramref name="other" /> parameter; otherwise, <c>false</c>.
+    ///     <c>true</c> if the current object is equal to the <paramref name="other"/> parameter; otherwise, <c>false</c>.
     /// </returns>
     public bool Equals(Unit other)
         => true;
 
     /// <summary>
-    ///     Determines whether the specified <see cref="System.Object" /> is equal to this instance.
+    ///     Determines whether the specified <see cref="System.Object"/> is equal to this instance.
     /// </summary>
     /// <param name="obj">The object to compare with the current instance.</param>
     /// <returns>
-    ///     <c>true</c> if the specified <see cref="System.Object" /> is equal to this instance; otherwise, <c>false</c>.
+    ///     <c>true</c> if the specified <see cref="System.Object"/> is equal to this instance; otherwise, <c>false</c>.
     /// </returns>
     public override bool Equals(object? obj)
         => obj is Unit;
 
     /// <summary>
-    ///     Determines whether the <paramref name="first" /> object is equal to the <paramref name="second" /> object.
+    ///     Determines whether the <paramref name="first"/> object is equal to the <paramref name="second"/> object.
     /// </summary>
     /// <param name="first">The first object.</param>
     /// <param name="second">The second object.</param>
     /// <remarks>
-    ///     <c>true</c> if the <paramref name="first" /> object is equal to the <paramref name="second" /> object; otherwise,
+    ///     <c>true</c> if the <paramref name="first"/> object is equal to the <paramref name="second"/> object; otherwise,
     ///     <c>false</c>.
     /// </remarks>
     public static bool operator ==(Unit first, Unit second)
         => true;
 
     /// <summary>
-    ///     Determines whether the <paramref name="first" /> object is not equal to the <paramref name="second" /> object.
+    ///     Determines whether the <paramref name="first"/> object is not equal to the <paramref name="second"/> object.
     /// </summary>
     /// <param name="first">The first object.</param>
     /// <param name="second">The second object.</param>
     /// <remarks>
-    ///     <c>true</c> if the <paramref name="first" /> object is not equal to the <paramref name="second" /> object;
+    ///     <c>true</c> if the <paramref name="first"/> object is not equal to the <paramref name="second"/> object;
     ///     otherwise, <c>false</c>.
     /// </remarks>
     public static bool operator !=(Unit first, Unit second)
         => false;
 
     /// <summary>
-    ///     Returns a <see cref="System.String" /> that represents this instance.
+    ///     Returns a <see cref="System.String"/> that represents this instance.
     /// </summary>
-    /// <returns>A <see cref="System.String" /> that represents this instance.</returns>
+    /// <returns>A <see cref="System.String"/> that represents this instance.</returns>
     public override string ToString()
         => "()";
 }

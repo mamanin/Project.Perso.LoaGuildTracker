@@ -5,7 +5,7 @@ using WildGrowth.Domain.Entities.AppData;
 namespace WildGrowth.Persistence.EntityConfigurations.AppData;
 
 /// <summary>
-///     Configuration for the <see cref="UserPreferences" /> entity.
+///     Configuration for the <see cref="UserPreferences"/> entity.
 /// </summary>
 public class UserPreferencesConfiguration : IEntityTypeConfiguration<UserPreferences>
 {

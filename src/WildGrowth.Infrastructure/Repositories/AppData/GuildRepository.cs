@@ -8,7 +8,7 @@ using WildGrowth.Providers;
 namespace WildGrowth.Repositories.AppData;
 
 /// <summary>
-///     Repository for the <see cref="Guild" /> entity.
+///     Repository for the <see cref="Guild"/> entity.
 /// </summary>
 public class GuildRepository : IGuildRepository
 {

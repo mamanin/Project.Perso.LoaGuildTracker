@@ -21,7 +21,7 @@ public class CreateCharacterCommand : InjectableObjectIdRequest, ICommand<Charac
 }
 
 /// <summary>
-///     Validator for the <see cref="CreateCharacterCommand" />.
+///     Validator for the <see cref="CreateCharacterCommand"/>.
 /// </summary>
 public class CreateCharacterCommandValidator : AbstractValidator<CreateCharacterCommand>
 {
@@ -38,7 +38,7 @@ public class CreateCharacterCommandValidator : AbstractValidator<CreateCharacter
 }
 
 /// <summary>
-///     Handler for the <see cref="CreateCharacterCommand" />.
+///     Handler for the <see cref="CreateCharacterCommand"/>.
 /// </summary>
 public class CreateCharacterCommandHandler : ICommandHandler<CreateCharacterCommand, CharacterResponse>
 {

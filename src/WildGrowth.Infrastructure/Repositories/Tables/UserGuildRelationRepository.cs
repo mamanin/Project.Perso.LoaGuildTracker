@@ -6,7 +6,7 @@ using WildGrowth.Repositories.Tables.Abstractions;
 namespace WildGrowth.Repositories.Tables;
 
 /// <summary>
-///     Repository for the <see cref="UserGuildRelation" /> entity.
+///     Repository for the <see cref="UserGuildRelation"/> entity.
 /// </summary>
 public class UserGuildRelationRepository : BaseTableRepository, IUserGuildRelationRepository
 {

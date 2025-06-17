@@ -12,7 +12,7 @@ using WildGrowth.Repositories.Tables;
 namespace WildGrowth.Application.Queries;
 
 /// <summary>
-///     Query to get the <see cref="GuildSharedCode" /> of a <see cref="Guild" />.
+///     Query to get the <see cref="GuildSharedCode"/> of a <see cref="Guild"/>.
 /// </summary>
 public class GetGuildSharedCodeQuery : IQuery<GuildSharedCodeResponse>
 {
@@ -21,7 +21,7 @@ public class GetGuildSharedCodeQuery : IQuery<GuildSharedCodeResponse>
 }
 
 /// <summary>
-///     Validator for the <see cref="GetGuildSharedCodeQuery" />.
+///     Validator for the <see cref="GetGuildSharedCodeQuery"/>.
 /// </summary>
 public class GetGuildSharedCodeQueryValidator : AbstractValidator<GetGuildSharedCodeQuery>
 {
@@ -34,7 +34,7 @@ public class GetGuildSharedCodeQueryValidator : AbstractValidator<GetGuildShared
 }
 
 /// <summary>
-///     Handler for the <see cref="GetGuildSharedCodeQuery" />.
+///     Handler for the <see cref="GetGuildSharedCodeQuery"/>.
 /// </summary>
 public class GetGuildSharedCodeQueryHandler : IQueryHandler<GetGuildSharedCodeQuery, GuildSharedCodeResponse>
 {

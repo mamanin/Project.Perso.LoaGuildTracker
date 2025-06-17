@@ -19,31 +19,31 @@ public class TableStorageOptions : ISettingOptions
     public required string Endpoint { get; init; }
 
     /// <summary>
-    ///     Name of the table where <see cref="UserAccessRole" /> are stored.
+    ///     Name of the table where <see cref="UserAccessRole"/> are stored.
     /// </summary>
     [Required]
     public required string UserAccessRolesTableName { get; init; }
 
     /// <summary>
-    ///     Name of the table where <see cref="GuildCharacterRelation" /> are stored.
+    ///     Name of the table where <see cref="GuildCharacterRelation"/> are stored.
     /// </summary>
     [Required]
     public required string GuildCharacterTableName { get; init; }
 
     /// <summary>
-    ///     Name of the table where <see cref="UserCharacterRelation" /> are stored.
+    ///     Name of the table where <see cref="UserCharacterRelation"/> are stored.
     /// </summary>
     [Required]
     public required string UserCharacterTableName { get; init; }
 
     /// <summary>
-    ///     Name of the table where <see cref="UserGuildRelation" /> are stored.
+    ///     Name of the table where <see cref="UserGuildRelation"/> are stored.
     /// </summary>
     [Required]
     public required string UserGuildTableName { get; init; }
 
     /// <summary>
-    ///     Name of the table where <see cref="GuildSharedCode" /> are stored.
+    ///     Name of the table where <see cref="GuildSharedCode"/> are stored.
     /// </summary>
     [Required]
     public required string GuildSharedCodesTableName { get; init; }

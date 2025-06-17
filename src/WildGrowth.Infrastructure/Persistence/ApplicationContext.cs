@@ -12,8 +12,8 @@ using WildGrowth.Options;
 namespace WildGrowth.Persistence;
 
 /// <summary>
-///     Implementation of the <see cref="IApplicationContext" /> and <see cref="ITransactionalOutboxHandler" /> that
-///     provides a way to register and publish <see cref="DomainEvent" />.
+///     Implementation of the <see cref="IApplicationContext"/> and <see cref="ITransactionalOutboxHandler"/> that
+///     provides a way to register and publish <see cref="DomainEvent"/>.
 /// </summary>
 public class ApplicationContext : DbContext, ITransactionalOutboxHandler, IApplicationContext
 {
@@ -21,7 +21,7 @@ public class ApplicationContext : DbContext, ITransactionalOutboxHandler, IAppli
     private readonly CosmosOptions _cosmosOptions;
 
     /// <summary>
-    ///     Obtain a new instance of <see cref="ApplicationContext" />.
+    ///     Obtain a new instance of <see cref="ApplicationContext"/>.
     /// </summary>
     /// <param name="options"></param>
     /// <param name="cosmosOptions"></param>

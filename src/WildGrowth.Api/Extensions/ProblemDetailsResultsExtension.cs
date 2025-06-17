@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace WildGrowth.Extensions;
 
 /// <summary>
-///     Factory uniformising error results with <see cref="ProblemDetails" /> standard.
+///     Factory uniformising error results with <see cref="ProblemDetails"/> standard.
 ///     https://www.rfc-editor.org/rfc/rfc7807
 /// </summary>
 public static class ProblemDetailsResultsExtension
@@ -37,7 +37,7 @@ public static class ProblemDetailsResultsExtension
                 detail));
 
     /// <summary>
-    ///     Build a <see cref="ProblemDetails" /> object for BadRequest purpose.
+    ///     Build a <see cref="ProblemDetails"/> object for BadRequest purpose.
     /// </summary>
     /// <param name="message"></param>
     /// <returns></returns>
@@ -74,7 +74,7 @@ public static class ProblemDetailsResultsExtension
                 "You must provide authentication to perform this action."));
 
     /// <summary>
-    ///     Build a bad request response result from the given <see cref="ValidationResult" />.
+    ///     Build a bad request response result from the given <see cref="ValidationResult"/>.
     /// </summary>
     /// <param name="validationResult"></param>
     /// <returns></returns>
@@ -106,7 +106,7 @@ public static class ProblemDetailsResultsExtension
         => TypedResults.Problem(BuildBadRequestResponse(message));
 
     /// <summary>
-    ///     Build a <see cref="ProblemDetails" /> object for BadRequest purpose.
+    ///     Build a <see cref="ProblemDetails"/> object for BadRequest purpose.
     /// </summary>
     /// <param name="message"></param>
     /// <returns></returns>
@@ -118,7 +118,7 @@ public static class ProblemDetailsResultsExtension
             message);
 
     /// <summary>
-    ///     Build a generic <see cref="ProblemDetails" /> from the given parameters.
+    ///     Build a generic <see cref="ProblemDetails"/> from the given parameters.
     /// </summary>
     /// <param name="status"></param>
     /// <param name="type"></param>

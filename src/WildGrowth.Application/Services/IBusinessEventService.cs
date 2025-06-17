@@ -3,7 +3,7 @@
 namespace WildGrowth.Services;
 
 /// <summary>
-///     Service for publishing <see cref="BusinessEvents" />.
+///     Service for publishing <see cref="BusinessEvents"/>.
 /// </summary>
 public interface IBusinessEventService
 {
@@ -17,7 +17,7 @@ public interface IBusinessEventService
     Task<Uri> GetClientChannelAccessUriAsync(string userId, string channel, CancellationToken cancellationToken = default);
 
     /// <summary>
-    ///     Publishes a <see cref="BusinessEvent" /> to a channel.
+    ///     Publishes a <see cref="BusinessEvent"/> to a channel.
     /// </summary>
     /// <param name="channel"></param>
     /// <param name="businessEvent"></param>

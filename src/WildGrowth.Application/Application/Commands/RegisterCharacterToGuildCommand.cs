@@ -23,7 +23,7 @@ public class RegisterCharacterToGuildCommand : InjectableObjectIdRequest, IComma
 }
 
 /// <summary>
-///     Validator for the <see cref="RegisterCharacterToGuildCommand" />.
+///     Validator for the <see cref="RegisterCharacterToGuildCommand"/>.
 /// </summary>
 public class RegisterCharacterToGuildCommandValidator : AbstractValidator<RegisterCharacterToGuildCommand>
 {
@@ -44,7 +44,7 @@ public class RegisterCharacterToGuildCommandValidator : AbstractValidator<Regist
 }
 
 /// <summary>
-///     Handler for the <see cref="RegisterCharacterToGuildCommand" />.
+///     Handler for the <see cref="RegisterCharacterToGuildCommand"/>.
 /// </summary>
 public class RegisterCharacterToGuildCommandHandler : ICommandHandler<RegisterCharacterToGuildCommand, Unit>
 {

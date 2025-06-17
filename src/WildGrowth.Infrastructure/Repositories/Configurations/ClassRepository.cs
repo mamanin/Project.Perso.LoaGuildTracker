@@ -8,7 +8,7 @@ using WildGrowth.Providers;
 namespace WildGrowth.Repositories.Configurations;
 
 /// <summary>
-///     Repository for the <see cref="Class" /> entity.
+///     Repository for the <see cref="Class"/> entity.
 /// </summary>
 public class ClassRepository : IClassRepository
 {

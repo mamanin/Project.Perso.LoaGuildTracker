@@ -15,7 +15,7 @@ namespace WildGrowth.Application.Commands;
 public class GetOrCreateUserCommand : InjectableObjectIdRequest, ICommand<UserResponse>;
 
 /// <summary>
-///     Validator for the <see cref="GetOrCreateUserCommand" />.
+///     Validator for the <see cref="GetOrCreateUserCommand"/>.
 /// </summary>
 public class GetOrCreateUserCommandValidator : AbstractValidator<GetOrCreateUserCommand>
 {
@@ -28,7 +28,7 @@ public class GetOrCreateUserCommandValidator : AbstractValidator<GetOrCreateUser
 }
 
 /// <summary>
-///     Handler for the <see cref="GetOrCreateUserCommand" />.
+///     Handler for the <see cref="GetOrCreateUserCommand"/>.
 /// </summary>
 public class GetOrCreateUserCommandHandler : ICommandHandler<GetOrCreateUserCommand, UserResponse>
 {

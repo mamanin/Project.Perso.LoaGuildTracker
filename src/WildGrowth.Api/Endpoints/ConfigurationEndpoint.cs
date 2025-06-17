@@ -9,7 +9,7 @@ using WildGrowth.Endpoints.Handlers;
 namespace WildGrowth.Endpoints;
 
 /// <summary>
-///     Endpoint for <see cref="ConfigurationDocumentEntity" /> related operations.
+///     Endpoint for <see cref="ConfigurationDocumentEntity"/> related operations.
 /// </summary>
 public class ConfigurationEndpoint : IEndpoint
 {
