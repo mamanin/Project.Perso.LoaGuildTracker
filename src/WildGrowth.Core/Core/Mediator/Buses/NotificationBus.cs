@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using System.Collections.Concurrent;
+using WildGrowth.Core.Mediator.Buses.Wrappers;
 using WildGrowth.Core.Mediator.Services;
 
 namespace WildGrowth.Core.Mediator.Buses;
@@ -27,6 +28,11 @@ public class NotificationBus : INotificationBus
     private readonly IServiceProvider _serviceProvider;
     private readonly ILoggerService _loggerService;
 
+    /// <summary>
+    ///     Concurrent dictionary to cache <see cref="INotificationHandler{TNotification}"/> by type.
+    /// </summary>
+    private static readonly ConcurrentDictionary<Type, NotificationHandlerWrapper> _notificationHandlers = [];
+
     public NotificationBus(IServiceProvider serviceProvider, ILoggerService loggerService)
     {
         _serviceProvider = serviceProvider;
@@ -37,14 +43,15 @@ public class NotificationBus : INotificationBus
     public Task PublishAsync<TNotification>(TNotification notification, CancellationToken cancellationToken = default)
         where TNotification : INotification
     {
-        var notificationType = notification.GetType();
+        _loggerService.LogPublished(notification.GetType());
 
-        _loggerService.LogPublished(notificationType);
+        var handler = _notificationHandlers.GetOrAdd(notification.GetType(), static notificationType =>
+        {
+            var wrapperType = typeof(NotificationHandlerWrapper<>).MakeGenericType(notificationType);
+            var wrapper = Activator.CreateInstance(wrapperType) ?? throw new InvalidOperationException($"Could not create wrapper for type {notificationType}");
+            return (NotificationHandlerWrapper)wrapper;
+        });
 
-        return Parallel.ForEachAsync(
-            (IEnumerable<INotificationHandler<TNotification>>)_serviceProvider.GetServices(typeof(INotificationHandler<>).MakeGenericType(notificationType)),
-            cancellationToken,
-            async (handler, ct) => await handler.HandleAsync(notification, ct)
-        );
+        return handler.Handle(notification, _serviceProvider, cancellationToken);
     }
 }

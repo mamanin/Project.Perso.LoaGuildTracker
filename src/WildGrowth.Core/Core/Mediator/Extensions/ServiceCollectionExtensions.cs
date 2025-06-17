@@ -26,13 +26,12 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IQueryBus, QueryBus>();
         services.AddScoped<ICommandBus, CommandBus>();
         services.AddScoped<INotificationBus, NotificationBus>();
-        services.AddScoped<ILoggerService, LoggerService>();
+        services.AddSingleton<ILoggerService, LoggerService>();
 
         if (configuration.Policies.IsLoggingEnabled)
         {
             services.AddSingleton(configuration.Policies.LoggerConfiguration);
-            // TODO: singleton in api ?
-            services.AddScoped(typeof(IPipelineBehavior<,>), typeof(RequestLoggerBehavior<,>));
+            services.AddSingleton(typeof(IPipelineBehavior<,>), typeof(RequestLoggerBehavior<,>));
         }
 
         configuration
