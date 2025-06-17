@@ -28,7 +28,9 @@ public interface IPipelineBehavior<in TRequest, TResult> : IPipelineBehavior
     /// <param name="next"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<TResult> HandleAsync(TRequest request, RequestHandlerDelegate<TResult> next,
+    Task<TResult> HandleAsync(
+        TRequest request,
+        RequestHandlerDelegate<TResult> next,
         CancellationToken cancellationToken = default);
 }
 
@@ -41,7 +43,9 @@ public abstract class PipelineBehavior<TRequest, TResult> : IPipelineBehavior<TR
     where TRequest : IRequest<TResult>
 {
     /// <inheritdoc />
-    public async Task<TResult> HandleAsync(TRequest request, RequestHandlerDelegate<TResult> next,
+    public async Task<TResult> HandleAsync(
+        TRequest request,
+        RequestHandlerDelegate<TResult> next,
         CancellationToken cancellationToken = default)
     {
         await BeforeAsync(request, cancellationToken);

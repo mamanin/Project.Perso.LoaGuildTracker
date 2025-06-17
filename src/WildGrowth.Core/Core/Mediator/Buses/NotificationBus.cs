@@ -45,12 +45,15 @@ public class NotificationBus : INotificationBus
     {
         _loggerService.LogPublished(notification.GetType());
 
-        var handler = _notificationHandlers.GetOrAdd(notification.GetType(), static notificationType =>
-        {
-            var wrapperType = typeof(NotificationHandlerWrapper<>).MakeGenericType(notificationType);
-            var wrapper = Activator.CreateInstance(wrapperType) ?? throw new InvalidOperationException($"Could not create wrapper for type {notificationType}");
-            return (NotificationHandlerWrapper)wrapper;
-        });
+        var handler = _notificationHandlers.GetOrAdd(
+            notification.GetType(),
+            static notificationType =>
+            {
+                var wrapperType = typeof(NotificationHandlerWrapper<>).MakeGenericType(notificationType);
+                var wrapper = Activator.CreateInstance(wrapperType) ?? throw new InvalidOperationException($"Could not create wrapper for type {notificationType}");
+                return (NotificationHandlerWrapper)wrapper;
+            }
+        );
 
         return handler.Handle(notification, _serviceProvider, cancellationToken);
     }

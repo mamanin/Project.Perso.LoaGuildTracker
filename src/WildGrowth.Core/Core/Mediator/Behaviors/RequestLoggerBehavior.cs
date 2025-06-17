@@ -24,14 +24,18 @@ public class RequestLoggerBehavior<TRequest, TResult> : PipelineBehavior<TReques
         return ValueTask.CompletedTask;
     }
 
-    protected override ValueTask AfterAsync(TRequest request, TResult result,
+    protected override ValueTask AfterAsync(
+        TRequest request,
+        TResult result,
         CancellationToken cancellationToken = default)
     {
         _loggerService.LogSuccess<TRequest>();
         return ValueTask.CompletedTask;
     }
 
-    protected override ValueTask OnErrorAsync(TRequest request, Exception exception,
+    protected override ValueTask OnErrorAsync(
+        TRequest request,
+        Exception exception,
         CancellationToken cancellationToken = default)
     {
         _loggerService.LogError<TRequest>(exception);
