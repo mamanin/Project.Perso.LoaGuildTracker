@@ -14,7 +14,7 @@ public class GuildSharedCodeRepository : BaseTableRepository, IGuildSharedCodeRe
 
     public GuildSharedCodeRepository(ITableContext context)
     {
-        _client = context.GuildSharedCodes;
+        _client = context.GuildSharedCodes ?? throw new ArgumentNullException(nameof(context));
     }
 
     /// <inheritdoc />

@@ -14,7 +14,7 @@ public class UserCharacterRelationRepository : BaseTableRepository, IUserCharact
 
     public UserCharacterRelationRepository(ITableContext context)
     {
-        _client = context.UserCharacterRelations;
+        _client = context.UserCharacterRelations ?? throw new ArgumentNullException(nameof(context));
     }
 
     /// <inheritdoc />

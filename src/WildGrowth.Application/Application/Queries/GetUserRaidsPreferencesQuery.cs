@@ -35,7 +35,7 @@ public class GetUserRaidsPreferencesQueryHandler : IQueryHandler<GetUserRaidsPre
 
     public GetUserRaidsPreferencesQueryHandler(IUserPreferencesRepository userPreferencesRepository)
     {
-        _userPreferencesRepository = userPreferencesRepository;
+        _userPreferencesRepository = userPreferencesRepository ?? throw new ArgumentNullException(nameof(userPreferencesRepository));
     }
 
     /// <inheritdoc />

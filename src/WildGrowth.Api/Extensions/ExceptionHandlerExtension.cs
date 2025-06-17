@@ -11,17 +11,6 @@ namespace WildGrowth.Extensions;
 /// </summary>
 public class ExceptionHandlerExtension : IExceptionHandler
 {
-    private readonly ILogger<ExceptionHandlerExtension> _logger;
-
-    /// <summary>
-    ///     Obtain a new instance of <see cref="ExceptionHandlerExtension"/>
-    /// </summary>
-    /// <param name="logger"></param>
-    public ExceptionHandlerExtension(ILogger<ExceptionHandlerExtension> logger)
-    {
-        _logger = logger;
-    }
-
     /// <summary>
     ///     Handle the request catching any non-catched exception.
     /// </summary>

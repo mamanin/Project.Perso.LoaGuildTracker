@@ -14,7 +14,7 @@ public class GuildCharacterRelationRepository : BaseTableRepository, IGuildChara
 
     public GuildCharacterRelationRepository(ITableContext context)
     {
-        _client = context.GuildCharacterRelations;
+        _client = context.GuildCharacterRelations ?? throw new ArgumentNullException(nameof(context));
     }
 
     /// <inheritdoc />

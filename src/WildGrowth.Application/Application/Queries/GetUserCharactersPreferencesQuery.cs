@@ -35,7 +35,7 @@ public class GetUserCharactersPreferencesQueryHandler : IQueryHandler<GetUserCha
 
     public GetUserCharactersPreferencesQueryHandler(IUserPreferencesRepository userPreferencesRepository)
     {
-        _userPreferencesRepository = userPreferencesRepository;
+        _userPreferencesRepository = userPreferencesRepository ?? throw new ArgumentNullException(nameof(userPreferencesRepository));
     }
 
     /// <inheritdoc />

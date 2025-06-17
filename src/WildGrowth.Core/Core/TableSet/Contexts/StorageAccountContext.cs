@@ -25,7 +25,7 @@ public class StorageAccountContext : IDisposable
     /// <param name="tableSetService"></param>
     protected StorageAccountContext(TableSetService tableSetService)
     {
-        _setService = tableSetService;
+        _setService = tableSetService ?? throw new ArgumentNullException(nameof(tableSetService));
     }
 
     /// <summary>

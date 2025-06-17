@@ -45,8 +45,8 @@ public class LoggerService : ILoggerService
 
     public LoggerService(ILogger<LoggerService> logger, LoggerConfiguration configuration)
     {
-        _logger = logger;
-        _configuration = configuration;
+        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _configuration = configuration ?? throw new ArgumentNullException(nameof(configuration));
     }
 
     /// <inheritdoc />

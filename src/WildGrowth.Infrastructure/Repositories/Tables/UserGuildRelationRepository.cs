@@ -14,7 +14,7 @@ public class UserGuildRelationRepository : BaseTableRepository, IUserGuildRelati
 
     public UserGuildRelationRepository(ITableContext context)
     {
-        _client = context.UserGuildRelations;
+        _client = context.UserGuildRelations ?? throw new ArgumentNullException(nameof(context));
     }
 
     /// <inheritdoc />

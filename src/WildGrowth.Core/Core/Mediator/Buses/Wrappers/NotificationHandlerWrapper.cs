@@ -29,7 +29,7 @@ internal class NotificationHandlerWrapper<TNotification> : NotificationHandlerWr
 
     public NotificationHandlerWrapper(ILoggerService loggerService)
     {
-        _loggerService = loggerService;
+        _loggerService = loggerService ?? throw new ArgumentNullException(nameof(loggerService));
     }
 
     /// <inheritdoc />

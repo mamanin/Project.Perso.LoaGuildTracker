@@ -39,8 +39,8 @@ public class TransactionalOutboxBehavior<TCommand, TResult> : PipelineBehavior<T
         ILogger<TransactionalOutboxBehavior<TCommand, TResult>> logger,
         IEnumerable<ITransactionalOutboxHandler> transactionalOutboxBehaviors)
     {
-        _logger = logger;
-        _transactionalOutboxBehaviors = transactionalOutboxBehaviors.ToList();
+        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _transactionalOutboxBehaviors = transactionalOutboxBehaviors.ToList() ?? throw new ArgumentNullException(nameof(transactionalOutboxBehaviors));
     }
 
     /// <summary>

@@ -16,7 +16,7 @@ public class UserAccessRoleRepository : BaseTableRepository, IUserAccessRoleRepo
 
     public UserAccessRoleRepository(ITableContext context)
     {
-        _client = context.UserAccessRoles;
+        _client = context.UserAccessRoles ?? throw new ArgumentNullException(nameof(context));
     }
 
     /// <inheritdoc />

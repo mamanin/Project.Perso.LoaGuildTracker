@@ -33,7 +33,7 @@ public class NotificationBus : INotificationBus
 
     public NotificationBus(IServiceProvider serviceProvider)
     {
-        _serviceProvider = serviceProvider;
+        _serviceProvider = serviceProvider ?? throw new ArgumentNullException(nameof(serviceProvider));
     }
 
     /// <inheritdoc />

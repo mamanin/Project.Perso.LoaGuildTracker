@@ -15,7 +15,7 @@ public class RequestLoggerBehavior<TRequest, TResult> : PipelineBehavior<TReques
 
     public RequestLoggerBehavior(ILoggerService loggerService)
     {
-        _loggerService = loggerService;
+        _loggerService = loggerService ?? throw new ArgumentNullException(nameof(loggerService));
     }
 
     protected override ValueTask BeforeAsync(TRequest request, CancellationToken cancellationToken = default)
