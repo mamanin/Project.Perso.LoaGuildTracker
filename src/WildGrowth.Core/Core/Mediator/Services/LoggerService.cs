@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using WildGrowth.Core.Mediator.Configurations;
+using WildGrowth.Core.Mediator.Extensions;
 
 namespace WildGrowth.Core.Mediator.Services;
 
@@ -30,8 +31,8 @@ public interface ILoggerService
     /// <summary>
     ///     Logs that a notification has been published.
     /// </summary>
-    /// <param name="type"></param>
-    void LogPublished(Type type);
+    /// <typeparam name="T"></typeparam>
+    void LogPublished<T>();
 }
 
 /// <summary>
@@ -42,13 +43,6 @@ public class LoggerService : ILoggerService
     private readonly ILogger<LoggerService> _logger;
     private readonly LoggerConfiguration _configuration;
 
-    private const string StartingMessage = "[{DateTime:yyyy-MM-dd HH:mm:ss}] Starting to process '{Message}'";
-    private const string SuccessMessage = "[{DateTime:yyyy-MM-dd HH:mm:ss}] Successfully processed '{Message}'";
-    private const string PublishedMessage = "[{DateTime:yyyy-MM-dd HH:mm:ss}] Published notification '{Message}'";
-
-    private const string ErrorMessage =
-        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Error processing '{Message}', with error message: '{ExceptionMessage}'";
-
     public LoggerService(ILogger<LoggerService> logger, LoggerConfiguration configuration)
     {
         _logger = logger;
@@ -57,21 +51,19 @@ public class LoggerService : ILoggerService
 
     /// <inheritdoc />
     public void LogStarting<T>() where T : notnull
-        => LogIfEnabled(() => _logger.Log(_configuration.StatingLogLevel, StartingMessage, DateTime.Now, typeof(T)));
+        => LogIfEnabled(() => _logger.StartingMessage(_configuration.StatingLogLevel, DateTime.Now, typeof(T)));
 
     /// <inheritdoc />
     public void LogSuccess<T>()
-        => LogIfEnabled(() => _logger.Log(_configuration.SuccessLogLevel, SuccessMessage, DateTime.Now, typeof(T)));
+        => LogIfEnabled(() => _logger.SuccessMessage(_configuration.SuccessLogLevel, DateTime.Now, typeof(T)));
 
     /// <inheritdoc />
     public void LogError<T>(Exception exception)
-        => LogIfEnabled(() =>
-            _logger.Log(_configuration.ErrorLogLevel, ErrorMessage, DateTime.Now, typeof(T), exception.Message));
+        => LogIfEnabled(() => _logger.ErrorMessage(_configuration.ErrorLogLevel, DateTime.Now, typeof(T), exception.Message));
 
     /// <inheritdoc />
-    public void LogPublished(Type type)
-        => LogIfEnabled(() =>
-            _logger.Log(_configuration.PublishingLogLevel, PublishedMessage, DateTime.Now, type.FullName ?? type.Name));
+    public void LogPublished<T>()
+        => LogIfEnabled(() => _logger.PublishedMessage(_configuration.PublishingLogLevel, DateTime.Now, typeof(T)));
 
     /// <summary>
     ///     Logs a message if logging is enabled in the <see cref="LoggerConfiguration"/>.

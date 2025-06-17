@@ -10,7 +10,7 @@ namespace WildGrowth.Extensions;
 /// <remarks>
 ///     <para>
 ///         In this layer logs should be formatted as follows {LogLevel}{Project}{XXX} with th two last digit representing
-///         the log id
+///         the log unique id
 ///     </para>
 ///     <para>
 ///         LogLevels:
@@ -58,6 +58,9 @@ namespace WildGrowth.Extensions;
 ///             </item>
 ///             <item>
 ///                 <description>Api: 06</description>
+///             </item>
+///             <item>
+///                 <description>Core: 07</description>
 ///             </item>
 ///         </list>
 ///     </para>

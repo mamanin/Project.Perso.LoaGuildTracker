@@ -1,6 +1,5 @@
 ﻿using System.Collections.Concurrent;
 using WildGrowth.Core.Mediator.Buses.Wrappers;
-using WildGrowth.Core.Mediator.Services;
 
 namespace WildGrowth.Core.Mediator.Buses;
 
@@ -26,25 +25,21 @@ public interface INotificationBus
 public class NotificationBus : INotificationBus
 {
     private readonly IServiceProvider _serviceProvider;
-    private readonly ILoggerService _loggerService;
 
     /// <summary>
     ///     Concurrent dictionary to cache <see cref="INotificationHandler{TNotification}"/> by type.
     /// </summary>
     private static readonly ConcurrentDictionary<Type, NotificationHandlerWrapper> _notificationHandlers = [];
 
-    public NotificationBus(IServiceProvider serviceProvider, ILoggerService loggerService)
+    public NotificationBus(IServiceProvider serviceProvider)
     {
         _serviceProvider = serviceProvider;
-        _loggerService = loggerService;
     }
 
     /// <inheritdoc />
     public Task PublishAsync<TNotification>(TNotification notification, CancellationToken cancellationToken = default)
         where TNotification : INotification
     {
-        _loggerService.LogPublished(notification.GetType());
-
         var handler = _notificationHandlers.GetOrAdd(
             notification.GetType(),
             static notificationType =>

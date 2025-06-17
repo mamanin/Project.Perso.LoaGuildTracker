@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using WildGrowth.Core.Mediator.Services;
 
 namespace WildGrowth.Core.Mediator.Buses.Wrappers;
 
@@ -24,11 +25,22 @@ internal abstract class NotificationHandlerWrapper
 internal class NotificationHandlerWrapper<TNotification> : NotificationHandlerWrapper
     where TNotification : INotification
 {
+    private readonly ILoggerService _loggerService;
+
+    public NotificationHandlerWrapper(ILoggerService loggerService)
+    {
+        _loggerService = loggerService;
+    }
+
     /// <inheritdoc />
     public override Task Handle(INotification notification, IServiceProvider serviceProvider, CancellationToken cancellationToken = default)
-        => Parallel.ForEachAsync(
+    {
+        _loggerService.LogPublished<TNotification>();
+        
+        return Parallel.ForEachAsync(
             serviceProvider.GetServices<INotificationHandler<TNotification>>(),
             cancellationToken,
             async (handler, ct) => await handler.HandleAsync((TNotification)notification, ct)
         );
+    }
 }

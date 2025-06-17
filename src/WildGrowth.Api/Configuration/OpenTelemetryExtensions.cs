@@ -43,6 +43,8 @@ public static class OpenTelemetryExtensions
             .AddOpenTelemetry(c =>
                 {
                     c.SetResourceBuilder(resourceBuilder);
+                    c.IncludeFormattedMessage = true;
+                    c.IncludeScopes = true;
                     c.AddAzureMonitorLogExporter(config => { config.ConnectionString = appInsightsOptions.ConnectionString; });
                 }
             );
