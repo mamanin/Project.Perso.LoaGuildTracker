@@ -9,7 +9,6 @@ public enum DocumentType
     UserDocument,
     GuildDocument,
     CharacterDocument,
-    UserPreferencesDocument,
 
     // Configurations
     RaidDocument,

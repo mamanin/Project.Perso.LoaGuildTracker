@@ -15,11 +15,6 @@ public interface IApplicationContext
     DbSet<User> Users { get; }
 
     /// <summary>
-    ///     <see cref="UserPreferences"/> DbSet.
-    /// </summary>
-    DbSet<UserPreferences> UsersPreferences { get; }
-
-    /// <summary>
     ///     <see cref="Character"/> DbSet.
     /// </summary>
     DbSet<Character> Characters { get; }

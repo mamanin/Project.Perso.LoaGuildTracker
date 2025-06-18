@@ -40,9 +40,6 @@ public class ApplicationContext : DbContext, ITransactionalOutboxHandler, IAppli
     public DbSet<User> Users => Set<User>();
 
     /// <inheritdoc />
-    public DbSet<UserPreferences> UsersPreferences => Set<UserPreferences>();
-
-    /// <inheritdoc />
     public DbSet<Character> Characters => Set<Character>();
 
     /// <inheritdoc />
