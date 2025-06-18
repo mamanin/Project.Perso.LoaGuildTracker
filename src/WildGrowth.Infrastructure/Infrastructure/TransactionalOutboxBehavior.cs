@@ -43,12 +43,7 @@ public class TransactionalOutboxBehavior<TCommand, TResult> : PipelineBehavior<T
         _transactionalOutboxBehaviors = transactionalOutboxBehaviors.ToList() ?? throw new ArgumentNullException(nameof(transactionalOutboxBehaviors));
     }
 
-    /// <summary>
-    ///     Publishes <see cref="DomainEvent"/>s and saves changes after the request is completed.
-    /// </summary>
-    /// <param name="request"></param>
-    /// <param name="result"></param>
-    /// <param name="cancellationToken"></param>
+    /// <inheritdoc />
     protected override async ValueTask AfterAsync(TCommand request, TResult result, CancellationToken cancellationToken = default)
     {
         _logger.DebugStartingTransaction();

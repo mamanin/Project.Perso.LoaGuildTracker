@@ -18,12 +18,14 @@ public class RequestLoggerBehavior<TRequest, TResult> : PipelineBehavior<TReques
         _loggerService = loggerService ?? throw new ArgumentNullException(nameof(loggerService));
     }
 
+    /// <inheritdoc />
     protected override ValueTask BeforeAsync(TRequest request, CancellationToken cancellationToken = default)
     {
         _loggerService.LogStarting<TRequest>();
         return ValueTask.CompletedTask;
     }
 
+    /// <inheritdoc />
     protected override ValueTask AfterAsync(
         TRequest request,
         TResult result,
@@ -33,6 +35,7 @@ public class RequestLoggerBehavior<TRequest, TResult> : PipelineBehavior<TReques
         return ValueTask.CompletedTask;
     }
 
+    /// <inheritdoc />
     protected override ValueTask OnErrorAsync(
         TRequest request,
         Exception exception,
