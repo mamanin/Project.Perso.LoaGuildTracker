@@ -25,22 +25,23 @@ This file contains the base configuration for the application, primarily focused
 
 ```json
 {
-  "Logging": {
-    "LogLevel": {
-      "Default": "Information",
-      "Microsoft.AspNetCore": "Warning",
-      "Microsoft.Hosting.Lifetime": "Information",
-      "Microsoft.EntityFrameworkCore": "Warning",
-      "Microsoft.Identity.Web": "Warning",
-      "Microsoft.Extensions.Configuration": "Warning",
-      "Microsoft.Extensions.Diagnostics.HealthChecks": "Warning",
-      "Azure": "Warning",
-      "OpenTelemetry": "Warning",
-      "FluentValidation": "Warning",
-      "WildGrowth": "Information"
-    }
-  },
-  "AllowedHosts": "*"
+    "Logging": {
+        "LogLevel": {
+            "Default": "Information",
+            "Azure": "Warning",
+            "OpenTelemetry": "Warning",
+            "WildGrowth": "Information",
+            "FluentValidation": "Warning",
+            "Microsoft.AspNetCore": "Warning",
+            "Microsoft.Identity.Web": "Warning",
+            "Microsoft.IdentityModel": "Warning",
+            "Microsoft.EntityFrameworkCore": "Warning",
+            "Microsoft.Hosting.Lifetime": "Information",
+            "Microsoft.Extensions.Configuration": "Warning",
+            "Microsoft.Extensions.Diagnostics.HealthChecks": "Warning"
+        }
+    },
+    "AllowedHosts": "*"
 }
 ```
 
@@ -59,7 +60,7 @@ values in `appsettings.json` when the application is run with `ASPNETCORE_ENVIRO
 ```json
 {
   "AppConfig": {
-    "Endpoint": "https://loawdgcfg001.azconfig.io"
+    "Endpoint": "{{APP-CONFIG-ENDPOINT}}"
   }
 }
 ```

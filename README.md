@@ -23,6 +23,7 @@ The workspace is organized into the following main folders:
     -   `WildGrowth.Application/`: Source code for the application logic and services.
     -   `WildGrowth.BusinessEvents/`: Source code related to handling business events.
     -   `WildGrowth.Client/`: Contains the client-side or frontend application.
+    -   `WildGrowth.Core/`: Core libraries and utilities used across the application.
     -   `WildGrowth.Domain/`: Source code for the core domain model and business logic.
     -   `WildGrowth.Infrastructure/`: Source code for infrastructure-related concerns like database access, external service integrations, etc.
 -   **tests/**: Contains various types of tests for the application.
