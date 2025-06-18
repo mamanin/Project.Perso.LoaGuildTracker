@@ -33,15 +33,13 @@
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="9.0.4" />
     <PackageVersion Include="Riok.Mapperly" Version="4.2.0" />
     <PackageVersion Include="FluentValidation" Version="11.11.0" />
-  </ItemGroup>
-  <ItemGroup Label="BusinessEvents">
+  </ItemGroup>  <ItemGroup Label="BusinessEvents">
   </ItemGroup>
   <ItemGroup Label="Core">
+    <PackageVersion Include="System.Linq.Async" Version="6.0.1" />
   </ItemGroup>
   <ItemGroup Label="Domain">
-  </ItemGroup>
-  <ItemGroup Label="Infrastructure">
-    <PackageVersion Include="System.Linq.Async" Version="6.0.1" />
+  </ItemGroup>  <ItemGroup Label="Infrastructure">
     <PackageVersion Include="Microsoft.Extensions.Caching.Hybrid" Version="9.4.0" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="9.0.4" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Cosmos" Version="9.0.4" />

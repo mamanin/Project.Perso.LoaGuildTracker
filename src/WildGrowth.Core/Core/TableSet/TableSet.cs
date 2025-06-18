@@ -92,7 +92,7 @@ public sealed class TableSet<T> : TableClient, ITableSet<T> where T : class, ITa
         => GetEntityIfExistsAsync<T>(partitionKey, rowKey, cancellationToken: cancellationToken);
 
     /// <inheritdoc />
-    public async Task<T?> GetAsync(string partitionKey, string rowKey, CancellationToken cancellationToken = default)
+    public async Task<T?> FindAsync(string partitionKey, string rowKey, CancellationToken cancellationToken = default)
     {
         var result = await GetEntityIfExistsAsync(partitionKey, rowKey, cancellationToken);
 

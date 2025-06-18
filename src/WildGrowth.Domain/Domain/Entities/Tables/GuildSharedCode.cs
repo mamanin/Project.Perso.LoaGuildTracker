@@ -28,7 +28,7 @@ public record GuildSharedCode : NotifyingTableEntity
     /// <summary>
     ///     Identifier of the character.
     /// </summary>
-    public required Guid SharedCode { get; set; }
+    public required Guid SharedCode { get; set; } // TODO: SharedCode to RK
 
     /// <summary>
     ///     Create a new <see cref="GuildSharedCode"/>.

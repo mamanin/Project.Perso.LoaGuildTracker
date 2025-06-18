@@ -1,35 +1,34 @@
 ﻿using WildGrowth.Core.TableSet.Abstractions;
+using WildGrowth.Core.TableSet.Extensions;
 using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Persistence;
-using WildGrowth.Repositories.Tables.Abstractions;
 
 namespace WildGrowth.Repositories.Tables;
 
 /// <summary>
 ///     Repository for the <see cref="UserCharacterRelation"/> entity.
 /// </summary>
-public class UserCharacterRelationRepository : BaseTableRepository, IUserCharacterRelationRepository
+public class UserCharacterRelationRepository : IUserCharacterRelationRepository
 {
-    private readonly ITableSet<UserCharacterRelation> _client;
+    private readonly ITableSet<UserCharacterRelation> _userCharacterRelations;
 
     public UserCharacterRelationRepository(ITableContext context)
     {
-        _client = context.UserCharacterRelations ?? throw new ArgumentNullException(nameof(context));
+        _userCharacterRelations = context.UserCharacterRelations ?? throw new ArgumentNullException(nameof(context));
     }
 
     /// <inheritdoc />
     public async Task<UserCharacterRelation?> GetAsync(Guid userId, Guid characterId, CancellationToken cancellationToken = default)
-        => await _client.GetAsync(userId.ToString(), characterId.ToString(), cancellationToken);
+        => await _userCharacterRelations.FindAsync(userId.ToString(), characterId.ToString(), cancellationToken);
 
     /// <inheritdoc />
     public async Task<UserCharacterRelation[]> GetByUserIdAsync(Guid userId, CancellationToken cancellationToken = default)
-        => await _client
-            .QueryAsync(
-                CreateQueryFilter(filter => filter.Where(nameof(UserCharacterRelation.PartitionKey), userId.ToString())),
-                cancellationToken)
+        => await _userCharacterRelations
+            .AsQueryable()
+            .Where(nameof(UserCharacterRelation.PartitionKey), userId.ToString())
             .ToArrayAsync(cancellationToken);
 
     /// <inheritdoc />
     public void Create(UserCharacterRelation userCharacter)
-        => _client.Create(userCharacter);
+        => _userCharacterRelations.Create(userCharacter);
 }

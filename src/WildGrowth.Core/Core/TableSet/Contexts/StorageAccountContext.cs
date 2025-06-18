@@ -65,7 +65,7 @@ public class StorageAccountContext : IDisposable
     ///     Submits the registered transaction actions.
     /// </summary>
     /// <param name="cancellationToken"></param>
-    public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    protected async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
         _tables ??= [];
 

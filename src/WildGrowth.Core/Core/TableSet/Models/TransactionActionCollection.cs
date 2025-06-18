@@ -14,7 +14,7 @@ public sealed class TransactionActionCollection : IReadOnlyCollection<TableTrans
     private readonly List<TableTransactionAction> _actions = []; // TODO: check for is disposed
 
     /// <summary>
-    ///     Gets the count of <see cref="bool"/>.
+    ///     Gets the count of <see cref="TableTransactionAction"/> in the collection.
     /// </summary>
     public int Count => _actions.Count;
 
@@ -23,7 +23,11 @@ public sealed class TransactionActionCollection : IReadOnlyCollection<TableTrans
     /// </summary>
     public bool Any => _actions.Count is not 0;
 
-    public IEnumerable<ITableEntity> Items => _actions.Select(x => x.Entity);
+    /// <summary>
+    ///     Lists the <see cref="TableTransactionAction"/>s in the collection.
+    /// </summary>
+    public IEnumerable<ITableEntity> Items
+        => _actions.Select(x => x.Entity);
 
     /// <summary>
     ///     Gets the enumerator for the collection of <see cref="TableTransactionAction"/>s.

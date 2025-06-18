@@ -2,7 +2,6 @@
 using WildGrowth.Core.Mediator;
 using WildGrowth.Core.Mediator.Behaviors.Abstractions;
 using WildGrowth.Domain.Events.Abstractions;
-using WildGrowth.Extensions;
 
 namespace WildGrowth.Infrastructure;
 

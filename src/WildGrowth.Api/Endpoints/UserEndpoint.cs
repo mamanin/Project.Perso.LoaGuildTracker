@@ -1,9 +1,6 @@
 ﻿using WildGrowth.Application.Commands;
 using WildGrowth.Application.Models.Responses;
-using WildGrowth.Application.Queries;
-using WildGrowth.Constants;
 using WildGrowth.Core.Mediator.Buses;
-using WildGrowth.Core.Mediator.Models;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Endpoints.Abstractions;
 using WildGrowth.Endpoints.Handlers;

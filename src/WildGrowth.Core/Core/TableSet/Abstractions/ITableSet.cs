@@ -38,7 +38,7 @@ public interface ITableSet<T> : ITableSet where T : class, ITableEntity
     /// <param name="rowKey"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<T?> GetAsync(string partitionKey, string rowKey, CancellationToken cancellationToken = default);
+    Task<T?> FindAsync(string partitionKey, string rowKey, CancellationToken cancellationToken = default);
 
     /// <summary>
     ///     Queries entities.
