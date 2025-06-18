@@ -13,9 +13,10 @@ internal abstract class NotificationHandlerExecutor
     /// </summary>
     /// <param name="notification"></param>
     /// <param name="serviceProvider"></param>
+    /// <param name="loggerService"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    public abstract Task Handle(INotification notification, IServiceProvider serviceProvider, CancellationToken cancellationToken = default);
+    public abstract Task Handle(INotification notification, IServiceProvider serviceProvider, ILoggerService loggerService, CancellationToken cancellationToken = default);
 }
 
 /// <summary>
@@ -25,17 +26,10 @@ internal abstract class NotificationHandlerExecutor
 internal class NotificationHandlerExecutor<TNotification> : NotificationHandlerExecutor
     where TNotification : INotification
 {
-    private readonly ILoggerService _loggerService;
-
-    public NotificationHandlerExecutor(ILoggerService loggerService)
-    {
-        _loggerService = loggerService ?? throw new ArgumentNullException(nameof(loggerService));
-    }
-
     /// <inheritdoc />
-    public override Task Handle(INotification notification, IServiceProvider serviceProvider, CancellationToken cancellationToken = default)
+    public override Task Handle(INotification notification, IServiceProvider serviceProvider, ILoggerService loggerService, CancellationToken cancellationToken = default)
     {
-        _loggerService.LogPublished<TNotification>();
+        loggerService.LogPublishing<INotification>();
         
         return Parallel.ForEachAsync(
             serviceProvider.GetServices<INotificationHandler<TNotification>>(),

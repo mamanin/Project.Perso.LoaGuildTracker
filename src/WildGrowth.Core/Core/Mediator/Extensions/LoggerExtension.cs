@@ -90,8 +90,8 @@ public static partial class LoggerExtension
 
     [LoggerMessage(
         EventId = 607004,
-        Message = "[{DateTime:yyyy-MM-dd HH:mm:ss}] Published notification '{MessageType}'",
-        EventName = nameof(PublishedMessage)
+        Message = "[{DateTime:yyyy-MM-dd HH:mm:ss}] Publishing notification '{MessageType}'",
+        EventName = nameof(PublishingMessage)
     )]
-    public static partial void PublishedMessage(this ILogger logger, LogLevel logLevel, DateTime dateTime, Type messageType);
+    public static partial void PublishingMessage(this ILogger logger, LogLevel logLevel, DateTime dateTime, Type messageType);
 }

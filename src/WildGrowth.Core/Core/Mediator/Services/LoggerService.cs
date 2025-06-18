@@ -32,7 +32,7 @@ public interface ILoggerService
     ///     Logs that a notification has been published.
     /// </summary>
     /// <typeparam name="T"></typeparam>
-    void LogPublished<T>();
+    void LogPublishing<T>();
 }
 
 /// <summary>
@@ -62,8 +62,8 @@ public class LoggerService : ILoggerService
         => LogIfEnabled(() => _logger.ErrorMessage(_configuration.ErrorLogLevel, DateTime.Now, typeof(T), exception.Message));
 
     /// <inheritdoc />
-    public void LogPublished<T>()
-        => LogIfEnabled(() => _logger.PublishedMessage(_configuration.PublishingLogLevel, DateTime.Now, typeof(T)));
+    public void LogPublishing<T>()
+        => LogIfEnabled(() => _logger.PublishingMessage(_configuration.PublishingLogLevel, DateTime.Now, typeof(T)));
 
     /// <summary>
     ///     Logs a message if logging is enabled in the <see cref="LoggerConfiguration"/>.
