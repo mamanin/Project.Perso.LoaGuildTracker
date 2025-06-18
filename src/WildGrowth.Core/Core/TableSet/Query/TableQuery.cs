@@ -79,14 +79,14 @@ public class TableQuery<TEntity> : IAsyncEnumerable<TEntity>
             clauseType = QueryClauseType.And;
 
         List<string> anyFilters = [];
-        
-        foreach (var value in values)
-        {
-            var filter = filterBuilder(new FilterCollection(), value);
-            anyFilters.Add(filter.ToQuery());
-        }
 
-        _filters.RegisterFilter(string.Join(" or ", anyFilters), clauseType);
+        anyFilters.AddRange(
+            values
+                .Select(value => filterBuilder(new FilterCollection(), value))
+                .Select(filter => filter.ToQuery())
+        );
+
+        _filters.RegisterFilter($"({string.Join(" or ", anyFilters)})", clauseType);
         return this;
     }
 }
