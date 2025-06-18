@@ -39,6 +39,7 @@ public class CharacterRepository : ICharacterRepository
         => await _characters
             .AsNoTracking()
             .Where(x => ids.Select(id => $"{DocumentType.CharacterDocument}|{id}").Contains(x.Id))
+            .OrderByDescending(x => x.ILvl)
             .ProjectTo<T>(_mapperProvider)
             .ToArrayAsync(cancellationToken);
 

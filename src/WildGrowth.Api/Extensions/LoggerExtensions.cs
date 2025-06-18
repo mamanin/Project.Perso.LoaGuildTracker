@@ -68,24 +68,24 @@ public static partial class LoggerExtension
     [LoggerMessage(
         206001,
         LogLevel.Information,
-        "The application is starting.",
+        "[{DateTime:yyyy-MM-dd HH:mm:ss}] The application is starting",
         EventName = nameof(InfoApplicationStarting)
     )]
-    public static partial void InfoApplicationStarting(this ILogger logger);
+    public static partial void InfoApplicationStarting(this ILogger logger, DateTime dateTime);
 
     [LoggerMessage(
         206002,
         LogLevel.Information,
-        "The application configuration is done.",
+        "[{DateTime:yyyy-MM-dd HH:mm:ss}] The application configuration is done",
         EventName = nameof(InfoApplicationConfigurationDone)
     )]
-    public static partial void InfoApplicationConfigurationDone(this ILogger logger);
+    public static partial void InfoApplicationConfigurationDone(this ILogger logger, DateTime dateTime);
 
     [LoggerMessage(
         206003,
         LogLevel.Information,
-        "The application is ready to serve requests.",
+        "[{DateTime:yyyy-MM-dd HH:mm:ss}] The application is ready to serve requests",
         EventName = nameof(InfoApplicationReady)
     )]
-    public static partial void InfoApplicationReady(this ILogger logger);
+    public static partial void InfoApplicationReady(this ILogger logger, DateTime dateTime);
 }

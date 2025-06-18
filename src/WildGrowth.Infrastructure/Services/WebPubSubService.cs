@@ -38,7 +38,7 @@ public class WebPubSubService : IBusinessEventService
     /// <inheritdoc />
     public Task PublishToChannelAsync<T>(string channel, T businessEvent, CancellationToken cancellationToken = default) where T : BusinessEvent
     {
-        _logger.InfoPublishingBusinessEvent(businessEvent.EventName);
+        _logger.InfoPublishingBusinessEvent(DateTime.Now, businessEvent.EventName);
 
         return _webPubSubServiceClient.SendToGroupAsync(
             channel,

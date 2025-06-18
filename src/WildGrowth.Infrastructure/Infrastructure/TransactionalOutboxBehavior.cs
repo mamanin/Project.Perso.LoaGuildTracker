@@ -46,22 +46,14 @@ public class TransactionalOutboxBehavior<TCommand, TResult> : PipelineBehavior<T
     /// <inheritdoc />
     protected override async ValueTask AfterAsync(TCommand request, TResult result, CancellationToken cancellationToken = default)
     {
-        _logger.DebugStartingTransaction();
-
-        _logger.DebugPublishingDomainEvents();
-
         foreach (var behavior in _transactionalOutboxBehaviors)
         {
             await behavior.PublishEventsAsync(cancellationToken);
         }
 
-        _logger.DebugSavingChanges();
-
         foreach (var behavior in _transactionalOutboxBehaviors)
         {
             await behavior.SaveDirectChangesAsync(cancellationToken);
         }
-
-        _logger.DebugTransactionCompleted();
     }
 }
