@@ -1,15 +1,15 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using WildGrowth.Core.Mediator.Services;
 
-namespace WildGrowth.Core.Mediator.Buses.Wrappers;
+namespace WildGrowth.Core.Mediator.Buses.Executors;
 
 /// <summary>
-///     Wrapper for handling <see cref="INotification"/>.
+///     Executor for handling <see cref="INotification"/>.
 /// </summary>
-internal abstract class NotificationHandlerWrapper
+internal abstract class NotificationHandlerExecutor
 {
     /// <summary>
-    ///     Handles the <see cref="INotification"/> by invoking all registered <see cref="INotificationHandler{TNotification}"/>.
+    ///     Handles the <see cref="INotification"/> by executing all registered <see cref="INotificationHandler{TNotification}"/>.
     /// </summary>
     /// <param name="notification"></param>
     /// <param name="serviceProvider"></param>
@@ -19,15 +19,15 @@ internal abstract class NotificationHandlerWrapper
 }
 
 /// <summary>
-///     Implementation of <see cref="NotificationHandlerWrapper"/> that handles <typeparamref name="TNotification"/>.
+///     Implementation of <see cref="NotificationHandlerExecutor"/> that execute <see cref="INotificationHandler{TNotification}"/>.
 /// </summary>
 /// <typeparam name="TNotification"></typeparam>
-internal class NotificationHandlerWrapper<TNotification> : NotificationHandlerWrapper
+internal class NotificationHandlerExecutor<TNotification> : NotificationHandlerExecutor
     where TNotification : INotification
 {
     private readonly ILoggerService _loggerService;
 
-    public NotificationHandlerWrapper(ILoggerService loggerService)
+    public NotificationHandlerExecutor(ILoggerService loggerService)
     {
         _loggerService = loggerService ?? throw new ArgumentNullException(nameof(loggerService));
     }
