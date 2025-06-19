@@ -41,7 +41,7 @@ public sealed class FilterCollection : IReadOnlyCollection<string>
     public void RegisterFilter(string filter, QueryClauseType? clauseType = null)
     {
         if (_filters.Count is not 0 && clauseType.HasValue)
-            _filters.Add(filter);
+            _filters.Add(clauseType.GetOperator());
 
         _filters.Add(filter);
     }
