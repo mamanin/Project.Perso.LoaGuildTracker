@@ -7,7 +7,7 @@ namespace WildGrowth.Core.TableSet.Contexts;
 /// <summary>
 ///     Context for interacting with a storage account.
 /// </summary>
-public class StorageAccountContext : IDisposable
+public class StorageAccountContext
 {
     /// <summary>
     ///     Service for creating <see cref="TableSet{T}"/>.
@@ -17,7 +17,7 @@ public class StorageAccountContext : IDisposable
     /// <summary>
     ///     Dictionary of <see cref="ITableSet"/> for the specified tables.
     /// </summary>
-    private Dictionary<(string TableName, Type Type), ITableSet>? _tables; // TODO: TableSetCollection += Dispose
+    private Dictionary<(string TableName, Type Type), ITableSet>? _tables; // TODO: ConcurrentDictionary or not ?
 
     /// <summary>
     ///     Initializes a new instance of the <see cref="StorageAccountContext"/> class.
@@ -79,39 +79,4 @@ public class StorageAccountContext : IDisposable
 
         return 1; // TODO: return number of affected rows
     }
-
-    #region Dispose
-
-    /// <summary>
-    ///     Indicates whether the resources used by the <see cref="StorageAccountContext"/> have been disposed.
-    /// </summary>
-    private bool _disposed;
-
-    /// <inheritdoc />
-    public void Dispose()
-    {
-        Dispose(true);
-        GC.SuppressFinalize(this);
-    }
-
-    /// <summary>
-    ///     Disposes the resources used by the <see cref="TableSet{T}"/>.
-    /// </summary>
-    /// <param name="disposing"></param>
-    private void Dispose(bool disposing)
-    {
-        if (_disposed)
-            return;
-
-        if (disposing)
-        {
-            // TODO: use collection of TableSet
-            foreach (var set in TablesSets)
-                set.Dispose();
-        }
-
-        _disposed = true;
-    }
-
-    #endregion
 }

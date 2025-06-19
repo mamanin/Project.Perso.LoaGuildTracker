@@ -146,32 +146,4 @@ public sealed class TableSet<T> : TableClient, ITableSet<T> where T : class, ITa
         => RegisterActions(entities.Select(entity => new TableTransactionAction(actionType, entity)));
 
     #endregion
-
-    #region Dispose
-
-    /// <summary>
-    ///     Indicates whether the resources used by the <see cref="TableSet{T}"/> have been disposed.
-    /// </summary>
-    private bool _disposed;
-
-    /// <inheritdoc />
-    public void Dispose()
-        => Dispose(true);
-
-    /// <summary>
-    ///     Disposes the resources used by the <see cref="TableSet{T}"/>.
-    /// </summary>
-    /// <param name="disposing"></param>
-    private void Dispose(bool disposing)
-    {
-        if (_disposed)
-            return;
-
-        if (disposing)
-            _transactionActions.Dispose();
-
-        _disposed = true;
-    }
-
-    #endregion
 }

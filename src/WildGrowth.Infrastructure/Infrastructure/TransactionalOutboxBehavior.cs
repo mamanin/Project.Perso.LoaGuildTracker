@@ -8,7 +8,7 @@ namespace WildGrowth.Infrastructure;
 /// <summary>
 ///     Transactional outbox behavior interface for publishing all the <see cref="IDomainEvent"/>.
 /// </summary>
-public interface ITransactionalOutboxHandler : IDisposable
+public interface ITransactionalOutboxHandler
 {
     /// <summary>
     ///     Publish the <see cref="IDomainEvent"/> registered in the unit of work scope.

@@ -6,12 +6,12 @@ namespace WildGrowth.Core.TableSet.Models;
 /// <summary>
 ///     Represents a collection of <see cref="TableTransactionAction"/>s.
 /// </summary>
-public sealed class TransactionActionCollection : IReadOnlyCollection<TableTransactionAction>, IDisposable
+public sealed class TransactionActionCollection : IReadOnlyCollection<TableTransactionAction>
 {
     /// <summary>
     ///     List of <see cref="TableTransactionAction"/>s.
     /// </summary>
-    private readonly List<TableTransactionAction> _actions = []; // TODO: check for is disposed
+    private readonly List<TableTransactionAction> _actions = [];
 
     /// <summary>
     ///     Gets the count of <see cref="TableTransactionAction"/> in the collection.
@@ -56,32 +56,4 @@ public sealed class TransactionActionCollection : IReadOnlyCollection<TableTrans
     /// <param name="transactionActions"></param>
     public void AddRange(IEnumerable<TableTransactionAction> transactionActions)
         => _actions.AddRange(transactionActions);
-
-    #region Dispose
-
-    /// <summary>
-    ///     Indicates whether the resources used by the <see cref="TransactionActionCollection"/> have been disposed.
-    /// </summary>
-    private bool _disposed;
-
-    /// <inheritdoc />
-    public void Dispose()
-        => Dispose(true);
-
-    /// <summary>
-    ///     Disposes the resources used by the <see cref="TransactionActionCollection"/>.
-    /// </summary>
-    /// <param name="disposing"></param>
-    private void Dispose(bool disposing)
-    {
-        if (_disposed)
-            return;
-
-        if (disposing)
-            _actions.Clear();
-
-        _disposed = true;
-    }
-
-    #endregion
 }

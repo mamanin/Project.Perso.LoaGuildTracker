@@ -91,8 +91,4 @@ public class TableContext : StorageAccountContext, ITransactionalOutboxHandler, 
             notifyingTableEntity.DomainEvents.Clear();
         }
     }
-
-    /// <inheritdoc />
-    ~TableContext()
-        => Dispose();
 }
