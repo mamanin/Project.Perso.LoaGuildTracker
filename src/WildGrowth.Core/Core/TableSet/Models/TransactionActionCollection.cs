@@ -26,8 +26,7 @@ public sealed class TransactionActionCollection : IReadOnlyCollection<TableTrans
     /// <summary>
     ///     Lists the <see cref="TableTransactionAction"/>s in the collection.
     /// </summary>
-    public IEnumerable<ITableEntity> Items
-        => _actions.Select(x => x.Entity);
+    public IEnumerable<ITableEntity> Items => _actions.Select(x => x.Entity);
 
     /// <summary>
     ///     Gets the enumerator for the collection of <see cref="TableTransactionAction"/>s.

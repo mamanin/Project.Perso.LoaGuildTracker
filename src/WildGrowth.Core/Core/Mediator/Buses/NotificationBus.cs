@@ -42,7 +42,8 @@ public class NotificationBus : INotificationBus
         Task Executor(CancellationToken ct = default)
         {
             var executorType = typeof(NotificationHandlerExecutor<>).MakeGenericType(notification.GetType());
-            var executor = (NotificationHandlerExecutor)(Activator.CreateInstance(executorType) ?? throw new InvalidOperationException($"Could not create wrapper for type {notification.GetType()}"));
+            var executor = (NotificationHandlerExecutor)
+                (Activator.CreateInstance(executorType) ?? throw new InvalidOperationException($"Could not create wrapper for type {notification.GetType()}"));
 
             return executor.Handle(notification, _serviceProvider, _loggerService, ct);
         }

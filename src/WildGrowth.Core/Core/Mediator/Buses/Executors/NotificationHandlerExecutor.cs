@@ -30,7 +30,7 @@ internal class NotificationHandlerExecutor<TNotification> : NotificationHandlerE
     public override Task Handle(INotification notification, IServiceProvider serviceProvider, ILoggerService loggerService, CancellationToken cancellationToken = default)
     {
         loggerService.LogPublishing<INotification>();
-        
+
         return Parallel.ForEachAsync(
             serviceProvider.GetServices<INotificationHandler<TNotification>>(),
             cancellationToken,
