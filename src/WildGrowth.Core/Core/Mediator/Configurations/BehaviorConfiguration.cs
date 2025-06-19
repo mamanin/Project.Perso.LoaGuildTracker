@@ -22,7 +22,7 @@ public class BehaviorConfiguration
     ///     When registering a behavior type, keep in mind that the behaviors will be executed in the order they are
     ///     registered. The first registered behavior will be executed first, followed by the second, and so on.
     /// </remarks>
-    public BehaviorConfiguration RegisterBehavior(Type behaviorType)
+    public void RegisterBehavior(Type behaviorType)
     {
         if (!behaviorType.IsGenericTypeDefinition && !behaviorType.IsSubclassOf(typeof(IPipelineBehavior<,>)))
         {
@@ -33,6 +33,5 @@ public class BehaviorConfiguration
         }
 
         BehaviorTypes.Add(behaviorType);
-        return this;
     }
 }

@@ -18,7 +18,7 @@ public interface IPipelineBehavior;
 ///     <see cref="PipelineBehavior{TRequest,TResult}.BeforeAsync"/>, <see cref="PipelineBehavior{TRequest,TResult}.AfterAsync"/>
 ///     and <see cref="PipelineBehavior{TRequest,TResult}.OnErrorAsync"/> methods, in your pipeline behavior.
 /// </remarks>
-public interface IPipelineBehavior<in TRequest, TResult> : IPipelineBehavior
+internal interface IPipelineBehavior<in TRequest, TResult> : IPipelineBehavior
     where TRequest : IRequest<TResult>
 {
     /// <summary>
