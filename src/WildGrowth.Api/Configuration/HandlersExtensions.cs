@@ -12,8 +12,7 @@ public static class HandlersExtensions
     ///     Sets up mediator for handling commands, queries, and notifications.
     /// </summary>
     /// <param name="services"></param>
-    public static void AddHandlingBuses(
-        this IServiceCollection services)
+    public static void AddHandlingBuses(this IServiceCollection services)
     {
         var applicationAssembly = typeof(ApplicationTargetAssembly).Assembly;
         var accessManagementAssembly = typeof(AccessManagementTargetAssembly).Assembly;
