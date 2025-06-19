@@ -17,7 +17,7 @@ public class StorageAccountContext
     /// <summary>
     ///     Dictionary of <see cref="ITableSet"/> for the specified tables.
     /// </summary>
-    private Dictionary<(string TableName, Type Type), ITableSet>? _tables; // TODO: ConcurrentDictionary or not ?
+    private Dictionary<(string TableName, Type Type), ITableSet>? _tables;
 
     /// <summary>
     ///     Initializes a new instance of the <see cref="StorageAccountContext"/> class.
@@ -65,18 +65,10 @@ public class StorageAccountContext
     ///     Submits the registered transaction actions.
     /// </summary>
     /// <param name="cancellationToken"></param>
-    protected async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
-    {
-        _tables ??= [];
-
-        foreach (var (_, set) in _tables)
-        {
-            if (!set.HasTransactionActions)
-                continue;
-
-            await set.SaveChangesAsync(cancellationToken);
-        }
-
-        return 1; // TODO: return number of affected rows
-    }
+    protected Task SaveChangesAsync(CancellationToken cancellationToken = default)
+        => Parallel.ForEachAsync(
+            (_tables ?? []).Values.Where(t => t.HasTransactionActions),
+            cancellationToken,
+            async (table, token) => await table.SaveChangesAsync(token)
+        );
 }
