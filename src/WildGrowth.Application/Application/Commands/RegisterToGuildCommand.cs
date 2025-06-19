@@ -1,10 +1,10 @@
 ﻿using FluentValidation;
-using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Models.Exceptions;
 using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
+using WildGrowth.Core.Mediator;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Extensions;
@@ -17,14 +17,14 @@ namespace WildGrowth.Application.Commands;
 /// <summary>
 ///     Command to register a user to a guild.
 /// </summary>
-public class RegisterToGuildCommand : InjectableObjectIdRequest, IRequest<GuildResponse>
+public class RegisterToGuildCommand : InjectableObjectIdRequest, ICommand<GuildResponse>
 {
     [FromBody]
     public required RegisterToGuildRequest Body { get; init; }
 }
 
 /// <summary>
-///     Validator for the <see cref="RegisterToGuildCommand" />.
+///     Validator for the <see cref="RegisterToGuildCommand"/>.
 /// </summary>
 public class RegisterToGuildCommandValidator : AbstractValidator<RegisterToGuildCommand>
 {
@@ -41,14 +41,14 @@ public class RegisterToGuildCommandValidator : AbstractValidator<RegisterToGuild
 }
 
 /// <summary>
-///     Handler for the <see cref="RegisterToGuildCommand" />.
+///     Handler for the <see cref="RegisterToGuildCommand"/>.
 /// </summary>
-public class RegisterToGuildCommandHandler : IRequestHandler<RegisterToGuildCommand, GuildResponse>
+public class RegisterToGuildCommandHandler : ICommandHandler<RegisterToGuildCommand, GuildResponse>
 {
     private readonly IGuildSharedCodeRepository _guildSharedCodeRepository;
-    private readonly IUserRepository _userRepository;
-    private readonly IUserGuildRelationRepository _userGuildRelationRepository;
     private readonly IMapperProvider _mapperProvider;
+    private readonly IUserGuildRelationRepository _userGuildRelationRepository;
+    private readonly IUserRepository _userRepository;
 
     public RegisterToGuildCommandHandler(
         IGuildSharedCodeRepository guildSharedCodeRepository,
@@ -63,19 +63,19 @@ public class RegisterToGuildCommandHandler : IRequestHandler<RegisterToGuildComm
     }
 
     /// <inheritdoc />
-    public async Task<GuildResponse> Handle(RegisterToGuildCommand request, CancellationToken cancellationToken = default)
+    public async Task<GuildResponse> HandleAsync(RegisterToGuildCommand command, CancellationToken cancellationToken = default)
     {
         var guild = await _guildSharedCodeRepository
-            .GetByCodeAsync(request.Body.SharedCode, cancellationToken);
+            .GetByCodeAsync(command.Body.SharedCode, cancellationToken);
 
         if (guild is null)
-            throw new NotFoundException($"Unable to find a {nameof(Guild)} with the code {request.Body.SharedCode}");
+            throw new NotFoundException($"Unable to find a {nameof(Guild)} with the code {command.Body.SharedCode}");
 
         var user = await _userRepository
-            .GetEntityAsync(request.UserId, cancellationToken);
+            .GetEntityAsync(command.UserId, cancellationToken);
 
         if (user is null)
-            throw new NotFoundException(nameof(User), request.UserId);
+            throw new NotFoundException(nameof(User), command.UserId);
 
         _userGuildRelationRepository.Create(
             UserGuildRelation.Create(

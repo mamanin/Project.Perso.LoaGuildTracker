@@ -8,7 +8,8 @@ namespace WildGrowth.Repositories.Tables;
 public interface IUserAccessRoleRepository
 {
     /// <summary>
-    ///     Gets a list of <see cref="UserAccessRole"/> by its <see cref="UserAccessRole.UserId"/> for a given list of <see cref="UserAccessRole.Path"/>.
+    ///     Gets a list of <see cref="UserAccessRole"/> by its <see cref="UserAccessRole.UserId"/> for a given list of
+    ///     <see cref="UserAccessRole.Path"/>.
     /// </summary>
     /// <param name="userId"></param>
     /// <param name="paths"></param>
@@ -17,7 +18,8 @@ public interface IUserAccessRoleRepository
     Task<UserAccessRole[]> GetUserAccessRolesAsync(Guid userId, string[] paths, CancellationToken cancellationToken = default);
 
     /// <summary>
-    ///     Gets a list of <see cref="UserAccessRole"/> by its <see cref="UserAccessRole.UserId"/> starting with a given list of <see cref="UserAccessRole.Path"/>.
+    ///     Gets a list of <see cref="UserAccessRole"/> by its <see cref="UserAccessRole.UserId"/> starting with a given list
+    ///     of <see cref="UserAccessRole.Path"/>.
     /// </summary>
     /// <param name="userId"></param>
     /// <param name="paths"></param>

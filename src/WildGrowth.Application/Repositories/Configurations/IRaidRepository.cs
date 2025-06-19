@@ -15,7 +15,7 @@ public interface IRaidRepository
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
     Task<bool> ExistsAsync(string raidType, CancellationToken cancellationToken = default);
-    
+
     /// <summary>
     ///     Get all <see cref="Raid"/> entities.
     /// </summary>

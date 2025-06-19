@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Models.Exceptions;
 using WildGrowth.Application.Models.Responses;
+using WildGrowth.Core.Mediator;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Extensions;
@@ -20,7 +21,7 @@ public class GetGuildSharedCodeQuery : IQuery<GuildSharedCodeResponse>
 }
 
 /// <summary>
-///     Validator for the <see cref="GetGuildSharedCodeQuery" />.
+///     Validator for the <see cref="GetGuildSharedCodeQuery"/>.
 /// </summary>
 public class GetGuildSharedCodeQueryValidator : AbstractValidator<GetGuildSharedCodeQuery>
 {
@@ -33,7 +34,7 @@ public class GetGuildSharedCodeQueryValidator : AbstractValidator<GetGuildShared
 }
 
 /// <summary>
-///     Handler for the <see cref="GetGuildSharedCodeQuery" />.
+///     Handler for the <see cref="GetGuildSharedCodeQuery"/>.
 /// </summary>
 public class GetGuildSharedCodeQueryHandler : IQueryHandler<GetGuildSharedCodeQuery, GuildSharedCodeResponse>
 {

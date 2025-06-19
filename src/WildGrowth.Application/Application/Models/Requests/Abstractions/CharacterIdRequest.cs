@@ -11,7 +11,7 @@ public abstract class CharacterIdRequest
 }
 
 /// <summary>
-///     Validator for the <see cref="CharacterIdRequest" />.
+///     Validator for the <see cref="CharacterIdRequest"/>.
 /// </summary>
 public class CharacterIdRequestValidator : AbstractValidator<CharacterIdRequest>
 {

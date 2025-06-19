@@ -11,9 +11,9 @@ namespace WildGrowth.Endpoints.Handlers;
 /// </summary>
 public class AccessManagementHandler : IEndpointFilter
 {
+    private readonly ActionType? _actionType;
     private readonly IAuthenticationService _authenticationService;
     private readonly string[] _permission;
-    private readonly ActionType? _actionType;
 
     /// <summary>
     ///     Obtain an instance of <see cref="AccessManagementHandler"/>.

@@ -1,9 +1,9 @@
 ﻿using FluentValidation;
-using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
+using WildGrowth.Core.Mediator;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Extensions;
 using WildGrowth.Providers;
@@ -14,14 +14,14 @@ namespace WildGrowth.Application.Commands;
 /// <summary>
 ///     Command to create a new character.
 /// </summary>
-public class CreateCharacterCommand : InjectableObjectIdRequest, IRequest<CharacterResponse>
+public class CreateCharacterCommand : InjectableObjectIdRequest, ICommand<CharacterResponse>
 {
     [FromBody]
     public required CreateCharacterRequest Body { get; init; }
 }
 
 /// <summary>
-///     Validator for the <see cref="CreateCharacterCommand" />.
+///     Validator for the <see cref="CreateCharacterCommand"/>.
 /// </summary>
 public class CreateCharacterCommandValidator : AbstractValidator<CreateCharacterCommand>
 {
@@ -38,12 +38,12 @@ public class CreateCharacterCommandValidator : AbstractValidator<CreateCharacter
 }
 
 /// <summary>
-///     Handler for the <see cref="CreateCharacterCommand" />.
+///     Handler for the <see cref="CreateCharacterCommand"/>.
 /// </summary>
-public class CreateCharacterCommandHandler : IRequestHandler<CreateCharacterCommand, CharacterResponse>
+public class CreateCharacterCommandHandler : ICommandHandler<CreateCharacterCommand, CharacterResponse>
 {
-    private readonly IMapperProvider _mapperProvider;
     private readonly ICharacterRepository _characterRepository;
+    private readonly IMapperProvider _mapperProvider;
 
     public CreateCharacterCommandHandler(
         IMapperProvider mapperProvider,
@@ -54,14 +54,15 @@ public class CreateCharacterCommandHandler : IRequestHandler<CreateCharacterComm
     }
 
     /// <inheritdoc />
-    public async Task<CharacterResponse> Handle(CreateCharacterCommand request, CancellationToken cancellationToken = default)
+    public async Task<CharacterResponse> HandleAsync(CreateCharacterCommand command, CancellationToken cancellationToken = default)
     {
         var character = await _characterRepository.CreateAsync(
             Character.Create(
-                request.UserId,
-                request.Body.Name,
-                request.Body.ClassType,
-                request.Body.ILvl),
+                command.UserId,
+                command.Body.Name,
+                command.Body.ClassType,
+                command.Body.ILvl
+            ),
             cancellationToken
         );
 

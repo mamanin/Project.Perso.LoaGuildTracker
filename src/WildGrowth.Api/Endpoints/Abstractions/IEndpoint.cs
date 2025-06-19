@@ -8,23 +8,23 @@ namespace WildGrowth.Endpoints.Abstractions;
 public interface IEndpoint
 {
     /// <summary>
-    ///     Register the endpoint to the given <see cref="IEndpointRouteBuilder" />.
+    ///     Register the endpoint to the given <see cref="IEndpointRouteBuilder"/>.
     /// </summary>
     /// <param name="endpoints"></param>
     static abstract void Register(IEndpointRouteBuilder endpoints);
 }
 
 /// <summary>
-///     Extension methods for <see cref="IEndpointRouteBuilder" /> dedicated to <see cref="IEndpoint" /> objects.
+///     Extension methods for <see cref="IEndpointRouteBuilder"/> dedicated to <see cref="IEndpoint"/> objects.
 /// </summary>
 public static class EndpointServiceCollectionExtensions
 {
     /// <summary>
-    ///     Retrieves all endpoints defined by <see cref="IEndpoint" /> in the current executing assembly and register them automatically to the given.
-    ///     <see cref="IEndpointRouteBuilder" />.
+    ///     Retrieves all endpoints defined by <see cref="IEndpoint"/> in the current executing assembly and register them
+    ///     automatically to the given.
+    ///     <see cref="IEndpointRouteBuilder"/>.
     /// </summary>
     /// <param name="endpoints">The endpoint route builder to register endpoints in.</param>
-    /// <returns></returns>
     public static void MapAllEndpoints(this IEndpointRouteBuilder endpoints)
     {
         // Retrieve all handlers independently of their types and their implementations

@@ -1,37 +1,47 @@
-﻿using MediatR;
-using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
+﻿using Microsoft.Extensions.Options;
+using WildGrowth.Core.Mediator.Buses;
+using WildGrowth.Core.TableSet.Abstractions;
+using WildGrowth.Core.TableSet.Contexts;
+using WildGrowth.Core.TableSet.Services;
 using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Domain.Entities.Tables.Abstractions;
 using WildGrowth.Domain.Events.Abstractions;
-using WildGrowth.Extensions;
-using WildGrowth.Infrastructure.Behaviors;
-using WildGrowth.Infrastructure.Clients;
-using WildGrowth.Infrastructure.Contexts;
+using WildGrowth.Infrastructure;
 using WildGrowth.Options;
-using WildGrowth.Repositories.Tables.Clients;
 
 namespace WildGrowth.Persistence;
 
 /// <summary>
-///     Implementation of <see cref="ITableContext"/> and <see cref="IUnitOfWorkTableBehavior"/> that provides a way to register and publish <see cref="DomainEvent"/>.
+///     Implementation of <see cref="ITableContext"/> and <see cref="ITransactionalOutboxHandler"/> that provides a way to
+///     register and publish <see cref="DomainEvent"/>.
 /// </summary>
-public class TableContext : StorageAccountContext, ITableContext, IUnitOfWorkTableBehavior
+public class TableContext : StorageAccountContext, ITransactionalOutboxHandler, ITableContext
 {
+    /// <summary>
+    ///     Publisher for the <see cref="TableContext"/>.
+    /// </summary>
+    private readonly INotificationBus _bus;
+
     /// <summary>
     ///     Options for the <see cref="TableContext"/>.
     /// </summary>
     private readonly IOptions<TableStorageOptions> _options;
 
     /// <summary>
-    ///     Logger for the <see cref="TableContext"/>.
+    ///     Initializes a new instance of the <see cref="TableContext"/> class.
     /// </summary>
-    private readonly ILogger<TableContext> _logger;
-
-    /// <summary>
-    ///     Publisher for the <see cref="TableContext"/>.
-    /// </summary>
-    private readonly IPublisher _publisher;
+    /// <param name="tableSetService"></param>
+    /// <param name="bus"></param>
+    /// <param name="options"></param>
+    public TableContext(
+        TableSetService tableSetService,
+        INotificationBus bus,
+        IOptions<TableStorageOptions> options)
+        : base(tableSetService)
+    {
+        _bus = bus ?? throw new ArgumentNullException(nameof(bus));
+        _options = options ?? throw new ArgumentNullException(nameof(options));
+    }
 
     /// <inheritdoc />
     public ITableSet<GuildCharacterRelation> GuildCharacterRelations => Set<GuildCharacterRelation>(_options.Value.GuildCharacterTableName);
@@ -48,32 +58,16 @@ public class TableContext : StorageAccountContext, ITableContext, IUnitOfWorkTab
     /// <inheritdoc />
     public ITableSet<UserAccessRole> UserAccessRoles => Set<UserAccessRole>(_options.Value.UserAccessRolesTableName);
 
-    /// <summary>
-    ///     Initializes a new instance of the <see cref="TableContext"/> class.
-    /// </summary>
-    /// <param name="tableSetService"></param>
-    /// <param name="logger"></param>
-    /// <param name="publisher"></param>
-    /// <param name="options"></param>
-    public TableContext(
-        TableSetService tableSetService,
-        ILogger<TableContext> logger,
-        IPublisher publisher,
-        IOptions<TableStorageOptions> options)
-        : base(tableSetService)
+    /// <inheritdoc />
+    public async Task PublishEventsAsync(CancellationToken cancellationToken = default)
     {
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
-        _publisher = publisher ?? throw new ArgumentNullException(nameof(publisher));
-        _options = options ?? throw new ArgumentNullException(nameof(options));
+        foreach (var tableSet in TablesSets)
+            await PublishEventsAsync(tableSet, cancellationToken);
     }
 
     /// <inheritdoc />
-    public async Task SaveChangesAndPublishEventsAsync(CancellationToken cancellationToken = default)
-    {
-        await Task.WhenAll(TablesSets.Select(tableSet => PublishEventsAsync(tableSet, cancellationToken)));
-
-        await SaveChangesAsync(cancellationToken);
-    }
+    public Task SaveDirectChangesAsync(CancellationToken cancellationToken = default)
+        => SaveChangesAsync(cancellationToken);
 
     /// <summary>
     ///     Publishes <see cref="IDomainEvent"/> for a <see cref="ITableSet{T}"/>.
@@ -89,8 +83,7 @@ public class TableContext : StorageAccountContext, ITableContext, IUnitOfWorkTab
 
         foreach (var domainEvent in notifyingTableEntities.SelectMany(e => e.DomainEvents))
         {
-            _logger.InfoPublishingDomainEvent(domainEvent.GetType().Name);
-            await _publisher.Publish(domainEvent, cancellationToken);
+            await _bus.PublishAsync(domainEvent, cancellationToken);
         }
 
         foreach (var notifyingTableEntity in notifyingTableEntities)

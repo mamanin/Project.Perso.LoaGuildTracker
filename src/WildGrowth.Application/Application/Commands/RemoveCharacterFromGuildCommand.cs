@@ -1,7 +1,8 @@
 ﻿using FluentValidation;
-using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Models.Requests.Abstractions;
+using WildGrowth.Core.Mediator;
+using WildGrowth.Core.Mediator.Models;
 using WildGrowth.Repositories.Tables;
 
 namespace WildGrowth.Application.Commands;
@@ -9,7 +10,7 @@ namespace WildGrowth.Application.Commands;
 /// <summary>
 ///     Command to remove a character from a guild.
 /// </summary>
-public class RemoveCharacterFromGuildCommand : InjectableObjectIdRequest, IRequest<Unit>
+public class RemoveCharacterFromGuildCommand : InjectableObjectIdRequest, ICommand<Unit>
 {
     [FromRoute(Name = nameof(GuildId))]
     public required Guid GuildId { get; init; }
@@ -19,7 +20,7 @@ public class RemoveCharacterFromGuildCommand : InjectableObjectIdRequest, IReque
 }
 
 /// <summary>
-///     Validator for the <see cref="RemoveCharacterFromGuildCommand" />.
+///     Validator for the <see cref="RemoveCharacterFromGuildCommand"/>.
 /// </summary>
 public class RemoveCharacterFromGuildCommandValidator : AbstractValidator<RemoveCharacterFromGuildCommand>
 {
@@ -40,9 +41,9 @@ public class RemoveCharacterFromGuildCommandValidator : AbstractValidator<Remove
 }
 
 /// <summary>
-///     Handler for the <see cref="RemoveCharacterFromGuildCommand" />.
+///     Handler for the <see cref="RemoveCharacterFromGuildCommand"/>.
 /// </summary>
-public class RemoveCharacterFromGuildCommandHandler : IRequestHandler<RemoveCharacterFromGuildCommand, Unit>
+public class RemoveCharacterFromGuildCommandHandler : ICommandHandler<RemoveCharacterFromGuildCommand, Unit>
 {
     private readonly IGuildCharacterRelationRepository _guildCharacterRelationRepository;
 
@@ -53,10 +54,10 @@ public class RemoveCharacterFromGuildCommandHandler : IRequestHandler<RemoveChar
     }
 
     /// <inheritdoc />
-    public async Task<Unit> Handle(RemoveCharacterFromGuildCommand request, CancellationToken cancellationToken = default)
+    public async Task<Unit> HandleAsync(RemoveCharacterFromGuildCommand command, CancellationToken cancellationToken = default)
     {
         var relation = await _guildCharacterRelationRepository
-            .GetAsync(request.GuildId, request.CharacterId, cancellationToken);
+            .GetAsync(command.GuildId, command.CharacterId, cancellationToken);
 
         if (relation is null)
             return Unit.Value;

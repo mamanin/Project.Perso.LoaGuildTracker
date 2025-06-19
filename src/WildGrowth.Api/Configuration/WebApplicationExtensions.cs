@@ -12,7 +12,6 @@ public static class WebApplicationExtensions
     ///     Configure the application middlewares.
     /// </summary>
     /// <param name="app">Web application.</param>
-    /// <returns></returns>
     public static void ConfigureMiddlewares(this WebApplication app)
     {
         // Use the CORS middleware.

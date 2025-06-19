@@ -3,7 +3,7 @@
 /// <summary>
 ///     Constants for event names.
 /// </summary>
-public class EventNames
+public static class EventNames
 {
     public const string CharacterTrackerUpdated = "CharacterTrackerUpdated";
     public const string GuildCharacterRegistrationCreated = "GuildCharacterRegistrationCreated";

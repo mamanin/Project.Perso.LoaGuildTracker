@@ -1,6 +1,7 @@
 ﻿using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Models.Responses;
+using WildGrowth.Core.Mediator;
 using WildGrowth.Extensions;
 using WildGrowth.Providers;
 using WildGrowth.Repositories.AppData;
@@ -18,7 +19,7 @@ public class GetTrackersByGuildQuery : IQuery<IEnumerable<UserTrackerResponse>>
 }
 
 /// <summary>
-///     Validator for the <see cref="GetTrackersByGuildQuery" />.
+///     Validator for the <see cref="GetTrackersByGuildQuery"/>.
 /// </summary>
 public class GetTrackersByGuildQueryValidator : AbstractValidator<GetTrackersByGuildQuery>
 {
@@ -31,13 +32,13 @@ public class GetTrackersByGuildQueryValidator : AbstractValidator<GetTrackersByG
 }
 
 /// <summary>
-///     Handler for the <see cref="GetTrackersByGuildQuery" />.
+///     Handler for the <see cref="GetTrackersByGuildQuery"/>.
 /// </summary>
 public class GetTrackersByGuildQueryHandler : IQueryHandler<GetTrackersByGuildQuery, IEnumerable<UserTrackerResponse>>
 {
-    private readonly ICharacterRepository _characterRepository;
-    private readonly IGuildCharacterRelationRepository _guildCharacterRelationRepository;
     private readonly IUserGuildRelationRepository _userGuildRelationRepository;
+    private readonly IGuildCharacterRelationRepository _guildCharacterRelationRepository;
+    private readonly ICharacterRepository _characterRepository;
     private readonly IMapperProvider _mapperProvider;
 
     public GetTrackersByGuildQueryHandler(
@@ -71,10 +72,9 @@ public class GetTrackersByGuildQueryHandler : IQueryHandler<GetTrackersByGuildQu
             cancellationToken
         );
 
-        return usersRelation.Select(
-            user => user
-                .MapTo<UserTrackerResponse>(_mapperProvider)
-                .RegisterCharacters(charactersRelation, charactersDetails)
+        return usersRelation.Select(user => user
+            .MapTo<UserTrackerResponse>(_mapperProvider)
+            .RegisterCharacters(charactersRelation, charactersDetails)
         );
     }
 }

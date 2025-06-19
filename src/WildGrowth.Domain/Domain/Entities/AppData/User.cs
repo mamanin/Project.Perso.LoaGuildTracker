@@ -9,6 +9,9 @@ namespace WildGrowth.Domain.Entities.AppData;
 /// </summary>
 public record User : DocumentEntity
 {
+    // EF Private constructor.
+    private User() { }
+
     /// <inheritdoc />
     public override DocumentType DocumentType { get; protected init; } = DocumentType.UserDocument;
 
@@ -25,9 +28,6 @@ public record User : DocumentEntity
     ///     Pseudo of the user.
     /// </summary>
     public required string Pseudo { get; init; }
-
-    // EF Private constructor.
-    private User() { }
 
     /// <summary>
     ///     Create a new <see cref="User"/>.

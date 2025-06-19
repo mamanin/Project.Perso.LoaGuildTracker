@@ -1,11 +1,12 @@
 ﻿using FluentValidation;
-using MediatR;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
+using WildGrowth.Core.Mediator;
 
 namespace WildGrowth.Application.Models.Requests.Abstractions;
 
 /// <summary>
-///     Enable the <see cref="IQuery{TResponse}"/> or the <see cref="IRequest{TResponse}"/> to be able to inject the user id.
+///     Enable the <see cref="IQuery{TResult}"/> or the <see cref="IRequest{TResponse}"/> to be able to inject the user
+///     id.
 ///     <see>
 ///         <cref>OidInjectorHandlerRouteHandlerBuilderExtensions.InjectObjectId</cref>
 ///     </see>

@@ -1,5 +1,5 @@
-﻿using MediatR;
-using WildGrowth.AccessManagement.Factory;
+﻿using WildGrowth.AccessManagement.Factory;
+using WildGrowth.Core.Mediator;
 using WildGrowth.Domain.Events;
 using WildGrowth.Repositories.Tables;
 
@@ -22,7 +22,7 @@ public class GuildCharacterRegistrationRemovedEventHandler : INotificationHandle
     }
 
     /// <inheritdoc />
-    public async Task Handle(GuildCharacterRegistrationRemovedEvent notification, CancellationToken cancellationToken = default)
+    public async Task HandleAsync(GuildCharacterRegistrationRemovedEvent notification, CancellationToken cancellationToken = default)
     {
         var result = await _userAccessRoleRepository.GetUserAccessRolesWithBaseAsync(
             notification.UserId,

@@ -4,8 +4,4 @@
         <ProjectReference Include="..\WildGrowth.Domain\WildGrowth.Domain.csproj"/>
     </ItemGroup>
 
-    <ItemGroup>
-        <PackageReference Include="MediatR"/>
-    </ItemGroup>
-
 </Project>

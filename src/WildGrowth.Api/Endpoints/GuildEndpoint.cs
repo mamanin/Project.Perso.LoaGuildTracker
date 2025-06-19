@@ -1,9 +1,10 @@
 ﻿using WildGrowth.AccessManagement.Types;
-using WildGrowth.Application;
 using WildGrowth.Application.Commands;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Queries;
 using WildGrowth.Constants;
+using WildGrowth.Core.Mediator.Buses;
+using WildGrowth.Core.Mediator.Models;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Endpoints.Abstractions;
 using WildGrowth.Endpoints.Handlers;
@@ -31,7 +32,7 @@ public class GuildEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result = await bus.SendQueryAsync<GetGuildsQuery, Dictionary<Guid, string>>(
+                    var result = await bus.InvokeAsync<GetGuildsQuery, Dictionary<Guid, string>>(
                         query,
                         cancellationToken
                     );
@@ -58,7 +59,7 @@ public class GuildEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result = await bus.SendQueryAsync<GetGuildQuery, GuildResponse>(
+                    var result = await bus.InvokeAsync<GetGuildQuery, GuildResponse>(
                         query,
                         cancellationToken
                     );
@@ -84,7 +85,7 @@ public class GuildEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result = await bus.SendQueryAsync<GetGuildSharedCodeQuery, GuildSharedCodeResponse>(
+                    var result = await bus.InvokeAsync<GetGuildSharedCodeQuery, GuildSharedCodeResponse>(
                         query,
                         cancellationToken
                     );
@@ -110,7 +111,7 @@ public class GuildEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result = await bus.SendQueryAsync<GetUserCharactersByGuildQuery, Dictionary<Guid, string>>(
+                    var result = await bus.InvokeAsync<GetUserCharactersByGuildQuery, Dictionary<Guid, string>>(
                         query,
                         cancellationToken
                     );
@@ -136,7 +137,7 @@ public class GuildEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result = await bus.SendQueryAsync<GetTrackersByGuildQuery, IEnumerable<UserTrackerResponse>>(
+                    var result = await bus.InvokeAsync<GetTrackersByGuildQuery, IEnumerable<UserTrackerResponse>>(
                         query,
                         cancellationToken
                     );
@@ -161,7 +162,7 @@ public class GuildEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result = await bus.SendQueryAsync<GetGuildPubSubTokenQuery, PubSubConnexionResponse>(
+                    var result = await bus.InvokeAsync<GetGuildPubSubTokenQuery, PubSubConnexionResponse>(
                         query,
                         cancellationToken
                     );
@@ -187,7 +188,7 @@ public class GuildEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result = await bus.SendCommandAsync(
+                    var result = await bus.InvokeAsync<CreateGuildCommand, GuildResponse>(
                         command,
                         cancellationToken
                     );
@@ -213,7 +214,7 @@ public class GuildEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result = await bus.SendCommandAsync(
+                    var result = await bus.InvokeAsync<RegisterToGuildCommand, GuildResponse>(
                         command,
                         cancellationToken
                     );
@@ -240,7 +241,7 @@ public class GuildEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    await bus.SendCommandAsync(
+                    await bus.InvokeAsync<RegisterCharacterToGuildCommand, Unit>(
                         command,
                         cancellationToken
                     );
@@ -266,7 +267,7 @@ public class GuildEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    await bus.SendCommandAsync(
+                    await bus.InvokeAsync<RemoveCharacterFromGuildCommand, Unit>(
                         command,
                         cancellationToken
                     );

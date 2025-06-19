@@ -1,7 +1,7 @@
-﻿using WildGrowth.Application;
-using WildGrowth.Application.Models.Responses;
+﻿using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Queries;
 using WildGrowth.Constants;
+using WildGrowth.Core.Mediator.Buses;
 using WildGrowth.Domain.Entities.Configurations.Abstractions;
 using WildGrowth.Endpoints.Abstractions;
 using WildGrowth.Endpoints.Handlers;
@@ -29,7 +29,7 @@ public class ConfigurationEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result = await bus.SendQueryAsync<GetRaidsConfigurationQuery, ConfigurationListResponse<RaidResponse>>(
+                    var result = await bus.InvokeAsync<GetRaidsConfigurationQuery, ConfigurationListResponse<RaidResponse>>(
                         query,
                         cancellationToken
                     );
@@ -54,7 +54,7 @@ public class ConfigurationEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result = await bus.SendQueryAsync<GetClassesConfigurationQuery, ConfigurationListResponse<ClassResponse>>(
+                    var result = await bus.InvokeAsync<GetClassesConfigurationQuery, ConfigurationListResponse<ClassResponse>>(
                         query,
                         cancellationToken
                     );

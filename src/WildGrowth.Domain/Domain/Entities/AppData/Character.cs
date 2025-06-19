@@ -11,6 +11,9 @@ namespace WildGrowth.Domain.Entities.AppData;
 /// </summary>
 public record Character : DocumentEntity
 {
+    // EF Private constructor.
+    private Character() { }
+
     /// <inheritdoc />
     public override DocumentType DocumentType { get; protected init; } = DocumentType.CharacterDocument;
 
@@ -47,9 +50,6 @@ public record Character : DocumentEntity
     ///     Raid tracker items.
     /// </summary>
     public required ICollection<TrackerItem> Tracker { get; init; } = [];
-
-    // EF Private constructor.
-    private Character() { }
 
     /// <summary>
     ///     Create a new <see cref="Character"/>.

@@ -4,7 +4,7 @@ using WildGrowth.Extensions;
 namespace WildGrowth.Endpoints.Handlers;
 
 /// <summary>
-///     Validation filter using FluentValidation <see cref="IValidator{T}" />.
+///     Validation filter using FluentValidation <see cref="IValidator{T}"/>.
 ///     Must be used at the endpoint definition level.
 /// </summary>
 /// <typeparam name="T"></typeparam>
@@ -13,7 +13,7 @@ public class ValidationHandler<T> : IEndpointFilter where T : class
     private readonly IValidator<T> _validator;
 
     /// <summary>
-    ///     Obtain an instance of <see cref="IValidator{T}" />.
+    ///     Obtain an instance of <see cref="IValidator{T}"/>.
     /// </summary>
     /// <param name="validator"></param>
     public ValidationHandler(IValidator<T> validator)
@@ -39,7 +39,7 @@ public class ValidationHandler<T> : IEndpointFilter where T : class
 }
 
 /// <summary>
-///     Validator handler extensions for <see cref="RouteHandlerBuilder" />.
+///     Validator handler extensions for <see cref="RouteHandlerBuilder"/>.
 /// </summary>
 public static class ValidationHandlerRouteHandlerBuilderExtensions
 {

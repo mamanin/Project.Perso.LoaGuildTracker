@@ -9,7 +9,8 @@ namespace WildGrowth.Extensions;
 /// </summary>
 /// <remarks>
 ///     <para>
-///         In this layer logs should be formatted as follows {LogLevel}{Project}{XXX} with th two last digit representing the log id
+///         In this layer logs should be formatted as follows {LogLevel}{Project}{XXX} with th two last digit representing
+///         the log unique id
 ///     </para>
 ///     <para>
 ///         LogLevels:
@@ -58,40 +59,19 @@ namespace WildGrowth.Extensions;
 ///             <item>
 ///                 <description>Api: 06</description>
 ///             </item>
+///             <item>
+///                 <description>Core: 07</description>
+///             </item>
 ///         </list>
 ///     </para>
 /// </remarks>
 public static partial class LoggerExtension
 {
     [LoggerMessage(
-        102001,
-        LogLevel.Debug,
-        "Saving changes to database.",
-        EventName = nameof(DebugSavingChanges)
-    )]
-    public static partial void DebugSavingChanges(this ILogger logger);
-
-    [LoggerMessage(
-        102002,
-        LogLevel.Debug,
-        "Publishing domain events.",
-        EventName = nameof(DebugPublishingDomainEvents)
-    )]
-    public static partial void DebugPublishingDomainEvents(this ILogger logger);
-
-    [LoggerMessage(
         202001,
         LogLevel.Information,
-        "Publishing domain event: {eventName}.",
-        EventName = nameof(InfoPublishingDomainEvent)
-    )]
-    public static partial void InfoPublishingDomainEvent(this ILogger logger, string eventName);
-
-    [LoggerMessage(
-        202002,
-        LogLevel.Information,
-        "Publishing business event: {eventName}.",
+        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Publishing business event: {eventName}",
         EventName = nameof(InfoPublishingBusinessEvent)
     )]
-    public static partial void InfoPublishingBusinessEvent(this ILogger logger, string eventName);
+    public static partial void InfoPublishingBusinessEvent(this ILogger logger, DateTime dateTime, string eventName);
 }

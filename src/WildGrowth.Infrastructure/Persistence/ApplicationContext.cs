@@ -1,31 +1,43 @@
-using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using WildGrowth.Core.Mediator.Buses;
 using WildGrowth.Domain.Entities.Abstractions;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.Configurations;
 using WildGrowth.Domain.Events.Abstractions;
 using WildGrowth.Extensions;
-using WildGrowth.Infrastructure.Behaviors;
+using WildGrowth.Infrastructure;
 using WildGrowth.Options;
 
 namespace WildGrowth.Persistence;
 
 /// <summary>
-///     Implementation of the <see cref="IApplicationContext" /> and <see cref="IUnitOfWorkApplicationBehavior" /> that provides a way to register and publish <see cref="DomainEvent" />.
+///     Implementation of the <see cref="IApplicationContext"/> and <see cref="ITransactionalOutboxHandler"/> that
+///     provides a way to register and publish <see cref="DomainEvent"/>.
 /// </summary>
-public class ApplicationContext : DbContext, IUnitOfWorkApplicationBehavior, IApplicationContext
+public class ApplicationContext : DbContext, ITransactionalOutboxHandler, IApplicationContext
 {
-    private readonly ILogger<ApplicationContext> _logger;
-    private readonly IPublisher _publisher;
+    private readonly INotificationBus _bus;
     private readonly CosmosOptions _cosmosOptions;
+
+    /// <summary>
+    ///     Obtain a new instance of <see cref="ApplicationContext"/>.
+    /// </summary>
+    /// <param name="options"></param>
+    /// <param name="cosmosOptions"></param>
+    /// <param name="bus"></param>
+    public ApplicationContext(
+        INotificationBus bus,
+        IOptions<CosmosOptions> cosmosOptions,
+        DbContextOptions<ApplicationContext> options)
+        : base(options)
+    {
+        _bus = bus ?? throw new ArgumentNullException(nameof(bus));
+        _cosmosOptions = cosmosOptions.Value ?? throw new ArgumentNullException(nameof(cosmosOptions));
+    }
 
     /// <inheritdoc />
     public DbSet<User> Users => Set<User>();
-
-    /// <inheritdoc />
-    public DbSet<UserPreferences> UsersPreferences => Set<UserPreferences>();
 
     /// <inheritdoc />
     public DbSet<Character> Characters => Set<Character>();
@@ -39,35 +51,8 @@ public class ApplicationContext : DbContext, IUnitOfWorkApplicationBehavior, IAp
     /// <inheritdoc />
     public DbSet<Class> Classes => Set<Class>();
 
-    /// <summary>
-    ///     Obtain a new instance of <see cref="ApplicationContext" />.
-    /// </summary>
-    /// <param name="logger"></param>
-    /// <param name="options"></param>
-    /// <param name="publisher"></param>
-    /// <param name="cosmosOptions"></param>
-    public ApplicationContext(
-        ILogger<ApplicationContext> logger,
-        DbContextOptions<ApplicationContext> options,
-        IPublisher publisher,
-        IOptions<CosmosOptions> cosmosOptions)
-        : base(options)
-    {
-        _logger = logger;
-        _publisher = publisher;
-        _cosmosOptions = cosmosOptions.Value;
-    }
-
-    /// <summary>
-    ///     Save changes directly to the database.
-    /// </summary>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
-    private Task<int> SaveChangesDirectAsync(CancellationToken cancellationToken = default)
-        => base.SaveChangesAsync(true, cancellationToken);
-
     /// <inheritdoc />
-    public async Task<int> SaveChangesAndPublishEventsAsync(CancellationToken cancellationToken = default)
+    public async Task PublishEventsAsync(CancellationToken cancellationToken = default)
     {
         var domainEntities = ChangeTracker
             .Entries<DomainEntity>()
@@ -76,17 +61,18 @@ public class ApplicationContext : DbContext, IUnitOfWorkApplicationBehavior, IAp
 
         foreach (var domainEvent in domainEntities.SelectMany(de => de.Entity.DomainEvents))
         {
-            _logger.InfoPublishingDomainEvent(domainEvent.GetType().Name);
-            await _publisher.Publish(domainEvent, cancellationToken);
+            await _bus.PublishAsync(domainEvent, cancellationToken);
         }
 
         foreach (var domainEntity in domainEntities)
         {
             domainEntity.Entity.DomainEvents.Clear();
         }
-
-        return await SaveChangesDirectAsync(cancellationToken);
     }
+
+    /// <inheritdoc />
+    public Task SaveDirectChangesAsync(CancellationToken cancellationToken = default)
+        => SaveChangesAsync(true, cancellationToken);
 
     /// <inheritdoc />
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -103,8 +89,7 @@ public class ApplicationContext : DbContext, IUnitOfWorkApplicationBehavior, IAp
         base.OnModelCreating(modelBuilder);
     }
 
+    /// <inheritdoc />
     ~ApplicationContext()
-    {
-        Dispose();
-    }
+        => Dispose();
 }

@@ -1,6 +1,8 @@
 ﻿using Azure.Identity;
 using Microsoft.AspNetCore.DataProtection;
 using WildGrowth.Extensions;
+using WildGrowth.Options;
+using DataProtectionOptions = WildGrowth.Options.DataProtectionOptions;
 
 namespace WildGrowth.Configuration;
 
@@ -13,7 +15,6 @@ public static class WebApplicationBuilderExtensions
     ///     Set up the services to let the application running as intended.
     /// </summary>
     /// <param name="builder">Web application builder.</param>
-    /// <returns></returns>
     public static void ConfigureApplication(this WebApplicationBuilder builder)
     {
         // Add console output to support default logging solution at container level
@@ -23,22 +24,26 @@ public static class WebApplicationBuilderExtensions
         var credentials = new DefaultAzureCredential();
 
         // Add Azure App Configuration
-        builder.Configuration.AddAzureAppConfiguration(
-            options => options
-                .Connect(builder.Configuration.GetRequiredUri("AppConfig:Endpoint"), credentials)
-                .ConfigureRefresh(ro => ro.Register("Settings:Sentinel", refreshAll: true))
-                .ConfigureKeyVault(kv => kv.SetCredential(credentials))
+        builder.Configuration.AddAzureAppConfiguration(options => options
+            .Connect(builder.Configuration.GetRequiredUri($"{AppConfigOptions.OptionsKey}:{nameof(AppConfigOptions.Endpoint)}"), credentials)
+            .ConfigureRefresh(ro => ro.Register($"{SettingsOptions.OptionsKey}:{nameof(SettingsOptions.Sentinel)}", true))
+            .ConfigureKeyVault(kv => kv.SetCredential(credentials))
         );
 
         // Add Data Protection in production
         if (builder.Environment.IsProduction())
         {
-            builder.Services
+            builder
+                .Services
                 .AddDataProtection()
-                .PersistKeysToAzureBlobStorage(builder.Configuration.GetRequiredUri("DataProtection:BlobStorageUri"), credentials)
-                .ProtectKeysWithAzureKeyVault(builder.Configuration.GetRequiredUri("DataProtection:KeyVaultKeyUri"), credentials);
+                .PersistKeysToAzureBlobStorage(
+                    builder.Configuration.GetRequiredUri($"{DataProtectionOptions.OptionsKey}:{nameof(DataProtectionOptions.BlobStorageUri)}"),
+                    credentials)
+                .ProtectKeysWithAzureKeyVault(
+                    builder.Configuration.GetRequiredUri($"{DataProtectionOptions.OptionsKey}:{nameof(DataProtectionOptions.KeyVaultKeyUri)}"),
+                    credentials);
         }
-        
+
         // Add options
         builder.Services.AddApplicationOptions(builder.Configuration);
 
@@ -47,6 +52,9 @@ public static class WebApplicationBuilderExtensions
 
         // Add all application specific services
         builder.Services.AddApplicationServices(builder.Environment, builder.Configuration, credentials);
+
+        // Add all handling buses
+        builder.Services.AddHandlingBuses();
 
         // Add ProblemDetails format error : https://learn.microsoft.com/fr-fr/aspnet/core/fundamentals/minimal-apis/handle-errrors#problem-details
         builder.Services.AddProblemDetails();

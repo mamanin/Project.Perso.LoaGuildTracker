@@ -9,7 +9,7 @@ namespace WildGrowth.Application.Models.Requests;
 public class RegisterCharacterToGuildRequest : CharacterIdRequest;
 
 /// <summary>
-///     Validator for the <see cref="RegisterCharacterToGuildRequest" />.
+///     Validator for the <see cref="RegisterCharacterToGuildRequest"/>.
 /// </summary>
 public class RegisterCharacterToGuildRequestValidator : AbstractValidator<RegisterCharacterToGuildRequest>
 {

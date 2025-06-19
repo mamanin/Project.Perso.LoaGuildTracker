@@ -1,36 +1,34 @@
-﻿using WildGrowth.Domain.Entities.Tables;
+﻿using WildGrowth.Core.TableSet.Abstractions;
+using WildGrowth.Core.TableSet.Extensions;
+using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Persistence;
-using WildGrowth.Repositories.Tables.Abstractions;
-using WildGrowth.Repositories.Tables.Clients;
 
 namespace WildGrowth.Repositories.Tables;
 
 /// <summary>
 ///     Repository for the <see cref="UserGuildRelation"/> entity.
 /// </summary>
-public class UserGuildRelationRepository : BaseTableRepository, IUserGuildRelationRepository
+public class UserGuildRelationRepository : IUserGuildRelationRepository
 {
-    private readonly ITableSet<UserGuildRelation> _client;
+    private readonly ITableSet<UserGuildRelation> _userGuildRelations;
 
     public UserGuildRelationRepository(ITableContext context)
     {
-        _client = context.UserGuildRelations;
+        _userGuildRelations = context.UserGuildRelations ?? throw new ArgumentNullException(nameof(context));
     }
 
     /// <inheritdoc />
     public async Task<UserGuildRelation[]> GetByGuildAsync(Guid guildId, CancellationToken cancellationToken = default)
-        => await _client
-            .QueryAsync(
-                CreateQueryFilter(filter => filter.Where(nameof(UserGuildRelation.RowKey), guildId.ToString())),
-                cancellationToken)
+        => await _userGuildRelations
+            .AsQueryable()
+            .Where(nameof(UserGuildRelation.RowKey), guildId.ToString())
             .ToArrayAsync(cancellationToken);
 
     /// <inheritdoc />
     public async Task<Dictionary<Guid, string>> GetDictionaryByUserIdAsync(Guid userId, CancellationToken cancellationToken = default)
-        => await _client
-            .QueryAsync(
-                CreateQueryFilter(filter => filter.Where(nameof(UserGuildRelation.PartitionKey), userId.ToString())),
-                cancellationToken)
+        => await _userGuildRelations
+            .AsQueryable()
+            .Where(nameof(UserGuildRelation.PartitionKey), userId.ToString())
             .ToDictionaryAsync(
                 x => x.GuildId,
                 x => x.GuildName,
@@ -39,5 +37,5 @@ public class UserGuildRelationRepository : BaseTableRepository, IUserGuildRelati
 
     /// <inheritdoc />
     public void Create(UserGuildRelation userGuild)
-        => _client.Create(userGuild);
+        => _userGuildRelations.Create(userGuild);
 }

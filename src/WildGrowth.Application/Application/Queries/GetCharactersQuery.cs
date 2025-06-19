@@ -1,6 +1,7 @@
 ﻿using FluentValidation;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
+using WildGrowth.Core.Mediator;
 using WildGrowth.Repositories.AppData;
 using WildGrowth.Repositories.Tables;
 
@@ -28,8 +29,8 @@ public class GetCharactersQueryValidator : AbstractValidator<GetCharactersQuery>
 /// </summary>
 public class GetCharactersQueryHandler : IQueryHandler<GetCharactersQuery, IEnumerable<CharacterResponse>>
 {
-    private readonly IUserCharacterRelationRepository _userCharacterRepository;
     private readonly ICharacterRepository _characterRepository;
+    private readonly IUserCharacterRelationRepository _userCharacterRepository;
 
     public GetCharactersQueryHandler(
         IUserCharacterRelationRepository userCharacterRepository,

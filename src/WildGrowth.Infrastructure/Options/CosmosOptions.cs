@@ -12,25 +12,25 @@ public class CosmosOptions : ISettingOptions
     public static string OptionsKey => "CosmosDB";
 
     /// <summary>
-    ///		Endpoint of the database.
+    ///     Endpoint of the database.
     /// </summary>
     [Required]
     public required string Endpoint { get; init; }
 
     /// <summary>
-    ///		Database name.
+    ///     Database name.
     /// </summary>
     [Required]
     public required string DatabaseName { get; init; }
 
     /// <summary>
-    ///		 Container name for the configurations.
+    ///     Container name for the configurations.
     /// </summary>
     [Required]
     public required string ConfigurationContainerName { get; init; }
 
     /// <summary>
-    ///		 Container name for the data.
+    ///     Container name for the data.
     /// </summary>
     [Required]
     public required string DataContainerName { get; init; }

@@ -12,8 +12,8 @@ namespace WildGrowth.Repositories.Configurations;
 /// </summary>
 public class RaidRepository : IRaidRepository
 {
-    private readonly DbSet<Raid> _raids;
     private readonly IMapperProvider _mapperProvider;
+    private readonly DbSet<Raid> _raids;
 
     protected RaidRepository(IApplicationContext context, IMapperProvider mapperProvider)
     {

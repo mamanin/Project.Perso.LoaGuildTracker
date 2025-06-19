@@ -12,8 +12,8 @@ namespace WildGrowth.Repositories.AppData;
 /// </summary>
 public class UserRepository : IUserRepository
 {
-    private readonly DbSet<User> _users;
     private readonly IMapperProvider _mapperProvider;
+    private readonly DbSet<User> _users;
 
     public UserRepository(IApplicationContext context, IMapperProvider mapperProvider)
     {

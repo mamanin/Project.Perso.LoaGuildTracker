@@ -14,8 +14,7 @@ public class Adb2cOptions : ISettingOptions
     /// <summary>
     ///     ADB2c instance.
     /// </summary>
-    [Required]
-    [RegularExpression(@"^https:\/\/.[a-zA-Z]+.b2clogin.com$", ErrorMessage = $"{nameof(TenantId)} must be a valid instance.")]
+    [Required, RegularExpression(@"^https:\/\/.[a-zA-Z]+.b2clogin.com$", ErrorMessage = $"{nameof(TenantId)} must be a valid instance.")]
     public string? Instance { get; init; }
 
     /// <summary>
@@ -27,8 +26,7 @@ public class Adb2cOptions : ISettingOptions
     /// <summary>
     ///     ADB2c domain.
     /// </summary>
-    [Required]
-    [RegularExpression("^[a-zA-Z]+.onmicrosoft.com$", ErrorMessage = $"{nameof(Domain)} must be a valid domain.")]
+    [Required, RegularExpression("^[a-zA-Z]+.onmicrosoft.com$", ErrorMessage = $"{nameof(Domain)} must be a valid domain.")]
     public string? Domain { get; init; }
 
     /// <summary>

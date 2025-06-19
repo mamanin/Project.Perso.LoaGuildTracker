@@ -1,9 +1,10 @@
 ﻿using WildGrowth.AccessManagement.Types;
-using WildGrowth.Application;
 using WildGrowth.Application.Commands;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Queries;
 using WildGrowth.Constants;
+using WildGrowth.Core.Mediator.Buses;
+using WildGrowth.Core.Mediator.Models;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Endpoints.Abstractions;
 using WildGrowth.Endpoints.Handlers;
@@ -31,7 +32,7 @@ public class CharacterEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result = await bus.SendQueryAsync<GetCharactersQuery, IEnumerable<CharacterResponse>>(
+                    var result = await bus.InvokeAsync<GetCharactersQuery, IEnumerable<CharacterResponse>>(
                         query,
                         cancellationToken
                     );
@@ -57,7 +58,7 @@ public class CharacterEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result = await bus.SendCommandAsync(
+                    var result = await bus.InvokeAsync<CreateCharacterCommand, CharacterResponse>(
                         command,
                         cancellationToken
                     );
@@ -83,7 +84,7 @@ public class CharacterEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    var result = await bus.SendCommandAsync(
+                    var result = await bus.InvokeAsync<UpdateCharacterCommand, CharacterResponse>(
                         command,
                         cancellationToken
                     );
@@ -109,7 +110,7 @@ public class CharacterEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    await bus.SendCommandAsync(
+                    await bus.InvokeAsync<UpdateCharacterTrackerCommand, Unit>(
                         command,
                         cancellationToken
                     );

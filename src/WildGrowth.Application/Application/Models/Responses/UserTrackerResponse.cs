@@ -37,8 +37,7 @@ public static class UserTrackerResponseExtension
             .Select(x => x.CharacterId);
 
         user.Characters = charactersDetails
-            .Where(x => user.CharactersIds.Any(y => y == x.Id))
-            .OrderByDescending(x => x.ILvl);
+            .Where(x => user.CharactersIds.Any(y => y == x.Id));
 
         return user;
     }

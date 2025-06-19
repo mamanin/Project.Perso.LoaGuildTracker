@@ -13,7 +13,7 @@ public class TableStorageOptions : ISettingOptions
     public static string OptionsKey => "TableStorage";
 
     /// <summary>
-    ///		Endpoint to the table storage service.
+    ///     Endpoint to the table storage service.
     /// </summary>
     [Required]
     public required string Endpoint { get; init; }

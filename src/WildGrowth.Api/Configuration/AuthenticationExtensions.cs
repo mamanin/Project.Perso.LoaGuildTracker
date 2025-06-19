@@ -14,7 +14,6 @@ public static class AuthenticationExtensions
     /// </summary>
     /// <param name="services"></param>
     /// <param name="configuration"></param>
-    /// <returns></returns>
     public static void AddAuthentication(this IServiceCollection services, IConfiguration configuration)
     {
         services

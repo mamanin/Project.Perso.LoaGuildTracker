@@ -1,9 +1,9 @@
 ﻿using FluentValidation;
-using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Models.Exceptions;
 using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Responses;
+using WildGrowth.Core.Mediator;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Extensions;
 using WildGrowth.Providers;
@@ -14,7 +14,7 @@ namespace WildGrowth.Application.Commands;
 /// <summary>
 ///     Command to update a character.
 /// </summary>
-public class UpdateCharacterCommand : IRequest<CharacterResponse>
+public class UpdateCharacterCommand : ICommand<CharacterResponse>
 {
     [FromRoute(Name = nameof(CharacterId))]
     public required Guid CharacterId { get; init; }
@@ -24,7 +24,7 @@ public class UpdateCharacterCommand : IRequest<CharacterResponse>
 }
 
 /// <summary>
-///     Validator for the <see cref="UpdateCharacterCommand" />.
+///     Validator for the <see cref="UpdateCharacterCommand"/>.
 /// </summary>
 public class UpdateCharacterCommandValidator : AbstractValidator<UpdateCharacterCommand>
 {
@@ -40,9 +40,9 @@ public class UpdateCharacterCommandValidator : AbstractValidator<UpdateCharacter
 }
 
 /// <summary>
-///     Handler for the <see cref="UpdateCharacterCommand" />.
+///     Handler for the <see cref="UpdateCharacterCommand"/>.
 /// </summary>
-public class UpdateCharacterCommandHandler : IRequestHandler<UpdateCharacterCommand, CharacterResponse>
+public class UpdateCharacterCommandHandler : ICommandHandler<UpdateCharacterCommand, CharacterResponse>
 {
     private readonly ICharacterRepository _characterRepository;
     private readonly IMapperProvider _mapperProvider;
@@ -56,15 +56,15 @@ public class UpdateCharacterCommandHandler : IRequestHandler<UpdateCharacterComm
     }
 
     /// <inheritdoc />
-    public async Task<CharacterResponse> Handle(UpdateCharacterCommand request, CancellationToken cancellationToken = default)
+    public async Task<CharacterResponse> HandleAsync(UpdateCharacterCommand command, CancellationToken cancellationToken = default)
     {
         var character = await _characterRepository
-            .GetEntityAsync(request.CharacterId, cancellationToken);
+            .GetEntityAsync(command.CharacterId, cancellationToken);
 
         if (character is null)
-            throw new NotFoundException(nameof(Character), request.CharacterId);
+            throw new NotFoundException(nameof(Character), command.CharacterId);
 
-        character.Update(request.Body.ILvl);
+        character.Update(command.Body.ILvl);
 
         return character
             .MapTo<CharacterResponse>(_mapperProvider);

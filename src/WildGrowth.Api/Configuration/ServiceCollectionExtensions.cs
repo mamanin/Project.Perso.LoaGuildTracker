@@ -8,8 +8,8 @@ using Microsoft.Extensions.Options;
 using WildGrowth.AccessManagement.Factory;
 using WildGrowth.AccessManagement.Services;
 using WildGrowth.Application;
-using WildGrowth.Extensions;
-using WildGrowth.Infrastructure.Behaviors;
+using WildGrowth.Core.TableSet.Extensions;
+using WildGrowth.Infrastructure;
 using WildGrowth.Options;
 using WildGrowth.Persistence;
 using WildGrowth.Providers;
@@ -33,7 +33,6 @@ public static class ServiceCollectionExtensions
     /// <param name="builderEnvironment"></param>
     /// <param name="configuration"></param>
     /// <param name="credentials"></param>
-    /// <returns></returns>
     public static void AddApplicationServices(
         this IServiceCollection services,
         IWebHostEnvironment builderEnvironment,
@@ -41,7 +40,6 @@ public static class ServiceCollectionExtensions
         TokenCredential credentials)
     {
         var applicationAssembly = typeof(ApplicationTargetAssembly).Assembly;
-        var accessManagementAssembly = typeof(AccessManagementTargetAssembly).Assembly;
 
         // Add endpoints API explorer
         services.AddEndpointsApiExplorer();
@@ -56,18 +54,16 @@ public static class ServiceCollectionExtensions
         // Add validators
         services.AddValidatorsFromAssembly(applicationAssembly);
 
-        // Add handling buses
-        services.AddHandlingBuses();
-        services.AddHandlingBusesFromAssembly(applicationAssembly);
-        services.AddHandlingBusesFromAssembly(accessManagementAssembly);
-
         // Add authentication
         services.AddAuthentication(configuration);
 
         // Add caching
-        services.AddHybridCache(options => options.DefaultEntryOptions = new HybridCacheEntryOptions
+        services.AddHybridCache(options =>
         {
-            Expiration = TimeSpan.FromDays(1)
+            options.DefaultEntryOptions = new HybridCacheEntryOptions
+            {
+                Expiration = TimeSpan.FromDays(1)
+            };
         });
 
         // Add CORS
@@ -115,7 +111,7 @@ public static class ServiceCollectionExtensions
         // Add table related services and table context
         services.AddScoped<TableContext>();
         services.AddScoped<ITableContext>(provider => provider.GetRequiredService<TableContext>());
-        services.AddScoped<IUnitOfWorkTableBehavior>(provider => provider.GetRequiredService<TableContext>());
+        services.AddScoped<ITransactionalOutboxHandler>(provider => provider.GetRequiredService<TableContext>());
 
         // Add database related services and application context
         services.AddDbContext<ApplicationContext>((serviceProvider, contextOptions) =>
@@ -135,14 +131,13 @@ public static class ServiceCollectionExtensions
             );
         });
         services.AddScoped<IApplicationContext>(provider => provider.GetRequiredService<ApplicationContext>());
-        services.AddScoped<IUnitOfWorkApplicationBehavior>(provider => provider.GetRequiredService<ApplicationContext>());
+        services.AddScoped<ITransactionalOutboxHandler>(provider => provider.GetRequiredService<ApplicationContext>());
 
         // Add mappers
         services.AddSingleton<IMapperProvider, MapperProvider>();
 
         // Add repositories
         services.AddScoped<IUserRepository, UserRepository>();
-        services.AddScoped<IUserPreferencesRepository, UserPreferencesRepository>();
         services.AddScoped<ICharacterRepository, CharacterRepository>();
         services.AddScoped<IGuildRepository, GuildRepository>();
 

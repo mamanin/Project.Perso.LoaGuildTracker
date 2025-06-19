@@ -41,11 +41,10 @@ public static class IQueryableExtensions
             .RetrieveMapperMethod<TOut>(source.ElementType);
 
         return source
-            .Select(
-                x => (TOut)method.Invoke(null,
-                    new[]
-                    {
-                        x
-                    })!);
+            .Select(x => (TOut)method.Invoke(null,
+                new[]
+                {
+                    x
+                })!);
     }
 }

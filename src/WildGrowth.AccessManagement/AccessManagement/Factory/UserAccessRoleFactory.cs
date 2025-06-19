@@ -47,7 +47,7 @@ public class UserAccessRoleFactory : IUserAccessRoleFactory
             ],
             GuildCreatedEvent e =>
             [
-                UserAccessRole.Create(e.UserId, $"/api/guilds/{e.GuildId}", [Roles.GuildOwner, Roles.GuildMember]),
+                UserAccessRole.Create(e.UserId, $"/api/guilds/{e.GuildId}", [Roles.GuildOwner, Roles.GuildMember])
             ],
             GuildRegistrationCreatedEvent e =>
             [

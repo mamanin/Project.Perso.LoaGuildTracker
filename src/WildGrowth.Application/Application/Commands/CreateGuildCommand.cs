@@ -1,10 +1,10 @@
 ﻿using FluentValidation;
-using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Models.Exceptions;
 using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
+using WildGrowth.Core.Mediator;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Extensions;
 using WildGrowth.Providers;
@@ -15,14 +15,14 @@ namespace WildGrowth.Application.Commands;
 /// <summary>
 ///     Command to create a guild.
 /// </summary>
-public class CreateGuildCommand : InjectableObjectIdRequest, IRequest<GuildResponse>
+public class CreateGuildCommand : InjectableObjectIdRequest, ICommand<GuildResponse>
 {
     [FromBody]
     public required CreateGuildRequest Body { get; init; }
 }
 
 /// <summary>
-///     Validator for the <see cref="CreateGuildCommand" />.
+///     Validator for the <see cref="CreateGuildCommand"/>.
 /// </summary>
 public class CreateGuildCommandValidator : AbstractValidator<CreateGuildCommand>
 {
@@ -39,13 +39,13 @@ public class CreateGuildCommandValidator : AbstractValidator<CreateGuildCommand>
 }
 
 /// <summary>
-///     Handler for the <see cref="CreateGuildCommand" />.
+///     Handler for the <see cref="CreateGuildCommand"/>.
 /// </summary>
-public class CreateGuildCommandHandler : IRequestHandler<CreateGuildCommand, GuildResponse>
+public class CreateGuildCommandHandler : ICommandHandler<CreateGuildCommand, GuildResponse>
 {
+    private readonly IGuildRepository _guildRepository;
     private readonly IMapperProvider _mapperProvider;
     private readonly IUserRepository _userRepository;
-    private readonly IGuildRepository _guildRepository;
 
     public CreateGuildCommandHandler(
         IMapperProvider mapperProvider,
@@ -58,19 +58,19 @@ public class CreateGuildCommandHandler : IRequestHandler<CreateGuildCommand, Gui
     }
 
     /// <inheritdoc />
-    public async Task<GuildResponse> Handle(CreateGuildCommand request, CancellationToken cancellationToken = default)
+    public async Task<GuildResponse> HandleAsync(CreateGuildCommand command, CancellationToken cancellationToken = default)
     {
         var user = await _userRepository
-            .GetEntityAsync(request.UserId, cancellationToken);
+            .GetEntityAsync(command.UserId, cancellationToken);
 
         if (user is null)
-            throw new NotFoundException(nameof(User), request.UserId);
+            throw new NotFoundException(nameof(User), command.UserId);
 
         var guild = await _guildRepository.CreateAsync(
             Guild.Create(
                 user.UserId,
                 user.Pseudo,
-                request.Body.Name),
+                command.Body.Name),
             cancellationToken
         );
 

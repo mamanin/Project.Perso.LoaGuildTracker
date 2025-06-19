@@ -57,18 +57,17 @@ public class AuthenticationService : IAuthenticationService
             cancellationToken
         );
 
-        return permissions.All(
-            permission => userAccessRoles
-                .SelectMany(uar => uar.Roles)
-                .Any(role =>
-                    RolesPermissionsConfiguration
-                        .RolesPermissionsDefinition
-                        .TryGetValue(role, out var rolePermissions)
-                    && rolePermissions
-                        .TryGetValue(permission, out var permissionTypes)
-                    && permissionTypes
-                        .Any(type => type == actionType)
-                )
+        return permissions.All(permission => userAccessRoles
+            .SelectMany(uar => uar.Roles)
+            .Any(role =>
+                RolesPermissionsConfiguration
+                    .RolesPermissionsDefinition
+                    .TryGetValue(role, out var rolePermissions)
+                && rolePermissions
+                    .TryGetValue(permission, out var permissionTypes)
+                && permissionTypes
+                    .Any(type => type == actionType)
+            )
         );
     }
 }

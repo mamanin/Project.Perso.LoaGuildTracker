@@ -1,5 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-using WildGrowth.Options.Abstractions;
+﻿using WildGrowth.Options.Abstractions;
 
 namespace WildGrowth.Options;
 
@@ -12,7 +11,7 @@ public class ClientApplicationOptions : ISettingOptions
     public static string OptionsKey => "ClientApp";
 
     /// <summary>
-    ///		Allow CORS for the client app.
+    ///     Allow CORS for the client app.
     /// </summary>
     public const string AllowCorsClientApp = "AllowCorsClientApp";
 

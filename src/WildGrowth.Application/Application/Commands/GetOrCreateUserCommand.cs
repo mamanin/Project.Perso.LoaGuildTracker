@@ -1,7 +1,7 @@
 ﻿using FluentValidation;
-using MediatR;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
+using WildGrowth.Core.Mediator;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Extensions;
 using WildGrowth.Providers;
@@ -12,10 +12,10 @@ namespace WildGrowth.Application.Commands;
 /// <summary>
 ///     Command to get or create a user.
 /// </summary>
-public class GetOrCreateUserCommand : InjectableObjectIdRequest, IRequest<UserResponse>;
+public class GetOrCreateUserCommand : InjectableObjectIdRequest, ICommand<UserResponse>;
 
 /// <summary>
-///     Validator for the <see cref="GetOrCreateUserCommand" />.
+///     Validator for the <see cref="GetOrCreateUserCommand"/>.
 /// </summary>
 public class GetOrCreateUserCommandValidator : AbstractValidator<GetOrCreateUserCommand>
 {
@@ -28,9 +28,9 @@ public class GetOrCreateUserCommandValidator : AbstractValidator<GetOrCreateUser
 }
 
 /// <summary>
-///     Handler for the <see cref="GetOrCreateUserCommand" />.
+///     Handler for the <see cref="GetOrCreateUserCommand"/>.
 /// </summary>
-public class GetOrCreateUserCommandHandler : IRequestHandler<GetOrCreateUserCommand, UserResponse>
+public class GetOrCreateUserCommandHandler : ICommandHandler<GetOrCreateUserCommand, UserResponse>
 {
     private readonly IMapperProvider _mapperProvider;
     private readonly IUserRepository _userRepository;
@@ -44,16 +44,16 @@ public class GetOrCreateUserCommandHandler : IRequestHandler<GetOrCreateUserComm
     }
 
     /// <inheritdoc />
-    public async Task<UserResponse> Handle(GetOrCreateUserCommand request, CancellationToken cancellationToken = default)
+    public async Task<UserResponse> HandleAsync(GetOrCreateUserCommand command, CancellationToken cancellationToken = default)
     {
         var result = await _userRepository
-            .GetAsync<UserResponse>(request.UserId, cancellationToken);
+            .GetAsync<UserResponse>(command.UserId, cancellationToken);
 
         if (result is not null)
             return result;
 
         var user = await _userRepository.CreateAsync(
-            User.Create(request.UserId),
+            User.Create(command.UserId),
             cancellationToken
         );
 
