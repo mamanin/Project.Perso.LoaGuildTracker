@@ -1,0 +1,24 @@
+﻿using WildGrowth.Domain.Entities.Tables;
+
+namespace WildGrowth.Repositories.Tables;
+
+/// <summary>
+///     Represents a repository for an <see cref="EntityAuditTrail"/>.
+/// </summary>
+public interface IEntityAuditTrailRepository
+{
+    /// <summary>
+    ///     Lists all audit trails since a specified date and time asynchronously.
+    /// </summary>
+    /// <param name="entityName"></param>
+    /// <param name="since"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    Task<IEnumerable<EntityAuditTrail>> ListSinceAsync(string entityName, DateTimeOffset since, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    ///     Creates a new <see cref="EntityAuditTrail"/>.
+    /// </summary>
+    /// <param name="entityAuditTrail"></param>
+    void Create(EntityAuditTrail entityAuditTrail);
+}
