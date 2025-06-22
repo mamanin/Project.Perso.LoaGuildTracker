@@ -2,6 +2,7 @@
 using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.BusinessEvents.Objects;
+using WildGrowth.Core.Mapper.Attributes;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.AppData.Objects;
 

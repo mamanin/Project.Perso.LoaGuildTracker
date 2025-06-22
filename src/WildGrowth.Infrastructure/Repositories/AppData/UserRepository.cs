@@ -1,9 +1,10 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using WildGrowth.Core.Mapper;
+using WildGrowth.Core.Mapper.Extensions;
 using WildGrowth.Domain.Entities.Abstractions.Types;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Extensions;
 using WildGrowth.Persistence;
-using WildGrowth.Providers;
 
 namespace WildGrowth.Repositories.AppData;
 

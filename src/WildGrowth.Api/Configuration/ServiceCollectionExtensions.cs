@@ -7,12 +7,12 @@ using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.Options;
 using WildGrowth.AccessManagement.Factory;
 using WildGrowth.AccessManagement.Services;
-using WildGrowth.Application;
+using WildGrowth.Core.Mapper.Extensions;
+using WildGrowth.Core.Mediator.Extensions;
 using WildGrowth.Core.TableSet.Extensions;
 using WildGrowth.Infrastructure;
 using WildGrowth.Options;
 using WildGrowth.Persistence;
-using WildGrowth.Providers;
 using WildGrowth.Repositories.AppData;
 using WildGrowth.Repositories.Configurations;
 using WildGrowth.Repositories.Configurations.Proxies;
@@ -40,6 +40,7 @@ public static class ServiceCollectionExtensions
         TokenCredential credentials)
     {
         var applicationAssembly = typeof(ApplicationTargetAssembly).Assembly;
+        var accessManagementAssembly = typeof(AccessManagementTargetAssembly).Assembly;
 
         // Add endpoints API explorer
         services.AddEndpointsApiExplorer();
@@ -134,7 +135,30 @@ public static class ServiceCollectionExtensions
         services.AddScoped<ITransactionalOutboxHandler>(provider => provider.GetRequiredService<ApplicationContext>());
 
         // Add mappers
-        services.AddSingleton<IMapperProvider, MapperProvider>();
+        services.AddMappers(config =>
+        {
+            config
+                .Discovery
+                .RegisterAssembly(applicationAssembly);
+        });
+        
+        // Add handlers
+        services.AddMediator(config =>
+        {
+            config
+                .Discovery
+                .RegisterAssembly(applicationAssembly)
+                .RegisterAssembly(accessManagementAssembly);
+
+            config
+                .Behavior
+                .RegisterBehavior(typeof(TransactionalOutboxBehavior<,>));
+
+            config
+                .Policies
+                .EnableLogging()
+                .ConfigureErrorLog(LogLevel.Error);
+        });
 
         // Add repositories
         services.AddScoped<IUserRepository, UserRepository>();
