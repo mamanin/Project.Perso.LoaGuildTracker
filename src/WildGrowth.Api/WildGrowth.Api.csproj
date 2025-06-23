@@ -29,6 +29,7 @@
         <PackageReference Include="OpenTelemetry.Instrumentation.EventCounters"/>
         <PackageReference Include="OpenTelemetry.Instrumentation.Http"/>
         <PackageReference Include="OpenTelemetry.Instrumentation.Runtime"/>
+        <PackageReference Include="Quartz"/>
         <PackageReference Include="Swashbuckle.AspNetCore"/>
     </ItemGroup>
 

@@ -67,6 +67,8 @@ namespace WildGrowth.Core.Mediator.Extensions;
 /// </remarks>
 public static partial class LoggerExtension
 {
+    // TODO: rename logs
+
     [LoggerMessage(
         EventId = 607001,
         Message = "[{DateTime:yyyy-MM-dd HH:mm:ss}] Starting to process '{MessageType}'",
@@ -83,10 +85,10 @@ public static partial class LoggerExtension
 
     [LoggerMessage(
         EventId = 607003,
-        Message = "[{DateTime:yyyy-MM-dd HH:mm:ss}] Error processing '{MessageType}', with error message: '{ExceptionMessage}'",
+        Message = "[{DateTime:yyyy-MM-dd HH:mm:ss}] Error processing '{MessageType}', with error message: '{ErrorMessage}'",
         EventName = nameof(ErrorMessage)
     )]
-    public static partial void ErrorMessage(this ILogger logger, LogLevel logLevel, DateTime dateTime, Type messageType, string exceptionMessage);
+    public static partial void ErrorMessage(this ILogger logger, LogLevel logLevel, DateTime dateTime, Type messageType, string errorMessage);
 
     [LoggerMessage(
         EventId = 607004,

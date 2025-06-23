@@ -88,4 +88,28 @@ public static partial class LoggerExtension
         EventName = nameof(InfoApplicationReady)
     )]
     public static partial void InfoApplicationReady(this ILogger logger, DateTime dateTime);
+
+    [LoggerMessage(
+        206004,
+        LogLevel.Information,
+        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Starting weekly tracker reset job",
+        EventName = nameof(InfoWeeklyTrackerResetJobStarting)
+    )]
+    public static partial void InfoWeeklyTrackerResetJobStarting(this ILogger logger, DateTime dateTime);
+
+    [LoggerMessage(
+        206005,
+        LogLevel.Information,
+        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Weekly tracker reset job ended",
+        EventName = nameof(InfoWeeklyTrackerResetJobEnded)
+    )]
+    public static partial void InfoWeeklyTrackerResetJobEnded(this ILogger logger, DateTime dateTime);
+
+    [LoggerMessage(
+        406001,
+        LogLevel.Error,
+        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Error occurred during weekly tracker reset job, with error message : {ErrorMessage}",
+        EventName = nameof(ErrorWeeklyTrackerResetJobFailed)
+    )]
+    public static partial void ErrorWeeklyTrackerResetJobFailed(this ILogger logger, DateTime dateTime, string errorMessage);
 }

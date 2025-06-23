@@ -284,7 +284,7 @@ module serviceBusQueues './modules/servicebus.queues.module.bicep' = {
     serviceBusName: serviceBus.outputs.name
     queues: [
       {
-        name: 'character-reset'
+        name: 'characters-tracker-reset'
       }
     ]
   }

@@ -11,10 +11,10 @@ public interface IEntityAuditTrailRepository
     ///     Lists all audit trails since a specified date and time asynchronously.
     /// </summary>
     /// <param name="entityType"></param>
-    /// <param name="since"></param>
+    /// <param name="dateTime"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<IEnumerable<EntityAuditTrail>> ListSinceAsync(string entityType, DateTimeOffset since, CancellationToken cancellationToken = default);
+    Task<IEnumerable<EntityAuditTrail>> ListSinceAsync(string entityType, DateTimeOffset dateTime, CancellationToken cancellationToken = default);
 
     /// <summary>
     ///     Creates a new <see cref="EntityAuditTrail"/>.

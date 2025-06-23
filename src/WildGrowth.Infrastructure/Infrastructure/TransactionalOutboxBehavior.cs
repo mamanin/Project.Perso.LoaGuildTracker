@@ -46,7 +46,7 @@ public class TransactionalOutboxBehavior<TCommand, TResult> : PipelineBehavior<T
     /// <inheritdoc />
     protected override async ValueTask AfterAsync(TCommand request, TResult result, CancellationToken cancellationToken = default)
     {
-        _logger.InfoStartingTransactionalOutbox(DateTime.Now, request.GetType().Name);
+        _logger.InfoTransactionalOutboxStarting(DateTime.Now, request.GetType().Name);
 
         foreach (var behavior in _transactionalOutboxBehaviors)
         {

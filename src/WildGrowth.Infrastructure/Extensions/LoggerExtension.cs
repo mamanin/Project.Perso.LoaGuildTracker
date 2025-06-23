@@ -79,7 +79,7 @@ public static partial class LoggerExtension
         202002,
         LogLevel.Information,
         "[{DateTime:yyyy-MM-dd HH:mm:ss}] Starting transactional outbox for message type: {messageType}",
-        EventName = nameof(InfoStartingTransactionalOutbox)
+        EventName = nameof(InfoTransactionalOutboxStarting)
     )]
-    public static partial void InfoStartingTransactionalOutbox(this ILogger logger, DateTime dateTime, string messageType);
+    public static partial void InfoTransactionalOutboxStarting(this ILogger logger, DateTime dateTime, string messageType);
 }
