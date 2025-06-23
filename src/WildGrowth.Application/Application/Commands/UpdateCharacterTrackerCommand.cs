@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
+using WildGrowth.Application.Commands.Abstractions;
 using WildGrowth.Application.Models.Exceptions;
 using WildGrowth.Application.Models.Requests;
 using WildGrowth.Core.Mapper;
@@ -15,8 +16,14 @@ namespace WildGrowth.Application.Commands;
 /// <summary>
 ///     Command to update a character tracker.
 /// </summary>
-public class UpdateCharacterTrackerCommand : ICommand<Unit>
+public class UpdateCharacterTrackerCommand : IEntityAuditTrailCommand<Unit>
 {
+    /// <inheritdoc />
+    public string EntityType => nameof(Character);
+
+    /// <inheritdoc />
+    public Guid EntityId => CharacterId;
+
     [FromRoute(Name = nameof(CharacterId))]
     public required Guid CharacterId { get; init; }
 

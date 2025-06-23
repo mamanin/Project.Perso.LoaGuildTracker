@@ -7,6 +7,7 @@ using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.Options;
 using WildGrowth.AccessManagement.Factory;
 using WildGrowth.AccessManagement.Services;
+using WildGrowth.Application.Behaviors;
 using WildGrowth.Core.Mapper.Extensions;
 using WildGrowth.Core.Mediator.Extensions;
 using WildGrowth.Core.TableSet.Extensions;
@@ -152,6 +153,7 @@ public static class ServiceCollectionExtensions
 
             config
                 .Behavior
+                .RegisterBehavior(typeof(EntityAuditTrailBehavior<,>))
                 .RegisterBehavior(typeof(TransactionalOutboxBehavior<,>));
 
             config
@@ -173,6 +175,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IUserGuildRelationRepository, UserGuildRelationRepository>();
         services.AddScoped<IGuildCharacterRelationRepository, GuildCharacterRelationRepository>();
         services.AddScoped<IGuildSharedCodeRepository, GuildSharedCodeRepository>();
+        services.AddScoped<IEntityAuditTrailRepository, EntityAuditTrailRepository>();
 
         // Add services
         services.AddScoped<IBusinessEventService, WebPubSubService>();

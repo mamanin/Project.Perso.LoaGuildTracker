@@ -17,31 +17,31 @@ public record EntityAuditTrail : NotifyingTableEntity
     }
 
     /// <summary>
-    ///     Timestamp of the last update to the entity.
+    ///     Identifier of the entity being tracked.
     /// </summary>
-    public required long LastUpdated
+    public required Guid EntityId
     {
-        get => long.Parse(RowKey);
+        get => Guid.Parse(RowKey);
         init => RowKey = value.ToString();
     }
 
     /// <summary>
-    ///     Identifier of the entity being tracked.
+    ///     Timestamp of the last update to the entity.
     /// </summary>
-    public required Guid EntityId { get; init; }
+    public required long LastUpdated { get; init; }
 
     /// <summary>
     ///     Create a new <see cref="EntityAuditTrail"/>.
     /// </summary>
     /// <param name="entityType"></param>
-    /// <param name="lastUpdated"></param>
     /// <param name="entityId"></param>
+    /// <param name="lastUpdated"></param>
     /// <returns></returns>
-    public static EntityAuditTrail Create(string entityType, DateTimeOffset lastUpdated, Guid entityId)
+    public static EntityAuditTrail Create(string entityType, Guid entityId, DateTimeOffset lastUpdated)
         => new()
         {
             EntityType = entityType,
-            LastUpdated = lastUpdated.ToUnixTimeSeconds(),
-            EntityId = entityId
+            EntityId = entityId,
+            LastUpdated = lastUpdated.ToUnixTimeSeconds()
         };
 }

@@ -17,4 +17,9 @@ public interface IEntityAuditTrailCommand<out TResult> : ICommand<TResult>
     ///     Entity type that this <see cref="ICommand{TResult}"/> is associated with.
     /// </summary>
     public abstract string EntityType { get; }
+
+    /// <summary>
+    ///     Entity id that this <see cref="ICommand{TResult}"/> is associated with.
+    /// </summary>
+    public abstract Guid EntityId { get; }
 }

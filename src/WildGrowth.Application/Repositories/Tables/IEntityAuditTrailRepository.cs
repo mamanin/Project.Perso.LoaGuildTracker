@@ -20,5 +20,11 @@ public interface IEntityAuditTrailRepository
     ///     Creates a new <see cref="EntityAuditTrail"/>.
     /// </summary>
     /// <param name="entityAuditTrail"></param>
-    void Create(EntityAuditTrail entityAuditTrail);
+    void Upsert(EntityAuditTrail entityAuditTrail);
+
+    /// <summary>
+    ///     Removes multiple <see cref="EntityAuditTrail"/>.
+    /// </summary>
+    /// <param name="entityAuditTrails"></param>
+    void RemoveMany(EntityAuditTrail[] entityAuditTrails);
 }

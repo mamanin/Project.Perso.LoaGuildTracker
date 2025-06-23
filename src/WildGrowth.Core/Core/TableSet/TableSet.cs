@@ -123,8 +123,12 @@ public sealed class TableSet<T> : TableClient, ITableSet<T> where T : class, ITa
         => RegisterAction(TableTransactionActionType.Add, entity);
 
     /// <inheritdoc />
-    public void Update(T entity)
+    public void Upsert(T entity)
         => RegisterAction(TableTransactionActionType.UpsertReplace, entity);
+
+    /// <inheritdoc />
+    public void Update(T entity)
+        => RegisterAction(TableTransactionActionType.UpdateReplace, entity);
 
     /// <inheritdoc />
     public void Remove(T entity)

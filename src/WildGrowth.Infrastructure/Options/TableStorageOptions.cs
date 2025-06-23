@@ -52,5 +52,5 @@ public class TableStorageOptions : ISettingOptions
     ///     Name of the table where <see cref="EntityAuditTrail"/> are stored.
     /// </summary>
     [Required]
-    public required string EntityAuditTrailTableName { get; init; }
+    public required string EntityAuditTrailsTableName { get; init; }
 }

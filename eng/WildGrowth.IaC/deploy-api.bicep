@@ -330,6 +330,10 @@ module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bice
         name: 'TableStorage:GuildSharedCodesTableName'
         value: 'GuildSharedCodes'
       }
+      {
+        name: 'TableStorage:EntityAuditTrailsTableName'
+        value: 'EntityAuditTrails'
+      }
 
       // CosmosDB settings
       {
