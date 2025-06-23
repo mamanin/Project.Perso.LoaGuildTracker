@@ -20,10 +20,10 @@ public class EntityAuditTrailRepository : IEntityAuditTrailRepository
     }
 
     /// <inheritdoc />
-    public async Task<IEnumerable<EntityAuditTrail>> ListSinceAsync(string entityName, DateTimeOffset since, CancellationToken cancellationToken = default)
+    public async Task<IEnumerable<EntityAuditTrail>> ListSinceAsync(string entityType, DateTimeOffset since, CancellationToken cancellationToken = default)
         => await _entityAuditTrails
             .AsQueryable()
-            .Where(nameof(EntityAuditTrail.PartitionKey), entityName)
+            .Where(nameof(EntityAuditTrail.PartitionKey), entityType)
             .Where(nameof(EntityAuditTrail.LastUpdated), since.ToUnixTimeSeconds().ToString(), comparisonType: QueryFilterComparisonsType.GreaterThanOrEqual)
             .ToListAsync(cancellationToken);
 

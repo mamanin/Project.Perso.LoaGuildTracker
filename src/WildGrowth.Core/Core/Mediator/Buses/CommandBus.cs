@@ -39,7 +39,6 @@ public class CommandBus : ICommandBus
     {
         return _serviceProvider
             .GetServices<IPipelineBehavior<TCommand, TResult>>()
-            .Reverse()
             .Aggregate(
                 (RequestHandlerDelegate<TResult>)Handler,
                 (next, pipeline) => ct => pipeline.HandleAsync(command, next, ct))

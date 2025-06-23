@@ -28,6 +28,11 @@ public static class ServiceCollectionExtensions
         services.AddScoped<INotificationBus, NotificationBus>();
         services.AddSingleton<ILoggerService, LoggerService>();
 
+        configuration
+            .Behavior
+            .BehaviorTypes
+            .ForEach(type => services.AddTransient(typeof(IPipelineBehavior<,>), type));
+
         if (configuration.Policies.IsLoggingEnabled)
         {
             services.AddSingleton(configuration.Policies.LoggerConfiguration);
@@ -43,11 +48,6 @@ public static class ServiceCollectionExtensions
                 services.RegisterTypedHandlers(assembly, typeof(IQueryHandler<,>));
                 services.RegisterTypedHandlers(assembly, typeof(INotificationHandler<>));
             });
-
-        configuration
-            .Behavior
-            .BehaviorTypes
-            .ForEach(type => services.AddTransient(typeof(IPipelineBehavior<,>), type));
     }
 
     /// <summary>

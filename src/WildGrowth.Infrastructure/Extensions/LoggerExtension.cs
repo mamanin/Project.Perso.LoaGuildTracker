@@ -74,4 +74,12 @@ public static partial class LoggerExtension
         EventName = nameof(InfoPublishingBusinessEvent)
     )]
     public static partial void InfoPublishingBusinessEvent(this ILogger logger, DateTime dateTime, string eventName);
+
+    [LoggerMessage(
+        202002,
+        LogLevel.Information,
+        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Starting transactional outbox for message type: {messageType}",
+        EventName = nameof(InfoStartingTransactionalOutbox)
+    )]
+    public static partial void InfoStartingTransactionalOutbox(this ILogger logger, DateTime dateTime, string messageType);
 }
