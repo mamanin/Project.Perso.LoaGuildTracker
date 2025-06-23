@@ -8,6 +8,7 @@ using Microsoft.Extensions.Options;
 using WildGrowth.AccessManagement.Factory;
 using WildGrowth.AccessManagement.Services;
 using WildGrowth.Application.Behaviors;
+using WildGrowth.Constants;
 using WildGrowth.Core.Mapper.Extensions;
 using WildGrowth.Core.Mediator.Extensions;
 using WildGrowth.Core.TableSet.Extensions;
@@ -99,7 +100,7 @@ public static class ServiceCollectionExtensions
                 credentials
             );
 
-            // Add Web PubSub service client
+            // Add Web Pub Sub service client
             var webPubSubOptions = configuration
                 .GetRequiredSection<WebPubSubOptions>();
 
@@ -107,6 +108,14 @@ public static class ServiceCollectionExtensions
                 webPubSubOptions.Endpoint.GetRequiredUri(),
                 webPubSubOptions.Hub,
                 credentials
+            );
+
+            // Add Service Bus service client
+            var serviceBusOptions = configuration
+                .GetRequiredSection<ServiceBusOptions>();
+
+            builder.AddServiceBusClientWithNamespace(
+                serviceBusOptions.Endpoint
             );
         });
 
@@ -178,8 +187,9 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IEntityAuditTrailRepository, EntityAuditTrailRepository>();
 
         // Add services
-        services.AddScoped<IBusinessEventService, WebPubSubService>();
+        services.AddScoped<IWebPubSubService, WebPubSubService>();
         services.AddScoped<IAuthenticationService, AuthenticationService>();
+        services.AddKeyedScoped<IQueueSenderService, CharacterTrackerResetQueueSenderService>(KeyedServicesNameConstants.CharacterTrackerResetQueueSenderService);
 
         // Add factories
         services.AddScoped<IUserAccessRoleFactory, UserAccessRoleFactory>();

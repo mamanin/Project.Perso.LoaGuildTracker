@@ -38,9 +38,9 @@ public class GetGuildPubSubTokenQueryValidator : AbstractValidator<GetGuildPubSu
 /// </summary>
 public class GetGuildPubSubTokenQueryHandler : IQueryHandler<GetGuildPubSubTokenQuery, PubSubConnexionResponse>
 {
-    private readonly IBusinessEventService _serviceClient;
+    private readonly IWebPubSubService _serviceClient;
 
-    public GetGuildPubSubTokenQueryHandler(IBusinessEventService serviceClient)
+    public GetGuildPubSubTokenQueryHandler(IWebPubSubService serviceClient)
     {
         _serviceClient = serviceClient ?? throw new ArgumentNullException(nameof(serviceClient));
     }
@@ -48,7 +48,7 @@ public class GetGuildPubSubTokenQueryHandler : IQueryHandler<GetGuildPubSubToken
     /// <inheritdoc />
     public async Task<PubSubConnexionResponse> HandleAsync(GetGuildPubSubTokenQuery query, CancellationToken cancellationToken = default)
     {
-        var uri = await _serviceClient.GetClientChannelAccessUriAsync(query.UserId.ToString(), query.GuildId.ToString(), cancellationToken);
+        var uri = await _serviceClient.GetClientChannelAccessUriAsync(query.UserId.ToString(), [query.GuildId.ToString()], cancellationToken);
 
         return new PubSubConnexionResponse
         {

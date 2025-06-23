@@ -9,6 +9,7 @@
         <PackageReference Include="Azure.Data.Tables"/>
         <PackageReference Include="Azure.Extensions.AspNetCore.DataProtection.Blobs"/>
         <PackageReference Include="Azure.Extensions.AspNetCore.DataProtection.Keys"/>
+        <PackageReference Include="Azure.Messaging.ServiceBus" />
         <PackageReference Include="Azure.Messaging.WebPubSub"/>
         <PackageReference Include="Azure.Monitor.OpenTelemetry.Exporter"/>
         <PackageReference Include="FluentValidation"/>

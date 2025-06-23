@@ -1,0 +1,19 @@
+﻿using WildGrowth.BusinessEvents.Abstractions;
+
+namespace WildGrowth.Services;
+
+/// <summary>
+///     Service for sending <see cref="BusinessEvent"/>s to a queue.
+/// </summary>
+public interface IQueueSenderService
+{
+    /// <summary>
+    ///     Sends <see cref="BusinessEvent"/>s to the queue.
+    /// </summary>
+    /// <param name="messages"></param>
+    /// <param name="delay">Delay in seconds before the message is sent to the queue. Default is 0, meaning no delay.</param>
+    /// <param name="cancellationToken"></param>
+    /// <typeparam name="T"></typeparam>
+    /// <returns></returns>
+    Task SendMessagesAsync<T>(IEnumerable<T> messages, int delay = 0, CancellationToken cancellationToken = default) where T : BusinessEvent;
+}

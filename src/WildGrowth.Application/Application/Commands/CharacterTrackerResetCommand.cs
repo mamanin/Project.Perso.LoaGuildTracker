@@ -1,7 +1,11 @@
-﻿using WildGrowth.Core.Mediator;
+﻿using Microsoft.Extensions.DependencyInjection;
+using WildGrowth.BusinessEvents;
+using WildGrowth.Constants;
+using WildGrowth.Core.Mediator;
 using WildGrowth.Core.Mediator.Models;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Repositories.Tables;
+using WildGrowth.Services;
 
 namespace WildGrowth.Application.Commands;
 
@@ -16,10 +20,19 @@ public class CharacterTrackerResetCommand : ICommand<Unit>;
 public class CharacterTrackerResetCommandHandler : ICommandHandler<CharacterTrackerResetCommand, Unit>
 {
     private readonly IEntityAuditTrailRepository _entityAuditTrailRepository;
+    private readonly IQueueSenderService _sender;
 
-    public CharacterTrackerResetCommandHandler(IEntityAuditTrailRepository entityAuditTrailRepository)
+    /// <summary>
+    ///     Delay in seconds between when receiving the messages.
+    /// </summary>
+    private const int MessageDelayInSeconds = 2;
+
+    public CharacterTrackerResetCommandHandler(
+        IEntityAuditTrailRepository entityAuditTrailRepository,
+        [FromKeyedServices(nameof(KeyedServicesNameConstants.CharacterTrackerResetQueueSenderService))] IQueueSenderService queueSenderService)
     {
-        _entityAuditTrailRepository = entityAuditTrailRepository;
+        _entityAuditTrailRepository = entityAuditTrailRepository ?? throw new ArgumentNullException(nameof(entityAuditTrailRepository));
+        _sender = queueSenderService ?? throw new ArgumentNullException(nameof(queueSenderService));
     }
 
     /// <inheritdoc />
@@ -31,7 +44,14 @@ public class CharacterTrackerResetCommandHandler : ICommandHandler<CharacterTrac
             cancellationToken
         );
 
-        // TODO: send events
+        await _sender.SendMessagesAsync(
+            entities.Select(entity => new CharacterTrackerResetBusinessEvent
+            {
+                CharacterId = entity.EntityId
+            }),
+            MessageDelayInSeconds,
+            cancellationToken: cancellationToken
+        );
 
         return Unit.Value;
     }

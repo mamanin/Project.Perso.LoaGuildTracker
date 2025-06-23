@@ -12,15 +12,15 @@ namespace WildGrowth.Application.Handlers;
 /// </summary>
 public class CharacterTrackerUpdatedEventHandler : INotificationHandler<CharacterTrackerUpdatedEvent>
 {
-    private readonly IBusinessEventService _businessEventService;
+    private readonly IWebPubSubService _webPubSubService;
     private readonly IGuildCharacterRelationRepository _guildCharacterRelationRepository;
 
     public CharacterTrackerUpdatedEventHandler(
         IGuildCharacterRelationRepository guildCharacterRelationRepository,
-        IBusinessEventService businessEventService)
+        IWebPubSubService webPubSubService)
     {
         _guildCharacterRelationRepository = guildCharacterRelationRepository ?? throw new ArgumentNullException(nameof(guildCharacterRelationRepository));
-        _businessEventService = businessEventService ?? throw new ArgumentNullException(nameof(businessEventService));
+        _webPubSubService = webPubSubService ?? throw new ArgumentNullException(nameof(webPubSubService));
     }
 
     /// <inheritdoc />
@@ -30,7 +30,7 @@ public class CharacterTrackerUpdatedEventHandler : INotificationHandler<Characte
             .GetByCharacterIdAsync(notification.CharacterId, cancellationToken);
 
         var tasks = relations.Select(x =>
-            _businessEventService.PublishToChannelAsync(
+            _webPubSubService.PublishToChannelAsync(
                 x.GuildId.ToString(),
                 new GuildCharacterTrackerUpdatedBusinessEvent
                 {
