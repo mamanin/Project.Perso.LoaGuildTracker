@@ -1,5 +1,4 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using WildGrowth.Core.Mapper.Attributes;
 using WildGrowth.Core.Mapper.Configurations;
 
 namespace WildGrowth.Core.Mapper.Extensions;

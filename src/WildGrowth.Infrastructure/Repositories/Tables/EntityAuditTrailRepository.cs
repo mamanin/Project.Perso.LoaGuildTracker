@@ -18,7 +18,7 @@ public class EntityAuditTrailRepository : IEntityAuditTrailRepository
     {
         _entityAuditTrails = context.EntityAuditTrails ?? throw new ArgumentNullException(nameof(context));
     }
-    
+
     /// <inheritdoc />
     public async Task<IEnumerable<EntityAuditTrail>> ListSinceAsync(string entityName, DateTimeOffset since, CancellationToken cancellationToken = default)
         => await _entityAuditTrails

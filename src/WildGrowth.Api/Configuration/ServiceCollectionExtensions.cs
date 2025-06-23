@@ -142,7 +142,7 @@ public static class ServiceCollectionExtensions
                 .Discovery
                 .RegisterAssembly(applicationAssembly);
         });
-        
+
         // Add handlers
         services.AddMediator(config =>
         {
