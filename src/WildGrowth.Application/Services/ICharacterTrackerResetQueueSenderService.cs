@@ -5,7 +5,7 @@ namespace WildGrowth.Services;
 /// <summary>
 ///     Service for sending <see cref="BusinessEvent"/>s to a queue.
 /// </summary>
-public interface IQueueSenderService
+public interface ICharacterTrackerResetQueueSenderService
 {
     /// <summary>
     ///     Sends <see cref="BusinessEvent"/>s to the queue.

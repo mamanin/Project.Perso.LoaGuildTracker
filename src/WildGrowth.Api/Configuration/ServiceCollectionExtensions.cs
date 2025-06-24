@@ -179,6 +179,7 @@ public static class ServiceCollectionExtensions
             options.WaitForJobsToComplete = true;
             options.AwaitApplicationStarted = true;
         });
+
         services.AddQuartz(config =>
         {
             var weeklyTrackerResetJobKey = new JobKey(WeeklyTrackerResetJob.JobName);
@@ -191,6 +192,7 @@ public static class ServiceCollectionExtensions
                 .ForJob(weeklyTrackerResetJobKey)
                 .WithIdentity($"{WeeklyTrackerResetJob.JobName}Trigger")
                 .WithCronSchedule(WeeklyTrackerResetJob.CronSchedule)
+                // .WithCronSchedule("0 */5 * * * ?") // For testing purposes, runs every 5 minutes
             );
         });
 
@@ -211,8 +213,8 @@ public static class ServiceCollectionExtensions
 
         // Add services
         services.AddScoped<IWebPubSubService, WebPubSubService>();
+        services.AddScoped<ICharacterTrackerResetQueueSenderService, CharacterTrackerResetQueueSenderService>();
         services.AddScoped<IAuthenticationService, AuthenticationService>();
-        services.AddKeyedScoped<IQueueSenderService, CharacterTrackerResetQueueSenderService>(KeyedServicesNameConstants.CharacterTrackerResetQueueSenderService);
 
         // Add factories
         services.AddScoped<IUserAccessRoleFactory, UserAccessRoleFactory>();

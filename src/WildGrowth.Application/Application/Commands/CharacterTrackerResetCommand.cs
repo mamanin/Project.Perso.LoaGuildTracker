@@ -20,18 +20,17 @@ public class CharacterTrackerResetCommand : ICommand<Unit>;
 public class CharacterTrackerResetCommandHandler : ICommandHandler<CharacterTrackerResetCommand, Unit>
 {
     private readonly IEntityAuditTrailRepository _entityAuditTrailRepository;
-    private readonly IQueueSenderService _sender;
+    private readonly ICharacterTrackerResetQueueSenderService _sender;
 
     private const int MessagesPerBatch = 5;
     private const int MessageDelayInSeconds = 15;
 
     public CharacterTrackerResetCommandHandler(
         IEntityAuditTrailRepository entityAuditTrailRepository,
-        [FromKeyedServices(nameof(KeyedServicesNameConstants.CharacterTrackerResetQueueSenderService))]
-        IQueueSenderService queueSenderService)
+        ICharacterTrackerResetQueueSenderService characterTrackerResetQueueSenderService)
     {
         _entityAuditTrailRepository = entityAuditTrailRepository ?? throw new ArgumentNullException(nameof(entityAuditTrailRepository));
-        _sender = queueSenderService ?? throw new ArgumentNullException(nameof(queueSenderService));
+        _sender = characterTrackerResetQueueSenderService ?? throw new ArgumentNullException(nameof(characterTrackerResetQueueSenderService));
     }
 
     /// <inheritdoc />

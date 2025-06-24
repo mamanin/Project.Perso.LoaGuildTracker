@@ -10,7 +10,7 @@ namespace WildGrowth.Services;
 /// <summary>
 ///     Service for sending <see cref="BusinessEvent"/>s to the characters tracker reset queue.
 /// </summary>
-public class CharacterTrackerResetQueueSenderService : QueueSenderService, IQueueSenderService
+public class CharacterTrackerResetQueueSenderService : QueueSenderService, ICharacterTrackerResetQueueSenderService
 {
     public CharacterTrackerResetQueueSenderService(
         ServiceBusClient serviceBusClient,
