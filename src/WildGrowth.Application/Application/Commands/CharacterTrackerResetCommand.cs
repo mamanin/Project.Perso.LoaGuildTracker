@@ -23,7 +23,7 @@ public class CharacterTrackerResetCommandHandler : ICommandHandler<CharacterTrac
     private readonly IQueueSenderService _sender;
 
     private const int MessagesPerBatch = 5;
-    private const int MessageDelayInSeconds = 5;
+    private const int MessageDelayInSeconds = 15;
 
     public CharacterTrackerResetCommandHandler(
         IEntityAuditTrailRepository entityAuditTrailRepository,
