@@ -174,6 +174,11 @@ public static class ServiceCollectionExtensions
         });
 
         // Add quartz
+        services.AddQuartzHostedService(options =>
+        {
+            options.WaitForJobsToComplete = true;
+            options.AwaitApplicationStarted = true;
+        });
         services.AddQuartz(config =>
         {
             var weeklyTrackerResetJobKey = new JobKey(WeeklyTrackerResetJob.JobName);
