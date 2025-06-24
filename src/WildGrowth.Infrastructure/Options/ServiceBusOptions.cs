@@ -23,4 +23,3 @@ public class ServiceBusOptions : ISettingOptions
     [Required]
     public required string CharactersTrackerResetQueueName { get; init; }
 }
-

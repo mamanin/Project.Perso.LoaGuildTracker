@@ -27,7 +27,8 @@ public class CharacterTrackerResetCommandHandler : ICommandHandler<CharacterTrac
 
     public CharacterTrackerResetCommandHandler(
         IEntityAuditTrailRepository entityAuditTrailRepository,
-        [FromKeyedServices(nameof(KeyedServicesNameConstants.CharacterTrackerResetQueueSenderService))] IQueueSenderService queueSenderService)
+        [FromKeyedServices(nameof(KeyedServicesNameConstants.CharacterTrackerResetQueueSenderService))]
+        IQueueSenderService queueSenderService)
     {
         _entityAuditTrailRepository = entityAuditTrailRepository ?? throw new ArgumentNullException(nameof(entityAuditTrailRepository));
         _sender = queueSenderService ?? throw new ArgumentNullException(nameof(queueSenderService));
