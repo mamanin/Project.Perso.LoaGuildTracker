@@ -17,7 +17,7 @@ public class WeeklyTrackerResetJob : IJob
     /// <summary>
     ///     Name of the job.
     /// </summary>
-    public string JobName => nameof(WeeklyTrackerResetJob);
+    public static string JobName => nameof(WeeklyTrackerResetJob);
 
     /// <summary>
     ///     Trigger cron expression for the job.
@@ -33,7 +33,7 @@ public class WeeklyTrackerResetJob : IJob
     ///         <item><b>WED</b> - Wednesday only</item>
     ///     </list>
     /// </remarks>
-    public string CronExpression => "0 0 11 ? * WED";
+    public static string CronSchedule => "0 0 11 ? * WED";
 
     public WeeklyTrackerResetJob(ILogger<WeeklyTrackerResetJob> logger, ICommandBus bus)
     {

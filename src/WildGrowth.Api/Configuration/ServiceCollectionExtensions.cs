@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Azure;
 using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.Options;
+using Quartz;
 using WildGrowth.AccessManagement.Factory;
 using WildGrowth.AccessManagement.Services;
 using WildGrowth.Application.Behaviors;
@@ -13,6 +14,7 @@ using WildGrowth.Core.Mapper.Extensions;
 using WildGrowth.Core.Mediator.Extensions;
 using WildGrowth.Core.TableSet.Extensions;
 using WildGrowth.Infrastructure;
+using WildGrowth.Jobs;
 using WildGrowth.Options;
 using WildGrowth.Persistence;
 using WildGrowth.Repositories.AppData;
@@ -169,6 +171,22 @@ public static class ServiceCollectionExtensions
                 .Policies
                 .EnableLogging()
                 .ConfigureErrorLog(LogLevel.Error);
+        });
+
+        // Add quartz
+        services.AddQuartz(config =>
+        {
+            var weeklyTrackerResetJobKey = new JobKey(WeeklyTrackerResetJob.JobName);
+
+            config.AddJob<WeeklyTrackerResetJob>(opts => opts
+                .WithIdentity(weeklyTrackerResetJobKey)
+            );
+
+            config.AddTrigger(opts => opts
+                .ForJob(weeklyTrackerResetJobKey)
+                .WithIdentity($"{WeeklyTrackerResetJob.JobName}Trigger")
+                .WithCronSchedule(WeeklyTrackerResetJob.CronSchedule)
+            );
         });
 
         // Add repositories

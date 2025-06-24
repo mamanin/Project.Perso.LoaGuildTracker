@@ -305,6 +305,16 @@ module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bice
         value: 'GuildTrackerHub'
       }
 
+      // ServiceBus settings
+      {
+        name: 'ServiceBus:Endpoint'
+        value: serviceBus.properties.serviceBusEndpoint
+      }
+      {
+        name: 'ServiceBus:CharactersTrackerResetQueueName'
+        value: 'characters-tracker-reset'
+      }
+
       // TableStorage settings
       {
         name: 'TableStorage:Endpoint'

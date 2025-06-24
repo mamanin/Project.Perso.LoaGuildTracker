@@ -31,6 +31,7 @@
         <PackageReference Include="OpenTelemetry.Instrumentation.Http"/>
         <PackageReference Include="OpenTelemetry.Instrumentation.Runtime"/>
         <PackageReference Include="Quartz"/>
+        <PackageReference Include="Quartz.Extensions.DependencyInjection" />
         <PackageReference Include="Swashbuckle.AspNetCore"/>
     </ItemGroup>
 

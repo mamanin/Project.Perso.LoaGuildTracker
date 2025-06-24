@@ -22,10 +22,8 @@ public class CharacterTrackerResetCommandHandler : ICommandHandler<CharacterTrac
     private readonly IEntityAuditTrailRepository _entityAuditTrailRepository;
     private readonly IQueueSenderService _sender;
 
-    /// <summary>
-    ///     Delay in seconds between when receiving the messages.
-    /// </summary>
-    private const int MessageDelayInSeconds = 2;
+    private const int MessagesPerBatch = 5;
+    private const int MessageDelayInSeconds = 5;
 
     public CharacterTrackerResetCommandHandler(
         IEntityAuditTrailRepository entityAuditTrailRepository,
@@ -49,7 +47,8 @@ public class CharacterTrackerResetCommandHandler : ICommandHandler<CharacterTrac
             {
                 CharacterId = entity.EntityId
             }),
-            MessageDelayInSeconds,
+            numberPerBatch: MessagesPerBatch,
+            batchDelay: MessageDelayInSeconds,
             cancellationToken: cancellationToken
         );
 

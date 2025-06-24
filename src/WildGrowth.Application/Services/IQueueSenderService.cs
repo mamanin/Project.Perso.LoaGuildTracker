@@ -11,9 +11,11 @@ public interface IQueueSenderService
     ///     Sends <see cref="BusinessEvent"/>s to the queue.
     /// </summary>
     /// <param name="messages"></param>
-    /// <param name="delay">Delay in seconds before the message is sent to the queue. Default is 0, meaning no delay.</param>
+    /// <param name="numberPerBatch">Number of items to add in the delayed batch.</param>
+    /// <param name="batchDelay">Delay in seconds before the message is sent to the queue. Default is 0, meaning no delay.</param>
     /// <param name="cancellationToken"></param>
     /// <typeparam name="T"></typeparam>
     /// <returns></returns>
-    Task SendMessagesAsync<T>(IEnumerable<T> messages, int delay = 0, CancellationToken cancellationToken = default) where T : BusinessEvent;
+    Task SendMessagesAsync<T>(IEnumerable<T> messages, int numberPerBatch = 1, int batchDelay = 0, CancellationToken cancellationToken = default)
+        where T : BusinessEvent;
 }
