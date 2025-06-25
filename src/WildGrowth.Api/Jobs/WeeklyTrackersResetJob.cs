@@ -9,15 +9,15 @@ namespace WildGrowth.Jobs;
 /// <summary>
 ///     Job that resets the weekly tracker for the updated characters.
 /// </summary>
-public class WeeklyTrackerResetJob : IJob
+public class WeeklyTrackersResetJob : IJob
 {
-    private readonly ILogger<WeeklyTrackerResetJob> _logger;
+    private readonly ILogger<WeeklyTrackersResetJob> _logger;
     private readonly ICommandBus _bus;
 
     /// <summary>
     ///     Name of the job.
     /// </summary>
-    public static string JobName => nameof(WeeklyTrackerResetJob);
+    public static string JobName => nameof(WeeklyTrackersResetJob);
 
     /// <summary>
     ///     Trigger cron expression for the job.
@@ -35,7 +35,7 @@ public class WeeklyTrackerResetJob : IJob
     /// </remarks>
     public static string CronSchedule => "0 0 11 ? * WED";
 
-    public WeeklyTrackerResetJob(ILogger<WeeklyTrackerResetJob> logger, ICommandBus bus)
+    public WeeklyTrackersResetJob(ILogger<WeeklyTrackersResetJob> logger, ICommandBus bus)
     {
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
         _bus = bus ?? throw new ArgumentNullException(nameof(bus));
@@ -44,16 +44,16 @@ public class WeeklyTrackerResetJob : IJob
     /// <inheritdoc />
     public async Task Execute(IJobExecutionContext context)
     {
-        _logger.InfoWeeklyTrackerResetJobStarting(DateTime.Now);
+        _logger.InfoJobStarting(DateTime.Now, JobName);
 
         try
         {
-            await _bus.InvokeAsync<CharacterTrackerResetCommand, Unit>(new CharacterTrackerResetCommand());
-            _logger.InfoWeeklyTrackerResetJobEnded(DateTime.Now);
+            await _bus.InvokeAsync<TrackersResetCommand, Unit>(new TrackersResetCommand());
+            _logger.InfoJobEnded(DateTime.Now, JobName);
         }
         catch (Exception e)
         {
-            _logger.ErrorWeeklyTrackerResetJobFailed(DateTime.Now, e.Message);
+            _logger.ErrorJobFailed(DateTime.Now, JobName, e.Message);
             throw;
         }
     }

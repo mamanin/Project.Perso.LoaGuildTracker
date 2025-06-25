@@ -1,57 +1,37 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.Logging;
 using WildGrowth.BusinessEvents;
-using WildGrowth.Constants;
 using WildGrowth.Core.Mediator;
 using WildGrowth.Core.Mediator.Models;
 using WildGrowth.Domain.Entities.AppData;
-using WildGrowth.Repositories.Tables;
-using WildGrowth.Services;
 
 namespace WildGrowth.Application.Commands;
 
 /// <summary>
-///     Command to reset the weekly tracker for updated characters.
+///     Command to reset the <see cref="Character"/> tracker.
 /// </summary>
-public class CharacterTrackerResetCommand : ICommand<Unit>;
+public class CharacterTrackerResetCommand : ICommand<Unit>, ICharacterTrackerResetEvent
+{
+    /// <inheritdoc />
+    public Guid CharacterId { get; set; }
+}
 
 /// <summary>
-///     Handler for the <see cref="CharacterTrackerResetCommand"/>.
+///     Handler for the <see cref="TrackersResetCommand"/>.
 /// </summary>
 public class CharacterTrackerResetCommandHandler : ICommandHandler<CharacterTrackerResetCommand, Unit>
 {
-    private readonly IEntityAuditTrailRepository _entityAuditTrailRepository;
-    private readonly ICharacterTrackerResetQueueSenderService _sender;
+    private readonly ILogger<CharacterTrackerResetCommandHandler> _logger;
 
-    private const int MessagesPerBatch = 5;
-    private const int MessageDelayInSeconds = 15;
-
-    public CharacterTrackerResetCommandHandler(
-        IEntityAuditTrailRepository entityAuditTrailRepository,
-        ICharacterTrackerResetQueueSenderService characterTrackerResetQueueSenderService)
+    public CharacterTrackerResetCommandHandler(ILogger<CharacterTrackerResetCommandHandler> logger)
     {
-        _entityAuditTrailRepository = entityAuditTrailRepository ?? throw new ArgumentNullException(nameof(entityAuditTrailRepository));
-        _sender = characterTrackerResetQueueSenderService ?? throw new ArgumentNullException(nameof(characterTrackerResetQueueSenderService));
+        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
     /// <inheritdoc />
-    public async Task<Unit> HandleAsync(CharacterTrackerResetCommand command, CancellationToken cancellationToken = default)
+    public Task<Unit> HandleAsync(CharacterTrackerResetCommand command, CancellationToken cancellationToken = default)
     {
-        var entities = await _entityAuditTrailRepository.ListSinceAsync(
-            nameof(Character),
-            DateTimeOffset.Now.AddDays(-7),
-            cancellationToken
-        );
-
-        await _sender.SendMessagesAsync(
-            entities.Select(entity => new CharacterTrackerResetBusinessEvent
-            {
-                CharacterId = entity.EntityId
-            }),
-            numberPerBatch: MessagesPerBatch,
-            batchDelay: MessageDelayInSeconds,
-            cancellationToken: cancellationToken
-        );
-
-        return Unit.Value;
+        _logger.LogCritical("Character tracker reset {CharacterId}", command.CharacterId);
+        
+        return Unit.Task;
     }
 }

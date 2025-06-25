@@ -9,6 +9,7 @@ using Quartz;
 using WildGrowth.AccessManagement.Factory;
 using WildGrowth.AccessManagement.Services;
 using WildGrowth.Application.Behaviors;
+using WildGrowth.BackgroundServices;
 using WildGrowth.Constants;
 using WildGrowth.Core.Mapper.Extensions;
 using WildGrowth.Core.Mediator.Extensions;
@@ -22,6 +23,7 @@ using WildGrowth.Repositories.Configurations;
 using WildGrowth.Repositories.Configurations.Proxies;
 using WildGrowth.Repositories.Tables;
 using WildGrowth.Services;
+using WildGrowth.Services.Abstractions;
 
 namespace WildGrowth.Configuration;
 
@@ -182,19 +184,22 @@ public static class ServiceCollectionExtensions
 
         services.AddQuartz(config =>
         {
-            var weeklyTrackerResetJobKey = new JobKey(WeeklyTrackerResetJob.JobName);
+            var weeklyTrackersResetJobKey = new JobKey(WeeklyTrackersResetJob.JobName);
 
-            config.AddJob<WeeklyTrackerResetJob>(opts => opts
-                .WithIdentity(weeklyTrackerResetJobKey)
+            config.AddJob<WeeklyTrackersResetJob>(opts => opts
+                .WithIdentity(weeklyTrackersResetJobKey)
             );
 
             config.AddTrigger(opts => opts
-                .ForJob(weeklyTrackerResetJobKey)
-                .WithIdentity($"{WeeklyTrackerResetJob.JobName}Trigger")
-                .WithCronSchedule(WeeklyTrackerResetJob.CronSchedule)
-                // .WithCronSchedule("0 */5 * * * ?") // For testing purposes, runs every 5 minutes
+                .ForJob(weeklyTrackersResetJobKey)
+                .WithIdentity($"{WeeklyTrackersResetJob.JobName}Trigger")
+                // .WithCronSchedule(WeeklyTrackersResetJob.CronSchedule)
+                .WithCronSchedule("0 */5 * * * ?") // For testing purposes, runs every 5 minutes
             );
         });
+        
+        // Add background services
+        services.AddHostedService<CharacterTrackerResetQueueBackgroundService>();
 
         // Add repositories
         services.AddScoped<IUserRepository, UserRepository>();
@@ -215,6 +220,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IWebPubSubService, WebPubSubService>();
         services.AddScoped<ICharacterTrackerResetQueueSenderService, CharacterTrackerResetQueueSenderService>();
         services.AddScoped<IAuthenticationService, AuthenticationService>();
+        services.AddSingleton<IServiceBusQueueListenerService, CharacterTrackerResetQueueListenerService>();
 
         // Add factories
         services.AddScoped<IUserAccessRoleFactory, UserAccessRoleFactory>();

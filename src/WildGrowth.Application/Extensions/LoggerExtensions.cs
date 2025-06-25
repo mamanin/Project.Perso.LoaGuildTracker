@@ -65,7 +65,7 @@ namespace WildGrowth.Extensions;
 ///         </list>
 ///     </para>
 /// </remarks>
-public static partial class LoggerExtension
+public static partial class LoggerExtensions
 {
     [LoggerMessage(
         302001,

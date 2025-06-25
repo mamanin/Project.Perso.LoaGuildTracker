@@ -51,19 +51,19 @@ public class LoggerService : ILoggerService
 
     /// <inheritdoc />
     public void LogStarting<T>() where T : notnull
-        => LogIfEnabled(() => _logger.StartingMessage(_configuration.StatingLogLevel, DateTime.Now, typeof(T)));
+        => LogIfEnabled(() => _logger.LogProcessingMessageStarting(_configuration.StatingLogLevel, DateTime.Now, typeof(T)));
 
     /// <inheritdoc />
     public void LogSuccess<T>()
-        => LogIfEnabled(() => _logger.SuccessMessage(_configuration.SuccessLogLevel, DateTime.Now, typeof(T)));
+        => LogIfEnabled(() => _logger.LogProcessingMessageEnded(_configuration.SuccessLogLevel, DateTime.Now, typeof(T)));
 
     /// <inheritdoc />
     public void LogError<T>(Exception exception)
-        => LogIfEnabled(() => _logger.ErrorMessage(_configuration.ErrorLogLevel, DateTime.Now, typeof(T), exception.Message));
+        => LogIfEnabled(() => _logger.LogProcessingMessageFailed(_configuration.ErrorLogLevel, DateTime.Now, typeof(T), exception.Message));
 
     /// <inheritdoc />
     public void LogPublishing<T>()
-        => LogIfEnabled(() => _logger.PublishingMessage(_configuration.PublishingLogLevel, DateTime.Now, typeof(T)));
+        => LogIfEnabled(() => _logger.LogPublishingMessage(_configuration.PublishingLogLevel, DateTime.Now, typeof(T)));
 
     /// <summary>
     ///     Logs a message if logging is enabled in the <see cref="LoggerConfiguration"/>.

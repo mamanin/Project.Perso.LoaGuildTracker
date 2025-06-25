@@ -63,7 +63,7 @@
 ///         </list>
 ///     </para>
 /// </remarks>
-public static partial class LoggerExtension
+public static partial class LoggerExtensions
 {
     [LoggerMessage(
         206001,
@@ -92,24 +92,48 @@ public static partial class LoggerExtension
     [LoggerMessage(
         206004,
         LogLevel.Information,
-        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Starting weekly tracker reset job",
-        EventName = nameof(InfoWeeklyTrackerResetJobStarting)
+        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Job {JobName} is starting",
+        EventName = nameof(InfoJobStarting)
     )]
-    public static partial void InfoWeeklyTrackerResetJobStarting(this ILogger logger, DateTime dateTime);
+    public static partial void InfoJobStarting(this ILogger logger, DateTime dateTime, string jobName);
 
     [LoggerMessage(
         206005,
         LogLevel.Information,
-        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Weekly tracker reset job ended",
-        EventName = nameof(InfoWeeklyTrackerResetJobEnded)
+        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Job {JobName} has ended successfully",
+        EventName = nameof(InfoJobEnded)
     )]
-    public static partial void InfoWeeklyTrackerResetJobEnded(this ILogger logger, DateTime dateTime);
+    public static partial void InfoJobEnded(this ILogger logger, DateTime dateTime, string jobName);
+
+    [LoggerMessage(
+        206006,
+        LogLevel.Information,
+        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Background service {BackgroundServiceName} is starting",
+        EventName = nameof(InfoBackgroundServiceStarting)
+    )]
+    public static partial void InfoBackgroundServiceStarting(this ILogger logger, DateTime dateTime, string backgroundServiceName);
+
+    [LoggerMessage(
+        206007,
+        LogLevel.Information,
+        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Background service {BackgroundServiceName} has ended successfully",
+        EventName = nameof(InfoBackgroundServiceEnded)
+    )]
+    public static partial void InfoBackgroundServiceEnded(this ILogger logger, DateTime dateTime, string backgroundServiceName);
 
     [LoggerMessage(
         406001,
         LogLevel.Error,
-        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Error occurred during weekly tracker reset job, with error message : {ErrorMessage}",
-        EventName = nameof(ErrorWeeklyTrackerResetJobFailed)
+        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Error occurred while executing job {JobName}: {ErrorMessage}",
+        EventName = nameof(ErrorJobFailed)
     )]
-    public static partial void ErrorWeeklyTrackerResetJobFailed(this ILogger logger, DateTime dateTime, string errorMessage);
+    public static partial void ErrorJobFailed(this ILogger logger, DateTime dateTime, string jobName, string errorMessage);
+
+    [LoggerMessage(
+        406002,
+        LogLevel.Error,
+        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Error occurred while executing background service {BackgroundServiceName}: {ErrorMessage}",
+        EventName = nameof(ErrorBackgroundServiceFailed)
+    )]
+    public static partial void ErrorBackgroundServiceFailed(this ILogger logger, DateTime dateTime, string backgroundServiceName, string errorMessage);
 }
