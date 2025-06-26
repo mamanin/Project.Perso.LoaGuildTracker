@@ -3,7 +3,7 @@
 namespace WildGrowth.Domain.Entities.Tables;
 
 /// <summary>
-///     Represents a registration of a user to a character.
+///     Registration of a user to a character.
 /// </summary>
 public record UserCharacterRelation : NotifyingTableEntity
 {

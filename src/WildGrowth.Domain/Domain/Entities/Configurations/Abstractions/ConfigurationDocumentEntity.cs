@@ -3,7 +3,7 @@
 namespace WildGrowth.Domain.Entities.Configurations.Abstractions;
 
 /// <summary>
-///     Represents a configuration document entity in the cosmos db.
+///     Configuration document entity in the cosmos db.
 /// </summary>
 public abstract record ConfigurationDocumentEntity : DocumentEntity
 {

@@ -11,7 +11,7 @@ namespace WildGrowth.BusinessEvents;
 public class GuildCharacterRegistrationRemovedBusinessEvent : BusinessEvent
 {
     /// <inheritdoc />
-    public override string EventName { get; protected set; } = EventNames.GuildCharacterRegistrationRemoved;
+    public override string EventName => EventNames.GuildCharacterRegistrationRemoved;
 
     /// <summary>
     ///     Identifier of the user.

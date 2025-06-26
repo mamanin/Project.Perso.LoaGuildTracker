@@ -5,7 +5,7 @@ using WildGrowth.Domain.Events;
 namespace WildGrowth.Domain.Entities.AppData;
 
 /// <summary>
-///     Represents the guild entity.
+///     The guild entity.
 /// </summary>
 public record Guild : DocumentEntity
 {

@@ -1,4 +1,4 @@
-﻿namespace WildGrowth.Application.Mappers;
+﻿namespace WildGrowth.Core.Mapper.Attributes;
 
 /// <summary>
 ///     Attribute allowing to identify mappers that can be used by assembly.

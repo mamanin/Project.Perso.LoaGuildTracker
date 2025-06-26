@@ -5,7 +5,7 @@ using WildGrowth.Domain.Entities.Configurations.Objects;
 namespace WildGrowth.Domain.Entities.Configurations;
 
 /// <summary>
-///     Represents a class entity in the cosmos db.
+///     Class entity in the cosmos db.
 /// </summary>
 public record Class : ConfigurationDocumentEntity
 {

@@ -11,7 +11,7 @@ namespace WildGrowth.Services;
 /// <summary>
 ///     Service for publishing <see cref="BusinessEvents"/> to Azure Web PubSub.
 /// </summary>
-public class WebPubSubService : IBusinessEventService
+public class WebPubSubService : IWebPubSubService
 {
     private static readonly JsonSerializerOptions _jsonOptions = new()
     {
@@ -28,10 +28,10 @@ public class WebPubSubService : IBusinessEventService
     }
 
     /// <inheritdoc />
-    public Task<Uri> GetClientChannelAccessUriAsync(string userId, string channel, CancellationToken cancellationToken = default)
+    public Task<Uri> GetClientChannelAccessUriAsync(string userId, IEnumerable<string> groups, CancellationToken cancellationToken = default)
         => _webPubSubServiceClient.GetClientAccessUriAsync(
             userId: userId,
-            groups: [channel],
+            groups: groups,
             cancellationToken: cancellationToken
         );
 

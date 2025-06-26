@@ -3,7 +3,7 @@
 namespace WildGrowth.Application.Models.Requests.Abstractions;
 
 /// <summary>
-///     Represents a request that requires a character identifier.
+///     Request that requires a character identifier.
 /// </summary>
 public abstract class CharacterIdRequest
 {

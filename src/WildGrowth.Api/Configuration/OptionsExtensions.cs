@@ -63,6 +63,12 @@ public static class OptionsExtensions
             .ValidateOnStart();
 
         services
+            .AddOptions<ServiceBusOptions>()
+            .Bind(configuration.GetSection(ServiceBusOptions.OptionsKey))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
+        services
             .AddOptions<DataProtectionOptions>()
             .Bind(configuration.GetSection(DataProtectionOptions.OptionsKey))
             .ValidateDataAnnotations()

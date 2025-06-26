@@ -13,7 +13,7 @@ public sealed class PoliciesConfiguration
     public bool IsLoggingEnabled => LoggerConfiguration.IsEnabled;
 
     /// <summary>
-    ///     Represents the configuration for logging.
+    ///     The configuration for logging.
     /// </summary>
     public LoggerConfiguration LoggerConfiguration { get; } = new();
 

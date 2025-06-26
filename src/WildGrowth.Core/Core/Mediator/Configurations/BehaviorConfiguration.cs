@@ -19,10 +19,10 @@ public class BehaviorConfiguration
     /// <returns></returns>
     /// <exception cref="ArgumentException"></exception>
     /// <remarks>
-    ///     When registering a behavior type, keep in mind that the behaviors will be executed in the order they are
-    ///     registered. The first registered behavior will be executed first, followed by the second, and so on.
+    ///     ⚠️ When registering a behavior type, keep in mind that the behaviors will be executed in the order they are
+    ///     registered. The first registered behavior will be executed first, followed by the second, and so on. ⚠️
     /// </remarks>
-    public void RegisterBehavior(Type behaviorType)
+    public BehaviorConfiguration RegisterBehavior(Type behaviorType)
     {
         if (!behaviorType.IsGenericTypeDefinition && !behaviorType.IsSubclassOf(typeof(IPipelineBehavior<,>)))
         {
@@ -33,5 +33,6 @@ public class BehaviorConfiguration
         }
 
         BehaviorTypes.Add(behaviorType);
+        return this;
     }
 }

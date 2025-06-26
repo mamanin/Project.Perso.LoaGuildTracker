@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 
-namespace WildGrowth.Core.Mediator.Extensions;
+namespace WildGrowth.Extensions;
 
 /// <summary>
 ///     Use of the logger message to create reusable log message templates.
@@ -65,33 +65,43 @@ namespace WildGrowth.Core.Mediator.Extensions;
 ///         </list>
 ///     </para>
 /// </remarks>
-public static partial class LoggerExtension
+public static partial class LoggerExtensions
 {
     [LoggerMessage(
-        EventId = 607001,
-        Message = "[{DateTime:yyyy-MM-dd HH:mm:ss}] Starting to process '{MessageType}'",
-        EventName = nameof(StartingMessage)
+        202001,
+        LogLevel.Information,
+        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Publishing business event: '{eventName}'",
+        EventName = nameof(InfoPublishingBusinessEvent)
     )]
-    public static partial void StartingMessage(this ILogger logger, LogLevel logLevel, DateTime dateTime, Type messageType);
+    public static partial void InfoPublishingBusinessEvent(this ILogger logger, DateTime dateTime, string eventName);
 
     [LoggerMessage(
-        EventId = 607002,
-        Message = "[{DateTime:yyyy-MM-dd HH:mm:ss}] Successfully processed '{MessageType}'",
-        EventName = nameof(SuccessMessage)
+        202002,
+        LogLevel.Information,
+        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Starting transactional outbox for message type: '{messageType}'",
+        EventName = nameof(InfoTransactionalOutboxStarting)
     )]
-    public static partial void SuccessMessage(this ILogger logger, LogLevel logLevel, DateTime dateTime, Type messageType);
+    public static partial void InfoTransactionalOutboxStarting(this ILogger logger, DateTime dateTime, string messageType);
 
     [LoggerMessage(
-        EventId = 607003,
-        Message = "[{DateTime:yyyy-MM-dd HH:mm:ss}] Error processing '{MessageType}', with error message: '{ExceptionMessage}'",
-        EventName = nameof(ErrorMessage)
+        202003,
+        LogLevel.Information,
+        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Starting processing queue message '{messageType}' with id '{messageId}' in listener service '{listenerServiceName}'",
+        EventName = nameof(InfoProcessingQueueMessageStarting)
     )]
-    public static partial void ErrorMessage(this ILogger logger, LogLevel logLevel, DateTime dateTime, Type messageType, string exceptionMessage);
+    public static partial void InfoProcessingQueueMessageStarting(this ILogger logger, DateTime dateTime, string listenerServiceName, string messageType, string? messageId);
 
     [LoggerMessage(
-        EventId = 607004,
-        Message = "[{DateTime:yyyy-MM-dd HH:mm:ss}] Publishing notification '{MessageType}'",
-        EventName = nameof(PublishingMessage)
+        402001,
+        LogLevel.Error,
+        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Error processing queue message '{messageType}' with id '{messageId}' in listener service '{listenerServiceName}': {errorMessage}",
+        EventName = nameof(ErrorProcessingQueueMessageFailed)
     )]
-    public static partial void PublishingMessage(this ILogger logger, LogLevel logLevel, DateTime dateTime, Type messageType);
+    public static partial void ErrorProcessingQueueMessageFailed(
+        this ILogger logger,
+        DateTime dateTime,
+        string listenerServiceName,
+        string messageType,
+        string? messageId,
+        string errorMessage);
 }

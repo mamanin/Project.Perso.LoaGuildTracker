@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 
-namespace WildGrowth.Extensions;
+namespace WildGrowth.Core.Mediator.Extensions;
 
 /// <summary>
 ///     Use of the logger message to create reusable log message templates.
@@ -65,13 +65,33 @@ namespace WildGrowth.Extensions;
 ///         </list>
 ///     </para>
 /// </remarks>
-public static partial class LoggerExtension
+public static partial class LoggerExtensions
 {
     [LoggerMessage(
-        202001,
-        LogLevel.Information,
-        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Publishing business event: {eventName}",
-        EventName = nameof(InfoPublishingBusinessEvent)
+        EventId = 607001,
+        Message = "[{DateTime:yyyy-MM-dd HH:mm:ss}] Message processing '{MessageType}' is starting",
+        EventName = nameof(LogProcessingMessageStarting)
     )]
-    public static partial void InfoPublishingBusinessEvent(this ILogger logger, DateTime dateTime, string eventName);
+    public static partial void LogProcessingMessageStarting(this ILogger logger, LogLevel logLevel, DateTime dateTime, Type messageType);
+
+    [LoggerMessage(
+        EventId = 607002,
+        Message = "[{DateTime:yyyy-MM-dd HH:mm:ss}] Message '{MessageType}' processing ended",
+        EventName = nameof(LogProcessingMessageEnded)
+    )]
+    public static partial void LogProcessingMessageEnded(this ILogger logger, LogLevel logLevel, DateTime dateTime, Type messageType);
+
+    [LoggerMessage(
+        EventId = 607003,
+        Message = "[{DateTime:yyyy-MM-dd HH:mm:ss}] Error occurred while processing '{MessageType}': '{ErrorMessage}'",
+        EventName = nameof(LogProcessingMessageFailed)
+    )]
+    public static partial void LogProcessingMessageFailed(this ILogger logger, LogLevel logLevel, DateTime dateTime, Type messageType, string errorMessage);
+
+    [LoggerMessage(
+        EventId = 607004,
+        Message = "[{DateTime:yyyy-MM-dd HH:mm:ss}] Message '{MessageType}' is being published",
+        EventName = nameof(LogPublishingMessage)
+    )]
+    public static partial void LogPublishingMessage(this ILogger logger, LogLevel logLevel, DateTime dateTime, Type messageType);
 }

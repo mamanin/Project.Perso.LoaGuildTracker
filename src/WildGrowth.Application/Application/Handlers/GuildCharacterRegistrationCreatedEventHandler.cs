@@ -12,15 +12,15 @@ namespace WildGrowth.Application.Handlers;
 /// </summary>
 public class GuildCharacterRegistrationCreatedEventHandler : INotificationHandler<GuildCharacterRegistrationCreatedEvent>
 {
-    private readonly IBusinessEventService _businessEventService;
+    private readonly IWebPubSubService _webPubSubService;
     private readonly ICharacterRepository _characterRepository;
 
     public GuildCharacterRegistrationCreatedEventHandler(
         ICharacterRepository characterRepository,
-        IBusinessEventService businessEventService)
+        IWebPubSubService webPubSubService)
     {
         _characterRepository = characterRepository ?? throw new ArgumentNullException(nameof(characterRepository));
-        _businessEventService = businessEventService ?? throw new ArgumentNullException(nameof(businessEventService));
+        _webPubSubService = webPubSubService ?? throw new ArgumentNullException(nameof(webPubSubService));
     }
 
     /// <inheritdoc />
@@ -32,7 +32,7 @@ public class GuildCharacterRegistrationCreatedEventHandler : INotificationHandle
         if (character is null)
             return;
 
-        await _businessEventService.PublishToChannelAsync(
+        await _webPubSubService.PublishToChannelAsync(
             notification.GuildId.ToString(),
             new GuildCharacterRegistrationCreatedBusinessEvent
             {

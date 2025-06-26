@@ -2,6 +2,7 @@
 using WildGrowth.Core.Mediator;
 using WildGrowth.Core.Mediator.Behaviors.Abstractions;
 using WildGrowth.Domain.Events.Abstractions;
+using WildGrowth.Extensions;
 
 namespace WildGrowth.Infrastructure;
 
@@ -45,6 +46,8 @@ public class TransactionalOutboxBehavior<TCommand, TResult> : PipelineBehavior<T
     /// <inheritdoc />
     protected override async ValueTask AfterAsync(TCommand request, TResult result, CancellationToken cancellationToken = default)
     {
+        _logger.InfoTransactionalOutboxStarting(DateTime.Now, request.GetType().Name);
+
         foreach (var behavior in _transactionalOutboxBehaviors)
         {
             await behavior.PublishEventsAsync(cancellationToken);

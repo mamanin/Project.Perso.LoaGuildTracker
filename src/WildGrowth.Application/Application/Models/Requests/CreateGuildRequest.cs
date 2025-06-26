@@ -3,7 +3,7 @@
 namespace WildGrowth.Application.Models.Requests;
 
 /// <summary>
-///     Represents the request to create a guild.
+///     The request to create a guild.
 /// </summary>
 public class CreateGuildRequest
 {
@@ -11,7 +11,7 @@ public class CreateGuildRequest
 }
 
 /// <summary>
-///     Represents the validator for the <see cref="CreateGuildRequest"/>.
+///     Validator for the <see cref="CreateGuildRequest"/>.
 /// </summary>
 public class CreateGuildRequestValidator : AbstractValidator<CreateGuildRequest>
 {

@@ -3,7 +3,7 @@
 namespace WildGrowth.Core.TableSet.Models.Types;
 
 /// <summary>
-///     Represents the type of comparison to be used in a query filter.
+///     The type of comparison to be used in a query filter.
 /// </summary>
 public enum QueryFilterComparisonsType
 {

@@ -1,7 +1,7 @@
 ﻿namespace WildGrowth.Domain.Entities.Abstractions;
 
 /// <summary>
-///     Represents a key value entity.
+///     Key value entity.
 /// </summary>
 /// <typeparam name="TValue"></typeparam>
 public record StringValueEntity<TValue>

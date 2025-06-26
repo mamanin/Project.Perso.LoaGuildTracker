@@ -3,7 +3,7 @@
 namespace WildGrowth.Repositories.Tables;
 
 /// <summary>
-///     Represents a repository for a <see cref="GuildCharacterRelation"/>.
+///     Repository for a <see cref="GuildCharacterRelation"/>.
 /// </summary>
 public interface IGuildCharacterRelationRepository
 {

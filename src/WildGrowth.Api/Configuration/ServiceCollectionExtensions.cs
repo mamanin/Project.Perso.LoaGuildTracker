@@ -5,19 +5,25 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Azure;
 using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.Options;
+using Quartz;
 using WildGrowth.AccessManagement.Factory;
 using WildGrowth.AccessManagement.Services;
-using WildGrowth.Application;
+using WildGrowth.Application.Behaviors;
+using WildGrowth.BackgroundServices;
+using WildGrowth.Constants;
+using WildGrowth.Core.Mapper.Extensions;
+using WildGrowth.Core.Mediator.Extensions;
 using WildGrowth.Core.TableSet.Extensions;
 using WildGrowth.Infrastructure;
+using WildGrowth.Jobs;
 using WildGrowth.Options;
 using WildGrowth.Persistence;
-using WildGrowth.Providers;
 using WildGrowth.Repositories.AppData;
 using WildGrowth.Repositories.Configurations;
 using WildGrowth.Repositories.Configurations.Proxies;
 using WildGrowth.Repositories.Tables;
 using WildGrowth.Services;
+using WildGrowth.Services.Abstractions;
 
 namespace WildGrowth.Configuration;
 
@@ -40,6 +46,7 @@ public static class ServiceCollectionExtensions
         TokenCredential credentials)
     {
         var applicationAssembly = typeof(ApplicationTargetAssembly).Assembly;
+        var accessManagementAssembly = typeof(AccessManagementTargetAssembly).Assembly;
 
         // Add endpoints API explorer
         services.AddEndpointsApiExplorer();
@@ -97,7 +104,7 @@ public static class ServiceCollectionExtensions
                 credentials
             );
 
-            // Add Web PubSub service client
+            // Add Web Pub Sub service client
             var webPubSubOptions = configuration
                 .GetRequiredSection<WebPubSubOptions>();
 
@@ -105,6 +112,14 @@ public static class ServiceCollectionExtensions
                 webPubSubOptions.Endpoint.GetRequiredUri(),
                 webPubSubOptions.Hub,
                 credentials
+            );
+
+            // Add Service Bus service client
+            var serviceBusOptions = configuration
+                .GetRequiredSection<ServiceBusOptions>();
+
+            builder.AddServiceBusClientWithNamespace(
+                serviceBusOptions.Endpoint
             );
         });
 
@@ -134,7 +149,58 @@ public static class ServiceCollectionExtensions
         services.AddScoped<ITransactionalOutboxHandler>(provider => provider.GetRequiredService<ApplicationContext>());
 
         // Add mappers
-        services.AddSingleton<IMapperProvider, MapperProvider>();
+        services.AddMappers(config =>
+        {
+            config
+                .Discovery
+                .RegisterAssembly(applicationAssembly);
+        });
+
+        // Add handlers
+        services.AddMediator(config =>
+        {
+            config
+                .Discovery
+                .RegisterAssembly(applicationAssembly)
+                .RegisterAssembly(accessManagementAssembly);
+
+            config
+                .Behavior
+                .RegisterBehavior(typeof(EntityAuditTrailBehavior<,>))
+                .RegisterBehavior(typeof(QueueMessageBehavior<,>))
+                .RegisterBehavior(typeof(TransactionalOutboxBehavior<,>));
+
+            config
+                .Policies
+                .EnableLogging()
+                .ConfigureErrorLog(LogLevel.Error);
+        });
+
+        // Add quartz
+        services.AddQuartzHostedService(options =>
+        {
+            options.WaitForJobsToComplete = true;
+            options.AwaitApplicationStarted = true;
+        });
+
+        services.AddQuartz(config =>
+        {
+            var weeklyTrackersResetJobKey = new JobKey(WeeklyTrackersResetJob.JobName);
+
+            config.AddJob<WeeklyTrackersResetJob>(opts => opts
+                .WithIdentity(weeklyTrackersResetJobKey)
+            );
+
+            config.AddTrigger(opts => opts
+                    .ForJob(weeklyTrackersResetJobKey)
+                    .WithIdentity($"{WeeklyTrackersResetJob.JobName}Trigger")
+                    .WithCronSchedule(WeeklyTrackersResetJob.CronSchedule)
+                    // .WithCronSchedule("0 */5 * * * ?") // For testing purposes, runs every 5 minutes
+            );
+        });
+
+        // Add background services
+        services.AddHostedService<CharacterTrackerResetQueueBackgroundService>();
 
         // Add repositories
         services.AddScoped<IUserRepository, UserRepository>();
@@ -149,10 +215,13 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IUserGuildRelationRepository, UserGuildRelationRepository>();
         services.AddScoped<IGuildCharacterRelationRepository, GuildCharacterRelationRepository>();
         services.AddScoped<IGuildSharedCodeRepository, GuildSharedCodeRepository>();
+        services.AddScoped<IEntityAuditTrailRepository, EntityAuditTrailRepository>();
 
         // Add services
-        services.AddScoped<IBusinessEventService, WebPubSubService>();
+        services.AddScoped<IWebPubSubService, WebPubSubService>();
+        services.AddScoped<ICharacterTrackerResetQueueSenderService, CharacterTrackerResetQueueSenderService>();
         services.AddScoped<IAuthenticationService, AuthenticationService>();
+        services.AddSingleton<IServiceBusQueueListenerService, CharacterTrackerResetQueueListenerService>();
 
         // Add factories
         services.AddScoped<IUserAccessRoleFactory, UserAccessRoleFactory>();

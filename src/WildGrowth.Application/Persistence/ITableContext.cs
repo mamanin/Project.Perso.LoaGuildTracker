@@ -9,27 +9,32 @@ namespace WildGrowth.Persistence;
 public interface ITableContext
 {
     /// <summary>
-    ///     <see cref="ITableSet{T}"/> for the <see cref="GuildCharacterRelation"/> entity.
+    ///     <see cref="ITableSet{T}"/> for the <see cref="GuildCharacterRelation"/> entities.
     /// </summary>
     ITableSet<GuildCharacterRelation> GuildCharacterRelations { get; }
 
     /// <summary>
-    ///     <see cref="ITableSet{T}"/> for the <see cref="UserGuildRelation"/> entity.
+    ///     <see cref="ITableSet{T}"/> for the <see cref="UserGuildRelation"/> entities.
     /// </summary>
     ITableSet<UserGuildRelation> UserGuildRelations { get; }
 
     /// <summary>
-    ///     <see cref="ITableSet{T}"/> for the <see cref="UserCharacterRelation"/> entity.
+    ///     <see cref="ITableSet{T}"/> for the <see cref="UserCharacterRelation"/> entities.
     /// </summary>
     ITableSet<UserCharacterRelation> UserCharacterRelations { get; }
 
     /// <summary>
-    ///     <see cref="ITableSet{T}"/> for the <see cref="GuildSharedCode"/> entity.
+    ///     <see cref="ITableSet{T}"/> for the <see cref="GuildSharedCode"/> entities.
     /// </summary>
     ITableSet<GuildSharedCode> GuildSharedCodes { get; }
 
     /// <summary>
-    ///     <see cref="ITableSet{T}"/> for the <see cref="UserAccessRole"/> entity.
+    ///     <see cref="ITableSet{T}"/> for the <see cref="UserAccessRole"/> entities.
     /// </summary>
     ITableSet<UserAccessRole> UserAccessRoles { get; }
+
+    /// <summary>
+    ///     <see cref="ITableSet{T}"/> for the <see cref="EntityAuditTrail"/> entities.
+    /// </summary>
+    ITableSet<EntityAuditTrail> EntityAuditTrails { get; }
 }

@@ -3,7 +3,7 @@
 namespace WildGrowth.Domain.Entities.Tables;
 
 /// <summary>
-///     Represents the shared code to register to a guild.
+///     The shared code to register to a guild.
 /// </summary>
 public record GuildSharedCode : NotifyingTableEntity
 {

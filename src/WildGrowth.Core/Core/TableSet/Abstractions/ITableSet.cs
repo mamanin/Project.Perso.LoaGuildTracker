@@ -56,6 +56,13 @@ public interface ITableSet<T> : ITableSet where T : class, ITableEntity
     void Create(T entity);
 
     /// <summary>
+    ///     Upsert an entity.
+    /// </summary>
+    /// <param name="entity"></param>
+    /// <returns></returns>
+    void Upsert(T entity);
+
+    /// <summary>
     ///     Updates an entity.
     /// </summary>
     /// <param name="entity"></param>

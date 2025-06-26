@@ -3,7 +3,7 @@
 namespace WildGrowth.Application.Models.Requests;
 
 /// <summary>
-///     Represents the request to register a user to a guild.
+///     The request to register a user to a guild.
 /// </summary>
 public class RegisterToGuildRequest
 {

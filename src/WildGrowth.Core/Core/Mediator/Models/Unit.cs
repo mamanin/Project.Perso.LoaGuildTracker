@@ -1,7 +1,7 @@
 ﻿namespace WildGrowth.Core.Mediator.Models;
 
 /// <summary>
-///     Represents a void type, since <see cref="System.Void"/> is not a valid return type in C#.
+///     Void type, since <see cref="System.Void"/> is not a valid return type in C#.
 /// </summary>
 public readonly struct Unit : IEquatable<Unit>, IComparable<Unit>, IComparable
 {

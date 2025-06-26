@@ -6,7 +6,7 @@ using WildGrowth.Domain.Entities.Configurations.Objects;
 namespace WildGrowth.Domain.Entities.Configurations;
 
 /// <summary>
-///     Represents a raid entity in the cosmos db.
+///     Raid entity in the cosmos db.
 /// </summary>
 public record Raid : ConfigurationDocumentEntity
 {

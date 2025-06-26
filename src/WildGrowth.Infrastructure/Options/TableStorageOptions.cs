@@ -47,4 +47,10 @@ public class TableStorageOptions : ISettingOptions
     /// </summary>
     [Required]
     public required string GuildSharedCodesTableName { get; init; }
+
+    /// <summary>
+    ///     Name of the table where <see cref="EntityAuditTrail"/> are stored.
+    /// </summary>
+    [Required]
+    public required string EntityAuditTrailsTableName { get; init; }
 }

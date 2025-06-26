@@ -3,7 +3,7 @@ using WildGrowth.Core.TableSet.Query;
 namespace WildGrowth.Core.TableSet.Models.Types;
 
 /// <summary>
-///     Represents the logical operator to be used when combining query filters.
+///     The logical operator to be used when combining query filters.
 /// </summary>
 public enum QueryClauseType
 {

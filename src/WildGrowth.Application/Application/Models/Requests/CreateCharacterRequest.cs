@@ -4,7 +4,7 @@ using WildGrowth.Repositories.Configurations;
 namespace WildGrowth.Application.Models.Requests;
 
 /// <summary>
-///     Represents the request to create a character.
+///     The request to create a character.
 /// </summary>
 public class CreateCharacterRequest
 {
@@ -14,7 +14,7 @@ public class CreateCharacterRequest
 }
 
 /// <summary>
-///     Represents the validator for the <see cref="CreateCharacterRequest"/>.
+///     Validator for the <see cref="CreateCharacterRequest"/>.
 /// </summary>
 public class CreateCharacterRequestValidator : AbstractValidator<CreateCharacterRequest>
 {

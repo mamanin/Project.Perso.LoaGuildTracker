@@ -5,16 +5,16 @@ namespace WildGrowth.Services;
 /// <summary>
 ///     Service for publishing <see cref="BusinessEvents"/>.
 /// </summary>
-public interface IBusinessEventService
+public interface IWebPubSubService
 {
     /// <summary>
     ///     Gets the client channel access URI for a user.
     /// </summary>
     /// <param name="userId"></param>
-    /// <param name="channel"></param>
+    /// <param name="groups"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<Uri> GetClientChannelAccessUriAsync(string userId, string channel, CancellationToken cancellationToken = default);
+    Task<Uri> GetClientChannelAccessUriAsync(string userId, IEnumerable<string> groups, CancellationToken cancellationToken = default);
 
     /// <summary>
     ///     Publishes a <see cref="BusinessEvent"/> to a channel.

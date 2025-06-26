@@ -5,7 +5,7 @@ using WildGrowth.Domain.Events;
 namespace WildGrowth.Domain.Entities.AppData;
 
 /// <summary>
-///     Represents the user entity.
+///     The user entity.
 /// </summary>
 public record User : DocumentEntity
 {

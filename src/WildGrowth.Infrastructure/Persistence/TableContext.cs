@@ -59,6 +59,9 @@ public class TableContext : StorageAccountContext, ITransactionalOutboxHandler, 
     public ITableSet<UserAccessRole> UserAccessRoles => Set<UserAccessRole>(_options.Value.UserAccessRolesTableName);
 
     /// <inheritdoc />
+    public ITableSet<EntityAuditTrail> EntityAuditTrails => Set<EntityAuditTrail>(_options.Value.EntityAuditTrailsTableName);
+
+    /// <inheritdoc />
     public async Task PublishEventsAsync(CancellationToken cancellationToken = default)
     {
         foreach (var tableSet in TablesSets)

@@ -1,6 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using WildGrowth.Application.Models.Responses;
-using WildGrowth.Providers;
 
 namespace WildGrowth.Extensions;
 
@@ -25,26 +24,5 @@ public static class IQueryableExtensions
             .ToListAsync(cancellationToken);
 
         return new ConfigurationListResponse<T>(items);
-    }
-
-    /// <summary>
-    ///     Project the given queryable data source to the given type.
-    /// </summary>
-    /// <param name="source"></param>
-    /// <param name="mapperProvider"></param>
-    /// <typeparam name="TOut"></typeparam>
-    /// <returns></returns>
-    /// <exception cref="InvalidOperationException"></exception>
-    public static IQueryable<TOut> ProjectTo<TOut>(this IQueryable<object> source, IMapperProvider mapperProvider)
-    {
-        var method = mapperProvider
-            .RetrieveMapperMethod<TOut>(source.ElementType);
-
-        return source
-            .Select(x => (TOut)method.Invoke(null,
-                new[]
-                {
-                    x
-                })!);
     }
 }
