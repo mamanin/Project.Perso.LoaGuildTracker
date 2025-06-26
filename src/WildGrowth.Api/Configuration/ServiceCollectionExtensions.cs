@@ -167,6 +167,7 @@ public static class ServiceCollectionExtensions
             config
                 .Behavior
                 .RegisterBehavior(typeof(EntityAuditTrailBehavior<,>))
+                .RegisterBehavior(typeof(QueueMessageBehavior<,>))
                 .RegisterBehavior(typeof(TransactionalOutboxBehavior<,>));
 
             config
@@ -193,8 +194,6 @@ public static class ServiceCollectionExtensions
             config.AddTrigger(opts => opts
                 .ForJob(weeklyTrackersResetJobKey)
                 .WithIdentity($"{WeeklyTrackersResetJob.JobName}Trigger")
-                .WithCronSchedule(WeeklyTrackersResetJob.CronSchedule)
-                // .WithCronSchedule("0 */5 * * * ?") // For testing purposes, runs every 5 minutes
             );
         });
         

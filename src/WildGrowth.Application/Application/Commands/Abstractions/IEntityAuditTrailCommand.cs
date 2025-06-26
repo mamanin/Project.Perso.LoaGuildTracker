@@ -16,10 +16,10 @@ public interface IEntityAuditTrailCommand<out TResult> : ICommand<TResult>
     /// <summary>
     ///     Entity type that this <see cref="ICommand{TResult}"/> is associated with.
     /// </summary>
-    public abstract string EntityType { get; }
+    public string EntityType { get; }
 
     /// <summary>
     ///     Entity id that this <see cref="ICommand{TResult}"/> is associated with.
     /// </summary>
-    public abstract Guid EntityId { get; }
+    public Guid EntityId { get; }
 }

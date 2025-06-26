@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
+using WildGrowth.Application.Commands.Abstractions;
 using WildGrowth.BusinessEvents;
 using WildGrowth.Core.Mediator;
 using WildGrowth.Core.Mediator.Models;
@@ -9,7 +10,7 @@ namespace WildGrowth.Application.Commands;
 /// <summary>
 ///     Command to reset the <see cref="Character"/> tracker.
 /// </summary>
-public class CharacterTrackerResetCommand : ICommand<Unit>, ICharacterTrackerResetEvent
+public class CharacterTrackerResetCommand : IQueueMessageCommand<Unit>, ICharacterTrackerResetEvent
 {
     /// <inheritdoc />
     public Guid CharacterId { get; set; }
