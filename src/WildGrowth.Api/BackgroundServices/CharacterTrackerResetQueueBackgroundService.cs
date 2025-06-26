@@ -6,9 +6,9 @@ using WildGrowth.Services.Abstractions;
 namespace WildGrowth.BackgroundServices;
 
 /// <summary>
-///     Background service that listens to a service bus queue for <see cref="CharacterTrackerResetCommand"/> and processes them.
+///     Background service that listens to a service bus queue for <see cref="ResetCharacterTrackerCommand"/> and processes them.
 /// </summary>
-public class CharacterTrackerResetQueueBackgroundService : ServiceBusQueueBackgroundService<CharacterTrackerResetCommand, Unit>
+public class CharacterTrackerResetQueueBackgroundService : ServiceBusQueueBackgroundService<ResetCharacterTrackerCommand, Unit>
 {
     /// <inheritdoc />
     protected override string BackgroundServiceName => nameof(CharacterTrackerResetQueueBackgroundService);

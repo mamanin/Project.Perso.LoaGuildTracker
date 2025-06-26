@@ -10,7 +10,7 @@ namespace WildGrowth.Application.Commands;
 /// <summary>
 ///     Command to reset the <see cref="Character"/> tracker.
 /// </summary>
-public class CharacterTrackerResetCommand : IQueueMessageCommand<Unit>, ICharacterTrackerResetEvent
+public class ResetCharacterTrackerCommand : IQueueMessageCommand<Unit>, ICharacterTrackerResetEvent
 {
     /// <inheritdoc />
     public Guid CharacterId { get; set; }
@@ -19,17 +19,17 @@ public class CharacterTrackerResetCommand : IQueueMessageCommand<Unit>, ICharact
 /// <summary>
 ///     Handler for the <see cref="TrackersResetCommand"/>.
 /// </summary>
-public class CharacterTrackerResetCommandHandler : ICommandHandler<CharacterTrackerResetCommand, Unit>
+public class ResetCharacterTrackerCommandHandler : ICommandHandler<ResetCharacterTrackerCommand, Unit>
 {
-    private readonly ILogger<CharacterTrackerResetCommandHandler> _logger;
+    private readonly ILogger<ResetCharacterTrackerCommandHandler> _logger;
 
-    public CharacterTrackerResetCommandHandler(ILogger<CharacterTrackerResetCommandHandler> logger)
+    public ResetCharacterTrackerCommandHandler(ILogger<ResetCharacterTrackerCommandHandler> logger)
     {
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
     /// <inheritdoc />
-    public Task<Unit> HandleAsync(CharacterTrackerResetCommand command, CancellationToken cancellationToken = default)
+    public Task<Unit> HandleAsync(ResetCharacterTrackerCommand command, CancellationToken cancellationToken = default)
     {
         _logger.LogCritical("Character tracker reset {CharacterId}", command.CharacterId);
 

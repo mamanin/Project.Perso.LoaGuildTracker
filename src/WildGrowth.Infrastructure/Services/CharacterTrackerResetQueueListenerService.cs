@@ -11,9 +11,9 @@ using WildGrowth.Services.Abstractions;
 namespace WildGrowth.Services;
 
 /// <summary>
-///     Service that listens to a Service Bus queue and processes <see cref="CharacterTrackerResetCommand"/>.
+///     Service that listens to a Service Bus queue and processes <see cref="ResetCharacterTrackerCommand"/>.
 /// </summary>
-public class CharacterTrackerResetQueueListenerService : ServiceBusQueueListenerService<CharacterTrackerResetCommand, Unit>
+public class CharacterTrackerResetQueueListenerService : ServiceBusQueueListenerService<ResetCharacterTrackerCommand, Unit>
 {
     /// <inheritdoc />
     protected override string QueueListenerServiceName => nameof(CharacterTrackerResetQueueListenerService);
@@ -26,6 +26,6 @@ public class CharacterTrackerResetQueueListenerService : ServiceBusQueueListener
         : base(logger, serviceProvider, serviceBusClient, options.Value.CharactersTrackerResetQueueName) { }
 
     /// <inheritdoc />
-    protected override Task ProcessAsync(CharacterTrackerResetCommand command, ICommandBus bus)
-        => bus.InvokeAsync<CharacterTrackerResetCommand, Unit>(command);
+    protected override Task ProcessAsync(ResetCharacterTrackerCommand command, ICommandBus bus)
+        => bus.InvokeAsync<ResetCharacterTrackerCommand, Unit>(command);
 }
