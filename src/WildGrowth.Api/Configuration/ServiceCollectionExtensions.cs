@@ -192,13 +192,11 @@ public static class ServiceCollectionExtensions
             );
 
             config.AddTrigger(opts => opts
-                .ForJob(weeklyTrackersResetJobKey)
-                .WithIdentity($"{WeeklyTrackersResetJob.JobName}Trigger")
             );
         });
-        
+
         // Add background services
-        services.AddHostedService<CharacterTrackerResetQueueBackgroundService>();
+        services.AddHostedService<ResetCharacterTrackerQueueBackgroundService>();
 
         // Add repositories
         services.AddScoped<IUserRepository, UserRepository>();
@@ -217,9 +215,9 @@ public static class ServiceCollectionExtensions
 
         // Add services
         services.AddScoped<IWebPubSubService, WebPubSubService>();
-        services.AddScoped<ICharacterTrackerResetQueueSenderService, CharacterTrackerResetQueueSenderService>();
+        services.AddScoped<IResetCharacterTrackerQueueSenderService, ResetCharacterTrackerQueueSenderService>();
         services.AddScoped<IAuthenticationService, AuthenticationService>();
-        services.AddSingleton<IServiceBusQueueListenerService, CharacterTrackerResetQueueListenerService>();
+        services.AddSingleton<IServiceBusQueueListenerService, ResetCharacterTrackerQueueListenerService>();
 
         // Add factories
         services.AddScoped<IUserAccessRoleFactory, UserAccessRoleFactory>();
