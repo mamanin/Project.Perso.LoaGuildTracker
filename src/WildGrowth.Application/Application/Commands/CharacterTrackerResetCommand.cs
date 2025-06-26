@@ -32,7 +32,7 @@ public class CharacterTrackerResetCommandHandler : ICommandHandler<CharacterTrac
     public Task<Unit> HandleAsync(CharacterTrackerResetCommand command, CancellationToken cancellationToken = default)
     {
         _logger.LogCritical("Character tracker reset {CharacterId}", command.CharacterId);
-        
+
         return Unit.Task;
     }
 }

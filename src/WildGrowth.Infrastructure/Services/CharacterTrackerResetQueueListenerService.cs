@@ -17,7 +17,7 @@ public class CharacterTrackerResetQueueListenerService : ServiceBusQueueListener
 {
     /// <inheritdoc />
     protected override string QueueListenerServiceName => nameof(CharacterTrackerResetQueueListenerService);
-    
+
     public CharacterTrackerResetQueueListenerService(
         ILogger<CharacterTrackerResetQueueListenerService> logger,
         IServiceProvider serviceProvider,

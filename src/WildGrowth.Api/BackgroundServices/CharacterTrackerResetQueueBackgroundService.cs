@@ -11,9 +11,8 @@ namespace WildGrowth.BackgroundServices;
 public class CharacterTrackerResetQueueBackgroundService : ServiceBusQueueBackgroundService<CharacterTrackerResetCommand, Unit>
 {
     /// <inheritdoc />
-    protected override string BackgroundServiceName
-        => nameof(CharacterTrackerResetQueueBackgroundService);
-    
+    protected override string BackgroundServiceName => nameof(CharacterTrackerResetQueueBackgroundService);
+
     public CharacterTrackerResetQueueBackgroundService(
         ILogger<CharacterTrackerResetQueueBackgroundService> logger,
         IServiceBusQueueListenerService queueListenerService)

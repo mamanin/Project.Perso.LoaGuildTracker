@@ -40,9 +40,9 @@ public abstract class ServiceBusQueueListenerService<TCommand, TResult> : IServi
     ///     Name of the Service Bus queue listener service, used for logging and identification purposes.
     /// </summary>
     protected abstract string QueueListenerServiceName { get; }
-    
+
     private bool _disposed;
-    
+
     private readonly ILogger<ServiceBusQueueListenerService<TCommand, TResult>> _logger;
     private readonly IServiceProvider _serviceProvider;
     private readonly ServiceBusProcessor _processor;
@@ -55,7 +55,7 @@ public abstract class ServiceBusQueueListenerService<TCommand, TResult> : IServi
     {
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
         _serviceProvider = serviceProvider ?? throw new ArgumentNullException(nameof(serviceProvider));
-        
+
         ArgumentNullException.ThrowIfNull(serviceBusClient);
         _processor = serviceBusClient.CreateProcessor(queueName);
 
@@ -87,7 +87,7 @@ public abstract class ServiceBusQueueListenerService<TCommand, TResult> : IServi
     {
         var messageId = args.Message.MessageId;
         TCommand? command;
-        
+
         _logger.InfoProcessingQueueMessageStarting(DateTime.Now, QueueListenerServiceName, typeof(TCommand).Name, messageId);
 
         try
@@ -106,7 +106,7 @@ public abstract class ServiceBusQueueListenerService<TCommand, TResult> : IServi
 
             using var scope = _serviceProvider.CreateScope();
             var bus = scope.ServiceProvider.GetRequiredService<ICommandBus>();
-            
+
             await ProcessAsync(command, bus);
         }
         catch (Exception e)
@@ -125,9 +125,9 @@ public abstract class ServiceBusQueueListenerService<TCommand, TResult> : IServi
     {
         var messageId = args.Exception.Message;
         var errorMessage = args.Exception.Message;
-        
+
         _logger.ErrorProcessingQueueMessageFailed(DateTime.Now, QueueListenerServiceName, typeof(TCommand).Name, messageId, errorMessage);
-        
+
         return Task.CompletedTask;
     }
 
@@ -136,10 +136,10 @@ public abstract class ServiceBusQueueListenerService<TCommand, TResult> : IServi
     {
         if (_disposed)
             return;
-        
+
         if (_processor.IsClosed)
             return;
-        
+
         await _processor.DisposeAsync();
         _disposed = true;
     }

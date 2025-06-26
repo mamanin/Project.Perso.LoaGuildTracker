@@ -24,7 +24,10 @@ public class EntityAuditTrailRepository : IEntityAuditTrailRepository
         => await _entityAuditTrails
             .AsQueryable()
             .Where(nameof(EntityAuditTrail.PartitionKey), entityType)
-            .Where(nameof(EntityAuditTrail.LastUpdated), dateTime.ToUnixTimeSeconds().ToString(), typeof(double), comparisonType: QueryFilterComparisonsType.GreaterThanOrEqual)
+            .Where(nameof(EntityAuditTrail.LastUpdated),
+                dateTime.ToUnixTimeSeconds().ToString(),
+                typeof(double),
+                comparisonType: QueryFilterComparisonsType.GreaterThanOrEqual)
             .ToListAsync(cancellationToken);
 
     /// <inheritdoc />

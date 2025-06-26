@@ -16,7 +16,7 @@ public abstract class ServiceBusQueueBackgroundService<TCommand, TResult> : Back
     ///     Name of the background service, used for logging and identification purposes.
     /// </summary>
     protected abstract string BackgroundServiceName { get; }
-    
+
     private readonly ILogger<ServiceBusQueueBackgroundService<TCommand, TResult>> _logger;
     private readonly IServiceBusQueueListenerService _queueListenerService;
 
