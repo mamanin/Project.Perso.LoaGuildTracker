@@ -5,7 +5,7 @@ using WildGrowth.Repositories.Configurations;
 namespace WildGrowth.Application.Models.Requests;
 
 /// <summary>
-///     Represents the request to update a character tracker.
+///     The request to update a character tracker.
 /// </summary>
 public class UpdateCharacterTrackerRequest
 {
@@ -16,7 +16,7 @@ public class UpdateCharacterTrackerRequest
 }
 
 /// <summary>
-///     Represents the validator for the <see cref="UpdateCharacterTrackerRequest"/>.
+///     Validator for the <see cref="UpdateCharacterTrackerRequest"/>.
 /// </summary>
 public class UpdateCharacterTrackerRequestValidator : AbstractValidator<UpdateCharacterTrackerRequest>
 {

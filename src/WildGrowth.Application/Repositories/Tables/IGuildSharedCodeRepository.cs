@@ -4,7 +4,7 @@ using WildGrowth.Domain.Entities.Tables;
 namespace WildGrowth.Repositories.Tables;
 
 /// <summary>
-///     Represents a repository for a <see cref="GuildSharedCode"/>.
+///     Repository for a <see cref="GuildSharedCode"/>.
 /// </summary>
 public interface IGuildSharedCodeRepository
 {

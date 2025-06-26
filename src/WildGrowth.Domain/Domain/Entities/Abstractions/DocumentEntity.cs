@@ -4,7 +4,7 @@ using WildGrowth.Domain.Entities.Abstractions.Types;
 namespace WildGrowth.Domain.Entities.Abstractions;
 
 /// <summary>
-///     Represents a document entity in the cosmos db.
+///     Document entity in the cosmos db.
 /// </summary>
 public abstract record DocumentEntity : DomainEntity
 {

@@ -48,7 +48,7 @@ public class WeeklyTrackersResetJob : IJob
 
         try
         {
-            await _bus.InvokeAsync<TrackersResetCommand, Unit>(new TrackersResetCommand());
+            await _bus.InvokeAsync<ResetTrackersCommand, Unit>(new ResetTrackersCommand());
             _logger.InfoJobEnded(DateTime.Now, JobName);
         }
         catch (Exception e)

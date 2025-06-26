@@ -3,7 +3,7 @@
 namespace WildGrowth.Repositories.Tables;
 
 /// <summary>
-///     Represents a repository for an <see cref="EntityAuditTrail"/>.
+///     Repository for an <see cref="EntityAuditTrail"/>.
 /// </summary>
 public interface IEntityAuditTrailRepository
 {

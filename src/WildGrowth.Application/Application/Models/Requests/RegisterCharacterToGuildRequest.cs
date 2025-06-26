@@ -4,7 +4,7 @@ using WildGrowth.Application.Models.Requests.Abstractions;
 namespace WildGrowth.Application.Models.Requests;
 
 /// <summary>
-///     Represents the request to register a character to a guild.
+///     The request to register a character to a guild.
 /// </summary>
 public class RegisterCharacterToGuildRequest : CharacterIdRequest;
 

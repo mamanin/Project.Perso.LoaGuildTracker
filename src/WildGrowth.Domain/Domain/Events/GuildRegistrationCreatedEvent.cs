@@ -4,7 +4,7 @@ using WildGrowth.Domain.Events.Abstractions;
 namespace WildGrowth.Domain.Events;
 
 /// <summary>
-///     Represents the event of a <see cref="User"/> being registered to a <see cref="Guild"/>.
+///     Event when a <see cref="User"/> being registered to a <see cref="Guild"/>.
 /// </summary>
 public class GuildRegistrationCreatedEvent : DomainEvent
 {

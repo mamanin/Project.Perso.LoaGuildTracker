@@ -5,7 +5,7 @@ using WildGrowth.Domain.Entities.Abstractions;
 namespace WildGrowth.Domain.Entities.Tables.Abstractions;
 
 /// <summary>
-///     Represents a notifying table entity.
+///     Notifying table entity.
 /// </summary>
 public record NotifyingTableEntity : DomainEntity, ITableEntity
 {

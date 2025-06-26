@@ -3,7 +3,7 @@
 namespace WildGrowth.Application.Models.Requests;
 
 /// <summary>
-///     Represents the request to update a character.
+///     The request to update a character.
 /// </summary>
 public class UpdateCharacterRequest
 {
@@ -11,7 +11,7 @@ public class UpdateCharacterRequest
 }
 
 /// <summary>
-///     Represents the validator for the <see cref="UpdateCharacterRequest"/>.
+///     Validator for the <see cref="UpdateCharacterRequest"/>.
 /// </summary>
 public class UpdateCharacterRequestValidator : AbstractValidator<UpdateCharacterRequest>
 {

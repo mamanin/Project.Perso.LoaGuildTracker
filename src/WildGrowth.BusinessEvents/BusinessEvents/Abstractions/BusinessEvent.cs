@@ -3,7 +3,7 @@
 namespace WildGrowth.BusinessEvents.Abstractions;
 
 /// <summary>
-///     Represents an event that can be published and subscribed to.
+///     Event that can be published and subscribed to.
 /// </summary>
 public abstract class BusinessEvent
 {

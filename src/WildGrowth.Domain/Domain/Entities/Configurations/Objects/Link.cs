@@ -1,7 +1,7 @@
 ﻿namespace WildGrowth.Domain.Entities.Configurations.Objects;
 
 /// <summary>
-///     Represents a link entity in the cosmos db.
+///     Link entity in the cosmos db.
 /// </summary>
 public record Link
 {

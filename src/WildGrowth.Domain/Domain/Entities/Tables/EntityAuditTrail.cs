@@ -3,7 +3,7 @@
 namespace WildGrowth.Domain.Entities.Tables;
 
 /// <summary>
-///     Represents a heartbeat entity for tracking entities.
+///     Heartbeat entity for tracking entities.
 /// </summary>
 public record EntityAuditTrail : NotifyingTableEntity
 {

@@ -7,7 +7,7 @@ using WildGrowth.Domain.Utils;
 namespace WildGrowth.Domain.Entities.AppData;
 
 /// <summary>
-///     Represents the character entity.
+///     The character entity.
 /// </summary>
 public record Character : DocumentEntity
 {

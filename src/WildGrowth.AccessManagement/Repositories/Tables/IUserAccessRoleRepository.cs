@@ -3,7 +3,7 @@
 namespace WildGrowth.Repositories.Tables;
 
 /// <summary>
-///     Represents a repository for a <see cref="UserAccessRole"/>.
+///     Repository for a <see cref="UserAccessRole"/>.
 /// </summary>
 public interface IUserAccessRoleRepository
 {

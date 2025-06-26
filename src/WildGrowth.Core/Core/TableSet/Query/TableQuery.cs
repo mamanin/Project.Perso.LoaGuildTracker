@@ -6,7 +6,7 @@ using WildGrowth.Core.TableSet.Models.Types;
 namespace WildGrowth.Core.TableSet.Query;
 
 /// <summary>
-///     Represents a fluent query builder for Azure Table Storage entities.
+///     Fluent query builder for Azure Table Storage entities.
 /// </summary>
 /// <typeparam name="TEntity"></typeparam>
 public class TableQuery<TEntity> : IAsyncEnumerable<TEntity>

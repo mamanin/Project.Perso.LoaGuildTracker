@@ -4,7 +4,7 @@ using WildGrowth.Domain.Events;
 namespace WildGrowth.Domain.Entities.Tables;
 
 /// <summary>
-///     Represents a registration of a character to a guild.
+///     Registration of a character to a guild.
 /// </summary>
 public record GuildCharacterRelation : NotifyingTableEntity
 {

@@ -4,7 +4,7 @@ using WildGrowth.Domain.Entities.Tables;
 namespace WildGrowth.Repositories.Tables;
 
 /// <summary>
-///     Represents a repository for a <see cref="UserGuildRelation"/>.
+///     Repository for a <see cref="UserGuildRelation"/>.
 /// </summary>
 public interface IUserGuildRelationRepository
 {

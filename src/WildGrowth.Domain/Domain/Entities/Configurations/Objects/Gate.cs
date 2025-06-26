@@ -1,7 +1,7 @@
 ﻿namespace WildGrowth.Domain.Entities.Configurations.Objects;
 
 /// <summary>
-///     Represents a gate entity in the cosmos db.
+///     Gate entity in the cosmos db.
 /// </summary>
 public record Gate
 {

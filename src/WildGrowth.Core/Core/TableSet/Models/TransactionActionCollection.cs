@@ -4,7 +4,7 @@ using Azure.Data.Tables;
 namespace WildGrowth.Core.TableSet.Models;
 
 /// <summary>
-///     Represents a collection of <see cref="TableTransactionAction"/>s.
+///     Collection of <see cref="TableTransactionAction"/>s.
 /// </summary>
 public sealed class TransactionActionCollection : IReadOnlyCollection<TableTransactionAction>
 {

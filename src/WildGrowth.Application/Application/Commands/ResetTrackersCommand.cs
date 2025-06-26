@@ -1,4 +1,5 @@
-﻿using WildGrowth.BusinessEvents;
+﻿using FluentValidation;
+using WildGrowth.BusinessEvents;
 using WildGrowth.Core.Mediator;
 using WildGrowth.Core.Mediator.Models;
 using WildGrowth.Domain.Entities.AppData;
@@ -10,12 +11,17 @@ namespace WildGrowth.Application.Commands;
 /// <summary>
 ///     Command to reset the weekly tracker for updated <see cref="Character"/>s.
 /// </summary>
-public class TrackersResetCommand : ICommand<Unit>;
+public class ResetTrackersCommand : ICommand<Unit>;
 
 /// <summary>
-///     Handler for the <see cref="TrackersResetCommand"/>.
+///     Validator for the <see cref="ResetTrackersCommand"/>.
 /// </summary>
-public class TrackersResetCommandHandler : ICommandHandler<TrackersResetCommand, Unit>
+public class ResetTrackersCommandValidator : AbstractValidator<ResetTrackersCommand>;
+
+/// <summary>
+///     Handler for the <see cref="ResetTrackersCommand"/>.
+/// </summary>
+public class ResetTrackersCommandHandler : ICommandHandler<ResetTrackersCommand, Unit>
 {
     private readonly IEntityAuditTrailRepository _entityAuditTrailRepository;
     private readonly ICharacterTrackerResetQueueSenderService _sender;
@@ -23,7 +29,7 @@ public class TrackersResetCommandHandler : ICommandHandler<TrackersResetCommand,
     private const int MessagesPerBatch = 5;
     private const int MessageDelayInSeconds = 15;
 
-    public TrackersResetCommandHandler(
+    public ResetTrackersCommandHandler(
         IEntityAuditTrailRepository entityAuditTrailRepository,
         ICharacterTrackerResetQueueSenderService characterTrackerResetQueueSenderService)
     {
@@ -32,7 +38,7 @@ public class TrackersResetCommandHandler : ICommandHandler<TrackersResetCommand,
     }
 
     /// <inheritdoc />
-    public async Task<Unit> HandleAsync(TrackersResetCommand command, CancellationToken cancellationToken = default)
+    public async Task<Unit> HandleAsync(ResetTrackersCommand command, CancellationToken cancellationToken = default)
     {
         var entities = await _entityAuditTrailRepository.ListSinceAsync(
             nameof(Character),

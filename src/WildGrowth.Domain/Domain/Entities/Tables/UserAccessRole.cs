@@ -4,7 +4,7 @@ using WildGrowth.Domain.Entities.Tables.Abstractions;
 namespace WildGrowth.Domain.Entities.Tables;
 
 /// <summary>
-///     Represents the user access roles.
+///     The user access roles.
 /// </summary>
 public record UserAccessRole : NotifyingTableEntity
 {

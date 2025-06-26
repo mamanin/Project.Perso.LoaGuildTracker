@@ -5,7 +5,7 @@ using WildGrowth.Core.TableSet.Query;
 namespace WildGrowth.Core.TableSet.Models;
 
 /// <summary>
-///     Represents a collection of filters for <see cref="TableQuery{TEntity}"/>
+///     Collection of filters for <see cref="TableQuery{TEntity}"/>
 /// </summary>
 public sealed class FilterCollection : IReadOnlyCollection<string>
 {
