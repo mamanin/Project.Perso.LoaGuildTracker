@@ -196,7 +196,7 @@ public static class ServiceCollectionExtensions
         });
 
         // Add background services
-        services.AddHostedService<ResetCharacterTrackerQueueBackgroundService>();
+        services.AddHostedService<CharacterTrackerResetQueueBackgroundService>();
 
         // Add repositories
         services.AddScoped<IUserRepository, UserRepository>();
@@ -215,9 +215,9 @@ public static class ServiceCollectionExtensions
 
         // Add services
         services.AddScoped<IWebPubSubService, WebPubSubService>();
-        services.AddScoped<IResetCharacterTrackerQueueSenderService, ResetCharacterTrackerQueueSenderService>();
+        services.AddScoped<ICharacterTrackerResetQueueSenderService, CharacterTrackerResetQueueSenderService>();
         services.AddScoped<IAuthenticationService, AuthenticationService>();
-        services.AddSingleton<IServiceBusQueueListenerService, ResetCharacterTrackerQueueListenerService>();
+        services.AddSingleton<IServiceBusQueueListenerService, CharacterTrackerResetQueueListenerService>();
 
         // Add factories
         services.AddScoped<IUserAccessRoleFactory, UserAccessRoleFactory>();
