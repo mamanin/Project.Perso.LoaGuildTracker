@@ -126,5 +126,31 @@ public class CharacterEndpoint : IEndpoint
             .WithName(nameof(UpdateCharacterTrackerCommand))
             .WithSummary("Update character tracker.")
             .WithDescription("Update a character tracker of the authenticated user.");
+
+        characters
+            .MapPut(
+                "/{CharacterId:guid}/preferences/tracker",
+                async (
+                    [AsParameters] UpdateCharacterResetTrackerCommand command,
+                    ICommandBus bus,
+                    CancellationToken cancellationToken = default
+                ) =>
+                {
+                    await bus.InvokeAsync<UpdateCharacterResetTrackerCommand, Unit>(
+                        command,
+                        cancellationToken
+                    );
+
+                    return Results.Ok();
+                })
+            .Authorize(Permissions.CharacterPreferencesTracker)
+            .Validate<UpdateCharacterResetTrackerCommand>()
+            .Produces(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .WithName(nameof(UpdateCharacterResetTrackerCommand))
+            .WithSummary("Update character reset tracker.")
+            .WithDescription("Update a character reset tracker of the authenticated user.");
     }
 }

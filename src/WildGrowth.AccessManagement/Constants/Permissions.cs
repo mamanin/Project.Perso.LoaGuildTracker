@@ -16,6 +16,7 @@ public static class Permissions
     // Character permissions
     public const string Character = "character";
     public const string CharacterTracker = "character:tracker";
+    public const string CharacterPreferencesTracker = "character:preferences:tracker";
 
     // Guild permissions
     public const string Guild = "guild";

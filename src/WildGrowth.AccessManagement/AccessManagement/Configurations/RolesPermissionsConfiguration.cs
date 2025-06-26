@@ -64,6 +64,9 @@ public static class RolesPermissionsConfiguration
                     },
                     {
                         Permissions.CharacterTracker, [ActionType.Update]
+                    },
+                    {
+                        Permissions.CharacterPreferencesTracker, [ActionType.Update]
                     }
                 }
             },

@@ -7,7 +7,7 @@ namespace WildGrowth.BusinessEvents;
 /// <summary>
 ///     Event that is published during the reset of a <see cref="Character.Tracker"/>.
 /// </summary>
-public interface ICharacterTrackerResetEvent
+public interface IResetCharacterTrackerEvent
 {
     /// <summary>
     ///     Identifier of the character.
@@ -15,11 +15,11 @@ public interface ICharacterTrackerResetEvent
     Guid CharacterId { get; set; }
 }
 
-/// <inheritdoc cref="ICharacterTrackerResetEvent" />
-public class CharacterTrackerResetBusinessEvent : BusinessEvent, ICharacterTrackerResetEvent
+/// <inheritdoc cref="IResetCharacterTrackerEvent" />
+public class ResetCharacterTrackerBusinessEvent : BusinessEvent, IResetCharacterTrackerEvent
 {
     /// <inheritdoc />
-    public override string EventName => EventNames.CharacterTrackerReset;
+    public override string EventName => EventNames.ResetCharacterTracker;
 
     /// <inheritdoc />
     public required Guid CharacterId { get; set; }

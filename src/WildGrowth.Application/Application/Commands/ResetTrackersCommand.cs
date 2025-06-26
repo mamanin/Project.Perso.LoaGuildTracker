@@ -24,17 +24,17 @@ public class ResetTrackersCommandValidator : AbstractValidator<ResetTrackersComm
 public class ResetTrackersCommandHandler : ICommandHandler<ResetTrackersCommand, Unit>
 {
     private readonly IEntityAuditTrailRepository _entityAuditTrailRepository;
-    private readonly ICharacterTrackerResetQueueSenderService _sender;
+    private readonly IResetCharacterTrackerQueueSenderService _sender;
 
     private const int MessagesPerBatch = 5;
     private const int MessageDelayInSeconds = 15;
 
     public ResetTrackersCommandHandler(
         IEntityAuditTrailRepository entityAuditTrailRepository,
-        ICharacterTrackerResetQueueSenderService characterTrackerResetQueueSenderService)
+        IResetCharacterTrackerQueueSenderService resetCharacterTrackerQueueSenderService)
     {
         _entityAuditTrailRepository = entityAuditTrailRepository ?? throw new ArgumentNullException(nameof(entityAuditTrailRepository));
-        _sender = characterTrackerResetQueueSenderService ?? throw new ArgumentNullException(nameof(characterTrackerResetQueueSenderService));
+        _sender = resetCharacterTrackerQueueSenderService ?? throw new ArgumentNullException(nameof(resetCharacterTrackerQueueSenderService));
     }
 
     /// <inheritdoc />
@@ -47,7 +47,7 @@ public class ResetTrackersCommandHandler : ICommandHandler<ResetTrackersCommand,
         );
 
         await _sender.SendMessagesAsync(
-            entities.Select(entity => new CharacterTrackerResetBusinessEvent
+            entities.Select(entity => new ResetCharacterTrackerBusinessEvent
             {
                 CharacterId = entity.EntityId
             }),

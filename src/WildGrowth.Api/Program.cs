@@ -25,8 +25,6 @@ app
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-    app.UseSwagger();
-    app.UseSwaggerUI();
 }
 
 app.ConfigureMiddlewares();

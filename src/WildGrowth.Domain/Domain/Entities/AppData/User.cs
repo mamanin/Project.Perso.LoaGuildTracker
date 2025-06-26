@@ -1,5 +1,6 @@
 ﻿using WildGrowth.Domain.Entities.Abstractions;
 using WildGrowth.Domain.Entities.Abstractions.Types;
+using WildGrowth.Domain.Entities.AppData.Objects;
 using WildGrowth.Domain.Events;
 
 namespace WildGrowth.Domain.Entities.AppData;
@@ -29,6 +30,8 @@ public record User : DocumentEntity
     /// </summary>
     public required string Pseudo { get; init; }
 
+    public required UserPreferences Preferences { get; init; }
+
     /// <summary>
     ///     Create a new <see cref="User"/>.
     /// </summary>
@@ -39,7 +42,8 @@ public record User : DocumentEntity
         var user = new User
         {
             UserId = userId,
-            Pseudo = string.Empty
+            Pseudo = string.Empty,
+            Preferences = new UserPreferences()
         };
 
         user.DomainEvents.Add(new UserCreatedEvent

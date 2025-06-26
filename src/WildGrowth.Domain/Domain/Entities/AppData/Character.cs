@@ -49,7 +49,12 @@ public record Character : DocumentEntity
     /// <summary>
     ///     Raid tracker items.
     /// </summary>
-    public required ICollection<TrackerItem> Tracker { get; init; } = [];
+    public required ICollection<TrackerItem> Tracker { get; set; } = [];
+
+    /// <summary>
+    ///     Character preferences.
+    /// </summary>
+    public required CharacterPreferences Preferences { get; init; }
 
     /// <summary>
     ///     Create a new <see cref="Character"/>.
@@ -68,7 +73,11 @@ public record Character : DocumentEntity
             OwnerId = userId,
             ClassType = classType,
             ILvl = iLvl,
-            Tracker = []
+            Tracker = [],
+            Preferences = new CharacterPreferences
+            {
+                ResetTracker = []
+            }
         };
 
         character.DomainEvents.Add(new CharacterCreatedEvent
@@ -117,6 +126,28 @@ public record Character : DocumentEntity
             UserId = OwnerId,
             CharacterId = CharacterId,
             TrackerItem = item
+        });
+    }
+
+    /// <summary>
+    ///     Update the reset tracker preferences of the <see cref="Character"/>.
+    /// </summary>
+    /// <param name="item"></param>
+    public void UpdatePreferencesResetTracker(TrackerItem item)
+        => Preferences.UpdateResetTracker(item);
+
+    /// <summary>
+    ///     Reset the tracker of the <see cref="Character"/> with the reset tracker items from preferences.
+    /// </summary>
+    public void ResetTracker()
+    {
+        Tracker = Preferences.ResetTracker;
+
+        DomainEvents.Add(new CharacterTrackerResetEvent
+        {
+            UserId = OwnerId,
+            CharacterId = CharacterId,
+            Tracker = Tracker
         });
     }
 }

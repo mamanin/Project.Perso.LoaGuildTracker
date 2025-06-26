@@ -3,7 +3,7 @@
 namespace WildGrowth.Domain.Entities.AppData.Objects;
 
 /// <summary>
-///     Class for a tracker item
+///     Tracker item entity.
 /// </summary>
 public record TrackerItem
 {

@@ -1,6 +1,7 @@
 ﻿using FluentValidation;
 using Microsoft.Extensions.Logging;
 using WildGrowth.Application.Commands.Abstractions;
+using WildGrowth.Application.Models.Exceptions;
 using WildGrowth.BusinessEvents;
 using WildGrowth.Constants;
 using WildGrowth.Core.Mediator;
@@ -13,10 +14,10 @@ namespace WildGrowth.Application.Commands;
 /// <summary>
 ///     Command to reset the <see cref="Character"/> tracker.
 /// </summary>
-public class ResetCharacterTrackerCommand : IQueueMessageCommand<Unit>, ICharacterTrackerResetEvent
+public class ResetCharacterTrackerCommand : IQueueMessageCommand<Unit>, IResetCharacterTrackerEvent
 {
     /// <inheritdoc />
-    public string EventName => EventNames.CharacterTrackerReset;
+    public string EventName => EventNames.ResetCharacterTracker;
 
     /// <inheritdoc />
     public Guid CharacterId { get; set; }
@@ -51,8 +52,11 @@ public class ResetCharacterTrackerCommandHandler : ICommandHandler<ResetCharacte
     {
         var character = await _characterRepository
             .GetEntityAsync(command.CharacterId, cancellationToken);
-        
-        // TODO: Add logic to reset the character tracker.
+
+        if (character is null)
+            throw new NotFoundException(nameof(Character), command.CharacterId);
+
+        character.ResetTracker();
 
         return Unit.Value;
     }
