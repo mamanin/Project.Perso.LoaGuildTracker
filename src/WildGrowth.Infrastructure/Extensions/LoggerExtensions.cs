@@ -92,9 +92,17 @@ public static partial class LoggerExtensions
     public static partial void InfoProcessingQueueMessageStarting(this ILogger logger, DateTime dateTime, string listenerServiceName, string messageType, string? messageId);
 
     [LoggerMessage(
+        202004,
+        LogLevel.Information,
+        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Ended processing queue message '{messageType}' with id '{messageId}' in listener service '{listenerServiceName}'",
+        EventName = nameof(InfoProcessingQueueMessageEnded)
+    )]
+    public static partial void InfoProcessingQueueMessageEnded(this ILogger logger, DateTime dateTime, string listenerServiceName, string messageType, string? messageId);
+
+    [LoggerMessage(
         402001,
         LogLevel.Error,
-        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Error processing queue message '{messageType}' with id '{messageId}' in listener service '{listenerServiceName}': {errorMessage}",
+        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Error processing queue message '{messageType}' in listener service '{listenerServiceName}'",
         EventName = nameof(ErrorProcessingQueueMessageFailed)
     )]
     public static partial void ErrorProcessingQueueMessageFailed(
@@ -102,6 +110,5 @@ public static partial class LoggerExtensions
         DateTime dateTime,
         string listenerServiceName,
         string messageType,
-        string? messageId,
-        string errorMessage);
+        Exception exception);
 }
