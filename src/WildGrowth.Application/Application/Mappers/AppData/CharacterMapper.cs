@@ -23,12 +23,21 @@ public partial class CharacterMapper
     public static partial CharacterResponse MapToCharacterResponse(Character request);
 
     /// <summary>
-    ///     Map a <see cref="Character"/> to a <see cref="CharacterDetailsResponse"/>.
+    ///     Map a <see cref="Character"/> to a <see cref="CharacterTrackerResponse"/>.
     /// </summary>
     /// <param name="request"></param>
     /// <returns></returns>
-    [MapProperty(nameof(Character.CharacterId), nameof(CharacterResponse.Id))]
-    public static partial CharacterDetailsResponse MapToCharacterDetailsResponse(Character request);
+    [MapProperty(nameof(Character.CharacterId), nameof(CharacterTrackerResponse.Id))]
+    public static partial CharacterTrackerResponse MapToCharacterTrackerResponse(Character request);
+
+    /// <summary>
+    ///     Map a <see cref="Character"/> to a <see cref="CharacterResetTrackerResponse"/>.
+    /// </summary>
+    /// <param name="request"></param>
+    /// <returns></returns>
+    [MapProperty(nameof(Character.CharacterId), nameof(CharacterResetTrackerResponse.Id))]
+    [MapProperty(nameof(Character.Preferences.ResetTracker), nameof(CharacterResetTrackerResponse.Tracker))]
+    public static partial CharacterResetTrackerResponse MapToCharacterResetTrackerResponse(Character request);
 
     /// <summary>
     ///     Map a <see cref="Character"/> to a <see cref="CharacterDetailsPayload"/>.

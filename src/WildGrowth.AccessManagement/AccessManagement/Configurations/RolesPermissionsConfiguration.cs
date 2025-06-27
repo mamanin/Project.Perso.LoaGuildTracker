@@ -31,6 +31,12 @@ public static class RolesPermissionsConfiguration
                 {
                     {
                         Permissions.Character, [ActionType.List, ActionType.Create]
+                    },
+                    {
+                        Permissions.CharacterTracker, [ActionType.List]
+                    },
+                    {
+                        Permissions.CharacterPreferencesTracker, [ActionType.List]
                     }
                 }
             },

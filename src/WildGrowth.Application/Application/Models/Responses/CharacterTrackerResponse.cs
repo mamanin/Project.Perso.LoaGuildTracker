@@ -6,7 +6,7 @@ namespace WildGrowth.Application.Models.Responses;
 /// <summary>
 ///     Response for the <see cref="Character"/> entity with tracker.
 /// </summary>
-public class CharacterDetailsResponse
+public class CharacterTrackerResponse
 {
     public required Guid Id { get; init; }
     public required string Name { get; init; }
@@ -14,3 +14,8 @@ public class CharacterDetailsResponse
     public required string ILvl { get; init; }
     public required IEnumerable<TrackerItem> Tracker { get; init; } = [];
 }
+
+/// <summary>
+///     Response for the <see cref="Character"/> entity with reset tracker.
+/// </summary>
+public class CharacterResetTrackerResponse : CharacterTrackerResponse;

@@ -67,7 +67,7 @@ public class GetTrackersByGuildQueryHandler : IQueryHandler<GetTrackersByGuildQu
         var usersRelation = await usersRelationTask;
         var charactersRelation = await charactersRelationTask;
 
-        var charactersDetails = await _characterRepository.GetManyAsync<CharacterDetailsResponse>(
+        var charactersDetails = await _characterRepository.GetManyAsync<CharacterTrackerResponse>(
             charactersRelation.Select(x => x.CharacterId),
             cancellationToken
         );

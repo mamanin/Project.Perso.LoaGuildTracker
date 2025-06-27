@@ -35,6 +35,6 @@ public class EntityAuditTrailRepository : IEntityAuditTrailRepository
         => _entityAuditTrails.Upsert(entityAuditTrail);
 
     /// <inheritdoc />
-    public void RemoveMany(EntityAuditTrail[] entityAuditTrails)
+    public void RemoveMany(IEnumerable<EntityAuditTrail> entityAuditTrails)
         => _entityAuditTrails.RegisterActions(TableTransactionActionType.Delete, entityAuditTrails);
 }
