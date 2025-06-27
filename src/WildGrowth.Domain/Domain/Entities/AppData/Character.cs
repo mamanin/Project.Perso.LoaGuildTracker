@@ -133,7 +133,7 @@ public record Character : DocumentEntity
     ///     Update the reset tracker preferences of the <see cref="Character"/>.
     /// </summary>
     /// <param name="item"></param>
-    public void UpdatePreferencesResetTracker(TrackerItem item)
+    public void UpdatePreferences(TrackerItem item)
         => Preferences.UpdateResetTracker(item);
 
     /// <summary>

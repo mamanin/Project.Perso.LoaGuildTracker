@@ -72,7 +72,7 @@ public class UpdateCharacterResetTrackerCommandHandler : ICommandHandler<UpdateC
         if (character is null)
             throw new NotFoundException(nameof(Character), command.CharacterId);
 
-        character.UpdatePreferencesResetTracker(
+        character.UpdatePreferences(
             command.Body.MapTo<TrackerItem>(_mapperProvider)
         );
 

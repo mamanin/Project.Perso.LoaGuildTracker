@@ -11,7 +11,7 @@ public static class Permissions
 
     // User permissions
     public const string UserSelf = "user:me";
-    public const string UserPreferences = "user:preferences";
+    public const string UserPreferencesRaids = "user:preferences:raids";
 
     // Character permissions
     public const string Character = "character";

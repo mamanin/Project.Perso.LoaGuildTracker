@@ -30,6 +30,9 @@ public record User : DocumentEntity
     /// </summary>
     public required string Pseudo { get; init; }
 
+    /// <summary>
+    ///     User preferences.
+    /// </summary>
     public required UserPreferences Preferences { get; init; }
 
     /// <summary>
@@ -43,7 +46,10 @@ public record User : DocumentEntity
         {
             UserId = userId,
             Pseudo = string.Empty,
-            Preferences = new UserPreferences()
+            Preferences = new UserPreferences
+            {
+                RaidPreferences = []
+            }
         };
 
         user.DomainEvents.Add(new UserCreatedEvent
@@ -53,4 +59,11 @@ public record User : DocumentEntity
 
         return user;
     }
+
+    /// <summary>
+    ///     Update the raid preferences of the <see cref="User"/>.
+    /// </summary>
+    /// <param name="preference"></param>
+    public void UpdatePreferences(RaidPreference preference)
+        => Preferences.UpdateRaidPreference(preference);
 }

@@ -1,4 +1,5 @@
 ﻿using FluentValidation;
+using WildGrowth.Application.Commands.Abstractions;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Core.Mapper;
@@ -12,7 +13,14 @@ namespace WildGrowth.Application.Commands;
 /// <summary>
 ///     Command to get or create a user.
 /// </summary>
-public class GetOrCreateUserCommand : InjectableObjectIdRequest, ICommand<UserResponse>;
+public class GetOrCreateUserCommand : InjectableObjectIdRequest, IEntityAuditTrailCommand<UserResponse>
+{
+    /// <inheritdoc />
+    public string EntityType => nameof(User);
+
+    /// <inheritdoc />
+    public Guid EntityId => UserId;
+}
 
 /// <summary>
 ///     Validator for the <see cref="GetOrCreateUserCommand"/>.

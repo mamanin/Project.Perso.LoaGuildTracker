@@ -58,7 +58,7 @@ public static class RolesPermissionsConfiguration
                         Permissions.UserSelf, [ActionType.Create, ActionType.Update]
                     },
                     {
-                        Permissions.UserPreferences, [ActionType.Get, ActionType.Update]
+                        Permissions.UserPreferencesRaids, [ActionType.Update]
                     }
                 }
             },

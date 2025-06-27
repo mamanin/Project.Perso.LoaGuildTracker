@@ -41,7 +41,10 @@ public static class UserTrackerResponseExtension
     /// <param name="characters"></param>
     /// <param name="charactersDetails"></param>
     /// <returns></returns>
-    public static UserTrackerResponse RegisterCharacters(this UserTrackerResponse response, IEnumerable<UserCharacterRelation> characters, IEnumerable<CharacterTrackerResponse> charactersDetails)
+    public static UserTrackerResponse RegisterCharacters(
+        this UserTrackerResponse response,
+        IEnumerable<UserCharacterRelation> characters,
+        IEnumerable<CharacterTrackerResponse> charactersDetails)
     {
         response.CharactersIds = characters
             .Select(x => x.CharacterId);
@@ -56,7 +59,10 @@ public static class UserTrackerResponseExtension
     /// <param name="characters"></param>
     /// <param name="charactersDetails"></param>
     /// <returns></returns>
-    public static UserTrackerResponse RegisterCharacters(this UserTrackerResponse response, IEnumerable<GuildCharacterRelation> characters, IEnumerable<CharacterTrackerResponse> charactersDetails)
+    public static UserTrackerResponse RegisterCharacters(
+        this UserTrackerResponse response,
+        IEnumerable<GuildCharacterRelation> characters,
+        IEnumerable<CharacterTrackerResponse> charactersDetails)
     {
         response.CharactersIds = characters
             .Where(x => x.UserId == response.UserId)
@@ -75,7 +81,7 @@ public static class UserTrackerResponseExtension
     {
         response.Characters = charactersDetails
             .Where(x => response.CharactersIds.Any(y => y == x.Id));
-        
+
         return response;
     }
 }
