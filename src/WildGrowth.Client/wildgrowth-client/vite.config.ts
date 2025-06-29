@@ -20,39 +20,25 @@ export default defineConfig(({ mode }) => {
         rollupOptions: {
             input: './index.html',
             output: {
-                // // Define the output directory for the build to create smaller chunks
-                // manualChunks: (id) => {
-                //     // React and related packages
-                //     if (id.includes('node_modules/react') || 
-                //         id.includes('node_modules/react-dom') || 
-                //         id.includes('node_modules/react-router')) {
-                //         return 'react-vendor';
-                //     }
-                //    
-                //     // MUI related packages
-                //     if (id.includes('node_modules/@mui') || 
-                //         id.includes('node_modules/@emotion')) {
-                //         return 'mui-vendor';
-                //     }
-                //    
-                //     // Auth related packages
-                //     if (id.includes('node_modules/@azure/msal')) {
-                //         return 'auth-vendor';
-                //     }
-                //    
-                //     // Data management packages
-                //     if (id.includes('node_modules/@reduxjs') || 
-                //         id.includes('node_modules/react-redux') ||
-                //         id.includes('node_modules/@tanstack/react-query')) {
-                //         return 'data-vendor';
-                //     }
-                //    
-                //     // Other common utilities
-                //     if (id.includes('node_modules/axios') || 
-                //         id.includes('node_modules/events')) {
-                //         return 'utils-vendor';
-                //     }
-                // }
+                manualChunks: {
+                    // React and core React ecosystem
+                    'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+                    
+                    // Redux and state management
+                    'redux-vendor': ['@reduxjs/toolkit', 'react-redux'],
+                    
+                    // Material-UI components
+                    'mui-vendor': ['@mui/material', '@mui/icons-material', '@emotion/react', '@emotion/styled', 'styled-components'],
+                    
+                    // Azure and Microsoft services
+                    'azure-vendor': ['@azure/msal-browser', '@azure/msal-react', '@azure/web-pubsub-client'],
+                    
+                    // Utility libraries
+                    'utils-vendor': ['axios', '@tanstack/react-query', 'html-react-parser', 'events', 'ts-simple-nameof'],
+                    
+                    // Tailwind CSS
+                    'tailwind-vendor': ['@tailwindcss/postcss', '@tailwindcss/vite']
+                }
             }
         }
     }
