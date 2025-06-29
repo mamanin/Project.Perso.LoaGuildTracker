@@ -11,6 +11,7 @@ This directory contains Azure AD B2C custom policies for Discord authentication 
 ## ⚒️ Configuration
 
 ### 👮 Required Policy Keys
+- `B2C_1A_TokenEncryptionKeyContainer` - Token encryption key
 - `B2C_1A_TokenSigningKeyContainer` - Token signing key
 - `B2C_1A_DiscordClientSecret` - Discord OAuth client secret
 
