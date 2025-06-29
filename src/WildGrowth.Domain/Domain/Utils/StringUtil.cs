@@ -10,7 +10,7 @@ public static class StringUtil
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
-    public static string CapitalizeFirstLetter(string input)
+    public static string CapitalizeFirstLetter(this string input)
     {
         if (string.IsNullOrEmpty(input))
             return input;

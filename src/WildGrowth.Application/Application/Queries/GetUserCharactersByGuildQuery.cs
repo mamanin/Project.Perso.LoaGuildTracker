@@ -9,7 +9,7 @@ namespace WildGrowth.Application.Queries;
 /// <summary>
 ///     Query to get user characters in guild.
 /// </summary>
-public class GetUserCharactersByGuildQuery : InjectableObjectIdRequest, IQuery<Dictionary<Guid, string>>
+public class GetUserCharactersByGuildQuery : InjectableUserIdRequest, IQuery<Dictionary<Guid, string>>
 {
     [FromRoute(Name = nameof(GuildId))]
     public required Guid GuildId { get; init; }
@@ -23,7 +23,7 @@ public class GetUserCharactersByGuildQueryValidator : AbstractValidator<GetUserC
     public GetUserCharactersByGuildQueryValidator(
         InjectableUserIdRequestValidator injectableUserIdRequestValidator)
     {
-        RuleFor(x => x as InjectableObjectIdRequest)
+        RuleFor(x => x as InjectableUserIdRequest)
             .SetValidator(injectableUserIdRequestValidator);
 
         RuleFor(x => x.GuildId)

@@ -13,8 +13,11 @@ namespace WildGrowth.Application.Commands;
 /// <summary>
 ///     Command to get or create a user.
 /// </summary>
-public class GetOrCreateUserCommand : InjectableObjectIdRequest, IEntityAuditTrailCommand<UserResponse>
+public class GetOrCreateUserCommand : InjectableUserIdRequest, IEntityAuditTrailCommand<UserResponse>
 {
+    /// <inheritdoc />
+    public override bool RetrievePseudo => true;
+
     /// <inheritdoc />
     public string EntityType => nameof(User);
 
@@ -30,7 +33,7 @@ public class GetOrCreateUserCommandValidator : AbstractValidator<GetOrCreateUser
     public GetOrCreateUserCommandValidator(
         InjectableUserIdRequestValidator injectableUserIdRequestValidator)
     {
-        RuleFor(x => x as InjectableObjectIdRequest)
+        RuleFor(x => x as InjectableUserIdRequest)
             .SetValidator(injectableUserIdRequestValidator);
     }
 }
@@ -61,7 +64,7 @@ public class GetOrCreateUserCommandHandler : ICommandHandler<GetOrCreateUserComm
             return result;
 
         var user = await _userRepository.CreateAsync(
-            User.Create(command.UserId),
+            User.Create(command.UserId, command.Pseudo),
             cancellationToken
         );
 

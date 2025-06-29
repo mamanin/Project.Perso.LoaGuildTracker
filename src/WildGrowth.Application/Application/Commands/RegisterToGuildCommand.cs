@@ -17,7 +17,7 @@ namespace WildGrowth.Application.Commands;
 /// <summary>
 ///     Command to register a user to a guild.
 /// </summary>
-public class RegisterToGuildCommand : InjectableObjectIdRequest, ICommand<GuildResponse>
+public class RegisterToGuildCommand : InjectableUserIdRequest, ICommand<GuildResponse>
 {
     [FromBody]
     public required RegisterToGuildRequest Body { get; init; }
@@ -32,7 +32,7 @@ public class RegisterToGuildCommandValidator : AbstractValidator<RegisterToGuild
         InjectableUserIdRequestValidator injectableUserIdRequestValidator,
         RegisterToGuildRequestValidator registerToGuildRequestValidator)
     {
-        RuleFor(x => x as InjectableObjectIdRequest)
+        RuleFor(x => x as InjectableUserIdRequest)
             .SetValidator(injectableUserIdRequestValidator);
 
         RuleFor(x => x.Body)

@@ -10,7 +10,7 @@ namespace WildGrowth.Application.Commands;
 /// <summary>
 ///     Command to remove a character from a guild.
 /// </summary>
-public class RemoveCharacterFromGuildCommand : InjectableObjectIdRequest, ICommand<Unit>
+public class RemoveCharacterFromGuildCommand : InjectableUserIdRequest, ICommand<Unit>
 {
     [FromRoute(Name = nameof(GuildId))]
     public required Guid GuildId { get; init; }
@@ -27,7 +27,7 @@ public class RemoveCharacterFromGuildCommandValidator : AbstractValidator<Remove
     public RemoveCharacterFromGuildCommandValidator(
         InjectableUserIdRequestValidator injectableUserIdRequestValidator)
     {
-        RuleFor(x => x as InjectableObjectIdRequest)
+        RuleFor(x => x as InjectableUserIdRequest)
             .SetValidator(injectableUserIdRequestValidator);
 
         RuleFor(x => x.GuildId)

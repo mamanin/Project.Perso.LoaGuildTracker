@@ -2,6 +2,7 @@
 using WildGrowth.Domain.Entities.Abstractions.Types;
 using WildGrowth.Domain.Entities.AppData.Objects;
 using WildGrowth.Domain.Events;
+using WildGrowth.Domain.Utils;
 
 namespace WildGrowth.Domain.Entities.AppData;
 
@@ -39,13 +40,14 @@ public record User : DocumentEntity
     ///     Create a new <see cref="User"/>.
     /// </summary>
     /// <param name="userId"></param>
+    /// <param name="pseudo"></param>
     /// <returns></returns>
-    public static User Create(Guid userId)
+    public static User Create(Guid userId, string pseudo)
     {
         var user = new User
         {
             UserId = userId,
-            Pseudo = string.Empty,
+            Pseudo = pseudo.CapitalizeFirstLetter(),
             Preferences = new UserPreferences
             {
                 RaidPreferences = []

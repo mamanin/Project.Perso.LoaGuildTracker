@@ -69,7 +69,7 @@ public record Character : DocumentEntity
         var character = new Character
         {
             CharacterId = Guid.NewGuid(),
-            Name = StringUtil.CapitalizeFirstLetter(name),
+            Name = name.CapitalizeFirstLetter(),
             OwnerId = userId,
             ClassType = classType,
             ILvl = iLvl,

@@ -17,7 +17,7 @@ namespace WildGrowth.Application.Commands;
 /// <summary>
 ///     Command to update user raid preferences.
 /// </summary>
-public class UpdateUserRaidPreferencesCommand : InjectableObjectIdRequest, IEntityAuditTrailCommand<Unit>
+public class UpdateUserRaidPreferencesCommand : InjectableUserIdRequest, IEntityAuditTrailCommand<Unit>
 {
     /// <inheritdoc />
     public string EntityType => nameof(User);
@@ -38,7 +38,7 @@ public class UpdateUserRaidPreferencesCommandValidator : AbstractValidator<Updat
         InjectableUserIdRequestValidator injectableUserIdRequestValidator,
         UpdateUserRaidPreferencesRequestValidator updateUserRaidPreferencesRequestValidator)
     {
-        RuleFor(x => x as InjectableObjectIdRequest)
+        RuleFor(x => x as InjectableUserIdRequest)
             .SetValidator(injectableUserIdRequestValidator);
 
         RuleFor(x => x.Body)
