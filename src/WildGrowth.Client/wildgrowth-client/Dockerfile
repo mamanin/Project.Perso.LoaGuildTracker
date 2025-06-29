@@ -1,8 +1,7 @@
 FROM node:20 AS build
 WORKDIR /app
 COPY src/WildGrowth.Client/wildgrowth-client/package*.json ./
-RUN npm cache clean && \
-    npm install --legacy-peer-deps
+RUN npm install --legacy-peer-deps
 # use --legacy-peer-deps to avoid peer dependency issues with React 19 and Msal
 
 COPY src/WildGrowth.Client/wildgrowth-client/. ./
