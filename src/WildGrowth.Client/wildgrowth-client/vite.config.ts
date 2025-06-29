@@ -17,6 +17,7 @@ export default defineConfig(({ mode }) => {
     },
     build: {
         outDir: 'dist',
+        chunkSizeWarningLimit: 600,
         rollupOptions: {
             input: './index.html',
             output: {
@@ -34,10 +35,7 @@ export default defineConfig(({ mode }) => {
                     'azure-vendor': ['@azure/msal-browser', '@azure/msal-react', '@azure/web-pubsub-client'],
                     
                     // Utility libraries
-                    'utils-vendor': ['axios', '@tanstack/react-query', 'html-react-parser', 'events', 'ts-simple-nameof'],
-                    
-                    // Tailwind CSS
-                    'tailwind-vendor': ['@tailwindcss/postcss', '@tailwindcss/vite']
+                    'utils-vendor': ['axios', '@tanstack/react-query', 'html-react-parser', 'events', 'ts-simple-nameof']
                 }
             }
         }
