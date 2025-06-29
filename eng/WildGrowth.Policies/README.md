@@ -19,6 +19,8 @@ This directory contains Azure AD B2C custom policies for Discord authentication 
 Replace the following placeholders before deployment:
 - `{{tenant-name}}` - Your Azure AD B2C tenant name
 - `{{discord-client-id}}` - Discord application client ID
+- `{{app-registration-object-id}}` - Object Id de l'app registration cliente
+- `{{app-registration-client-id}}` - Client Id de l'app registration cliente
 
 ## 🛤️ Authentication Flow
 

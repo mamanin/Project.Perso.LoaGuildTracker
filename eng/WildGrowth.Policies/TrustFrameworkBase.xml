@@ -223,8 +223,8 @@
           <DisplayName>Azure Active Directory</DisplayName>
           <Protocol Name="Proprietary" Handler="Web.TPEngine.Providers.AzureActiveDirectoryProvider, Web.TPEngine, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" />
           <Metadata>
-            <Item Key="ApplicationObjectId">d12266df-113b-4aad-a2df-813f47200a49</Item>
-            <Item Key="ClientId">8ef034a4-99c3-41db-bef5-be2dc0280439</Item>
+            <Item Key="ApplicationObjectId">{{app-registration-object-id}}</Item>
+            <Item Key="ClientId">{{app-registration-client-id}}</Item>
           </Metadata>
           <CryptographicKeys>
             <Key Id="issuer_secret" StorageReferenceId="B2C_1A_TokenSigningKeyContainer" />
