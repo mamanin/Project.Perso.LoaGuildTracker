@@ -23,7 +23,7 @@ const useGuildLiveTrackers = (guildId: string | null) => {
     startConnection(
       data,
       (e) => liveTrackerEvent(e.message.data as PubSubEventModel)
-    );
+    ).catch(); // TODO
   }, [isSuccess, data, liveTrackerEvent, startConnection]);
 
   return {

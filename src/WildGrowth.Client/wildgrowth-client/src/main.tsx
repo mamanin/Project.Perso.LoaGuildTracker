@@ -1,4 +1,3 @@
-import React from 'react';
 import App from './App.tsx';
 import './index.css';
 import { Provider } from 'react-redux';
@@ -12,11 +11,6 @@ import SnackBar from './components/shared/SnackBar.tsx';
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-
-// React 19 compatibility polyfill for MUI
-if (!(React as any).AsyncMode) {
-  (React as any).AsyncMode = React.StrictMode;
-}
 
 const root = createRoot(
   document.getElementById('root') as HTMLElement
