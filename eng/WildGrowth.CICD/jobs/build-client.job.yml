@@ -10,8 +10,8 @@ parameters:
     type: string
 
 jobs:
-  - job: BuildClient
-    displayName: "Build and test frontend client"
+  - job: BuildFrontend
+    displayName: "Build Frontend"
     steps:
       # Use specified Node.js version
       - task: NodeTool@0
