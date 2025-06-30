@@ -31,7 +31,7 @@ public abstract class InjectableUserIdRequest
     /// </summary>
     [BindNever]
     public string? NameClaim { get; set; }
-    
+
     /// <summary>
     ///     The pseudo of the current user.
     /// </summary>

@@ -39,9 +39,9 @@ public class AccessManagementHandler : IEndpointFilter
 
         if (!actionType.HasValue || !ActionTypeConfiguration.ActionContainsMethod(actionType.Value, context.HttpContext.Request.Method))
             throw new ArgumentException(nameof(ActionType));
-        
+
         var subClaim = context.HttpContext.User.GetClaim(ClaimsPrincipalUtil.SubClaimType);
-        
+
         if (string.IsNullOrWhiteSpace(subClaim) || !Guid.TryParse(subClaim, out var userId))
             throw new InvalidOperationException("The endpoint requires authorization to be able to retrieve the user id.");
 

@@ -20,7 +20,7 @@ public partial class UserMapper
     /// <returns></returns>
     [MapProperty(nameof(User.UserId), nameof(UserResponse.Id))]
     public static partial UserResponse MapToUserResponse(User user);
-    
+
     /// <summary>
     ///     Map a <see cref="UpdateUserRaidPreferencesRequest"/> to a <see cref="RaidPreference"/>.
     /// </summary>

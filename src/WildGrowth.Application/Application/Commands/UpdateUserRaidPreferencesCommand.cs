@@ -71,7 +71,7 @@ public class UpdateUserRaidPreferencesCommandHandler : ICommandHandler<UpdateUse
         user.UpdatePreferences(
             command.Body.MapTo<RaidPreference>(_mapperProvider)
         );
-        
+
         return Unit.Value;
     }
 }
