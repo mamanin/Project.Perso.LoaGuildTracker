@@ -85,35 +85,18 @@ public abstract class ServiceBusQueueListenerService<TCommand, TResult> : IServi
     /// <param name="args"></param>
     private async Task ProcessMessageAsync(ProcessMessageEventArgs args)
     {
-        var messageId = args.Message.MessageId;
-        TCommand? command;
+        _logger.InfoProcessingQueueMessageStarting(DateTime.Now, QueueListenerServiceName, typeof(TCommand).Name, args.Message.MessageId);
 
-        _logger.InfoProcessingQueueMessageStarting(DateTime.Now, QueueListenerServiceName, typeof(TCommand).Name, messageId);
+        var command = args.Message.Body.ToObjectFromJson<TCommand>();
 
-        try
-        {
-            command = args.Message.Body.ToObjectFromJson<TCommand>();
-        }
-        catch (JsonException e)
-        {
-            _logger.ErrorProcessingQueueMessageFailed(DateTime.Now, QueueListenerServiceName, typeof(TCommand).Name, messageId, e.Message);
-            throw;
-        }
+        ArgumentNullException.ThrowIfNull(command);
 
-        try
-        {
-            ArgumentNullException.ThrowIfNull(command);
+        using var scope = _serviceProvider.CreateScope();
+        var bus = scope.ServiceProvider.GetRequiredService<ICommandBus>();
 
-            using var scope = _serviceProvider.CreateScope();
-            var bus = scope.ServiceProvider.GetRequiredService<ICommandBus>();
+        await ProcessAsync(command, bus);
 
-            await ProcessAsync(command, bus);
-        }
-        catch (Exception e)
-        {
-            _logger.ErrorProcessingQueueMessageFailed(DateTime.Now, QueueListenerServiceName, typeof(TCommand).Name, messageId, e.Message);
-            throw;
-        }
+        _logger.InfoProcessingQueueMessageEnded(DateTime.Now, QueueListenerServiceName, typeof(TCommand).Name, args.Message.MessageId);
     }
 
     /// <summary>
@@ -123,10 +106,7 @@ public abstract class ServiceBusQueueListenerService<TCommand, TResult> : IServi
     /// <returns></returns>
     private Task ProcessErrorAsync(ProcessErrorEventArgs args)
     {
-        var messageId = args.Exception.Message;
-        var errorMessage = args.Exception.Message;
-
-        _logger.ErrorProcessingQueueMessageFailed(DateTime.Now, QueueListenerServiceName, typeof(TCommand).Name, messageId, errorMessage);
+        _logger.ErrorProcessingQueueMessageFailed(DateTime.Now, QueueListenerServiceName, typeof(TCommand).Name, args.Exception);
 
         return Task.CompletedTask;
     }

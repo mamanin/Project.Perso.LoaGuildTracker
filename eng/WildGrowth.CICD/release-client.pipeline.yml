@@ -54,7 +54,7 @@ variables:
     value: "${{ parameters.majorVersion }}.${{ parameters.minorVersion }}.${{ parameters.patchVersion }}"
   # Full application version (with or without suffix)
   - name: appVersion
-    ${{ if eq(trim(parameters.versionSuffix), ' ') }}:
+    ${{ if eq(trim(parameters.versionSuffix), '') }}:
       value: "$(baseVersion)"
     ${{ else }}:
       value: "$(baseVersion)-${{ trim(parameters.versionSuffix) }}"

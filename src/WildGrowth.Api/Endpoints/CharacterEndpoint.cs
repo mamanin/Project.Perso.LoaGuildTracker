@@ -50,6 +50,58 @@ public class CharacterEndpoint : IEndpoint
             .WithDescription("Get all the characters of the authenticated user.");
 
         characters
+            .MapGet(
+                "/trackers",
+                async (
+                    [AsParameters] GetTrackerQuery query,
+                    IQueryBus bus,
+                    CancellationToken cancellationToken = default
+                ) =>
+                {
+                    var result = await bus.InvokeAsync<GetTrackerQuery, UserTrackerResponse>(
+                        query,
+                        cancellationToken
+                    );
+
+                    return Results.Ok(result);
+                })
+            .InjectObjectId()
+            .Authorize(ActionType.List, Permissions.CharacterTracker)
+            .Validate<GetTrackerQuery>()
+            .Produces(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .WithName(nameof(GetTrackerQuery))
+            .WithSummary("Get characters tracker.")
+            .WithDescription("Get the characters tracker of the authenticated user.");
+
+        characters
+            .MapGet(
+                "/preferences/trackers",
+                async (
+                    [AsParameters] GetTrackerResetPreferencesQuery query,
+                    IQueryBus bus,
+                    CancellationToken cancellationToken = default
+                ) =>
+                {
+                    var result = await bus.InvokeAsync<GetTrackerResetPreferencesQuery, UserTrackerResponse>(
+                        query,
+                        cancellationToken
+                    );
+
+                    return Results.Ok(result);
+                })
+            .InjectObjectId()
+            .Authorize(ActionType.List, Permissions.CharacterPreferencesTracker)
+            .Validate<GetTrackerResetPreferencesQuery>()
+            .Produces(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .WithName(nameof(GetTrackerResetPreferencesQuery))
+            .WithSummary("Get characters preferences tracker.")
+            .WithDescription("Get the characters preferences tracker of the authenticated user.");
+
+        characters
             .MapPost(
                 string.Empty,
                 async (
@@ -126,5 +178,31 @@ public class CharacterEndpoint : IEndpoint
             .WithName(nameof(UpdateCharacterTrackerCommand))
             .WithSummary("Update character tracker.")
             .WithDescription("Update a character tracker of the authenticated user.");
+
+        characters
+            .MapPut(
+                "/{CharacterId:guid}/preferences/tracker",
+                async (
+                    [AsParameters] UpdateCharacterResetTrackerCommand command,
+                    ICommandBus bus,
+                    CancellationToken cancellationToken = default
+                ) =>
+                {
+                    await bus.InvokeAsync<UpdateCharacterResetTrackerCommand, Unit>(
+                        command,
+                        cancellationToken
+                    );
+
+                    return Results.Ok();
+                })
+            .Authorize(Permissions.CharacterPreferencesTracker)
+            .Validate<UpdateCharacterResetTrackerCommand>()
+            .Produces(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .WithName(nameof(UpdateCharacterResetTrackerCommand))
+            .WithSummary("Update character preferences tracker.")
+            .WithDescription("Update a character preferences tracker of the authenticated user.");
     }
 }

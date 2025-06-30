@@ -1,6 +1,8 @@
 ﻿using WildGrowth.Domain.Entities.Abstractions;
 using WildGrowth.Domain.Entities.Abstractions.Types;
+using WildGrowth.Domain.Entities.AppData.Objects;
 using WildGrowth.Domain.Events;
+using WildGrowth.Domain.Utils;
 
 namespace WildGrowth.Domain.Entities.AppData;
 
@@ -30,16 +32,26 @@ public record User : DocumentEntity
     public required string Pseudo { get; init; }
 
     /// <summary>
+    ///     User preferences.
+    /// </summary>
+    public required UserPreferences Preferences { get; init; }
+
+    /// <summary>
     ///     Create a new <see cref="User"/>.
     /// </summary>
     /// <param name="userId"></param>
+    /// <param name="pseudo"></param>
     /// <returns></returns>
-    public static User Create(Guid userId)
+    public static User Create(Guid userId, string pseudo)
     {
         var user = new User
         {
             UserId = userId,
-            Pseudo = string.Empty
+            Pseudo = pseudo.CapitalizeFirstLetter(),
+            Preferences = new UserPreferences
+            {
+                RaidPreferences = []
+            }
         };
 
         user.DomainEvents.Add(new UserCreatedEvent
@@ -49,4 +61,11 @@ public record User : DocumentEntity
 
         return user;
     }
+
+    /// <summary>
+    ///     Update the raid preferences of the <see cref="User"/>.
+    /// </summary>
+    /// <param name="preference"></param>
+    public void UpdatePreferences(RaidPreference preference)
+        => Preferences.UpdateRaidPreference(preference);
 }

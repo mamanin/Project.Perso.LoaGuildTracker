@@ -1,0 +1,44 @@
+# Build Client Job Template
+# Reusable job template for building and testing the WildGrowth frontend client
+
+parameters:
+  # Node.js version for build and test
+  - name: nodeVersion
+    type: string
+  # Path to the client project directory
+  - name: clientPath
+    type: string
+
+jobs:
+  - job: BuildFrontend
+    displayName: "Build Frontend"
+    steps:
+      # Use specified Node.js version
+      - task: NodeTool@0
+        displayName: "Use Node.js ${{ parameters.nodeVersion }}"
+        inputs:
+          versionSpec: "${{ parameters.nodeVersion }}"
+
+      # Install dependencies using npm ci for faster, reliable builds
+      - script: npm ci
+        displayName: "Install dependencies"
+        workingDirectory: "${{ parameters.clientPath }}"
+
+      # TODO
+      # # Run ESLint for code quality checks
+      # - script: npm run lint
+      #   displayName: "Run ESLint"
+      #   workingDirectory: "${{ parameters.clientPath }}"
+
+      # Build the frontend application
+      - script: npm run build
+        displayName: "Build frontend"
+        workingDirectory: "${{ parameters.clientPath }}"
+
+      # Publish build artifacts for potential deployment
+      - task: PublishPipelineArtifact@1
+        displayName: "Publish build artifacts"
+        inputs:
+          targetPath: "${{ parameters.clientPath }}/dist"
+          artifact: "frontend-build"
+          publishLocation: "pipeline"

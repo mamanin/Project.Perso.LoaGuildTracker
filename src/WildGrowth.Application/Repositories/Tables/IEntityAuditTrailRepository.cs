@@ -26,5 +26,5 @@ public interface IEntityAuditTrailRepository
     ///     Removes multiple <see cref="EntityAuditTrail"/>.
     /// </summary>
     /// <param name="entityAuditTrails"></param>
-    void RemoveMany(EntityAuditTrail[] entityAuditTrails);
+    void RemoveMany(IEnumerable<EntityAuditTrail> entityAuditTrails);
 }

@@ -14,9 +14,9 @@ public partial class UserGuildRelationMapper
     /// <summary>
     ///     Map a <see cref="UserGuildRelation"/> to a <see cref="UserTrackerResponse"/>.
     /// </summary>
-    /// <param name="characterCreatedEvent"></param>
+    /// <param name="userGuildRelation"></param>
     /// <returns></returns>
     [MapperIgnoreTarget(nameof(UserTrackerResponse.Characters))]
     [MapperIgnoreTarget(nameof(UserTrackerResponse.CharactersIds))]
-    public static partial UserTrackerResponse MapToUserTrackerResponse(UserGuildRelation characterCreatedEvent);
+    public static partial UserTrackerResponse MapToUserTrackerResponse(UserGuildRelation userGuildRelation);
 }

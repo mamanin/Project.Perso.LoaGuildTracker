@@ -4,7 +4,7 @@ using WildGrowth.Domain.Events.Abstractions;
 namespace WildGrowth.Domain.Events;
 
 /// <summary>
-///     Event when a <see cref="User"/> being created.
+///     Event triggered when a <see cref="User"/> being created.
 /// </summary>
 public class UserCreatedEvent : DomainEvent
 {

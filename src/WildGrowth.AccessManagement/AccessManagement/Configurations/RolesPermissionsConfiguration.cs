@@ -31,6 +31,12 @@ public static class RolesPermissionsConfiguration
                 {
                     {
                         Permissions.Character, [ActionType.List, ActionType.Create]
+                    },
+                    {
+                        Permissions.CharacterTracker, [ActionType.List]
+                    },
+                    {
+                        Permissions.CharacterPreferencesTracker, [ActionType.List]
                     }
                 }
             },
@@ -52,7 +58,7 @@ public static class RolesPermissionsConfiguration
                         Permissions.UserSelf, [ActionType.Create, ActionType.Update]
                     },
                     {
-                        Permissions.UserPreferences, [ActionType.Get, ActionType.Update]
+                        Permissions.UserPreferencesRaids, [ActionType.Update]
                     }
                 }
             },
@@ -64,6 +70,9 @@ public static class RolesPermissionsConfiguration
                     },
                     {
                         Permissions.CharacterTracker, [ActionType.Update]
+                    },
+                    {
+                        Permissions.CharacterPreferencesTracker, [ActionType.Update]
                     }
                 }
             },

@@ -14,7 +14,7 @@ namespace WildGrowth.Application.Commands;
 /// <summary>
 ///     Command to create a new character.
 /// </summary>
-public class CreateCharacterCommand : InjectableObjectIdRequest, ICommand<CharacterResponse>
+public class CreateCharacterCommand : InjectableUserIdRequest, ICommand<CharacterResponse>
 {
     [FromBody]
     public required CreateCharacterRequest Body { get; init; }
@@ -29,7 +29,7 @@ public class CreateCharacterCommandValidator : AbstractValidator<CreateCharacter
         InjectableUserIdRequestValidator injectableUserIdRequestValidator,
         CreateCharacterRequestValidator characterValidator)
     {
-        RuleFor(x => x as InjectableObjectIdRequest)
+        RuleFor(x => x as InjectableUserIdRequest)
             .SetValidator(injectableUserIdRequestValidator);
 
         RuleFor(x => x.Body)

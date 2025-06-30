@@ -44,3 +44,5 @@ jobs:
           buildContext: "${{ parameters.buildContext }}"
           tags: ${{ parameters.tags }}
           buildArgs: ${{ parameters.buildArgs }}
+          addPipelineData: false
+          addBaseImageData: false

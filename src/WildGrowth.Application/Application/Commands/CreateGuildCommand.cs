@@ -15,7 +15,7 @@ namespace WildGrowth.Application.Commands;
 /// <summary>
 ///     Command to create a guild.
 /// </summary>
-public class CreateGuildCommand : InjectableObjectIdRequest, ICommand<GuildResponse>
+public class CreateGuildCommand : InjectableUserIdRequest, ICommand<GuildResponse>
 {
     [FromBody]
     public required CreateGuildRequest Body { get; init; }
@@ -30,7 +30,7 @@ public class CreateGuildCommandValidator : AbstractValidator<CreateGuildCommand>
         InjectableUserIdRequestValidator injectableUserIdRequestValidator,
         CreateGuildRequestValidator guildValidator)
     {
-        RuleFor(x => x as InjectableObjectIdRequest)
+        RuleFor(x => x as InjectableUserIdRequest)
             .SetValidator(injectableUserIdRequestValidator);
 
         RuleFor(x => x.Body)

@@ -23,12 +23,10 @@ public class UpdateCharacterTrackerRequestValidator : AbstractValidator<UpdateCh
     public UpdateCharacterTrackerRequestValidator(IRaidRepository raidRepository)
     {
         RuleFor(x => x.RaidType)
-            .NotNull()
             .NotEmpty()
             .MustAsync(raidRepository.ExistsAsync);
 
         RuleFor(x => x.Progress)
-            .NotNull()
             .Must(value => Enum.IsDefined(typeof(RaidProgress), value));
     }
 }

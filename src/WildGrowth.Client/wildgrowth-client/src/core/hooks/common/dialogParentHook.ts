@@ -2,7 +2,7 @@
 import DialogRef from "../../models/common/DialogRef.ts";
 
 const useDialogParent = <T extends DialogRef>() => {
-  const dialogRef = useRef<T>();
+  const dialogRef = useRef<T>(null);
 
   const handleDialog = useCallback(() => {
     if (!dialogRef.current) return;

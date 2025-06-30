@@ -8,7 +8,7 @@ using WildGrowth.Services;
 namespace WildGrowth.Application.Handlers;
 
 /// <summary>
-///     Handles the event of a <see cref="Character.Tracker"/> being updated.
+///     Handler for <see cref="CharacterTrackerUpdatedEvent"/>.
 /// </summary>
 public class CharacterTrackerUpdatedEventHandler : INotificationHandler<CharacterTrackerUpdatedEvent>
 {

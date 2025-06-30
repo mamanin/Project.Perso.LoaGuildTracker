@@ -1,4 +1,7 @@
-import { FunctionComponentElement } from 'react';
+import {
+  FunctionComponent,
+  ReactElement
+} from 'react';
 import TableCellModel from './TableCellModel.ts';
 import { Theme } from '@mui/material';
 import { SxProps } from '@mui/system';
@@ -6,7 +9,7 @@ import { SxProps } from '@mui/system';
 class TableColumnModel<T extends object> {
   readonly _key: keyof T;
   readonly _label: string;
-  readonly _layoutBuilder: (cell: TableCellModel<T>, options?: unknown) => FunctionComponentElement<any>;
+  readonly _layoutBuilder: (cell: TableCellModel<T>, options?: unknown) => ReactElement<any, FunctionComponent<any>>;
   readonly _options: {
     isFixed: boolean,
     isHidden: boolean,
@@ -18,7 +21,7 @@ class TableColumnModel<T extends object> {
   constructor(
     key: keyof T,
     label: string,
-    layoutBuilder: (cell: TableCellModel<T>, options?: unknown) => FunctionComponentElement<any>,
+    layoutBuilder: (cell: TableCellModel<T>, options?: unknown) => ReactElement<any, FunctionComponent<any>>,
     options?: {
       isFixed?: boolean,
       isHidden?: boolean,

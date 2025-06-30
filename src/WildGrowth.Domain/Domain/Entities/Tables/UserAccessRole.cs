@@ -30,7 +30,7 @@ public record UserAccessRole : NotifyingTableEntity
     ///     Roles of the user.
     /// </summary>
     [IgnoreDataMember]
-    public string[] Roles
+    public IEnumerable<string> Roles
     {
         get => RolesPersistence.Split(',');
         init => RolesPersistence = string.Join(',', value);
@@ -48,7 +48,7 @@ public record UserAccessRole : NotifyingTableEntity
     /// <param name="path"></param>
     /// <param name="roles"></param>
     /// <returns></returns>
-    public static UserAccessRole Create(Guid userId, string path, string[] roles)
+    public static UserAccessRole Create(Guid userId, string path, IEnumerable<string> roles)
         => new()
         {
             UserId = userId,

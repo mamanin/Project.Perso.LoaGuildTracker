@@ -15,8 +15,8 @@ public interface INotificationHandler<in TNotification>
     /// <summary>
     ///     Handles the specified <see cref="INotification"/>.
     /// </summary>
-    /// <param name="command"></param>
+    /// <param name="notification"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task HandleAsync(TNotification command, CancellationToken cancellationToken = default);
+    Task HandleAsync(TNotification notification, CancellationToken cancellationToken = default);
 }

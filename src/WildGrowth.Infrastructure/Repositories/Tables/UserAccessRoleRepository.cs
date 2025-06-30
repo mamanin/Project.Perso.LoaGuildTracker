@@ -21,7 +21,7 @@ public class UserAccessRoleRepository : IUserAccessRoleRepository
     }
 
     /// <inheritdoc />
-    public async Task<UserAccessRole[]> GetUserAccessRolesAsync(Guid userId, string[] paths, CancellationToken cancellationToken = default)
+    public async Task<UserAccessRole[]> GetUserAccessRolesAsync(Guid userId, IEnumerable<string> paths, CancellationToken cancellationToken = default)
         => await _userAccessRoles
             .AsQueryable()
             .Where(nameof(UserAccessRole.PartitionKey), userId.ToString())
@@ -29,7 +29,7 @@ public class UserAccessRoleRepository : IUserAccessRoleRepository
             .ToArrayAsync(cancellationToken);
 
     /// <inheritdoc />
-    public async Task<UserAccessRole[]> GetUserAccessRolesWithBaseAsync(Guid userId, string[] paths, CancellationToken cancellationToken = default)
+    public async Task<UserAccessRole[]> GetUserAccessRolesWithBaseAsync(Guid userId, IEnumerable<string> paths, CancellationToken cancellationToken = default)
         => await _userAccessRoles
             .AsQueryable()
             .Where(nameof(UserAccessRole.PartitionKey), userId.ToString())
@@ -40,10 +40,10 @@ public class UserAccessRoleRepository : IUserAccessRoleRepository
             .ToArrayAsync(cancellationToken);
 
     /// <inheritdoc />
-    public void CreateMany(UserAccessRole[] userAccessRoles)
+    public void CreateMany(IEnumerable<UserAccessRole> userAccessRoles)
         => _userAccessRoles.RegisterActions(TableTransactionActionType.UpsertReplace, userAccessRoles);
 
     /// <inheritdoc />
-    public void RemoveMany(UserAccessRole[] userAccessRoles)
+    public void RemoveMany(IEnumerable<UserAccessRole> userAccessRoles)
         => _userAccessRoles.RegisterActions(TableTransactionActionType.Delete, userAccessRoles);
 }

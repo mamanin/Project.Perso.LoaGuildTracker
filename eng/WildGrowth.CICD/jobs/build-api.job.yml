@@ -13,8 +13,8 @@ parameters:
     type: string
 
 jobs:
-  - job: BuildAndTest
-    displayName: "Build and run tests"
+  - job: BuildTestBackend
+    displayName: "Build and Test Backend"
     steps:
       # Install the specified .NET SDK version
       - task: UseDotNet@2

@@ -17,41 +17,25 @@ export default defineConfig(({ mode }) => {
     },
     build: {
         outDir: 'dist',
+        chunkSizeWarningLimit: 600,
         rollupOptions: {
             input: './index.html',
             output: {
-                // Define the output directory for the build to create smaller chunks
-                manualChunks: (id) => {
-                    // React and related packages
-                    if (id.includes('node_modules/react') || 
-                        id.includes('node_modules/react-dom') || 
-                        id.includes('node_modules/react-router')) {
-                        return 'react-vendor';
-                    }
+                manualChunks: {
+                    // React and core React ecosystem
+                    'react-vendor': ['react', 'react-dom', 'react-router-dom'],
                     
-                    // MUI related packages
-                    if (id.includes('node_modules/@mui') || 
-                        id.includes('node_modules/@emotion')) {
-                        return 'mui-vendor';
-                    }
+                    // Redux and state management
+                    'redux-vendor': ['@reduxjs/toolkit', 'react-redux'],
                     
-                    // Auth related packages
-                    if (id.includes('node_modules/@azure/msal')) {
-                        return 'auth-vendor';
-                    }
+                    // Material-UI components
+                    'mui-vendor': ['@mui/material', '@mui/icons-material', '@emotion/react', '@emotion/styled', 'styled-components'],
                     
-                    // Data management packages
-                    if (id.includes('node_modules/@reduxjs') || 
-                        id.includes('node_modules/react-redux') ||
-                        id.includes('node_modules/@tanstack/react-query')) {
-                        return 'data-vendor';
-                    }
+                    // Azure and Microsoft services
+                    'azure-vendor': ['@azure/msal-browser', '@azure/msal-react', '@azure/web-pubsub-client'],
                     
-                    // Other common utilities
-                    if (id.includes('node_modules/axios') || 
-                        id.includes('node_modules/events')) {
-                        return 'utils-vendor';
-                    }
+                    // Utility libraries
+                    'utils-vendor': ['axios', '@tanstack/react-query', 'html-react-parser', 'events', 'ts-simple-nameof']
                 }
             }
         }

@@ -4,7 +4,7 @@ using WildGrowth.Domain.Events.Abstractions;
 namespace WildGrowth.Domain.Events;
 
 /// <summary>
-///     Event when a <see cref="Character"/> being updated.
+///     Event triggered when a <see cref="Character"/> being updated.
 /// </summary>
 public class CharacterUpdatedEvent : DomainEvent
 {

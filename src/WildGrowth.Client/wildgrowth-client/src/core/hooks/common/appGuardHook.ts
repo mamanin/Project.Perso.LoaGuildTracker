@@ -44,7 +44,7 @@ const useAppGuard = () => {
     }
 
     if (isAuthenticated) {
-      initializeAccount();
+      initializeAccount().catch(); // TODO
       return;
     }
 
