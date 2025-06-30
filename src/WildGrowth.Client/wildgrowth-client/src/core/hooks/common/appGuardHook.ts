@@ -70,10 +70,7 @@ const useAppGuard = () => {
     if (!user)
       return;
 
-    if (!user.pseudo.length && !inLocation(`/${routesConfig.AUTH.REGISTER}`)) {
-      redirectTo(`/${routesConfig.AUTH.BASE}/${routesConfig.AUTH.REGISTER}`);
-      return;
-    } else if (user.pseudo.length && !inLocation(`/${routesConfig.APP.BASE}`)) {
+    if (!inLocation(`/${routesConfig.APP.BASE}`)) {
       redirectTo(`/${routesConfig.APP.BASE}/${routesConfig.APP.TRACKER}`);
       return;
     }

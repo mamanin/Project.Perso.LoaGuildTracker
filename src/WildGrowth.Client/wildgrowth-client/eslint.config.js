@@ -39,7 +39,7 @@ export default [
         'warn',
         {allowConstantExport: true}
       ],
-      '@typescript-eslint/no-explicit-any': 'warn' // TODO: to error
+      '@typescript-eslint/no-explicit-any': 'error'
     }
   }
 ]

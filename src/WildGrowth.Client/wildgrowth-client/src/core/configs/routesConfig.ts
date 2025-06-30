@@ -9,7 +9,6 @@ const routesConfig = Object.freeze({
   AUTH: {
     BASE: 'auth',
     LOGIN: 'login',
-    REGISTER: 'register'
   }
 } as RoutesNamesModel);
 
@@ -26,7 +25,6 @@ export const routesFeaturesConfig = Object.freeze({
   },
   AUTH: {
     BASE: [],
-    LOGIN: [],
-    REGISTER: []
+    LOGIN: []
   }
 } as const satisfies RoutesSatisfier);

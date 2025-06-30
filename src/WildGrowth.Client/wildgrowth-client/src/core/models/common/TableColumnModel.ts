@@ -9,7 +9,7 @@ import { SxProps } from '@mui/system';
 class TableColumnModel<T extends object> {
   readonly _key: keyof T;
   readonly _label: string;
-  readonly _layoutBuilder: (cell: TableCellModel<T>, options?: unknown) => ReactElement<any, FunctionComponent<any>>;
+  readonly _layoutBuilder: (cell: TableCellModel<T>, options?: unknown) => ReactElement<object, FunctionComponent<object>>;
   readonly _options: {
     isFixed: boolean,
     isHidden: boolean,
@@ -21,7 +21,7 @@ class TableColumnModel<T extends object> {
   constructor(
     key: keyof T,
     label: string,
-    layoutBuilder: (cell: TableCellModel<T>, options?: unknown) => ReactElement<any, FunctionComponent<any>>,
+    layoutBuilder: (cell: TableCellModel<T>, options?: unknown) => ReactElement<object, FunctionComponent<object>>,
     options?: {
       isFixed?: boolean,
       isHidden?: boolean,
