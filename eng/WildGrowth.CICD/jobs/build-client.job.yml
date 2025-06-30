@@ -8,7 +8,6 @@ parameters:
   # Path to the client project directory
   - name: clientPath
     type: string
-    default: "src/WildGrowth.Client/wildgrowth-client"
 
 jobs:
   - job: BuildClient

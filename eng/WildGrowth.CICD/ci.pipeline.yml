@@ -20,10 +20,12 @@ variables:
   buildConfiguration: "Release"
   # .NET SDK version for building the application
   dotnetVersion: "9.0.x"
-  # Node.js version for frontend builds
-  nodeVersion: "20.x"
   # Main solution file path
   solution: "WildGrowth.sln"
+  # Node.js version for frontend builds
+  nodeVersion: "20.x"
+  # Path to the frontend client project
+  clientPath: "src/WildGrowth.Client/wildgrowth-client"
 
 stages:
   - stage: Build
@@ -40,3 +42,4 @@ stages:
       - template: jobs/build-client.job.yml
         parameters:
           nodeVersion: ${{ variables.nodeVersion }}
+          clientPath: ${{ variables.clientPath }}
