@@ -28,8 +28,8 @@ variables:
   clientPath: "src/WildGrowth.Client/wildgrowth-client"
 
 stages:
-  - stage: Build
-    displayName: "Build and Test"
+  - stage: BuildBackend
+    displayName: "Build and Test Backend"
     jobs:
       # Execute the API build and test job
       - template: jobs/build-api.job.yml
@@ -38,6 +38,9 @@ stages:
           dotnetVersion: ${{ variables.dotnetVersion }}
           solution: ${{ variables.solution }}
       
+  - stage: BuildFrontend
+    displayName: "Build Frontend"
+    jobs:
       # Execute the frontend build and test job
       - template: jobs/build-client.job.yml
         parameters:
