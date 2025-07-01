@@ -28,7 +28,7 @@ const createCharacterFormModelValidatorOptions = (model: CharacterFormModel) => 
   {
     label: nameof<CharacterFormModel>(x => x.name),
     value: model.name,
-    rules: [requiredRule]
+    rules: [requiredRule] // TODO: only allow valid [a-zA-Z]characters
   },
   {
     label: nameof<CharacterFormModel>(x => x.iLvl),

@@ -1,6 +1,6 @@
 import RoutesNamesModel, { RoutesSatisfier } from "../models/common/RoutesNamesModel";
 
-const routesConfig = Object.freeze({
+const routesConfig = {
   APP: {
     BASE: 'app',
     TRACKER: 'tracker',
@@ -10,12 +10,12 @@ const routesConfig = Object.freeze({
     BASE: 'auth',
     LOGIN: 'login'
   }
-} as RoutesNamesModel);
+} as RoutesNamesModel;
 
 export default routesConfig;
 
 // Overkill but it was fun to implement 👍
-export const routesFeaturesConfig = Object.freeze({
+export const routesFeaturesConfig = {
   APP: {
     TRACKER: [
       "navbar:guild-selector"
@@ -27,4 +27,4 @@ export const routesFeaturesConfig = Object.freeze({
     BASE: [],
     LOGIN: []
   }
-} as const satisfies RoutesSatisfier);
+} as const satisfies RoutesSatisfier;
