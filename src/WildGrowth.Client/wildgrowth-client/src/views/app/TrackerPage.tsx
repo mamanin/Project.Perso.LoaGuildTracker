@@ -2,7 +2,7 @@ import { Box } from '@mui/material';
 import { useSelector } from "react-redux";
 import { RootState } from "../../core/stores/store.ts";
 import Loader from "../../components/shared/Loader.tsx";
-import TrackerTable from "../../components/app/tracker/TrackerTable.tsx";
+import GuildTrackerTable from "../../components/features/tracker/GuildTrackerTable.tsx";
 import useFetchGuildTracker from "../../core/hooks/tracker/fetchGuildTrackerHook.ts";
 import useGuildLiveTrackers from "../../core/hooks/tracker/useGuildLiveTrackers.ts";
 
@@ -19,7 +19,7 @@ const TrackerPage = () => {
         isLoading
           ? <Loader/>
           : canRenderTable
-            ? <TrackerTable/>
+            ? <GuildTrackerTable/>
             : <></>
       }
     </Box>

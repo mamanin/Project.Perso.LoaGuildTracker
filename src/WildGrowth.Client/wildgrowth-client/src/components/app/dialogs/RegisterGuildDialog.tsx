@@ -1,13 +1,13 @@
 import { ForwardedRef, forwardRef, useEffect, useState } from 'react';
 import { Box } from '@mui/material';
-import BaseDialog from "../../../shared/BaseDialog.tsx";
-import sizeConfig from "../../../../core/configs/sizeConfig.ts";
-import GuildOptionsModel from "../../../../core/models/guild/GuildOptionsModel.ts";
-import GuildDetailsModel from "../../../../core/models/guild/GuildDetailsModel.ts";
-import useDialog from "../../../../core/hooks/common/dialogHook.ts";
-import CharactersSide from "./CharactersSide.tsx";
-import GuildsSide from "./GuildsSide.tsx";
-import GuildDialogRef from "../../../../core/models/guild/GuildDialogRef.ts";
+import BaseDialog from "../../shared/BaseDialog.tsx";
+import sizeConfig from "../../../core/configs/sizeConfig.ts";
+import GuildOptionsModel from "../../../core/models/guild/GuildOptionsModel.ts";
+import GuildDetailsModel from "../../../core/models/guild/GuildDetailsModel.ts";
+import useDialog from "../../../core/hooks/common/dialogHook.ts";
+import CharactersSide from "./RegisterGuildDialog/CharactersSide.tsx";
+import GuildsSide from "./RegisterGuildDialog/GuildsSide.tsx";
+import GuildDialogRef from "../../../core/models/guild/GuildDialogRef.ts";
 
 type RegisterGuildDialogProps = {
   selectedGuild?: GuildOptionsModel;

@@ -7,7 +7,7 @@ import { trackerStateSelector } from "../../../core/stores/selectors/trackerStat
 import { TableCell, Theme } from "@mui/material";
 import { SxProps } from "@mui/system";
 
-const TrackerTable = () => {
+const GuildTrackerTable = () => {
   const { isSelecting } = useSelector((state: RootState) => state.trackerState);
   const raidsColumns = useSelector(
     (state: RootState) => configStateSelector.getTrackerRaidsColumns(state));
@@ -46,4 +46,4 @@ const TrackerTable = () => {
   );
 };
 
-export default TrackerTable;
+export default GuildTrackerTable;

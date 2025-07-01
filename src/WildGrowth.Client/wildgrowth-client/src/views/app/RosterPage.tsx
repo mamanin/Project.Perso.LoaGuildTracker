@@ -1,5 +1,5 @@
 import { Box } from '@mui/material';
-import CharactersList from "../../components/app/roster/CharactersList.tsx";
+import Roster from "../../components/features/roster/Roster.tsx";
 import Loader from "../../components/shared/Loader.tsx";
 import useFetchRoster from "../../core/hooks/roster/fetchRosterHook.ts";
 
@@ -11,7 +11,7 @@ const RosterPage = () => {
       {
         isLoading
           ? <Loader/>
-          : <CharactersList/>
+          : <Roster/>
       }
     </Box>
   );

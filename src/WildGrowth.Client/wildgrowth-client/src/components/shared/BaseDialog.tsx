@@ -1,4 +1,4 @@
-import React, { Dispatch, SetStateAction } from 'react';
+import { Dispatch, ReactElement, SetStateAction } from 'react';
 import { Box, Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Typography } from '@mui/material';
 import sizeConfig from "../../core/configs/sizeConfig.ts";
 
@@ -21,7 +21,7 @@ type BaseDialogProps = {
   resultTxt?: string;
   resultAction?: () => void;
 
-  children: React.JSX.Element;
+  children: ReactElement;
 };
 
 const BaseDialog = (props: BaseDialogProps) => {

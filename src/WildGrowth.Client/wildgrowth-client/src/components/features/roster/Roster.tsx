@@ -5,8 +5,8 @@ import { RootState } from "../../../core/stores/store.ts";
 import sizeConfig from "../../../core/configs/sizeConfig.ts";
 import useRenderCardList from "../../../core/hooks/shared/renderCardListHook.ts";
 
-const CharactersList = () => {
-  const { rosterCharacters } = useSelector((state: RootState) => state.rosterState);
+const Roster = () => {
+  const { roster } = useSelector((state: RootState) => state.rosterState);
   const { containerId, itemsPerRow } = useRenderCardList(sizeConfig.cards.character.minWidth);
 
   return (
@@ -20,7 +20,7 @@ const CharactersList = () => {
       }}>
 
       {
-        rosterCharacters.map((character) => (
+        roster.map((character) => (
           <UpsertCharacterCard
             key={character.id}
             characterDetails={character}/>
@@ -33,4 +33,4 @@ const CharactersList = () => {
   );
 };
 
-export default CharactersList;
+export default Roster;

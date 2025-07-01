@@ -1,4 +1,4 @@
-import React, { Dispatch, SetStateAction, useCallback, useEffect, useState } from "react";
+import { Dispatch, ReactElement, RefObject, SetStateAction, useCallback, useEffect, useState } from "react";
 import ProgressOptionModel from "../../../core/models/tracker/ProgressOptionModel.ts";
 import TrackerItemModel from "../../../core/models/tracker/TrackerItemModel.ts";
 import TrackerPieSelectorStepsEnum from "../../../core/models/tracker/TrackerPieSelectorStepsEnum.ts";
@@ -17,13 +17,12 @@ type TrackerPieSelectorTestProps = {
   raidDetails: RaidModel;
   trackerItem: TrackerItemModel;
   saveChanges: (value: TrackerItemModel) => void;
-
-  pieLabelRef: React.RefObject<HTMLDivElement | null>;
+  pieLabelRef: RefObject<HTMLDivElement | null>;
   trackerItemSetup: TrackerItemModel;
   setTrackerItemSetup: Dispatch<SetStateAction<TrackerItemModel>>;
   advancementOption: ProgressOptionModel;
 
-  children: (isEditing: boolean, enableEditingHandler?: () => void) => React.JSX.Element;
+  children: (isEditing: boolean, enableEditingHandler?: () => void) => ReactElement;
 }
 
 type TrackerPieSelectorOptimizerProps = TrackerPieSelectorTestProps & {

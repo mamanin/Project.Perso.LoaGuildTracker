@@ -1,4 +1,4 @@
-import React from "react";
+import { ReactElement } from "react";
 import { Box, Typography, TypographyVariant } from "@mui/material";
 import colorConfig from "../../core/configs/colorConfig.ts";
 
@@ -6,8 +6,8 @@ type EntityChipProps = {
   label: string;
   toolTip?: string;
   variant?: TypographyVariant;
-  prepends?: React.JSX.Element | undefined;
-  actions?: React.JSX.Element;
+  prepends?: ReactElement;
+  actions?: ReactElement;
 }
 
 const EntityChip = (props: EntityChipProps) => {

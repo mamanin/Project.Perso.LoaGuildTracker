@@ -1,8 +1,8 @@
-﻿import React, { CSSProperties, useEffect, useState } from "react";
+﻿import { CSSProperties, RefObject, useEffect, useState } from "react";
 
 const useCenteredPosition = (
   isDisplayed: boolean,
-  htmlItemRef: React.RefObject<HTMLDivElement | null>
+  htmlItemRef: RefObject<HTMLDivElement | null>
 ) => {
   const [centerPoint, setCenterPoint] = useState<CSSProperties | undefined>(undefined);
 

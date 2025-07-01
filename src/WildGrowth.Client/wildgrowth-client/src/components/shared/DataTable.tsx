@@ -2,14 +2,14 @@ import TableOptionModel from '../../core/models/common/TableOptionModel.ts';
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Theme, Typography } from '@mui/material';
 import { SxProps } from "@mui/system";
 import TableContentModel from "../../core/models/common/TableContentModel.ts";
-import React from "react";
+import { ReactElement } from "react";
 
 type DataTableProps<T extends object, B> = {
   options: TableOptionModel<T>;
   content: TableContentModel<B, T>[];
   hideOverflow?: boolean;
-  startHeaderCell?: React.JSX.Element;
-  startBodyCell?: (item: B, bodyDataLength: number) => React.JSX.Element;
+  startHeaderCell?: ReactElement;
+  startBodyCell?: (item: B, bodyDataLength: number) => ReactElement;
 }
 
 const DataTable = <T extends object, B>(props: DataTableProps<T, B>) =>

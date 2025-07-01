@@ -2,7 +2,7 @@ import SelectInputField from "../../shared/SelectInputField.tsx";
 import { useCallback, useMemo } from "react";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../core/stores/store.ts";
-import RegisterGuildDialog from "../dialogs/RegisterGuildDialog/RegisterGuildDialog.tsx";
+import RegisterGuildDialog from "../dialogs/RegisterGuildDialog.tsx";
 import { Box, MenuItem } from "@mui/material";
 import SettingsIcon from '@mui/icons-material/Settings';
 import zIndexConfig from "../../../core/configs/zIndexConfig.ts";
