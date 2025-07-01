@@ -1,7 +1,7 @@
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../store.ts";
 import CharacterModel from "../../models/roster/CharacterModel.ts";
-import { addCharacter, setRoster, updateRoster } from "../features/rosterStateSlice.ts";
+import { setRoster, addCharacterToRoster, updateCharacterInRoster } from "../features/rosterStateSlice.ts";
 import { configStateSelector } from "../selectors/configStateSelector.ts";
 import CharacterDisplayModel from "../../models/roster/CharacterDisplayModel.ts";
 import { useCallback } from "react";
@@ -21,11 +21,11 @@ const useRosterHandler = () => {
   }, [dispatch, toCharacterDisplayModel]);
 
   const addCharacter = useCallback((character: CharacterModel) => {
-    dispatch(addCharacter(toCharacterDisplayModel(character)));
+    dispatch(addCharacterToRoster(toCharacterDisplayModel(character)));
   }, [dispatch, toCharacterDisplayModel]);
 
   const updateCharacter = useCallback((character: CharacterModel) => {
-    dispatch(updateRoster(toCharacterDisplayModel(character)));
+    dispatch(updateCharacterInRoster(toCharacterDisplayModel(character)));
   }, [dispatch, toCharacterDisplayModel]);
 
   return {

@@ -8,7 +8,7 @@ const routesConfig = Object.freeze({
   },
   AUTH: {
     BASE: 'auth',
-    LOGIN: 'login',
+    LOGIN: 'login'
   }
 } as RoutesNamesModel);
 

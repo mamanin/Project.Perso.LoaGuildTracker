@@ -1,7 +1,4 @@
-import {
-  FunctionComponent,
-  ReactElement
-} from 'react';
+import { FunctionComponent, ReactElement } from 'react';
 import TableCellModel from './TableCellModel.ts';
 import { Theme } from '@mui/material';
 import { SxProps } from '@mui/system';
