@@ -4,15 +4,15 @@ import { SxProps } from "@mui/system";
 import TableContentModel from "../../core/models/common/TableContentModel.ts";
 import { ReactElement } from "react";
 
-type DataTableProps<T extends object, B> = {
-  options: TableOptionModel<T>;
-  content: TableContentModel<B, T>[];
+type DataTableProps<TData extends object, TStart, TOptions> = {
+  options: TableOptionModel<TData>;
+  content: TableContentModel<TData, TStart, TOptions>[];
   hideOverflow?: boolean;
   startHeaderCell?: ReactElement;
-  startBodyCell?: (item: B, bodyDataLength: number) => ReactElement;
+  startBodyCell?: (item: TStart, bodyDataLength: number) => ReactElement;
 }
 
-const DataTable = <T extends object, B>(props: DataTableProps<T, B>) =>
+const DataTable = <TData extends object, TStart, TOptions>(props: DataTableProps<TData, TStart, TOptions>) =>
   props.content.length && (
     <TableContainer
       className="h-fit w-full"
@@ -48,7 +48,7 @@ const DataTable = <T extends object, B>(props: DataTableProps<T, B>) =>
           props.content.map((body) => (
             <TableBody key={body.key}>
               {
-                props.startBodyCell && (
+                props.startBodyCell && body.start && (
                   <TableRow>
                     {
                       props.startBodyCell(body.start, body.data.length)

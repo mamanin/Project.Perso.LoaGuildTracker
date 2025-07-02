@@ -8,7 +8,7 @@ const useFetchRoster = () => {
 
   const { isLoading, data, isSuccess } = useQuery({
     queryKey: ['roster'],
-    queryFn: characterService.getRosterCharacters
+    queryFn: characterService.getRoster
   });
 
   useEffect(() => {

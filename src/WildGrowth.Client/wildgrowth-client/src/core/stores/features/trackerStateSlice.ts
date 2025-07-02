@@ -1,8 +1,8 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import UserTrackerDisplayModel from "../../models/tracker/UserTrackerDisplayModel.ts";
-import GuildMemberCharacterTrackerItemModel from "../../models/tracker/GuildMemberCharacterTrackerItemModel.ts";
-import TrackerItemModel from "../../models/tracker/TrackerItemModel.ts";
+import CharacterTrackerItemModel from "../../models/tracker/CharacterTrackerItemModel.ts";
 import CharacterTrackerUpdatedEventModel from "../../models/tracker/CharacterTrackerUpdatedEventModel.ts";
+import { trackerUtil } from "../../utils/trackerUtil.ts";
 
 type trackerState = {
   isSelecting: boolean,
@@ -27,39 +27,19 @@ export const trackerStateSlice = createSlice({
     setGuildMemberTrackers: (state, action: PayloadAction<UserTrackerDisplayModel[]>) => {
       state.guildMemberTrackers = action.payload;
     },
-    updateCharacterTrackerItem: (state, action: PayloadAction<GuildMemberCharacterTrackerItemModel | CharacterTrackerUpdatedEventModel>) => {
+    updateCharacterTrackerItem: (state, action: PayloadAction<CharacterTrackerItemModel | CharacterTrackerUpdatedEventModel>) => {
       if (!state.userTracker || !state.guildMemberTrackers)
         return;
 
       if (state.userTracker.userId === action.payload.userId)
-        updateTrackerItem(action.payload.characterId, action.payload.trackerItem, state.userTracker);
+        trackerUtil.updateTrackerItem(action.payload.characterId, action.payload.trackerItem, state.userTracker);
       else
-        updateTrackerItem(action.payload.characterId, action.payload.trackerItem,
+        trackerUtil.updateTrackerItem(action.payload.characterId, action.payload.trackerItem,
           state.guildMemberTrackers.find(item => item.userId === action.payload.userId));
     }
   }
 });
 
-const updateTrackerItem = (characterId: string, trackerItem: TrackerItemModel, tracker?: UserTrackerDisplayModel) => {
-  if (!tracker)
-    return;
-
-  const character = tracker.characters.find(
-    (item) => item.id === characterId
-  );
-
-  if (!character) return;
-
-  const trackerIndex = character.tracker.findIndex(
-    (item) => item.raidType === trackerItem.raidType
-  );
-
-  if (trackerIndex === -1) {
-    character.tracker.push(trackerItem);
-  } else {
-    character.tracker[trackerIndex] = trackerItem;
-  }
-};
 
 export const {
   setOpenSelector,

@@ -1,30 +1,17 @@
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../store.ts";
-import { configStateSelector } from "../selectors/configStateSelector.ts";
-import CharacterTrackerModel from "../../models/tracker/CharacterTrackerModel.ts";
 import UserTrackerModel from "../../models/tracker/UserTrackerModel.ts";
-import UserTrackerDisplayModel from "../../models/tracker/UserTrackerDisplayModel.ts";
-import CharacterTrackerDisplayModel from "../../models/tracker/CharacterTrackerDisplayModel.ts";
 import { setGuildMemberTrackers, setUserTracker, updateCharacterTrackerItem } from "../features/trackerStateSlice.ts";
 import PubSubEventModel from "../../models/common/PubSubEventModel.ts";
 import PubSubEventEnum from "../../models/common/PubSubEventEnum.ts";
 import { useCallback } from "react";
 import CharacterTrackerUpdatedEventModel from "../../models/tracker/CharacterTrackerUpdatedEventModel.ts";
+import useTrackerUtils from "../../hooks/utils/trackerUtilsHook.ts";
 
 const useTrackerHandler = () => {
   const { user } = useSelector((state: RootState) => state.userState);
-  const { classes } = useSelector((state: RootState) => state.configState);
   const dispatch = useDispatch();
-
-  const toCharacterTrackerDisplayModel = useCallback((character: CharacterTrackerModel): CharacterTrackerDisplayModel => ({
-    ...character,
-    icon: configStateSelector.getClassIcon({ classes: classes, classType: character.classType })
-  }), [classes]);
-
-  const toUserTrackerDisplayModel = useCallback((userTracker: UserTrackerModel): UserTrackerDisplayModel => ({
-    ...userTracker,
-    characters: userTracker.characters.map(toCharacterTrackerDisplayModel)
-  }), [toCharacterTrackerDisplayModel]);
+  const { toUserTrackerDisplayModel } = useTrackerUtils();
 
   const setGuildTracker = useCallback((tracker: UserTrackerModel[]) => {
     const [userTracker, guildMemberTrackers] = tracker.reduce<[UserTrackerModel | undefined, UserTrackerModel[]]>(
@@ -49,19 +36,12 @@ const useTrackerHandler = () => {
     dispatch(setGuildMemberTrackers([]));
   }, [dispatch]);
 
-  const liveTrackerEvent = useCallback((data: PubSubEventModel) => {
-    switch (data.eventName) {
-      case PubSubEventEnum.CharacterTrackerUpdated:
-        dispatch(updateCharacterTrackerItem(data as CharacterTrackerUpdatedEventModel));
-        break;
-      // TODO: event : new character in tracker
-      // TODO: event : remove character in tracker
-      // TODO: event : new user in tracker
-      default:
-        console.log("Unknown event type: ", data.eventName);
-        break;
-    }
-  }, [dispatch]);
+  const liveTrackerEvent = useCallback(
+    (data: PubSubEventModel) => (({
+      [PubSubEventEnum.CharacterTrackerUpdated]: dispatch(updateCharacterTrackerItem(data as CharacterTrackerUpdatedEventModel))
+    })[data.eventName]),
+    [dispatch]
+  );
 
   return {
     setGuildTracker,

@@ -2,11 +2,16 @@ import CharacterModel from '../models/roster/CharacterModel.ts';
 import { baseService } from "./baseService.ts";
 import TrackerItemModel from "../models/tracker/TrackerItemModel.ts";
 import CharacterFormModel from "../models/roster/CharacterFormModel.ts";
+import UserTrackerModel from "../models/tracker/UserTrackerModel.ts";
 
 const baseServicePath = '/characters';
 
-const getRosterCharacters = async () => {
+const getRoster = async () => {
   return await baseService.getRequest<CharacterModel[]>(baseServicePath);
+};
+
+const getRosterTracker = async () => {
+  return await baseService.getRequest<UserTrackerModel>(`${baseServicePath}/trackers`);
 };
 
 const createCharacter = async (character: CharacterFormModel) => {
@@ -22,7 +27,8 @@ const updateCharacterTracker = async (id: string, trackerItem: TrackerItemModel)
 };
 
 export const characterService = {
-  getRosterCharacters,
+  getRoster,
+  getRosterTracker,
   createCharacter,
   updateCharacter,
   updateCharacterTracker

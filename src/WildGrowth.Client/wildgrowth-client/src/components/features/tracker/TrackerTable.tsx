@@ -7,12 +7,10 @@ import { trackerStateSelector } from "../../../core/stores/selectors/trackerStat
 import { TableCell, Theme } from "@mui/material";
 import { SxProps } from "@mui/system";
 
-const GuildTrackerTable = () => {
-  const { isSelecting } = useSelector((state: RootState) => state.trackerState);
-  const raidsColumns = useSelector(
-    (state: RootState) => configStateSelector.getTrackerRaidsColumns(state));
-  const trackerData = useSelector(
-    (state: RootState) => trackerStateSelector.getTrackerData(state));
+
+
+const TrackerTable = () => {
+  const { isSelecting, raidsColumns, trackerData } = useTrackerTable();
 
   return trackerData && (
     <DataTable
@@ -46,4 +44,18 @@ const GuildTrackerTable = () => {
   );
 };
 
-export default GuildTrackerTable;
+const useTrackerTable = () => {
+  const { isSelecting } = useSelector((state: RootState) => state.trackerState);
+  const raidsColumns = useSelector(
+    (state: RootState) => configStateSelector.getTrackerRaidsColumns(state));
+  const trackerData = useSelector(
+    (state: RootState) => trackerStateSelector.getTrackerData(state));
+
+  return {
+    isSelecting,
+    raidsColumns,
+    trackerData
+  }
+}
+
+export default TrackerTable;

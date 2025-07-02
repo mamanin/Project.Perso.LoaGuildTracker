@@ -1,20 +1,15 @@
-import { useDispatch, useSelector } from "react-redux";
-import { RootState } from "../store.ts";
+import { useDispatch } from "react-redux";
 import CharacterModel from "../../models/roster/CharacterModel.ts";
-import { setRoster, addCharacterToRoster, updateCharacterInRoster } from "../features/rosterStateSlice.ts";
-import { configStateSelector } from "../selectors/configStateSelector.ts";
-import CharacterDisplayModel from "../../models/roster/CharacterDisplayModel.ts";
+import { setRoster, addCharacterToRoster, updateCharacterInRoster, setTracker } from "../features/rosterStateSlice.ts";
 import { useCallback } from "react";
+import useCharacterUtils from "../../hooks/utils/characterUtilsHook.ts";
+import UserTrackerModel from "../../models/tracker/UserTrackerModel.ts";
+import useTrackerUtils from "../../hooks/utils/trackerUtilsHook.ts";
 
 const useRosterHandler = () => {
-  const { classes } = useSelector((state: RootState) => state.configState);
   const dispatch = useDispatch();
-
-  const toCharacterDisplayModel = useCallback((character: CharacterModel): CharacterDisplayModel => ({
-    ...character,
-    image: configStateSelector.getClassImage({ classes: classes, classType: character.classType }),
-    icon: configStateSelector.getClassIcon({ classes: classes, classType: character.classType })
-  }), [classes]);
+  const { toCharacterDisplayModel } = useCharacterUtils();
+  const { toUserTrackerDisplayModel } = useTrackerUtils();
 
   const setCharacters = useCallback((characters: CharacterModel[]) => {
     dispatch(setRoster(characters.map(toCharacterDisplayModel)));
@@ -28,10 +23,15 @@ const useRosterHandler = () => {
     dispatch(updateCharacterInRoster(toCharacterDisplayModel(character)));
   }, [dispatch, toCharacterDisplayModel]);
 
+  const setRosterTracker = useCallback((tracker: UserTrackerModel) => {
+    dispatch(setTracker(toUserTrackerDisplayModel(tracker)));
+  }, [dispatch, toUserTrackerDisplayModel]);
+
   return {
     setCharacters,
     addCharacter,
-    updateCharacter
+    updateCharacter,
+    setRosterTracker
   };
 };
 

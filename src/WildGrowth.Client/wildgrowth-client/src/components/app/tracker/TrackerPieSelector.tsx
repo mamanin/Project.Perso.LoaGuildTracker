@@ -13,7 +13,7 @@ import RaidModel from "../../../core/models/config/RaidModel.ts";
 import { useDispatch } from "react-redux";
 import useCenteredPosition from "../../../core/hooks/shared/centeredPositionHook.ts";
 
-type TrackerPieSelectorTestProps = {
+type TrackerPieSelectorProps = {
   raidDetails: RaidModel;
   trackerItem: TrackerItemModel;
   saveChanges: (value: TrackerItemModel) => void;
@@ -25,7 +25,7 @@ type TrackerPieSelectorTestProps = {
   children: (isEditing: boolean, enableEditingHandler?: () => void) => ReactElement;
 }
 
-type TrackerPieSelectorOptimizerProps = TrackerPieSelectorTestProps & {
+type TrackerPieSelectorOptimizerProps = TrackerPieSelectorProps & {
   isEditable: boolean;
 }
 
@@ -34,7 +34,7 @@ const TrackerPieSelectorOptimizer = (props: TrackerPieSelectorOptimizerProps) =>
     ? props.children(false)
     : <TrackerPieSelector {...props}/>;
 
-const TrackerPieSelector = (props: TrackerPieSelectorTestProps) => {
+const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
   const { isEditing, pieOption, pieStep, handleTrackerChange, enableEditingHandler, resetSelector }
     = useTrackerPieSelector(props.raidDetails, props.trackerItem, props.saveChanges, props.trackerItemSetup, props.setTrackerItemSetup);
   const { centerPoint } = useCenteredPosition(isEditing, props.pieLabelRef);
@@ -177,21 +177,14 @@ const useTrackerPieSelector = (
     resetSelector();
   }, [save, trackerItemSetup, resetSelector]);
 
-  useEffect(() => {
-    switch (pieStep) {
-      case TrackerPieSelectorStepsEnum.MODE:
-        goToModes();
-        break;
-      case TrackerPieSelectorStepsEnum.GATE:
-        goToGates(trackerItemSetup.mode ?? '');
-        break;
-      case TrackerPieSelectorStepsEnum.SAVE:
-        saveChanges();
-        break;
-      default:
-        break;
-    }
-  }, [pieStep, goToModes, goToGates, saveChanges, trackerItemSetup.mode]);
+  useEffect(
+    () => (({
+      [TrackerPieSelectorStepsEnum.MODE]: goToModes(),
+      [TrackerPieSelectorStepsEnum.GATE]: goToGates(trackerItemSetup.mode ?? ''),
+      [TrackerPieSelectorStepsEnum.SAVE]: saveChanges(),
+    } as Record<TrackerPieSelectorStepsEnum, never>)[pieStep] || undefined),
+    [pieStep, goToModes, goToGates, saveChanges, trackerItemSetup.mode]
+  );
 
   const enableEditingHandler = useCallback(() => {
     setTrackerItemSetup({

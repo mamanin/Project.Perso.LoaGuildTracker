@@ -15,7 +15,7 @@ type CharactersSideProps = {
 
 const CharactersSide = (props: CharactersSideProps) => {
   const {
-    rosterCharacters, isRosterLoading, isCharactersInGuildLoading
+    roster, isRosterLoading, isCharactersInGuildLoading
   } = useRegisterGuildDialogCharactersSide(props.isNew ?? false, props.selectedGuildDetails?.id);
 
   return (
@@ -27,7 +27,7 @@ const CharactersSide = (props: CharactersSideProps) => {
       {
         isRosterLoading ? (
           <Loader/>
-        ) : rosterCharacters && rosterCharacters.map((character) => (
+        ) : roster && roster.map((character) => (
           <CharacterChip
             key={character.id}
             guildId={props.selectedGuildDetails?.id}
@@ -41,7 +41,7 @@ const CharactersSide = (props: CharactersSideProps) => {
 };
 
 const useRegisterGuildDialogCharactersSide = (isNew: boolean, guildId: string | undefined) => {
-  const { rosterCharacters } = useSelector((state: RootState) => state.rosterState);
+  const { roster } = useSelector((state: RootState) => state.rosterState);
 
   const { isLoading: isRosterLoading } = useFetchRoster();
   const { isLoading: isCharactersInGuildLoading } = useFetchCharactersInGuild(isNew ? undefined : guildId);
@@ -49,7 +49,7 @@ const useRegisterGuildDialogCharactersSide = (isNew: boolean, guildId: string | 
   return {
     isRosterLoading,
     isCharactersInGuildLoading,
-    rosterCharacters
+    roster
   };
 };
 

@@ -1,9 +1,9 @@
 import TrackerItemModel from "./TrackerItemModel.ts";
 
-type GuildMemberCharacterTrackerItemModel = {
+type CharacterTrackerItemModel = {
   userId: string;
   characterId: string;
   trackerItem: TrackerItemModel;
 }
 
-export default GuildMemberCharacterTrackerItemModel;
+export default CharacterTrackerItemModel;
