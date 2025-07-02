@@ -7,7 +7,7 @@ const useUpdateCharacterTracker = (characterId: string, targetedTracker: "charac
   const { isPending, mutate } = useMutation({
     mutationFn: (trackerItem: TrackerItemModel) => ({
       "character-tracker": characterService.updateCharacterTracker(characterId, trackerItem),
-      "character-reset-tracker": characterService.updateCharacterTracker(characterId, trackerItem)
+      "character-reset-tracker": characterService.updateCharacterResetTracker(characterId, trackerItem)
     })[targetedTracker],
     onError: () =>
       snackbarError(`TODO.`) // TODO

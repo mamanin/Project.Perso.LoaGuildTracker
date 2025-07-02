@@ -26,10 +26,15 @@ const updateCharacterTracker = async (id: string, trackerItem: TrackerItemModel)
   return await baseService.putRequest<never, TrackerItemModel>(`${baseServicePath}/${id}/tracker`, trackerItem);
 };
 
+const updateCharacterResetTracker = async (id: string, trackerItem: TrackerItemModel) => {
+  return await baseService.putRequest<never, TrackerItemModel>(`${baseServicePath}/${id}/preferences/tracker`, trackerItem);
+};
+
 export const characterService = {
   getRoster,
   getRosterTracker,
   createCharacter,
   updateCharacter,
-  updateCharacterTracker
+  updateCharacterTracker,
+  updateCharacterResetTracker
 };

@@ -37,9 +37,14 @@ const useTrackerHandler = () => {
   }, [dispatch]);
 
   const liveTrackerEvent = useCallback(
-    (data: PubSubEventModel) => (({
-      [PubSubEventEnum.CharacterTrackerUpdated]: dispatch(updateCharacterTrackerItem(data as CharacterTrackerUpdatedEventModel))
-    })[data.eventName]),
+    (data: PubSubEventModel) => {
+      console.log('Event received:', data.eventName);
+      
+      return ({
+        [PubSubEventEnum.CharacterTrackerUpdated]: dispatch(updateCharacterTrackerItem(data as CharacterTrackerUpdatedEventModel))
+        // TODO: add events
+      })[data.eventName]
+    },
     [dispatch]
   );
 
