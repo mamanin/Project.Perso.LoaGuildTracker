@@ -10,7 +10,7 @@ namespace WildGrowth.Application.Queries;
 /// <summary>
 ///     Query to get the tracker for a user.
 /// </summary>
-public class GetTrackerQuery : InjectableUserIdRequest, IQuery<UserTrackerResponse>;
+public class GetTrackerQuery : InjectableClaimRequest, IQuery<UserTrackerResponse>;
 
 /// <summary>
 ///     Validator for the <see cref="GetTrackerQuery"/>.
@@ -18,10 +18,10 @@ public class GetTrackerQuery : InjectableUserIdRequest, IQuery<UserTrackerRespon
 public class GetTrackerQueryValidator : AbstractValidator<GetTrackerQuery>
 {
     public GetTrackerQueryValidator(
-        InjectableUserIdRequestValidator injectableUserIdRequestValidator)
+        InjectableClaimRequestValidator injectableClaimRequestValidator)
     {
-        RuleFor(x => x as InjectableUserIdRequest)
-            .SetValidator(injectableUserIdRequestValidator);
+        RuleFor(x => x as InjectableClaimRequest)
+            .SetValidator(injectableClaimRequestValidator);
     }
 }
 

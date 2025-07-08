@@ -39,7 +39,7 @@ public class UserEndpoint : IEndpoint
                 })
             .InjectObjectId()
             .Validate<GetOrCreateUserCommand>()
-            .Produces(StatusCodes.Status200OK)
+            .Produces<UserResponse>()
             .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .WithName(nameof(GetOrCreateUserCommand))

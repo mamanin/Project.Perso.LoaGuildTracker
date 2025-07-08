@@ -15,13 +15,15 @@ public class OidInjectorHandler : IEndpointFilter
     {
         var subClaim = context.HttpContext.User.GetClaim(ClaimsPrincipalUtil.SubClaimType);
 
-        if (context.Arguments.SingleOrDefault(x => x is InjectableUserIdRequest) is not InjectableUserIdRequest query)
-            throw new ArgumentException(nameof(InjectableUserIdRequest));
+        if (context.Arguments.SingleOrDefault(x => x is InjectableClaimRequest) is not InjectableClaimRequest query)
+            throw new ArgumentException(nameof(InjectableClaimRequest));
 
-        query.SubClaim = subClaim;
-
-        if (query.RetrievePseudo)
-            query.NameClaim = context.HttpContext.User.GetClaim(ClaimsPrincipalUtil.NameClaimType);
+        query.SetClaims(
+            subClaim,
+            query.RetrievePseudo
+                ? context.HttpContext.User.GetClaim(ClaimsPrincipalUtil.NameClaimType)
+                : null
+        );
 
         return await next(context);
     }

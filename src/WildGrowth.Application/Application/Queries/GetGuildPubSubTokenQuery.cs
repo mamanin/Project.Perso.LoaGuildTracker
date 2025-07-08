@@ -10,7 +10,7 @@ namespace WildGrowth.Application.Queries;
 /// <summary>
 ///     Query to get a quild
 /// </summary>
-public class GetGuildPubSubTokenQuery : InjectableUserIdRequest, IQuery<PubSubConnexionResponse>
+public class GetGuildPubSubTokenQuery : InjectableClaimRequest, IQuery<PubSubConnexionResponse>
 {
     [FromRoute(Name = nameof(GuildId))]
     public required Guid GuildId { get; init; }
@@ -22,10 +22,10 @@ public class GetGuildPubSubTokenQuery : InjectableUserIdRequest, IQuery<PubSubCo
 public class GetGuildPubSubTokenQueryValidator : AbstractValidator<GetGuildPubSubTokenQuery>
 {
     public GetGuildPubSubTokenQueryValidator(
-        InjectableUserIdRequestValidator injectableUserIdRequestValidator)
+        InjectableClaimRequestValidator injectableClaimRequestValidator)
     {
-        RuleFor(x => x as InjectableUserIdRequest)
-            .SetValidator(injectableUserIdRequestValidator);
+        RuleFor(x => x as InjectableClaimRequest)
+            .SetValidator(injectableClaimRequestValidator);
 
         RuleFor(x => x.GuildId)
             .NotNull()
