@@ -19,5 +19,23 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder
             .Property(e => e.DocumentType)
             .HasConversion<string>();
+
+        builder
+            .OwnsOne(
+                e => e.Preferences,
+                prefBuilder =>
+                {
+                    prefBuilder
+                        .OwnsMany(
+                            x => x.RaidPreferences,
+                            raidPrefBuilder =>
+                            {
+                                raidPrefBuilder
+                                    .Property(e => e.RaidType)
+                                    .HasMaxLength(15);
+                            }
+                        );
+                }
+            );
     }
 }

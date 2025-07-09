@@ -21,12 +21,13 @@ public class CharacterConfiguration : IEntityTypeConfiguration<Character>
             .HasConversion<string>();
 
         builder
-            .OwnsMany(e => e.Tracker,
+            .OwnsMany(
+                e => e.Tracker,
                 trBuilder =>
                 {
                     trBuilder
                         .Property(e => e.RaidType)
-                        .HasMaxLength(10);
+                        .HasMaxLength(15);
 
                     trBuilder
                         .Property(e => e.Mode)
@@ -35,6 +36,33 @@ public class CharacterConfiguration : IEntityTypeConfiguration<Character>
                     trBuilder
                         .Property(e => e.Progress)
                         .HasConversion<string>();
-                });
+                }
+            );
+
+        builder
+            .OwnsOne(
+                e => e.Preferences,
+                prefBuilder =>
+                {
+                    prefBuilder
+                        .OwnsMany(
+                            e => e.ResetTracker,
+                            trBuilder =>
+                            {
+                                trBuilder
+                                    .Property(e => e.RaidType)
+                                    .HasMaxLength(15);
+
+                                trBuilder
+                                    .Property(e => e.Mode)
+                                    .HasConversion<string>();
+
+                                trBuilder
+                                    .Property(e => e.Progress)
+                                    .HasConversion<string>();
+                            }
+                        );
+                }
+            );
     }
 }
