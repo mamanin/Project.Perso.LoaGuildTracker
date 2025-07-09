@@ -1,7 +1,7 @@
 import { Box } from '@mui/material';
-import Roster from "../../components/features/roster/Roster.tsx";
+import RosterView from "../../components/features/roster/RosterView.tsx";
 import useFetchRoster from "../../core/hooks/roster/fetchRosterHook.ts";
-import RosterTracker from '../../components/features/roster/RosterTracker.tsx';
+import RosterTrackerTable from '../../components/features/roster/RosterTrackerTable.tsx';
 import useFetchRosterTracker from "../../core/hooks/roster/fetchRosterTrackerHook.ts";
 
 const RosterPage = () => {
@@ -10,10 +10,10 @@ const RosterPage = () => {
   return (
     <Box className={'h-full overflow-auto'}>
       {
-        isRosterLoading && <Roster/>
+        !isRosterLoading && <RosterView/>
       }
       {
-        isTrackerLoading && <RosterTracker/>
+        !isTrackerLoading && <RosterTrackerTable/>
       }
     </Box>
   );

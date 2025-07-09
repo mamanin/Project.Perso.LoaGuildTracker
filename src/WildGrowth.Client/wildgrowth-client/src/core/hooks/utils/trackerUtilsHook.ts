@@ -10,20 +10,26 @@ import UserTrackerDisplayModel from "../../models/tracker/UserTrackerDisplayMode
 const useTrackerUtils = () => {
   const { classes } = useSelector((state: RootState) => state.configState);
 
-  const toCharacterTrackerDisplayModel = useCallback((character: CharacterTrackerModel): CharacterTrackerDisplayModel => ({
-    ...character,
-    icon: configStateSelector.getClassIcon({ classes: classes, classType: character.classType })
-  }), [classes]);
+  const toCharacterTrackerDisplayModel = useCallback(
+    (character: CharacterTrackerModel): CharacterTrackerDisplayModel => ({
+      ...character,
+      icon: configStateSelector.getClassIcon({ classes: classes, classType: character.classType })
+    }),
+    [classes]
+  );
 
-  const toUserTrackerDisplayModel = useCallback((userTracker: UserTrackerModel): UserTrackerDisplayModel => ({
-    ...userTracker,
-    characters: userTracker.characters.map(toCharacterTrackerDisplayModel)
-  }), [toCharacterTrackerDisplayModel]);
-  
+  const toUserTrackerDisplayModel = useCallback(
+    (userTracker: UserTrackerModel): UserTrackerDisplayModel => ({
+      ...userTracker,
+      characters: userTracker.characters.map(toCharacterTrackerDisplayModel)
+    }),
+    [toCharacterTrackerDisplayModel]
+  );
+
   return {
     toCharacterTrackerDisplayModel,
     toUserTrackerDisplayModel
   };
-}
+};
 
 export default useTrackerUtils;

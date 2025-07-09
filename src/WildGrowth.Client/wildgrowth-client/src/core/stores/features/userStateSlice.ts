@@ -3,6 +3,7 @@ import UserModel from "../../models/user/UserModel.ts";
 
 type userState = {
   user?: UserModel,
+  // TODO: add raid preferences
 };
 
 const initialState: userState = {

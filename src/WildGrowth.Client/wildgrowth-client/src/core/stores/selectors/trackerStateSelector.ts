@@ -5,7 +5,45 @@ import CharacterTrackerDisplayModel from "../../models/tracker/CharacterTrackerD
 import TrackerBodyItemModel from "../../models/tracker/TrackerBodyItemModel.ts";
 import CharacterTrackerOptionsModel from "../../models/tracker/CharacterTrackerOptionsModel.ts";
 
-const getTrackerData = createSelector(
+const getRosterTrackerData = createSelector(
+  [
+    (state: RootState) => state.trackerState.userTracker,
+  ],
+  (tracker): TableContentModel<CharacterTrackerDisplayModel, never, CharacterTrackerOptionsModel>[] =>
+    !tracker
+      ? []
+      : ([
+        {
+          key: tracker.userId,
+          data: tracker.characters,
+          options: {
+            isEditable: true,
+            targetedTracker: "character-tracker"
+          }
+        }
+      ])
+);
+
+const getResetTrackerData = createSelector(
+  [
+    (state: RootState) => state.trackerState.resetTracker,
+  ],
+  (tracker): TableContentModel<CharacterTrackerDisplayModel, never, CharacterTrackerOptionsModel>[] =>
+    !tracker
+      ? []
+      : ([
+        {
+          key: tracker.userId,
+          data: tracker.characters,
+          options: {
+            isEditable: true,
+            targetedTracker: "character-reset-tracker"
+          }
+        }
+      ])
+);
+
+const getGuildTrackerData = createSelector(
   [
     (state: RootState) => state.trackerState.userTracker,
     (state: RootState) => state.trackerState.guildMemberTrackers ?? []
@@ -32,5 +70,7 @@ const getTrackerData = createSelector(
 );
 
 export const trackerStateSelector = {
-  getTrackerData
+  getRosterTrackerData,
+  getResetTrackerData,
+  getGuildTrackerData
 };

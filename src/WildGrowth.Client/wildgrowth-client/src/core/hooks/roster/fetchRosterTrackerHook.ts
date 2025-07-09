@@ -1,10 +1,10 @@
 ﻿import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { characterService } from "../../services/characterService.ts";
-import useRosterHandler from "../../stores/handlers/rosterHandler.ts";
+import useTrackerHandler from "../../stores/handlers/trackerHandler.ts";
 
 const useFetchRosterTracker = () => {
-  const { setRosterTracker } = useRosterHandler();
+  const { setRosterTracker } = useTrackerHandler();
   
   const { isLoading, data, isSuccess } = useQuery({
     queryKey: ['roster-tracker'],

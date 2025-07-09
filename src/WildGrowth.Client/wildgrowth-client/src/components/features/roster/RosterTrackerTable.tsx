@@ -1,25 +1,18 @@
 ﻿import { useSelector } from "react-redux";
 import { RootState } from "../../../core/stores/store.ts";
 import { configStateSelector } from "../../../core/stores/selectors/configStateSelector.ts";
-import { rosterStateSelector } from "../../../core/stores/selectors/rosterStateSelector.ts";
+import { trackerStateSelector } from "../../../core/stores/selectors/trackerStateSelector.ts";
 import DataTable from "../../shared/DataTable.tsx";
-import { startCol, trackerTableOption } from "../../../core/options/trackerTableOption.ts";
-import { TableCell } from "@mui/material";
+import { trackerTableOption } from "../../../core/options/trackerTableOption.ts";
 
-const RosterTracker = () => {
+const RosterTrackerTable = () => {
   const { isSelecting, raidsColumns, trackerData } = useRosterTracker();
 
   return trackerData && (
     <DataTable
       options={trackerTableOption(raidsColumns)}
       content={trackerData}
-      hideOverflow={isSelecting}
-      startHeaderCell={
-        <TableCell
-          sx={{
-            ...startCol._options.cells
-          }}/>
-      }/>
+      hideOverflow={isSelecting}/>
   );
 };
 
@@ -28,7 +21,7 @@ const useRosterTracker = () => {
   const raidsColumns = useSelector(
     (state: RootState) => configStateSelector.getTrackerRaidsColumns(state));
   const trackerData = useSelector(
-    (state: RootState) => rosterStateSelector.getTrackerData(state));
+    (state: RootState) => trackerStateSelector.getRosterTrackerData(state));
 
   return {
     isSelecting,
@@ -37,4 +30,4 @@ const useRosterTracker = () => {
   };
 }
 
-export default RosterTracker;
+export default RosterTrackerTable;

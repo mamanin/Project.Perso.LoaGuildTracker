@@ -1,13 +1,10 @@
 import PubSubEventModel from "../common/PubSubEventModel.ts";
 import PubSubEventEnum from "../common/PubSubEventEnum.ts";
 import TrackerItemModel from "./TrackerItemModel.ts";
+import CharacterTrackerUpdatedModel from "./CharacterTrackerUpdatedModel.ts";
 
-type CharacterTrackerUpdatedEventModel = PubSubEventModel & {
+type CharacterTrackerUpdatedEventModel = CharacterTrackerUpdatedModel & PubSubEventModel & {
   eventName: PubSubEventEnum.CharacterTrackerUpdated;
-
-  userId: string;
-  characterId: string;
-  trackerItem: TrackerItemModel;
 }
 
 export default CharacterTrackerUpdatedEventModel;

@@ -5,9 +5,10 @@ import PubSubConnexionModel from "../../models/common/PubSubConnexionModel.ts";
 const useWebSocket = () => {
   const [, setWs] = useState<WebPubSubClient | undefined>(undefined);
 
-  const onConnect = useCallback(() => {
-    console.log("Connected to WebPubSub...");
-  }, []);
+  const onConnect = useCallback(
+    () => console.log("Connected to WebPubSub..."),
+    []
+  );
 
   const handleWebSocket = (client: WebPubSubClient | undefined) =>
     setWs(current => {
@@ -16,19 +17,19 @@ const useWebSocket = () => {
       return client;
     });
 
-  const startConnection = useCallback(async (
-    conn: PubSubConnexionModel,
-    onGroupMessage: (e: OnGroupDataMessageArgs) => void
-  ) => {
-    const client = new WebPubSubClient(conn.url);
+  const startConnection = useCallback(
+    async (conn: PubSubConnexionModel, onGroupMessage: (e: OnGroupDataMessageArgs) => void) => {
+      const client = new WebPubSubClient(conn.url);
 
-    client.on("connected", onConnect);
-    client.on("group-message", onGroupMessage);
+      client.on("connected", onConnect);
+      client.on("group-message", onGroupMessage);
 
-    await client.start();
+      await client.start();
 
-    handleWebSocket(client);
-  }, [onConnect]);
+      handleWebSocket(client);
+    },
+    [onConnect]
+  );
 
   return {
     startConnection

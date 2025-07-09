@@ -22,20 +22,29 @@ const useAppGuard = () => {
     []
   );
 
-  const redirectTo = useCallback((path: string) => {
-    console.log(`Redirecting to ${path}...`);
-    window.location.href = path;
-  }, []);
+  const redirectTo = useCallback(
+    (path: string) => {
+      console.log(`Redirecting to ${path}...`);
+      window.location.href = path;
+    },
+    []
+  );
 
-  const startRendering = useCallback(() => {
-    console.log('Starting app rendering...');
-    setCanRender(true);
-  }, []);
+  const startRendering = useCallback(
+    () => {
+      console.log('Starting app rendering...');
+      setCanRender(true);
+    },
+    []
+  );
 
-  const stopRendering = useCallback(() => {
-    console.log('Stopping app rendering...');
-    setCanRender(false);
-  }, []);
+  const stopRendering = useCallback(
+    () => {
+      console.log('Stopping app rendering...');
+      setCanRender(false);
+    },
+    []
+  );
 
   useEffect(() => {
     if (inProgress !== InteractionStatus.None) {

@@ -49,7 +49,7 @@ const useTrackerTable = () => {
   const raidsColumns = useSelector(
     (state: RootState) => configStateSelector.getTrackerRaidsColumns(state));
   const trackerData = useSelector(
-    (state: RootState) => trackerStateSelector.getTrackerData(state));
+    (state: RootState) => trackerStateSelector.getGuildTrackerData(state));
 
   return {
     isSelecting,

@@ -1,17 +1,18 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import UserTrackerDisplayModel from "../../models/tracker/UserTrackerDisplayModel.ts";
-import CharacterTrackerItemModel from "../../models/tracker/CharacterTrackerItemModel.ts";
-import CharacterTrackerUpdatedEventModel from "../../models/tracker/CharacterTrackerUpdatedEventModel.ts";
 import { trackerUtil } from "../../utils/trackerUtil.ts";
+import CharacterTrackerUpdatedModel from "../../models/tracker/CharacterTrackerUpdatedModel.ts";
 
 type trackerState = {
   isSelecting: boolean,
   userTracker?: UserTrackerDisplayModel,
-  guildMemberTrackers?: UserTrackerDisplayModel[]
+  resetTracker?: UserTrackerDisplayModel,
+  guildMemberTrackers: UserTrackerDisplayModel[]
 };
 
 const initialState: trackerState = {
-  isSelecting: false
+  isSelecting: false,
+  guildMemberTrackers: []
 };
 
 export const trackerStateSlice = createSlice({
@@ -24,18 +25,29 @@ export const trackerStateSlice = createSlice({
     setUserTracker: (state, action: PayloadAction<UserTrackerDisplayModel | undefined>) => {
       state.userTracker = action.payload;
     },
+    setResetTracker: (state, action: PayloadAction<UserTrackerDisplayModel>) => {
+      state.resetTracker = action.payload;
+    },
     setGuildMemberTrackers: (state, action: PayloadAction<UserTrackerDisplayModel[]>) => {
       state.guildMemberTrackers = action.payload;
     },
-    updateCharacterTrackerItem: (state, action: PayloadAction<CharacterTrackerItemModel | CharacterTrackerUpdatedEventModel>) => {
-      if (!state.userTracker || !state.guildMemberTrackers)
+    updateCharacterTrackerItem: (state, action: PayloadAction<CharacterTrackerUpdatedModel>) => {
+      if (!state.userTracker)
         return;
 
-      if (state.userTracker.userId === action.payload.userId)
-        trackerUtil.updateTrackerItem(action.payload.characterId, action.payload.trackerItem, state.userTracker);
-      else
-        trackerUtil.updateTrackerItem(action.payload.characterId, action.payload.trackerItem,
-          state.guildMemberTrackers.find(item => item.userId === action.payload.userId));
+      trackerUtil.updateTrackerItem(
+        action.payload.characterId,
+        action.payload.trackerItem,
+        (state.userTracker.userId === action.payload.userId)
+          ? state.userTracker
+          : state.guildMemberTrackers.find(item => item.userId === action.payload.userId)
+      );
+    },
+    updateCharacterResetTrackerItem: (state, action: PayloadAction<CharacterTrackerUpdatedModel>) => {
+      if (!state.resetTracker)
+        return;
+
+      trackerUtil.updateTrackerItem(action.payload.characterId, action.payload.trackerItem, state.resetTracker);
     }
   }
 });
@@ -44,8 +56,10 @@ export const trackerStateSlice = createSlice({
 export const {
   setOpenSelector,
   setUserTracker,
+  setResetTracker,
   setGuildMemberTrackers,
-  updateCharacterTrackerItem
+  updateCharacterTrackerItem,
+  updateCharacterResetTrackerItem
 } = trackerStateSlice.actions;
 
 export default trackerStateSlice.reducer;

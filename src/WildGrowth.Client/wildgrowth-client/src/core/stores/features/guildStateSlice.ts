@@ -5,7 +5,7 @@ import constantsConfig from "../../configs/constantsConfig.ts";
 type guildState = {
   guildId: string | null,
   guildOptions: GuildOptionsModel[],
-  charactersInGuild: string[]
+  charactersInGuild: string[] // TODO: not in store
 };
 
 const initialState: guildState = {

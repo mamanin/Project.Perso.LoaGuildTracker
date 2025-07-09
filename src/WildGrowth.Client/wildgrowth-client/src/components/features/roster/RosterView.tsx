@@ -5,7 +5,7 @@ import { RootState } from "../../../core/stores/store.ts";
 import sizeConfig from "../../../core/configs/sizeConfig.ts";
 import useRenderCardList from "../../../core/hooks/shared/renderCardListHook.ts";
 
-const Roster = () => {
+const RosterView = () => {
   const { roster } = useSelector((state: RootState) => state.rosterState);
   const { containerId, itemsPerRow } = useRenderCardList(sizeConfig.cards.character.minWidth);
 
@@ -33,4 +33,4 @@ const Roster = () => {
   );
 };
 
-export default Roster;
+export default RosterView;

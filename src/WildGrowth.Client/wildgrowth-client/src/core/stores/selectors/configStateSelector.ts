@@ -10,22 +10,34 @@ import trackerTableConfig from "../../options/trackerTableOption.ts";
 import CharacterTrackerOptionsModel from "../../models/tracker/CharacterTrackerOptionsModel.ts";
 
 const getClassDetails = createSelector(
-  [(state: { classes: ClassModel[], classType: string }) => state],
+  [
+    (state: { classes: ClassModel[], classType: string }) => state
+  ],
   ({ classes, classType }): ClassModel | undefined =>
     classes
-      .find(c => c.type === classType));
+      .find(c => c.type === classType)
+);
 
 const getClassImage = createSelector(
-  [(state: { classes: ClassModel[], classType: string }) => getClassDetails(state)],
-  (item): string => item?.imageUrl ?? '');
+  [
+    (state: { classes: ClassModel[], classType: string }) => getClassDetails(state)
+  ],
+  (item): string =>
+    item?.imageUrl ?? ''
+);
 
 const getClassIcon = createSelector(
-  [(state: { classes: ClassModel[], classType: string }) => getClassDetails(state)],
+  [
+    (state: { classes: ClassModel[], classType: string }) => getClassDetails(state)
+  ],
   (item): string =>
-    item?.iconUrl ?? '');
+    item?.iconUrl ?? ''
+);
 
 const getClassesOptions = createSelector(
-  [(state: { classes: ClassModel[] }) => state],
+  [
+    (state: { classes: ClassModel[] }) => state
+  ],
   ({ classes }): SelectOptionsModel<string>[] =>
     classes
       .map((c) => ({
@@ -37,13 +49,18 @@ const getClassesOptions = createSelector(
 );
 
 const getRaidDetails = createSelector(
-  [(state: { raids: RaidModel[], raidType: string }) => state],
+  [
+    (state: { raids: RaidModel[], raidType: string }) => state
+  ],
   ({ raids, raidType }): RaidModel | undefined =>
     raids
-      .find(c => c.type === raidType));
+      .find(c => c.type === raidType)
+);
 
 const getTrackerRaidsColumns = createSelector(
-  [(state: RootState) => state.configState.raids],
+  [
+    (state: RootState) => state.configState.raids
+  ],
   (raids): TableColumnModel<CharacterTrackerDisplayModel>[] =>
     raids
       .map((raid: RaidModel) =>

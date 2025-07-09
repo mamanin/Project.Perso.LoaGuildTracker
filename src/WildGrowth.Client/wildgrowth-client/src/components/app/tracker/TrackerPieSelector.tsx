@@ -114,31 +114,37 @@ const useTrackerPieSelector = (
   const [pieStep, setPieStep] = useState<TrackerPieSelectorStepsEnum>(TrackerPieSelectorStepsEnum.PROGRESS);
   const [pieOption, setPieOption] = useState<PieOptionModel[]>(progressOptions);
 
-  const handleTrackerChange = useCallback((currentStep: TrackerPieSelectorStepsEnum, value: string | number) => {
-    setPieStep((prevState) =>
-      currentStep === progressOptions.find((item) =>
-        item.value === (
-          currentStep === TrackerPieSelectorStepsEnum.PROGRESS
-            ? value
-            : trackerItemSetup.progress))?.lastStep
-        ? TrackerPieSelectorStepsEnum.SAVE
-        : prevState + 1
-    );
+  const handleTrackerChange = useCallback(
+    (currentStep: TrackerPieSelectorStepsEnum, value: string | number) => {
+      setPieStep((prevState) =>
+        currentStep === progressOptions.find((item) =>
+          item.value === (
+            currentStep === TrackerPieSelectorStepsEnum.PROGRESS
+              ? value
+              : trackerItemSetup.progress))?.lastStep
+          ? TrackerPieSelectorStepsEnum.SAVE
+          : prevState + 1
+      );
 
-    setTrackerItemSetup((prevState) => ({
-      ...prevState,
-      [TrackerPieSelectorStepsEnum[pieStep].toLowerCase()]: value
-    }));
-  }, [pieStep, setTrackerItemSetup, trackerItemSetup.progress]);
+      setTrackerItemSetup((prevState) => ({
+        ...prevState,
+        [TrackerPieSelectorStepsEnum[pieStep].toLowerCase()]: value
+      }));
+    },
+    [pieStep, setTrackerItemSetup, trackerItemSetup.progress]
+  );
 
-  const setPieOptionHandler = useCallback((options: PieOptionModel[]) => {
-    if (options.length === 1) {
-      handleTrackerChange(pieStep, options[0].value);
-      return;
-    }
+  const setPieOptionHandler = useCallback(
+    (options: PieOptionModel[]) => {
+      if (options.length === 1) {
+        handleTrackerChange(pieStep, options[0].value);
+        return;
+      }
 
-    setPieOption(options);
-  }, [handleTrackerChange, pieStep]);
+      setPieOption(options);
+    },
+    [handleTrackerChange, pieStep]
+  );
 
   const goToModes = useCallback(
     () => setPieOptionHandler(
@@ -161,41 +167,60 @@ const useTrackerPieSelector = (
     [raidDetails.gates, setPieOptionHandler]
   );
 
-  const setEditModeHandler = useCallback((value: boolean) => {
-    dispatch(setOpenSelector(value));
-    setIsEditing(value);
-  }, [dispatch]);
-
-  const resetSelector = useCallback(() => {
-    setEditModeHandler(false);
-    setPieOption(progressOptions);
-    setPieStep(TrackerPieSelectorStepsEnum.PROGRESS);
-  }, [setEditModeHandler]);
-
-  const saveChanges = useCallback(() => {
-    save(trackerItemSetup);
-    resetSelector();
-  }, [save, trackerItemSetup, resetSelector]);
-
-  useEffect(
-    () => (({
-      [TrackerPieSelectorStepsEnum.MODE]: goToModes(),
-      [TrackerPieSelectorStepsEnum.GATE]: goToGates(trackerItemSetup.mode ?? ''),
-      [TrackerPieSelectorStepsEnum.SAVE]: saveChanges(),
-    } as Record<TrackerPieSelectorStepsEnum, never>)[pieStep] || undefined),
-    [pieStep, goToModes, goToGates, saveChanges, trackerItemSetup.mode]
+  const setEditModeHandler = useCallback(
+    (value: boolean) => {
+      dispatch(setOpenSelector(value));
+      setIsEditing(value);
+    },
+    [dispatch]
   );
 
-  const enableEditingHandler = useCallback(() => {
-    setTrackerItemSetup({
-      raidType: raidDetails.type,
-      progress: trackerItem.progress,
-      mode: undefined,
-      gate: undefined
-    });
+  const resetSelector = useCallback(
+    () => {
+      setEditModeHandler(false);
+      setPieOption(progressOptions);
+      setPieStep(TrackerPieSelectorStepsEnum.PROGRESS);
+    },
+    [setEditModeHandler]
+  );
 
-    setEditModeHandler(true);
-  }, [raidDetails.type, setEditModeHandler, setTrackerItemSetup, trackerItem.progress]);
+  const saveChanges = useCallback(
+    () => {
+      save(trackerItemSetup);
+      resetSelector();
+    },
+    [save, trackerItemSetup, resetSelector]
+  );
+
+  const enableEditingHandler = useCallback(
+    () => {
+      setTrackerItemSetup({
+        raidType: raidDetails.type,
+        progress: trackerItem.progress,
+        mode: undefined,
+        gate: undefined
+      });
+
+      setEditModeHandler(true);
+    },
+    [raidDetails.type, setEditModeHandler, setTrackerItemSetup, trackerItem.progress]
+  );
+
+  useEffect(() => {
+    switch (pieStep) {
+      case TrackerPieSelectorStepsEnum.MODE:
+        goToModes();
+        break;
+      case TrackerPieSelectorStepsEnum.GATE:
+        goToGates(trackerItemSetup.mode ?? '');
+        break;
+      case TrackerPieSelectorStepsEnum.SAVE:
+        saveChanges();
+        break;
+      default:
+        break;
+    }
+  }, [pieStep, goToModes, goToGates, saveChanges, trackerItemSetup.mode]);
 
   return {
     isEditing,
