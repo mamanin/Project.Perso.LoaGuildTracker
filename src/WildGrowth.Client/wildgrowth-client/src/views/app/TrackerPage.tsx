@@ -5,6 +5,7 @@ import Loader from "../../components/shared/Loader.tsx";
 import TrackerTable from "../../components/features/tracker/TrackerTable.tsx";
 import useFetchGuildTracker from "../../core/hooks/tracker/fetchGuildTrackerHook.ts";
 import useGuildLiveTrackers from "../../core/hooks/tracker/guildLiveTrackersHook.ts";
+import { useEffect } from "react";
 
 const TrackerPage = () => {
   const { isLoading, disableScroll, canRenderTable } = useTrackerPage();
@@ -32,7 +33,11 @@ const useTrackerPage = () => {
   const { userTracker } = useSelector((state: RootState) => state.trackerState);
 
   const { isLoading } = useFetchGuildTracker(guildId);
-  useGuildLiveTrackers(guildId);
+  const { closeConnection } = useGuildLiveTrackers(guildId);
+
+  useEffect(() => {
+    return () => closeConnection();
+  }, [closeConnection]);
 
   return {
     isLoading,

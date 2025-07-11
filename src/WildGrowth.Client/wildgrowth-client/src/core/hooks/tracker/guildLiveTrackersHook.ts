@@ -6,7 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { guildService } from "../../services/guildService.ts";
 
 const useGuildLiveTrackers = (guildId: string | null) => {
-  const { startConnection } = useWebSocket();
+  const { startConnection, closeConnection } = useWebSocket();
   const { liveTrackerEvent } = useTrackerHandler();
 
   const { isLoading, data, isSuccess } = useQuery({
@@ -27,7 +27,8 @@ const useGuildLiveTrackers = (guildId: string | null) => {
   }, [isSuccess, data, liveTrackerEvent, startConnection]);
 
   return {
-    isLoading
+    isLoading,
+    closeConnection
   };
 };
 

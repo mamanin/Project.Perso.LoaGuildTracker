@@ -24,6 +24,8 @@ const useTrackerHandler = () => {
 
   const setGuildTracker = useCallback(
     (tracker: UserTrackerModel[]) => {
+      console.log("Setting guild tracker with data:", tracker);
+      
       const [userTracker, guildMemberTrackers] = tracker.reduce<[UserTrackerModel | undefined, UserTrackerModel[]]>(
         (acc, item) =>
           item.userId === user!.id

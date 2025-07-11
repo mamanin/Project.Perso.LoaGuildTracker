@@ -31,8 +31,14 @@ const useWebSocket = () => {
     [onConnect]
   );
 
+  const closeConnection = useCallback(
+    () => handleWebSocket(undefined),
+    []
+  );
+
   return {
-    startConnection
+    startConnection,
+    closeConnection
   };
 };
 
