@@ -8,9 +8,9 @@ const useUpdateCharacterTracker = (characterId: string, targetedTracker: "charac
 
   const { isPending, mutate } = useMutation({
     mutationFn: (trackerItem: TrackerItemModel) => ({
-      "character-tracker": updateCharacterTracker(characterId, trackerItem),
-      "character-reset-tracker": updateCharacterResetTracker(characterId, trackerItem)
-    })[targetedTracker],
+      "character-tracker": () => updateCharacterTracker(characterId, trackerItem),
+      "character-reset-tracker": () => updateCharacterResetTracker(characterId, trackerItem)
+    })[targetedTracker](),
     onError: () =>
       snackbarError(`Unable to update the tracker value.`)
   });

@@ -82,6 +82,14 @@ const tableConfig = {
           padding: '0.25rem 0.5rem'
         }
       }
+    },
+    tracker: {
+      style: {
+        bodyCells: {
+          minWidth: '7rem',
+          maxWidth: '7rem'
+        }
+      }
     }
   }
 } as const satisfies TableConfigModelSatisfier;

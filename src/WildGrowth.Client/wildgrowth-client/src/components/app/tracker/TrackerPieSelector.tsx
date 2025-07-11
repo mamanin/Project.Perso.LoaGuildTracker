@@ -206,21 +206,14 @@ const useTrackerPieSelector = (
     [raidDetails.type, setEditModeHandler, setTrackerItemSetup, trackerItem.progress]
   );
 
-  useEffect(() => {
-    switch (pieStep) {
-      case TrackerPieSelectorStepsEnum.MODE:
-        goToModes();
-        break;
-      case TrackerPieSelectorStepsEnum.GATE:
-        goToGates(trackerItemSetup.mode ?? '');
-        break;
-      case TrackerPieSelectorStepsEnum.SAVE:
-        saveChanges();
-        break;
-      default:
-        break;
-    }
-  }, [pieStep, goToModes, goToGates, saveChanges, trackerItemSetup.mode]);
+  useEffect(() => ({ 
+      [TrackerPieSelectorStepsEnum.PROGRESS]: () => undefined,
+      [TrackerPieSelectorStepsEnum.MODE]: () => goToModes(),
+      [TrackerPieSelectorStepsEnum.GATE]: () => goToGates(trackerItemSetup.mode ?? ''),
+      [TrackerPieSelectorStepsEnum.SAVE]: () => saveChanges()
+    })[pieStep](), 
+    [pieStep, goToModes, goToGates, saveChanges, trackerItemSetup.mode]
+  );
 
   return {
     isEditing,

@@ -29,7 +29,7 @@ const DataTable = <TData extends object, TStart, TOptions>(props: DataTableProps
               props.options._columns.map((col) => (
                 !col._options.isHidden && (
                   <TableCell
-                    key={`${col._key as string}-header`}
+                    key={`${col._key as string}-header-cell`}
                     className={'bg-inherit pl-3'}
                     sx={{
                       ...col._options.cells
@@ -63,7 +63,7 @@ const DataTable = <TData extends object, TStart, TOptions>(props: DataTableProps
                       props.options._columns.map((col) => (
                         !col._options.isHidden && (
                           <TableCell
-                            key={`${col._key as string}-${row[props.options._idRow]}`}
+                            key={`${col._key as string}-${row[props.options._idRow]}-body-cell`}
                             sx={{
                               ...col._options.cells,
                               ...col._options.bodyCells
