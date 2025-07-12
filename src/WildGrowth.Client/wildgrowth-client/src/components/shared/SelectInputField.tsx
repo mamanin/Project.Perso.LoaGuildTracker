@@ -1,6 +1,5 @@
-import { MenuItem, Select, Theme, Typography, TypographyVariant } from '@mui/material';
+import {InputAdornment, MenuItem, Select, Theme, Typography, TypographyVariant} from '@mui/material';
 import SelectOptionsModel from '../../core/models/common/SelectOptionsModel.ts';
-import zIndexConfig from '../../core/configs/zIndexConfig.ts';
 import { ReactElement } from 'react';
 import { SxProps } from "@mui/system";
 import useSelectField from "../../core/hooks/shared/selectFieldHook.ts";
@@ -41,6 +40,20 @@ const SelectInputField = <T, >(props: SelectInputFieldProps<T>) => {
           {valueLabel == '' ? props.placeholder : valueLabel}
         </Typography>
       )}
+      endAdornment={
+        <InputAdornment
+          position="end"
+          sx={{
+            position: 'absolute',
+            right: "30px"
+        }}>
+          {
+            props.actions && props.value
+              ? props.actions
+              : undefined
+          }
+        </InputAdornment>
+      }
       sx={{
         minWidth: '10rem',
         ...props.style
@@ -50,22 +63,18 @@ const SelectInputField = <T, >(props: SelectInputFieldProps<T>) => {
         props.options.map((option) => (
           <MenuItem
             key={option.value as string | number}
-            value={option.value as string | number}
-            className="flex justify-between w-full"
-            sx={{
-              zIndex: zIndexConfig.frontChild
-            }}>
+            value={option.value as string | number}>
             <Typography
               className={'ellipsis'}>
               {option.label}
             </Typography>
-
-            {props.actions && props.value === option.value && props.actions}
           </MenuItem>
         ))
       }
       {
-        props.additionalItems?.map((item) => item)
+        props.additionalItems?.map(
+          (item) => item
+        )
       }
     </Select>
   );
