@@ -1,5 +1,4 @@
 import SelectInputField from "../../shared/SelectInputField.tsx";
-import { useMemo } from "react";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../core/stores/store.ts";
 import RegisterGuildDialog from "../dialogs/RegisterGuildDialog.tsx";
@@ -12,12 +11,12 @@ import GuildDialogRef from "../../../core/models/guild/GuildDialogRef.ts";
 
 const GuildSelector = () => {
   const { dialogRef: registerGuildDialog, handleDialog: handleRegisterGuildDialog } = useDialogParent<GuildDialogRef>();
-  const { isLoading, currentGuild, guildOptions, selectGuild } = useGuildSelector();
+  const { isLoading, guildId, guildOptions, selectGuild } = useGuildSelector();
 
   return !isLoading && (
     <>
       <SelectInputField<string>
-        value={currentGuild?.value}
+        value={guildId ?? undefined}
         options={guildOptions}
         setValueAction={selectGuild}
         placeholder={'Select a guild...'}
@@ -41,9 +40,7 @@ const GuildSelector = () => {
         }}/>
 
       <RegisterGuildDialog
-        ref={registerGuildDialog}
-        selectedGuild={currentGuild}
-        setSelectedGuild={option => selectGuild(option.value)}/>
+        ref={registerGuildDialog}/>
     </>
   );
 };
@@ -54,14 +51,9 @@ const useGuildSelector = () => {
   const { isLoading } = useFetchGuilds();
   const { selectGuild } = useGuildHandler();
 
-  const currentGuild = useMemo(
-    () => guildOptions.find(g => g.value === guildId),
-    [guildId, guildOptions]
-  );
-
   return {
     isLoading,
-    currentGuild,
+    guildId,
     guildOptions,
     selectGuild
   };

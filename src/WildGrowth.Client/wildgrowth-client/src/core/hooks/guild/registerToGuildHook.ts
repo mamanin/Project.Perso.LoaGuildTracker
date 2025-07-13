@@ -15,11 +15,10 @@ const useRegisterToGuild = () => {
 
   const { isPending, mutate } = useMutation({
     mutationFn: guildService.registerToGuild,
-    onSuccess: (guild) =>
-      registerGuild({
-        label: guild.name,
-        value: guild.id
-      })
+    onSuccess: (guild) => registerGuild({
+      value: guild.id,
+      label: guild.name
+    })
   });
 
   return {

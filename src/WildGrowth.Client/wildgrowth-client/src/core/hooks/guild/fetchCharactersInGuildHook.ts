@@ -1,26 +1,17 @@
 ﻿import { guildService } from "../../services/guildService.ts";
-import { useEffect } from "react";
-import useGuildHandler from "../../stores/handlers/guildHandler.ts";
 import { useQuery } from "@tanstack/react-query";
 
-const useFetchCharactersInGuild = (guildId: string | undefined) => {
-  const { setCharactersInGuildFromDictionary } = useGuildHandler();
-
-  const { isLoading, data, isSuccess } = useQuery({
-    queryKey: ['guild-characters', guildId],
+const useFetchCharacterGuildRegistrations = (guildId: string | undefined) => {
+  const { isLoading, data } = useQuery({
+    queryKey: ['character-guild-registrations', guildId],
     enabled: !!guildId,
     queryFn: () => guildService.getGuildUserCharacters(guildId!)
   });
 
-  useEffect(() => {
-    if (!isSuccess) return;
-
-    setCharactersInGuildFromDictionary(data);
-  }, [isSuccess, data, setCharactersInGuildFromDictionary]);
-
   return {
-    isLoading
+    isLoading,
+    data
   };
 };
 
-export default useFetchCharactersInGuild;
+export default useFetchCharacterGuildRegistrations;

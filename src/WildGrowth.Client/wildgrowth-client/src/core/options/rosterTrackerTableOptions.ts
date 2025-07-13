@@ -5,7 +5,6 @@ import CharacterTrackerDisplayModel from '../models/tracker/CharacterTrackerDisp
 import { labelBuilder } from '../builders/labelBuilder.ts';
 import tableConfig from '../configs/tableConfig.ts';
 import { nameof } from "ts-simple-nameof";
-import TrackerBodyItemModel from "../models/tracker/TrackerBodyItemModel.ts";
 import { TableConfigModelSatisfier } from "../models/common/TableConfigModel.ts";
 import sizeConfig from "../configs/sizeConfig.ts";
 
@@ -24,15 +23,6 @@ export const rosterTrackerTableConfig = {
     }
   }
 } as const satisfies TableConfigModelSatisfier;
-
-export const startCol: TableColumnModel<TrackerBodyItemModel> =
-  new TableColumnModel(
-    nameof<TrackerBodyItemModel>(x => x.pseudo) as keyof TrackerBodyItemModel,
-    '',
-    (cell) =>
-      labelBuilder.build<TrackerBodyItemModel>(cell, tableConfig.cell.verticalLabel.builder),
-    rosterTrackerTableConfig.cell.pseudo.style
-  );
 
 const cols: TableColumnModel<CharacterTrackerDisplayModel>[] = [
   new TableColumnModel(

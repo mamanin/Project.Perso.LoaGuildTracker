@@ -2,7 +2,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import UserModel from "../../models/user/UserModel.ts";
 
 type userState = {
-  user?: UserModel,
+  user?: UserModel, // TODO: use context
   // TODO: add raid preferences
 };
 

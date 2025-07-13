@@ -3,20 +3,20 @@ import sizeConfig from "../../../../core/configs/sizeConfig.ts";
 import Loader from "../../../shared/Loader.tsx";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../../core/stores/store.ts";
-import useFetchCharactersInGuild from "../../../../core/hooks/guild/fetchCharactersInGuildHook.ts";
-import GuildDetailsModel from "../../../../core/models/guild/GuildDetailsModel.ts";
+import useFetchCharacterGuildRegistrations from "../../../../core/hooks/guild/fetchCharactersInGuildHook.ts";
 import useFetchRoster from "../../../../core/hooks/roster/fetchRosterHook.ts";
-import CharacterChip from "./CharacterChip.tsx";
+import CharacterRegistrationChip from "./CharacterRegistrationChip.tsx";
+import {useCallback, useContext, useEffect, useState} from "react";
+import GuildDetailsModelContext from "../../../../core/contexts/GuildDetailsModelContext.tsx";
 
 type CharactersSideProps = {
-  isNew: boolean;
-  selectedGuildDetails: GuildDetailsModel | undefined;
+  dialogState: "create" | "update";
 }
 
 const CharactersSide = (props: CharactersSideProps) => {
   const {
-    roster, isRosterLoading, isCharactersInGuildLoading
-  } = useRegisterGuildDialogCharactersSide(props.isNew ?? false, props.selectedGuildDetails?.id);
+    isLoading, roster, getRegistrationState, handleRegistration
+  } = useRegisterGuildDialogCharactersSide(props.dialogState);
 
   return (
     <Box
@@ -25,31 +25,57 @@ const CharactersSide = (props: CharactersSideProps) => {
         minWidth: sizeConfig.dialogs.guild.panel.width
       }}>
       {
-        isRosterLoading ? (
+        isLoading ? (
           <Loader/>
         ) : roster && roster.map((character) => (
-          <CharacterChip
+          <CharacterRegistrationChip
             key={character.id}
-            guildId={props.selectedGuildDetails?.id}
-            isActionEnable={!props.isNew}
-            isActionLoading={isCharactersInGuildLoading}
-            character={character}/>
+            character={character}
+            registrationState={getRegistrationState(character.id)}
+            handleRegistration={handleRegistration}/>
         ))
       }
     </Box>
   );
 };
 
-const useRegisterGuildDialogCharactersSide = (isNew: boolean, guildId: string | undefined) => {
+const useRegisterGuildDialogCharactersSide = (dialogState: "create" | "update") => {
+  const guildDetailsModel = useContext(GuildDetailsModelContext)!;
   const { roster } = useSelector((state: RootState) => state.rosterState);
 
   const { isLoading: isRosterLoading } = useFetchRoster();
-  const { isLoading: isCharactersInGuildLoading } = useFetchCharactersInGuild(isNew ? undefined : guildId);
+  const { isLoading: isRegistrationsLoading, data } = useFetchCharacterGuildRegistrations(({
+    "create": undefined, 
+    "update": guildDetailsModel.id
+  })[dialogState]);
+
+  const [registrations, setRegistrations] = useState<string[]>([]);
+
+  useEffect(
+    () => setRegistrations(Object.entries(data ?? {}).map(([key]) => (key))),
+    [data]
+  );
+
+  const getRegistrationState = useCallback((characterId: string) => {
+    if (dialogState === "create")
+      return "hidden";
+
+    return registrations.includes(characterId)
+      ? "registered"
+      : "unregistered";
+  }, [dialogState, registrations]);
+
+  const handleRegistration = (handlerState: "add" | "remove", id: string) =>
+    setRegistrations((prev) => ({
+      "add": () => [...prev, id],
+      "remove": () => prev.filter((cid => cid !== id))
+    })[handlerState]());
 
   return {
-    isRosterLoading,
-    isCharactersInGuildLoading,
-    roster
+    isLoading: (isRosterLoading || isRegistrationsLoading),
+    roster,
+    getRegistrationState,
+    handleRegistration    
   };
 };
 

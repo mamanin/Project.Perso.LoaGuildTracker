@@ -5,7 +5,6 @@ import constantsConfig from "../../configs/constantsConfig.ts";
 type guildState = {
   guildId: string | null,
   guildOptions: GuildOptionsModel[],
-  charactersInGuild: string[] // TODO: not in store
 };
 
 const initialState: guildState = {
@@ -13,7 +12,6 @@ const initialState: guildState = {
     ? null
     : localStorage.getItem(constantsConfig.localStorage.guildKey),
   guildOptions: [],
-  charactersInGuild: []
 };
 
 export const guildStateSlice = createSlice({
@@ -30,9 +28,6 @@ export const guildStateSlice = createSlice({
     },
     setGuildOptions: (state, action: PayloadAction<GuildOptionsModel[]>) => {
       state.guildOptions = action.payload;
-    },
-    setCharactersInGuild: (state, action: PayloadAction<string[]>) => {
-      state.charactersInGuild = action.payload;
     }
   }
 });
@@ -40,7 +35,6 @@ export const guildStateSlice = createSlice({
 export const {
   setGuildId,
   setGuildOptions,
-  setCharactersInGuild
 } = guildStateSlice.actions;
 
 export default guildStateSlice.reducer;

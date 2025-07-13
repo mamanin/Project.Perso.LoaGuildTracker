@@ -1,18 +1,25 @@
 ﻿import EntityChip from "../../../shared/EntityChip.tsx";
-import GuildDetailsModel from "../../../../core/models/guild/GuildDetailsModel.ts";
+import { useContext } from "react";
+import GuildDetailsModelContext from "../../../../core/contexts/GuildDetailsModelContext.tsx";
 
-type GuildManagementProps = {
-  selectedGuildDetails: GuildDetailsModel;
-}
-
-const GuildManagement = (props: GuildManagementProps) => {
+const GuildManagement = () => {
+  const { guildDetailsModel } = useGuildManagement();
+  
   return (
     <>
       <EntityChip
-        label={props.selectedGuildDetails.name}
+        label={guildDetailsModel.name}
         variant={'h2'}/>
     </>
   );
 };
+
+const useGuildManagement = () => {
+  const guildDetailsModel = useContext(GuildDetailsModelContext)!;
+  
+  return {
+    guildDetailsModel
+  };
+}
 
 export default GuildManagement;

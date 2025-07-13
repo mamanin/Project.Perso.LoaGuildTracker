@@ -1,11 +1,12 @@
-﻿import useGuildHandler from "../../stores/handlers/guildHandler.ts";
-import { useEffect } from "react";
+﻿import { useEffect } from "react";
 import { guildService } from "../../services/guildService.ts";
 import { ToSelectOptionsModel } from "../../utils/mapperUtil.ts";
 import { useQuery } from "@tanstack/react-query";
+import {setGuildOptions} from "../../stores/features/guildStateSlice.ts";
+import {useDispatch} from "react-redux";
 
 const useFetchGuilds = () => {
-  const { setGuilds } = useGuildHandler();
+  const dispatch = useDispatch();
 
   const { isLoading, data, isSuccess } = useQuery({
     queryKey: ['guilds'],
@@ -16,8 +17,8 @@ const useFetchGuilds = () => {
     if (!isSuccess)
       return;
 
-    setGuilds(ToSelectOptionsModel(data));
-  }, [data, isSuccess, setGuilds]);
+    dispatch(setGuildOptions(ToSelectOptionsModel(data)));
+  }, [data, dispatch, isSuccess]);
 
   return {
     isLoading

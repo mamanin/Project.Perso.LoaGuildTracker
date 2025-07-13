@@ -1,12 +1,10 @@
 ﻿import { Box } from "@mui/material";
 import sizeConfig from "../../../../core/configs/sizeConfig.ts";
-import GuildDetailsModel from "../../../../core/models/guild/GuildDetailsModel.ts";
 import GuildForm from "./GuildForm.tsx";
 import GuildManagement from "./GuildManagement.tsx";
 
 type GuildsSideProps = {
-  isNew: boolean;
-  selectedGuildDetails: GuildDetailsModel | undefined;
+  dialogState: "create" | "update";
 }
 
 const GuildsSide = (props: GuildsSideProps) => {
@@ -17,12 +15,10 @@ const GuildsSide = (props: GuildsSideProps) => {
         minWidth: sizeConfig.dialogs.guild.panel.width
       }}>
       {
-        props.isNew || props.selectedGuildDetails === undefined ? (
-          <GuildForm/>
-        ) : (
-          <GuildManagement
-            selectedGuildDetails={props.selectedGuildDetails}/>
-        )
+        ({
+          "create": (<GuildForm />),
+          "update": (<GuildManagement />)
+        })[props.dialogState]
       }
     </Box>
   );

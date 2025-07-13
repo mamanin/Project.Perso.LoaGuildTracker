@@ -1,23 +1,20 @@
-import { ForwardedRef, forwardRef, useEffect, useState } from 'react';
+import {ForwardedRef, forwardRef, useEffect, useState} from 'react';
 import { Box } from '@mui/material';
 import BaseDialog from "../../shared/BaseDialog.tsx";
 import sizeConfig from "../../../core/configs/sizeConfig.ts";
-import GuildOptionsModel from "../../../core/models/guild/GuildOptionsModel.ts";
 import GuildDetailsModel from "../../../core/models/guild/GuildDetailsModel.ts";
 import useDialog from "../../../core/hooks/common/dialogHook.ts";
 import CharactersSide from "./RegisterGuildDialog/CharactersSide.tsx";
 import GuildsSide from "./RegisterGuildDialog/GuildsSide.tsx";
 import GuildDialogRef from "../../../core/models/guild/GuildDialogRef.ts";
+import GuildDetailsModelContext from "../../../core/contexts/GuildDetailsModelContext.tsx";
+import GuildOptionsModel from "../../../core/models/guild/GuildOptionsModel.ts";
+import useGuildHandler from "../../../core/stores/handlers/guildHandler.ts";
 
-type RegisterGuildDialogProps = {
-  selectedGuild?: GuildOptionsModel;
-  setSelectedGuild: (guild: GuildOptionsModel) => void;
-}
-
-const RegisterGuildDialog = forwardRef((props: RegisterGuildDialogProps, ref: ForwardedRef<GuildDialogRef | undefined>) => {
+const RegisterGuildDialog = forwardRef((_, ref: ForwardedRef<GuildDialogRef | undefined>) => {
   const { isOpen, setIsOpen } = useDialog(ref);
-  const { selectedGuildDetails } = useGuildsDialog(isOpen, props.selectedGuild);
-
+  const { dialogState, selectedGuildDetails } = useGuildsDialog(isOpen);
+  
   return (
     <BaseDialog
       state={isOpen}
@@ -26,35 +23,60 @@ const RegisterGuildDialog = forwardRef((props: RegisterGuildDialogProps, ref: Fo
       height={sizeConfig.dialogs.guild.height}
       hideTitle
       hideActions>
-      <Box className={"h-full flex flex-wrap gap-x-8 gap-y-4 overflow-hidden"}>
-        <GuildsSide
-          isNew={props.selectedGuild === undefined}
-          selectedGuildDetails={selectedGuildDetails}/>
+      <GuildDetailsModelContext value={selectedGuildDetails}>
+        {
+          isOpen && (
+            <Box className={"h-full flex flex-wrap gap-x-8 gap-y-4 overflow-hidden"}>
+              <GuildsSide
+                dialogState={dialogState}/>
 
-        <CharactersSide
-          isNew={props.selectedGuild === undefined}
-          selectedGuildDetails={selectedGuildDetails}/>
-      </Box>
+              {
+                selectedGuildDetails && (
+                  <CharactersSide
+                    dialogState={dialogState}/>
+                )
+              }
+            </Box>
+          )
+        }
+      </GuildDetailsModelContext>
     </BaseDialog>
   );
 });
 
-const useGuildsDialog = (isOpen: boolean, selectedGuild?: GuildOptionsModel) => {
+const useGuildsDialog = (isOpen: boolean) => {
+  const { currentGuild } = useGuildHandler();
+  
+  const [dialogState, setDialogState] = useState<"create" | "update">("create");
+  const [selectedGuild, setSelectedGuild] = useState<GuildOptionsModel | undefined>(undefined);
   const [selectedGuildDetails, setSelectedGuildDetails] = useState<GuildDetailsModel | undefined>(undefined);
+
+  useEffect(() => {
+    console.log(currentGuild)
+    console.log(currentGuild)
+    console.log(currentGuild)
+    setSelectedGuild(currentGuild);
+  }, [currentGuild]);
+
+  useEffect(() => {
+    setDialogState(selectedGuild ? "update" : "create");
+  }, [selectedGuild]);
 
   useEffect(() => {
     if (!isOpen)
       return;
 
-    setSelectedGuildDetails(selectedGuild ? {
-      id: selectedGuild.value,
-      name: selectedGuild.label
-    } : undefined);
-
-    return () => setSelectedGuildDetails(undefined);
+    setSelectedGuildDetails(selectedGuild
+      ? {
+        id: selectedGuild.value, 
+        name: selectedGuild.label
+      } 
+      : undefined
+    );
   }, [isOpen, selectedGuild]);
 
   return {
+    dialogState,
     selectedGuildDetails
   };
 };

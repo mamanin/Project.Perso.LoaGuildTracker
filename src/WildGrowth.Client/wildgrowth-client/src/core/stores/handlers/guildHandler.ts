@@ -1,74 +1,40 @@
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../store.ts";
 import GuildOptionsModel from "../../models/guild/GuildOptionsModel.ts";
-import { setCharactersInGuild, setGuildId, setGuildOptions } from "../features/guildStateSlice.ts";
+import { setGuildId, setGuildOptions } from "../features/guildStateSlice.ts";
 import useTrackerHandler from "./trackerHandler.ts";
-import { useCallback } from "react";
-import DictionaryItemModel from "../../models/common/DictionaryItemModel.ts";
+import {useCallback, useMemo} from "react";
 
 const useGuildHandler = () => {
-  const { guildId, guildOptions, charactersInGuild } = useSelector((state: RootState) => state.guildState);
-  const dispatch = useDispatch();
   const { clearGuildTracker } = useTrackerHandler();
+  const { guildId, guildOptions } = useSelector((state: RootState) => state.guildState);
+  const dispatch = useDispatch();
 
+  const currentGuild = useMemo(
+    () => guildOptions.find(g => g.value === guildId),
+    [guildId, guildOptions]
+  );
+  
   const selectGuild = useCallback(
-    (guildId: string | null) => {
+    (guildId: string) => {
       clearGuildTracker();
       dispatch(setGuildId(guildId));
     },
     [dispatch, clearGuildTracker]
   );
 
-  const setGuilds = useCallback(
-    (guilds: GuildOptionsModel[]) => {
-      if (!guildId)
-        selectGuild(guilds[0]?.value ?? null);
-
-      if (!guilds.some(go => go.value === guildId))
-        selectGuild(null);
-
-      dispatch(setGuildOptions(guilds));
-    },
-    [dispatch, guildId, selectGuild]
-  );
-
   const registerGuild = useCallback(
     (guild: GuildOptionsModel) => {
       dispatch(setGuildOptions([...guildOptions, guild]));
-      dispatch(setGuildId(guild.value));
+      selectGuild(guild.value);
     },
-    [dispatch, guildOptions]
-  );
-
-  const setCharactersInGuildFromDictionary = useCallback(
-    (charactersInGuild: DictionaryItemModel<string>) => {
-      dispatch(setCharactersInGuild(Object.entries(charactersInGuild).map(([key]) => (key))));
-    },
-    [dispatch]
-  );
-
-  const addCharacterToGuild = useCallback(
-    (characterState: string) => {
-      dispatch(setCharactersInGuild([...charactersInGuild, characterState]));
-    },
-    [dispatch, charactersInGuild]
-  );
-
-  const removeCharacterFromGuild = useCallback(
-    (characterId: string) => {
-      dispatch(setCharactersInGuild(charactersInGuild.filter(x => x !== characterId)));
-    },
-    [dispatch, charactersInGuild]
+    [dispatch, guildOptions, selectGuild]
   );
 
   return {
+    currentGuild,
     selectGuild,
-    setGuilds,
-    registerGuild,
-
-    setCharactersInGuildFromDictionary,
-    addCharacterToGuild,
-    removeCharacterFromGuild
+    registerGuild
   };
 };
 
