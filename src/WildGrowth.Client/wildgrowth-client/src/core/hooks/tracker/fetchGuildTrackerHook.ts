@@ -3,7 +3,7 @@ import { guildService } from "../../services/guildService.ts";
 import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 
-const useFetchGuildTracker = (guildId: string | null) => {
+const useFetchGuildTracker = (guildId?: string) => {
   const { setTrackers } = useTrackerHandler();
 
   const { isLoading, data, isSuccess } = useQuery({

@@ -10,8 +10,6 @@ const useGuildHandler = () => {
   const { guildId, guildOptions } = useSelector((state: RootState) => state.guildState);
   const dispatch = useDispatch();
   
-  console.log(guildId)
-
   const currentGuild = useMemo(
     () => guildOptions.find(g => g.value === guildId),
     [guildId, guildOptions]

@@ -5,7 +5,7 @@ import PubSubEventModel from "../../models/common/PubSubEventModel.ts";
 import { useQuery } from "@tanstack/react-query";
 import { guildService } from "../../services/guildService.ts";
 
-const useGuildLiveTrackers = (guildId: string | null) => {
+const useGuildLiveTrackers = (guildId?: string) => {
   const { startConnection, closeConnection } = useWebSocket();
   const { liveTrackerEvent } = useTrackerHandler();
 
