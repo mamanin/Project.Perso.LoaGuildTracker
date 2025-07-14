@@ -24,11 +24,6 @@ const useCustomSvgIcon = (url?: string) => {
     if (!url)
       return;
 
-    const iconName = url.match(/\/([^/]+)\.svg/)?.[1];
-
-    if (!iconName)
-      return;
-
     fetch(url)
       .then(response => response.text())
       .then(setSvgIcon);
