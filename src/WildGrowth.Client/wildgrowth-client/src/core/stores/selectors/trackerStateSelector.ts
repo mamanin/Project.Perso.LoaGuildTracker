@@ -7,66 +7,61 @@ import CharacterTrackerOptionsModel from "../../models/tracker/CharacterTrackerO
 
 const getRosterTrackerData = createSelector(
   [
-    (state: RootState) => state.trackerState.userTracker,
+    (state: RootState) => state.trackerState.trackers[0],
   ],
-  (tracker): TableContentModel<CharacterTrackerDisplayModel, never, CharacterTrackerOptionsModel>[] =>
-    !tracker
-      ? []
-      : ([
+  (userTracker): TableContentModel<CharacterTrackerDisplayModel, never, CharacterTrackerOptionsModel>[] =>
+    userTracker 
+      ? [
         {
-          key: tracker.userId,
-          data: tracker.characters,
+          key: userTracker.userId, 
+          data: userTracker.characters, 
           options: {
-            isEditable: true,
+            isEditable: true, 
             targetedTracker: "character-tracker"
           }
         }
-      ])
+        ] 
+      : []
 );
 
 const getResetTrackerData = createSelector(
   [
-    (state: RootState) => state.trackerState.resetTracker,
+    (state: RootState) => state.trackerState.trackers[0],
   ],
-  (tracker): TableContentModel<CharacterTrackerDisplayModel, never, CharacterTrackerOptionsModel>[] =>
-    !tracker
-      ? []
-      : ([
+  (userResetTracker): TableContentModel<CharacterTrackerDisplayModel, never, CharacterTrackerOptionsModel>[] =>
+    userResetTracker
+      ? [
         {
-          key: tracker.userId,
-          data: tracker.characters,
+          key: userResetTracker.userId,
+          data: userResetTracker.characters,
           options: {
             isEditable: true,
             targetedTracker: "character-reset-tracker"
           }
         }
-      ])
+      ]
+      : []
 );
 
 const getGuildTrackerData = createSelector(
   [
-    (state: RootState) => state.trackerState.userTracker,
-    (state: RootState) => state.trackerState.guildMemberTrackers ?? []
+    (state: RootState) => state.trackerState.trackers
   ],
-  (userTracker, guildMemberTrackers): TableContentModel<CharacterTrackerDisplayModel, TrackerBodyItemModel, CharacterTrackerOptionsModel>[] =>
-    !userTracker
-      ? []
-      : (
-        [userTracker, ...guildMemberTrackers]
-          .map((tracker, index) => ({
-            key: tracker.userId,
-            data: tracker.characters,
-            start: {
-              pseudo: tracker.pseudo,
-              order: tracker.order,
-              style: {}
-            },
-            options: {
-              isEditable: index === 0,
-              targetedTracker: "character-tracker"
-            }
-          }))
-      )
+  (trackers): TableContentModel<CharacterTrackerDisplayModel, TrackerBodyItemModel, CharacterTrackerOptionsModel>[] =>
+    trackers
+      .map((item, index) => ({
+        key: item.userId,
+        data: item.characters,
+        start: {
+          pseudo: item.pseudo,
+          order: item.order,
+          style: {}
+        },
+        options: {
+          isEditable: index === 0,
+          targetedTracker: "character-tracker"
+        }
+      }))
 );
 
 export const trackerStateSelector = {

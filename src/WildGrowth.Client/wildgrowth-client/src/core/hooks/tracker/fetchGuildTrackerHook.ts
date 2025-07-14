@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 const useFetchGuildTracker = (guildId: string | null) => {
-  const { setGuildTracker } = useTrackerHandler();
+  const { setTrackers } = useTrackerHandler();
 
   const { isLoading, data, isSuccess } = useQuery({
     queryKey: ['guild-tracker', guildId],
@@ -15,8 +15,8 @@ const useFetchGuildTracker = (guildId: string | null) => {
   useEffect(() => {
     if (!isSuccess) return;
 
-    setGuildTracker(data);
-  }, [isSuccess, data, setGuildTracker]);
+    setTrackers(data);
+  }, [isSuccess, data, setTrackers]);
 
   return {
     isLoading

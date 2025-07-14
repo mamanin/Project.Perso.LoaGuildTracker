@@ -5,13 +5,13 @@ import routesConfig from "../../configs/routesConfig.ts";
 type appState = {
   pageView: string;
   isSidebarCollapsed: boolean;
-  snackbarState: SnackbarStateModel;
+  snackbar: SnackbarStateModel;
 };
 
 const initialState: appState = {
   pageView: `/${routesConfig.APP.BASE}/${routesConfig.APP.TRACKER}`,
   isSidebarCollapsed: true,
-  snackbarState: {
+  snackbar: {
     isOpen: false
   }
 };
@@ -20,24 +20,24 @@ export const appStateSlice = createSlice({
   name: 'appState',
   initialState,
   reducers: {
-    setPageView: (state, action: PayloadAction<string>) => {
+    setPageViewState: (state, action: PayloadAction<string>) => {
       state.pageView = action.payload;
     },
-    setIsSidebarCollapsed: (state) => {
+    setIsSidebarCollapsedState: (state) => {
       state.isSidebarCollapsed = !state.isSidebarCollapsed;
     },
     setSnackbarState: (state, action: PayloadAction<SnackbarStateModel>) => {
-      state.snackbarState = action.payload;
+      state.snackbar = action.payload;
     },
     closeSnackbarState: (state) => {
-      state.snackbarState.isOpen = false;
+      state.snackbar.isOpen = false;
     }
   }
 });
 
 export const {
-  setPageView,
-  setIsSidebarCollapsed,
+  setPageViewState,
+  setIsSidebarCollapsedState,
   setSnackbarState,
   closeSnackbarState
 } = appStateSlice.actions;

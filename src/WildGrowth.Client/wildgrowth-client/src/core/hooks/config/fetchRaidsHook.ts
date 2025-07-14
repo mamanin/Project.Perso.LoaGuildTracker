@@ -1,7 +1,7 @@
 ﻿import { useQuery } from "@tanstack/react-query";
 import { snackbarError } from "../../utils/snackbarUtil.ts";
 import { useDispatch } from "react-redux";
-import { setRaids } from "../../stores/features/configStateSlice.ts";
+import { setRaidsState } from "../../stores/features/configStateSlice.ts";
 import { configService } from "../../services/configService.ts";
 import { useEffect } from "react";
 
@@ -22,7 +22,7 @@ const useFetchRaids = () => {
       return;
     }
 
-    dispatch(setRaids(data));
+    dispatch(setRaidsState(data));
   }, [data, dispatch, isLoading, isSuccess]);
 
   return {

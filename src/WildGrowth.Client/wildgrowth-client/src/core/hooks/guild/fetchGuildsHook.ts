@@ -2,7 +2,7 @@
 import { guildService } from "../../services/guildService.ts";
 import { ToSelectOptionsModel } from "../../utils/mapperUtil.ts";
 import { useQuery } from "@tanstack/react-query";
-import {setGuildOptions} from "../../stores/features/guildStateSlice.ts";
+import {setGuildOptionsState} from "../../stores/features/guildStateSlice.ts";
 import {useDispatch} from "react-redux";
 
 const useFetchGuilds = () => {
@@ -17,7 +17,7 @@ const useFetchGuilds = () => {
     if (!isSuccess)
       return;
 
-    dispatch(setGuildOptions(ToSelectOptionsModel(data)));
+    dispatch(setGuildOptionsState(ToSelectOptionsModel(data)));
   }, [data, dispatch, isSuccess]);
 
   return {

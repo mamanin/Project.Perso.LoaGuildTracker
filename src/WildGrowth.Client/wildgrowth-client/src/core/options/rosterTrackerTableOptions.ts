@@ -5,24 +5,6 @@ import CharacterTrackerDisplayModel from '../models/tracker/CharacterTrackerDisp
 import { labelBuilder } from '../builders/labelBuilder.ts';
 import tableConfig from '../configs/tableConfig.ts';
 import { nameof } from "ts-simple-nameof";
-import { TableConfigModelSatisfier } from "../models/common/TableConfigModel.ts";
-import sizeConfig from "../configs/sizeConfig.ts";
-
-export const rosterTrackerTableConfig = {
-  cell: {
-    pseudo: {
-      style: {
-        cells: {
-          ...tableConfig.cell.leftFixed.style.cells,
-          ...tableConfig.cell.verticalLabel.style.cells,
-          maxWidth: `${sizeConfig.tables.tracker.cells.pseudo.width} !important`,
-          width: `${sizeConfig.tables.tracker.cells.pseudo.width} !important`,
-          border: 'none !important'
-        }
-      }
-    }
-  }
-} as const satisfies TableConfigModelSatisfier;
 
 const cols: TableColumnModel<CharacterTrackerDisplayModel>[] = [
   new TableColumnModel(

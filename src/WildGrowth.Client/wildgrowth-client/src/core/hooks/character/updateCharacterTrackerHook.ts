@@ -2,15 +2,18 @@
 import { snackbarError } from "../../utils/snackbarUtil.ts";
 import TrackerItemModel from "../../models/tracker/TrackerItemModel.ts";
 import useTrackerHandler from "../../stores/handlers/trackerHandler.ts";
+import {characterService} from "../../services/characterService.ts";
 
 const useUpdateCharacterTracker = (characterId: string, targetedTracker: "character-tracker" | "character-reset-tracker") => {
-  const { updateCharacterTracker, updateCharacterResetTracker } = useTrackerHandler();
+  const { updateCharacterTrackerItem } = useTrackerHandler();
 
   const { isPending, mutate } = useMutation({
     mutationFn: (trackerItem: TrackerItemModel) => ({
-      "character-tracker": () => updateCharacterTracker(characterId, trackerItem),
-      "character-reset-tracker": () => updateCharacterResetTracker(characterId, trackerItem)
+      "character-tracker": () => characterService.updateCharacterTracker(characterId, trackerItem),
+      "character-reset-tracker": () => characterService.updateCharacterResetTracker(characterId, trackerItem)
     })[targetedTracker](),
+    onSuccess: (_, trackerItem: TrackerItemModel) =>
+      updateCharacterTrackerItem(characterId, trackerItem),
     onError: () =>
       snackbarError(`Unable to update the tracker value.`)
   });

@@ -1,78 +1,46 @@
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../store.ts";
 import UserTrackerModel from "../../models/tracker/UserTrackerModel.ts";
-import { setGuildMemberTrackers, setUserTracker, updateCharacterResetTrackerItem, updateCharacterTrackerItem } from "../features/trackerStateSlice.ts";
+import { setTrackersState, updateCharacterTrackerItemState } from "../features/trackerStateSlice.ts";
 import PubSubEventModel from "../../models/common/PubSubEventModel.ts";
 import PubSubEventEnum from "../../models/common/PubSubEventEnum.ts";
 import { useCallback } from "react";
 import CharacterTrackerUpdatedEventModel from "../../models/tracker/CharacterTrackerUpdatedEventModel.ts";
 import useTrackerUtils from "../../hooks/utils/trackerUtilsHook.ts";
 import TrackerItemModel from "../../models/tracker/TrackerItemModel.ts";
-import { characterService } from "../../services/characterService.ts";
 
 const useTrackerHandler = () => {
   const { user } = useSelector((state: RootState) => state.userState);
   const dispatch = useDispatch();
   const { toUserTrackerDisplayModel } = useTrackerUtils();
 
-  const setRosterTracker = useCallback(
-    (tracker: UserTrackerModel) => {
-      dispatch(setUserTracker(toUserTrackerDisplayModel(tracker)));
-    },
-    [dispatch, toUserTrackerDisplayModel]
-  );
-
-  const setGuildTracker = useCallback(
-    (tracker: UserTrackerModel[]) => {
-      const [userTracker, guildMemberTrackers] = tracker.reduce<[UserTrackerModel | undefined, UserTrackerModel[]]>(
-        (acc, item) =>
-          item.userId === user!.id
-            ? [item, acc[1]]
-            : item.characters.length > 0
-              ? [acc[0], [...acc[1], item]]
-              : acc,
-        [undefined, []]
-      );
-
-      if (!userTracker)
-        return;
-
-      dispatch(setUserTracker(toUserTrackerDisplayModel(userTracker)));
-      dispatch(setGuildMemberTrackers(guildMemberTrackers.map(toUserTrackerDisplayModel)));
+  const setTrackers = useCallback(
+    (trackers: UserTrackerModel[]) => {
+      dispatch(setTrackersState(trackers
+        .reduce<UserTrackerModel[]>(
+          (acc, item) => 
+            item.userId === user!.id 
+              ? [item, ...acc] 
+              : [...acc, item], 
+          [])
+        .map(toUserTrackerDisplayModel)
+      ));
     },
     [dispatch, toUserTrackerDisplayModel, user]
   );
 
-  const updateCharacterTracker = useCallback(
-    async (characterId: string, trackerItem: TrackerItemModel) => {
-      await characterService.updateCharacterTracker(characterId, trackerItem);
-
-      dispatch(updateCharacterTrackerItem({
+  const updateCharacterTrackerItem = useCallback(
+    async (characterId: string, trackerItem: TrackerItemModel) =>
+      dispatch(updateCharacterTrackerItemState({
         userId: user!.id,
         characterId: characterId,
         trackerItem: trackerItem
-      }));
-    },
-    [dispatch, user]
-  );
-
-  const updateCharacterResetTracker = useCallback(
-    async (characterId: string, trackerItem: TrackerItemModel) => {
-      await characterService.updateCharacterResetTracker(characterId, trackerItem);
-
-      dispatch(updateCharacterResetTrackerItem({
-        userId: user!.id,
-        characterId: characterId,
-        trackerItem: trackerItem
-      }));
-    },
+      })),
     [dispatch, user]
   );
 
   const clearGuildTracker = useCallback(
-    () => {
-      dispatch(setGuildMemberTrackers([]));
-    },
+    () => dispatch(setTrackersState([])),
     [dispatch]
   );
 
@@ -81,7 +49,7 @@ const useTrackerHandler = () => {
       console.log('Event received:', data.eventName);
 
       return ({
-        [PubSubEventEnum.CharacterTrackerUpdated]: dispatch(updateCharacterTrackerItem(data as CharacterTrackerUpdatedEventModel))
+        [PubSubEventEnum.CharacterTrackerUpdated]: dispatch(updateCharacterTrackerItemState(data as CharacterTrackerUpdatedEventModel))
         // TODO: add events
       })[data.eventName];
     },
@@ -89,10 +57,8 @@ const useTrackerHandler = () => {
   );
 
   return {
-    setRosterTracker,
-    setGuildTracker,
-    updateCharacterTracker,
-    updateCharacterResetTracker,
+    setTrackers,
+    updateCharacterTrackerItem,
     clearGuildTracker,
     liveTrackerEvent
   };

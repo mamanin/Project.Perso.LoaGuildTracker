@@ -1,6 +1,6 @@
 import { ReactNode, useEffect } from 'react';
 import { useDispatch } from 'react-redux';
-import { setPageView } from '../../core/stores/features/appStateSlice';
+import { setPageViewState } from '../../core/stores/features/appStateSlice';
 
 type Props = {
   state?: string;
@@ -20,7 +20,7 @@ const usePageWrapper = (state?: string) => {
     if (!state)
       return;
 
-    dispatch(setPageView(state));
+    dispatch(setPageViewState(state));
   }, [dispatch, state]);
 };
 

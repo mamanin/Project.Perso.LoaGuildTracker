@@ -8,7 +8,7 @@ import { Box, Typography } from "@mui/material";
 import zIndexConfig from "../../../core/configs/zIndexConfig.ts";
 import colorConfig from "../../../core/configs/colorConfig.ts";
 import ClickHandler from "../../shared/ClickHandler.tsx";
-import { setOpenSelector } from "../../../core/stores/features/trackerStateSlice.ts";
+import { setSelectorState } from "../../../core/stores/features/trackerStateSlice.ts";
 import RaidModel from "../../../core/models/config/RaidModel.ts";
 import { useDispatch } from "react-redux";
 import useCenteredPosition from "../../../core/hooks/shared/centeredPositionHook.ts";
@@ -169,7 +169,7 @@ const useTrackerPieSelector = (
 
   const setEditModeHandler = useCallback(
     (value: boolean) => {
-      dispatch(setOpenSelector(value));
+      dispatch(setSelectorState(value));
       setIsEditing(value);
     },
     [dispatch]

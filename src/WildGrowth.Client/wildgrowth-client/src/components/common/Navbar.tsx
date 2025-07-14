@@ -3,7 +3,7 @@ import sizeConfig from '../../core/configs/sizeConfig.ts';
 import colorConfig from '../../core/configs/colorConfig.ts';
 import { Logout, Menu } from '@mui/icons-material';
 import { useDispatch } from 'react-redux';
-import { setIsSidebarCollapsed } from '../../core/stores/features/appStateSlice.ts';
+import { setIsSidebarCollapsedState } from '../../core/stores/features/appStateSlice.ts';
 import { useMsal } from '@azure/msal-react';
 import NavbarContentManager from "./NavbarContentManager.tsx";
 import useMsalService from "../../core/hooks/common/msalServiceHook.ts";
@@ -60,7 +60,7 @@ const useNavbar = () => {
   const { logout } = useMsalService();
 
   const swapSidebarCollapsed = () =>
-    dispatch(setIsSidebarCollapsed());
+    dispatch(setIsSidebarCollapsedState());
 
   return {
     swapSidebarCollapsed,

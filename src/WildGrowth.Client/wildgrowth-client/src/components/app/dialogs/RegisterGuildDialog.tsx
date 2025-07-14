@@ -51,16 +51,15 @@ const useGuildsDialog = (isOpen: boolean) => {
   const [selectedGuild, setSelectedGuild] = useState<GuildOptionsModel | undefined>(undefined);
   const [selectedGuildDetails, setSelectedGuildDetails] = useState<GuildDetailsModel | undefined>(undefined);
 
-  useEffect(() => {
-    console.log(currentGuild)
-    console.log(currentGuild)
-    console.log(currentGuild)
-    setSelectedGuild(currentGuild);
-  }, [currentGuild]);
+  useEffect(
+    () => setSelectedGuild(currentGuild),
+    [currentGuild]
+  );
 
-  useEffect(() => {
-    setDialogState(selectedGuild ? "update" : "create");
-  }, [selectedGuild]);
+  useEffect(
+    () => setDialogState(selectedGuild ? "update" : "create"), 
+    [selectedGuild]
+  );
 
   useEffect(() => {
     if (!isOpen)

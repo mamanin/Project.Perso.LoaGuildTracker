@@ -13,10 +13,10 @@ const GuildSelector = () => {
   const { dialogRef: registerGuildDialog, handleDialog: handleRegisterGuildDialog } = useDialogParent<GuildDialogRef>();
   const { isLoading, guildId, guildOptions, selectGuild } = useGuildSelector();
 
-  return !isLoading && (
+  return !isLoading && guildOptions && (
     <>
       <SelectInputField<string>
-        value={guildId ?? undefined}
+        value={guildId}
         options={guildOptions}
         setValueAction={selectGuild}
         placeholder={'Select a guild...'}
