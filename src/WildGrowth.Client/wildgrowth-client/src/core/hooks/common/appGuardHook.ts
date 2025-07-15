@@ -53,9 +53,13 @@ const useAppGuard = () => {
     }
 
     if (isAuthenticated) {
-      initializeAccount().catch(); // TODO
+      initializeAccount();
       return;
     }
+    
+    console.log("isAuthenticated", isAuthenticated);
+    console.log("instance", instance);
+    console.log("accounts", accounts);
 
     if (inLocation(`/${routesConfig.AUTH.LOGIN}`)) {
       startRendering();

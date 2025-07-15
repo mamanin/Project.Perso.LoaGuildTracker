@@ -7,8 +7,6 @@ import TrackerPage from '../../../views/app/TrackerPage.tsx';
 import RosterPage from '../../../views/app/RosterPage.tsx';
 import routesConfig from "../../configs/routesConfig.ts";
 
-// TODO: split routes => GuildRoutes / UserRoutes
-
 const AppRoutes: RouteType[] = [
   {
     index: true,
