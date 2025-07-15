@@ -2,8 +2,8 @@
 import { guildService } from "../../services/guildService.ts";
 import { ToSelectOptionsModel } from "../../utils/mapperUtil.ts";
 import { useQuery } from "@tanstack/react-query";
-import {setGuildOptionsState} from "../../stores/features/guildStateSlice.ts";
-import {useDispatch} from "react-redux";
+import { setGuildOptionsState } from "../../stores/features/guildStateSlice.ts";
+import { useDispatch } from "react-redux";
 
 const useFetchGuilds = () => {
   const dispatch = useDispatch();

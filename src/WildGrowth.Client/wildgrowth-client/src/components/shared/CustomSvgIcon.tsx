@@ -1,5 +1,5 @@
-import {useEffect, useState } from 'react';
-import { SvgIcon} from '@mui/material';
+import { useEffect, useState } from 'react';
+import { SvgIcon } from '@mui/material';
 
 type CustomSvgIconProps = {
   url?: string;
@@ -12,7 +12,7 @@ const CustomSvgIcon = (props: CustomSvgIconProps) => {
   return svgIcon && (
     <SvgIcon
       fontSize={props.size ?? "medium"}>
-      <g dangerouslySetInnerHTML={{ __html: svgIcon }} ></g>
+      <g dangerouslySetInnerHTML={{ __html: svgIcon }}></g>
     </SvgIcon>
   );
 };

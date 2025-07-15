@@ -16,8 +16,8 @@ const GuildsSide = (props: GuildsSideProps) => {
       }}>
       {
         ({
-          "create": (<GuildForm />),
-          "update": (<GuildManagement />)
+          "create": (<GuildForm/>),
+          "update": (<GuildManagement/>)
         })[props.dialogState]
       }
     </Box>

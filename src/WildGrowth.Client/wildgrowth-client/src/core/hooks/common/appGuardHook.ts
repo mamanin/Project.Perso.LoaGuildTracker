@@ -56,7 +56,7 @@ const useAppGuard = () => {
       initializeAccount();
       return;
     }
-    
+
     console.log("isAuthenticated", isAuthenticated);
     console.log("instance", instance);
     console.log("accounts", accounts);

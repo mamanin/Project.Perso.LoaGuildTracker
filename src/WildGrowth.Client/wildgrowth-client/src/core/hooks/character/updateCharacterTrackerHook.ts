@@ -2,7 +2,7 @@
 import { snackbarError } from "../../utils/snackbarUtil.ts";
 import TrackerItemModel from "../../models/tracker/TrackerItemModel.ts";
 import useTrackerHandler from "../../stores/handlers/trackerHandler.ts";
-import {characterService} from "../../services/characterService.ts";
+import { characterService } from "../../services/characterService.ts";
 
 const useUpdateCharacterTracker = (characterId: string, targetedTracker: "character-tracker" | "character-reset-tracker") => {
   const { updateCharacterTrackerItem } = useTrackerHandler();

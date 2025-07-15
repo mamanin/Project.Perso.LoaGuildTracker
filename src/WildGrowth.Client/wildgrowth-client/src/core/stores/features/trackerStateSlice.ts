@@ -32,10 +32,9 @@ export const trackerStateSlice = createSlice({
         action.payload.trackerItem,
         state.trackers.find(item => item.userId === action.payload.userId)
       );
-    },
+    }
   }
 });
-
 
 export const {
   setSelectorState,

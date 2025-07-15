@@ -7,26 +7,26 @@ import CharacterTrackerOptionsModel from "../../models/tracker/CharacterTrackerO
 
 const getRosterTrackerData = createSelector(
   [
-    (state: RootState) => state.trackerState.trackers[0],
+    (state: RootState) => state.trackerState.trackers[0]
   ],
   (userTracker): TableContentModel<CharacterTrackerDisplayModel, never, CharacterTrackerOptionsModel>[] =>
-    userTracker 
+    userTracker
       ? [
         {
-          key: userTracker.userId, 
-          data: userTracker.characters, 
+          key: userTracker.userId,
+          data: userTracker.characters,
           options: {
-            isEditable: true, 
+            isEditable: true,
             targetedTracker: "character-tracker"
           }
         }
-        ] 
+      ]
       : []
 );
 
 const getResetTrackerData = createSelector(
   [
-    (state: RootState) => state.trackerState.trackers[0],
+    (state: RootState) => state.trackerState.trackers[0]
   ],
   (userResetTracker): TableContentModel<CharacterTrackerDisplayModel, never, CharacterTrackerOptionsModel>[] =>
     userResetTracker

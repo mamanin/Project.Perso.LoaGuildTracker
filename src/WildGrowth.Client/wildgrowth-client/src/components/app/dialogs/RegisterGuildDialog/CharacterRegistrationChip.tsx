@@ -6,7 +6,7 @@ import AddIcon from "@mui/icons-material/Add";
 import CharacterDisplayModel from "../../../../core/models/roster/CharacterDisplayModel.ts";
 import useRegisterCharacterToGuild from "../../../../core/hooks/guild/registerCharacterToGuildHook.ts";
 import useRemoveCharacterFromGuild from "../../../../core/hooks/guild/removeCharacterFromGuildHook.ts";
-import {useCallback, useContext} from "react";
+import { useCallback, useContext } from "react";
 import GuildDetailsModelContext from "../../../../core/contexts/GuildDetailsModelContext.tsx";
 
 type CharacterRegistrationChipProps = {

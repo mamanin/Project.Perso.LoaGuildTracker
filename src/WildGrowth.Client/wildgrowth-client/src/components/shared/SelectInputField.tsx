@@ -1,4 +1,4 @@
-import {InputAdornment, MenuItem, Select, Theme, Typography, TypographyVariant} from '@mui/material';
+import { InputAdornment, MenuItem, Select, Theme, Typography, TypographyVariant } from '@mui/material';
 import SelectOptionsModel from '../../core/models/common/SelectOptionsModel.ts';
 import { ReactElement } from 'react';
 import { SxProps } from "@mui/system";
@@ -46,7 +46,7 @@ const SelectInputField = <T, >(props: SelectInputFieldProps<T>) => {
           sx={{
             position: 'absolute',
             right: "30px"
-        }}>
+          }}>
           {
             props.actions && props.value
               ? props.actions

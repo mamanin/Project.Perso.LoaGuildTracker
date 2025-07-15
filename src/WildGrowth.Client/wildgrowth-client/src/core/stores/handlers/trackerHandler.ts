@@ -18,10 +18,10 @@ const useTrackerHandler = () => {
     (trackers: UserTrackerModel[]) => {
       dispatch(setTrackersState(trackers
         .reduce<UserTrackerModel[]>(
-          (acc, item) => 
-            item.userId === user!.id 
-              ? [item, ...acc] 
-              : [...acc, item], 
+          (acc, item) =>
+            item.userId === user!.id
+              ? [item, ...acc]
+              : [...acc, item],
           [])
         .map(toUserTrackerDisplayModel)
       ));

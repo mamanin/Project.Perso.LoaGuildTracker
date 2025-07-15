@@ -38,7 +38,7 @@ export const startCol: TableColumnModel<TrackerBodyItemModel> =
     nameof<TrackerBodyItemModel>(x => x.pseudo) as keyof TrackerBodyItemModel,
     '',
     (cell) =>
-      labelBuilder.build<TrackerBodyItemModel>(cell, tableConfig.cell.verticalLabel.builder), 
+      labelBuilder.build<TrackerBodyItemModel>(cell, tableConfig.cell.verticalLabel.builder),
     guildTrackerTableConfig.cell.pseudo.style
   );
 

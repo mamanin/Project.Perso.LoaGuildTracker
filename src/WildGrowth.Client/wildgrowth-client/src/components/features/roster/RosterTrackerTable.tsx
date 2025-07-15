@@ -28,6 +28,6 @@ const useRosterTracker = () => {
     raidsColumns,
     trackerData
   };
-}
+};
 
 export default RosterTrackerTable;

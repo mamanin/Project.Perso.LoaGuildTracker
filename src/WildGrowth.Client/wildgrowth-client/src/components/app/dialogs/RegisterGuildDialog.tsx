@@ -1,4 +1,4 @@
-import {ForwardedRef, forwardRef, useEffect, useState} from 'react';
+import { ForwardedRef, forwardRef, useEffect, useState } from 'react';
 import { Box } from '@mui/material';
 import BaseDialog from "../../shared/BaseDialog.tsx";
 import sizeConfig from "../../../core/configs/sizeConfig.ts";
@@ -14,7 +14,7 @@ import useGuildHandler from "../../../core/stores/handlers/guildHandler.ts";
 const RegisterGuildDialog = forwardRef((_, ref: ForwardedRef<GuildDialogRef | undefined>) => {
   const { isOpen, setIsOpen } = useDialog(ref);
   const { dialogState, selectedGuildDetails } = useGuildsDialog(isOpen);
-  
+
   return (
     <BaseDialog
       state={isOpen}
@@ -46,7 +46,7 @@ const RegisterGuildDialog = forwardRef((_, ref: ForwardedRef<GuildDialogRef | un
 
 const useGuildsDialog = (isOpen: boolean) => {
   const { currentGuild } = useGuildHandler();
-  
+
   const [dialogState, setDialogState] = useState<"create" | "update">("create");
   const [selectedGuild, setSelectedGuild] = useState<GuildOptionsModel | undefined>(undefined);
   const [selectedGuildDetails, setSelectedGuildDetails] = useState<GuildDetailsModel | undefined>(undefined);
@@ -57,7 +57,7 @@ const useGuildsDialog = (isOpen: boolean) => {
   );
 
   useEffect(
-    () => setDialogState(selectedGuild ? "update" : "create"), 
+    () => setDialogState(selectedGuild ? "update" : "create"),
     [selectedGuild]
   );
 
@@ -67,9 +67,9 @@ const useGuildsDialog = (isOpen: boolean) => {
 
     setSelectedGuildDetails(selectedGuild
       ? {
-        id: selectedGuild.value, 
+        id: selectedGuild.value,
         name: selectedGuild.label
-      } 
+      }
       : undefined
     );
   }, [isOpen, selectedGuild]);

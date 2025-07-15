@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import {OnConnectedArgs, OnDisconnectedArgs, OnGroupDataMessageArgs, WebPubSubClient} from "@azure/web-pubsub-client";
+import { OnConnectedArgs, OnDisconnectedArgs, OnGroupDataMessageArgs, WebPubSubClient } from "@azure/web-pubsub-client";
 import PubSubConnexionModel from "../../models/common/PubSubConnexionModel.ts";
 
 const useWebSocket = () => {

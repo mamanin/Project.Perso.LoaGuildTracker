@@ -5,7 +5,7 @@ import useTrackerHandler from "../../stores/handlers/trackerHandler.ts";
 
 const useFetchRosterTracker = () => {
   const { setTrackers } = useTrackerHandler();
-  
+
   const { isLoading, data, isSuccess } = useQuery({
     queryKey: ['roster-tracker'],
     queryFn: characterService.getRosterTracker
@@ -20,6 +20,6 @@ const useFetchRosterTracker = () => {
   return {
     isLoading
   };
-}
+};
 
 export default useFetchRosterTracker;

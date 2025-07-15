@@ -6,7 +6,7 @@ import { RootState } from "../../../../core/stores/store.ts";
 import useFetchCharacterGuildRegistrations from "../../../../core/hooks/guild/fetchCharactersInGuildHook.ts";
 import useFetchRoster from "../../../../core/hooks/roster/fetchRosterHook.ts";
 import CharacterRegistrationChip from "./CharacterRegistrationChip.tsx";
-import {useCallback, useContext, useEffect, useState} from "react";
+import { useCallback, useContext, useEffect, useState } from "react";
 import GuildDetailsModelContext from "../../../../core/contexts/GuildDetailsModelContext.tsx";
 
 type CharactersSideProps = {
@@ -45,7 +45,7 @@ const useRegisterGuildDialogCharactersSide = (dialogState: "create" | "update") 
 
   const { isLoading: isRosterLoading } = useFetchRoster();
   const { isLoading: isRegistrationsLoading, data } = useFetchCharacterGuildRegistrations(({
-    "create": undefined, 
+    "create": undefined,
     "update": guildDetailsModel.id
   })[dialogState]);
 
@@ -75,7 +75,7 @@ const useRegisterGuildDialogCharactersSide = (dialogState: "create" | "update") 
     isLoading: (isRosterLoading || isRegistrationsLoading),
     roster,
     getRegistrationState,
-    handleRegistration    
+    handleRegistration
   };
 };
 

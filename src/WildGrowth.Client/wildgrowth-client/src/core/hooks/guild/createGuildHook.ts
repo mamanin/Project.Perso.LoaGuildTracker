@@ -16,7 +16,7 @@ const useCreateGuild = () => {
   const { isPending, mutate } = useMutation({
     mutationFn: guildService.createGuild,
     onSuccess: (guild) => registerGuild({
-      value: guild.id, 
+      value: guild.id,
       label: guild.name
     })
   });

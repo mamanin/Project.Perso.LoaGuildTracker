@@ -32,7 +32,7 @@ export const guildStateSlice = createSlice({
 
 export const {
   setGuildIdState,
-  setGuildOptionsState,
+  setGuildOptionsState
 } = guildStateSlice.actions;
 
 export default guildStateSlice.reducer;

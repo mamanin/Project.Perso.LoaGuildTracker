@@ -3,18 +3,18 @@ import { RootState } from "../store.ts";
 import GuildOptionsModel from "../../models/guild/GuildOptionsModel.ts";
 import { setGuildIdState, setGuildOptionsState } from "../features/guildStateSlice.ts";
 import useTrackerHandler from "./trackerHandler.ts";
-import {useCallback, useMemo} from "react";
+import { useCallback, useMemo } from "react";
 
 const useGuildHandler = () => {
   const { clearGuildTracker } = useTrackerHandler();
   const { guildId, guildOptions } = useSelector((state: RootState) => state.guildState);
   const dispatch = useDispatch();
-  
+
   const currentGuild = useMemo(
     () => guildOptions.find(g => g.value === guildId),
     [guildId, guildOptions]
   );
-  
+
   const selectGuild = useCallback(
     (guildId: string) => {
       clearGuildTracker();

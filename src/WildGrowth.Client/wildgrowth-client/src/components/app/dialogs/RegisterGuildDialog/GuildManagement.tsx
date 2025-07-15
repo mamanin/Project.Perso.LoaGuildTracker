@@ -4,7 +4,7 @@ import GuildDetailsModelContext from "../../../../core/contexts/GuildDetailsMode
 
 const GuildManagement = () => {
   const { guildDetailsModel } = useGuildManagement();
-  
+
   return (
     <>
       <EntityChip
@@ -16,10 +16,10 @@ const GuildManagement = () => {
 
 const useGuildManagement = () => {
   const guildDetailsModel = useContext(GuildDetailsModelContext)!;
-  
+
   return {
     guildDetailsModel
   };
-}
+};
 
 export default GuildManagement;

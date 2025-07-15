@@ -67,8 +67,8 @@ const getTrackerRaidsColumns = createSelector(
         new TableColumnModel(
           raid.type as keyof CharacterTrackerDisplayModel,
           raid.label,
-          (cell, options) => 
-            trackerPieSelectorBuilder.build(cell, options as CharacterTrackerOptionsModel, {}), 
+          (cell, options) =>
+            trackerPieSelectorBuilder.build(cell, options as CharacterTrackerOptionsModel, {}),
           {
             order: raid.order,
             ...tableConfig.cell.tracker.style

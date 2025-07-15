@@ -53,7 +53,7 @@ const useGuildTrackerTable = () => {
     isSelecting,
     raidsColumns,
     trackerData
-  }
-}
+  };
+};
 
 export default GuildTrackerTable;
