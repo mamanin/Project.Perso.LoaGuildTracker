@@ -8,15 +8,16 @@ import useDialogParent from "../../../core/hooks/common/dialogParentHook.ts";
 import useFetchGuilds from "../../../core/hooks/guild/fetchGuildsHook.ts";
 import useGuildHandler from "../../../core/stores/handlers/guildHandler.ts";
 import GuildDialogRef from "../../../core/models/guild/GuildDialogRef.ts";
+import { useMemo } from "react";
 
 const GuildSelector = () => {
   const { dialogRef: registerGuildDialog, handleDialog: handleRegisterGuildDialog } = useDialogParent<GuildDialogRef>();
-  const { isLoading, guildId, guildOptions, selectGuild } = useGuildSelector();
+  const { isLoading, currentGuildId, guildOptions, selectGuild } = useGuildSelector();
 
   return !isLoading && guildOptions && (
     <>
       <SelectInputField<string>
-        value={guildId}
+        value={currentGuildId}
         options={guildOptions}
         setValueAction={selectGuild}
         placeholder={'Select a guild...'}
@@ -51,9 +52,16 @@ const useGuildSelector = () => {
   const { isLoading } = useFetchGuilds();
   const { selectGuild } = useGuildHandler();
 
+  const currentGuildId = useMemo(
+    () => guildOptions.find(x => x.value === guildId)
+      ? guildId
+      : undefined,
+    [guildId, guildOptions]
+  );
+
   return {
     isLoading,
-    guildId,
+    currentGuildId,
     guildOptions,
     selectGuild
   };

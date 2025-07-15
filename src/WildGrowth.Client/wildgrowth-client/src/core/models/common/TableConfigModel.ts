@@ -1,6 +1,8 @@
 import { LabelBuilderOptionsItem } from "../../builders/labelBuilder.ts";
 import { SvgIconBuilderOptionsItem } from "../../builders/svgIconBuilder.ts";
 import { TrackerPieSelectorBuilderOptionsItem } from "../../builders/trackerPieSelectorBuilder.ts";
+import { SxProps } from "@mui/system";
+import { Theme } from "@mui/material";
 
 export type TableConfigModel = {
   table: {
@@ -20,18 +22,17 @@ export type TableStyleConfigModel = {
 export type TableCellStyleConfigModel = {
   builder: Partial<LabelBuilderOptionsItem | SvgIconBuilderOptionsItem | TrackerPieSelectorBuilderOptionsItem>;
   style: {
-    cells: object;
-    bodyCells: object;
+    cells: SxProps<Theme>;
+    headerCells: SxProps<Theme>;
+    bodyCells: SxProps<Theme>;
   };
 }
 
 export type TableConfigModelSatisfier = Partial<{
-  [K in keyof TableConfigModel]:
-  K extends 'table'
-    ? Record<string, TableStyleConfigModelSatisfier>
-    : K extends 'cell'
-      ? Record<string, TableCellStyleConfigModelSatisfier>
-      : never;
+  [K in keyof TableConfigModel]: ({
+    'table': Record<string, TableStyleConfigModelSatisfier>
+    'cell': Record<string, TableCellStyleConfigModelSatisfier>
+  })[K]
 }>;
 
 export type TableStyleConfigModelSatisfier = Partial<{
@@ -41,12 +42,10 @@ export type TableStyleConfigModelSatisfier = Partial<{
 }>;
 
 export type TableCellStyleConfigModelSatisfier = Partial<{
-  [K in keyof TableCellStyleConfigModel]:
-  K extends 'builder'
-    ? Partial<LabelBuilderOptionsItem | SvgIconBuilderOptionsItem | TrackerPieSelectorBuilderOptionsItem>
-    : K extends 'style'
-      ? Partial<{
-        [E in keyof TableCellStyleConfigModel[K]]: object
-      }>
-      : never;
+  [K in keyof TableCellStyleConfigModel]: ({
+    'builder': Partial<LabelBuilderOptionsItem | SvgIconBuilderOptionsItem | TrackerPieSelectorBuilderOptionsItem>
+    'style': Partial<{
+      [E in keyof TableCellStyleConfigModel[K]]: SxProps<Theme>
+    }>
+  })[K]
 }>;

@@ -11,22 +11,22 @@ const cols: TableColumnModel<CharacterTrackerDisplayModel>[] = [
     nameof<CharacterTrackerDisplayModel>(x => x.name) as keyof CharacterTrackerDisplayModel,
     '',
     (cell) =>
-      labelBuilder.build<CharacterTrackerDisplayModel>(cell, tableConfig.cell.label.builder),
-    tableConfig.cell.leftFixed.style
+      labelBuilder.build<CharacterTrackerDisplayModel>(cell, tableConfig.cell["label-default"].builder),
+    tableConfig.cell["label-left-fixed"].style
   ),
   new TableColumnModel(
     nameof<CharacterTrackerDisplayModel>(x => x.icon) as keyof CharacterTrackerDisplayModel,
     '',
     (cell) =>
-      svgIconBuilder.build<CharacterTrackerDisplayModel>(cell, tableConfig.cell.icon.builder),
-    tableConfig.cell.icon.style
+      svgIconBuilder.build<CharacterTrackerDisplayModel>(cell, tableConfig.cell["icon-default"].builder),
+    tableConfig.cell["icon-default"].style
   ),
   new TableColumnModel(
     nameof<CharacterTrackerDisplayModel>(x => x.iLvl) as keyof CharacterTrackerDisplayModel,
     '',
     (cell) =>
-      labelBuilder.build<CharacterTrackerDisplayModel>(cell, tableConfig.cell.fitLabel.builder),
-    tableConfig.cell.fitLabel.style
+      labelBuilder.build<CharacterTrackerDisplayModel>(cell, tableConfig.cell["label-fit"].builder),
+    tableConfig.cell["label-fit"].style
   )
 ];
 
@@ -34,7 +34,7 @@ const getRosterTrackerTableOption = (raidsColumns: TableColumnModel<CharacterTra
   new TableOptionModel<CharacterTrackerDisplayModel>(
     nameof<CharacterTrackerDisplayModel>(x => x.id) as keyof CharacterTrackerDisplayModel,
     [...cols, ...raidsColumns],
-    tableConfig.table.common.style
+    tableConfig.table["table-default"].style
   );
 
 export default getRosterTrackerTableOption;

@@ -30,10 +30,10 @@ const DataTable = <TData extends object, TStart, TOptions>(props: DataTableProps
                 !col._options.isHidden && (
                   <TableCell
                     key={`${col._key as string}-header-cell`}
-                    className={'bg-inherit pl-3'}
                     sx={{
-                      ...col._options.cells
-                    }}>
+                      ...col._options.cells,
+                      ...col._options.headerCells
+                    } as SxProps<Theme>}>
                     <Typography
                       variant="subtitle2">
                       {col._label}

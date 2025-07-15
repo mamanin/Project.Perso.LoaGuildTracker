@@ -12,6 +12,7 @@ class TableColumnModel<T extends object> {
     isHidden: boolean,
     order: number,
     cells?: SxProps<Theme>,
+    headerCells?: SxProps<Theme>,
     bodyCells?: SxProps<Theme>
   };
 
@@ -24,6 +25,7 @@ class TableColumnModel<T extends object> {
       isHidden?: boolean,
       order?: number,
       cells?: SxProps<Theme>,
+      headerCells?: SxProps<Theme>,
       bodyCells?: SxProps<Theme>
     }) {
     this._key = key;

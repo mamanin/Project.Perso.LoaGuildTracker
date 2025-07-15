@@ -71,7 +71,7 @@ const getTrackerRaidsColumns = createSelector(
             trackerPieSelectorBuilder.build(cell, options as CharacterTrackerOptionsModel, {}),
           {
             order: raid.order,
-            ...tableConfig.cell.tracker.style
+            ...tableConfig.cell["tracker-default"].style
           }))
       .sort((a, b) =>
         a._options.order - b._options.order)

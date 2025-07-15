@@ -15,15 +15,6 @@ const sizeConfig = {
       minWidth: 270
     }
   },
-  tables: {
-    tracker: {
-      cells: {
-        pseudo: {
-          width: "2rem"
-        }
-      }
-    }
-  },
   dialogs: {
     width: "600px",
     guild: {

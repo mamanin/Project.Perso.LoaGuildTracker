@@ -3,7 +3,7 @@ import { SvgIcon } from '@mui/material';
 
 type CustomSvgIconProps = {
   url?: string;
-  size?: "small" | "medium";
+  size?: "small" | "medium" | "large";
 }
 
 const CustomSvgIcon = (props: CustomSvgIconProps) => {

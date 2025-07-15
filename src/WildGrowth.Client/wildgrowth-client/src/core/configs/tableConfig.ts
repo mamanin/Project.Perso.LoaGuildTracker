@@ -3,7 +3,7 @@ import { TableConfigModelSatisfier } from "../models/common/TableConfigModel.ts"
 
 const tableConfig = {
   table: {
-    common: {
+    "table-default": {
       style: {
         container: {
           '::-webkit-scrollbar': {
@@ -17,17 +17,7 @@ const tableConfig = {
     }
   },
   cell: {
-    leftFixed: {
-      style: {
-        cells: {
-          position: 'sticky',
-          left: '0',
-          zIndex: 10,
-          backgroundColor: `${colorConfig.app.backgroundColor} !important`
-        }
-      }
-    },
-    label: {
+    "label-default": {
       builder: {
         variant: 'subtitle2',
         style: {
@@ -41,7 +31,17 @@ const tableConfig = {
         }
       }
     },
-    fitLabel: {
+    "label-left-fixed": {
+      style: {
+        cells: {
+          position: 'sticky',
+          left: '0',
+          zIndex: 10,
+          backgroundColor: `${colorConfig.app.backgroundColor} !important`
+        }
+      }
+    },
+    "label-fit": {
       builder: {
         variant: 'subtitle2',
         style: {
@@ -51,16 +51,18 @@ const tableConfig = {
       style: {
         cells: {
           width: '4rem !important',
-          padding: '0.25rem 0.5rem'
+          padding: '0.25rem 0.5rem',
+          backgroundColor: `${colorConfig.app.backgroundColor} !important`
         }
       }
     },
-    verticalLabel: {
+    "label-vertical": {
       builder: {
         variant: 'subtitle2',
         style: {
           maxHeight: '6rem',
-          textAlign: 'center'
+          textAlign: 'center',
+          width: '100% !important'
         }
       },
       style: {
@@ -72,19 +74,24 @@ const tableConfig = {
         }
       }
     },
-    icon: {
+    "icon-default": {
       builder: {
         size: 'small'
       },
       style: {
         cells: {
-          width: '2.5rem !important',
-          padding: '0.25rem 0.5rem'
+          backgroundColor: `${colorConfig.app.backgroundColor} !important`
         }
       }
     },
-    tracker: {
+    "tracker-default": {
       style: {
+        cells: {
+          backgroundColor: `${colorConfig.app.backgroundColor} !important`
+        },
+        headerCells: {
+          paddingLeft: '0.5rem'
+        },
         bodyCells: {
           minWidth: '7rem',
           maxWidth: '7rem'
