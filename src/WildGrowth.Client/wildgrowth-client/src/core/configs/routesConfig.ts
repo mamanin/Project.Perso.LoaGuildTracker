@@ -1,30 +1,43 @@
-import RoutesNamesModel, { RoutesSatisfier } from "../models/common/RoutesNamesModel";
+import RoutesNamesModel, { RoutesFeaturesSatisfier } from "../models/common/RoutesNamesModel";
 
 const routesConfig = {
   APP: {
-    BASE: 'app',
-    TRACKER: 'tracker',
-    ROSTER: 'roster'
+    BASE: "app",
+    GUILD: {
+      BASE: "guild",
+      TRACKER: "tracker"
+    },
+    USER: {
+      BASE: "user",
+      ROSTER: "roster",
+      PREFERENCES: "preferences"
+    }
   },
   AUTH: {
-    BASE: 'auth',
-    LOGIN: 'login'
+    BASE: "auth",
+    LOGIN: "login"
   }
-} as RoutesNamesModel;
+} as const satisfies RoutesNamesModel;
 
 export default routesConfig;
 
-// Overkill but it was fun to implement 👍
 export const routesFeaturesConfig = {
   APP: {
-    TRACKER: [
-      "navbar:guild-selector"
-    ],
     BASE: [],
-    ROSTER: []
+    GUILD: {
+      BASE: [],
+      TRACKER: [
+        "navbar:guild-selector"
+      ]
+    },
+    USER: {
+      BASE: ["navbar:user-information"],
+      ROSTER: [],
+      PREFERENCES: []
+    }
   },
   AUTH: {
     BASE: [],
     LOGIN: []
   }
-} as const satisfies RoutesSatisfier;
+} as const satisfies RoutesFeaturesSatisfier<typeof routesConfig>;

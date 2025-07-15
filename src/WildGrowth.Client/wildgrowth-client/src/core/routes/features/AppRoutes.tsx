@@ -1,37 +1,46 @@
-import TrackChangesOutlinedIcon from '@mui/icons-material/TrackChangesOutlined';
-import ManageAccountsIcon from '@mui/icons-material/ManageAccounts';
-import ManageAccountsOutlinedIcon from '@mui/icons-material/ManageAccountsOutlined';
+import { Group, GroupOutlined, ManageAccounts, ManageAccountsOutlined, TrackChanges, TrackChangesOutlined } from '@mui/icons-material';
 import { RouteType } from '../config.ts';
 import { Navigate } from 'react-router-dom';
 import TrackerPage from '../../../views/app/TrackerPage.tsx';
 import RosterPage from '../../../views/app/RosterPage.tsx';
 import routesConfig from "../../configs/routesConfig.ts";
+import PreferencesPage from "../../../views/app/PreferencesPage.tsx";
 
 const AppRoutes: RouteType[] = [
   {
     index: true,
-    path: `/${routesConfig.APP.BASE}/${routesConfig.APP.TRACKER}`,
+    path: `/${routesConfig.APP.BASE}/${routesConfig.APP.GUILD.BASE}/${routesConfig.APP.GUILD.TRACKER}`,
     element: <TrackerPage/>,
-    state: routesConfig.APP.TRACKER,
+    state: "guild-tracker",
     sidebarProps: {
       displayText: 'Tracker',
-      icon: <TrackChangesOutlinedIcon/>,
-      iconSelected: <TrackChangesOutlinedIcon/>
+      icon: <TrackChangesOutlined/>,
+      iconSelected: <TrackChanges/>
     }
   },
   {
-    path: `/${routesConfig.APP.BASE}/${routesConfig.APP.ROSTER}`,
+    path: `/${routesConfig.APP.BASE}/${routesConfig.APP.USER.BASE}/${routesConfig.APP.USER.ROSTER}`,
     element: <RosterPage/>,
-    state: routesConfig.APP.ROSTER,
+    state: "user-roster",
     sidebarProps: {
       displayText: 'Roster',
-      icon: <ManageAccountsOutlinedIcon/>,
-      iconSelected: <ManageAccountsIcon/>
+      icon: <GroupOutlined/>,
+      iconSelected: <Group/>
     }
   },
   {
-    path: `/${routesConfig.APP.BASE}}`,
-    element: <Navigate to={`/${routesConfig.APP.BASE}/${routesConfig.APP.TRACKER}`} replace/>,
+    path: `/${routesConfig.APP.BASE}/${routesConfig.APP.USER.BASE}/${routesConfig.APP.USER.PREFERENCES}`,
+    element: <PreferencesPage/>,
+    state: "user-preferences",
+    sidebarProps: {
+      displayText: 'Preferences',
+      icon: <ManageAccountsOutlined/>,
+      iconSelected: <ManageAccounts/>
+    }
+  },
+  {
+    path: `/${routesConfig.APP.BASE}`,
+    element: <Navigate to={`/${routesConfig.APP.BASE}/${routesConfig.APP.GUILD.BASE}/${routesConfig.APP.GUILD.TRACKER}`} replace/>,
     state: routesConfig.APP.BASE
   }
 ];

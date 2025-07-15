@@ -11,6 +11,9 @@ const NavbarContentManager = () => {
   if (hasFeature(route, "navbar:guild-selector"))
     return <GuildSelector/>;
 
+  if (hasFeature(route, "navbar:user-information"))
+    return <>Todo</>;
+
   return <></>;
 };
 

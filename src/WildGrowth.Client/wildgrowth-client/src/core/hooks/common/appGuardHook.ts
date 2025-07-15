@@ -6,6 +6,7 @@ import { useAccount, useIsAuthenticated, useMsal } from "@azure/msal-react";
 import { useSelector } from "react-redux";
 import { RootState } from "../../stores/store.ts";
 import useFetchUser from "../user/fetchUserHook.ts";
+import AppRoutes from "../../routes/features/AppRoutes.tsx";
 
 const useAppGuard = () => {
   const { fetch: getUser } = useFetchUser();
@@ -76,7 +77,7 @@ const useAppGuard = () => {
       return;
 
     acquireToken()
-      .then(getUser);
+      .then(() => getUser());
   }, [account, acquireToken, getUser]);
 
   useEffect(() => {
@@ -84,7 +85,7 @@ const useAppGuard = () => {
       return;
 
     if (!inLocation(`/${routesConfig.APP.BASE}`)) {
-      redirectTo(`/${routesConfig.APP.BASE}/${routesConfig.APP.TRACKER}`);
+      redirectTo(AppRoutes.find(x => x.index)?.path ?? '/');
       return;
     }
 

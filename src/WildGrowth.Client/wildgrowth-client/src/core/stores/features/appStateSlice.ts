@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import SnackbarStateModel from '../../models/common/SnackbarStateModel.ts';
-import routesConfig from "../../configs/routesConfig.ts";
+import AppRoutes from '../../routes/features/AppRoutes.tsx';
 
 type appState = {
   pageView: string;
@@ -9,7 +9,7 @@ type appState = {
 };
 
 const initialState: appState = {
-  pageView: `/${routesConfig.APP.BASE}/${routesConfig.APP.TRACKER}`,
+  pageView: AppRoutes.find(x => x.index)?.path ?? '/',
   isSidebarCollapsed: true,
   snackbar: {
     isOpen: false
