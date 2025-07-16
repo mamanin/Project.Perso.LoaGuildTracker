@@ -1,22 +1,11 @@
-﻿type RouteValue = string | RouteSection;
-
-type RouteSection = {
-  BASE: string;
-  [key: string]: RouteValue;
+﻿type RouteConfigModel = {
+  path: string,
+  features?: string[]
 };
 
-type RoutesNamesModel = {
-  [key: string]: RouteValue;
+type RouteConfigModelSatisfier = {
+  base: RouteConfigModel;
+  [key: string]: RouteConfigModel;
 };
 
-export default RoutesNamesModel;
-
-type FeaturesSatisfier<T> = {
-  [K in keyof T]: T[K] extends string 
-    ? string[]
-    : T[K] extends infer U 
-      ? FeaturesSatisfier<U>
-      : string[]
-};
-
-export type RoutesFeaturesSatisfier<T extends RoutesNamesModel = RoutesNamesModel> = FeaturesSatisfier<T>;
+export default RouteConfigModelSatisfier;

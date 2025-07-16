@@ -3,13 +3,13 @@ import { RouteType } from '../config.ts';
 import { Navigate } from 'react-router-dom';
 import TrackerPage from '../../../views/app/TrackerPage.tsx';
 import RosterPage from '../../../views/app/RosterPage.tsx';
-import routesConfig from "../../configs/routesConfig.ts";
 import PreferencesPage from "../../../views/app/PreferencesPage.tsx";
+import { routesConfig } from '../../configs/routesConfig.ts';
 
 const AppRoutes: RouteType[] = [
   {
     index: true,
-    path: `/${routesConfig.APP.BASE}/${routesConfig.APP.GUILD.BASE}/${routesConfig.APP.GUILD.TRACKER}`,
+    path: routesConfig.appRoutes["guild-tracker"].path,
     element: <TrackerPage/>,
     state: "guild-tracker",
     sidebarProps: {
@@ -19,7 +19,7 @@ const AppRoutes: RouteType[] = [
     }
   },
   {
-    path: `/${routesConfig.APP.BASE}/${routesConfig.APP.USER.BASE}/${routesConfig.APP.USER.ROSTER}`,
+    path: routesConfig.appRoutes["user-roster"].path,
     element: <RosterPage/>,
     state: "user-roster",
     sidebarProps: {
@@ -29,7 +29,7 @@ const AppRoutes: RouteType[] = [
     }
   },
   {
-    path: `/${routesConfig.APP.BASE}/${routesConfig.APP.USER.BASE}/${routesConfig.APP.USER.PREFERENCES}`,
+    path: routesConfig.appRoutes["user-preferences"].path,
     element: <PreferencesPage/>,
     state: "user-preferences",
     sidebarProps: {
@@ -39,9 +39,9 @@ const AppRoutes: RouteType[] = [
     }
   },
   {
-    path: `/${routesConfig.APP.BASE}`,
-    element: <Navigate to={`/${routesConfig.APP.BASE}/${routesConfig.APP.GUILD.BASE}/${routesConfig.APP.GUILD.TRACKER}`} replace/>,
-    state: routesConfig.APP.BASE
+    path: `/app`,
+    element: <Navigate to={routesConfig.appRoutes["guild-tracker"].path} replace/>,
+    state: 'app-redirect',
   }
 ];
 

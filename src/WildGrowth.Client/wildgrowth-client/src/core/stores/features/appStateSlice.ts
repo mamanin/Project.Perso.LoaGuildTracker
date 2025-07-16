@@ -1,6 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import SnackbarStateModel from '../../models/common/SnackbarStateModel.ts';
-import AppRoutes from '../../routes/features/AppRoutes.tsx';
 
 type appState = {
   pageView: string;
@@ -9,7 +8,7 @@ type appState = {
 };
 
 const initialState: appState = {
-  pageView: AppRoutes.find(x => x.index)?.path ?? '/',
+  pageView: "guild-tracker",
   isSidebarCollapsed: true,
   snackbar: {
     isOpen: false
@@ -21,6 +20,7 @@ export const appStateSlice = createSlice({
   initialState,
   reducers: {
     setPageViewState: (state, action: PayloadAction<string>) => {
+      console.log("Setting page view state to:", action.payload);
       state.pageView = action.payload;
     },
     setIsSidebarCollapsedState: (state) => {

@@ -1,43 +1,31 @@
-import RoutesNamesModel, { RoutesFeaturesSatisfier } from "../models/common/RoutesNamesModel";
+import RouteConfigModelSatisfier from "../models/common/RoutesNamesModel.ts";
 
-const routesConfig = {
-  APP: {
-    BASE: "app",
-    GUILD: {
-      BASE: "guild",
-      TRACKER: "tracker"
-    },
-    USER: {
-      BASE: "user",
-      ROSTER: "roster",
-      PREFERENCES: "preferences"
-    }
+const authRoutes = {
+  base: {
+    path: "/auth"
   },
-  AUTH: {
-    BASE: "auth",
-    LOGIN: "login"
+  "login": {
+    path: "/auth/login"
   }
-} as const satisfies RoutesNamesModel;
+} satisfies RouteConfigModelSatisfier;
 
-export default routesConfig;
-
-export const routesFeaturesConfig = {
-  APP: {
-    BASE: [],
-    GUILD: {
-      BASE: [],
-      TRACKER: [
-        "navbar:guild-selector"
-      ]
-    },
-    USER: {
-      BASE: ["navbar:user-information"],
-      ROSTER: [],
-      PREFERENCES: []
-    }
+const appRoutes = {
+  base: {
+    path: "/app"
   },
-  AUTH: {
-    BASE: [],
-    LOGIN: []
+  "guild-tracker": {
+    path: "/app/guild/tracker",
+    features: ["navbar:guild-selector"]
+  },
+  "user-roster": {
+    path: "/app/user/roster"
+  },
+  "user-preferences": {
+    path: "/app/user/preferences"
   }
-} as const satisfies RoutesFeaturesSatisfier<typeof routesConfig>;
+} satisfies RouteConfigModelSatisfier;
+
+export const routesConfig = {
+  authRoutes,
+  appRoutes
+};

@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 import { InteractionStatus } from "@azure/msal-browser";
-import routesConfig from "../../configs/routesConfig.ts";
+import { routesConfig } from "../../configs/routesConfig.ts";
 import useMsalService from "./msalServiceHook.ts";
 import { useAccount, useIsAuthenticated, useMsal } from "@azure/msal-react";
 import { useSelector } from "react-redux";
 import { RootState } from "../../stores/store.ts";
 import useFetchUser from "../user/fetchUserHook.ts";
-import AppRoutes from "../../routes/features/AppRoutes.tsx";
 
 const useAppGuard = () => {
   const { fetch: getUser } = useFetchUser();
@@ -62,12 +61,12 @@ const useAppGuard = () => {
     console.log("instance", instance);
     console.log("accounts", accounts);
 
-    if (inLocation(`/${routesConfig.AUTH.LOGIN}`)) {
+    if (inLocation(routesConfig.authRoutes["login"].path)) {
       startRendering();
       return;
     }
 
-    redirectTo(`/${routesConfig.AUTH.BASE}/${routesConfig.AUTH.LOGIN}`);
+    redirectTo(routesConfig.authRoutes["login"].path);
 
     return () => stopRendering();
   }, [inProgress, isAuthenticated, accounts, instance, initializeAccount, inLocation, redirectTo, startRendering, stopRendering]);
@@ -84,8 +83,8 @@ const useAppGuard = () => {
     if (!user)
       return;
 
-    if (!inLocation(`/${routesConfig.APP.BASE}`)) {
-      redirectTo(AppRoutes.find(x => x.index)?.path ?? '/');
+    if (!inLocation(routesConfig.appRoutes.base.path)) {
+      redirectTo(routesConfig.appRoutes["guild-tracker"].path);
       return;
     }
 

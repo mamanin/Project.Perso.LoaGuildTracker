@@ -29,23 +29,23 @@ export type TableCellStyleConfigModel = {
 }
 
 export type TableConfigModelSatisfier = Partial<{
-  [K in keyof TableConfigModel]: ({
+  [key in keyof TableConfigModel]: ({
     'table': Record<string, TableStyleConfigModelSatisfier>
     'cell': Record<string, TableCellStyleConfigModelSatisfier>
-  })[K]
+  })[key]
 }>;
 
 export type TableStyleConfigModelSatisfier = Partial<{
-  [K in keyof TableStyleConfigModel]: Partial<{
-    [E in keyof TableStyleConfigModel[K]]: object;
+  [key in keyof TableStyleConfigModel]: Partial<{
+    [element in keyof TableStyleConfigModel[key]]: object;
   }>;
 }>;
 
 export type TableCellStyleConfigModelSatisfier = Partial<{
-  [K in keyof TableCellStyleConfigModel]: ({
+  [key in keyof TableCellStyleConfigModel]: ({
     'builder': Partial<LabelBuilderOptionsItem | SvgIconBuilderOptionsItem | TrackerPieSelectorBuilderOptionsItem>
     'style': Partial<{
-      [E in keyof TableCellStyleConfigModel[K]]: SxProps<Theme>
+      [element in keyof TableCellStyleConfigModel[key]]: SxProps<Theme>
     }>
-  })[K]
+  })[key]
 }>;
