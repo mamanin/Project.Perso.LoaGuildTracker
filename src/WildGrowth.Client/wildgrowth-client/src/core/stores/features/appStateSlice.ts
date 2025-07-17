@@ -20,7 +20,6 @@ export const appStateSlice = createSlice({
   initialState,
   reducers: {
     setPageViewState: (state, action: PayloadAction<string>) => {
-      console.log("Setting page view state to:", action.payload);
       state.pageView = action.payload;
     },
     setIsSidebarCollapsedState: (state) => {
