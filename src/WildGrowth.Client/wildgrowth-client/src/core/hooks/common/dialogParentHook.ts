@@ -6,7 +6,8 @@ const useDialogParent = <T extends DialogRef>() => {
 
   const handleDialog = useCallback(
     (e: React.MouseEvent<HTMLElement, MouseEvent>) => {
-      if (!dialogRef.current) return;
+      if (!dialogRef.current)
+        return;
 
       e.stopPropagation();
       dialogRef.current.openDialog();

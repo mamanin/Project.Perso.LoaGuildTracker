@@ -13,7 +13,8 @@ const useFetchGuildTracker = (guildId?: string) => {
   });
 
   useEffect(() => {
-    if (!isSuccess) return;
+    if (!isSuccess)
+      return;
 
     setTrackers(data);
   }, [isSuccess, data, setTrackers]);

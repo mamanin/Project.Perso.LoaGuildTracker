@@ -9,7 +9,8 @@ const updateTrackerItem = (characterId: string, trackerItem: TrackerItemModel, t
     (item) => item.id === characterId
   );
 
-  if (!character) return;
+  if (!character)
+    return;
 
   const trackerIndex = character.tracker.findIndex(
     (item) => item.raidType === trackerItem.raidType

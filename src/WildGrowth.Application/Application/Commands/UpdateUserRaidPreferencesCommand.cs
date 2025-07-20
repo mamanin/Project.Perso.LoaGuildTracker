@@ -63,7 +63,8 @@ public class UpdateUserRaidPreferencesCommandHandler : ICommandHandler<UpdateUse
     /// <inheritdoc />
     public async Task<Unit> HandleAsync(UpdateUserRaidPreferencesCommand command, CancellationToken cancellationToken = default)
     {
-        var user = await _userRepository.GetEntityAsync(command.EntityId, cancellationToken);
+        var user = await _userRepository
+            .GetEntityAsync(command.EntityId, cancellationToken);
 
         if (user is null)
             throw new NotFoundException(nameof(User), command.UserId);

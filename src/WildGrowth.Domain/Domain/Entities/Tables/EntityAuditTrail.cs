@@ -28,7 +28,7 @@ public record EntityAuditTrail : NotifyingTableEntity
     /// <summary>
     ///     Timestamp of the last update to the entity.
     /// </summary>
-    public required double LastUpdated { get; init; }
+    public required long LastUpdated { get; init; }
 
     /// <summary>
     ///     Create a new <see cref="EntityAuditTrail"/>.

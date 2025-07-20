@@ -23,7 +23,7 @@ public class ResetCharacterTrackerQueueSenderService : QueueSenderService, IRese
         => base.SendMessagesAsync(
             messages.Select((message, index) => new ServiceBusMessage(JsonSerializer.Serialize(message))
             {
-                ScheduledEnqueueTime = DateTimeOffset.Now.AddMinutes(index % numberPerBatch * batchDelay),
+                ScheduledEnqueueTime = DateTime.UtcNow.AddSeconds(index % numberPerBatch * batchDelay),
             }),
             cancellationToken
         );
