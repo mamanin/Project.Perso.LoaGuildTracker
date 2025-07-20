@@ -10,10 +10,10 @@ const RosterPage = () => {
   return (
     <Box className={'w-full h-full p-3 overflow-auto flex flex-col gap-8'}>
       {
-        !isTrackerLoading && <RosterTrackerTable/>
+        !isRosterLoading && <RosterView/>
       }
       {
-        !isRosterLoading && <RosterView/>
+        !isTrackerLoading && <RosterTrackerTable/>
       }
     </Box>
   );
