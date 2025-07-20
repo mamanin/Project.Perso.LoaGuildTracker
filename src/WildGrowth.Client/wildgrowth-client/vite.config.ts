@@ -35,7 +35,7 @@ export default defineConfig(({ mode }) => {
                     'azure-vendor': ['@azure/msal-browser', '@azure/msal-react', '@azure/web-pubsub-client'],
                     
                     // Utility libraries
-                    'utils-vendor': ['axios', '@tanstack/react-query', 'html-react-parser', 'events', 'ts-simple-nameof']
+                    'utils-vendor': ['axios', '@tanstack/react-query', 'events', 'ts-simple-nameof']
                 }
             }
         }
