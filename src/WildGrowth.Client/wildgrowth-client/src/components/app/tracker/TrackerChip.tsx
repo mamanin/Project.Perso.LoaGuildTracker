@@ -60,7 +60,7 @@ const TrackerChip = (props: TrackerLabelProps) => {
 };
 
 const useTrackerChip = (options: CharacterTrackerOptionsModel, trackerItem: TrackerItemModel) => {
-  const [trackerItemSetup, setTrackerItemSetup] = useState<TrackerItemModel>(trackerItem);
+  const [trackerItemSetup, setTrackerItemSetup] = useState<TrackerItemModel>(trackerItem); // TODO: RETREIVE FROM useTrackerPieSelector
   const [advancementOption, setAdvancementOption] = useState<ProgressOptionModel | undefined>(undefined);
 
   useEffect(
