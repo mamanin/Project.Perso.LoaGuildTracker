@@ -24,11 +24,10 @@ jobs:
         displayName: "Install dependencies"
         workingDirectory: "${{ parameters.clientPath }}"
 
-      # TODO
-      # # Run ESLint for code quality checks
-      # - script: npm run lint
-      #   displayName: "Run ESLint"
-      #   workingDirectory: "${{ parameters.clientPath }}"
+      # Run ESLint for code quality checks
+      - script: npm run lint
+        displayName: "Run ESLint"
+        workingDirectory: "${{ parameters.clientPath }}"
 
       # Build the frontend application
       - script: npm run build

@@ -5,7 +5,7 @@ using WildGrowth.Repositories.Tables;
 
 namespace WildGrowth.Application.Queries;
 
-public class GetGuildsQuery : InjectableUserIdRequest, IQuery<Dictionary<Guid, string>>;
+public class GetGuildsQuery : InjectableClaimRequest, IQuery<Dictionary<Guid, string>>;
 
 /// <summary>
 ///     Validator for the <see cref="GetGuildsQuery"/>.
@@ -13,10 +13,10 @@ public class GetGuildsQuery : InjectableUserIdRequest, IQuery<Dictionary<Guid, s
 public class GetGuildsQueryValidator : AbstractValidator<GetGuildsQuery>
 {
     public GetGuildsQueryValidator(
-        InjectableUserIdRequestValidator injectableUserIdRequestValidator)
+        InjectableClaimRequestValidator injectableClaimRequestValidator)
     {
-        RuleFor(x => x as InjectableUserIdRequest)
-            .SetValidator(injectableUserIdRequestValidator);
+        RuleFor(x => x as InjectableClaimRequest)
+            .SetValidator(injectableClaimRequestValidator);
     }
 }
 

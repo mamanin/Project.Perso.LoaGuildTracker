@@ -2,33 +2,33 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import CharacterDisplayModel from "../../models/roster/CharacterDisplayModel.ts";
 
 type rosterState = {
-  rosterCharacters: CharacterDisplayModel[];
+  roster: CharacterDisplayModel[];
 };
 
 const initialState: rosterState = {
-  rosterCharacters: []
+  roster: []
 };
 
 export const rosterStateSlice = createSlice({
   name: 'rosterState',
   initialState,
   reducers: {
-    setRosterCharacters: (state, action: PayloadAction<CharacterDisplayModel[]>) => {
-      state.rosterCharacters = action.payload;
+    setRosterState: (state, action: PayloadAction<CharacterDisplayModel[]>) => {
+      state.roster = action.payload;
     },
-    addRosterCharacter: (state, action: PayloadAction<CharacterDisplayModel>) => {
-      state.rosterCharacters = state.rosterCharacters.concat([action.payload]);
+    addCharacterToRosterState: (state, action: PayloadAction<CharacterDisplayModel>) => {
+      state.roster = state.roster.concat([action.payload]);
     },
-    updateRosterCharacter: (state, action: PayloadAction<CharacterDisplayModel>) => {
-      state.rosterCharacters = state.rosterCharacters.map((x) => x.id === action.payload.id ? action.payload : x);
+    updateCharacterInRosterState: (state, action: PayloadAction<CharacterDisplayModel>) => {
+      state.roster = state.roster.map((x) => x.id === action.payload.id ? action.payload : x);
     }
   }
 });
 
 export const {
-  setRosterCharacters,
-  addRosterCharacter,
-  updateRosterCharacter
+  setRosterState,
+  addCharacterToRosterState,
+  updateCharacterInRosterState
 } = rosterStateSlice.actions;
 
 export default rosterStateSlice.reducer;

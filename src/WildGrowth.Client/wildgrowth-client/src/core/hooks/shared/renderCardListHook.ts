@@ -4,10 +4,13 @@ const useRenderCardList = (minWidth: number) => {
   const [itemsPerRow, setItemsPerRow] = useState<number>(0);
   const containerId = useId() + '-container';
 
-  const renderItemsPerRow = useCallback(() => {
-    const containerWidth = document.getElementById(containerId)?.clientWidth ?? 0;
-    setItemsPerRow(Math.floor(containerWidth / (minWidth)));
-  }, [containerId, minWidth]);
+  const renderItemsPerRow = useCallback(
+    () => {
+      const containerWidth = document.getElementById(containerId)?.clientWidth ?? 0;
+      setItemsPerRow(Math.floor(containerWidth / (minWidth)));
+    },
+    [containerId, minWidth]
+  );
 
   useLayoutEffect(() => {
     renderItemsPerRow();

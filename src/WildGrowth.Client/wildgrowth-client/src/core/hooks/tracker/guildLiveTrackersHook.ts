@@ -5,8 +5,8 @@ import PubSubEventModel from "../../models/common/PubSubEventModel.ts";
 import { useQuery } from "@tanstack/react-query";
 import { guildService } from "../../services/guildService.ts";
 
-const useGuildLiveTrackers = (guildId: string | null) => {
-  const { startConnection } = useWebSocket();
+const useGuildLiveTrackers = (guildId?: string) => {
+  const { startConnection, closeConnection } = useWebSocket();
   const { liveTrackerEvent } = useTrackerHandler();
 
   const { isLoading, data, isSuccess } = useQuery({
@@ -23,11 +23,12 @@ const useGuildLiveTrackers = (guildId: string | null) => {
     startConnection(
       data,
       (e) => liveTrackerEvent(e.message.data as PubSubEventModel)
-    ).catch(); // TODO
+    );
   }, [isSuccess, data, liveTrackerEvent, startConnection]);
 
   return {
-    isLoading
+    isLoading,
+    closeConnection
   };
 };
 

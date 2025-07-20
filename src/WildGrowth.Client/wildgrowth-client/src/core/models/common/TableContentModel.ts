@@ -1,8 +1,8 @@
-type TableContentModel<B, D extends object> = {
+type TableContentModel<TData extends object, TStart, TOptions> = {
   key: string;
-  start: B;
-  options: unknown;
-  data: D[];
+  data: TData[];
+  start?: TStart;
+  options?: TOptions;
 }
 
 export default TableContentModel;

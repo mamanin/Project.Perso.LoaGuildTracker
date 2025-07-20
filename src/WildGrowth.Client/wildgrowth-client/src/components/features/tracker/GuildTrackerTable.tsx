@@ -1,5 +1,5 @@
 import DataTable from '../../shared/DataTable.tsx';
-import { startCol, trackerTableOption } from '../../../core/options/trackerTableOption.ts';
+import getGuildTrackerTableOption, { startCol } from '../../../core/options/guildTrackerTableOptions.ts';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../core/stores/store.ts';
 import { configStateSelector } from '../../../core/stores/selectors/configStateSelector.ts';
@@ -7,16 +7,12 @@ import { trackerStateSelector } from "../../../core/stores/selectors/trackerStat
 import { TableCell, Theme } from "@mui/material";
 import { SxProps } from "@mui/system";
 
-const TrackerTable = () => {
-  const { isSelecting } = useSelector((state: RootState) => state.trackerState);
-  const raidsColumns = useSelector(
-    (state: RootState) => configStateSelector.getTrackerRaidsColumns(state));
-  const trackerData = useSelector(
-    (state: RootState) => trackerStateSelector.getTrackerData(state));
+const GuildTrackerTable = () => {
+  const { isSelecting, raidsColumns, trackerData } = useGuildTrackerTable();
 
   return trackerData && (
     <DataTable
-      options={trackerTableOption(raidsColumns)}
+      options={getGuildTrackerTableOption(raidsColumns)}
       content={trackerData}
       hideOverflow={isSelecting}
       startHeaderCell={
@@ -46,4 +42,18 @@ const TrackerTable = () => {
   );
 };
 
-export default TrackerTable;
+const useGuildTrackerTable = () => {
+  const { isSelecting } = useSelector((state: RootState) => state.trackerState);
+  const raidsColumns = useSelector(
+    (state: RootState) => configStateSelector.getTrackerRaidsColumns(state));
+  const trackerData = useSelector(
+    (state: RootState) => trackerStateSelector.getGuildTrackerData(state));
+
+  return {
+    isSelecting,
+    raidsColumns,
+    trackerData
+  };
+};
+
+export default GuildTrackerTable;

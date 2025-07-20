@@ -1,4 +1,4 @@
-import { createElement } from 'react';
+import { createElement, FunctionComponent, ReactElement } from 'react';
 import TrackerPieSelectorManager from '../../components/app/tracker/TrackerPieSelectorManager.tsx';
 import TableCellModel from '../models/common/TableCellModel.ts';
 import CharacterTrackerDisplayModel from '../models/tracker/CharacterTrackerDisplayModel.ts';
@@ -11,7 +11,7 @@ const build = (cell: TableCellModel<CharacterTrackerDisplayModel>, options: Char
   createElement(TrackerPieSelectorManager, {
     cell: cell,
     options: options
-  });
+  }) as ReactElement<object, FunctionComponent<object>>;
 
 export const trackerPieSelectorBuilder = {
   build

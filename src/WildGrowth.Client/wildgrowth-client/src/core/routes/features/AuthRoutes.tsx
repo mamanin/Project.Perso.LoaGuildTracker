@@ -1,19 +1,13 @@
 ﻿import { RouteType } from '../config.ts';
 import LoginPage from '../../../views/auth/LoginPage.tsx';
-import routesConfig from "../../configs/routesConfig.ts";
-import RegisterPage from "../../../views/auth/RegisterPage.tsx";
+import { routesConfig } from '../../configs/routesConfig.ts';
 
 const AuthRoutes: RouteType[] = [
   {
     index: true,
-    path: `/${routesConfig.AUTH.BASE}/${routesConfig.AUTH.LOGIN}`,
+    path: routesConfig.authRoutes["login"].path,
     element: <LoginPage/>,
-    state: routesConfig.AUTH.LOGIN
-  },
-  {
-    path: `/${routesConfig.AUTH.BASE}/${routesConfig.AUTH.REGISTER}`,
-    element: <RegisterPage/>,
-    state: routesConfig.AUTH.REGISTER
+    state: "login"
   }
 ];
 

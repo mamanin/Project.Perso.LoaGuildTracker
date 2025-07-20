@@ -105,6 +105,7 @@ input[type=number] {
   -3px -3px 15px -6px #000000;
 }
 
+/* TODO: fix + small/big icon */
 .icon-hover-shadow {
   position: relative;
 }
@@ -113,10 +114,6 @@ input[type=number] {
   position: absolute;
   content: "";
   background-color: #3d3d3d;
-  /*
-    1.5 rem : icon size (24px)
-    2.5 rem : shadow size (40px)
-  */
   transform: translate(
     calc((1.5rem - 2.5rem) / 2),
     calc((1.5rem - 2.5rem) / 2 + 0.07rem)

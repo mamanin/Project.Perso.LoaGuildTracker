@@ -1,32 +1,31 @@
-import RoutesNamesModel, { RoutesSatisfier } from "../models/common/RoutesNamesModel";
+import RouteConfigModelSatisfier from "../models/common/RoutesNamesModel.ts";
 
-const routesConfig = Object.freeze({
-  APP: {
-    BASE: 'app',
-    TRACKER: 'tracker',
-    ROSTER: 'roster'
+const authRoutes = {
+  base: {
+    path: "/auth"
   },
-  AUTH: {
-    BASE: 'auth',
-    LOGIN: 'login',
-    REGISTER: 'register'
+  "login": {
+    path: "/auth/login"
   }
-} as RoutesNamesModel);
+} satisfies RouteConfigModelSatisfier;
 
-export default routesConfig;
-
-// Overkill but it was fun to implement 👍
-export const routesFeaturesConfig = Object.freeze({
-  APP: {
-    TRACKER: [
-      "navbar:guild-selector"
-    ],
-    BASE: [],
-    ROSTER: []
+const appRoutes = {
+  base: {
+    path: "/app"
   },
-  AUTH: {
-    BASE: [],
-    LOGIN: [],
-    REGISTER: []
+  "guild-tracker": {
+    path: "/app/guild/tracker",
+    features: ["navbar:guild-selector"]
+  },
+  "user-roster": {
+    path: "/app/user/roster"
+  },
+  "user-preferences": {
+    path: "/app/user/preferences"
   }
-} as const satisfies RoutesSatisfier);
+} satisfies RouteConfigModelSatisfier;
+
+export const routesConfig = {
+  authRoutes,
+  appRoutes
+};

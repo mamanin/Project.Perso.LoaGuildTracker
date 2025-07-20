@@ -1,7 +1,7 @@
 ﻿import { useQuery } from "@tanstack/react-query";
 import { snackbarError } from "../../utils/snackbarUtil.ts";
 import { useDispatch } from "react-redux";
-import { setClasses } from "../../stores/features/configStateSlice.ts";
+import { setClassesState } from "../../stores/features/configStateSlice.ts";
 import { configService } from "../../services/configService.ts";
 import { useEffect } from "react";
 
@@ -22,7 +22,7 @@ const useFetchClasses = () => {
       return;
     }
 
-    dispatch(setClasses(data));
+    dispatch(setClassesState(data));
   }, [data, dispatch, isLoading, isSuccess]);
 
   return {

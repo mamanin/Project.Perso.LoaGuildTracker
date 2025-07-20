@@ -10,10 +10,10 @@ import { useSelector } from "react-redux";
 import { RootState } from "../../../core/stores/store.ts";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import UpsertCharacterOptionsModel from "../../../core/models/roster/UpsertCharacterOptionsModel.ts";
-import useCreateCharacter from "../../../core/hooks/roster/createCharacterHook.ts";
-import useUpdateCharacter from "../../../core/hooks/roster/updateCharacterHook.ts";
+import useCreateCharacter from "../../../core/hooks/character/createCharacterHook.ts";
+import useUpdateCharacter from "../../../core/hooks/character/updateCharacterHook.ts";
 import { upsertCharacterOptions } from "../../../core/options/upsertCharacterOptions.ts";
-import useCharacterFormModel from "../../../core/hooks/roster/characterFormHook.ts";
+import useCharacterFormModel from "../../../core/hooks/character/characterFormHook.ts";
 
 type UpsertCharacterCardProps = {
   isCreationCard?: boolean;

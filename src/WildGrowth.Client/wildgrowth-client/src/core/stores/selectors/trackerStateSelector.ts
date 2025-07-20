@@ -3,32 +3,69 @@ import { RootState } from "../store.ts";
 import TableContentModel from "../../models/common/TableContentModel.ts";
 import CharacterTrackerDisplayModel from "../../models/tracker/CharacterTrackerDisplayModel.ts";
 import TrackerBodyItemModel from "../../models/tracker/TrackerBodyItemModel.ts";
+import CharacterTrackerOptionsModel from "../../models/tracker/CharacterTrackerOptionsModel.ts";
 
-const getTrackerData = createSelector(
+const getRosterTrackerData = createSelector(
   [
-    (state: RootState) => state.trackerState.userTracker,
-    (state: RootState) => state.trackerState.guildMemberTrackers ?? []
+    (state: RootState) => state.trackerState.trackers[0]
   ],
-  (userTracker, guildMemberTrackers): TableContentModel<TrackerBodyItemModel, CharacterTrackerDisplayModel>[] =>
-    !userTracker
-      ? []
-      : (
-        [userTracker, ...guildMemberTrackers]
-          .map((tracker, index) => ({
-            key: tracker.userId,
-            start: {
-              pseudo: tracker.pseudo,
-              order: tracker.order,
-              style: {}
-            },
-            options: {
-              isEditable: index === 0
-            },
-            data: tracker.characters
-          }))
-      )
+  (userTracker): TableContentModel<CharacterTrackerDisplayModel, never, CharacterTrackerOptionsModel>[] =>
+    userTracker
+      ? [
+        {
+          key: userTracker.userId,
+          data: userTracker.characters,
+          options: {
+            isEditable: true,
+            targetedTracker: "character-tracker"
+          }
+        }
+      ]
+      : []
+);
+
+const getResetTrackerData = createSelector(
+  [
+    (state: RootState) => state.trackerState.trackers[0]
+  ],
+  (userResetTracker): TableContentModel<CharacterTrackerDisplayModel, never, CharacterTrackerOptionsModel>[] =>
+    userResetTracker
+      ? [
+        {
+          key: userResetTracker.userId,
+          data: userResetTracker.characters,
+          options: {
+            isEditable: true,
+            targetedTracker: "character-reset-tracker"
+          }
+        }
+      ]
+      : []
+);
+
+const getGuildTrackerData = createSelector(
+  [
+    (state: RootState) => state.trackerState.trackers
+  ],
+  (trackers): TableContentModel<CharacterTrackerDisplayModel, TrackerBodyItemModel, CharacterTrackerOptionsModel>[] =>
+    trackers
+      .map((item, index) => ({
+        key: item.userId,
+        data: item.characters,
+        start: {
+          pseudo: item.pseudo,
+          order: item.order,
+          style: {}
+        },
+        options: {
+          isEditable: index === 0,
+          targetedTracker: "character-tracker"
+        }
+      }))
 );
 
 export const trackerStateSelector = {
-  getTrackerData
+  getRosterTrackerData,
+  getResetTrackerData,
+  getGuildTrackerData
 };

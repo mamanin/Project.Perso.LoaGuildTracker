@@ -1,20 +1,11 @@
-﻿type RoutesNamesModel = {
-  APP: {
-    BASE: string;
-    TRACKER: string;
-    ROSTER: string;
-  };
-  AUTH: {
-    BASE: string;
-    LOGIN: string;
-    REGISTER: string;
-  };
+﻿type RouteConfigModel = {
+  path: string,
+  features?: string[]
 };
 
-export default RoutesNamesModel;
-
-export type RoutesSatisfier = {
-  [BR in keyof RoutesNamesModel]: {
-    [Key in keyof RoutesNamesModel[BR]]: string[];
-  };
+type RouteConfigModelSatisfier = {
+  base: RouteConfigModel;
+  [key: string]: RouteConfigModel;
 };
+
+export default RouteConfigModelSatisfier;

@@ -13,7 +13,7 @@ namespace WildGrowth.Application.Commands;
 /// <summary>
 ///     Command to get or create a user.
 /// </summary>
-public class GetOrCreateUserCommand : InjectableUserIdRequest, IEntityAuditTrailCommand<UserResponse>
+public class GetOrCreateUserCommand : InjectableClaimRequest, IEntityAuditTrailCommand<UserResponse>
 {
     /// <inheritdoc />
     public override bool RetrievePseudo => true;
@@ -31,10 +31,10 @@ public class GetOrCreateUserCommand : InjectableUserIdRequest, IEntityAuditTrail
 public class GetOrCreateUserCommandValidator : AbstractValidator<GetOrCreateUserCommand>
 {
     public GetOrCreateUserCommandValidator(
-        InjectableUserIdRequestValidator injectableUserIdRequestValidator)
+        InjectableClaimRequestValidator injectableClaimRequestValidator)
     {
-        RuleFor(x => x as InjectableUserIdRequest)
-            .SetValidator(injectableUserIdRequestValidator);
+        RuleFor(x => x as InjectableClaimRequest)
+            .SetValidator(injectableClaimRequestValidator);
     }
 }
 

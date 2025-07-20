@@ -2,9 +2,10 @@ import { Box } from '@mui/material';
 import { useSelector } from "react-redux";
 import { RootState } from "../../core/stores/store.ts";
 import Loader from "../../components/shared/Loader.tsx";
-import TrackerTable from "../../components/app/tracker/TrackerTable.tsx";
+import GuildTrackerTable from "../../components/features/tracker/GuildTrackerTable.tsx";
 import useFetchGuildTracker from "../../core/hooks/tracker/fetchGuildTrackerHook.ts";
-import useGuildLiveTrackers from "../../core/hooks/tracker/useGuildLiveTrackers.ts";
+import useGuildLiveTrackers from "../../core/hooks/tracker/guildLiveTrackersHook.ts";
+import { useEffect } from "react";
 
 const TrackerPage = () => {
   const { isLoading, disableScroll, canRenderTable } = useTrackerPage();
@@ -19,7 +20,7 @@ const TrackerPage = () => {
         isLoading
           ? <Loader/>
           : canRenderTable
-            ? <TrackerTable/>
+            ? <GuildTrackerTable/>
             : <></>
       }
     </Box>
@@ -29,15 +30,19 @@ const TrackerPage = () => {
 const useTrackerPage = () => {
   const { guildId } = useSelector((state: RootState) => state.guildState);
   const { isSelecting } = useSelector((state: RootState) => state.trackerState);
-  const { userTracker } = useSelector((state: RootState) => state.trackerState);
+  const { trackers } = useSelector((state: RootState) => state.trackerState);
 
   const { isLoading } = useFetchGuildTracker(guildId);
-  useGuildLiveTrackers(guildId);
+  const { closeConnection } = useGuildLiveTrackers(guildId);
+
+  useEffect(() => {
+    return () => closeConnection();
+  }, [closeConnection]);
 
   return {
     isLoading,
     disableScroll: isSelecting,
-    canRenderTable: guildId && userTracker
+    canRenderTable: (guildId && trackers.length > 0)
   };
 };
 

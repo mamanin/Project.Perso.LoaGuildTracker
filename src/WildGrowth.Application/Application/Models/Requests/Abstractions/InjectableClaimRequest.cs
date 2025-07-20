@@ -12,13 +12,12 @@ namespace WildGrowth.Application.Models.Requests.Abstractions;
 ///         <cref>OidInjectorHandlerRouteHandlerBuilderExtensions.InjectObjectId</cref>
 ///     </see>
 /// </summary>
-public abstract class InjectableUserIdRequest
+public abstract class InjectableClaimRequest
 {
     /// <summary>
     ///     The user id to inject from the <see cref="ClaimsPrincipal"/> present in the token.
     /// </summary>
-    [BindNever]
-    public string? SubClaim { get; set; }
+    public string? SubClaim { get; private set; }
 
     /// <summary>
     ///     The user id of the current user.
@@ -29,8 +28,7 @@ public abstract class InjectableUserIdRequest
     /// <summary>
     ///     The name of the user to inject from the <see cref="ClaimsPrincipal"/> present in the token.
     /// </summary>
-    [BindNever]
-    public string? NameClaim { get; set; }
+    public string? NameClaim { get; private set; }
 
     /// <summary>
     ///     The pseudo of the current user.
@@ -42,14 +40,25 @@ public abstract class InjectableUserIdRequest
     ///     Indicates if the request should retrieve the pseudo of the user.
     /// </summary>
     public virtual bool RetrievePseudo => false;
+
+    /// <summary>
+    ///     Sets the claims for the request.
+    /// </summary>
+    /// <param name="subClaim"></param>
+    /// <param name="nameClaim"></param>
+    public void SetClaims(string subClaim, string? nameClaim = null)
+    {
+        SubClaim = subClaim;
+        NameClaim = nameClaim;
+    }
 }
 
 /// <summary>
-///     Validator for the <see cref="InjectableUserIdRequest"/>.
+///     Validator for the <see cref="InjectableClaimRequest"/>.
 /// </summary>
-public class InjectableUserIdRequestValidator : AbstractValidator<InjectableUserIdRequest>
+public class InjectableClaimRequestValidator : AbstractValidator<InjectableClaimRequest>
 {
-    public InjectableUserIdRequestValidator()
+    public InjectableClaimRequestValidator()
     {
         RuleFor(x => x.SubClaim)
             .Must(x => !string.IsNullOrWhiteSpace(x))

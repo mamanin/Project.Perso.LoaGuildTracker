@@ -10,17 +10,17 @@ namespace WildGrowth.Application.Queries;
 /// <summary>
 ///     Query to get the user characters
 /// </summary>
-public class GetCharactersQuery : InjectableUserIdRequest, IQuery<IEnumerable<CharacterResponse>>;
+public class GetCharactersQuery : InjectableClaimRequest, IQuery<IEnumerable<CharacterResponse>>;
 
 /// <summary>
 ///     Validator for the <see cref="GetCharactersQuery"/>.
 /// </summary>
 public class GetCharactersQueryValidator : AbstractValidator<GetCharactersQuery>
 {
-    public GetCharactersQueryValidator(InjectableUserIdRequestValidator injectableUserIdRequestValidator)
+    public GetCharactersQueryValidator(InjectableClaimRequestValidator injectableClaimRequestValidator)
     {
-        RuleFor(x => x as InjectableUserIdRequest)
-            .SetValidator(injectableUserIdRequestValidator);
+        RuleFor(x => x as InjectableClaimRequest)
+            .SetValidator(injectableClaimRequestValidator);
     }
 }
 

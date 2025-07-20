@@ -17,18 +17,18 @@ export const configStateSlice = createSlice({
   name: 'configState',
   initialState,
   reducers: {
-    setClasses: (state, action: PayloadAction<ConfigurationListModel<ClassModel>>) => {
+    setClassesState: (state, action: PayloadAction<ConfigurationListModel<ClassModel>>) => {
       state.classes = action.payload.items;
     },
-    setRaids: (state, action: PayloadAction<ConfigurationListModel<RaidModel>>) => {
+    setRaidsState: (state, action: PayloadAction<ConfigurationListModel<RaidModel>>) => {
       state.raids = action.payload.items;
     }
   }
 });
 
 export const {
-  setClasses,
-  setRaids
+  setClassesState,
+  setRaidsState
 } = configStateSlice.actions;
 
 export default configStateSlice.reducer;

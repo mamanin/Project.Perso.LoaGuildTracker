@@ -1,43 +1,36 @@
 import { useEffect, useState } from 'react';
-import { OverridableComponent } from '@mui/material/OverridableComponent';
-import { createSvgIcon, SvgIconTypeMap } from '@mui/material';
-import { getSvgFromUrl } from '../../core/utils/svgUtil.ts';
+import { SvgIcon } from '@mui/material';
 
 type CustomSvgIconProps = {
   url?: string;
-  size?: "small" | "medium";
+  size?: "small" | "medium" | "large";
 }
 
 const CustomSvgIcon = (props: CustomSvgIconProps) => {
-  const { ClassIcon } = useCustomSvgIcon(props.url);
+  const { svgIcon } = useCustomSvgIcon(props.url);
 
-  return ClassIcon && (
-    <ClassIcon
-      fontSize={props.size || 'medium'}/>
+  return svgIcon && (
+    <SvgIcon
+      fontSize={props.size ?? "medium"}>
+      <g dangerouslySetInnerHTML={{ __html: svgIcon }}></g>
+    </SvgIcon>
   );
 };
 
 const useCustomSvgIcon = (url?: string) => {
-  const [ClassIcon, setClassIcon] = useState<OverridableComponent<SvgIconTypeMap> & {
-    muiName: string
-  } | undefined>(undefined);
+  const [svgIcon, setSvgIcon] = useState<string | null>(null);
 
   useEffect(() => {
     if (!url)
       return;
 
-    const iconName = url.match(/\/([^/]+)\.svg/)?.[1];
-
-    if (!iconName)
-      return;
-
-    getSvgFromUrl(url)
-      .then(svg =>
-        setClassIcon(createSvgIcon(svg, iconName)));
+    fetch(url)
+      .then(response => response.text())
+      .then(setSvgIcon);
   }, [url]);
 
   return {
-    ClassIcon
+    svgIcon
   };
 };
 

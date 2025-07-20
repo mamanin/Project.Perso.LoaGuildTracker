@@ -10,7 +10,7 @@ namespace WildGrowth.Application.Queries;
 /// <summary>
 ///     Query to get the tracker reset preferences for a user.
 /// </summary>
-public class GetTrackerResetPreferencesQuery : InjectableUserIdRequest, IQuery<UserTrackerResponse>;
+public class GetTrackerResetPreferencesQuery : InjectableClaimRequest, IQuery<UserTrackerResponse>;
 
 /// <summary>
 ///     Validator for the <see cref="GetTrackerResetPreferencesQuery"/>.
@@ -18,10 +18,10 @@ public class GetTrackerResetPreferencesQuery : InjectableUserIdRequest, IQuery<U
 public class GetTrackerResetPreferencesQueryValidator : AbstractValidator<GetTrackerResetPreferencesQuery>
 {
     public GetTrackerResetPreferencesQueryValidator(
-        InjectableUserIdRequestValidator injectableUserIdRequestValidator)
+        InjectableClaimRequestValidator injectableClaimRequestValidator)
     {
-        RuleFor(x => x as InjectableUserIdRequest)
-            .SetValidator(injectableUserIdRequestValidator);
+        RuleFor(x => x as InjectableClaimRequest)
+            .SetValidator(injectableClaimRequestValidator);
     }
 }
 

@@ -1,30 +1,29 @@
 import SelectInputField from "../../shared/SelectInputField.tsx";
-import { useCallback, useMemo } from "react";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../core/stores/store.ts";
-import RegisterGuildDialog from "../dialogs/RegisterGuildDialog/RegisterGuildDialog.tsx";
+import RegisterGuildDialog from "../dialogs/RegisterGuildDialog.tsx";
 import { Box, MenuItem } from "@mui/material";
 import SettingsIcon from '@mui/icons-material/Settings';
-import zIndexConfig from "../../../core/configs/zIndexConfig.ts";
 import useDialogParent from "../../../core/hooks/common/dialogParentHook.ts";
 import useFetchGuilds from "../../../core/hooks/guild/fetchGuildsHook.ts";
 import useGuildHandler from "../../../core/stores/handlers/guildHandler.ts";
 import GuildDialogRef from "../../../core/models/guild/GuildDialogRef.ts";
+import { useMemo } from "react";
 
 const GuildSelector = () => {
   const { dialogRef: registerGuildDialog, handleDialog: handleRegisterGuildDialog } = useDialogParent<GuildDialogRef>();
-  const { isLoading, currentGuild, guildOptions, selectGuild } = useGuildSelector();
+  const { isLoading, currentGuildId, guildOptions, selectGuild } = useGuildSelector();
 
-  return !isLoading && (
+  return !isLoading && guildOptions && (
     <>
       <SelectInputField<string>
-        value={currentGuild?.value}
+        value={currentGuildId}
         options={guildOptions}
         setValueAction={selectGuild}
         placeholder={'Select a guild...'}
         actions={(
           <Box
-            className="clickable icon-hover-shadow flex justify-center ml-3"
+            className="clickable icon-hover-shadow mb-[0.25rem]"
             onClick={handleRegisterGuildDialog}>
             <SettingsIcon
               fontSize="small"/>
@@ -33,10 +32,7 @@ const GuildSelector = () => {
         additionalItems={[
           <MenuItem
             key={'addGuild'}
-            onClick={handleRegisterGuildDialog}
-            sx={{
-              zIndex: zIndexConfig.frontChild
-            }}>
+            onClick={handleRegisterGuildDialog}>
             +
           </MenuItem>
         ]}
@@ -45,9 +41,7 @@ const GuildSelector = () => {
         }}/>
 
       <RegisterGuildDialog
-        ref={registerGuildDialog}
-        selectedGuild={currentGuild}
-        setSelectedGuild={option => selectGuild(option.value)}/>
+        ref={registerGuildDialog}/>
     </>
   );
 };
@@ -58,21 +52,18 @@ const useGuildSelector = () => {
   const { isLoading } = useFetchGuilds();
   const { selectGuild } = useGuildHandler();
 
-  const selectHandler = useCallback(
-    (value: string | undefined) => selectGuild(value ?? null),
-    [selectGuild]
-  );
-
-  const currentGuild = useMemo(
-    () => guildOptions.find(g => g.value === guildId),
+  const currentGuildId = useMemo(
+    () => guildOptions.find(x => x.value === guildId)
+      ? guildId
+      : undefined,
     [guildId, guildOptions]
   );
 
   return {
     isLoading,
-    currentGuild,
+    currentGuildId,
     guildOptions,
-    selectGuild: selectHandler
+    selectGuild
   };
 };
 

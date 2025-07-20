@@ -5,12 +5,12 @@ import { RootState } from '../../core/stores/store';
 import { closeSnackbarState } from '../../core/stores/features/appStateSlice';
 
 const SnackBar = () => {
-  const { snackbarState, handleClose } = useSnackBar();
+  const { snackbar, handleClose } = useSnackBar();
 
   return (
     <Snackbar
       className={'min-w-[16rem]'}
-      open={snackbarState.isOpen}
+      open={snackbar.isOpen}
       autoHideDuration={2000}
       onClose={handleClose}
       anchorOrigin={{
@@ -22,8 +22,8 @@ const SnackBar = () => {
         elevation={6}
         variant="filled"
         onClose={handleClose}
-        severity={snackbarState.type}>
-        {snackbarState.label}
+        severity={snackbar.type}>
+        {snackbar.label}
       </MuiAlert>
     </Snackbar>
 
@@ -31,7 +31,7 @@ const SnackBar = () => {
 };
 
 const useSnackBar = () => {
-  const { snackbarState } = useSelector((state: RootState) => state.appState);
+  const { snackbar } = useSelector((state: RootState) => state.appState);
 
   const dispatch = useDispatch();
 
@@ -40,7 +40,7 @@ const useSnackBar = () => {
   };
 
   return {
-    snackbarState,
+    snackbar,
     handleClose
   };
 };

@@ -34,6 +34,8 @@ const useAxios = () => {
           try {
             const token = await acquireToken();
 
+            console.log("token refreshed", token);
+
             if (originalRequest.headers)
               originalRequest.headers.Authorization = `Bearer ${token}`;
 

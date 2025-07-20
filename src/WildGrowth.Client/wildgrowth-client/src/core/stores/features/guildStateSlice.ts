@@ -3,44 +3,36 @@ import GuildOptionsModel from "../../models/guild/GuildOptionsModel.ts";
 import constantsConfig from "../../configs/constantsConfig.ts";
 
 type guildState = {
-  guildId: string | null,
+  guildId?: string | undefined,
   guildOptions: GuildOptionsModel[],
-  charactersInGuild: string[]
 };
 
 const initialState: guildState = {
-  guildId: localStorage.getItem(constantsConfig.localStorage.guildKey) === "undefined"
-    ? null
-    : localStorage.getItem(constantsConfig.localStorage.guildKey),
-  guildOptions: [],
-  charactersInGuild: []
+  guildId: localStorage.getItem(constantsConfig.localStorage.guildKey) ?? undefined,
+  guildOptions: []
 };
 
 export const guildStateSlice = createSlice({
   name: 'guildState',
   initialState,
   reducers: {
-    setGuildId: (state, action: PayloadAction<string | null>) => {
+    setGuildIdState: (state, action: PayloadAction<string | undefined>) => {
       state.guildId = action.payload;
 
-      if (state.guildId !== null)
+      if (state.guildId)
         localStorage.setItem(constantsConfig.localStorage.guildKey, state.guildId);
       else
         localStorage.removeItem(constantsConfig.localStorage.guildKey);
     },
-    setGuildOptions: (state, action: PayloadAction<GuildOptionsModel[]>) => {
+    setGuildOptionsState: (state, action: PayloadAction<GuildOptionsModel[]>) => {
       state.guildOptions = action.payload;
-    },
-    setCharactersInGuild: (state, action: PayloadAction<string[]>) => {
-      state.charactersInGuild = action.payload;
     }
   }
 });
 
 export const {
-  setGuildId,
-  setGuildOptions,
-  setCharactersInGuild
+  setGuildIdState,
+  setGuildOptionsState
 } = guildStateSlice.actions;
 
 export default guildStateSlice.reducer;

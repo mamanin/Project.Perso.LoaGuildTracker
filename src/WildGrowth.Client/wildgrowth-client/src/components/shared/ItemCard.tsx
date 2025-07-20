@@ -1,5 +1,5 @@
 import zIndexConfig from '../../core/configs/zIndexConfig.ts';
-import React, { useState } from 'react';
+import { ReactElement, useState } from 'react';
 import { Box } from '@mui/material';
 import ClickHandler from './ClickHandler.tsx';
 import EditIcon from '@mui/icons-material/Edit';
@@ -16,7 +16,7 @@ type ItemCardProps = {
   saveChanges: () => void;
   validation: ValidationResultModel;
   cancelChanges: () => void;
-  children: (isEditing: boolean) => React.JSX.Element | undefined;
+  children: (isEditing: boolean) => ReactElement | undefined;
 }
 
 const ItemCard = (props: ItemCardProps) => {

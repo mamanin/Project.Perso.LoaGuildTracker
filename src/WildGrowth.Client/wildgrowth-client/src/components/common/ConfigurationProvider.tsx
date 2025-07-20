@@ -1,9 +1,9 @@
-﻿import React, { useEffect, useState } from "react";
+﻿import { ReactElement, useEffect, useState } from "react";
 import useFetchClasses from "../../core/hooks/config/fetchClassesHook.ts";
 import useFetchRaids from "../../core/hooks/config/fetchRaidsHook.ts";
 
 type ConfigurationProviderProps = {
-  children: React.JSX.Element;
+  children: ReactElement;
 }
 
 const ConfigurationProvider = (props: ConfigurationProviderProps) => {

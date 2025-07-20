@@ -2,17 +2,17 @@ import TableOptionModel from '../../core/models/common/TableOptionModel.ts';
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Theme, Typography } from '@mui/material';
 import { SxProps } from "@mui/system";
 import TableContentModel from "../../core/models/common/TableContentModel.ts";
-import React from "react";
+import { ReactElement } from "react";
 
-type DataTableProps<T extends object, B> = {
-  options: TableOptionModel<T>;
-  content: TableContentModel<B, T>[];
+type DataTableProps<TData extends object, TStart, TOptions> = {
+  options: TableOptionModel<TData>;
+  content: TableContentModel<TData, TStart, TOptions>[];
   hideOverflow?: boolean;
-  startHeaderCell?: React.JSX.Element;
-  startBodyCell?: (item: B, bodyDataLength: number) => React.JSX.Element;
+  startHeaderCell?: ReactElement;
+  startBodyCell?: (item: TStart, bodyDataLength: number) => ReactElement;
 }
 
-const DataTable = <T extends object, B>(props: DataTableProps<T, B>) =>
+const DataTable = <TData extends object, TStart, TOptions>(props: DataTableProps<TData, TStart, TOptions>) =>
   props.content.length && (
     <TableContainer
       className="h-fit w-full"
@@ -29,11 +29,11 @@ const DataTable = <T extends object, B>(props: DataTableProps<T, B>) =>
               props.options._columns.map((col) => (
                 !col._options.isHidden && (
                   <TableCell
-                    key={`${col._key as string}-header`}
-                    className={'bg-inherit pl-3'}
+                    key={`${col._key as string}-header-cell`}
                     sx={{
-                      ...col._options.cells
-                    }}>
+                      ...col._options.cells,
+                      ...col._options.headerCells
+                    } as SxProps<Theme>}>
                     <Typography
                       variant="subtitle2">
                       {col._label}
@@ -48,7 +48,7 @@ const DataTable = <T extends object, B>(props: DataTableProps<T, B>) =>
           props.content.map((body) => (
             <TableBody key={body.key}>
               {
-                props.startBodyCell && (
+                props.startBodyCell && body.start && (
                   <TableRow>
                     {
                       props.startBodyCell(body.start, body.data.length)
@@ -63,7 +63,7 @@ const DataTable = <T extends object, B>(props: DataTableProps<T, B>) =>
                       props.options._columns.map((col) => (
                         !col._options.isHidden && (
                           <TableCell
-                            key={`${col._key as string}-${row[props.options._idRow]}`}
+                            key={`${col._key as string}-${row[props.options._idRow]}-body-cell`}
                             sx={{
                               ...col._options.cells,
                               ...col._options.bodyCells

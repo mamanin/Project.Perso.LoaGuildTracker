@@ -1,34 +1,25 @@
 ﻿import EntityChip from "../../../shared/EntityChip.tsx";
-import { Box, Button } from "@mui/material";
-import colorConfig from "../../../../core/configs/colorConfig.ts";
-import GuildDetailsModel from "../../../../core/models/guild/GuildDetailsModel.ts";
+import { useContext } from "react";
+import GuildDetailsModelContext from "../../../../core/contexts/GuildDetailsModelContext.tsx";
 
-type GuildManagementProps = {
-  selectedGuildDetails: GuildDetailsModel;
-}
+const GuildManagement = () => {
+  const { guildDetailsModel } = useGuildManagement();
 
-const GuildManagement = (props: GuildManagementProps) => {
   return (
     <>
       <EntityChip
-        label={props.selectedGuildDetails.name}
+        label={guildDetailsModel.name}
         variant={'h2'}/>
-
-      <Box className={"flex-1"}/>
-
-      <Button
-        variant="outlined"
-        className="self-end w-[100px] align-bottom"
-        onClick={undefined}
-        sx={{
-          borderColor: `${colorConfig.colors.red} !important`
-        }}>
-        {
-          "TODO: leave guild"
-        }
-      </Button>
     </>
   );
+};
+
+const useGuildManagement = () => {
+  const guildDetailsModel = useContext(GuildDetailsModelContext)!;
+
+  return {
+    guildDetailsModel
+  };
 };
 
 export default GuildManagement;

@@ -1,6 +1,8 @@
 import { LabelBuilderOptionsItem } from "../../builders/labelBuilder.ts";
 import { SvgIconBuilderOptionsItem } from "../../builders/svgIconBuilder.ts";
 import { TrackerPieSelectorBuilderOptionsItem } from "../../builders/trackerPieSelectorBuilder.ts";
+import { SxProps } from "@mui/system";
+import { Theme } from "@mui/material";
 
 export type TableConfigModel = {
   table: {
@@ -20,33 +22,30 @@ export type TableStyleConfigModel = {
 export type TableCellStyleConfigModel = {
   builder: Partial<LabelBuilderOptionsItem | SvgIconBuilderOptionsItem | TrackerPieSelectorBuilderOptionsItem>;
   style: {
-    cells: object;
-    bodyCells: object;
+    cells: SxProps<Theme>;
+    headerCells: SxProps<Theme>;
+    bodyCells: SxProps<Theme>;
   };
 }
 
 export type TableConfigModelSatisfier = Partial<{
-  [K in keyof TableConfigModel]:
-  K extends 'table'
-    ? Record<string, TableStyleConfigModelSatisfier>
-    : K extends 'cell'
-      ? Record<string, TableCellStyleConfigModelSatisfier>
-      : never;
+  [key in keyof TableConfigModel]: ({
+    'table': Record<string, TableStyleConfigModelSatisfier>
+    'cell': Record<string, TableCellStyleConfigModelSatisfier>
+  })[key]
 }>;
 
 export type TableStyleConfigModelSatisfier = Partial<{
-  [K in keyof TableStyleConfigModel]: Partial<{
-    [E in keyof TableStyleConfigModel[K]]: object;
+  [key in keyof TableStyleConfigModel]: Partial<{
+    [element in keyof TableStyleConfigModel[key]]: object;
   }>;
 }>;
 
 export type TableCellStyleConfigModelSatisfier = Partial<{
-  [K in keyof TableCellStyleConfigModel]:
-  K extends 'builder'
-    ? Partial<LabelBuilderOptionsItem | SvgIconBuilderOptionsItem | TrackerPieSelectorBuilderOptionsItem>
-    : K extends 'style'
-      ? Partial<{
-        [E in keyof TableCellStyleConfigModel[K]]: object
-      }>
-      : never;
+  [key in keyof TableCellStyleConfigModel]: ({
+    'builder': Partial<LabelBuilderOptionsItem | SvgIconBuilderOptionsItem | TrackerPieSelectorBuilderOptionsItem>
+    'style': Partial<{
+      [element in keyof TableCellStyleConfigModel[key]]: SxProps<Theme>
+    }>
+  })[key]
 }>;

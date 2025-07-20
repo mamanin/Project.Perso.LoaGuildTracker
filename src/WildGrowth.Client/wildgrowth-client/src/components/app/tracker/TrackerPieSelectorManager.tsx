@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import TrackerItemModel from '../../../core/models/tracker/TrackerItemModel.ts';
 import ProgressEnum from '../../../core/models/tracker/ProgressEnum.ts';
 import TableCellModel from '../../../core/models/common/TableCellModel.ts';
@@ -8,9 +8,9 @@ import { RootState } from '../../../core/stores/store.ts';
 import { configStateSelector } from '../../../core/stores/selectors/configStateSelector.ts';
 import RaidModel from '../../../core/models/config/RaidModel.ts';
 import { Box } from '@mui/material';
-import { characterService } from "../../../core/services/characterService.ts";
 import CharacterTrackerOptionsModel from "../../../core/models/tracker/CharacterTrackerOptionsModel.ts";
 import TrackerChip from "./TrackerChip.tsx";
+import useUpdateCharacterTracker from "../../../core/hooks/character/updateCharacterTrackerHook.ts";
 
 type TrackerPieSelectorManagerProps = {
   cell: TableCellModel<CharacterTrackerDisplayModel>;
@@ -19,7 +19,7 @@ type TrackerPieSelectorManagerProps = {
 
 const TrackerPieSelectorManager = (props: TrackerPieSelectorManagerProps) => {
   const { currentRaid } = useCurrentRaidManager(props.cell);
-  const { trackerItem, setUserCharacterTrackerItem } = useTrackerItemManager(props.cell);
+  const { trackerItem, update } = useTrackerItemManager(props.cell, props.options);
 
   return trackerItem && currentRaid && (
     <Box className={'w-full flex justify-center'}>
@@ -27,7 +27,7 @@ const TrackerPieSelectorManager = (props: TrackerPieSelectorManagerProps) => {
         isEditable={props.options.isEditable}
         raidDetails={currentRaid}
         trackerItem={trackerItem}
-        saveChanges={setUserCharacterTrackerItem}/>
+        saveChanges={update}/>
     </Box>
   );
 };
@@ -47,8 +47,9 @@ const useCurrentRaidManager = (cell: TableCellModel<CharacterTrackerDisplayModel
   };
 };
 
-const useTrackerItemManager = (cell: TableCellModel<CharacterTrackerDisplayModel>) => {
+const useTrackerItemManager = (cell: TableCellModel<CharacterTrackerDisplayModel>, options: CharacterTrackerOptionsModel) => {
   const [trackerItem, setTrackerItem] = useState<TrackerItemModel | undefined>(undefined);
+  const { update } = useUpdateCharacterTracker(cell.item.id, options.targetedTracker);
 
   useEffect(() => {
     setTrackerItem(
@@ -59,14 +60,9 @@ const useTrackerItemManager = (cell: TableCellModel<CharacterTrackerDisplayModel
       });
   }, [cell.item, cell.key]);
 
-  const setUserCharacterTrackerItem = useCallback(
-    (trackerItem: TrackerItemModel) => characterService.updateCharacterTracker(cell.item.id, trackerItem),
-    [cell.item.id]
-  );
-
   return {
     trackerItem,
-    setUserCharacterTrackerItem
+    update
   };
 };
 

@@ -1,14 +1,10 @@
+import useRouteFeature from "../../core/hooks/common/routeFeatureHook.ts";
 import GuildSelector from "../app/guild/GuildSelector.tsx";
-import { hasFeature } from "../../core/utils/routesUtil.ts";
-import useRouteNameManager from "../../core/hooks/common/routeNameManager.ts";
 
 const NavbarContentManager = () => {
-  const { route } = useRouteNameManager();
+  const { hasFeature } = useRouteFeature();
 
-  if (!route)
-    return <></>;
-
-  if (hasFeature(route, "navbar:guild-selector"))
+  if (hasFeature("navbar:guild-selector"))
     return <GuildSelector/>;
 
   return <></>;
