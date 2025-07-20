@@ -4,36 +4,41 @@ import { Box, Typography } from "@mui/material";
 import colorConfig from "../../../core/configs/colorConfig.ts";
 import zIndexConfig from "../../../core/configs/zIndexConfig.ts";
 import { pickTextColorBasedOnBgColor } from "../../../core/utils/colorUtil.ts";
-import { useEffect, useRef, useState } from "react";
+import {useEffect, useMemo, useRef, useState} from "react";
 import ProgressOptionModel from "../../../core/models/tracker/ProgressOptionModel.ts";
-import progressOptions from "../../../core/options/progressOptions.ts";
+import trackerProgressOptions from "../../../core/options/trackerProgressOptions.ts";
 import TrackerPieSelectorOptimizer from "./TrackerPieSelector.tsx";
+import CharacterTrackerOptionsModel from "../../../core/models/tracker/CharacterTrackerOptionsModel.ts";
+import trackerResetProgressOptions from "../../../core/options/trackerResetProgressOptions.ts";
 
 type TrackerLabelProps = {
-  isEditable: boolean;
+  options: CharacterTrackerOptionsModel;
   raidDetails: RaidModel;
   trackerItem: TrackerItemModel;
   saveChanges: (value: TrackerItemModel) => void;
 }
 
 const TrackerChip = (props: TrackerLabelProps) => {
-  const { pieLabelRef, trackerItemSetup, setTrackerItemSetup, advancementOption } = useTrackerChip(props.trackerItem);
+  const selectorRef = useRef<HTMLDivElement | null>(null);
+  const {
+    trackerItemSetup, setTrackerItemSetup, advancementOption, selectorOptions
+  } = useTrackerChip(props.options, props.trackerItem);
 
   return trackerItemSetup && advancementOption && (
     <TrackerPieSelectorOptimizer
       {...props}
-      pieLabelRef={pieLabelRef}
+      selectorRef={selectorRef}
       trackerItemSetup={trackerItemSetup}
       setTrackerItemSetup={setTrackerItemSetup}
-      advancementOption={advancementOption}>
+      selectorOptions={selectorOptions}>
       {(isEditing: boolean, enableEditingHandler?: () => void) => (
         <Box
-          ref={pieLabelRef}
+          ref={selectorRef}
           className={
             'relative whitespace-nowrap px-2 py-[0.03rem] rounded-xl w-full min-w-[5rem] flex justify-center '
-            + (props.isEditable && !isEditing ? 'clickable ' : '')
+            + (props.options.isEditable && !isEditing ? 'clickable ' : '')
             + (!isEditing ? '' : 'max-w-[5rem] ')}
-          onClick={() => props.isEditable && !isEditing && enableEditingHandler ? enableEditingHandler() : undefined}
+          onClick={() => props.options.isEditable && !isEditing && enableEditingHandler ? enableEditingHandler() : undefined}
           sx={{
             outline: isEditing ? `0.065rem solid ${colorConfig.colors.white}` : 'none',
             zIndex: isEditing ? zIndexConfig.pieSelector.button.zIndex : 1,
@@ -54,9 +59,7 @@ const TrackerChip = (props: TrackerLabelProps) => {
   );
 };
 
-const useTrackerChip = (trackerItem: TrackerItemModel) => {
-  const pieLabelRef = useRef<HTMLDivElement | null>(null);
-
+const useTrackerChip = (options: CharacterTrackerOptionsModel, trackerItem: TrackerItemModel) => {
   const [trackerItemSetup, setTrackerItemSetup] = useState<TrackerItemModel>(trackerItem);
   const [advancementOption, setAdvancementOption] = useState<ProgressOptionModel | undefined>(undefined);
 
@@ -66,16 +69,24 @@ const useTrackerChip = (trackerItem: TrackerItemModel) => {
   );
 
   useEffect(
-    () => setAdvancementOption(progressOptions.find(
+    () => setAdvancementOption(trackerProgressOptions.find(
       (item) => item.value === trackerItemSetup.progress)
     ), [trackerItemSetup]
   );
 
+  const selectorOptions = useMemo(
+    () => ({
+      "character-tracker": trackerProgressOptions,
+      "character-reset-tracker": trackerResetProgressOptions
+    })[options.targetedTracker],
+    [options.targetedTracker]
+  );
+
   return {
-    pieLabelRef,
     trackerItemSetup,
     setTrackerItemSetup,
-    advancementOption
+    advancementOption,
+    selectorOptions
   };
 };
 

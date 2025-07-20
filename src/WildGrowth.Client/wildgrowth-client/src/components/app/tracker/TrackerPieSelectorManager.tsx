@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import {useEffect, useState} from 'react';
 import TrackerItemModel from '../../../core/models/tracker/TrackerItemModel.ts';
 import ProgressEnum from '../../../core/models/tracker/ProgressEnum.ts';
 import TableCellModel from '../../../core/models/common/TableCellModel.ts';
@@ -24,7 +24,7 @@ const TrackerPieSelectorManager = (props: TrackerPieSelectorManagerProps) => {
   return trackerItem && currentRaid && (
     <Box className={'w-full flex justify-center'}>
       <TrackerChip
-        isEditable={props.options.isEditable}
+        options={props.options}
         raidDetails={currentRaid}
         trackerItem={trackerItem}
         saveChanges={update}/>

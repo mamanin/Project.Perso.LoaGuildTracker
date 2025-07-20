@@ -3,7 +3,7 @@ import ProgressEnum from '../models/tracker/ProgressEnum.ts';
 import colorConfig from '../configs/colorConfig.ts';
 import TrackerPieSelectorStepsEnum from "../models/tracker/TrackerPieSelectorStepsEnum.ts";
 
-const progressOptions: ProgressOptionModel[] = [
+const trackerProgressOptions: ProgressOptionModel[] = [
   {
     label: 'Prog',
     value: ProgressEnum.PROG,
@@ -41,4 +41,4 @@ const progressOptions: ProgressOptionModel[] = [
   }
 ];
 
-export default progressOptions;
+export default trackerProgressOptions;
