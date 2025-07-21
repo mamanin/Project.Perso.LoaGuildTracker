@@ -4,8 +4,7 @@ import { Box, Typography } from "@mui/material";
 import colorConfig from "../../../core/configs/colorConfig.ts";
 import zIndexConfig from "../../../core/configs/zIndexConfig.ts";
 import { pickTextColorBasedOnBgColor } from "../../../core/utils/colorUtil.ts";
-import {useEffect, useMemo, useRef, useState} from "react";
-import ProgressOptionModel from "../../../core/models/tracker/ProgressOptionModel.ts";
+import { useMemo, useRef } from "react";
 import trackerProgressOptions from "../../../core/options/trackerProgressOptions.ts";
 import TrackerPieSelectorOptimizer from "./TrackerPieSelector.tsx";
 import CharacterTrackerOptionsModel from "../../../core/models/tracker/CharacterTrackerOptionsModel.ts";
@@ -20,60 +19,47 @@ type TrackerLabelProps = {
 
 const TrackerChip = (props: TrackerLabelProps) => {
   const selectorRef = useRef<HTMLDivElement | null>(null);
-  const {
-    trackerItemSetup, setTrackerItemSetup, advancementOption, selectorOptions
-  } = useTrackerChip(props.options, props.trackerItem);
+  const { selectorOptions } = useTrackerChip(props.options);
 
-  return trackerItemSetup && advancementOption && (
+  return (
     <TrackerPieSelectorOptimizer
       {...props}
       selectorRef={selectorRef}
-      trackerItemSetup={trackerItemSetup}
-      setTrackerItemSetup={setTrackerItemSetup}
       selectorOptions={selectorOptions}>
-      {(isEditing: boolean, enableEditingHandler?: () => void) => (
-        <Box
-          ref={selectorRef}
-          className={
-            'relative whitespace-nowrap px-2 py-[0.03rem] rounded-xl w-full min-w-[5rem] flex justify-center '
-            + (props.options.isEditable && !isEditing ? 'clickable ' : '')
-            + (!isEditing ? '' : 'max-w-[5rem] ')}
-          onClick={() => props.options.isEditable && !isEditing && enableEditingHandler ? enableEditingHandler() : undefined}
-          sx={{
-            outline: isEditing ? `0.065rem solid ${colorConfig.colors.white}` : 'none',
-            zIndex: isEditing ? zIndexConfig.pieSelector.button.zIndex : 1,
-            backgroundColor: advancementOption.color
-          }}>
-          <Typography
-            variant="caption"
-            className={'overflow-hidden text-ellipsis'}
+      {(isEditing: boolean, trackerItemSetup: TrackerItemModel, options, enableEditingHandler?: () => void) => (
+        options && (
+          <Box
+            ref={selectorRef}
+            className={
+              'relative whitespace-nowrap px-2 py-[0.03rem] rounded-xl w-full min-w-[5rem] flex justify-center '
+              + (props.options.isEditable && !isEditing ? 'clickable ' : '')
+              + (!isEditing ? '' : 'max-w-[5rem] ')}
+            onClick={
+              () => props.options.isEditable && !isEditing && enableEditingHandler
+                ? enableEditingHandler()
+                : undefined
+            }
             sx={{
-              color: pickTextColorBasedOnBgColor(advancementOption.color, '#fff', '#000')
+              outline: isEditing ? `0.065rem solid ${colorConfig.colors.white}` : 'none',
+              zIndex: isEditing ? zIndexConfig.pieSelector.button.zIndex : 1,
+              backgroundColor: options.color
             }}>
-            {trackerItemSetup.mode ?? ''} {advancementOption.label} {trackerItemSetup.gate ? 'G' + trackerItemSetup.gate
-            : ''}
-          </Typography>
-        </Box>
-      )}
+            <Typography
+              variant="caption"
+              className={'overflow-hidden text-ellipsis'}
+              sx={{
+                color: pickTextColorBasedOnBgColor(options.color, '#fff', '#000')
+              }}>
+              {trackerItemSetup.mode ?? ''} {options.label} {trackerItemSetup.gate ? 'G' + trackerItemSetup.gate
+              : ''}
+            </Typography>
+          </Box>
+        ))}
     </TrackerPieSelectorOptimizer>
   );
 };
 
-const useTrackerChip = (options: CharacterTrackerOptionsModel, trackerItem: TrackerItemModel) => {
-  const [trackerItemSetup, setTrackerItemSetup] = useState<TrackerItemModel>(trackerItem); // TODO: RETREIVE FROM useTrackerPieSelector
-  const [advancementOption, setAdvancementOption] = useState<ProgressOptionModel | undefined>(undefined);
-
-  useEffect(
-    () => setTrackerItemSetup(trackerItem),
-    [trackerItem]
-  );
-
-  useEffect(
-    () => setAdvancementOption(trackerProgressOptions.find(
-      (item) => item.value === trackerItemSetup.progress)
-    ), [trackerItemSetup]
-  );
-
+const useTrackerChip = (options: CharacterTrackerOptionsModel) => {
   const selectorOptions = useMemo(
     () => ({
       "character-tracker": trackerProgressOptions,
@@ -83,9 +69,6 @@ const useTrackerChip = (options: CharacterTrackerOptionsModel, trackerItem: Trac
   );
 
   return {
-    trackerItemSetup,
-    setTrackerItemSetup,
-    advancementOption,
     selectorOptions
   };
 };

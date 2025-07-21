@@ -1,4 +1,4 @@
-﻿import {Box} from "@mui/material";
+﻿import { Box } from "@mui/material";
 import useFetchResetTracker from "../../core/hooks/preferences/fetchResetTrackerHook.ts";
 import ResetTrackerTable from "../../components/features/preferences/ResetTrackerTable.tsx";
 

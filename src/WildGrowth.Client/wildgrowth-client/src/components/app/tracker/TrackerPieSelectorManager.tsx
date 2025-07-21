@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react';
+import { useEffect, useState } from 'react';
 import TrackerItemModel from '../../../core/models/tracker/TrackerItemModel.ts';
 import ProgressEnum from '../../../core/models/tracker/ProgressEnum.ts';
 import TableCellModel from '../../../core/models/common/TableCellModel.ts';

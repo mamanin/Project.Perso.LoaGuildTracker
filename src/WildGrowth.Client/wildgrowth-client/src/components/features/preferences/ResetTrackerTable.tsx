@@ -1,8 +1,8 @@
 ﻿import DataTable from "../../shared/DataTable.tsx";
-import {useSelector} from "react-redux";
-import {RootState} from "../../../core/stores/store.ts";
-import {configStateSelector} from "../../../core/stores/selectors/configStateSelector.ts";
-import {trackerStateSelector} from "../../../core/stores/selectors/trackerStateSelector.ts";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../core/stores/store.ts";
+import { configStateSelector } from "../../../core/stores/selectors/configStateSelector.ts";
+import { trackerStateSelector } from "../../../core/stores/selectors/trackerStateSelector.ts";
 import getResetTrackerTableOption from "../../../core/options/resetTrackerTableOptions.ts";
 
 const ResetTrackerTable = () => {
