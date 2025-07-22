@@ -13,6 +13,15 @@ public class CharacterPreferences
     public required ICollection<TrackerItem> ResetTracker { get; init; } = [];
 
     /// <summary>
+    ///     Copies the reset tracker items.
+    /// </summary>
+    /// <returns></returns>
+    public ICollection<TrackerItem> CopyResetTracker()
+        => ResetTracker
+            .Select(x => x with {})
+            .ToList();
+
+    /// <summary>
     ///     Updates the reset tracker preferences for the <see cref="Character"/>.
     /// </summary>
     /// <param name="item"></param>

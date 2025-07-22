@@ -24,7 +24,7 @@ const TrackerPieSelectorManager = (props: TrackerPieSelectorManagerProps) => {
   return trackerItem && currentRaid && (
     <Box className={'w-full flex justify-center'}>
       <TrackerChip
-        isEditable={props.options.isEditable}
+        options={props.options}
         raidDetails={currentRaid}
         trackerItem={trackerItem}
         saveChanges={update}/>

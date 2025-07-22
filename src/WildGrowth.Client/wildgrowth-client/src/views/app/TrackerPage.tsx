@@ -3,8 +3,8 @@ import { useSelector } from "react-redux";
 import { RootState } from "../../core/stores/store.ts";
 import Loader from "../../components/shared/Loader.tsx";
 import GuildTrackerTable from "../../components/features/tracker/GuildTrackerTable.tsx";
-import useFetchGuildTracker from "../../core/hooks/tracker/fetchGuildTrackerHook.ts";
-import useGuildLiveTrackers from "../../core/hooks/tracker/guildLiveTrackersHook.ts";
+import useFetchGuildTracker from "../../core/hooks/guild/fetchGuildTrackerHook.ts";
+import useFetchGuildLiveTrackers from "../../core/hooks/guild/fetchGuildLiveTrackersHook.ts";
 import { useEffect } from "react";
 
 const TrackerPage = () => {
@@ -33,7 +33,7 @@ const useTrackerPage = () => {
   const { trackers } = useSelector((state: RootState) => state.trackerState);
 
   const { isLoading } = useFetchGuildTracker(guildId);
-  const { closeConnection } = useGuildLiveTrackers(guildId);
+  const { closeConnection } = useFetchGuildLiveTrackers(guildId);
 
   useEffect(() => {
     return () => closeConnection();

@@ -141,7 +141,7 @@ public record Character : DocumentEntity
     /// </summary>
     public void ResetTracker()
     {
-        Tracker = Preferences.ResetTracker;
+        Tracker = Preferences.CopyResetTracker();
 
         DomainEvents.Add(new CharacterTrackerResetEvent
         {

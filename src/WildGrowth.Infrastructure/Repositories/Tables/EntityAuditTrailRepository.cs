@@ -26,7 +26,7 @@ public class EntityAuditTrailRepository : IEntityAuditTrailRepository
             .Where(nameof(EntityAuditTrail.PartitionKey), entityType)
             .Where(nameof(EntityAuditTrail.LastUpdated),
                 dateTime.ToUnixTimeSeconds().ToString(),
-                typeof(double),
+                type: typeof(long),
                 comparisonType: QueryFilterComparisonsType.GreaterThanOrEqual)
             .ToListAsync(cancellationToken);
 

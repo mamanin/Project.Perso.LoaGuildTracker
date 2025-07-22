@@ -12,13 +12,14 @@ const useFetchRoster = () => {
   });
 
   useEffect(() => {
-    if (!isSuccess) return;
+    if (!isSuccess)
+      return;
 
     setCharacters(data);
   }, [isSuccess, data, setCharacters]);
 
   return {
-    isLoading
+    isLoading,
   };
 };
 

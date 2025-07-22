@@ -14,6 +14,10 @@ const getRosterTracker = async () => {
   return await baseService.getRequest<UserTrackerModel>(`${baseServicePath}/trackers`);
 };
 
+const getResetTracker = async () => {
+  return await baseService.getRequest<UserTrackerModel>(`${baseServicePath}/preferences/trackers`);
+};
+
 const createCharacter = async (character: CharacterFormModel) => {
   return await baseService.postRequest<CharacterModel, CharacterFormModel>(baseServicePath, character);
 };
@@ -33,6 +37,7 @@ const updateCharacterResetTracker = async (id: string, trackerItem: TrackerItemM
 export const characterService = {
   getRoster,
   getRosterTracker,
+  getResetTracker,
   createCharacter,
   updateCharacter,
   updateCharacterTracker,

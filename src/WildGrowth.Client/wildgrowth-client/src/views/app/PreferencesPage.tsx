@@ -1,18 +1,24 @@
-﻿import { useState } from "react";
+﻿import { Box } from "@mui/material";
+import useFetchResetTracker from "../../core/hooks/preferences/fetchResetTrackerHook.ts";
+import ResetTrackerTable from "../../components/features/preferences/ResetTrackerTable.tsx";
 
 const PreferencesPage = () => {
-  const { bool } = usePreferencesPage();
+  const { isTrackerLoading } = usePreferencesPage();
 
   return (
-    <>{bool}</>
+    <Box className={'w-full h-full p-3 overflow-auto flex flex-col gap-8'}>
+      {
+        !isTrackerLoading && <ResetTrackerTable/>
+      }
+    </Box>
   );
 };
 
 const usePreferencesPage = () => {
-  const [bool] = useState<boolean>(true);
+  const { isLoading: isTrackerLoading } = useFetchResetTracker();
 
   return {
-    bool
+    isTrackerLoading
   };
 };
 

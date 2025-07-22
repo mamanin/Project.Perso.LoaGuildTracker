@@ -12,7 +12,7 @@ const useUpdateCharacterTracker = (characterId: string, targetedTracker: "charac
       "character-tracker": () => characterService.updateCharacterTracker(characterId, trackerItem),
       "character-reset-tracker": () => characterService.updateCharacterResetTracker(characterId, trackerItem)
     })[targetedTracker](),
-    onSuccess: (_, trackerItem: TrackerItemModel) =>
+    onMutate: (trackerItem: TrackerItemModel) =>
       updateCharacterTrackerItem(characterId, trackerItem),
     onError: () =>
       snackbarError(`Unable to update the tracker value.`)
