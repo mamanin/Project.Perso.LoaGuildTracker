@@ -1,4 +1,4 @@
-import { baseService } from "./baseService.ts";
+import { baseService } from "./abstractions/baseService.ts";
 import UserTrackerModel from "../models/tracker/UserTrackerModel.ts";
 import DictionaryItemModel from "../models/common/DictionaryItemModel.ts";
 import GuildDetailsModel from "../models/guild/GuildDetailsModel.ts";

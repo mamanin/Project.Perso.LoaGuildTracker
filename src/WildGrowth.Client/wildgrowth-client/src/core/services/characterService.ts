@@ -1,5 +1,5 @@
 import CharacterModel from '../models/roster/CharacterModel.ts';
-import { baseService } from "./baseService.ts";
+import { baseService } from "./abstractions/baseService.ts";
 import TrackerItemModel from "../models/tracker/TrackerItemModel.ts";
 import CharacterFormModel from "../models/roster/CharacterFormModel.ts";
 import UserTrackerModel from "../models/tracker/UserTrackerModel.ts";

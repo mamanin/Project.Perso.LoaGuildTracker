@@ -36,6 +36,7 @@ const useTrackerPage = () => {
   const { closeConnection } = useFetchGuildLiveTrackers(guildId);
 
   useEffect(() => {
+    // Close the WebSocket connection when the component unmounts
     return () => closeConnection();
   }, [closeConnection]);
 
