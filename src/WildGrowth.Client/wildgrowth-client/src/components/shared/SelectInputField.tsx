@@ -47,11 +47,7 @@ const SelectInputField = <T, >(props: SelectInputFieldProps<T>) => {
             position: 'absolute',
             right: "30px"
           }}>
-          {
-            props.actions && props.value
-              ? props.actions
-              : undefined
-          }
+          {props.actions && props.value && props.actions}
         </InputAdornment>
       }
       sx={{

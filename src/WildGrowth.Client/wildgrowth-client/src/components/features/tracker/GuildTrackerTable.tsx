@@ -8,7 +8,11 @@ import { TableCell, Theme } from "@mui/material";
 import { SxProps } from "@mui/system";
 
 const GuildTrackerTable = () => {
-  const { isSelecting, raidsColumns, trackerData } = useGuildTrackerTable();
+  const { isSelecting } = useSelector((state: RootState) => state.trackerState);
+  const raidsColumns = useSelector(
+    (state: RootState) => configStateSelector.getTrackerRaidsColumns(state));
+  const trackerData = useSelector(
+    (state: RootState) => trackerStateSelector.getGuildTrackerData(state));
 
   return trackerData && (
     <DataTable
@@ -40,20 +44,6 @@ const GuildTrackerTable = () => {
         )
       }/>
   );
-};
-
-const useGuildTrackerTable = () => {
-  const { isSelecting } = useSelector((state: RootState) => state.trackerState);
-  const raidsColumns = useSelector(
-    (state: RootState) => configStateSelector.getTrackerRaidsColumns(state));
-  const trackerData = useSelector(
-    (state: RootState) => trackerStateSelector.getGuildTrackerData(state));
-
-  return {
-    isSelecting,
-    raidsColumns,
-    trackerData
-  };
 };
 
 export default GuildTrackerTable;

@@ -26,7 +26,6 @@ const SnackBar = () => {
         {snackbar.label}
       </MuiAlert>
     </Snackbar>
-
   );
 };
 
@@ -35,9 +34,8 @@ const useSnackBar = () => {
 
   const dispatch = useDispatch();
 
-  const handleClose = () => {
+  const handleClose = () =>
     dispatch(closeSnackbarState());
-  };
 
   return {
     snackbar,

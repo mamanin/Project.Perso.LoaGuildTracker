@@ -26,8 +26,7 @@ const SidebarItem = ({ item }: SidebarItemProps) => {
           paddingY: '0.5rem',
           paddingX: !isSidebarCollapsed ? '1rem' : '',
           borderRadius: '0.625rem'
-        }}
-      >
+        }}>
         {
           !isSidebarCollapsed ? (
             <Box className={'flex gap-3'}>

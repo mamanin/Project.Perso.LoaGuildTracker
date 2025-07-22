@@ -11,7 +11,7 @@ import sizeConfig from '../../core/configs/sizeConfig.ts';
 import ValidationResultModel from "../../core/models/common/ValidationResultModel.ts";
 
 type ItemCardProps = {
-  isCreationCard?: boolean;
+  isCreationCard?: boolean; // TODO: "" | ""
   bgImage?: string;
   saveChanges: () => void;
   validation: ValidationResultModel;
@@ -26,8 +26,10 @@ const ItemCard = (props: ItemCardProps) => {
     <>
       <Box
         onClick={() => !isEditing ? edit() : undefined}
-        className={'item-card relative px-3 py-2 bg-cover bg-center bg-no-repeat rounded-xl' + (!isEditing
-          ? ' clickable' : '')}
+        className={
+          'item-card relative px-3 py-2 bg-cover bg-center bg-no-repeat rounded-xl'
+          + (!isEditing ? ' clickable' : '')
+        }
         sx={{
           minHeight: sizeConfig.cards.character.minHeight,
           zIndex: isEditing ? zIndexConfig.card.zIndex : 1,
@@ -88,6 +90,7 @@ const ItemCard = (props: ItemCardProps) => {
   );
 };
 
+// TODO: callback work
 const useItemCard = (saveChanges: () => void, cancelChanges: () => void) => {
   const [isEditing, setIsEditing] = useState<boolean>(false);
 
