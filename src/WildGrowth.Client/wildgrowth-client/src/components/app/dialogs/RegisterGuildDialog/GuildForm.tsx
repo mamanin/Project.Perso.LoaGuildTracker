@@ -90,6 +90,7 @@ const GuildForm = () => {
   );
 };
 
+// TODO: refacto
 const useRegisterGuildDialogGuildForm = () => {
   const { createGuildState, handleChange: handleCreateGuildChange } = useCreateGuildFormModel();
   const { registerToGuildState, handleChange: handleRegisterToGuildChange } = useRegisterToGuildFormModel();
