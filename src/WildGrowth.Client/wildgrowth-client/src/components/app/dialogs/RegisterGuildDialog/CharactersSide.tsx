@@ -7,7 +7,7 @@ import useFetchCharacterGuildRegistrations from "../../../../core/hooks/guild/fe
 import useFetchRoster from "../../../../core/hooks/roster/fetchRosterHook.ts";
 import CharacterRegistrationChip from "./CharacterRegistrationChip.tsx";
 import { useCallback, useContext, useEffect, useState } from "react";
-import GuildDetailsModelContext from "../../../../core/contexts/GuildDetailsModelContext.tsx";
+import GuildDetailsModelContext from "../../contexts/GuildDetailsModelContext.tsx";
 
 type CharactersSideProps = {
   dialogState: "create" | "update";

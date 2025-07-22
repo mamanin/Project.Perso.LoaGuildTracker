@@ -7,7 +7,7 @@ import CharacterDisplayModel from "../../../../core/models/roster/CharacterDispl
 import useRegisterCharacterToGuild from "../../../../core/hooks/guild/registerCharacterToGuildHook.ts";
 import useRemoveCharacterFromGuild from "../../../../core/hooks/guild/removeCharacterFromGuildHook.ts";
 import { useCallback, useContext } from "react";
-import GuildDetailsModelContext from "../../../../core/contexts/GuildDetailsModelContext.tsx";
+import GuildDetailsModelContext from "../../contexts/GuildDetailsModelContext.tsx";
 
 type CharacterRegistrationChipProps = {
   character: CharacterDisplayModel;

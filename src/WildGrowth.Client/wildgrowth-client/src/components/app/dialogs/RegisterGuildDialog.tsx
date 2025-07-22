@@ -7,7 +7,7 @@ import useDialog from "../../../core/hooks/common/dialogHook.ts";
 import CharactersSide from "./RegisterGuildDialog/CharactersSide.tsx";
 import GuildsSide from "./RegisterGuildDialog/GuildsSide.tsx";
 import GuildDialogRef from "../../../core/models/guild/GuildDialogRef.ts";
-import GuildDetailsModelContext from "../../../core/contexts/GuildDetailsModelContext.tsx";
+import GuildDetailsModelContext from "../contexts/GuildDetailsModelContext.tsx";
 import useGuildHandler from "../../../core/stores/handlers/guildHandler.ts";
 
 const RegisterGuildDialog = forwardRef((_, ref: ForwardedRef<GuildDialogRef | undefined>) => {
