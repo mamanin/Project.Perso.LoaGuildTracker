@@ -2,7 +2,7 @@ import { createSelector } from "@reduxjs/toolkit";
 import { RootState } from "../store.ts";
 import TableContentModel from "../../models/common/TableContentModel.ts";
 import CharacterTrackerDisplayModel from "../../models/tracker/CharacterTrackerDisplayModel.ts";
-import TrackerBodyItemModel from "../../models/tracker/TrackerBodyItemModel.ts";
+import TrackerBodyTableItemModel from "../../models/tracker/TrackerBodyTableItemModel.ts";
 import CharacterTrackerOptionsModel from "../../models/tracker/CharacterTrackerOptionsModel.ts";
 
 const getRosterTrackerData = createSelector(
@@ -47,7 +47,7 @@ const getGuildTrackerData = createSelector(
   [
     (state: RootState) => state.trackerState.trackers
   ],
-  (trackers): TableContentModel<CharacterTrackerDisplayModel, TrackerBodyItemModel, CharacterTrackerOptionsModel>[] =>
+  (trackers): TableContentModel<CharacterTrackerDisplayModel, TrackerBodyTableItemModel, CharacterTrackerOptionsModel>[] =>
     trackers
       .map((item, index) => ({
         key: item.userId,

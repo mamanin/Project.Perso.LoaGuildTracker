@@ -5,7 +5,7 @@ import CharacterTrackerDisplayModel from '../models/tracker/CharacterTrackerDisp
 import { labelBuilder } from '../builders/labelBuilder.ts';
 import tableConfig from '../configs/tableConfig.ts';
 import { nameof } from "ts-simple-nameof";
-import TrackerBodyItemModel from "../models/tracker/TrackerBodyItemModel.ts";
+import TrackerBodyTableItemModel from "../models/tracker/TrackerBodyTableItemModel.ts";
 import { TableConfigModelSatisfier } from "../models/common/TableConfigModel.ts";
 
 export const guildTrackerTableConfig = {
@@ -32,12 +32,12 @@ export const guildTrackerTableConfig = {
   }
 } as const satisfies TableConfigModelSatisfier;
 
-export const startCol: TableColumnModel<TrackerBodyItemModel> =
+export const startCol: TableColumnModel<TrackerBodyTableItemModel> =
   new TableColumnModel(
-    nameof<TrackerBodyItemModel>(x => x.pseudo) as keyof TrackerBodyItemModel,
+    nameof<TrackerBodyTableItemModel>(x => x.pseudo) as keyof TrackerBodyTableItemModel,
     '',
     (cell) =>
-      labelBuilder.build<TrackerBodyItemModel>(cell, tableConfig.cell["label-vertical"].builder),
+      labelBuilder.build<TrackerBodyTableItemModel>(cell, tableConfig.cell["label-vertical"].builder),
     guildTrackerTableConfig.cell["label-pseudo"].style
   );
 

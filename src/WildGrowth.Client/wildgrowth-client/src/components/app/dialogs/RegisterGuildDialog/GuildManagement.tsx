@@ -3,23 +3,15 @@ import { useContext } from "react";
 import GuildDetailsModelContext from "../../contexts/GuildDetailsModelContext.tsx";
 
 const GuildManagement = () => {
-  const { guildDetailsModel } = useGuildManagement();
+  const guildDetailsContext = useContext(GuildDetailsModelContext);
 
-  return (
+  return guildDetailsContext && (
     <>
       <EntityChip
-        label={guildDetailsModel.name}
+        label={guildDetailsContext.name}
         variant={'h2'}/>
     </>
   );
-};
-
-const useGuildManagement = () => {
-  const guildDetailsModel = useContext(GuildDetailsModelContext)!;
-
-  return {
-    guildDetailsModel
-  };
 };
 
 export default GuildManagement;
