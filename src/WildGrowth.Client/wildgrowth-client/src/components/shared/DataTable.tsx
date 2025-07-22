@@ -89,5 +89,6 @@ const DataTable = <TData extends object, TStart, TOptions>(props: DataTableProps
       </Table>
     </TableContainer>
   );
-}
+};
+
 export default DataTable;

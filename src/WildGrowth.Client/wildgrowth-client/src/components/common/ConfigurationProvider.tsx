@@ -8,8 +8,8 @@ type ConfigurationProviderProps = {
 
 const ConfigurationProvider = (props: ConfigurationProviderProps) => {
   const { isLoading, isSuccess } = useConfigurationProvider();
-  
-  if (isLoading) 
+
+  if (isLoading)
     return <>Loading...</>; // todo: loading page ? check in prod
 
   return isSuccess
@@ -23,7 +23,7 @@ const useConfigurationProvider = () => {
 
   return {
     isLoading: (isClassesLoading || isRaidsLoading),
-    isSuccess: (isClassesSuccess && isRaidsSuccess),
+    isSuccess: (isClassesSuccess && isRaidsSuccess)
   };
 };
 

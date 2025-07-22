@@ -19,7 +19,7 @@ const useFetchRoster = () => {
   }, [isSuccess, data, setRoster]);
 
   return {
-    isLoading,
+    isLoading
   };
 };
 
