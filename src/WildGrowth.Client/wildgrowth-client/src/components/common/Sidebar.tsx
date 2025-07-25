@@ -31,8 +31,7 @@ const Sidebar = () => {
       <List className={'flex flex-col px-2 gap-1.5'}>
         {
           AppRoutes.map((route, index) => (
-            !route.isHidden &&
-            <SidebarItem item={route} key={index}/>
+            !route.isHidden && <SidebarItem item={route} key={index}/>
           ))
         }
       </List>

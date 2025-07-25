@@ -7,8 +7,7 @@ import useDialog from "../../../core/hooks/common/dialogHook.ts";
 import CharactersSide from "./RegisterGuildDialog/CharactersSide.tsx";
 import GuildsSide from "./RegisterGuildDialog/GuildsSide.tsx";
 import GuildDialogRef from "../../../core/models/guild/GuildDialogRef.ts";
-import GuildDetailsModelContext from "../../../core/contexts/GuildDetailsModelContext.tsx";
-import GuildOptionsModel from "../../../core/models/guild/GuildOptionsModel.ts";
+import GuildDetailsModelContext from "../contexts/GuildDetailsModelContext.tsx";
 import useGuildHandler from "../../../core/stores/handlers/guildHandler.ts";
 
 const RegisterGuildDialog = forwardRef((_, ref: ForwardedRef<GuildDialogRef | undefined>) => {
@@ -48,31 +47,25 @@ const useGuildsDialog = (isOpen: boolean) => {
   const { currentGuild } = useGuildHandler();
 
   const [dialogState, setDialogState] = useState<"create" | "update">("create");
-  const [selectedGuild, setSelectedGuild] = useState<GuildOptionsModel | undefined>(undefined);
   const [selectedGuildDetails, setSelectedGuildDetails] = useState<GuildDetailsModel | undefined>(undefined);
 
   useEffect(
-    () => setSelectedGuild(currentGuild),
+    () => setDialogState(currentGuild ? "update" : "create"),
     [currentGuild]
-  );
-
-  useEffect(
-    () => setDialogState(selectedGuild ? "update" : "create"),
-    [selectedGuild]
   );
 
   useEffect(() => {
     if (!isOpen)
       return;
 
-    setSelectedGuildDetails(selectedGuild
+    setSelectedGuildDetails(currentGuild
       ? {
-        id: selectedGuild.value,
-        name: selectedGuild.label
+        id: currentGuild.value,
+        name: currentGuild.label
       }
       : undefined
     );
-  }, [isOpen, selectedGuild]);
+  }, [isOpen, currentGuild]);
 
   return {
     dialogState,

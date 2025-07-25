@@ -33,8 +33,10 @@ const TrackerPieSelectorOptimizer = (props: TrackerPieSelectorOptimizerProps) =>
     : <TrackerPieSelector {...props}/>;
 
 const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
-  const { isEditing, pieOption, trackerItemSetup, advancementOption, handleTrackerChange, enableEditingHandler, resetSelector }
-    = useTrackerPieSelector(props.raidDetails, props.trackerItem, props.saveChanges, props.selectorOptions);
+  const {
+    isEditing, pieOption, trackerItemSetup, advancementOption, handleTrackerChange, enableEditingHandler, resetSelector
+  } = useTrackerPieSelector(props.raidDetails, props.trackerItem, props.saveChanges, props.selectorOptions);
+
   const { centerPoint } = useCenteredPosition(isEditing, props.selectorRef);
 
   return (

@@ -2,16 +2,16 @@ import TableColumnModel from './TableColumnModel.ts';
 import { SxProps } from '@mui/system';
 import { Theme } from '@mui/material';
 
-class TableOptionModel<T extends object> {
-  readonly _idRow: keyof T;
-  readonly _columns: TableColumnModel<T>[];
+class TableOptionModel<TData extends object> {
+  readonly _idRow: keyof TData;
+  readonly _columns: TableColumnModel<TData>[];
   readonly _options: {
     container?: SxProps<Theme>
   };
 
   constructor(
-    idRow: keyof T,
-    columns: TableColumnModel<T>[],
+    idRow: keyof TData,
+    columns: TableColumnModel<TData>[],
     options?: {
       container?: SxProps<Theme>
     }) {

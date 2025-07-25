@@ -5,7 +5,8 @@ import RosterTrackerTable from '../../components/features/roster/RosterTrackerTa
 import useFetchRosterTracker from "../../core/hooks/roster/fetchRosterTrackerHook.ts";
 
 const RosterPage = () => {
-  const { isRosterLoading, isTrackerLoading } = useRosterPage();
+  const { isLoading: isRosterLoading } = useFetchRoster();
+  const { isLoading: isTrackerLoading } = useFetchRosterTracker();
 
   return (
     <Box className={'w-full h-full p-3 overflow-auto flex flex-col gap-8'}>
@@ -17,16 +18,6 @@ const RosterPage = () => {
       }
     </Box>
   );
-};
-
-const useRosterPage = () => {
-  const { isLoading: isRosterLoading } = useFetchRoster();
-  const { isLoading: isTrackerLoading } = useFetchRosterTracker();
-
-  return {
-    isRosterLoading,
-    isTrackerLoading
-  };
 };
 
 export default RosterPage;

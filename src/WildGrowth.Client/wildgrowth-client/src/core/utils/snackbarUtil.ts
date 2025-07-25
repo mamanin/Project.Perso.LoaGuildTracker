@@ -2,21 +2,18 @@ import SnackbarTypeEnum from '../models/common/SnackbarTypeEnum.ts';
 import { setSnackbarState } from '../stores/features/appStateSlice';
 import { store } from '../stores/store';
 
-const snackbarDisplay = (label: string, type: SnackbarTypeEnum) => {
+const snackbarDisplay = (label: string, type: SnackbarTypeEnum) =>
   store.dispatch(setSnackbarState({
     isOpen: true,
     label: label,
     type: type
   }));
-};
 
 export const snackbarSuccess = (label: string) =>
   snackbarDisplay(label, SnackbarTypeEnum.Success);
 
 export const snackbarError = (label?: string) =>
-  snackbarDisplay(
-    label ?? 'An error occurred. Please try again later.',
-    SnackbarTypeEnum.Error);
+  snackbarDisplay(label ?? 'An error occurred. Please try again later.', SnackbarTypeEnum.Error);
 
 export const snackbarInformation = (label: string) =>
   snackbarDisplay(label, SnackbarTypeEnum.Information);

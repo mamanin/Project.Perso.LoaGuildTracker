@@ -15,7 +15,7 @@ const useTrackerHandler = () => {
   const { toUserTrackerDisplayModel } = useTrackerUtils();
 
   const setTrackers = useCallback(
-    (trackers: UserTrackerModel[]) => {
+    (trackers: UserTrackerModel[]) =>
       dispatch(setTrackersState(trackers
         .reduce<UserTrackerModel[]>(
           (acc, item) =>
@@ -24,8 +24,7 @@ const useTrackerHandler = () => {
               : [...acc, item],
           [])
         .map(toUserTrackerDisplayModel)
-      ));
-    },
+      )),
     [dispatch, toUserTrackerDisplayModel, user]
   );
 

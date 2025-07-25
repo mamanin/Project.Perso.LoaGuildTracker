@@ -8,29 +8,26 @@ const useRosterHandler = () => {
   const dispatch = useDispatch();
   const { toCharacterDisplayModel } = useCharacterUtils();
 
-  const setCharacters = useCallback(
-    (characters: CharacterModel[]) => {
-      dispatch(setRosterState(characters.map(toCharacterDisplayModel)));
-    },
+  const setRoster = useCallback(
+    (characters: CharacterModel[]) =>
+      dispatch(setRosterState(characters.map(toCharacterDisplayModel))),
     [dispatch, toCharacterDisplayModel]
   );
 
   const addCharacter = useCallback(
-    (character: CharacterModel) => {
-      dispatch(addCharacterToRosterState(toCharacterDisplayModel(character)));
-    },
+    (character: CharacterModel) =>
+      dispatch(addCharacterToRosterState(toCharacterDisplayModel(character))),
     [dispatch, toCharacterDisplayModel]
   );
 
   const updateCharacter = useCallback(
-    (character: CharacterModel) => {
-      dispatch(updateCharacterInRosterState(toCharacterDisplayModel(character)));
-    },
+    (character: CharacterModel) =>
+      dispatch(updateCharacterInRosterState(toCharacterDisplayModel(character))),
     [dispatch, toCharacterDisplayModel]
   );
 
   return {
-    setCharacters,
+    setRoster,
     addCharacter,
     updateCharacter
   };

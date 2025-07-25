@@ -16,7 +16,7 @@ import { upsertCharacterOptions } from "../../../core/options/upsertCharacterOpt
 import useCharacterFormModel from "../../../core/hooks/character/characterFormHook.ts";
 
 type UpsertCharacterCardProps = {
-  isCreationCard?: boolean;
+  isCreationCard?: boolean; // TODO: to "" | ""
   characterDetails?: CharacterDisplayModel;
 }
 
@@ -87,6 +87,7 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
   );
 };
 
+// TODO: refacto
 const useUpsertCharacterCard = (isCreationCard: boolean, currentCharacter?: CharacterDisplayModel) => {
   const [optionsDetail, setOptionsDetail] = useState<UpsertCharacterOptionsModel | undefined>(undefined);
 

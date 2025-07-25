@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 
-export type RouteType = {
+export type RouteModel = {
   element: ReactNode,
   state: string,
   index?: boolean,

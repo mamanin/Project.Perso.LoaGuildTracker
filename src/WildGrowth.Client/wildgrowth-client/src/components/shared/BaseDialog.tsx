@@ -25,14 +25,10 @@ type BaseDialogProps = {
 };
 
 const BaseDialog = (props: BaseDialogProps) => {
-  const handleClose = () => {
-    props.stateAction(false);
-  };
-
   return (
     <Dialog
       open={props.state}
-      onClose={handleClose}
+      onClose={() => props.stateAction(false)}
       scroll="paper"
       fullWidth
       sx={{
@@ -81,7 +77,7 @@ const BaseDialog = (props: BaseDialogProps) => {
                             <Typography
                               variant="subtitle1"
                               className="clickable"
-                              onClick={handleClose}>
+                              onClick={() => props.stateAction(false)}>
                               Cancel
                             </Typography>
                           ) : undefined

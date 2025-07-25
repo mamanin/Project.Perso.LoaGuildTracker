@@ -3,10 +3,10 @@ import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import colorConfig from '../../core/configs/colorConfig';
 import { RootState } from '../../core/stores/store';
-import { RouteType } from '../../core/routes/config';
+import { RouteModel } from '../../core/models/common/RouteModel.ts';
 
 type SidebarItemProps = {
-  item: RouteType;
+  item: RouteModel;
 };
 
 const SidebarItem = ({ item }: SidebarItemProps) => {
@@ -26,8 +26,7 @@ const SidebarItem = ({ item }: SidebarItemProps) => {
           paddingY: '0.5rem',
           paddingX: !isSidebarCollapsed ? '1rem' : '',
           borderRadius: '0.625rem'
-        }}
-      >
+        }}>
         {
           !isSidebarCollapsed ? (
             <Box className={'flex gap-3'}>

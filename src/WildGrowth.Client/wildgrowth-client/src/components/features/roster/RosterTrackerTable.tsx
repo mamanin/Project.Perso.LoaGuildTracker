@@ -6,7 +6,11 @@ import DataTable from "../../shared/DataTable.tsx";
 import getRosterTrackerTableOption from "../../../core/options/rosterTrackerTableOptions.ts";
 
 const RosterTrackerTable = () => {
-  const { isSelecting, raidsColumns, trackerData } = useRosterTracker();
+  const { isSelecting } = useSelector((state: RootState) => state.trackerState);
+  const raidsColumns = useSelector(
+    (state: RootState) => configStateSelector.getTrackerRaidsColumns(state));
+  const trackerData = useSelector(
+    (state: RootState) => trackerStateSelector.getRosterTrackerData(state));
 
   return trackerData && (
     <DataTable
@@ -14,20 +18,6 @@ const RosterTrackerTable = () => {
       content={trackerData}
       hideOverflow={isSelecting}/>
   );
-};
-
-const useRosterTracker = () => {
-  const { isSelecting } = useSelector((state: RootState) => state.trackerState);
-  const raidsColumns = useSelector(
-    (state: RootState) => configStateSelector.getTrackerRaidsColumns(state));
-  const trackerData = useSelector(
-    (state: RootState) => trackerStateSelector.getRosterTrackerData(state));
-
-  return {
-    isSelecting,
-    raidsColumns,
-    trackerData
-  };
 };
 
 export default RosterTrackerTable;

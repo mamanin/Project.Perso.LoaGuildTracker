@@ -12,8 +12,8 @@ type DataTableProps<TData extends object, TStart, TOptions> = {
   startBodyCell?: (item: TStart, bodyDataLength: number) => ReactElement;
 }
 
-const DataTable = <TData extends object, TStart, TOptions>(props: DataTableProps<TData, TStart, TOptions>) =>
-  props.content.length && (
+const DataTable = <TData extends object, TStart, TOptions>(props: DataTableProps<TData, TStart, TOptions>) => {
+  return props.content.length && (
     <TableContainer
       className="h-fit w-full"
       sx={{
@@ -89,5 +89,6 @@ const DataTable = <TData extends object, TStart, TOptions>(props: DataTableProps
       </Table>
     </TableContainer>
   );
+};
 
 export default DataTable;

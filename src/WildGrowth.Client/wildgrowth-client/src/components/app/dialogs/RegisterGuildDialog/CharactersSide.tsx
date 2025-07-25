@@ -7,7 +7,7 @@ import useFetchCharacterGuildRegistrations from "../../../../core/hooks/guild/fe
 import useFetchRoster from "../../../../core/hooks/roster/fetchRosterHook.ts";
 import CharacterRegistrationChip from "./CharacterRegistrationChip.tsx";
 import { useCallback, useContext, useEffect, useState } from "react";
-import GuildDetailsModelContext from "../../../../core/contexts/GuildDetailsModelContext.tsx";
+import GuildDetailsModelContext from "../../contexts/GuildDetailsModelContext.tsx";
 
 type CharactersSideProps = {
   dialogState: "create" | "update";
@@ -15,7 +15,7 @@ type CharactersSideProps = {
 
 const CharactersSide = (props: CharactersSideProps) => {
   const {
-    isLoading, roster, getRegistrationState, handleRegistration
+    isLoading, roster, getRegistrationState, registrationsHandler
   } = useRegisterGuildDialogCharactersSide(props.dialogState);
 
   return (
@@ -32,7 +32,7 @@ const CharactersSide = (props: CharactersSideProps) => {
             key={character.id}
             character={character}
             registrationState={getRegistrationState(character.id)}
-            handleRegistration={handleRegistration}/>
+            registrationsHandler={registrationsHandler}/>
         ))
       }
     </Box>
@@ -65,7 +65,7 @@ const useRegisterGuildDialogCharactersSide = (dialogState: "create" | "update") 
       : "unregistered";
   }, [dialogState, registrations]);
 
-  const handleRegistration = (handlerState: "add" | "remove", id: string) =>
+  const registrationsHandler = (handlerState: "add" | "remove", id: string) =>
     setRegistrations((prev) => ({
       "add": () => [...prev, id],
       "remove": () => prev.filter((cid => cid !== id))
@@ -75,7 +75,7 @@ const useRegisterGuildDialogCharactersSide = (dialogState: "create" | "update") 
     isLoading: (isRosterLoading || isRegistrationsLoading),
     roster,
     getRegistrationState,
-    handleRegistration
+    registrationsHandler
   };
 };
 

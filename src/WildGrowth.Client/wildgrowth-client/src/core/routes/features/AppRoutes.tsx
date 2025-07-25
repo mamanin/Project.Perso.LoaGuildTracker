@@ -1,12 +1,12 @@
 import { Group, GroupOutlined, ManageAccounts, ManageAccountsOutlined, TrackChanges, TrackChangesOutlined } from '@mui/icons-material';
-import { RouteType } from '../config.ts';
+import { RouteModel } from '../../models/common/RouteModel.ts';
 import { Navigate } from 'react-router-dom';
 import TrackerPage from '../../../views/app/TrackerPage.tsx';
 import RosterPage from '../../../views/app/RosterPage.tsx';
 import PreferencesPage from "../../../views/app/PreferencesPage.tsx";
 import { routesConfig } from '../../configs/routesConfig.ts';
 
-const AppRoutes: RouteType[] = [
+const AppRoutes: RouteModel[] = [
   {
     index: true,
     path: routesConfig.appRoutes["guild-tracker"].path,

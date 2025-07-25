@@ -7,16 +7,18 @@ import CharacterDisplayModel from "../../../../core/models/roster/CharacterDispl
 import useRegisterCharacterToGuild from "../../../../core/hooks/guild/registerCharacterToGuildHook.ts";
 import useRemoveCharacterFromGuild from "../../../../core/hooks/guild/removeCharacterFromGuildHook.ts";
 import { useCallback, useContext } from "react";
-import GuildDetailsModelContext from "../../../../core/contexts/GuildDetailsModelContext.tsx";
+import GuildDetailsModelContext from "../../contexts/GuildDetailsModelContext.tsx";
 
 type CharacterRegistrationChipProps = {
   character: CharacterDisplayModel;
   registrationState: "registered" | "unregistered" | "hidden";
-  handleRegistration: (handlerState: "add" | "remove", id: string) => void;
+  registrationsHandler: (handlerState: "add" | "remove", id: string) => void;
 }
 
 const CharacterRegistrationChip = (props: CharacterRegistrationChipProps) => {
-  const { isLoading, handleRegistration } = useCharacterRegistrationChip(props);
+  const {
+    isLoading, handleRegistration
+  } = useCharacterRegistrationChip(props.character.id, props.registrationsHandler);
 
   return (
     <EntityChip
@@ -50,26 +52,29 @@ const CharacterRegistrationChip = (props: CharacterRegistrationChipProps) => {
   );
 };
 
-const useCharacterRegistrationChip = (props: CharacterRegistrationChipProps) => {
+const useCharacterRegistrationChip = (characterId: string, registrationsHandler: (handlerState: "add" | "remove", id: string) => void) => {
   const guildDetailsModel = useContext(GuildDetailsModelContext)!;
 
-  const { isPending: isRegisterLoading, registerCharacterToGuild } = useRegisterCharacterToGuild(
-    () => props.handleRegistration("add", props.character.id));
-  const { isPending: isRemoveLoading, removeCharacterFromGuild } = useRemoveCharacterFromGuild(
-    () => props.handleRegistration("remove", props.character.id));
+  const {
+    isPending: isRegisterLoading, registerCharacterToGuild
+  } = useRegisterCharacterToGuild(() => registrationsHandler("add", characterId));
+
+  const {
+    isPending: isRemoveLoading, removeCharacterFromGuild
+  } = useRemoveCharacterFromGuild(() => registrationsHandler("remove", characterId));
 
   const handleRegistration = useCallback(
     (handlerState: "add" | "remove") => ({
       "add": () => registerCharacterToGuild({
         guildId: guildDetailsModel.id,
-        character: { characterId: props.character.id }
+        character: { characterId: characterId }
       }),
       "remove": () => removeCharacterFromGuild({
         guildId: guildDetailsModel.id,
-        characterId: props.character.id
+        characterId: characterId
       })
     })[handlerState](),
-    [props.character.id, guildDetailsModel.id, registerCharacterToGuild, removeCharacterFromGuild]
+    [characterId, guildDetailsModel.id, registerCharacterToGuild, removeCharacterFromGuild]
   );
 
   return {

@@ -33,8 +33,11 @@ const MainLayout = () => {
           sx={{
             marginTop: sizeConfig.navbar.height,
             height: `calc(100% - ${sizeConfig.navbar.height})`,
-            width: `calc(100% - ${!isSidebarCollapsed ? sizeConfig.sidebar.width
-              : sizeConfig.sidebar.collapsed.width})`,
+            width: `calc(100% - ${
+              !isSidebarCollapsed
+                ? sizeConfig.sidebar.width
+                : sizeConfig.sidebar.collapsed.width
+            })`,
             backgroundColor: colorConfig.app.backgroundColor
           }}>
           <Outlet/>

@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom';
 import { Box } from '@mui/material';
 
+// TODO: create a layout for authentication pages => center block
 const AuthLayout = () => {
   return (
     <Box
