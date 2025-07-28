@@ -1,7 +1,6 @@
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from "@tailwindcss/vite";
-import path from 'path'
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
@@ -15,9 +14,9 @@ export default defineConfig(({ mode }) => {
     ],
     resolve: {
       alias: {
-        '@/core': path.resolve(__dirname, './src/core'),
-        '@/components': path.resolve(__dirname, './src/components'),
-        '@/views': path.resolve(__dirname, './src/views')
+        '@/core': '/src/core',
+        '@/components': '/src/components',
+        '@/views': '/src/views'
       }
     },
     server: {
