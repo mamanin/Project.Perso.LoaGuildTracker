@@ -10,7 +10,7 @@ import RaidModel from '../../../core/models/config/RaidModel.ts';
 import { Box } from '@mui/material';
 import CharacterTrackerOptionsModel from "../../../core/models/tracker/CharacterTrackerOptionsModel.ts";
 import TrackerChip from "./TrackerChip.tsx";
-import useUpdateCharacterTracker from "../../../core/hooks/character/updateCharacterTrackerHook.ts";
+import useUpdateCharacterTracker from "../../../core/hooks/app/character/updateCharacterTrackerHook.ts";
 
 type TrackerPieSelectorManagerProps = {
   cell: TableCellModel<CharacterTrackerDisplayModel>;

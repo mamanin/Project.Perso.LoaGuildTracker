@@ -5,7 +5,7 @@ import useMsalService from "./msalServiceHook.ts";
 import { useAccount, useIsAuthenticated, useMsal } from "@azure/msal-react";
 import { useSelector } from "react-redux";
 import { RootState } from "../../stores/store.ts";
-import useFetchUser from "../user/fetchUserHook.ts";
+import useFetchUser from "../app/user/fetchUserHook.ts";
 
 const useAppGuard = () => {
   const { fetch: getUser } = useFetchUser();

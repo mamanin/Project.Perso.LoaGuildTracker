@@ -1,5 +1,5 @@
-﻿import useRosterHandler from "../../stores/handlers/rosterHandler.ts";
-import { characterService } from "../../services/characterService.ts";
+﻿import useRosterHandler from "../../../stores/handlers/rosterHandler.ts";
+import { characterService } from "../../../services/characterService.ts";
 import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 

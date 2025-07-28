@@ -1,4 +1,4 @@
-﻿import { guildService } from "../../services/guildService.ts";
+﻿import { guildService } from "../../../services/guildService.ts";
 import { useQuery } from "@tanstack/react-query";
 
 const useFetchCharacterGuildRegistrations = (guildId: string | undefined) => {

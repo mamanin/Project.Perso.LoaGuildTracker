@@ -1,6 +1,6 @@
 ﻿import { ReactElement } from "react";
-import useFetchClasses from "../../core/hooks/config/fetchClassesHook.ts";
-import useFetchRaids from "../../core/hooks/config/fetchRaidsHook.ts";
+import useFetchClasses from "../../core/hooks/app/config/fetchClassesHook.ts";
+import useFetchRaids from "../../core/hooks/app/config/fetchRaidsHook.ts";
 
 type ConfigurationProviderProps = {
   children: ReactElement;

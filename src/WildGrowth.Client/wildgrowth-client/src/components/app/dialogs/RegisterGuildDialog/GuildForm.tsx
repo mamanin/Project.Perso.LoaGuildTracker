@@ -5,10 +5,10 @@ import CreateGuildFormModel from "../../../../core/models/guild/CreateGuildFormM
 import RegisterToGuildFormModel from "../../../../core/models/guild/RegisterToGuildFormModel.ts";
 import EntityChip from "../../../shared/EntityChip.tsx";
 import Loader from "../../../shared/Loader.tsx";
-import useCreateGuildFormModel from "../../../../core/hooks/guild/createGuildFormHook.ts";
-import useRegisterToGuildFormModel from "../../../../core/hooks/guild/registerToGuildFormHook.ts";
-import useCreateGuild from "../../../../core/hooks/guild/createGuildHook.ts";
-import useRegisterToGuild from "../../../../core/hooks/guild/registerToGuildHook.ts";
+import useCreateGuildFormModel from "../../../../core/hooks/app/guild/createGuildFormHook.ts";
+import useRegisterToGuildFormModel from "../../../../core/hooks/app/guild/registerToGuildFormHook.ts";
+import useCreateGuild from "../../../../core/hooks/app/guild/createGuildHook.ts";
+import useRegisterToGuild from "../../../../core/hooks/app/guild/registerToGuildHook.ts";
 import { useCallback, useMemo } from "react";
 
 const GuildForm = () => {

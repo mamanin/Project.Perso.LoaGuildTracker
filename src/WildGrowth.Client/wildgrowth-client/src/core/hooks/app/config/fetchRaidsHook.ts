@@ -1,8 +1,8 @@
 ﻿import { useQuery } from "@tanstack/react-query";
-import { snackbarError } from "../../utils/snackbarUtil.ts";
+import { snackbarError } from "../../../utils/snackbarUtil.ts";
 import { useDispatch } from "react-redux";
-import { setRaidsState } from "../../stores/features/configStateSlice.ts";
-import { configService } from "../../services/configService.ts";
+import { setRaidsState } from "../../../stores/features/configStateSlice.ts";
+import { configService } from "../../../services/configService.ts";
 import { useEffect } from "react";
 
 const useFetchRaids = () => {

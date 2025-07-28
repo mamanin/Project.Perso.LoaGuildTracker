@@ -5,7 +5,7 @@ import RegisterGuildDialog from "../dialogs/RegisterGuildDialog.tsx";
 import { Box, MenuItem } from "@mui/material";
 import SettingsIcon from '@mui/icons-material/Settings';
 import useDialogParent from "../../../core/hooks/common/dialogParentHook.ts";
-import useFetchGuilds from "../../../core/hooks/guild/fetchGuildsHook.ts";
+import useFetchGuilds from "../../../core/hooks/app/guild/fetchGuildsHook.ts";
 import useGuildHandler from "../../../core/stores/handlers/guildHandler.ts";
 import GuildDialogRef from "../../../core/models/guild/GuildDialogRef.ts";
 import { useMemo } from "react";

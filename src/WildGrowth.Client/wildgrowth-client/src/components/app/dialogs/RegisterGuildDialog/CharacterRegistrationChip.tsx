@@ -4,8 +4,8 @@ import RemoveIcon from "@mui/icons-material/Remove";
 import colorConfig from "../../../../core/configs/colorConfig.ts";
 import AddIcon from "@mui/icons-material/Add";
 import CharacterDisplayModel from "../../../../core/models/roster/CharacterDisplayModel.ts";
-import useRegisterCharacterToGuild from "../../../../core/hooks/guild/registerCharacterToGuildHook.ts";
-import useRemoveCharacterFromGuild from "../../../../core/hooks/guild/removeCharacterFromGuildHook.ts";
+import useRegisterCharacterToGuild from "../../../../core/hooks/app/guild/registerCharacterToGuildHook.ts";
+import useRemoveCharacterFromGuild from "../../../../core/hooks/app/guild/removeCharacterFromGuildHook.ts";
 import { useCallback, useContext } from "react";
 import GuildDetailsModelContext from "../../contexts/GuildDetailsModelContext.tsx";
 

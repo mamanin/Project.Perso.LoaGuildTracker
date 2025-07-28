@@ -1,8 +1,8 @@
 import { Box } from '@mui/material';
 import RosterView from "../../components/features/roster/RosterView.tsx";
-import useFetchRoster from "../../core/hooks/roster/fetchRosterHook.ts";
+import useFetchRoster from "../../core/hooks/app/roster/fetchRosterHook.ts";
 import RosterTrackerTable from '../../components/features/roster/RosterTrackerTable.tsx';
-import useFetchRosterTracker from "../../core/hooks/roster/fetchRosterTrackerHook.ts";
+import useFetchRosterTracker from "../../core/hooks/app/roster/fetchRosterTrackerHook.ts";
 
 const RosterPage = () => {
   const { isLoading: isRosterLoading } = useFetchRoster();

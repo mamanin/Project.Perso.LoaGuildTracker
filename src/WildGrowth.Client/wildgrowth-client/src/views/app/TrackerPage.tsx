@@ -3,8 +3,8 @@ import { useSelector } from "react-redux";
 import { RootState } from "../../core/stores/store.ts";
 import Loader from "../../components/shared/Loader.tsx";
 import GuildTrackerTable from "../../components/features/tracker/GuildTrackerTable.tsx";
-import useFetchGuildTracker from "../../core/hooks/guild/fetchGuildTrackerHook.ts";
-import useFetchGuildLiveTrackers from "../../core/hooks/guild/fetchGuildLiveTrackersHook.ts";
+import useFetchGuildTracker from "../../core/hooks/app/guild/fetchGuildTrackerHook.ts";
+import useFetchGuildLiveTrackers from "../../core/hooks/app/guild/fetchGuildLiveTrackersHook.ts";
 import { useEffect } from "react";
 
 const TrackerPage = () => {
