@@ -17,6 +17,14 @@
     "noEmit": true,
     "jsx": "react-jsx",
 
+    /* Path aliases */
+    "baseUrl": ".",
+    "paths": {
+      "@/core/*": ["src/core/*"],
+      "@/components/*": ["src/components/*"],
+      "@/views/*": ["src/views/*"]
+    },
+
     /* Linting */
     "strict": true,
     "noUnusedLocals": true,
