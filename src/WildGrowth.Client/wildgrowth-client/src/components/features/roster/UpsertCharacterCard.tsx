@@ -1,19 +1,19 @@
+import CustomSvgIcon from "@/components/shared/CustomSvgIcon.tsx";
+import EditableSelect from "@/components/shared/EditableSelect.tsx";
+import EditableTypography from "@/components/shared/EditableTypography.tsx";
+import ItemCard from "@/components/shared/ItemCard.tsx";
+import useCharacterFormModel from "@/core/hooks/app/character/characterFormHook.ts";
+import useCreateCharacter from "@/core/hooks/app/character/createCharacterHook.ts";
+import useUpdateCharacter from "@/core/hooks/app/character/updateCharacterHook.ts";
+import CharacterDisplayModel from '@/core/models/roster/CharacterDisplayModel.ts';
+import UpsertCharacterOptionsModel from "@/core/models/roster/UpsertCharacterOptionsModel.ts";
+import { upsertCharacterOptions } from "@/core/options/upsertCharacterOptions.ts";
+import { configStateSelector } from '@/core/stores/selectors/configStateSelector.ts';
+import { RootState } from "@/core/stores/store.ts";
 import { Box } from '@mui/material';
-import EditableTypography from '../../shared/EditableTypography.tsx';
-import EditableSelect from '../../shared/EditableSelect.tsx';
-import ItemCard from '../../shared/ItemCard.tsx';
-import CharacterDisplayModel from '../../../core/models/roster/CharacterDisplayModel.ts';
-import { nameof } from 'ts-simple-nameof';
-import { configStateSelector } from '../../../core/stores/selectors/configStateSelector.ts';
-import CustomSvgIcon from '../../shared/CustomSvgIcon.tsx';
-import { useSelector } from "react-redux";
-import { RootState } from "../../../core/stores/store.ts";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import UpsertCharacterOptionsModel from "../../../core/models/roster/UpsertCharacterOptionsModel.ts";
-import useCreateCharacter from "../../../core/hooks/app/character/createCharacterHook.ts";
-import useUpdateCharacter from "../../../core/hooks/app/character/updateCharacterHook.ts";
-import { upsertCharacterOptions } from "../../../core/options/upsertCharacterOptions.ts";
-import useCharacterFormModel from "../../../core/hooks/app/character/characterFormHook.ts";
+import { useSelector } from "react-redux";
+import { nameof } from 'ts-simple-nameof';
 
 type UpsertCharacterCardProps = {
   isCreationCard?: boolean; // TODO: to "" | ""

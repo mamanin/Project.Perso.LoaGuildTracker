@@ -1,5 +1,5 @@
-import { baseService } from "./abstractions/baseService.ts";
-import UserModel from "../models/user/UserModel.ts";
+import UserModel from "@/core/models/user/UserModel.ts";
+import { baseService } from "@/core/services/abstractions/baseService.ts";
 
 const baseServicePath = '/users';
 

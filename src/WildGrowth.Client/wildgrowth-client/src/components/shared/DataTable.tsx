@@ -1,7 +1,7 @@
-import TableOptionModel from '../../core/models/common/TableOptionModel.ts';
+import TableContentModel from "@/core/models/common/TableContentModel.ts";
+import TableOptionModel from '@/core/models/common/TableOptionModel.ts';
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Theme, Typography } from '@mui/material';
 import { SxProps } from "@mui/system";
-import TableContentModel from "../../core/models/common/TableContentModel.ts";
 import { ReactElement } from "react";
 
 type DataTableProps<TData extends object, TStart, TOptions> = {

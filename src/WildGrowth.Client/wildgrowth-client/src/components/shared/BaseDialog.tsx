@@ -1,6 +1,6 @@
-import { Dispatch, ReactElement, SetStateAction } from 'react';
+import sizeConfig from "@/core/configs/sizeConfig.ts";
 import { Box, Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Typography } from '@mui/material';
-import sizeConfig from "../../core/configs/sizeConfig.ts";
+import { Dispatch, ReactElement, SetStateAction } from 'react';
 
 type BaseDialogProps = {
   state: boolean;

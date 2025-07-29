@@ -1,11 +1,11 @@
-﻿import React, { useCallback, useRef } from "react";
-import DialogRef from "../../models/common/DialogRef.ts";
+﻿import DialogRef from "@/core/models/common/DialogRef.ts";
+import React, { useCallback, useRef } from "react";
 
 const useDialogParent = <T extends DialogRef>() => {
   const dialogRef = useRef<T>(null);
 
   const handleDialog = useCallback(
-    (e: React.MouseEvent<HTMLElement, MouseEvent>) => {
+    (e: React.MouseEvent<HTMLElement>) => {
       if (!dialogRef.current)
         return;
 

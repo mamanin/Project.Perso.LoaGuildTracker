@@ -1,15 +1,15 @@
-﻿import { Box, Button, Typography } from "@mui/material";
-import TextInputField from "../../../shared/TextInputField.tsx";
-import { nameof } from "ts-simple-nameof";
-import CreateGuildFormModel from "../../../../core/models/guild/CreateGuildFormModel.ts";
-import RegisterToGuildFormModel from "../../../../core/models/guild/RegisterToGuildFormModel.ts";
-import EntityChip from "../../../shared/EntityChip.tsx";
-import Loader from "../../../shared/Loader.tsx";
-import useCreateGuildFormModel from "../../../../core/hooks/app/guild/createGuildFormHook.ts";
-import useRegisterToGuildFormModel from "../../../../core/hooks/app/guild/registerToGuildFormHook.ts";
-import useCreateGuild from "../../../../core/hooks/app/guild/createGuildHook.ts";
-import useRegisterToGuild from "../../../../core/hooks/app/guild/registerToGuildHook.ts";
+﻿import EntityChip from "@/components/shared/EntityChip.tsx";
+import Loader from "@/components/shared/Loader.tsx";
+import TextInputField from "@/components/shared/TextInputField.tsx";
+import useCreateGuildFormModel from "@/core/hooks/app/guild/createGuildFormHook.ts";
+import useCreateGuild from "@/core/hooks/app/guild/createGuildHook.ts";
+import useRegisterToGuildFormModel from "@/core/hooks/app/guild/registerToGuildFormHook.ts";
+import useRegisterToGuild from "@/core/hooks/app/guild/registerToGuildHook.ts";
+import CreateGuildFormModel from "@/core/models/guild/CreateGuildFormModel.ts";
+import RegisterToGuildFormModel from "@/core/models/guild/RegisterToGuildFormModel.ts";
+import { Box, Button, Typography } from "@mui/material";
 import { useCallback, useMemo } from "react";
+import { nameof } from "ts-simple-nameof";
 
 const GuildForm = () => {
   const {

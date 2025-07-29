@@ -1,10 +1,10 @@
+import { routesConfig } from '@/core/configs/routesConfig';
+import { RouteModel } from '@/core/models/common/RouteModel';
+import PreferencesPage from '@/views/app/PreferencesPage';
+import RosterPage from '@/views/app/RosterPage';
+import TrackerPage from '@/views/app/TrackerPage';
 import { Group, GroupOutlined, ManageAccounts, ManageAccountsOutlined, TrackChanges, TrackChangesOutlined } from '@mui/icons-material';
-import { RouteModel } from '../../models/common/RouteModel.ts';
 import { Navigate } from 'react-router-dom';
-import TrackerPage from '../../../views/app/TrackerPage.tsx';
-import RosterPage from '../../../views/app/RosterPage.tsx';
-import PreferencesPage from "../../../views/app/PreferencesPage.tsx";
-import { routesConfig } from '../../configs/routesConfig.ts';
 
 const AppRoutes: RouteModel[] = [
   {

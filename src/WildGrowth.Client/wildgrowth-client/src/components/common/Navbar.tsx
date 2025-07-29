@@ -1,13 +1,13 @@
-import { AppBar, Box } from '@mui/material';
-import sizeConfig from '../../core/configs/sizeConfig.ts';
-import colorConfig from '../../core/configs/colorConfig.ts';
-import { Logout, Menu } from '@mui/icons-material';
-import { useDispatch } from 'react-redux';
-import { setIsSidebarCollapsedState } from '../../core/stores/features/appStateSlice.ts';
+import NavbarContentManager from "@/components/common/NavbarContentManager.tsx";
+import assets from "@/core/assets";
+import colorConfig from '@/core/configs/colorConfig.ts';
+import sizeConfig from '@/core/configs/sizeConfig.ts';
+import useMsalService from "@/core/hooks/common/msalServiceHook.ts";
+import { setIsSidebarCollapsedState } from '@/core/stores/features/appStateSlice.ts';
 import { useMsal } from '@azure/msal-react';
-import NavbarContentManager from "./NavbarContentManager.tsx";
-import useMsalService from "../../core/hooks/common/msalServiceHook.ts";
-import assets from "../../core/assets";
+import { Logout, Menu } from '@mui/icons-material';
+import { AppBar, Box } from '@mui/material';
+import { useDispatch } from 'react-redux';
 
 const Navbar = () => {
   const { instance, logout, swapSidebarCollapsed } = useNavbar();

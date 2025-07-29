@@ -1,7 +1,7 @@
-import { FunctionComponent, ReactElement } from 'react';
-import TableCellModel from './TableCellModel.ts';
+import TableCellModel from "@/core/models/common/TableCellModel.ts";
 import { Theme } from '@mui/material';
 import { SxProps } from '@mui/system';
+import { FunctionComponent, ReactElement } from 'react';
 
 class TableColumnModel<T extends object> {
   readonly _key: keyof T;

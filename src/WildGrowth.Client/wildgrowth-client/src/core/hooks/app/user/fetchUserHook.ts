@@ -1,8 +1,8 @@
-﻿import { useMutation } from "@tanstack/react-query";
-import { snackbarError } from "../../../utils/snackbarUtil.ts";
-import { userService } from "../../../services/userService.ts";
+﻿import { userService } from "@/core/services/userService.ts";
+import { setUser } from "@/core/stores/features/userStateSlice.ts";
+import { snackbarError } from "@/core/utils/snackbarUtil.ts";
+import { useMutation } from "@tanstack/react-query";
 import { useDispatch } from "react-redux";
-import { setUser } from "../../../stores/features/userStateSlice.ts";
 
 const useFetchUser = () => {
   const dispatch = useDispatch();

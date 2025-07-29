@@ -1,13 +1,13 @@
-﻿import { Box } from "@mui/material";
-import sizeConfig from "../../../../core/configs/sizeConfig.ts";
-import Loader from "../../../shared/Loader.tsx";
-import { useSelector } from "react-redux";
-import { RootState } from "../../../../core/stores/store.ts";
-import useFetchCharacterGuildRegistrations from "../../../../core/hooks/app/guild/fetchCharactersInGuildHook.ts";
-import useFetchRoster from "../../../../core/hooks/app/roster/fetchRosterHook.ts";
-import CharacterRegistrationChip from "./CharacterRegistrationChip.tsx";
+﻿import GuildDetailsModelContext from "@/components/app/contexts/GuildDetailsModelContext.tsx";
+import CharacterRegistrationChip from "@/components/app/dialogs/RegisterGuildDialog/CharacterRegistrationChip.tsx";
+import Loader from "@/components/shared/Loader.tsx";
+import sizeConfig from "@/core/configs/sizeConfig.ts";
+import useFetchCharacterGuildRegistrations from "@/core/hooks/app/guild/fetchCharactersInGuildHook.ts";
+import useFetchRoster from "@/core/hooks/app/roster/fetchRosterHook.ts";
+import { RootState } from "@/core/stores/store.ts";
+import { Box } from "@mui/material";
 import { useCallback, useContext, useEffect, useState } from "react";
-import GuildDetailsModelContext from "../../contexts/GuildDetailsModelContext.tsx";
+import { useSelector } from "react-redux";
 
 type CharactersSideProps = {
   dialogState: "create" | "update";

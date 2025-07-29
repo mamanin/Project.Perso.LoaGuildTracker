@@ -1,5 +1,5 @@
+import UserModel from "@/core/models/user/UserModel.ts";
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import UserModel from "../../models/user/UserModel.ts";
 
 type userState = {
   user?: UserModel,

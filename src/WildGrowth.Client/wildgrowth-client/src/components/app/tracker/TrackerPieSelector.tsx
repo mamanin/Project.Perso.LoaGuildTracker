@@ -1,17 +1,17 @@
-import { ReactElement, RefObject, useCallback, useEffect, useState } from "react";
-import ProgressOptionModel from "../../../core/models/tracker/ProgressOptionModel.ts";
-import TrackerItemModel from "../../../core/models/tracker/TrackerItemModel.ts";
-import TrackerPieSelectorStepsEnum from "../../../core/models/tracker/TrackerPieSelectorStepsEnum.ts";
-import PieOptionModel from "../../../core/models/tracker/PieOptonModel.ts";
+import ClickHandler from "@/components/shared/ClickHandler.tsx";
+import colorConfig from "@/core/configs/colorConfig.ts";
+import zIndexConfig from "@/core/configs/zIndexConfig.ts";
+import useCenteredPosition from "@/core/hooks/shared/centeredPositionHook.ts";
+import RaidModel from "@/core/models/config/RaidModel.ts";
+import CharacterTrackerOptionsModel from "@/core/models/tracker/CharacterTrackerOptionsModel.ts";
+import PieOptionModel from "@/core/models/tracker/PieOptonModel.ts";
+import ProgressOptionModel from "@/core/models/tracker/ProgressOptionModel.ts";
+import TrackerItemModel from "@/core/models/tracker/TrackerItemModel.ts";
+import TrackerPieSelectorStepsEnum from "@/core/models/tracker/TrackerPieSelectorStepsEnum.ts";
+import { setSelectorState } from "@/core/stores/features/trackerStateSlice.ts";
 import { Box, Typography } from "@mui/material";
-import zIndexConfig from "../../../core/configs/zIndexConfig.ts";
-import colorConfig from "../../../core/configs/colorConfig.ts";
-import ClickHandler from "../../shared/ClickHandler.tsx";
-import { setSelectorState } from "../../../core/stores/features/trackerStateSlice.ts";
-import RaidModel from "../../../core/models/config/RaidModel.ts";
+import { ReactElement, RefObject, useCallback, useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
-import useCenteredPosition from "../../../core/hooks/shared/centeredPositionHook.ts";
-import CharacterTrackerOptionsModel from "../../../core/models/tracker/CharacterTrackerOptionsModel.ts";
 
 type TrackerPieSelectorProps = {
   selectorRef: RefObject<HTMLDivElement | null>;

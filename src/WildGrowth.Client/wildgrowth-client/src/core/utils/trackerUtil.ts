@@ -1,5 +1,5 @@
-﻿import TrackerItemModel from "../models/tracker/TrackerItemModel.ts";
-import UserTrackerDisplayModel from "../models/tracker/UserTrackerDisplayModel.ts";
+﻿import TrackerItemModel from "@/core/models/tracker/TrackerItemModel.ts";
+import UserTrackerDisplayModel from "@/core/models/tracker/UserTrackerDisplayModel.ts";
 
 const updateTrackerItem = (characterId: string, trackerItem: TrackerItemModel, tracker?: UserTrackerDisplayModel) => {
   if (!tracker)

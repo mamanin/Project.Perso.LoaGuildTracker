@@ -1,5 +1,5 @@
-﻿import { createContext } from "react";
-import GuildDetailsModel from "../../../core/models/guild/GuildDetailsModel.ts";
+﻿import GuildDetailsModel from "@/core/models/guild/GuildDetailsModel.ts";
+import { createContext } from "react";
 
 const GuildDetailsModelContext = createContext<GuildDetailsModel | undefined>(undefined);
 

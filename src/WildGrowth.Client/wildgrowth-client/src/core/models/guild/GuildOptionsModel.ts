@@ -1,4 +1,4 @@
-import SelectOptionsModel from "../common/SelectOptionsModel.ts";
+import SelectOptionsModel from "@/core/models/common/SelectOptionsModel.ts";
 
 type GuildOptionsModel = SelectOptionsModel<string>;
 

@@ -1,10 +1,10 @@
-﻿import CharacterDisplayModel from "../../../models/roster/CharacterDisplayModel.ts";
+﻿import CharacterDisplayModel from "@/core/models/roster/CharacterDisplayModel.ts";
+import CharacterFormModel, { initialCharacterFormModel } from "@/core/models/roster/CharacterFormModel.ts";
+import { configStateSelector } from "@/core/stores/selectors/configStateSelector";
+import { RootState } from "@/core/stores/store.ts";
 import { useCallback, useState } from "react";
-import { nameof } from "ts-simple-nameof";
-import { configStateSelector } from "../../../stores/selectors/configStateSelector.ts";
 import { useSelector } from "react-redux";
-import { RootState } from "../../../stores/store.ts";
-import CharacterFormModel, { initialCharacterFormModel } from "../../../models/roster/CharacterFormModel.ts";
+import { nameof } from "ts-simple-nameof";
 
 const useCharacterFormModel = (initialState: CharacterDisplayModel | undefined) => {
   const [character, setCharacter] = useState<CharacterFormModel>(initialState ?? initialCharacterFormModel);

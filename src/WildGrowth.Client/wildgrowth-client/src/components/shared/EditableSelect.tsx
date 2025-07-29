@@ -1,7 +1,7 @@
+import SelectInputField from "@/components/shared/SelectInputField.tsx";
+import useSelectField from "@/core/hooks/shared/selectFieldHook.ts";
+import SelectOptionsModel from '@/core/models/common/SelectOptionsModel.ts';
 import { Box, FormControl, Typography, TypographyVariant } from '@mui/material';
-import SelectOptionsModel from '../../core/models/common/SelectOptionsModel.ts';
-import SelectInputField from './SelectInputField.tsx';
-import useSelectField from "../../core/hooks/shared/selectFieldHook.ts";
 
 type EditableSelectProps<T> = {
   value: T;

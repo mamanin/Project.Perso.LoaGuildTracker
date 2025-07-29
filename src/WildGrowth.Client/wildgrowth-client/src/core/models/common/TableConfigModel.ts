@@ -1,8 +1,8 @@
-import { LabelBuilderOptionsItem } from "../../builders/labelBuilder.ts";
-import { SvgIconBuilderOptionsItem } from "../../builders/svgIconBuilder.ts";
-import { TrackerPieSelectorBuilderOptionsItem } from "../../builders/trackerPieSelectorBuilder.ts";
-import { SxProps } from "@mui/system";
+import { LabelBuilderOptionsItem } from "@/core/builders/labelBuilder.ts";
+import { SvgIconBuilderOptionsItem } from "@/core/builders/svgIconBuilder.ts";
+import { TrackerPieSelectorBuilderOptionsItem } from "@/core/builders/trackerPieSelectorBuilder.ts";
 import { Theme } from "@mui/material";
+import { SxProps } from "@mui/system";
 
 export type TableConfigModel = {
   table: {

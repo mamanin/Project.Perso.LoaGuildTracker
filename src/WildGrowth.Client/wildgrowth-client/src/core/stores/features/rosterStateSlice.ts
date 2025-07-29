@@ -1,5 +1,5 @@
+import CharacterDisplayModel from '@/core/models/roster/CharacterDisplayModel';
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import CharacterDisplayModel from "../../models/roster/CharacterDisplayModel.ts";
 
 type rosterState = {
   roster: CharacterDisplayModel[];

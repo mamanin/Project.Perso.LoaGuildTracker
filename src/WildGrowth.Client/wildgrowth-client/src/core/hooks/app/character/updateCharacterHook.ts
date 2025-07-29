@@ -1,11 +1,11 @@
-﻿import useRosterHandler from "../../../stores/handlers/rosterHandler.ts";
-import { useCallback } from "react";
-import CharacterModel from "../../../models/roster/CharacterModel.ts";
-import { snackbarError, snackbarSuccess } from "../../../utils/snackbarUtil.ts";
-import { characterService } from "../../../services/characterService.ts";
-import { validateForm } from "../../../utils/validationUtil.ts";
-import CharacterFormModel, { updateCharacterFormModelValidatorOptions } from "../../../models/roster/CharacterFormModel.ts";
+﻿import CharacterFormModel, { updateCharacterFormModelValidatorOptions } from "@/core/models/roster/CharacterFormModel.ts";
+import CharacterModel from "@/core/models/roster/CharacterModel.ts";
+import { characterService } from "@/core/services/characterService.ts";
+import useRosterHandler from "@/core/stores/handlers/rosterHandler.ts";
+import { snackbarError, snackbarSuccess } from "@/core/utils/snackbarUtil.ts";
+import { validateForm } from "@/core/utils/validationUtil.ts";
 import { useMutation } from "@tanstack/react-query";
+import { useCallback } from "react";
 
 const useUpdateCharacter = () => {
   const { updateCharacter } = useRosterHandler();

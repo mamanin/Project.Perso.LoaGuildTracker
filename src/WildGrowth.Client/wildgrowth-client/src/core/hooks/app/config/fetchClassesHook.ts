@@ -1,9 +1,9 @@
-﻿import { useQuery } from "@tanstack/react-query";
-import { snackbarError } from "../../../utils/snackbarUtil.ts";
-import { useDispatch } from "react-redux";
-import { setClassesState } from "../../../stores/features/configStateSlice.ts";
-import { configService } from "../../../services/configService.ts";
+﻿import { configService } from "@/core/services/configService";
+import { setClassesState } from "@/core/stores/features/configStateSlice.ts";
+import { snackbarError } from "@/core/utils/snackbarUtil";
+import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
+import { useDispatch } from "react-redux";
 
 const useFetchClasses = () => {
   const dispatch = useDispatch();

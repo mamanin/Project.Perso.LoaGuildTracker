@@ -1,8 +1,8 @@
-import CharacterModel from '../models/roster/CharacterModel.ts';
-import { baseService } from "./abstractions/baseService.ts";
-import TrackerItemModel from "../models/tracker/TrackerItemModel.ts";
-import CharacterFormModel from "../models/roster/CharacterFormModel.ts";
-import UserTrackerModel from "../models/tracker/UserTrackerModel.ts";
+import CharacterFormModel from "@/core/models/roster/CharacterFormModel.ts";
+import CharacterModel from "@/core/models/roster/CharacterModel.ts";
+import TrackerItemModel from "@/core/models/tracker/TrackerItemModel.ts";
+import UserTrackerModel from "@/core/models/tracker/UserTrackerModel.ts";
+import { baseService } from "@/core/services/abstractions/baseService.ts";
 
 const baseServicePath = '/characters';
 

@@ -1,14 +1,14 @@
-﻿import RaidModel from "../../../core/models/config/RaidModel.ts";
-import TrackerItemModel from "../../../core/models/tracker/TrackerItemModel.ts";
+﻿import TrackerPieSelectorOptimizer from "@/components/app/tracker/TrackerPieSelector.tsx";
+import colorConfig from "@/core/configs/colorConfig.ts";
+import zIndexConfig from "@/core/configs/zIndexConfig.ts";
+import RaidModel from "@/core/models/config/RaidModel.ts";
+import CharacterTrackerOptionsModel from "@/core/models/tracker/CharacterTrackerOptionsModel.ts";
+import TrackerItemModel from "@/core/models/tracker/TrackerItemModel.ts";
+import trackerProgressOptions from "@/core/options/trackerProgressOptions.ts";
+import trackerResetProgressOptions from "@/core/options/trackerResetProgressOptions.ts";
+import { pickTextColorBasedOnBgColor } from "@/core/utils/colorUtil.ts";
 import { Box, Typography } from "@mui/material";
-import colorConfig from "../../../core/configs/colorConfig.ts";
-import zIndexConfig from "../../../core/configs/zIndexConfig.ts";
-import { pickTextColorBasedOnBgColor } from "../../../core/utils/colorUtil.ts";
 import { useMemo, useRef } from "react";
-import trackerProgressOptions from "../../../core/options/trackerProgressOptions.ts";
-import TrackerPieSelectorOptimizer from "./TrackerPieSelector.tsx";
-import CharacterTrackerOptionsModel from "../../../core/models/tracker/CharacterTrackerOptionsModel.ts";
-import trackerResetProgressOptions from "../../../core/options/trackerResetProgressOptions.ts";
 
 type TrackerLabelProps = {
   options: CharacterTrackerOptionsModel;

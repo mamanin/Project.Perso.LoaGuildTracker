@@ -1,4 +1,4 @@
-﻿import { guildService } from "../../../services/guildService.ts";
+﻿import { guildService } from "@/core/services/guildService";
 import { useMutation } from "@tanstack/react-query";
 
 const useRemoveCharacterFromGuild = (onSuccess: () => void) => {

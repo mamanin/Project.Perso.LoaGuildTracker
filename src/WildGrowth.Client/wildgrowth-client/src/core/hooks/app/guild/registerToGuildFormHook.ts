@@ -1,5 +1,5 @@
-﻿import { useCallback, useState } from "react";
-import RegisterToGuildFormModel, { initialRegisterToGuildFormModel } from "../../../models/guild/RegisterToGuildFormModel.ts";
+﻿import RegisterToGuildFormModel, { initialRegisterToGuildFormModel } from "@/core/models/guild/RegisterToGuildFormModel";
+import { useCallback, useState } from "react";
 
 const useRegisterToGuildFormModel = () => {
   const [form, setForm] = useState<RegisterToGuildFormModel>(initialRegisterToGuildFormModel);

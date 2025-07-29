@@ -1,13 +1,13 @@
-import SelectOptionsModel from '../../models/common/SelectOptionsModel.ts';
-import ClassModel from '../../models/config/ClassModel.ts';
+import { trackerPieSelectorBuilder } from "@/core/builders/trackerPieSelectorBuilder.ts";
+import tableConfig from "@/core/configs/tableConfig.ts";
+import SelectOptionsModel from '@/core/models/common/SelectOptionsModel';
+import TableColumnModel from '@/core/models/common/TableColumnModel';
+import ClassModel from '@/core/models/config/ClassModel';
+import RaidModel from '@/core/models/config/RaidModel';
+import CharacterTrackerDisplayModel from '@/core/models/tracker/CharacterTrackerDisplayModel';
+import CharacterTrackerOptionsModel from "@/core/models/tracker/CharacterTrackerOptionsModel.ts";
+import { RootState } from "@/core/stores/store.ts";
 import { createSelector } from '@reduxjs/toolkit';
-import { RootState } from '../store.ts';
-import TableColumnModel from '../../models/common/TableColumnModel.ts';
-import CharacterTrackerDisplayModel from '../../models/tracker/CharacterTrackerDisplayModel.ts';
-import { trackerPieSelectorBuilder } from '../../builders/trackerPieSelectorBuilder.ts';
-import RaidModel from '../../models/config/RaidModel.ts';
-import CharacterTrackerOptionsModel from "../../models/tracker/CharacterTrackerOptionsModel.ts";
-import tableConfig from "../../configs/tableConfig.ts";
 
 const getClassDetails = createSelector(
   [

@@ -1,7 +1,7 @@
-import ValidationModel from "../models/common/ValidationModel.ts";
-import ValidationRuleModel from "../models/common/ValidationRuleModel.ts";
-import ValidationResultModel from "../models/common/ValidationResultModel.ts";
-import { stringFormat } from "./stringUtil.ts";
+import ValidationModel from "@/core/models/common/ValidationModel.ts";
+import ValidationResultModel from "@/core/models/common/ValidationResultModel.ts";
+import ValidationRuleModel from "@/core/models/common/ValidationRuleModel.ts";
+import { stringFormat } from "@/core/utils/stringUtil.ts";
 
 export const validateForm = (validations: ValidationModel[]): ValidationResultModel => {
   const errors: string[] = [];

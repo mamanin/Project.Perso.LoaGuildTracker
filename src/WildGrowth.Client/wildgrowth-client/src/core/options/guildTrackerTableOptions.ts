@@ -1,12 +1,12 @@
-import TableColumnModel from '../models/common/TableColumnModel.ts';
-import TableOptionModel from '../models/common/TableOptionModel.ts';
-import { svgIconBuilder } from '../builders/svgIconBuilder.ts';
-import CharacterTrackerDisplayModel from '../models/tracker/CharacterTrackerDisplayModel.ts';
-import { labelBuilder } from '../builders/labelBuilder.ts';
-import tableConfig from '../configs/tableConfig.ts';
+import { labelBuilder } from "@/core/builders/labelBuilder.ts";
+import { svgIconBuilder } from "@/core/builders/svgIconBuilder.ts";
+import tableConfig from "@/core/configs/tableConfig.ts";
+import TableColumnModel from "@/core/models/common/TableColumnModel.ts";
+import { TableConfigModelSatisfier } from "@/core/models/common/TableConfigModel.ts";
+import TableOptionModel from "@/core/models/common/TableOptionModel.ts";
+import CharacterTrackerDisplayModel from "@/core/models/tracker/CharacterTrackerDisplayModel.ts";
+import TrackerBodyTableItemModel from "@/core/models/tracker/TrackerBodyTableItemModel.ts";
 import { nameof } from "ts-simple-nameof";
-import TrackerBodyTableItemModel from "../models/tracker/TrackerBodyTableItemModel.ts";
-import { TableConfigModelSatisfier } from "../models/common/TableConfigModel.ts";
 
 export const guildTrackerTableConfig = {
   cell: {

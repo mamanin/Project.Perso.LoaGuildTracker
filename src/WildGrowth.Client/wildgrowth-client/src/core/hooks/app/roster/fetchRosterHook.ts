@@ -1,7 +1,7 @@
-﻿import useRosterHandler from "../../../stores/handlers/rosterHandler.ts";
-import { characterService } from "../../../services/characterService.ts";
-import { useEffect } from "react";
+﻿import { characterService } from "@/core/services/characterService.ts";
+import useRosterHandler from "@/core/stores/handlers/rosterHandler.ts";
 import { useQuery } from "@tanstack/react-query";
+import { useEffect } from "react";
 
 const useFetchRoster = () => {
   const { setRoster } = useRosterHandler();

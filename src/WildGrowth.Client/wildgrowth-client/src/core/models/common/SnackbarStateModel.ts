@@ -1,4 +1,4 @@
-import SnackbarTypeEnum from './SnackbarTypeEnum';
+import SnackbarTypeEnum from "@/core/models/common/SnackbarTypeEnum.ts";
 
 type SnackbarStateModel = {
   isOpen: boolean,

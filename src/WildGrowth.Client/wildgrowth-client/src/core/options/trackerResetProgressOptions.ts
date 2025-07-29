@@ -1,7 +1,7 @@
-﻿import ProgressOptionModel from "../models/tracker/ProgressOptionModel.ts";
-import ProgressEnum from "../models/tracker/ProgressEnum.ts";
-import colorConfig from "../configs/colorConfig.ts";
-import TrackerPieSelectorStepsEnum from "../models/tracker/TrackerPieSelectorStepsEnum.ts";
+﻿import colorConfig from "@/core/configs/colorConfig.ts";
+import ProgressEnum from "@/core/models/tracker/ProgressEnum.ts";
+import ProgressOptionModel from "@/core/models/tracker/ProgressOptionModel.ts";
+import TrackerPieSelectorStepsEnum from "@/core/models/tracker/TrackerPieSelectorStepsEnum.ts";
 
 const trackerResetProgressOptions: ProgressOptionModel[] = [
   {

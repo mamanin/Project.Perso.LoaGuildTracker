@@ -1,4 +1,4 @@
-import CharacterTrackerModel from "./CharacterTrackerModel.ts";
+import CharacterTrackerModel from "@/core/models/tracker/CharacterTrackerModel.ts";
 
 type CharacterTrackerDisplayModel = CharacterTrackerModel & {
   icon: string;

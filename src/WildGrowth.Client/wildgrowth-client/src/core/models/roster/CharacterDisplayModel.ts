@@ -1,4 +1,4 @@
-import CharacterModel from "./CharacterModel.ts";
+import CharacterModel from "@/core/models/roster/CharacterModel.ts";
 
 type CharacterDisplayModel = CharacterModel & {
   image?: string;

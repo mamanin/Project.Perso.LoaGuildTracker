@@ -1,5 +1,5 @@
+import SnackbarStateModel from "@/core/models/common/SnackbarStateModel.ts";
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import SnackbarStateModel from '../../models/common/SnackbarStateModel.ts';
 
 type appState = {
   pageView: string;

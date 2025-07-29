@@ -1,13 +1,13 @@
-import { useDispatch, useSelector } from "react-redux";
-import { RootState } from "../store.ts";
-import UserTrackerModel from "../../models/tracker/UserTrackerModel.ts";
-import { setTrackersState, updateCharacterTrackerItemState } from "../features/trackerStateSlice.ts";
-import PubSubEventModel from "../../models/common/PubSubEventModel.ts";
-import PubSubEventEnum from "../../models/common/PubSubEventEnum.ts";
+import useTrackerUtils from "@/core/hooks/utils/trackerUtilsHook.ts";
+import PubSubEventEnum from "@/core/models/common/PubSubEventEnum.ts";
+import PubSubEventModel from "@/core/models/common/PubSubEventModel.ts";
+import CharacterTrackerUpdatedEventModel from "@/core/models/tracker/CharacterTrackerUpdatedEventModel.ts";
+import TrackerItemModel from "@/core/models/tracker/TrackerItemModel.ts";
+import UserTrackerModel from "@/core/models/tracker/UserTrackerModel.ts";
+import { setTrackersState, updateCharacterTrackerItemState } from "@/core/stores/features/trackerStateSlice.ts";
+import { RootState } from "@/core/stores/store.ts";
 import { useCallback } from "react";
-import CharacterTrackerUpdatedEventModel from "../../models/tracker/CharacterTrackerUpdatedEventModel.ts";
-import useTrackerUtils from "../../hooks/utils/trackerUtilsHook.ts";
-import TrackerItemModel from "../../models/tracker/TrackerItemModel.ts";
+import { useDispatch, useSelector } from "react-redux";
 
 const useTrackerHandler = () => {
   const { user } = useSelector((state: RootState) => state.userState);

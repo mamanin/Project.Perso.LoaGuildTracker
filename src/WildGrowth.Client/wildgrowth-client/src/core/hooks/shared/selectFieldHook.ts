@@ -1,4 +1,4 @@
-﻿import SelectOptionsModel from "../../models/common/SelectOptionsModel.ts";
+﻿import SelectOptionsModel from "@/core/models/common/SelectOptionsModel.ts";
 import { useEffect, useState } from "react";
 
 const useSelectField = <T, >(value: T | undefined, options: SelectOptionsModel<T>[]) => {

@@ -1,6 +1,6 @@
+import colorConfig from "@/core/configs/colorConfig.ts";
+import zIndexConfig from "@/core/configs/zIndexConfig.ts";
 import { createTheme } from '@mui/material/styles';
-import colorConfig from './colorConfig';
-import zIndexConfig from './zIndexConfig.ts';
 
 const muiThemeConfig = createTheme({
   palette: {

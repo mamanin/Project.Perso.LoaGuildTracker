@@ -1,7 +1,7 @@
+import CharacterTrackerUpdatedModel from "@/core/models/tracker/CharacterTrackerUpdatedModel";
+import UserTrackerDisplayModel from "@/core/models/tracker/UserTrackerDisplayModel.ts";
+import { trackerUtil } from "@/core/utils/trackerUtil.ts";
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import UserTrackerDisplayModel from "../../models/tracker/UserTrackerDisplayModel.ts";
-import { trackerUtil } from "../../utils/trackerUtil.ts";
-import CharacterTrackerUpdatedModel from "../../models/tracker/CharacterTrackerUpdatedModel.ts";
 
 type trackerState = {
   isSelecting: boolean,

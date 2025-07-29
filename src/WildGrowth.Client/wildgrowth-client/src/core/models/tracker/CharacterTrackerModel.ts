@@ -1,4 +1,4 @@
-import TrackerItemModel from "./TrackerItemModel.ts";
+import TrackerItemModel from "@/core/models/tracker/TrackerItemModel.ts";
 
 type CharacterTrackerModel = {
   id: string;

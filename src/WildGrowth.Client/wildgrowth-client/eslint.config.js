@@ -39,7 +39,13 @@ export default [
         'warn',
         {allowConstantExport: true}
       ],
-      '@typescript-eslint/no-explicit-any': 'error'
+      '@typescript-eslint/no-explicit-any': 'error',
+
+      // Allow "_" prefix for unused variables
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        {argsIgnorePattern: '^_', varsIgnorePattern: '^_'}
+      ],
     }
   }
 ]

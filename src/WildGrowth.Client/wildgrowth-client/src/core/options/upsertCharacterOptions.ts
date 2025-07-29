@@ -1,4 +1,4 @@
-import UpsertCharacterOptionsModel from '../models/roster/UpsertCharacterOptionsModel.ts';
+import UpsertCharacterOptionsModel from "@/core/models/roster/UpsertCharacterOptionsModel.ts";
 
 const createCharacterOptions: UpsertCharacterOptionsModel = {
   isClassEditable: true,

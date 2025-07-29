@@ -1,6 +1,6 @@
-import SnackbarTypeEnum from '../models/common/SnackbarTypeEnum.ts';
-import { setSnackbarState } from '../stores/features/appStateSlice';
-import { store } from '../stores/store';
+import SnackbarTypeEnum from "@/core/models/common/SnackbarTypeEnum.ts";
+import { setSnackbarState } from "@/core/stores/features/appStateSlice.ts";
+import { store } from "@/core/stores/store.ts";
 
 const snackbarDisplay = (label: string, type: SnackbarTypeEnum) =>
   store.dispatch(setSnackbarState({

@@ -1,16 +1,16 @@
-import { useEffect, useState } from 'react';
-import TrackerItemModel from '../../../core/models/tracker/TrackerItemModel.ts';
-import ProgressEnum from '../../../core/models/tracker/ProgressEnum.ts';
-import TableCellModel from '../../../core/models/common/TableCellModel.ts';
-import CharacterTrackerDisplayModel from '../../../core/models/tracker/CharacterTrackerDisplayModel.ts';
-import { useSelector } from 'react-redux';
-import { RootState } from '../../../core/stores/store.ts';
-import { configStateSelector } from '../../../core/stores/selectors/configStateSelector.ts';
-import RaidModel from '../../../core/models/config/RaidModel.ts';
+import TrackerChip from "@/components/app/tracker/TrackerChip.tsx";
+import useUpdateCharacterTracker from "@/core/hooks/app/character/updateCharacterTrackerHook.ts";
+import TableCellModel from '@/core/models/common/TableCellModel.ts';
+import RaidModel from '@/core/models/config/RaidModel.ts';
+import CharacterTrackerDisplayModel from '@/core/models/tracker/CharacterTrackerDisplayModel.ts';
+import CharacterTrackerOptionsModel from "@/core/models/tracker/CharacterTrackerOptionsModel.ts";
+import ProgressEnum from '@/core/models/tracker/ProgressEnum.ts';
+import TrackerItemModel from '@/core/models/tracker/TrackerItemModel.ts';
+import { configStateSelector } from '@/core/stores/selectors/configStateSelector.ts';
+import { RootState } from '@/core/stores/store.ts';
 import { Box } from '@mui/material';
-import CharacterTrackerOptionsModel from "../../../core/models/tracker/CharacterTrackerOptionsModel.ts";
-import TrackerChip from "./TrackerChip.tsx";
-import useUpdateCharacterTracker from "../../../core/hooks/app/character/updateCharacterTrackerHook.ts";
+import { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
 
 type TrackerPieSelectorManagerProps = {
   cell: TableCellModel<CharacterTrackerDisplayModel>;

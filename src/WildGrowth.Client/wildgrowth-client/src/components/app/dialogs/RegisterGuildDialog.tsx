@@ -1,14 +1,14 @@
-import { ForwardedRef, forwardRef, useEffect, useState } from 'react';
+import GuildDetailsModelContext from "@/components/app/contexts/GuildDetailsModelContext.tsx";
+import CharactersSide from "@/components/app/dialogs/RegisterGuildDialog/CharactersSide.tsx";
+import GuildsSide from "@/components/app/dialogs/RegisterGuildDialog/GuildsSide.tsx";
+import BaseDialog from '@/components/shared/BaseDialog.tsx';
+import sizeConfig from '@/core/configs/sizeConfig.ts';
+import useDialog from "@/core/hooks/common/dialogHook.ts";
+import GuildDetailsModel from "@/core/models/guild/GuildDetailsModel.ts";
+import GuildDialogRef from "@/core/models/guild/GuildDialogRef.ts";
+import useGuildHandler from "@/core/stores/handlers/guildHandler.ts";
 import { Box } from '@mui/material';
-import BaseDialog from "../../shared/BaseDialog.tsx";
-import sizeConfig from "../../../core/configs/sizeConfig.ts";
-import GuildDetailsModel from "../../../core/models/guild/GuildDetailsModel.ts";
-import useDialog from "../../../core/hooks/common/dialogHook.ts";
-import CharactersSide from "./RegisterGuildDialog/CharactersSide.tsx";
-import GuildsSide from "./RegisterGuildDialog/GuildsSide.tsx";
-import GuildDialogRef from "../../../core/models/guild/GuildDialogRef.ts";
-import GuildDetailsModelContext from "../contexts/GuildDetailsModelContext.tsx";
-import useGuildHandler from "../../../core/stores/handlers/guildHandler.ts";
+import { ForwardedRef, forwardRef, useEffect, useState } from 'react';
 
 const RegisterGuildDialog = forwardRef((_, ref: ForwardedRef<GuildDialogRef | undefined>) => {
   const { isOpen, setIsOpen } = useDialog(ref);

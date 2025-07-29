@@ -1,5 +1,5 @@
+import TextInputField from "@/components/shared/TextInputField.tsx";
 import { Box, Typography, TypographyVariant } from '@mui/material';
-import TextInputField from "./TextInputField.tsx";
 
 type EditableTypographyProps = {
   value: string;

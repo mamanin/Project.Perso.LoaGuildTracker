@@ -1,9 +1,9 @@
+import PageWrapper from '@/components/common/PageWrapper';
+import { RouteModel } from "@/core/models/common/RouteModel.ts";
+import AppRoutes from "@/core/routes/features/AppRoutes.tsx";
+import AuthRoutes from "@/core/routes/features/AuthRoutes.tsx";
 import { ReactNode } from 'react';
 import { Route } from 'react-router-dom';
-import { RouteModel } from '../models/common/RouteModel.ts';
-import AppRoutes from './features/AppRoutes.tsx';
-import PageWrapper from '../../components/common/PageWrapper.tsx';
-import AuthRoutes from './features/AuthRoutes.tsx';
 
 const generateRoute = (routes: RouteModel[]): ReactNode =>
   routes.map((route, index) => (
