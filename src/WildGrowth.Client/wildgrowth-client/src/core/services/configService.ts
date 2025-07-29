@@ -1,7 +1,7 @@
-import RaidModel from '../models/config/RaidModel.ts';
-import ClassModel from '../models/config/ClassModel.ts';
-import { baseService } from "./abstractions/baseService.ts";
-import ConfigurationListModel from "../models/config/ConfigurationListModel.ts";
+import ClassModel from "@/core/models/config/ClassModel.ts";
+import ConfigurationListModel from "@/core/models/config/ConfigurationListModel.ts";
+import RaidModel from "@/core/models/config/RaidModel.ts";
+import { baseService } from "@/core/services/abstractions/baseService.ts";
 
 const baseServicePath = '/configs';
 

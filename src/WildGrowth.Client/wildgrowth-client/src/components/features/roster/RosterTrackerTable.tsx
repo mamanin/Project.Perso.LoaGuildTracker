@@ -1,9 +1,9 @@
-﻿import { useSelector } from "react-redux";
-import { RootState } from "../../../core/stores/store.ts";
-import { configStateSelector } from "../../../core/stores/selectors/configStateSelector.ts";
-import { trackerStateSelector } from "../../../core/stores/selectors/trackerStateSelector.ts";
-import DataTable from "../../shared/DataTable.tsx";
-import getRosterTrackerTableOption from "../../../core/options/rosterTrackerTableOptions.ts";
+﻿import DataTable from "@/components/shared/DataTable.tsx";
+import getRosterTrackerTableOption from "@/core/options/rosterTrackerTableOptions.ts";
+import { configStateSelector } from "@/core/stores/selectors/configStateSelector.ts";
+import { trackerStateSelector } from "@/core/stores/selectors/trackerStateSelector.ts";
+import { RootState } from "@/core/stores/store.ts";
+import { useSelector } from "react-redux";
 
 const RosterTrackerTable = () => {
   const { isSelecting } = useSelector((state: RootState) => state.trackerState);

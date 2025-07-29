@@ -1,6 +1,6 @@
-﻿import { Box } from "@mui/material";
-import useFetchResetTracker from "../../core/hooks/preferences/fetchResetTrackerHook.ts";
-import ResetTrackerTable from "../../components/features/preferences/ResetTrackerTable.tsx";
+﻿import ResetTrackerTable from "@/components/features/preferences/ResetTrackerTable";
+import useFetchResetTracker from "@/core/hooks/app/preferences/fetchResetTrackerHook.ts";
+import { Box } from "@mui/material";
 
 const PreferencesPage = () => {
   const { isLoading: isTrackerLoading } = useFetchResetTracker();

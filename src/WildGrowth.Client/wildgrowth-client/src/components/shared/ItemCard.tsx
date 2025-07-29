@@ -1,14 +1,14 @@
-import zIndexConfig from '../../core/configs/zIndexConfig.ts';
-import { ReactElement, useState } from 'react';
-import { Box } from '@mui/material';
-import ClickHandler from './ClickHandler.tsx';
-import EditIcon from '@mui/icons-material/Edit';
+import ClickHandler from "@/components/shared/ClickHandler.tsx";
+import colorConfig from '@/core/configs/colorConfig.ts';
+import sizeConfig from '@/core/configs/sizeConfig.ts';
+import zIndexConfig from '@/core/configs/zIndexConfig.ts';
+import ValidationResultModel from "@/core/models/common/ValidationResultModel.ts";
 import CheckIcon from '@mui/icons-material/Check';
 import CloseIcon from '@mui/icons-material/Close';
 import ControlPointIcon from '@mui/icons-material/ControlPoint';
-import colorConfig from '../../core/configs/colorConfig.ts';
-import sizeConfig from '../../core/configs/sizeConfig.ts';
-import ValidationResultModel from "../../core/models/common/ValidationResultModel.ts";
+import EditIcon from '@mui/icons-material/Edit';
+import { Box } from '@mui/material';
+import { ReactElement, useState } from 'react';
 
 type ItemCardProps = {
   isCreationCard?: boolean; // TODO: "" | ""

@@ -1,9 +1,9 @@
-﻿import { useCallback } from "react";
-import { guildService } from "../../services/guildService.ts";
-import useGuildHandler from "../../stores/handlers/guildHandler.ts";
-import { validateForm } from "../../utils/validationUtil.ts";
-import CreateGuildFormModel, { createGuildFormModelValidatorOptions } from "../../models/guild/CreateGuildFormModel.ts";
+﻿import CreateGuildFormModel, { createGuildFormModelValidatorOptions } from "@/core/models/guild/CreateGuildFormModel";
+import { guildService } from "@/core/services/guildService";
+import useGuildHandler from "@/core/stores/handlers/guildHandler";
+import { validateForm } from "@/core/utils/validationUtil";
 import { useMutation } from "@tanstack/react-query";
+import { useCallback } from "react";
 
 const useCreateGuild = () => {
   const { registerGuild } = useGuildHandler();

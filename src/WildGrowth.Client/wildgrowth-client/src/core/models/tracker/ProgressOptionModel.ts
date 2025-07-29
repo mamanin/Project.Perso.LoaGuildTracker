@@ -1,5 +1,5 @@
-import ProgressEnum from './ProgressEnum.ts';
-import TrackerPieSelectorStepsEnum from "./TrackerPieSelectorStepsEnum.ts";
+import ProgressEnum from "@/core/models/tracker/ProgressEnum.ts";
+import TrackerPieSelectorStepsEnum from "@/core/models/tracker/TrackerPieSelectorStepsEnum.ts";
 
 type ProgressOptionModel = {
   label: string;

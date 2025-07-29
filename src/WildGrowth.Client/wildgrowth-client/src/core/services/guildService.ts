@@ -1,11 +1,11 @@
-import { baseService } from "./abstractions/baseService.ts";
-import UserTrackerModel from "../models/tracker/UserTrackerModel.ts";
-import DictionaryItemModel from "../models/common/DictionaryItemModel.ts";
-import GuildDetailsModel from "../models/guild/GuildDetailsModel.ts";
-import CreateGuildFormModel from "../models/guild/CreateGuildFormModel.ts";
-import RegisterToGuildFormModel from "../models/guild/RegisterToGuildFormModel.ts";
-import CharacterRegisterToGuildModel from "../models/roster/CharacterRegisterToGuildModel.ts";
-import PubSubConnexionModel from "../models/common/PubSubConnexionModel.ts";
+import DictionaryItemModel from "@/core/models/common/DictionaryItemModel.ts";
+import PubSubConnexionModel from "@/core/models/common/PubSubConnexionModel.ts";
+import CreateGuildFormModel from "@/core/models/guild/CreateGuildFormModel.ts";
+import GuildDetailsModel from "@/core/models/guild/GuildDetailsModel.ts";
+import RegisterToGuildFormModel from "@/core/models/guild/RegisterToGuildFormModel.ts";
+import CharacterRegisterToGuildModel from "@/core/models/roster/CharacterRegisterToGuildModel.ts";
+import UserTrackerModel from "@/core/models/tracker/UserTrackerModel.ts";
+import { baseService } from "@/core/services/abstractions/baseService.ts";
 
 const baseServicePath = '/guilds';
 

@@ -1,5 +1,5 @@
+import { requiredRule } from "@/core/utils/validationUtil.ts";
 import { nameof } from "ts-simple-nameof";
-import { requiredRule } from "../../utils/validationUtil.ts";
 
 type RegisterToGuildFormModel = {
   sharedCode: string;

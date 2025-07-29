@@ -1,5 +1,5 @@
-import colorConfig from './colorConfig.ts';
-import { TableConfigModelSatisfier } from "../models/common/TableConfigModel.ts";
+import colorConfig from "@/core/configs/colorConfig.ts";
+import { TableConfigModelSatisfier } from "@/core/models/common/TableConfigModel.ts";
 
 const tableConfig = {
   table: {

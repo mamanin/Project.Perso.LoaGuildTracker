@@ -1,8 +1,8 @@
+import useSelectField from "@/core/hooks/shared/selectFieldHook.ts";
+import SelectOptionsModel from '@/core/models/common/SelectOptionsModel.ts';
 import { InputAdornment, MenuItem, Select, Theme, Typography, TypographyVariant } from '@mui/material';
-import SelectOptionsModel from '../../core/models/common/SelectOptionsModel.ts';
-import { ReactElement } from 'react';
 import { SxProps } from "@mui/system";
-import useSelectField from "../../core/hooks/shared/selectFieldHook.ts";
+import { ReactElement } from 'react';
 
 type SelectInputFieldProps<T> = {
   value?: T;

@@ -1,6 +1,6 @@
-import TableColumnModel from './TableColumnModel.ts';
-import { SxProps } from '@mui/system';
+import TableColumnModel from "@/core/models/common/TableColumnModel.ts";
 import { Theme } from '@mui/material';
+import { SxProps } from '@mui/system';
 
 class TableOptionModel<TData extends object> {
   readonly _idRow: keyof TData;

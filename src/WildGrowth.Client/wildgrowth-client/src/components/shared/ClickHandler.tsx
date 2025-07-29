@@ -1,5 +1,5 @@
+import colorConfig from '@/core/configs/colorConfig.ts';
 import { Box } from '@mui/material';
-import colorConfig from '../../core/configs/colorConfig.ts';
 
 type ClickHandlerProps = {
   zIndex: number;

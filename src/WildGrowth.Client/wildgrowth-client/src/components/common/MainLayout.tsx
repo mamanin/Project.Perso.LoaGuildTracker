@@ -1,12 +1,12 @@
+import ConfigurationProvider from "@/components/common/ConfigurationProvider.tsx";
+import Navbar from "@/components/common/Navbar.tsx";
+import Sidebar from "@/components/common/Sidebar.tsx";
+import colorConfig from '@/core/configs/colorConfig.ts';
+import sizeConfig from '@/core/configs/sizeConfig.ts';
+import { RootState } from '@/core/stores/store';
 import { Box } from '@mui/material';
-import { Outlet } from 'react-router-dom';
-import Sidebar from './Sidebar.tsx';
 import { useSelector } from 'react-redux';
-import { RootState } from '../../core/stores/store';
-import sizeConfig from '../../core/configs/sizeConfig.ts';
-import colorConfig from '../../core/configs/colorConfig.ts';
-import Navbar from './Navbar.tsx';
-import ConfigurationProvider from "../../components/common/ConfigurationProvider.tsx";
+import { Outlet } from 'react-router-dom';
 
 const MainLayout = () => {
   const { isSidebarCollapsed } = useSelector((state: RootState) => state.appState);

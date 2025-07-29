@@ -1,4 +1,4 @@
-import ValidationRuleModel from "./ValidationRuleModel.ts";
+import ValidationRuleModel from "@/core/models/common/ValidationRuleModel.ts";
 
 type ValidationModel = {
   label: string;

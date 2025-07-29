@@ -1,9 +1,9 @@
-﻿import { useCallback } from "react";
-import CharacterModel from "../../models/roster/CharacterModel.ts";
-import CharacterDisplayModel from "../../models/roster/CharacterDisplayModel.ts";
-import { configStateSelector } from "../../stores/selectors/configStateSelector.ts";
+﻿import CharacterDisplayModel from "@/core/models/roster/CharacterDisplayModel.ts";
+import CharacterModel from "@/core/models/roster/CharacterModel.ts";
+import { configStateSelector } from "@/core/stores/selectors/configStateSelector.ts";
+import { RootState } from "@/core/stores/store";
+import { useCallback } from "react";
 import { useSelector } from "react-redux";
-import { RootState } from "../../stores/store.ts";
 
 const useCharacterUtils = () => {
   const { classes } = useSelector((state: RootState) => state.configState);

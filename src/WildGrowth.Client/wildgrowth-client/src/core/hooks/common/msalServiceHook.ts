@@ -1,7 +1,7 @@
+import constantsConfig from "@/core/configs/constantsConfig";
+import { msalConfig } from "@/core/configs/msalConfig";
 import { useAccount, useMsal } from "@azure/msal-react";
-import { msalConfig } from "../../configs/msalConfig.ts";
 import { useCallback, useMemo } from "react";
-import constantsConfig from "../../configs/constantsConfig.ts";
 
 const useMsalService = () => {
   const { accounts, instance } = useMsal();

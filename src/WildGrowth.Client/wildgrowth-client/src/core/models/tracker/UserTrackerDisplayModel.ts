@@ -1,4 +1,4 @@
-import CharacterTrackerDisplayModel from "./CharacterTrackerDisplayModel.ts";
+import CharacterTrackerDisplayModel from "@/core/models/tracker/CharacterTrackerDisplayModel.ts";
 
 type UserTrackerDisplayModel = {
   userId: string;

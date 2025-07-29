@@ -1,11 +1,11 @@
-import DataTable from '../../shared/DataTable.tsx';
-import getGuildTrackerTableOption, { startCol } from '../../../core/options/guildTrackerTableOptions.ts';
-import { useSelector } from 'react-redux';
-import { RootState } from '../../../core/stores/store.ts';
-import { configStateSelector } from '../../../core/stores/selectors/configStateSelector.ts';
-import { trackerStateSelector } from "../../../core/stores/selectors/trackerStateSelector.ts";
+import DataTable from "@/components/shared/DataTable.tsx";
+import getGuildTrackerTableOption, { startCol } from '@/core/options/guildTrackerTableOptions.ts';
+import { configStateSelector } from '@/core/stores/selectors/configStateSelector.ts';
+import { trackerStateSelector } from "@/core/stores/selectors/trackerStateSelector.ts";
+import { RootState } from '@/core/stores/store.ts';
 import { TableCell, Theme } from "@mui/material";
 import { SxProps } from "@mui/system";
+import { useSelector } from 'react-redux';
 
 const GuildTrackerTable = () => {
   const { isSelecting } = useSelector((state: RootState) => state.trackerState);

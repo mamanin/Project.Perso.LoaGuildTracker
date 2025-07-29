@@ -1,4 +1,4 @@
-import LOAImg from './images/lost-ark-icon.png';
+import LOAImg from "@/core/assets/images/lost-ark-icon.png";
 
 const assets = {
   app: {

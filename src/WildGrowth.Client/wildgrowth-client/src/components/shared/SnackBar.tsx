@@ -1,8 +1,8 @@
-import Snackbar from '@mui/material/Snackbar';
+import { closeSnackbarState } from '@/core/stores/features/appStateSlice';
+import { RootState } from '@/core/stores/store';
 import MuiAlert from '@mui/material/Alert';
+import Snackbar from '@mui/material/Snackbar';
 import { useDispatch, useSelector } from 'react-redux';
-import { RootState } from '../../core/stores/store';
-import { closeSnackbarState } from '../../core/stores/features/appStateSlice';
 
 const SnackBar = () => {
   const { snackbar, handleClose } = useSnackBar();

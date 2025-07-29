@@ -1,14 +1,14 @@
-import SelectInputField from "../../shared/SelectInputField.tsx";
-import { useSelector } from "react-redux";
-import { RootState } from "../../../core/stores/store.ts";
-import RegisterGuildDialog from "../dialogs/RegisterGuildDialog.tsx";
-import { Box, MenuItem } from "@mui/material";
+import RegisterGuildDialog from "@/components/app/dialogs/RegisterGuildDialog.tsx";
+import SelectInputField from "@/components/shared/SelectInputField.tsx";
+import useFetchGuilds from "@/core/hooks/app/guild/fetchGuildsHook.ts";
+import useDialogParent from "@/core/hooks/common/dialogParentHook.ts";
+import GuildDialogRef from "@/core/models/guild/GuildDialogRef.ts";
+import useGuildHandler from "@/core/stores/handlers/guildHandler.ts";
+import { RootState } from "@/core/stores/store.ts";
 import SettingsIcon from '@mui/icons-material/Settings';
-import useDialogParent from "../../../core/hooks/common/dialogParentHook.ts";
-import useFetchGuilds from "../../../core/hooks/guild/fetchGuildsHook.ts";
-import useGuildHandler from "../../../core/stores/handlers/guildHandler.ts";
-import GuildDialogRef from "../../../core/models/guild/GuildDialogRef.ts";
+import { Box, MenuItem } from "@mui/material";
 import { useMemo } from "react";
+import { useSelector } from "react-redux";
 
 const GuildSelector = () => {
   const { dialogRef: registerGuildDialog, handleDialog: handleRegisterGuildDialog } = useDialogParent<GuildDialogRef>();

@@ -1,7 +1,7 @@
-﻿import { Box } from "@mui/material";
-import sizeConfig from "../../../../core/configs/sizeConfig.ts";
-import GuildForm from "./GuildForm.tsx";
-import GuildManagement from "./GuildManagement.tsx";
+﻿import GuildForm from "@/components/app/dialogs/RegisterGuildDialog/GuildForm.tsx";
+import GuildManagement from "@/components/app/dialogs/RegisterGuildDialog/GuildManagement.tsx";
+import sizeConfig from "@/core/configs/sizeConfig.ts";
+import { Box } from "@mui/material";
 
 type GuildsSideProps = {
   dialogState: "create" | "update";

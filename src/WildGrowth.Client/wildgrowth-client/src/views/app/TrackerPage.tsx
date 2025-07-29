@@ -1,11 +1,11 @@
+import GuildTrackerTable from "@/components/features/tracker/GuildTrackerTable.tsx";
+import Loader from "@/components/shared/Loader.tsx";
+import useFetchGuildLiveTrackers from "@/core/hooks/app/guild/fetchGuildLiveTrackersHook.ts";
+import useFetchGuildTracker from "@/core/hooks/app/guild/fetchGuildTrackerHook.ts";
+import { RootState } from "@/core/stores/store.ts";
 import { Box } from '@mui/material';
-import { useSelector } from "react-redux";
-import { RootState } from "../../core/stores/store.ts";
-import Loader from "../../components/shared/Loader.tsx";
-import GuildTrackerTable from "../../components/features/tracker/GuildTrackerTable.tsx";
-import useFetchGuildTracker from "../../core/hooks/guild/fetchGuildTrackerHook.ts";
-import useFetchGuildLiveTrackers from "../../core/hooks/guild/fetchGuildLiveTrackersHook.ts";
 import { useEffect } from "react";
+import { useSelector } from "react-redux";
 
 const TrackerPage = () => {
   const { isLoading, disableScroll, canRenderTable } = useTrackerPage();

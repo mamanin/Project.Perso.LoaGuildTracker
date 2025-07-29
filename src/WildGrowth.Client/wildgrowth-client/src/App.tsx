@@ -1,10 +1,10 @@
+import AuthLayout from "@/components/common/AuthLayout.tsx";
+import MainLayout from "@/components/common/MainLayout.tsx";
+import { routesConfig } from "@/core/configs/routesConfig.ts";
+import useAppGuard from "@/core/hooks/common/appGuardHook.ts";
+import useAxios from "@/core/hooks/common/axiosHook.ts";
+import { appRoutes, authRoutes } from '@/core/routes';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import MainLayout from './components/common/MainLayout';
-import { appRoutes, authRoutes } from './core/routes';
-import AuthLayout from './components/common/AuthLayout.tsx';
-import useAxios from "./core/hooks/common/axiosHook.ts";
-import useAppGuard from "./core/hooks/common/appGuardHook.ts";
-import { routesConfig } from "./core/configs/routesConfig.ts";
 
 function App() {
   const { canRender } = useAppGuard();

@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useState } from "react";
+import { routesConfig } from "@/core/configs/routesConfig.ts";
+import useFetchUser from "@/core/hooks/app/user/fetchUserHook.ts";
+import useMsalService from "@/core/hooks/common/msalServiceHook.ts";
+import { RootState } from "@/core/stores/store.ts";
 import { InteractionStatus } from "@azure/msal-browser";
-import { routesConfig } from "../../configs/routesConfig.ts";
-import useMsalService from "./msalServiceHook.ts";
 import { useAccount, useIsAuthenticated, useMsal } from "@azure/msal-react";
+import { useCallback, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import { RootState } from "../../stores/store.ts";
-import useFetchUser from "../user/fetchUserHook.ts";
 
 const useAppGuard = () => {
   const { fetch: getUser } = useFetchUser();

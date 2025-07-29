@@ -1,6 +1,6 @@
-import useMsalService from "./msalServiceHook.ts";
+import constantsConfig from "@/core/configs/constantsConfig.ts";
+import useMsalService from "@/core/hooks/common/msalServiceHook.ts";
 import axios, { AxiosError, type AxiosRequestConfig } from "axios";
-import constantsConfig from "../../configs/constantsConfig.ts";
 import { useEffect } from "react";
 
 const useAxios = () => {

@@ -1,6 +1,6 @@
+import constantsConfig from '@/core/configs/constantsConfig';
+import GuildOptionsModel from "@/core/models/guild/GuildOptionsModel.ts";
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import GuildOptionsModel from "../../models/guild/GuildOptionsModel.ts";
-import constantsConfig from "../../configs/constantsConfig.ts";
 
 type guildState = {
   guildId?: string | undefined,

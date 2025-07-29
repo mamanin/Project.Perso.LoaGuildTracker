@@ -1,7 +1,7 @@
+import ClassModel from '@/core/models/config/ClassModel';
+import ConfigurationListModel from '@/core/models/config/ConfigurationListModel';
+import RaidModel from "@/core/models/config/RaidModel.ts";
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import ClassModel from '../../models/config/ClassModel.ts';
-import RaidModel from '../../models/config/RaidModel.ts';
-import ConfigurationListModel from "../../models/config/ConfigurationListModel.ts";
 
 type configState = {
   classes: ClassModel[];

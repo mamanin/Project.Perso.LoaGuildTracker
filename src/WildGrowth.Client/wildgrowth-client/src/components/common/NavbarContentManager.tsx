@@ -1,5 +1,5 @@
-import useRouteFeature from "../../core/hooks/common/routeFeatureHook.ts";
-import GuildSelector from "../app/guild/GuildSelector.tsx";
+import GuildSelector from "@/components/app/guild/GuildSelector.tsx";
+import useRouteFeature from "@/core/hooks/common/routeFeatureHook.ts";
 
 const NavbarContentManager = () => {
   const { hasFeature } = useRouteFeature();

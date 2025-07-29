@@ -1,6 +1,6 @@
-import { ReactElement } from "react";
+import colorConfig from "@/core/configs/colorConfig.ts";
 import { Box, Typography, TypographyVariant } from "@mui/material";
-import colorConfig from "../../core/configs/colorConfig.ts";
+import { ReactElement } from "react";
 
 type EntityChipProps = {
   label: string;

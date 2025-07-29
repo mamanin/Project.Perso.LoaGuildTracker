@@ -1,4 +1,4 @@
-import RouteConfigModelSatisfier from "../models/common/RoutesNamesModel.ts";
+import RouteConfigModelSatisfier from "@/core/models/common/RoutesNamesModel.ts";
 
 const authRoutes = {
   base: {

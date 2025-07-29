@@ -1,9 +1,9 @@
+import colorConfig from '@/core/configs/colorConfig';
+import { RouteModel } from '@/core/models/common/RouteModel.ts';
+import { RootState } from '@/core/stores/store';
 import { Box, ListItemButton, ListItemIcon, Typography } from '@mui/material';
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
-import colorConfig from '../../core/configs/colorConfig';
-import { RootState } from '../../core/stores/store';
-import { RouteModel } from '../../core/models/common/RouteModel.ts';
 
 type SidebarItemProps = {
   item: RouteModel;

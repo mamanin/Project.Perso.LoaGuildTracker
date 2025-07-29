@@ -1,9 +1,9 @@
-import { useDispatch, useSelector } from "react-redux";
-import { RootState } from "../store.ts";
-import GuildOptionsModel from "../../models/guild/GuildOptionsModel.ts";
-import { setGuildIdState, setGuildOptionsState } from "../features/guildStateSlice.ts";
-import useTrackerHandler from "./trackerHandler.ts";
+import GuildOptionsModel from "@/core/models/guild/GuildOptionsModel.ts";
+import { setGuildIdState, setGuildOptionsState } from "@/core/stores/features/guildStateSlice.ts";
+import useTrackerHandler from "@/core/stores/handlers/trackerHandler.ts";
+import { RootState } from "@/core/stores/store.ts";
 import { useCallback, useMemo } from "react";
+import { useDispatch, useSelector } from "react-redux";
 
 const useGuildHandler = () => {
   const { clearGuildTracker } = useTrackerHandler();

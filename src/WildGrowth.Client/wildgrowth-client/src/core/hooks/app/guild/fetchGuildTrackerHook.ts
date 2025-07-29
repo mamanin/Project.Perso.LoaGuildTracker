@@ -1,7 +1,7 @@
-﻿import useTrackerHandler from "../../stores/handlers/trackerHandler.ts";
-import { guildService } from "../../services/guildService.ts";
-import { useEffect } from "react";
+﻿import { guildService } from "@/core/services/guildService";
+import useTrackerHandler from "@/core/stores/handlers/trackerHandler";
 import { useQuery } from "@tanstack/react-query";
+import { useEffect } from "react";
 
 const useFetchGuildTracker = (guildId?: string) => {
   const { setTrackers } = useTrackerHandler();

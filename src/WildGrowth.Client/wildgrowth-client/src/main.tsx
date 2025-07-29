@@ -1,16 +1,15 @@
-import App from './App.tsx';
-import './index.css';
-import { Provider } from 'react-redux';
-import { store } from './core/stores/store.ts';
-import { MsalProvider } from '@azure/msal-react';
+import SnackBar from "@/components/shared/SnackBar.tsx";
+import { msalConfig } from '@/core/configs/msalConfig.ts';
+import muiThemeConfig from '@/core/configs/muiThemeConfig.ts';
+import { store } from '@/core/stores/store.ts';
 import { PublicClientApplication } from '@azure/msal-browser';
-import { msalConfig } from './core/configs/msalConfig.ts';
+import { MsalProvider } from '@azure/msal-react';
 import { CssBaseline, ThemeProvider } from '@mui/material';
-import muiThemeConfig from './core/configs/muiThemeConfig.ts';
-import SnackBar from './components/shared/SnackBar.tsx';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import App from "./App.tsx";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { Provider } from 'react-redux';
 
 const root = createRoot(
   document.getElementById('root') as HTMLElement

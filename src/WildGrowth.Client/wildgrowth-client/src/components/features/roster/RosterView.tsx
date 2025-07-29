@@ -1,9 +1,9 @@
+import UpsertCharacterCard from "@/components/features/roster/UpsertCharacterCard.tsx";
+import sizeConfig from "@/core/configs/sizeConfig.ts";
+import useRenderCardList from "@/core/hooks/shared/renderCardListHook.ts";
+import { RootState } from "@/core/stores/store.ts";
 import { Box } from "@mui/material";
-import UpsertCharacterCard from "./UpsertCharacterCard.tsx";
 import { useSelector } from "react-redux";
-import { RootState } from "../../../core/stores/store.ts";
-import sizeConfig from "../../../core/configs/sizeConfig.ts";
-import useRenderCardList from "../../../core/hooks/shared/renderCardListHook.ts";
 
 const RosterView = () => {
   const { roster } = useSelector((state: RootState) => state.rosterState);

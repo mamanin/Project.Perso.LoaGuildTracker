@@ -1,9 +1,9 @@
-﻿import DataTable from "../../shared/DataTable.tsx";
+﻿import DataTable from "@/components/shared/DataTable.tsx";
+import getResetTrackerTableOption from "@/core/options/resetTrackerTableOptions.ts";
+import { configStateSelector } from "@/core/stores/selectors/configStateSelector.ts";
+import { trackerStateSelector } from "@/core/stores/selectors/trackerStateSelector.ts";
+import { RootState } from "@/core/stores/store.ts";
 import { useSelector } from "react-redux";
-import { RootState } from "../../../core/stores/store.ts";
-import { configStateSelector } from "../../../core/stores/selectors/configStateSelector.ts";
-import { trackerStateSelector } from "../../../core/stores/selectors/trackerStateSelector.ts";
-import getResetTrackerTableOption from "../../../core/options/resetTrackerTableOptions.ts";
 
 const ResetTrackerTable = () => {
   const { isSelecting } = useSelector((state: RootState) => state.trackerState);

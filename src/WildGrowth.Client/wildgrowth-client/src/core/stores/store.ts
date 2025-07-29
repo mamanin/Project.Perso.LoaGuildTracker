@@ -1,10 +1,10 @@
-import { configureStore } from '@reduxjs/toolkit';
-import appStateSlice from './features/appStateSlice';
-import configStateSlice from './features/configStateSlice.ts';
-import trackerStateSlice from './features/trackerStateSlice';
-import rosterStateSlice from './features/rosterStateSlice.ts';
-import guildStateSlice from "./features/guildStateSlice.ts";
-import userStateSlice from "./features/userStateSlice.ts";
+import appStateSlice from "@/core/stores/features/appStateSlice";
+import configStateSlice from "@/core/stores/features/configStateSlice";
+import guildStateSlice from "@/core/stores/features/guildStateSlice";
+import rosterStateSlice from "@/core/stores/features/rosterStateSlice";
+import trackerStateSlice from "@/core/stores/features/trackerStateSlice";
+import userStateSlice from "@/core/stores/features/userStateSlice";
+import { configureStore } from "@reduxjs/toolkit";
 
 export const store = configureStore({
   reducer: {

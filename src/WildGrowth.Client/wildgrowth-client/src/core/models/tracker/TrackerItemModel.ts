@@ -1,4 +1,4 @@
-import ProgressEnum from './ProgressEnum.ts';
+import ProgressEnum from "@/core/models/tracker/ProgressEnum.ts";
 
 type TrackerItemModel = {
   raidType: string;

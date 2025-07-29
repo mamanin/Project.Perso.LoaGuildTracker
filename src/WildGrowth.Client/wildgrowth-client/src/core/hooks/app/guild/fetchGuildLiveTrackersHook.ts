@@ -1,9 +1,9 @@
-﻿import useWebSocket from "../shared/webSocketHook.ts";
-import useTrackerHandler from "../../stores/handlers/trackerHandler.ts";
-import { useEffect } from "react";
-import PubSubEventModel from "../../models/common/PubSubEventModel.ts";
+﻿import useWebSocket from "@/core/hooks/shared/webSocketHook.ts";
+import PubSubEventModel from "@/core/models/common/PubSubEventModel.ts";
+import { guildService } from "@/core/services/guildService.ts";
+import useTrackerHandler from "@/core/stores/handlers/trackerHandler";
 import { useQuery } from "@tanstack/react-query";
-import { guildService } from "../../services/guildService.ts";
+import { useEffect } from "react";
 
 const useFetchGuildLiveTrackers = (guildId?: string) => {
   const { startConnection, closeConnection } = useWebSocket();

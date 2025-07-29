@@ -1,14 +1,14 @@
-﻿import useTrackerHandler from "../../stores/handlers/trackerHandler.ts";
+﻿import { characterService } from "@/core/services/characterService";
+import useTrackerHandler from "@/core/stores/handlers/trackerHandler.ts";
 import { useQuery } from "@tanstack/react-query";
-import { characterService } from "../../services/characterService.ts";
 import { useEffect } from "react";
 
-const useFetchResetTracker = () => {
+const useFetchRosterTracker = () => {
   const { setTrackers } = useTrackerHandler();
 
   const { isLoading, data, isSuccess } = useQuery({
-    queryKey: ['roster-reset-tracker'],
-    queryFn: characterService.getResetTracker
+    queryKey: ['roster-tracker'],
+    queryFn: characterService.getRosterTracker
   });
 
   useEffect(() => {
@@ -23,4 +23,4 @@ const useFetchResetTracker = () => {
   };
 };
 
-export default useFetchResetTracker;
+export default useFetchRosterTracker;

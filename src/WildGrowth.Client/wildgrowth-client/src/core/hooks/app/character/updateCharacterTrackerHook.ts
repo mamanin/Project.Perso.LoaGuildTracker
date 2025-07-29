@@ -1,8 +1,8 @@
-﻿import { useMutation } from "@tanstack/react-query";
-import { snackbarError } from "../../utils/snackbarUtil.ts";
-import TrackerItemModel from "../../models/tracker/TrackerItemModel.ts";
-import useTrackerHandler from "../../stores/handlers/trackerHandler.ts";
-import { characterService } from "../../services/characterService.ts";
+﻿import TrackerItemModel from "@/core/models/tracker/TrackerItemModel.ts";
+import { characterService } from "@/core/services/characterService.ts";
+import useTrackerHandler from "@/core/stores/handlers/trackerHandler.ts";
+import { snackbarError } from "@/core/utils/snackbarUtil.ts";
+import { useMutation } from "@tanstack/react-query";
 
 const useUpdateCharacterTracker = (characterId: string, targetedTracker: "character-tracker" | "character-reset-tracker") => {
   const { updateCharacterTrackerItem } = useTrackerHandler();

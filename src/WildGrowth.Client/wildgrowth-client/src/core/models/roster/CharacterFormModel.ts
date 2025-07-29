@@ -1,5 +1,5 @@
-﻿import { nameof } from "ts-simple-nameof";
-import { floatRule, requiredRule } from "../../utils/validationUtil.ts";
+﻿import { floatRule, requiredRule } from "@/core/utils/validationUtil";
+import { nameof } from "ts-simple-nameof";
 
 type CharacterFormModel = {
   id?: string;

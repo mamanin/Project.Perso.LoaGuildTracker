@@ -1,6 +1,6 @@
-﻿import { RouteModel } from '../../models/common/RouteModel.ts';
-import LoginPage from '../../../views/auth/LoginPage.tsx';
-import { routesConfig } from '../../configs/routesConfig.ts';
+﻿import { routesConfig } from "@/core/configs/routesConfig";
+import { RouteModel } from "@/core/models/common/RouteModel";
+import LoginPage from "@/views/auth/LoginPage";
 
 const AuthRoutes: RouteModel[] = [
   {

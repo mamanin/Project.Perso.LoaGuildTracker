@@ -1,6 +1,6 @@
-﻿import EntityChip from "../../../shared/EntityChip.tsx";
+﻿import GuildDetailsModelContext from "@/components/app/contexts/GuildDetailsModelContext.tsx";
+import EntityChip from "@/components/shared/EntityChip.tsx";
 import { useContext } from "react";
-import GuildDetailsModelContext from "../../contexts/GuildDetailsModelContext.tsx";
 
 const GuildManagement = () => {
   const guildDetailsContext = useContext(GuildDetailsModelContext);

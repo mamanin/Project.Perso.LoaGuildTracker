@@ -1,8 +1,8 @@
-﻿import { useCallback } from "react";
+﻿import { routesConfig } from "@/core/configs/routesConfig.ts";
+import RouteConfigModelSatisfier from "@/core/models/common/RoutesNamesModel.ts";
+import { RootState } from "@/core/stores/store.ts";
+import { useCallback } from "react";
 import { useSelector } from "react-redux";
-import { RootState } from "../../stores/store.ts";
-import { routesConfig } from "../../configs/routesConfig.ts";
-import RouteConfigModelSatisfier from "../../models/common/RoutesNamesModel.ts";
 
 const useRouteFeature = () => {
   const { pageView } = useSelector((state: RootState) => state.appState);
