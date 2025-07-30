@@ -7,6 +7,7 @@ import CharacterTrackerOptionsModel from "@/core/models/tracker/CharacterTracker
 import PieOptionModel from "@/core/models/tracker/PieOptonModel.ts";
 import ProgressOptionModel from "@/core/models/tracker/ProgressOptionModel.ts";
 import TrackerItemModel from "@/core/models/tracker/TrackerItemModel.ts";
+import TrackerItemSetupModel, { resetTrackerItemSetupModel } from "@/core/models/tracker/TrackerItemSetupModel.ts";
 import TrackerPieSelectorStepsEnum from "@/core/models/tracker/TrackerPieSelectorStepsEnum.ts";
 import { setSelectorState } from "@/core/stores/features/trackerStateSlice.ts";
 import { Box, Typography } from "@mui/material";
@@ -34,7 +35,7 @@ const TrackerPieSelectorOptimizer = (props: TrackerPieSelectorOptimizerProps) =>
 
 const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
   const {
-    isEditing, pieOption, trackerItemSetup, advancementOption, handleTrackerChange, enableEditingHandler, resetSelector
+    isEditing, options, trackerItemSetup, advancementOption, handleTrackerChange, enableEditingHandler, resetSelector
   } = useTrackerPieSelector(props.raidDetails, props.trackerItem, props.saveChanges, props.selectorOptions);
 
   const { centerPoint } = useCenteredPosition(isEditing, props.selectorRef);
@@ -46,7 +47,7 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
       }
 
       {
-        isEditing && centerPoint && pieOption.map((item, index) => (
+        isEditing && centerPoint && options.map((item, index) => (
           <Box
             key={index}
             className={'fixed pointer-events-none w-[180px] h-[180px]'}
@@ -55,7 +56,7 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
               zIndex: zIndexConfig.pieSelector.zIndex,
               borderRadius: '100%',
               clipPath: 'rect(0 100% 100% 50%)',
-              transform: `translate(-50%, -50%) rotate(${(index) * (360 / pieOption.length)}deg)`
+              transform: `translate(-50%, -50%) rotate(${(index) * (360 / options.length)}deg)`
             }}>
             <Box
               onClick={() => handleTrackerChange(item.value)}
@@ -63,7 +64,7 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
               sx={{
                 borderRadius: '100%',
                 clipPath: 'rect(0 50% 100% 0)',
-                transform: `rotate(${(360 / pieOption.length)}deg)`,
+                transform: `rotate(${(360 / options.length)}deg)`,
                 backgroundColor: colorConfig.app.backgroundColorLighter,
                 '&:hover': {
                   backgroundColor: colorConfig.app.backgroundColorLight
@@ -73,13 +74,13 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
             <Box
               className="absolute w-[80%] h-[80%] top-[10%] left-[10%] text-center"
               sx={{
-                transform: `rotate(${(360 / pieOption.length) - ((360 / pieOption.length) / 2)}deg)`
+                transform: `rotate(${(360 / options.length) - ((360 / options.length) / 2)}deg)`
               }}>
               <Typography
                 variant="subtitle2"
                 sx={{
                   color: item.labelColor ?? colorConfig.colors.white,
-                  transform: `rotate(-${(360 / pieOption.length) - ((360 / pieOption.length) / 2) + (index * (360 / pieOption.length))}deg)`
+                  transform: `rotate(-${(360 / options.length) - ((360 / options.length) / 2) + (index * (360 / options.length))}deg)`
                 }}>
                 {item.label}
               </Typography>
@@ -107,20 +108,33 @@ const useTrackerPieSelector = (
 ) => {
   const dispatch = useDispatch();
   const [isEditing, setIsEditing] = useState<boolean>(false);
-  const [trackerItemSetup, setTrackerItemSetup] = useState<TrackerItemModel>(trackerItem);
-  const [pieStep, setPieStep] = useState<TrackerPieSelectorStepsEnum>(TrackerPieSelectorStepsEnum.PROGRESS);
-  const [pieOption, setPieOption] = useState<PieOptionModel[]>(selectorOptions);
+  const [step, setStep] = useState<TrackerPieSelectorStepsEnum>(TrackerPieSelectorStepsEnum.PROGRESS);
+  const [options, setOptions] = useState<PieOptionModel[]>(selectorOptions);
+  const [trackerItemSetup, setTrackerItemSetup] = useState<TrackerItemSetupModel>({
+    ...trackerItem,
+    hasChanged: false
+  });
 
-  const advancementOption = selectorOptions.find((item) => item.value === trackerItemSetup.progress);
+  const advancementOption = selectorOptions.find(
+    (item) => item.value === (trackerItemSetup.progress ?? trackerItem.progress)
+  );
+
+  const setEditModeHandler = useCallback(
+    (value: boolean) => {
+      setIsEditing(value);
+      dispatch(setSelectorState(value));
+    },
+    [dispatch]
+  );
 
   const handleTrackerChange = useCallback(
-    (value: string | number) => {
+    (value: string | number) => 
       setTrackerItemSetup((prevState) => ({
         ...prevState,
-        [TrackerPieSelectorStepsEnum[pieStep].toLowerCase()]: value
-      }));
-    },
-    [pieStep]
+        [TrackerPieSelectorStepsEnum[step].toLowerCase()]: value,
+        hasChanged: true
+      })),
+    [step]
   );
 
   const setPieOptionHandler = useCallback(
@@ -130,7 +144,7 @@ const useTrackerPieSelector = (
         return;
       }
 
-      setPieOption(options);
+      setOptions(options);
     },
     [handleTrackerChange]
   );
@@ -167,24 +181,21 @@ const useTrackerPieSelector = (
   const resetSelector = useCallback(
     () => {
       setEditModeHandler(false);
-      setPieOption(selectorOptions);
-      setPieStep(TrackerPieSelectorStepsEnum.PROGRESS);
+      setStep(TrackerPieSelectorStepsEnum.PROGRESS);
     },
-    [selectorOptions, setEditModeHandler]
+    [setEditModeHandler]
   );
 
   const enableEditingHandler = useCallback(
     () => {
-      setTrackerItemSetup({
-        raidType: raidDetails.type,
-        progress: undefined,
-        mode: undefined,
-        gate: undefined
-      });
+      setTrackerItemSetup(prev => ({
+        ...prev,
+        ...resetTrackerItemSetupModel
+      }));
 
       setEditModeHandler(true);
     },
-    [raidDetails.type, setEditModeHandler]
+    [setEditModeHandler]
   );
 
   const saveChangesHandler = useCallback(
@@ -195,31 +206,27 @@ const useTrackerPieSelector = (
     [resetSelector, saveChanges, trackerItemSetup]
   );
 
-  useEffect(() => {
-    if (!isEditing || trackerItemSetup.progress === undefined)
-      return;
+  useEffect(
+    () => setStep(prev => trackerItemSetup.hasChanged
+      ? (prev === advancementOption?.lastStep ? TrackerPieSelectorStepsEnum.SAVE : prev + 1)
+      : TrackerPieSelectorStepsEnum.PROGRESS
+    ),
+    [trackerItemSetup, advancementOption?.lastStep]
+  );
 
-    setPieStep((prevState) =>
-      prevState === advancementOption?.lastStep
-        ? TrackerPieSelectorStepsEnum.SAVE
-        : prevState + 1
-    );
-  }, [isEditing, trackerItemSetup.progress, trackerItemSetup, selectorOptions, advancementOption?.lastStep]);
-
-  useEffect(() => {
-      ({
-        [TrackerPieSelectorStepsEnum.PROGRESS]: () => undefined,
-        [TrackerPieSelectorStepsEnum.MODE]: goToModesHandler,
-        [TrackerPieSelectorStepsEnum.GATE]: goToGatesHandler,
-        [TrackerPieSelectorStepsEnum.SAVE]: saveChangesHandler
-      })[pieStep]();
-    },
-    [pieStep, goToModesHandler, goToGatesHandler, saveChangesHandler]
+  useEffect(() =>
+    ({
+      [TrackerPieSelectorStepsEnum.PROGRESS]: () => setPieOptionHandler(selectorOptions),
+      [TrackerPieSelectorStepsEnum.MODE]: goToModesHandler,
+      [TrackerPieSelectorStepsEnum.GATE]: goToGatesHandler,
+      [TrackerPieSelectorStepsEnum.SAVE]: saveChangesHandler
+    })[step](),
+    [step, goToGatesHandler, goToModesHandler, saveChangesHandler, setPieOptionHandler, selectorOptions]
   );
 
   return {
     isEditing,
-    pieOption,
+    options,
     trackerItemSetup,
     advancementOption,
     handleTrackerChange,
