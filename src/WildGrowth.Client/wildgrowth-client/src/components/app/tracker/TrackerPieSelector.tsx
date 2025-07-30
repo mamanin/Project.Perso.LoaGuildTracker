@@ -170,14 +170,6 @@ const useTrackerPieSelector = (
     [raidDetails.gates, setPieOptionHandler, trackerItemSetup.mode]
   );
 
-  const setEditModeHandler = useCallback(
-    (value: boolean) => {
-      setIsEditing(value);
-      dispatch(setSelectorState(value));
-    },
-    [dispatch]
-  );
-
   const resetSelector = useCallback(
     () => {
       setEditModeHandler(false);
