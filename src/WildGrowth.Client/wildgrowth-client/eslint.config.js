@@ -1,9 +1,10 @@
 import js from '@eslint/js'
 import globals from 'globals'
-import reactHooksPlugin from 'eslint-plugin-react-hooks'
-import reactRefreshPlugin from 'eslint-plugin-react-refresh'
 import typescript from '@typescript-eslint/eslint-plugin'
 import typescriptParser from '@typescript-eslint/parser'
+import reactHooks from 'eslint-plugin-react-hooks'
+import reactRefresh from 'eslint-plugin-react-refresh'
+import reactCompiler from 'eslint-plugin-react-compiler'
 
 export default [
   {
@@ -27,14 +28,14 @@ export default [
     },
     plugins: {
       '@typescript-eslint': typescript,
-      'react-hooks': reactHooksPlugin,
-      'react-refresh': reactRefreshPlugin
+      'react-hooks': reactHooks,
+      'react-refresh': reactRefresh,
+      'react-compiler': reactCompiler
     },
     rules: {
       ...js.configs.recommended.rules,
       ...typescript.configs.recommended.rules,
-      'react-hooks/rules-of-hooks': 'error',
-      'react-hooks/exhaustive-deps': 'error',
+      'react-compiler/react-compiler': 'error',
       'react-refresh/only-export-components': [
         'warn',
         {allowConstantExport: true}
@@ -45,7 +46,7 @@ export default [
       '@typescript-eslint/no-unused-vars': [
         'error',
         {argsIgnorePattern: '^_', varsIgnorePattern: '^_'}
-      ],
+      ]
     }
   }
 ]
