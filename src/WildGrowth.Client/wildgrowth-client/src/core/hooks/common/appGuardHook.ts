@@ -17,6 +17,9 @@ const useAppGuard = () => {
   const { user } = useSelector((state: RootState) => state.userState);
   const [canRender, setCanRender] = useState<boolean>(false);
 
+  // TODO: remove this shit and fix react router
+  const [shouldRedirect, setShouldRedirect] = useState<string | null>(null);
+
   const inLocation = useCallback(
     (path: string) => window.location.href.includes(path),
     []
@@ -25,7 +28,7 @@ const useAppGuard = () => {
   const redirectTo = useCallback(
     (path: string) => {
       console.log(`Redirecting to ${path}...`);
-      window.location.href = path;
+      setShouldRedirect(path);
     },
     []
   );
@@ -45,6 +48,12 @@ const useAppGuard = () => {
     },
     []
   );
+
+  useEffect(() => {
+    if (shouldRedirect) {
+      window.location.href = shouldRedirect;
+    }
+  }, [shouldRedirect]);
 
   useEffect(() => {
     if (inProgress !== InteractionStatus.None) {
