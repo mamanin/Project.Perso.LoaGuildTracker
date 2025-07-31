@@ -11,7 +11,7 @@ import TrackerItemSetupModel, { resetTrackerItemSetupModel } from "@/core/models
 import TrackerPieSelectorStepsEnum from "@/core/models/tracker/TrackerPieSelectorStepsEnum.ts";
 import { setSelectorState } from "@/core/stores/features/trackerStateSlice.ts";
 import { Box, Typography } from "@mui/material";
-import { ReactElement, RefObject, useCallback, useEffect, useState } from "react";
+import { ReactElement, RefObject, useCallback, useEffect, useMemo, useState } from "react";
 import { useDispatch } from "react-redux";
 
 type TrackerPieSelectorProps = {
@@ -21,7 +21,7 @@ type TrackerPieSelectorProps = {
   saveChanges: (value: TrackerItemModel) => void;
   selectorOptions: ProgressOptionModel[];
 
-  children: (isEditing: boolean, trackerItem: TrackerItemModel, options?: ProgressOptionModel, enableEditingHandler?: () => void) => ReactElement | undefined;
+  children: (isEditing: boolean, trackerItem: TrackerItemModel, option?: ProgressOptionModel, enableEditingHandler?: () => void) => ReactElement | undefined;
 }
 
 type TrackerPieSelectorOptimizerProps = TrackerPieSelectorProps & {
@@ -35,7 +35,7 @@ const TrackerPieSelectorOptimizer = (props: TrackerPieSelectorOptimizerProps) =>
 
 const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
   const {
-    isEditing, options, trackerItemSetup, advancementOption, handleTrackerChange, enableEditingHandler, resetSelector
+    isEditing, options, itemSetup, progressOptions, handleTrackerChange, enableEditingHandler, closeSelector
   } = useTrackerPieSelector(props.raidDetails, props.trackerItem, props.saveChanges, props.selectorOptions);
 
   const { centerPoint } = useCenteredPosition(isEditing, props.selectorRef);
@@ -43,7 +43,7 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
   return (
     <>
       {
-        props.children(isEditing, trackerItemSetup, advancementOption, enableEditingHandler)
+        props.children(isEditing, itemSetup, progressOptions, enableEditingHandler)
       }
 
       {
@@ -93,7 +93,7 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
         isEditing && (
           <ClickHandler
             zIndex={zIndexConfig.pieSelector.outsideClickHandler.zIndex}
-            handleClick={resetSelector}/>
+            handleClick={closeSelector}/>
         )
       }
     </>
@@ -110,13 +110,15 @@ const useTrackerPieSelector = (
   const [isEditing, setIsEditing] = useState<boolean>(false);
   const [step, setStep] = useState<TrackerPieSelectorStepsEnum>(TrackerPieSelectorStepsEnum.PROGRESS);
   const [options, setOptions] = useState<PieOptionModel[]>(selectorOptions);
-  const [trackerItemSetup, setTrackerItemSetup] = useState<TrackerItemSetupModel>({
+  const [itemSetup, setItemSetup] = useState<TrackerItemSetupModel>({
     ...trackerItem,
     hasChanged: false
   });
 
-  const advancementOption = selectorOptions.find(
-    (item) => item.value === (trackerItemSetup.progress ?? trackerItem.progress)
+  const progressOptions = useMemo(
+    () => selectorOptions.find(
+      (item) => item.value === (itemSetup.progress ?? trackerItem.progress)),
+    [itemSetup.progress, selectorOptions, trackerItem.progress]
   );
 
   const setEditModeHandler = useCallback(
@@ -128,8 +130,8 @@ const useTrackerPieSelector = (
   );
 
   const handleTrackerChange = useCallback(
-    (value: string | number) => 
-      setTrackerItemSetup((prevState) => ({
+    (value: string | number) =>
+      setItemSetup((prevState) => ({
         ...prevState,
         [TrackerPieSelectorStepsEnum[step].toLowerCase()]: value,
         hasChanged: true
@@ -162,12 +164,12 @@ const useTrackerPieSelector = (
 
   const goToGatesHandler = useCallback(
     () => setPieOptionHandler(
-      raidDetails.gates[trackerItemSetup.mode!]
+      raidDetails.gates[itemSetup.mode!]
         .map((item) => ({
           label: `G${item.number}`,
           value: item.number
         }))),
-    [raidDetails.gates, setPieOptionHandler, trackerItemSetup.mode]
+    [raidDetails.gates, setPieOptionHandler, itemSetup.mode]
   );
 
   const resetSelector = useCallback(
@@ -180,7 +182,7 @@ const useTrackerPieSelector = (
 
   const enableEditingHandler = useCallback(
     () => {
-      setTrackerItemSetup(prev => ({
+      setItemSetup(prev => ({
         ...prev,
         ...resetTrackerItemSetupModel
       }));
@@ -192,38 +194,49 @@ const useTrackerPieSelector = (
 
   const saveChangesHandler = useCallback(
     () => {
-      saveChanges(trackerItemSetup);
+      saveChanges(itemSetup);
       resetSelector();
     },
-    [resetSelector, saveChanges, trackerItemSetup]
+    [saveChanges, itemSetup, resetSelector]
+  );
+
+  const closeSelector = useCallback(
+    () => {
+      setItemSetup({
+        ...trackerItem,
+        hasChanged: false
+      });
+      resetSelector();
+    },
+    [trackerItem, resetSelector]
   );
 
   useEffect(
-    () => setStep(prev => trackerItemSetup.hasChanged
-      ? (prev === advancementOption?.lastStep ? TrackerPieSelectorStepsEnum.SAVE : prev + 1)
+    () => setStep(prev => itemSetup.hasChanged
+      ? (prev === progressOptions?.lastStep ? TrackerPieSelectorStepsEnum.SAVE : prev + 1)
       : TrackerPieSelectorStepsEnum.PROGRESS
     ),
-    [trackerItemSetup, advancementOption?.lastStep]
+    [itemSetup, progressOptions?.lastStep]
   );
 
   useEffect(() =>
-    ({
-      [TrackerPieSelectorStepsEnum.PROGRESS]: () => setPieOptionHandler(selectorOptions),
-      [TrackerPieSelectorStepsEnum.MODE]: goToModesHandler,
-      [TrackerPieSelectorStepsEnum.GATE]: goToGatesHandler,
-      [TrackerPieSelectorStepsEnum.SAVE]: saveChangesHandler
-    })[step](),
+      ({
+        [TrackerPieSelectorStepsEnum.PROGRESS]: () => setPieOptionHandler(selectorOptions),
+        [TrackerPieSelectorStepsEnum.MODE]: goToModesHandler,
+        [TrackerPieSelectorStepsEnum.GATE]: goToGatesHandler,
+        [TrackerPieSelectorStepsEnum.SAVE]: saveChangesHandler
+      })[step](),
     [step, goToGatesHandler, goToModesHandler, saveChangesHandler, setPieOptionHandler, selectorOptions]
   );
 
   return {
     isEditing,
     options,
-    trackerItemSetup,
-    advancementOption,
+    itemSetup,
+    progressOptions,
     handleTrackerChange,
     enableEditingHandler,
-    resetSelector
+    closeSelector
   };
 };
 
