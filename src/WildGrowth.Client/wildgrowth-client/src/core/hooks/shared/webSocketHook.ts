@@ -1,18 +1,14 @@
 import PubSubConnexionModel from "@/core/models/common/PubSubConnexionModel.ts";
 import { OnConnectedArgs, OnDisconnectedArgs, OnGroupDataMessageArgs, WebPubSubClient } from "@azure/web-pubsub-client";
-import { useCallback, useState } from "react";
+import { useState } from "react";
 
 const useWebSocket = () => {
   const [, setWs] = useState<WebPubSubClient | undefined>(undefined);
 
-  const onConnected = useCallback(
-    (e: OnConnectedArgs) => console.log(`Connected to WebPubSub '${e.connectionId}'`),
-    []
-  );
-  const onDisconnected = useCallback(
-    (e: OnDisconnectedArgs) => console.log(`Disconnected to WebPubSub '${e.connectionId}', message: '${e.message}'`),
-    []
-  );
+  const onConnected = (e: OnConnectedArgs) =>
+    console.log(`Connected to WebPubSub '${e.connectionId}'`);
+  const onDisconnected = (e: OnDisconnectedArgs) =>
+    console.log(`Disconnected to WebPubSub '${e.connectionId}', message: '${e.message}'`);
 
   const handleWebSocket = (client: WebPubSubClient | undefined) =>
     setWs(current => {
@@ -21,25 +17,20 @@ const useWebSocket = () => {
       return client;
     });
 
-  const startConnection = useCallback(
-    async (conn: PubSubConnexionModel, onGroupMessage: (e: OnGroupDataMessageArgs) => void) => {
-      const client = new WebPubSubClient(conn.url);
+  const startConnection = async (conn: PubSubConnexionModel, onGroupMessage: (e: OnGroupDataMessageArgs) => void) => {
+    const client = new WebPubSubClient(conn.url);
 
-      client.on("connected", onConnected);
-      client.on("group-message", onGroupMessage);
-      client.on("disconnected", onDisconnected);
+    client.on("connected", onConnected);
+    client.on("group-message", onGroupMessage);
+    client.on("disconnected", onDisconnected);
 
-      await client.start();
+    await client.start();
 
-      handleWebSocket(client);
-    },
-    [onConnected, onDisconnected]
-  );
+    handleWebSocket(client);
+  };
 
-  const closeConnection = useCallback(
-    () => handleWebSocket(undefined),
-    []
-  );
+  const closeConnection = () =>
+    handleWebSocket(undefined);
 
   return {
     startConnection,

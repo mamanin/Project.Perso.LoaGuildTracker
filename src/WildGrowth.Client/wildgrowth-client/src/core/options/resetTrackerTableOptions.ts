@@ -1,10 +1,10 @@
-﻿import { labelBuilder } from "@/core/builders/labelBuilder.ts";
+﻿// noinspection DuplicatedCode: specific configuration
+import { labelBuilder } from "@/core/builders/labelBuilder.ts";
 import { svgIconBuilder } from "@/core/builders/svgIconBuilder.ts";
 import tableConfig from "@/core/configs/tableConfig.ts";
 import TableColumnModel from "@/core/models/common/TableColumnModel.ts";
 import TableOptionModel from "@/core/models/common/TableOptionModel.ts";
 import CharacterTrackerDisplayModel from "@/core/models/tracker/CharacterTrackerDisplayModel.ts";
-// noinspection DuplicatedCode: specific configuration
 import { nameof } from "ts-simple-nameof";
 
 const cols: TableColumnModel<CharacterTrackerDisplayModel>[] = [
