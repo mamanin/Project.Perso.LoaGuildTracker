@@ -6,7 +6,7 @@ import useFetchCharacterGuildRegistrations from "@/core/hooks/app/guild/fetchCha
 import useFetchRoster from "@/core/hooks/app/roster/fetchRosterHook.ts";
 import { RootState } from "@/core/stores/store.ts";
 import { Box } from "@mui/material";
-import { useCallback, useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 
 type CharactersSideProps = {
@@ -56,14 +56,14 @@ const useRegisterGuildDialogCharactersSide = (dialogState: "create" | "update") 
     [data]
   );
 
-  const getRegistrationState = useCallback((characterId: string) => {
+  const getRegistrationState = (characterId: string) => {
     if (dialogState === "create")
       return "hidden";
 
     return registrations.includes(characterId)
       ? "registered"
       : "unregistered";
-  }, [dialogState, registrations]);
+  };
 
   const registrationsHandler = (handlerState: "add" | "remove", id: string) =>
     setRegistrations((prev) => ({

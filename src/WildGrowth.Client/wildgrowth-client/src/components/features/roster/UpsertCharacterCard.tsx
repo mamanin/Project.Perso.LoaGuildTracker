@@ -11,7 +11,7 @@ import { upsertCharacterOptions } from "@/core/options/upsertCharacterOptions.ts
 import { configStateSelector } from '@/core/stores/selectors/configStateSelector.ts';
 import { RootState } from "@/core/stores/store.ts";
 import { Box } from '@mui/material';
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { nameof } from 'ts-simple-nameof';
 
@@ -102,24 +102,18 @@ const useUpsertCharacterCard = (isCreationCard: boolean, currentCharacter?: Char
       : upsertCharacterOptions.updateCharacterOptions
     ), [isCreationCard, currentCharacter]);
 
-  const validate = useMemo(
-    () => isCreationCard
-      ? validateCreate(characterState)
-      : validateUpdate(characterState),
-    [characterState, isCreationCard, validateCreate, validateUpdate]
-  );
+  const validate = isCreationCard
+    ? validateCreate(characterState)
+    : validateUpdate(characterState);
 
-  const save = useCallback(
-    () => {
-      if (!validate.isValid) return undefined;
-      if (isCreationCard) return create(characterState);
-      return update({
-        id: currentCharacter!.id,
-        character: characterState
-      });
-    },
-    [characterState, create, currentCharacter, isCreationCard, update, validate]
-  );
+  const save = () => {
+    if (!validate.isValid) return undefined;
+    if (isCreationCard) return create(characterState);
+    return update({
+      id: currentCharacter!.id,
+      character: characterState
+    });
+  };
 
   return {
     optionsDetail,

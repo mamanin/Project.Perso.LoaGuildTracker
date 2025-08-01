@@ -7,7 +7,6 @@ import useGuildHandler from "@/core/stores/handlers/guildHandler.ts";
 import { RootState } from "@/core/stores/store.ts";
 import SettingsIcon from '@mui/icons-material/Settings';
 import { Box, MenuItem } from "@mui/material";
-import { useMemo } from "react";
 import { useSelector } from "react-redux";
 
 const GuildSelector = () => {
@@ -52,12 +51,9 @@ const useGuildSelector = () => {
   const { isLoading } = useFetchGuilds();
   const { selectGuild } = useGuildHandler();
 
-  const currentGuildId = useMemo(
-    () => guildOptions.find(x => x.value === guildId)
-      ? guildId
-      : undefined,
-    [guildId, guildOptions]
-  );
+  const currentGuildId = guildOptions.find(x => x.value === guildId)
+    ? guildId
+    : undefined;
 
   return {
     isLoading,

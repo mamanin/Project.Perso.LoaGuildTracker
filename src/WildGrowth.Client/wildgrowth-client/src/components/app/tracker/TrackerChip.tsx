@@ -8,7 +8,7 @@ import trackerProgressOptions from "@/core/options/trackerProgressOptions.ts";
 import trackerResetProgressOptions from "@/core/options/trackerResetProgressOptions.ts";
 import { pickTextColorBasedOnBgColor } from "@/core/utils/colorUtil.ts";
 import { Box, Typography } from "@mui/material";
-import { useMemo, useRef } from "react";
+import { useRef } from "react";
 
 type TrackerLabelProps = {
   options: CharacterTrackerOptionsModel;
@@ -60,13 +60,10 @@ const TrackerChip = (props: TrackerLabelProps) => {
 };
 
 const useTrackerChip = (options: CharacterTrackerOptionsModel) => {
-  const selectorOptions = useMemo(
-    () => ({
-      "character-tracker": trackerProgressOptions,
-      "character-reset-tracker": trackerResetProgressOptions
-    })[options.targetedTracker],
-    [options.targetedTracker]
-  );
+  const selectorOptions = ({
+    "character-tracker": trackerProgressOptions,
+    "character-reset-tracker": trackerResetProgressOptions
+  })[options.targetedTracker];
 
   return {
     selectorOptions

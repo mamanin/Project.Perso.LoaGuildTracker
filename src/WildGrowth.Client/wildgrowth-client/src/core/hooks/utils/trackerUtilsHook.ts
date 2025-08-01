@@ -4,27 +4,22 @@ import UserTrackerDisplayModel from "@/core/models/tracker/UserTrackerDisplayMod
 import UserTrackerModel from "@/core/models/tracker/UserTrackerModel.ts";
 import { configStateSelector } from "@/core/stores/selectors/configStateSelector.ts";
 import { RootState } from "@/core/stores/store.ts";
-import { useCallback } from "react";
 import { useSelector } from "react-redux";
 
 const useTrackerUtils = () => {
   const { classes } = useSelector((state: RootState) => state.configState);
 
-  const toCharacterTrackerDisplayModel = useCallback(
-    (character: CharacterTrackerModel): CharacterTrackerDisplayModel => ({
+  const toCharacterTrackerDisplayModel = (character: CharacterTrackerModel): CharacterTrackerDisplayModel =>
+    ({
       ...character,
       icon: configStateSelector.getClassIcon({ classes: classes, classType: character.classType })
-    }),
-    [classes]
-  );
+    });
 
-  const toUserTrackerDisplayModel = useCallback(
-    (userTracker: UserTrackerModel): UserTrackerDisplayModel => ({
+  const toUserTrackerDisplayModel = (userTracker: UserTrackerModel): UserTrackerDisplayModel =>
+    ({
       ...userTracker,
       characters: userTracker.characters.map(toCharacterTrackerDisplayModel)
-    }),
-    [toCharacterTrackerDisplayModel]
-  );
+    });
 
   return {
     toCharacterTrackerDisplayModel,

@@ -8,7 +8,6 @@ import useRegisterToGuild from "@/core/hooks/app/guild/registerToGuildHook.ts";
 import CreateGuildFormModel from "@/core/models/guild/CreateGuildFormModel.ts";
 import RegisterToGuildFormModel from "@/core/models/guild/RegisterToGuildFormModel.ts";
 import { Box, Button, Typography } from "@mui/material";
-import { useCallback, useMemo } from "react";
 import { nameof } from "ts-simple-nameof";
 
 const GuildForm = () => {
@@ -100,34 +99,20 @@ const useRegisterGuildDialogGuildForm = () => {
     isPending: isRegisterToGuildLoading, registerToGuild, validate: validateRegisterToGuild
   } = useRegisterToGuild();
 
-  const isCreateForm = useMemo(
-    () => createGuildState.name !== "",
-    [createGuildState]
-  );
+  const isCreateForm = createGuildState.name !== "";
+  const isRegisterForm = registerToGuildState.sharedCode !== "";
 
-  const isRegisterForm = useMemo(
-    () => registerToGuildState.sharedCode !== "",
-    [registerToGuildState]
-  );
+  const validate =
+    isCreateForm ? validateCreateGuild(createGuildState) :
+      isRegisterForm ? validateRegisterToGuild(registerToGuildState) :
+        { isValid: false, errors: [] };
 
-  const validate = useMemo(
-    () => {
-      if (isCreateForm) return validateCreateGuild(createGuildState);
-      if (isRegisterForm) return validateRegisterToGuild(registerToGuildState);
-      return { isValid: false, errors: [] };
-    },
-    [isCreateForm, isRegisterForm, validateCreateGuild, validateRegisterToGuild, createGuildState, registerToGuildState]
-  );
-
-  const action = useCallback(
-    () => {
-      if (!validate.isValid) return undefined;
-      if (isCreateForm) return createGuild(createGuildState);
-      if (isRegisterForm) return registerToGuild(registerToGuildState);
-      return undefined;
-    },
-    [isCreateForm, isRegisterForm, createGuild, registerToGuild, createGuildState, registerToGuildState, validate]
-  );
+  const action = () => {
+    if (!validate.isValid) return undefined;
+    if (isCreateForm) return createGuild(createGuildState);
+    if (isRegisterForm) return registerToGuild(registerToGuildState);
+    return undefined;
+  };
 
   return {
     isLoading: isCreateGuildLoading || isRegisterToGuildLoading,

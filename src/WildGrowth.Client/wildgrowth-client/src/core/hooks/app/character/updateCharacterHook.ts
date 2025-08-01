@@ -5,15 +5,12 @@ import useRosterHandler from "@/core/stores/handlers/rosterHandler.ts";
 import { snackbarError, snackbarSuccess } from "@/core/utils/snackbarUtil.ts";
 import { validateForm } from "@/core/utils/validationUtil.ts";
 import { useMutation } from "@tanstack/react-query";
-import { useCallback } from "react";
 
 const useUpdateCharacter = () => {
   const { updateCharacter } = useRosterHandler();
 
-  const validate = useCallback(
-    (character: CharacterFormModel) => validateForm(updateCharacterFormModelValidatorOptions(character)),
-    []
-  );
+  const validate = (character: CharacterFormModel) =>
+    validateForm(updateCharacterFormModelValidatorOptions(character));
 
   const { isPending, mutate } = useMutation({
     mutationFn: characterService.updateCharacter,

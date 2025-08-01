@@ -7,7 +7,7 @@ import useRemoveCharacterFromGuild from "@/core/hooks/app/guild/removeCharacterF
 import CharacterDisplayModel from "@/core/models/roster/CharacterDisplayModel.ts";
 import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
-import { useCallback, useContext } from "react";
+import { useContext } from "react";
 
 type CharacterRegistrationChipProps = {
   character: CharacterDisplayModel;
@@ -63,19 +63,16 @@ const useCharacterRegistrationChip = (characterId: string, registrationsHandler:
     isPending: isRemoveLoading, removeCharacterFromGuild
   } = useRemoveCharacterFromGuild(() => registrationsHandler("remove", characterId));
 
-  const handleRegistration = useCallback(
-    (handlerState: "add" | "remove") => ({
-      "add": () => registerCharacterToGuild({
-        guildId: guildDetailsModel.id,
-        character: { characterId: characterId }
-      }),
-      "remove": () => removeCharacterFromGuild({
-        guildId: guildDetailsModel.id,
-        characterId: characterId
-      })
-    })[handlerState](),
-    [characterId, guildDetailsModel.id, registerCharacterToGuild, removeCharacterFromGuild]
-  );
+  const handleRegistration = (handlerState: "add" | "remove") => ({
+    "add": () => registerCharacterToGuild({
+      guildId: guildDetailsModel.id,
+      character: { characterId: characterId }
+    }),
+    "remove": () => removeCharacterFromGuild({
+      guildId: guildDetailsModel.id,
+      characterId: characterId
+    })
+  })[handlerState]();
 
   return {
     isLoading: (isRegisterLoading || isRemoveLoading),
