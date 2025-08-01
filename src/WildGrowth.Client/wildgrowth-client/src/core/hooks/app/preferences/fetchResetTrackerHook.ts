@@ -4,11 +4,13 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 
 const useFetchResetTracker = () => {
-  const { setTrackers } = useTrackerHandler();
+  const { setTrackers, clearGuildTracker } = useTrackerHandler();
 
   const { isLoading, data, isSuccess } = useQuery({
     queryKey: ['roster-reset-tracker'],
-    queryFn: characterService.getResetTracker
+    queryFn: characterService.getResetTracker,
+    staleTime: 0, // TODO: test
+    gcTime: 0
   });
 
   useEffect(() => {
@@ -16,7 +18,11 @@ const useFetchResetTracker = () => {
       return;
 
     setTrackers([data]);
-  }, [isSuccess, data, setTrackers]);
+
+    return () => {
+      clearGuildTracker();
+    }
+  }, [isSuccess, data]);
 
   return {
     isLoading
