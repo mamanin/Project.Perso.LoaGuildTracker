@@ -78,7 +78,7 @@ const GuildForm = () => {
                 ? (
                   <Loader
                     size={18}
-                    isFitLoader/>
+                    width="full"/>
                 )
                 : isCreateForm ? "Create" : "Join"
             }

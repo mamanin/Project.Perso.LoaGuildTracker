@@ -9,7 +9,6 @@ const useFetchRosterTracker = () => {
   const { isLoading, data, isSuccess } = useQuery({
     queryKey: ['roster-tracker'],
     queryFn: characterService.getRosterTracker,
-    staleTime: 0, // TODO: test
     gcTime: 0
   });
 

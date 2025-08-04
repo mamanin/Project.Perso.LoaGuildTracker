@@ -9,7 +9,6 @@ const useFetchResetTracker = () => {
   const { isLoading, data, isSuccess } = useQuery({
     queryKey: ['roster-reset-tracker'],
     queryFn: characterService.getResetTracker,
-    staleTime: 0, // TODO: test
     gcTime: 0
   });
 

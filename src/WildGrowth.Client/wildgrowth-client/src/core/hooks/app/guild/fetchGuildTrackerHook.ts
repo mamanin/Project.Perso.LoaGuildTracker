@@ -10,7 +10,6 @@ const useFetchGuildTracker = (guildId?: string) => {
     queryKey: ['guild-tracker', guildId],
     enabled: !!guildId,
     queryFn: () => guildService.getGuildTrackers(guildId!),
-    staleTime: 0, // TODO: test
     gcTime: 0,
   });
 
