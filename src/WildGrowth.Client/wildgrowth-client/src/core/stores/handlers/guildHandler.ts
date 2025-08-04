@@ -2,7 +2,6 @@ import GuildOptionsModel from "@/core/models/guild/GuildOptionsModel.ts";
 import { setGuildIdState, setGuildOptionsState } from "@/core/stores/features/guildStateSlice.ts";
 import useTrackerHandler from "@/core/stores/handlers/trackerHandler.ts";
 import { RootState } from "@/core/stores/store.ts";
-import { useCallback, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 const useGuildHandler = () => {
@@ -10,26 +9,16 @@ const useGuildHandler = () => {
   const { guildId, guildOptions } = useSelector((state: RootState) => state.guildState);
   const dispatch = useDispatch();
 
-  const currentGuild = useMemo(
-    () => guildOptions.find(g => g.value === guildId),
-    [guildId, guildOptions]
-  );
+  const currentGuild = guildOptions.find(g => g.value === guildId);
+  const selectGuild = (guildId: string) => {
+    clearGuildTracker();
+    dispatch(setGuildIdState(guildId));
+  };
 
-  const selectGuild = useCallback(
-    (guildId: string) => {
-      clearGuildTracker();
-      dispatch(setGuildIdState(guildId));
-    },
-    [dispatch, clearGuildTracker]
-  );
-
-  const registerGuild = useCallback(
-    (guild: GuildOptionsModel) => {
-      dispatch(setGuildOptionsState([...guildOptions, guild]));
-      selectGuild(guild.value);
-    },
-    [dispatch, guildOptions, selectGuild]
-  );
+  const registerGuild = (guild: GuildOptionsModel) => {
+    dispatch(setGuildOptionsState([...guildOptions, guild]));
+    selectGuild(guild.value);
+  };
 
   return {
     currentGuild,

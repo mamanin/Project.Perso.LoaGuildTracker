@@ -1,5 +1,5 @@
 ﻿import CreateGuildFormModel, { initialCreateGuildFormModel } from "@/core/models/guild/CreateGuildFormModel";
-import { useCallback, useState } from "react";
+import { useState } from "react";
 
 const useCreateGuildFormModel = () => {
   const [form, setForm] = useState<CreateGuildFormModel>(initialCreateGuildFormModel);
@@ -10,10 +10,8 @@ const useCreateGuildFormModel = () => {
       [name]: value
     }));
 
-  const resetState = useCallback(
-    () => setForm(initialCreateGuildFormModel),
-    []
-  );
+  const resetState = () =>
+    setForm(initialCreateGuildFormModel);
 
   return {
     createGuildState: form,

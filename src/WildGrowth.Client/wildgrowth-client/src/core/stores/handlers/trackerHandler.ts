@@ -6,7 +6,6 @@ import TrackerItemModel from "@/core/models/tracker/TrackerItemModel.ts";
 import UserTrackerModel from "@/core/models/tracker/UserTrackerModel.ts";
 import { setTrackersState, updateCharacterTrackerItemState } from "@/core/stores/features/trackerStateSlice.ts";
 import { RootState } from "@/core/stores/store.ts";
-import { useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 const useTrackerHandler = () => {
@@ -14,46 +13,35 @@ const useTrackerHandler = () => {
   const dispatch = useDispatch();
   const { toUserTrackerDisplayModel } = useTrackerUtils();
 
-  const setTrackers = useCallback(
-    (trackers: UserTrackerModel[]) =>
-      dispatch(setTrackersState(trackers
-        .reduce<UserTrackerModel[]>(
-          (acc, item) =>
-            item.userId === user!.id
-              ? [item, ...acc]
-              : [...acc, item],
-          [])
-        .map(toUserTrackerDisplayModel)
-      )),
-    [dispatch, toUserTrackerDisplayModel, user]
-  );
+  const setTrackers = (trackers: UserTrackerModel[]) =>
+    dispatch(setTrackersState(trackers
+      .reduce<UserTrackerModel[]>(
+        (acc, item) =>
+          item.userId === user!.id
+            ? [item, ...acc]
+            : [...acc, item],
+        [])
+      .map(toUserTrackerDisplayModel)
+    ));
 
-  const updateCharacterTrackerItem = useCallback(
-    async (characterId: string, trackerItem: TrackerItemModel) =>
-      dispatch(updateCharacterTrackerItemState({
-        userId: user!.id,
-        characterId: characterId,
-        trackerItem: trackerItem
-      })),
-    [dispatch, user]
-  );
+  const updateCharacterTrackerItem = async (characterId: string, trackerItem: TrackerItemModel) =>
+    dispatch(updateCharacterTrackerItemState({
+      userId: user!.id,
+      characterId: characterId,
+      trackerItem: trackerItem
+    }));
 
-  const clearGuildTracker = useCallback(
-    () => dispatch(setTrackersState([])),
-    [dispatch]
-  );
+  const clearGuildTracker = () =>
+    dispatch(setTrackersState([]));
 
-  const liveTrackerEvent = useCallback(
-    (data: PubSubEventModel) => {
-      console.log('Event received:', data.eventName);
+  const liveTrackerEvent = (data: PubSubEventModel) => {
+    console.log('Event received:', data.eventName);
 
-      return ({
-        [PubSubEventEnum.CharacterTrackerUpdated]: dispatch(updateCharacterTrackerItemState(data as CharacterTrackerUpdatedEventModel))
-        // TODO: add events
-      })[data.eventName];
-    },
-    [dispatch]
-  );
+    return ({
+      [PubSubEventEnum.CharacterTrackerUpdated]: dispatch(updateCharacterTrackerItemState(data as CharacterTrackerUpdatedEventModel))
+      // TODO: add events
+    })[data.eventName];
+  };
 
   return {
     setTrackers,

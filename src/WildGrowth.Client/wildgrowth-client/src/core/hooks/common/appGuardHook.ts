@@ -4,7 +4,7 @@ import useMsalService from "@/core/hooks/common/msalServiceHook.ts";
 import { RootState } from "@/core/stores/store.ts";
 import { InteractionStatus } from "@azure/msal-browser";
 import { useAccount, useIsAuthenticated, useMsal } from "@azure/msal-react";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 
 const useAppGuard = () => {
@@ -16,35 +16,30 @@ const useAppGuard = () => {
 
   const { user } = useSelector((state: RootState) => state.userState);
   const [canRender, setCanRender] = useState<boolean>(false);
+  // TODO: remove this shit and fix react router
+  const [shouldRedirect, setShouldRedirect] = useState<string | null>(null);
+  useEffect(() => {
+    if (shouldRedirect) {
+      window.location.href = shouldRedirect;
+    }
+  }, [shouldRedirect]);
 
-  const inLocation = useCallback(
-    (path: string) => window.location.href.includes(path),
-    []
-  );
+  const inLocation = (path: string) => window.location.href.includes(path);
 
-  const redirectTo = useCallback(
-    (path: string) => {
-      console.log(`Redirecting to ${path}...`);
-      window.location.href = path;
-    },
-    []
-  );
+  const redirectTo = (path: string) => {
+    console.log(`Redirecting to ${path}...`);
+    setShouldRedirect(path);
+  };
 
-  const startRendering = useCallback(
-    () => {
-      console.log('Starting app rendering...');
-      setCanRender(true);
-    },
-    []
-  );
+  const startRendering = () => {
+    console.log('Starting app rendering...');
+    setCanRender(true);
+  };
 
-  const stopRendering = useCallback(
-    () => {
-      console.log('Stopping app rendering...');
-      setCanRender(false);
-    },
-    []
-  );
+  const stopRendering = () => {
+    console.log('Stopping app rendering...');
+    setCanRender(false);
+  };
 
   useEffect(() => {
     if (inProgress !== InteractionStatus.None) {
@@ -69,7 +64,7 @@ const useAppGuard = () => {
     redirectTo(routesConfig.authRoutes["login"].path);
 
     return () => stopRendering();
-  }, [inProgress, isAuthenticated, accounts, instance, initializeAccount, inLocation, redirectTo, startRendering, stopRendering]);
+  }, [inProgress, isAuthenticated, accounts, instance]);
 
   useEffect(() => {
     if (!account)
@@ -89,7 +84,7 @@ const useAppGuard = () => {
     }
 
     startRendering();
-  }, [inLocation, redirectTo, startRendering, user]);
+  }, [user]);
 
   return {
     canRender

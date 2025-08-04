@@ -1,5 +1,5 @@
 ﻿import DialogRef from "@/core/models/common/DialogRef";
-import { ForwardedRef, useCallback, useImperativeHandle, useState } from "react";
+import { ForwardedRef, useImperativeHandle, useState } from "react";
 
 const useDialog = (ref: ForwardedRef<DialogRef | undefined>) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -8,10 +8,8 @@ const useDialog = (ref: ForwardedRef<DialogRef | undefined>) => {
     openDialog
   }));
 
-  const openDialog = useCallback(
-    () => setIsOpen(true),
-    []
-  );
+  const openDialog = () =>
+    setIsOpen(true);
 
   return {
     isOpen,

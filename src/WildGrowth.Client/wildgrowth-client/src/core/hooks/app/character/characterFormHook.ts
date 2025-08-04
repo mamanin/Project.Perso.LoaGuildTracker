@@ -2,7 +2,7 @@
 import CharacterFormModel, { initialCharacterFormModel } from "@/core/models/roster/CharacterFormModel.ts";
 import { configStateSelector } from "@/core/stores/selectors/configStateSelector";
 import { RootState } from "@/core/stores/store.ts";
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import { useSelector } from "react-redux";
 import { nameof } from "ts-simple-nameof";
 
@@ -21,10 +21,8 @@ const useCharacterFormModel = (initialState: CharacterDisplayModel | undefined) 
         })
     }));
 
-  const resetState = useCallback(
-    () => setCharacter(initialState ?? initialCharacterFormModel),
-    [initialState]
-  );
+  const resetState = () =>
+    setCharacter(initialState ?? initialCharacterFormModel);
 
   return {
     characterState: character,

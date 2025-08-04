@@ -8,7 +8,7 @@ import trackerProgressOptions from "@/core/options/trackerProgressOptions.ts";
 import trackerResetProgressOptions from "@/core/options/trackerResetProgressOptions.ts";
 import { pickTextColorBasedOnBgColor } from "@/core/utils/colorUtil.ts";
 import { Box, Typography } from "@mui/material";
-import { useMemo, useRef } from "react";
+import { useRef } from "react";
 
 type TrackerLabelProps = {
   options: CharacterTrackerOptionsModel;
@@ -26,8 +26,8 @@ const TrackerChip = (props: TrackerLabelProps) => {
       {...props}
       selectorRef={selectorRef}
       selectorOptions={selectorOptions}>
-      {(isEditing: boolean, trackerItemSetup: TrackerItemModel, options, enableEditingHandler?: () => void) => (
-        options && (
+      {(isEditing, trackerItem, progressOptions, enableEditingHandler) => (
+        progressOptions && (
           <Box
             ref={selectorRef}
             className={
@@ -42,15 +42,15 @@ const TrackerChip = (props: TrackerLabelProps) => {
             sx={{
               outline: isEditing ? `0.065rem solid ${colorConfig.colors.white}` : 'none',
               zIndex: isEditing ? zIndexConfig.pieSelector.button.zIndex : 1,
-              backgroundColor: options.color
+              backgroundColor: progressOptions.color
             }}>
             <Typography
               variant="caption"
               className={'overflow-hidden text-ellipsis'}
               sx={{
-                color: pickTextColorBasedOnBgColor(options.color, '#fff', '#000')
+                color: pickTextColorBasedOnBgColor(progressOptions.color, '#fff', '#000')
               }}>
-              {trackerItemSetup.mode ?? ''} {options.label} {trackerItemSetup.gate ? 'G' + trackerItemSetup.gate
+              {trackerItem.mode ?? ''} {progressOptions.label} {trackerItem.gate ? 'G' + trackerItem.gate
               : ''}
             </Typography>
           </Box>
@@ -60,13 +60,10 @@ const TrackerChip = (props: TrackerLabelProps) => {
 };
 
 const useTrackerChip = (options: CharacterTrackerOptionsModel) => {
-  const selectorOptions = useMemo(
-    () => ({
-      "character-tracker": trackerProgressOptions,
-      "character-reset-tracker": trackerResetProgressOptions
-    })[options.targetedTracker],
-    [options.targetedTracker]
-  );
+  const selectorOptions = ({
+    "character-tracker": trackerProgressOptions,
+    "character-reset-tracker": trackerResetProgressOptions
+  })[options.targetedTracker];
 
   return {
     selectorOptions
