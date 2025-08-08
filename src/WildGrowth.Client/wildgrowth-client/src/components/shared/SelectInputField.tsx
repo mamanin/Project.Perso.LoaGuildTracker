@@ -37,7 +37,7 @@ const SelectInputField = <T, >(props: SelectInputFieldProps<T>) => {
         <Typography
           variant={props.variant}
           className={'ellipsis'}>
-          {valueLabel == '' ? props.placeholder : valueLabel}
+          {valueLabel === '' ? props.placeholder : valueLabel}
         </Typography>
       )}
       endAdornment={

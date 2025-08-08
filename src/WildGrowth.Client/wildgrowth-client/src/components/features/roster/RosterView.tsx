@@ -22,13 +22,14 @@ const RosterView = () => {
       {
         roster.map((character) => (
           <UpsertCharacterCard
+            cardState="update"
             key={character.id}
             characterDetails={character}/>
         ))
       }
 
       <UpsertCharacterCard
-        isCreationCard={true}/>
+        cardState="create" />
     </Box>
   );
 };

@@ -1,41 +1,47 @@
-import SelectInputField from "@/components/shared/SelectInputField.tsx";
+import FormSelectField from "@/components/shared/FormSelectField.tsx";
 import useSelectField from "@/core/hooks/shared/selectFieldHook.ts";
 import SelectOptionsModel from '@/core/models/common/SelectOptionsModel.ts';
-import { Box, FormControl, Typography, TypographyVariant } from '@mui/material';
+import { Box, Typography, TypographyVariant } from '@mui/material';
+import { Control, FieldValues, Path, useController } from "react-hook-form";
 
-type EditableSelectProps<T> = {
-  value: T;
-  options: SelectOptionsModel<T>[];
-  setValueAction: (value: T) => void;
+type EditableSelectProps<TFieldValues extends FieldValues, TOptions> = {
+  name: Path<TFieldValues>;
+  control: Control<TFieldValues, void, TFieldValues>
+  options: SelectOptionsModel<TOptions>[];
+
   isEditing?: boolean;
   placeholder?: string;
   disabled?: boolean;
   variant?: TypographyVariant;
 }
 
-const EditableSelect = <T, >(props: EditableSelectProps<T>) => {
-  const { valueLabel } = useSelectField<T>(props.value, props.options);
+const EditableSelect = <TFieldValues extends FieldValues, TOptions, >(props: EditableSelectProps<TFieldValues, TOptions>) => {
+  const { field } = useController({
+    name: props.name,
+    control: props.control
+  });
+
+  const { valueLabel } = useSelectField<TOptions>(field.value, props.options);
 
   return props.isEditing ? (
     <Box
       className={'mt-0.5'}
-      onClick={e => e.stopPropagation()}>
-      <FormControl
-        sx={{
-          maxWidth: '100%',
-          minWidth: '3.7rem',
-          width: `calc(1.8rem + 1ch + ${(valueLabel.length > 0 ? valueLabel.length
-            : props.placeholder?.length)}ch) !important`
-        }}>
-        <SelectInputField<T>
-          value={props.value}
-          options={props.options}
-          setValueAction={props.setValueAction}
-          size="small"
-          placeholder={props.placeholder}
-          disabled={props.disabled}
-          variant={props.variant}/>
-      </FormControl>
+      sx={{
+        maxWidth: '100%',
+        minWidth: '3.7rem',
+        width: `calc(1.8rem + 1ch + ${
+          (valueLabel.length > 0 ? valueLabel.length : props.placeholder?.length)
+        }ch) !important`
+      }}>
+      <FormSelectField<TFieldValues, TOptions>
+        name={props.name}
+        control={props.control}
+        options={props.options}
+        valueLabel={valueLabel}
+        placeholder={props.placeholder}
+        size="small"
+        disabled={props.disabled}
+        variant={props.variant}/>
     </Box>
   ) : (
     <Typography

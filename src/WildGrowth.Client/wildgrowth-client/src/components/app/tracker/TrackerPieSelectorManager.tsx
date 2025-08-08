@@ -53,7 +53,7 @@ const useTrackerItemManager = (cell: TableCellModel<CharacterTrackerDisplayModel
 
   useEffect(() => {
     setTrackerItem(
-      cell.item.tracker.find(x => x.raidType == cell.key)
+      cell.item.tracker.find(x => x.raidType === cell.key)
       ?? {
         raidType: cell.key,
         progress: ProgressEnum.NO

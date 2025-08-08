@@ -1,42 +1,50 @@
-import TextInputField from "@/components/shared/TextInputField.tsx";
+import FormTextField from "@/components/shared/FormTextField.tsx";
 import { Box, Typography, TypographyVariant } from '@mui/material';
+import { Control, FieldValues, Path, useController } from "react-hook-form";
 
-type EditableTypographyProps = {
-  value: string;
-  setValueAction: (value: string) => void;
-  type?: string;
+type EditableTypographyProps<TFieldValues extends FieldValues> = {
+  name: Path<TFieldValues>;
+  control: Control<TFieldValues, void, TFieldValues>
+
   isEditing?: boolean;
+  type?: 'text' | 'number';
   placeholder?: string;
   disabled?: boolean;
+  hiddenError?: boolean;
   isDefaultFocus?: boolean;
   variant?: TypographyVariant;
 }
 
-const EditableTypography = (props: EditableTypographyProps) => {
+const EditableTypography = <TFieldValues extends FieldValues, >(props: EditableTypographyProps<TFieldValues>) => {
+  const { field } = useController({
+    name: props.name,
+    control: props.control
+  });
+
   return props.isEditing ? (
     <Box
-      className={'mt-0.5'}
-      onClick={e => e.stopPropagation()}>
-      <TextInputField
-        value={props.value}
-        setValueAction={props.setValueAction}
-        type={props.type}
-        size={'small'}
-        placeholder={props.placeholder}
-        disabled={props.disabled}
+      className={'mt-0.5'}>
+      <FormTextField<TFieldValues>
+        name={props.name}
+        control={props.control}
         isDefaultFocus={props.isDefaultFocus}
+        placeholder={props.placeholder}
+        size={'small'}
+        type={props.type}
+        disabled={props.disabled}
+        hiddenError={props.hiddenError}
         variant={props.variant}
         style={{
           maxWidth: '100%',
           minWidth: '1.875rem',
-          width: `calc(1ch + ${(props.value.length > 0 ? props.value.length : props.placeholder?.length)}ch) !important`
+          width: `calc(1ch + ${(field.value.length > 0 ? field.value.length : props.placeholder?.length)}ch) !important`
         }}/>
     </Box>
   ) : (
     <Typography
       variant={props.variant}
       className={'ellipsis'}>
-      {props.value}
+      {field.value}
     </Typography>
   );
 };
