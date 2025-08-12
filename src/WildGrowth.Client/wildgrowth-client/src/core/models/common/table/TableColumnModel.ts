@@ -1,4 +1,4 @@
-import TableCellModel from "@/core/models/common/TableCellModel.ts";
+import TableCellModel from "@/core/models/common/table/TableCellModel.ts";
 import { Theme } from '@mui/material';
 import { SxProps } from '@mui/system';
 import { FunctionComponent, ReactElement } from 'react';

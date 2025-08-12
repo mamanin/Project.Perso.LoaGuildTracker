@@ -1,6 +1,6 @@
 import TrackerChip from "@/components/app/tracker/TrackerChip.tsx";
 import useUpdateCharacterTracker from "@/core/hooks/app/character/updateCharacterTrackerHook.ts";
-import TableCellModel from '@/core/models/common/TableCellModel.ts';
+import TableCellModel from '@/core/models/common/table/TableCellModel.ts';
 import RaidModel from '@/core/models/config/RaidModel.ts';
 import CharacterTrackerDisplayModel from '@/core/models/tracker/CharacterTrackerDisplayModel.ts';
 import CharacterTrackerOptionsModel from "@/core/models/tracker/CharacterTrackerOptionsModel.ts";

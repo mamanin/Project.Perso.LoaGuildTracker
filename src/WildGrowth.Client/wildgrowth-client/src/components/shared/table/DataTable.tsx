@@ -1,5 +1,5 @@
-import TableContentModel from "@/core/models/common/TableContentModel.ts";
-import TableOptionModel from '@/core/models/common/TableOptionModel.ts';
+import TableContentModel from "@/core/models/common/table/TableContentModel.ts";
+import TableOptionModel from '@/core/models/common/table/TableOptionModel.ts';
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Theme, Typography } from '@mui/material';
 import { SxProps } from "@mui/system";
 import { ReactElement } from "react";

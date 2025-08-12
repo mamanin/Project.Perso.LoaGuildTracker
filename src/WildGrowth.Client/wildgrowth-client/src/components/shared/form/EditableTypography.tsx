@@ -1,4 +1,4 @@
-import FormTextField from "@/components/shared/FormTextField.tsx";
+import FormTextField from "@/components/shared/form/FormTextField.tsx";
 import { Box, Typography, TypographyVariant } from '@mui/material';
 import { Control, FieldValues, Path, useController } from "react-hook-form";
 

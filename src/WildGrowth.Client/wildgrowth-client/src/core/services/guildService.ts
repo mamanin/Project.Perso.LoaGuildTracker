@@ -1,5 +1,5 @@
 import DictionaryItemModel from "@/core/models/common/DictionaryItemModel.ts";
-import PubSubConnexionModel from "@/core/models/common/PubSubConnexionModel.ts";
+import PubSubConnexionModel from "@/core/models/common/pubsub/PubSubConnexionModel.ts";
 import CreateGuildFormModel from "@/core/models/guild/CreateGuildFormModel.ts";
 import GuildDetailsModel from "@/core/models/guild/GuildDetailsModel.ts";
 import RegisterToGuildFormModel from "@/core/models/guild/RegisterToGuildFormModel.ts";

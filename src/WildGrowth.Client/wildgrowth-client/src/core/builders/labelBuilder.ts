@@ -1,5 +1,5 @@
 import CustomLabel from "@/components/shared/CustomLabel.tsx";
-import TableCellModel from "@/core/models/common/TableCellModel.ts";
+import TableCellModel from "@/core/models/common/table/TableCellModel.ts";
 import { Theme, TypographyVariant } from '@mui/material';
 import { SxProps } from '@mui/system';
 import { createElement, FunctionComponent, ReactElement } from 'react';

@@ -1,4 +1,4 @@
-import FormSelectField from "@/components/shared/FormSelectField.tsx";
+import FormSelectField from "@/components/shared/form/FormSelectField.tsx";
 import useSelectField from "@/core/hooks/shared/selectFieldHook.ts";
 import SelectOptionsModel from '@/core/models/common/SelectOptionsModel.ts';
 import { Box, Typography, TypographyVariant } from '@mui/material';
