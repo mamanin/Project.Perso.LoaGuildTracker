@@ -7,6 +7,7 @@ type CustomLabelProps = {
   style?: SxProps<Theme>;
 }
 
+// TODO: use Typography directly in the builder
 const CustomLabel = (props: CustomLabelProps) => {
   return (
     <Typography

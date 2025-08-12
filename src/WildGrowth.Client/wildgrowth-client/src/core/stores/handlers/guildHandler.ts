@@ -9,14 +9,15 @@ const useGuildHandler = () => {
   const { guildId, guildOptions } = useSelector((state: RootState) => state.guildState);
   const dispatch = useDispatch();
 
-  const currentGuild = guildOptions.find(g => g.value === guildId);
+  const currentGuild = guildOptions?.find(g => g.value === guildId);
+
   const selectGuild = (guildId: string) => {
     clearGuildTracker();
     dispatch(setGuildIdState(guildId));
   };
 
   const registerGuild = (guild: GuildOptionsModel) => {
-    dispatch(setGuildOptionsState([...guildOptions, guild]));
+    dispatch(setGuildOptionsState([...guildOptions ?? [], guild]));
     selectGuild(guild.value);
   };
 

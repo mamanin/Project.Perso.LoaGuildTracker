@@ -20,7 +20,7 @@ const useFetchResetTracker = () => {
 
     return () => {
       clearGuildTracker();
-    }
+    };
   }, [isSuccess, data]);
 
   return {

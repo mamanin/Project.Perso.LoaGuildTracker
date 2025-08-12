@@ -27,24 +27,24 @@ const FormTextField = <TFieldValues extends FieldValues, >(props: FormTextFieldP
            field: { onChange, value },
            fieldState: { error }
          }) => (
-            <TextField
-              id={props.isDefaultFocus ? 'focus-on-update' : undefined}
-              placeholder={props.placeholder ?? 'Edit...'}
-              size={props.size ?? 'medium'}
-              type={props.type ?? 'text'}
-              disabled={props.disabled}
-              autoComplete="off"
-              value={value}
-              onChange={onChange}
-              fullWidth={props.fullwidth}
-              error={!!error}
-              helperText={!props.hiddenError && error ? error.message : null}
-              sx={props.style}
-              slotProps={{
-                input: {
-                  className: `${props.variant ? `MuiInputBase-input-${props.variant}` : ''}`
-                }
-              }}/>
+          <TextField
+            id={props.isDefaultFocus ? 'focus-on-update' : undefined}
+            placeholder={props.placeholder ?? 'Edit...'}
+            size={props.size ?? 'medium'}
+            type={props.type ?? 'text'}
+            disabled={props.disabled}
+            autoComplete="off"
+            value={value}
+            onChange={onChange}
+            fullWidth={props.fullwidth}
+            error={!!error}
+            helperText={!props.hiddenError && error ? error.message : null}
+            sx={props.style}
+            slotProps={{
+              input: {
+                className: `${props.variant ? `MuiInputBase-input-${props.variant}` : ''}`
+              }
+            }}/>
         )}
     />
   );

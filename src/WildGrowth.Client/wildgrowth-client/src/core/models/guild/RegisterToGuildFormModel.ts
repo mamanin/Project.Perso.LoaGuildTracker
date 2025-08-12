@@ -1,5 +1,4 @@
-import { requiredRule } from "@/core/utils/validationUtil.ts";
-import { nameof } from "ts-simple-nameof";
+import * as yup from "yup";
 
 type RegisterToGuildFormModel = {
   sharedCode: string;
@@ -7,18 +6,12 @@ type RegisterToGuildFormModel = {
 
 export default RegisterToGuildFormModel;
 
-export const initialRegisterToGuildFormModel: RegisterToGuildFormModel = {
-  sharedCode: ''
-};
-
-const registerToGuildFormModelValidatorOptions = (model: RegisterToGuildFormModel) => [
-  {
-    label: nameof<RegisterToGuildFormModel>(x => x.sharedCode),
-    value: model.sharedCode,
-    rules: [requiredRule] // TODO: add uuid rule
-  }
-];
-
-export {
-  registerToGuildFormModelValidatorOptions
-};
+export const registerToGuildFormModelSchema = yup
+  .object()
+  .shape({
+    sharedCode: yup
+      .string()
+      .trim()
+      .uuid("The shared code must be a valid UUID")
+      .required()
+  });

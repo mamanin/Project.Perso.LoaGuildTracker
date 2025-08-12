@@ -41,7 +41,7 @@ const AppRoutes: RouteModel[] = [
   {
     path: `/app`,
     element: <Navigate to={routesConfig.appRoutes["guild-tracker"].path} replace/>,
-    state: 'app-redirect'
+    state: "app-redirect"
   }
 ];
 

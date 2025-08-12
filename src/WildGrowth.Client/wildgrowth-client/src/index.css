@@ -72,7 +72,6 @@ input::-webkit-inner-spin-button {
 /* Firefox */
 input[type=number] {
   appearance: textfield;
-  -moz-appearance: textfield;
 }
 
 /* Class tooltip */
@@ -83,14 +82,6 @@ input[type=number] {
 .disable {
   opacity: 0.4;
   pointer-events: none;
-}
-
-.un-clickable {
-  pointer-events: none;
-}
-
-.border-1 {
-  border-width: 0.063rem !important;
 }
 
 .ellipsis {
@@ -124,6 +115,7 @@ input[type=number] {
   border-radius: 50%;
 }
 
+/*noinspection CssUnusedSymbol*/
 .icon-hover-shadow:has(.MuiSvgIcon-fontSizeSmall):hover::before {
   /*
     1.25rem : icon size (20px)

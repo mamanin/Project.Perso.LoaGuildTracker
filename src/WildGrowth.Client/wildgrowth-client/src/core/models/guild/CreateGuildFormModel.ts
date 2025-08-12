@@ -1,5 +1,4 @@
-import { requiredRule } from "@/core/utils/validationUtil";
-import { nameof } from "ts-simple-nameof";
+import * as yup from "yup";
 
 type CreateGuildFormModel = {
   name: string;
@@ -7,18 +6,12 @@ type CreateGuildFormModel = {
 
 export default CreateGuildFormModel;
 
-export const initialCreateGuildFormModel: CreateGuildFormModel = {
-  name: ''
-};
-
-const createGuildFormModelValidatorOptions = (model: CreateGuildFormModel) => [
-  {
-    label: nameof<CreateGuildFormModel>(x => x.name),
-    value: model.name,
-    rules: [requiredRule] // TODO: add min length
-  }
-];
-
-export {
-  createGuildFormModelValidatorOptions
-};
+export const createGuildFormModelSchema = yup
+  .object()
+  .shape({
+    name: yup
+      .string()
+      .trim()
+      .min(5, "The guild name must be at least 5 characters long")
+      .required()
+  });

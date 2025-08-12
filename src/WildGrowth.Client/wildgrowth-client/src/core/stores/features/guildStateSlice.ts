@@ -3,13 +3,12 @@ import GuildOptionsModel from "@/core/models/guild/GuildOptionsModel.ts";
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 type guildState = {
-  guildId?: string | undefined,
-  guildOptions: GuildOptionsModel[],
+  guildId?: string,
+  guildOptions?: GuildOptionsModel[],
 };
 
 const initialState: guildState = {
-  guildId: localStorage.getItem(constantsConfig.localStorage.guildKey) ?? undefined,
-  guildOptions: []
+  guildId: localStorage.getItem(constantsConfig.localStorage.guildKey) ?? undefined
 };
 
 export const guildStateSlice = createSlice({

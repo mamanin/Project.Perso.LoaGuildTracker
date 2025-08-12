@@ -1,133 +1,103 @@
-﻿import EntityChip from "@/components/shared/EntityChip.tsx";
-import Loader from "@/components/shared/Loader.tsx";
-import TextInputField from "@/components/shared/TextInputField.tsx";
-import useCreateGuildFormModel from "@/core/hooks/app/guild/createGuildFormHook.ts";
-import useCreateGuild from "@/core/hooks/app/guild/createGuildHook.ts";
-import useRegisterToGuildFormModel from "@/core/hooks/app/guild/registerToGuildFormHook.ts";
-import useRegisterToGuild from "@/core/hooks/app/guild/registerToGuildHook.ts";
-import CreateGuildFormModel from "@/core/models/guild/CreateGuildFormModel.ts";
-import RegisterToGuildFormModel from "@/core/models/guild/RegisterToGuildFormModel.ts";
+﻿import FormTextField from "@/components/shared/FormTextField.tsx";
+import useCreateOrRegisterToGuild from "@/core/hooks/app/guild/createOrRegisterToGuildHook.ts";
+import useFieldTrigger from "@/core/hooks/common/fieldTriggerHook.ts";
+import CreateOrRegisterToGuildFormModel, { createOrRegisterToGuildFormModelSchema, initialCreateOrRegisterToGuildFormModel } from "@/core/models/guild/CreateOrRegisterToGuildFormModel.ts";
+import { yupResolver } from "@hookform/resolvers/yup";
 import { Box, Button, Typography } from "@mui/material";
-import { nameof } from "ts-simple-nameof";
+import { Form, FormSubmitHandler, useForm, useWatch } from "react-hook-form";
 
 const GuildForm = () => {
-  const {
-    isLoading, isCreateForm, isRegisterForm, createGuildState, registerToGuildState,
-    handleCreateGuildChange, handleRegisterToGuildChange, action, validate
-  } = useRegisterGuildDialogGuildForm();
+  const { state, control, formState, onSubmit, isPending } = useRegisterGuildDialogGuildForm();
 
   return (
-    <>
-      {
-        !isRegisterForm && (
-          <Box className={"flex flex-col gap-3"}>
-            <Typography
-              variant="h2">
-              Create a guild
-            </Typography>
+    <Form
+      control={control}
+      onSubmit={onSubmit}>
+      <Box className={"flex flex-col gap-3"}>
+        <Typography
+          variant="h2">
+          Create a guild
+        </Typography>
 
-            <TextInputField
-              value={createGuildState.name}
-              setValueAction={v =>
-                handleCreateGuildChange(nameof<CreateGuildFormModel>(x => x.name), v)}
-              placeholder={"Name of the guild..."}
-              fullwidth/>
-          </Box>
-        )
-      }
+        <FormTextField<CreateOrRegisterToGuildFormModel>
+          name="name"
+          control={control}
+          placeholder={"Name of the guild..."}
+          size={'small'}
+          disabled={state === "register"}
+          fullwidth/>
 
-      {
-        !isCreateForm && (
-          <Box className={"flex flex-col gap-3"}>
-            <Typography
-              variant="h2">
-              Join a guild
-            </Typography>
+        <Typography
+          variant="h2">
+          Join a guild
+        </Typography>
 
-            <TextInputField
-              value={registerToGuildState.sharedCode}
-              setValueAction={v =>
-                handleRegisterToGuildChange(nameof<RegisterToGuildFormModel>(x => x.sharedCode), v)}
-              placeholder={"Shared code..."}
-              fullwidth/>
-          </Box>
-        )
-      }
-
-      {
-        isCreateForm && (
-          <EntityChip
-            label={createGuildState.name}
-            variant={'h2'}
-            toolTip="NEW GUILD !"/>
-        )
-      }
+        <FormTextField<CreateOrRegisterToGuildFormModel>
+          name="sharedCode"
+          control={control}
+          placeholder={"Shared code..."}
+          size={'small'}
+          disabled={state === "create"}
+          fullwidth/>
+      </Box>
 
       <Box className={"flex-1"}/>
 
-
       {
-        (isCreateForm || isRegisterForm) && (
+        state !== "init" && (
           <Button
+            type="submit"
             variant="outlined"
             className="self-end w-[100px] align-bottom"
-            disabled={!validate.isValid}
-            onClick={() => action()}>
+            disabled={!formState.isValid || isPending}>
             {
-              isLoading
-                ? (
-                  <Loader
-                    size={18}
-                    width="full"/>
-                )
-                : isCreateForm ? "Create" : "Join"
+              ({
+                "create": "Create",
+                "register": "Register",
+                "init": undefined
+              })[state]
             }
           </Button>
         )
       }
-    </>
+    </Form>
   );
 };
 
-// TODO: refacto
 const useRegisterGuildDialogGuildForm = () => {
-  const { createGuildState, handleChange: handleCreateGuildChange } = useCreateGuildFormModel();
-  const { registerToGuildState, handleChange: handleRegisterToGuildChange } = useRegisterToGuildFormModel();
+  const { isPending, createOrRegister } = useCreateOrRegisterToGuild();
 
-  const { isPending: isCreateGuildLoading, createGuild, validate: validateCreateGuild } = useCreateGuild();
-  const {
-    isPending: isRegisterToGuildLoading, registerToGuild, validate: validateRegisterToGuild
-  } = useRegisterToGuild();
+  const { control, formState, setValue } = useForm<CreateOrRegisterToGuildFormModel>({
+    defaultValues: initialCreateOrRegisterToGuildFormModel,
+    resolver: yupResolver(createOrRegisterToGuildFormModelSchema)
+  });
 
-  const isCreateForm = createGuildState.name !== "";
-  const isRegisterForm = registerToGuildState.sharedCode !== "";
+  const state = useWatch({
+    name: "state",
+    control
+  });
 
-  const validate =
-    isCreateForm ? validateCreateGuild(createGuildState) :
-      isRegisterForm ? validateRegisterToGuild(registerToGuildState) :
-        { isValid: false, errors: [] };
+  useFieldTrigger(
+    "name",
+    control,
+    (data) => setValue("state", data !== "" ? "create" : "init")
+  );
 
-  const action = () => {
-    if (!validate.isValid) return undefined;
-    if (isCreateForm) return createGuild(createGuildState);
-    if (isRegisterForm) return registerToGuild(registerToGuildState);
-    return undefined;
-  };
+  useFieldTrigger(
+    "sharedCode",
+    control,
+    (data) => setValue("state", data !== "" ? "register" : "init")
+  );
+
+  const onSubmit: FormSubmitHandler<CreateOrRegisterToGuildFormModel> = (values) =>
+    formState.isValid ? createOrRegister(values.data) : undefined;
 
   return {
-    isLoading: isCreateGuildLoading || isRegisterToGuildLoading,
-
-    isCreateForm,
-    isRegisterForm,
-
-    createGuildState,
-    registerToGuildState,
-
-    handleCreateGuildChange,
-    handleRegisterToGuildChange,
-
-    action,
-    validate
+    state,
+    control,
+    formState,
+    onSubmit,
+    isPending
   };
 };
 

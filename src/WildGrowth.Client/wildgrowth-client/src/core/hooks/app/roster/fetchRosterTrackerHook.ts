@@ -20,7 +20,7 @@ const useFetchRosterTracker = () => {
 
     return () => {
       clearGuildTracker();
-    }
+    };
   }, [isSuccess, data]);
 
   return {

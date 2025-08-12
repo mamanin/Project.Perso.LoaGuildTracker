@@ -29,7 +29,7 @@ const RosterView = () => {
       }
 
       <UpsertCharacterCard
-        cardState="create" />
+        cardState="create"/>
     </Box>
   );
 };
