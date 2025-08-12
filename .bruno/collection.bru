@@ -1,7 +1,22 @@
 auth {
-  mode: bearer
+  mode: oauth2
 }
 
-auth:bearer {
-  token: {{accessToken}}
+auth:oauth2 {
+  grant_type: authorization_code
+  callback_url: https://jwt.ms/
+  authorization_url: {{adb2c-baseUri}}/oauth2/v2.0/authorize?p=B2C_1A_DISCORD_AUTH
+  access_token_url: {{adb2c-baseUri}}/oauth2/v2.0/token?p=B2C_1A_DISCORD_AUTH
+  refresh_token_url: {{adb2c-baseUri}}/oauth2/v2.0/token?p=B2C_1A_DISCORD_AUTH
+  client_id: {{adb2c-clientId}}
+  client_secret: 
+  scope: {{adb2c-scope}} openid
+  state: 
+  pkce: false
+  credentials_placement: body
+  credentials_id: credentials
+  token_placement: header
+  token_header_prefix: Bearer
+  auto_fetch_token: true
+  auto_refresh_token: true
 }
