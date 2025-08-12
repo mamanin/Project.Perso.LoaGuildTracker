@@ -6,7 +6,7 @@ import { useMutation } from "@tanstack/react-query";
 import { UseFormReset } from "react-hook-form";
 
 const useUpsertCharacter = (cardState: "create" | "update", reset: UseFormReset<CharacterFormModel>) => {
-  const { addCharacter } = useRosterHandler();
+  const { addCharacter, updateCharacter } = useRosterHandler();
 
   const { isPending, mutate } = useMutation({
     mutationFn: (character: CharacterFormModel) => ({
@@ -16,14 +16,17 @@ const useUpsertCharacter = (cardState: "create" | "update", reset: UseFormReset<
         character: character
       })
     })[cardState](),
-    onSuccess: (result) => {
-      reset();
-      addCharacter(result);
-      snackbarSuccess(({
-        "create": `${result.name} created successfully.`,
-        "update": `${result.name} updated successfully.`
-      })[cardState]);
-    },
+    onSuccess: (result) => ({
+      "create": () => {
+        reset();
+        addCharacter(result);
+        snackbarSuccess(`${result.name} created successfully.`);
+      },
+      "update": () => {
+        updateCharacter(result);
+        snackbarSuccess(`${result.name} updated successfully.`);
+      }
+    })[cardState](),
     onError: (_, character) => {
       snackbarSuccess(({
         "create": `Unable to create character ${character.name}.`,

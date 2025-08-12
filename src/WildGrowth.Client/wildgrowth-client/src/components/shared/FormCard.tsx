@@ -28,12 +28,13 @@ const FormCard = <TFieldValues extends FieldValues, >(props: FormCardProps<TFiel
   return (
     <>
       <Form
+        className="form-card"
         control={props.control}
         onSubmit={save}>
         <Box
           onClick={() => !isEditing ? edit() : undefined}
           className={
-            'item-card relative px-3 py-2 bg-cover bg-center bg-no-repeat rounded-xl h-full'
+            'relative px-3 py-2 bg-cover bg-center bg-no-repeat rounded-xl h-full'
             + (!isEditing ? ' clickable' : '')
           }
           sx={{

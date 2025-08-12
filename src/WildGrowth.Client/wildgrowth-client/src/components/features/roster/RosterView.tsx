@@ -14,7 +14,7 @@ const RosterView = () => {
       id={containerId}
       className={'w-full h-fit flex flex-row flex-wrap gap-2'}
       sx={{
-        '& > .item-card': {
+        '& > .form-card': {
           width: `calc((100%/${itemsPerRow}) - 0.5rem)`
         }
       }}>
