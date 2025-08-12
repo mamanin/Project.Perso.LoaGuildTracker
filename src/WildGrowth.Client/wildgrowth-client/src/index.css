@@ -115,7 +115,6 @@ input[type=number] {
   border-radius: 50%;
 }
 
-/*noinspection CssUnusedSymbol*/
 .icon-hover-shadow:has(.MuiSvgIcon-fontSizeSmall):hover::before {
   /*
     1.25rem : icon size (20px)
