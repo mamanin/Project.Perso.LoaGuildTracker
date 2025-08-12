@@ -24,7 +24,6 @@ const GuildSelector = () => {
         options={guildOptions}
         valueLabel={valueLabel}
         placeholder={'Select a guild...'}
-        size="small"
         actions={(
           <Box
             className="clickable icon-hover-shadow mb-[0.25rem]"
@@ -62,19 +61,15 @@ const useGuildSelector = () => {
   const { isLoading } = useFetchGuilds();
   const { selectGuild } = useGuildHandler();
 
-  const { valueLabel } = useSelectField<string>(guildId, guildOptions);
+  const { current: currentGuild } = useSelectField<string>(guildId, guildOptions);
 
-  useFieldTrigger("guildId", control, (data) => {
-    if (!data) return;
-
-    selectGuild(data);
-  });
+  useFieldTrigger("guildId", control, selectGuild);
 
   return {
     isLoading,
     guildOptions,
     selectGuild,
-    valueLabel,
+    valueLabel: currentGuild?.label ?? '',
     control
   };
 };

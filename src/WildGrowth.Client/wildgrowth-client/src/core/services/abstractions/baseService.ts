@@ -1,33 +1,33 @@
 import axios, { type AxiosRequestConfig, type AxiosResponse } from 'axios';
 
-const getRequest = async <T>(url: string, config?: AxiosRequestConfig): Promise<T> =>
+const getRequest = async <TResponse>(url: string, config?: AxiosRequestConfig): Promise<TResponse> =>
   await axios
-    .get<T>(url, config)
-    .then((response: AxiosResponse<T>) => response.data)
+    .get<TResponse>(url, config)
+    .then((response: AxiosResponse<TResponse>) => response.data)
     .catch((err: Error) => {
       throw err;
     });
 
-const postRequest = async <T, D>(url: string, data?: D, config?: AxiosRequestConfig): Promise<T> =>
+const postRequest = async <TResponse, TData>(url: string, data?: TData, config?: AxiosRequestConfig): Promise<TResponse> =>
   await axios
-    .post<T>(url, data, config)
-    .then((response: AxiosResponse<T>) => response.data)
+    .post<TResponse>(url, data, config)
+    .then((response: AxiosResponse<TResponse>) => response.data)
     .catch((err: Error) => {
       throw err;
     });
 
-const putRequest = async <T, D>(url: string, data: D, config?: AxiosRequestConfig): Promise<T> =>
+const putRequest = async <TResponse, TData>(url: string, data: TData, config?: AxiosRequestConfig): Promise<TResponse> =>
   await axios
-    .put<T>(url, data, config)
-    .then((response: AxiosResponse<T>) => response.data)
+    .put<TResponse>(url, data, config)
+    .then((response: AxiosResponse<TResponse>) => response.data)
     .catch((err: Error) => {
       throw err;
     });
 
-const deleteRequest = async <T>(url: string, config?: AxiosRequestConfig): Promise<T | void> =>
+const deleteRequest = async <TResponse>(url: string, config?: AxiosRequestConfig): Promise<TResponse | void> =>
   await axios
-    .delete<T>(url, config)
-    .then((response: AxiosResponse<T>) => response.data)
+    .delete<TResponse>(url, config)
+    .then((response: AxiosResponse<TResponse>) => response.data)
     .catch((err: Error) => {
       throw err;
     });

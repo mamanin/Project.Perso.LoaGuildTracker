@@ -6,12 +6,10 @@ import { useDispatch, useSelector } from "react-redux";
 
 const useGuildHandler = () => {
   const { clearGuildTracker } = useTrackerHandler();
-  const { guildId, guildOptions } = useSelector((state: RootState) => state.guildState);
+  const { guildOptions } = useSelector((state: RootState) => state.guildState);
   const dispatch = useDispatch();
 
-  const currentGuild = guildOptions?.find(g => g.value === guildId);
-
-  const selectGuild = (guildId: string) => {
+  const selectGuild = (guildId?: string) => {
     clearGuildTracker();
     dispatch(setGuildIdState(guildId));
   };
@@ -22,7 +20,6 @@ const useGuildHandler = () => {
   };
 
   return {
-    currentGuild,
     selectGuild,
     registerGuild
   };

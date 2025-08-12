@@ -4,11 +4,13 @@ import GuildsSide from "@/components/app/dialogs/RegisterGuildDialog/GuildsSide.
 import BaseDialog from '@/components/shared/BaseDialog.tsx';
 import sizeConfig from '@/core/configs/sizeConfig.ts';
 import useDialog from "@/core/hooks/common/dialogHook.ts";
+import useSelectField from "@/core/hooks/shared/selectFieldHook.ts";
 import GuildDetailsModel from "@/core/models/guild/GuildDetailsModel.ts";
 import GuildDialogRef from "@/core/models/guild/GuildDialogRef.ts";
-import useGuildHandler from "@/core/stores/handlers/guildHandler.ts";
+import { RootState } from "@/core/stores/store.ts";
 import { Box } from '@mui/material';
 import { ForwardedRef, forwardRef, useEffect, useState } from 'react';
+import { useSelector } from "react-redux";
 
 const RegisterGuildDialog = forwardRef((_, ref: ForwardedRef<GuildDialogRef | undefined>) => {
   const { isOpen, setIsOpen } = useDialog(ref);
@@ -29,12 +31,8 @@ const RegisterGuildDialog = forwardRef((_, ref: ForwardedRef<GuildDialogRef | un
               <GuildsSide
                 dialogState={dialogState}/>
 
-              {
-                selectedGuildDetails && (
-                  <CharactersSide
-                    dialogState={dialogState}/>
-                )
-              }
+              <CharactersSide
+                dialogState={dialogState}/>
             </Box>
           )
         }
@@ -44,10 +42,12 @@ const RegisterGuildDialog = forwardRef((_, ref: ForwardedRef<GuildDialogRef | un
 });
 
 const useGuildsDialog = (isOpen: boolean) => {
-  const { currentGuild } = useGuildHandler();
+  const { guildId, guildOptions } = useSelector((state: RootState) => state.guildState);
 
   const [dialogState, setDialogState] = useState<"create" | "update">("create");
   const [selectedGuildDetails, setSelectedGuildDetails] = useState<GuildDetailsModel | undefined>(undefined);
+
+  const { current: currentGuild } = useSelectField<string>(guildId, guildOptions);
 
   useEffect(
     () => setDialogState(currentGuild ? "update" : "create"),

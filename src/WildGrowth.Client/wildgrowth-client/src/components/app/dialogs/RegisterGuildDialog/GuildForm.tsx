@@ -23,7 +23,6 @@ const GuildForm = () => {
           name="name"
           control={control}
           placeholder={"Name of the guild..."}
-          size={'small'}
           disabled={state === "register"}
           fullwidth/>
 
@@ -36,7 +35,6 @@ const GuildForm = () => {
           name="sharedCode"
           control={control}
           placeholder={"Shared code..."}
-          size={'small'}
           disabled={state === "create"}
           fullwidth/>
       </Box>

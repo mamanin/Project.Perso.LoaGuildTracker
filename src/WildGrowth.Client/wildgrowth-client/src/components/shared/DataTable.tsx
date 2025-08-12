@@ -12,6 +12,7 @@ type DataTableProps<TData extends object, TStart, TOptions> = {
   startBodyCell?: (item: TStart, bodyDataLength: number) => ReactElement;
 }
 
+// TODO: split components
 const DataTable = <TData extends object, TStart, TOptions>(props: DataTableProps<TData, TStart, TOptions>) => {
   return props.content.length && (
     <TableContainer

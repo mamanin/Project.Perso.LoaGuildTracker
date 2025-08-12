@@ -170,16 +170,16 @@ const useTrackerPieSelector = (
   };
 
   const saveChangesHandler = () => {
-    saveChanges(itemSetup);
     resetSelector();
+    saveChanges(itemSetup);
   };
 
   const closeSelector = () => {
+    resetSelector();
     setItemSetup({
       ...trackerItem,
       hasChanged: false
     });
-    resetSelector();
   };
 
   useEffect(

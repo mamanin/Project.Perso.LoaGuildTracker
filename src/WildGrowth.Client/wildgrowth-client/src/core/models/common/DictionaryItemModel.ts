@@ -1,5 +1,5 @@
-type DictionaryItemModel<T> = {
-  [key: string]: T
+type DictionaryItemModel<TItem> = {
+  [key: string]: TItem
 }
 
 export default DictionaryItemModel;

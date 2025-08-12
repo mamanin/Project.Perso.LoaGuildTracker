@@ -3,10 +3,10 @@ import { Theme } from '@mui/material';
 import { SxProps } from '@mui/system';
 import { FunctionComponent, ReactElement } from 'react';
 
-class TableColumnModel<T extends object> {
-  readonly _key: keyof T;
+class TableColumnModel<TItem extends object> {
+  readonly _key: keyof TItem;
   readonly _label: string;
-  readonly _layoutBuilder: (cell: TableCellModel<T>, options?: unknown) => ReactElement<object, FunctionComponent<object>>;
+  readonly _layoutBuilder: (cell: TableCellModel<TItem>, options?: unknown) => ReactElement<object, FunctionComponent<object>>;
   readonly _options: {
     isFixed: boolean,
     isHidden: boolean,
@@ -17,9 +17,9 @@ class TableColumnModel<T extends object> {
   };
 
   constructor(
-    key: keyof T,
+    key: keyof TItem,
     label: string,
-    layoutBuilder: (cell: TableCellModel<T>, options?: unknown) => ReactElement<object, FunctionComponent<object>>,
+    layoutBuilder: (cell: TableCellModel<TItem>, options?: unknown) => ReactElement<object, FunctionComponent<object>>,
     options?: {
       isFixed?: boolean,
       isHidden?: boolean,

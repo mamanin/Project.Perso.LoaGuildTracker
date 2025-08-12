@@ -6,7 +6,7 @@ import { Control, FieldValues, Path, useController } from "react-hook-form";
 
 type EditableSelectProps<TFieldValues extends FieldValues, TOptions> = {
   name: Path<TFieldValues>;
-  control: Control<TFieldValues, void, TFieldValues>
+  control: Control<TFieldValues, void, TFieldValues>;
   options: SelectOptionsModel<TOptions>[];
 
   isEditing?: boolean;
@@ -16,12 +16,7 @@ type EditableSelectProps<TFieldValues extends FieldValues, TOptions> = {
 }
 
 const EditableSelect = <TFieldValues extends FieldValues, TOptions, >(props: EditableSelectProps<TFieldValues, TOptions>) => {
-  const { field } = useController({
-    name: props.name,
-    control: props.control
-  });
-
-  const { valueLabel } = useSelectField<TOptions>(field.value, props.options);
+  const { valueLabel } = useEditableSelect<TFieldValues, TOptions>(props.name, props.control, props.options);
 
   return props.isEditing ? (
     <Box
@@ -50,6 +45,22 @@ const EditableSelect = <TFieldValues extends FieldValues, TOptions, >(props: Edi
       {valueLabel}
     </Typography>
   );
+};
+
+const useEditableSelect = <TFieldValues extends FieldValues, TOptions, >(
+  name: Path<TFieldValues>,
+  control: Control<TFieldValues, void, TFieldValues>,
+  options: SelectOptionsModel<TOptions>[]) => {
+  const { field } = useController({
+    name: name,
+    control: control
+  });
+
+  const { current: currentGuild } = useSelectField<TOptions>(field.value, options);
+
+  return {
+    valueLabel: currentGuild?.label ?? ''
+  };
 };
 
 export default EditableSelect;

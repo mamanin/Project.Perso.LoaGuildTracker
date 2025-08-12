@@ -1,15 +1,15 @@
 ﻿import SelectOptionsModel from "@/core/models/common/SelectOptionsModel.ts";
 import { useEffect, useState } from "react";
 
-const useSelectField = <T, >(value: T | undefined, options: SelectOptionsModel<T>[] | undefined) => {
-  const [valueLabel, setValueLabel] = useState<string>('');
+const useSelectField = <TItem, >(value: TItem | undefined, options: SelectOptionsModel<TItem>[] | undefined) => {
+  const [current, setCurrent] = useState<SelectOptionsModel<TItem> | undefined>(undefined);
 
   useEffect(() => {
-    setValueLabel(options?.find(x => x.value === value)?.label ?? '');
+    setCurrent(options?.find(x => x.value === value));
   }, [value, options]);
 
   return {
-    valueLabel
+    current
   };
 };
 
