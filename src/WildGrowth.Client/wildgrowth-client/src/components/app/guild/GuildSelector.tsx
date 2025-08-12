@@ -1,5 +1,5 @@
 import RegisterGuildDialog from "@/components/app/dialogs/RegisterGuildDialog.tsx";
-import FormSelectField from "@/components/shared/FormSelectField.tsx";
+import FormSelectField from "@/components/shared/form/FormSelectField.tsx";
 import useFetchGuilds from "@/core/hooks/app/guild/fetchGuildsHook.ts";
 import useDialogParent from "@/core/hooks/common/dialogParentHook.ts";
 import useFieldTrigger from "@/core/hooks/common/fieldTriggerHook.ts";

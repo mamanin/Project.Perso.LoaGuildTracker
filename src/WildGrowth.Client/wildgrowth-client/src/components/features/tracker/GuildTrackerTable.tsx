@@ -1,4 +1,4 @@
-import DataTable from "@/components/shared/DataTable.tsx";
+import DataTable from "@/components/shared/table/DataTable.tsx";
 import getGuildTrackerTableOption, { startCol } from '@/core/options/guildTrackerTableOptions.ts';
 import { configStateSelector } from '@/core/stores/selectors/configStateSelector.ts';
 import { trackerStateSelector } from "@/core/stores/selectors/trackerStateSelector.ts";

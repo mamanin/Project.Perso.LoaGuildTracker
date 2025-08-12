@@ -1,7 +1,7 @@
 import CustomSvgIcon from "@/components/shared/CustomSvgIcon.tsx";
-import EditableSelect from "@/components/shared/EditableSelect.tsx";
-import EditableTypography from "@/components/shared/EditableTypography.tsx";
-import FormCard from "@/components/shared/FormCard.tsx";
+import EditableSelect from "@/components/shared/form/EditableSelect.tsx";
+import EditableTypography from "@/components/shared/form/EditableTypography.tsx";
+import FormCard from "@/components/shared/form/FormCard.tsx";
 import useUpsertCharacter from "@/core/hooks/app/character/upsertCharacterHook";
 import CharacterDisplayModel from '@/core/models/roster/CharacterDisplayModel.ts';
 import CharacterFormModel, { characterFormModelSchema, initialCharacterFormModel } from "@/core/models/roster/CharacterFormModel";

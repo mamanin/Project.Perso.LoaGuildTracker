@@ -1,5 +1,5 @@
 import CustomSvgIcon from "@/components/shared/CustomSvgIcon.tsx";
-import TableCellModel from "@/core/models/common/TableCellModel.ts";
+import TableCellModel from "@/core/models/common/table/TableCellModel.ts";
 import { createElement, FunctionComponent, ReactElement } from 'react';
 
 export type SvgIconBuilderOptionsItem = {

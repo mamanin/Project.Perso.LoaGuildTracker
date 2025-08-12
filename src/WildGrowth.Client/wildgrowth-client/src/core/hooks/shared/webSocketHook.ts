@@ -1,4 +1,4 @@
-import PubSubConnexionModel from "@/core/models/common/PubSubConnexionModel.ts";
+import PubSubConnexionModel from "@/core/models/common/pubsub/PubSubConnexionModel.ts";
 import { OnConnectedArgs, OnDisconnectedArgs, OnGroupDataMessageArgs, WebPubSubClient } from "@azure/web-pubsub-client";
 import { useState } from "react";
 

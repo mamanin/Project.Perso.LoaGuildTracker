@@ -1,4 +1,4 @@
-﻿import FormTextField from "@/components/shared/FormTextField.tsx";
+﻿import FormTextField from "@/components/shared/form/FormTextField.tsx";
 import useCreateOrRegisterToGuild from "@/core/hooks/app/guild/createOrRegisterToGuildHook.ts";
 import useFieldTrigger from "@/core/hooks/common/fieldTriggerHook.ts";
 import CreateOrRegisterToGuildFormModel, { createOrRegisterToGuildFormModelSchema, initialCreateOrRegisterToGuildFormModel } from "@/core/models/guild/CreateOrRegisterToGuildFormModel.ts";
