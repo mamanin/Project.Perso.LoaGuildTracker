@@ -13,51 +13,54 @@ const GuildForm = () => {
     <Form
       control={control}
       onSubmit={onSubmit}>
-      <Box className={"flex flex-col gap-3"}>
-        <Typography
-          variant="h2">
-          Create a guild
-        </Typography>
+      <Box
+        className="flex flex-col gap-4">
+        <Box className={"flex flex-col gap-3"}>
+          <Typography
+            variant="h2">
+            Create a guild
+          </Typography>
 
-        <FormTextField<CreateOrRegisterToGuildFormModel>
-          name="name"
-          control={control}
-          placeholder={"Name of the guild..."}
-          disabled={state === "register"}
-          fullwidth/>
+          <FormTextField<CreateOrRegisterToGuildFormModel>
+            name="name"
+            control={control}
+            placeholder={"Name of the guild..."}
+            disabled={state === "register"}
+            fullwidth/>
 
-        <Typography
-          variant="h2">
-          Join a guild
-        </Typography>
+          <Typography
+            variant="h2">
+            Join a guild
+          </Typography>
 
-        <FormTextField<CreateOrRegisterToGuildFormModel>
-          name="sharedCode"
-          control={control}
-          placeholder={"Shared code..."}
-          disabled={state === "create"}
-          fullwidth/>
+          <FormTextField<CreateOrRegisterToGuildFormModel>
+            name="sharedCode"
+            control={control}
+            placeholder={"Shared code..."}
+            disabled={state === "create"}
+            fullwidth/>
+        </Box>
+
+        <Box className={"flex-1"}/>
+
+        {
+          state !== "init" && (
+            <Button
+              type="submit"
+              variant="outlined"
+              className="self-end w-[100px] align-bottom"
+              disabled={!formState.isValid || isPending}>
+              {
+                ({
+                  "create": "Create",
+                  "register": "Register",
+                  "init": undefined
+                })[state]
+              }
+            </Button>
+          )
+        }
       </Box>
-
-      <Box className={"flex-1"}/>
-
-      {
-        state !== "init" && (
-          <Button
-            type="submit"
-            variant="outlined"
-            className="self-end w-[100px] align-bottom"
-            disabled={!formState.isValid || isPending}>
-            {
-              ({
-                "create": "Create",
-                "register": "Register",
-                "init": undefined
-              })[state]
-            }
-          </Button>
-        )
-      }
     </Form>
   );
 };
