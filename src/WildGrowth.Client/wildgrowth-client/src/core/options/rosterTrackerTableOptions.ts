@@ -2,8 +2,8 @@
 import { labelBuilder } from "@/core/builders/labelBuilder.ts";
 import { svgIconBuilder } from "@/core/builders/svgIconBuilder.ts";
 import tableConfig from "@/core/configs/tableConfig.ts";
-import TableColumnModel from "@/core/models/common/TableColumnModel.ts";
-import TableOptionModel from "@/core/models/common/TableOptionModel.ts";
+import TableColumnModel from "@/core/models/common/table/TableColumnModel.ts";
+import TableOptionModel from "@/core/models/common/table/TableOptionModel.ts";
 import CharacterTrackerDisplayModel from "@/core/models/tracker/CharacterTrackerDisplayModel.ts";
 import { nameof } from "ts-simple-nameof";
 

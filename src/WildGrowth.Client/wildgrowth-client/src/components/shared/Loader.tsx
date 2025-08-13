@@ -2,21 +2,23 @@ import { Box, CircularProgress } from "@mui/material";
 
 type LoaderProps = {
   size?: number;
-  isFitLoader?: boolean; // TODO: "" | ""
+  width?: "full";
 }
 
 const Loader = (props: LoaderProps) => {
   return (
     <Box
       className={
-        (props.isFitLoader
-          ? `w-fit`
-          : 'w-full h-full max-h-[300px] flex items-center justify-center')
+        ({
+          "full": 'w-fit',
+          "default": 'w-full h-full max-h-[300px] flex items-center justify-center'
+        }[props.width ?? "default"])
       }
       sx={
-        props.isFitLoader
-          ? { height: `${props.size ?? 40}px` }
-          : undefined
+        ({
+          "full": { height: `${props.size ?? 40}px` },
+          "default": undefined
+        }[props.width ?? "default"])
       }>
       <CircularProgress size={props.size ?? 40}/>
     </Box>

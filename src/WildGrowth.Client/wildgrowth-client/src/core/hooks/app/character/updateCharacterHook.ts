@@ -1,31 +1,29 @@
-﻿import CharacterFormModel, { updateCharacterFormModelValidatorOptions } from "@/core/models/roster/CharacterFormModel.ts";
-import CharacterModel from "@/core/models/roster/CharacterModel.ts";
-import { characterService } from "@/core/services/characterService.ts";
-import useRosterHandler from "@/core/stores/handlers/rosterHandler.ts";
-import { snackbarError, snackbarSuccess } from "@/core/utils/snackbarUtil.ts";
-import { validateForm } from "@/core/utils/validationUtil.ts";
+﻿import CharacterFormModel from "@/core/models/roster/CharacterFormModel";
+import { characterService } from "@/core/services/characterService";
+import useRosterHandler from "@/core/stores/handlers/rosterHandler";
+import { snackbarError, snackbarSuccess } from "@/core/utils/snackbarUtil";
 import { useMutation } from "@tanstack/react-query";
 
 const useUpdateCharacter = () => {
   const { updateCharacter } = useRosterHandler();
 
-  const validate = (character: CharacterFormModel) =>
-    validateForm(updateCharacterFormModelValidatorOptions(character));
-
   const { isPending, mutate } = useMutation({
-    mutationFn: characterService.updateCharacter,
-    onSuccess: (result: CharacterModel) => {
+    mutationFn: (character: CharacterFormModel) =>
+      characterService.updateCharacter({
+        id: character.id!,
+        character: character
+      }),
+    onSuccess: (result) => {
       updateCharacter(result);
       snackbarSuccess(`${result.name} updated successfully.`);
     },
-    onError: (_, props) =>
-      snackbarError(`Unable to update character ${props.character.name}.`)
+    onError: (_, character) =>
+      snackbarError(`Unable to update character ${character.name}.`)
   });
 
   return {
     isPending,
-    update: mutate,
-    validate
+    update: mutate
   };
 };
 

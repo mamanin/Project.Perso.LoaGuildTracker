@@ -1,4 +1,4 @@
-import TableContentModel from "@/core/models/common/TableContentModel.ts";
+import TableContentModel from "@/core/models/common/table/TableContentModel.ts";
 import CharacterTrackerDisplayModel from "@/core/models/tracker/CharacterTrackerDisplayModel.ts";
 import CharacterTrackerOptionsModel from "@/core/models/tracker/CharacterTrackerOptionsModel.ts";
 import TrackerBodyTableItemModel from "@/core/models/tracker/TrackerBodyTableItemModel.ts";

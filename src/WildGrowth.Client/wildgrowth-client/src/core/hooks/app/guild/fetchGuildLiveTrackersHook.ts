@@ -1,5 +1,5 @@
 ﻿import useWebSocket from "@/core/hooks/shared/webSocketHook.ts";
-import PubSubEventModel from "@/core/models/common/PubSubEventModel.ts";
+import PubSubEventModel from "@/core/models/common/pubsub/PubSubEventModel.ts";
 import { guildService } from "@/core/services/guildService.ts";
 import useTrackerHandler from "@/core/stores/handlers/trackerHandler";
 import { useQuery } from "@tanstack/react-query";

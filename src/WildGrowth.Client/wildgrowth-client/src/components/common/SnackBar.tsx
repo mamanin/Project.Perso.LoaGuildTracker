@@ -1,5 +1,5 @@
-import { closeSnackbarState } from '@/core/stores/features/appStateSlice';
-import { RootState } from '@/core/stores/store';
+import { closeSnackbarState } from '@/core/stores/features/appStateSlice.ts';
+import { RootState } from '@/core/stores/store.ts';
 import MuiAlert from '@mui/material/Alert';
 import Snackbar from '@mui/material/Snackbar';
 import { useDispatch, useSelector } from 'react-redux';

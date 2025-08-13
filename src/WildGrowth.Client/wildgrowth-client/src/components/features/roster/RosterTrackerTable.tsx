@@ -1,4 +1,4 @@
-﻿import DataTable from "@/components/shared/DataTable.tsx";
+﻿import DataTable from "@/components/shared/table/DataTable.tsx";
 import getRosterTrackerTableOption from "@/core/options/rosterTrackerTableOptions.ts";
 import { configStateSelector } from "@/core/stores/selectors/configStateSelector.ts";
 import { trackerStateSelector } from "@/core/stores/selectors/trackerStateSelector.ts";

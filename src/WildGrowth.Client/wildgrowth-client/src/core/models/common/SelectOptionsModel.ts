@@ -1,5 +1,5 @@
-type SelectOptionsModel<T> = {
-  value: T,
+type SelectOptionsModel<TOption> = {
+  value: TOption,
   label: string
 }
 

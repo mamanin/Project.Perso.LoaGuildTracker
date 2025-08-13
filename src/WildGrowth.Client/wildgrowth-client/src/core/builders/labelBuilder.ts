@@ -1,19 +1,23 @@
-import CustomLabel from "@/components/shared/CustomLabel.tsx";
-import TableCellModel from "@/core/models/common/TableCellModel.ts";
-import { Theme, TypographyVariant } from '@mui/material';
+import TableCellModel from "@/core/models/common/table/TableCellModel.ts";
+import { Theme, Typography, TypographyVariant } from '@mui/material';
 import { SxProps } from '@mui/system';
-import { createElement, FunctionComponent, ReactElement } from 'react';
+import { createElement } from 'react';
 
 export type LabelBuilderOptionsItem = {
   variant?: TypographyVariant;
   style?: SxProps<Theme>;
 }
 
-const build = <T extends object>(cell: TableCellModel<T>, options: LabelBuilderOptionsItem) =>
-  createElement(CustomLabel, {
-    value: cell.item[cell.key] as string,
-    ...options
-  }) as ReactElement<object, FunctionComponent<object>>;
+const build = <TItem extends object>(cell: TableCellModel<TItem>, options: LabelBuilderOptionsItem) =>
+  createElement(
+    Typography,
+    {
+      variant: options.variant,
+      sx: options.style,
+      className: 'overflow-hidden text-ellipsis'
+    },
+    (cell.item[cell.key] as string)
+  );
 
 export const labelBuilder = {
   build

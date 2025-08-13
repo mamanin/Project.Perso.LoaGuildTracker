@@ -1,7 +1,7 @@
 import { trackerPieSelectorBuilder } from "@/core/builders/trackerPieSelectorBuilder.ts";
 import tableConfig from "@/core/configs/tableConfig.ts";
 import SelectOptionsModel from '@/core/models/common/SelectOptionsModel';
-import TableColumnModel from '@/core/models/common/TableColumnModel';
+import TableColumnModel from '@/core/models/common/table/TableColumnModel.ts';
 import ClassModel from '@/core/models/config/ClassModel';
 import RaidModel from '@/core/models/config/RaidModel';
 import CharacterTrackerDisplayModel from '@/core/models/tracker/CharacterTrackerDisplayModel';

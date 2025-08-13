@@ -10,7 +10,7 @@ type GuildsSideProps = {
 const GuildsSide = (props: GuildsSideProps) => {
   return (
     <Box
-      className={"hidden-auto-scroll flex-1 flex flex-col gap-4"}
+      className={"hidden-auto-scroll flex-1"}
       sx={{
         minWidth: sizeConfig.dialogs.guild.panel.width
       }}>

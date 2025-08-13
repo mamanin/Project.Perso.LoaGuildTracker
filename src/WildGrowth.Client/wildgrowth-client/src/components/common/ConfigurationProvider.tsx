@@ -10,11 +10,11 @@ const ConfigurationProvider = (props: ConfigurationProviderProps) => {
   const { isLoading, isSuccess } = useConfigurationProvider();
 
   if (isLoading)
-    return <>Loading...</>; // todo: loading page ? check in prod
+    return <></>;
 
   return isSuccess
     ? props.children
-    : <>Error...</>; // TODO: unavailable page
+    : <></>; // TODO: unavailable page
 };
 
 const useConfigurationProvider = () => {

@@ -1,4 +1,4 @@
-import TableColumnModel from "@/core/models/common/TableColumnModel.ts";
+import TableColumnModel from "@/core/models/common/table/TableColumnModel.ts";
 import { Theme } from '@mui/material';
 import { SxProps } from '@mui/system';
 

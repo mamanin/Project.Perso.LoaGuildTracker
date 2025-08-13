@@ -1,20 +1,18 @@
-﻿import CharacterFormModel, { createCharacterFormModelValidatorOptions } from "@/core/models/roster/CharacterFormModel";
-import { characterService } from "@/core/services/characterService";
-import useRosterHandler from "@/core/stores/handlers/rosterHandler";
+﻿import CharacterFormModel from "@/core/models/roster/CharacterFormModel.ts";
+import { characterService } from "@/core/services/characterService.ts";
+import useRosterHandler from "@/core/stores/handlers/rosterHandler.ts";
 import { snackbarError, snackbarSuccess } from "@/core/utils/snackbarUtil.ts";
-import { validateForm } from "@/core/utils/validationUtil";
 import { useMutation } from "@tanstack/react-query";
+import { UseFormReset } from "react-hook-form";
 
-const useCreateCharacter = (resetForm: () => void) => {
+const useCreateCharacter = (reset: UseFormReset<CharacterFormModel>) => {
   const { addCharacter } = useRosterHandler();
 
-  const validate = (character: CharacterFormModel) =>
-    validateForm(createCharacterFormModelValidatorOptions(character));
-
   const { isPending, mutate } = useMutation({
-    mutationFn: characterService.createCharacter,
+    mutationFn: (character: CharacterFormModel) =>
+      characterService.createCharacter(character),
     onSuccess: (result) => {
-      resetForm();
+      reset();
       addCharacter(result);
       snackbarSuccess(`${result.name} created successfully.`);
     },
@@ -24,8 +22,7 @@ const useCreateCharacter = (resetForm: () => void) => {
 
   return {
     isPending,
-    create: mutate,
-    validate
+    create: mutate
   };
 };
 

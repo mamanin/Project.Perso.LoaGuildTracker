@@ -1,5 +1,5 @@
-type ConfigurationListModel<T> = {
-  items: T[],
+type ConfigurationListModel<TItem> = {
+  items: TItem[],
   total: number
 }
 

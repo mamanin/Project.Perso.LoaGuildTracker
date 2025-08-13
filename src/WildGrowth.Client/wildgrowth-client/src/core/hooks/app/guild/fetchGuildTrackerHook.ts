@@ -10,8 +10,7 @@ const useFetchGuildTracker = (guildId?: string) => {
     queryKey: ['guild-tracker', guildId],
     enabled: !!guildId,
     queryFn: () => guildService.getGuildTrackers(guildId!),
-    staleTime: 0, // TODO: test
-    gcTime: 0,
+    gcTime: 0
   });
 
   useEffect(() => {
@@ -22,7 +21,7 @@ const useFetchGuildTracker = (guildId?: string) => {
 
     return () => {
       clearGuildTracker();
-    }
+    };
   }, [isSuccess, data]);
 
   return {

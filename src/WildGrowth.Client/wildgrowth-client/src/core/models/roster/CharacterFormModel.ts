@@ -1,51 +1,46 @@
-﻿import { floatRule, requiredRule } from "@/core/utils/validationUtil";
-import { nameof } from "ts-simple-nameof";
+﻿import UpsertCharacterOptionsModel from "@/core/models/roster/UpsertCharacterOptionsModel.ts";
+import * as yup from 'yup';
 
 type CharacterFormModel = {
   id?: string;
   classType: string;
   name: string;
   iLvl: string;
-  image?: string;
-  icon?: string;
 }
+
 export default CharacterFormModel;
 
 export const initialCharacterFormModel: CharacterFormModel = {
   classType: '',
   name: '',
-  iLvl: '',
-  image: undefined,
-  icon: undefined
+  iLvl: ''
 };
 
-const createCharacterFormModelValidatorOptions = (model: CharacterFormModel) => [
-  {
-    label: nameof<CharacterFormModel>(x => x.classType),
-    value: model.classType,
-    rules: [requiredRule]
-  },
-  {
-    label: nameof<CharacterFormModel>(x => x.name),
-    value: model.name,
-    rules: [requiredRule] // TODO: only allow valid [a-zA-Z]characters
-  },
-  {
-    label: nameof<CharacterFormModel>(x => x.iLvl),
-    value: model.iLvl,
-    rules: [requiredRule, floatRule]
-  }
-];
+export const characterFormModelSchema = yup
+  .object()
+  .shape({
+    classType: yup
+      .string()
+      .required(),
+    name: yup
+      .string()
+      .required()
+      .matches(/^[a-zA-Z]+$/, 'The name must contain only letters'),
+    iLvl: yup
+      .string()
+      .required()
+      .matches(/^\d+(\.\d+)?$/, 'The iLvl must be a valid number')
+  })
+  .required();
 
-const updateCharacterFormModelValidatorOptions = (model: CharacterFormModel) => [
-  {
-    label: nameof<CharacterFormModel>(x => x.iLvl),
-    value: model.iLvl,
-    rules: [requiredRule, floatRule]
-  }
-];
+export const createCharacterOptions: UpsertCharacterOptionsModel = {
+  isClassEditable: true,
+  isNameEditable: true,
+  isiLvlEditable: true
+};
 
-export {
-  createCharacterFormModelValidatorOptions,
-  updateCharacterFormModelValidatorOptions
+export const updateCharacterOptions: UpsertCharacterOptionsModel = {
+  isClassEditable: false,
+  isNameEditable: false,
+  isiLvlEditable: true
 };

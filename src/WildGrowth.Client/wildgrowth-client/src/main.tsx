@@ -1,4 +1,4 @@
-import SnackBar from "@/components/shared/SnackBar.tsx";
+import SnackBar from "@/components/common/SnackBar.tsx";
 import { msalConfig } from '@/core/configs/msalConfig.ts';
 import muiThemeConfig from '@/core/configs/muiThemeConfig.ts';
 import { store } from '@/core/stores/store.ts';

@@ -40,14 +40,11 @@ const CharactersSide = (props: CharactersSideProps) => {
 };
 
 const useRegisterGuildDialogCharactersSide = (dialogState: "create" | "update") => {
-  const guildDetailsModel = useContext(GuildDetailsModelContext)!;
+  const guildDetailsModel = useContext(GuildDetailsModelContext);
   const { roster } = useSelector((state: RootState) => state.rosterState);
 
   const { isLoading: isRosterLoading } = useFetchRoster();
-  const { isLoading: isRegistrationsLoading, data } = useFetchCharacterGuildRegistrations(({
-    "create": undefined,
-    "update": guildDetailsModel.id
-  })[dialogState]);
+  const { isLoading: isRegistrationsLoading, data } = useFetchCharacterGuildRegistrations(guildDetailsModel?.id);
 
   const [registrations, setRegistrations] = useState<string[]>([]);
 

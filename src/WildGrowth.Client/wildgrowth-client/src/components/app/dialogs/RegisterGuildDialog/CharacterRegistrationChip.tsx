@@ -53,7 +53,7 @@ const CharacterRegistrationChip = (props: CharacterRegistrationChipProps) => {
 };
 
 const useCharacterRegistrationChip = (characterId: string, registrationsHandler: (handlerState: "add" | "remove", id: string) => void) => {
-  const guildDetailsModel = useContext(GuildDetailsModelContext)!;
+  const guildDetailsModel = useContext(GuildDetailsModelContext);
 
   const {
     isPending: isRegisterLoading, registerCharacterToGuild
@@ -63,7 +63,7 @@ const useCharacterRegistrationChip = (characterId: string, registrationsHandler:
     isPending: isRemoveLoading, removeCharacterFromGuild
   } = useRemoveCharacterFromGuild(() => registrationsHandler("remove", characterId));
 
-  const handleRegistration = (handlerState: "add" | "remove") => ({
+  const handleRegistration = (handlerState: "add" | "remove") => guildDetailsModel && ({
     "add": () => registerCharacterToGuild({
       guildId: guildDetailsModel.id,
       character: { characterId: characterId }
