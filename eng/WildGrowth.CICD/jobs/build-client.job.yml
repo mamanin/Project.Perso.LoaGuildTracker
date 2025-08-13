@@ -26,15 +26,16 @@ jobs:
 
       # Check for package updates
       - script: |
-          $output = npm run packages-check 2>&1
-          if ($output -match "→") {
-            Write-Host "##vso[task.logissue type=warning]Outdated packages detected! Consider updating dependencies."
-          } else {
-            Write-Host "All packages are up to date."
-          }
-          Write-Host $output
+          output=$(npm run packages-check 2>&1)
+          if echo "$output" | grep -q "→"; then
+            echo "##vso[task.logissue type=warning]Outdated packages detected! Consider updating dependencies."
+          else
+            echo "All packages are up to date."
+          fi
+          echo "$output"
         displayName: "Check for package updates"
         workingDirectory: "${{ parameters.clientPath }}"
+        continueOnError: true
 
       # Run ESLint for code quality checks
       - script: npm run lint

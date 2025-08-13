@@ -30,6 +30,7 @@ variables:
 stages:
   - stage: BuildBackend
     displayName: "Build and Test Backend"
+    dependsOn: []
     jobs:
       # Execute the API build and test job
       - template: jobs/build-api.job.yml
@@ -40,6 +41,7 @@ stages:
       
   - stage: BuildFrontend
     displayName: "Build Frontend"
+    dependsOn: []
     jobs:
       # Execute the frontend build and test job
       - template: jobs/build-client.job.yml
