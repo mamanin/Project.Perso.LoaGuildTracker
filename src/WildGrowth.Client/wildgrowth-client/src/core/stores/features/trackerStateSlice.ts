@@ -1,6 +1,5 @@
 import CharacterTrackerUpdatedModel from "@/core/models/tracker/CharacterTrackerUpdatedModel";
 import UserTrackerDisplayModel from "@/core/models/tracker/UserTrackerDisplayModel.ts";
-import { trackerUtil } from "@/core/utils/trackerUtil.ts";
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 type trackerState = {
@@ -27,11 +26,29 @@ export const trackerStateSlice = createSlice({
       if (state.trackers.length === 0)
         return;
 
-      trackerUtil.updateTrackerItem(
-        action.payload.characterId,
-        action.payload.trackerItem,
-        state.trackers.find(item => item.userId === action.payload.userId)
+      const userTrackerIndex = state.trackers.findIndex(
+        tracker => tracker.userId === action.payload.userId
       );
+      
+      if (userTrackerIndex === -1)
+        return;
+
+      const characterIndex = state.trackers[userTrackerIndex].characters.findIndex(
+        character => character.id === action.payload.characterId
+      );
+
+      if (characterIndex === -1)
+        return;
+
+      const trackerItemIndex = state.trackers[userTrackerIndex].characters[characterIndex].tracker.findIndex(
+        item => item.raidType === action.payload.trackerItem.raidType
+      );
+
+      if (trackerItemIndex === -1) {
+        state.trackers[userTrackerIndex].characters[characterIndex].tracker.push(action.payload.trackerItem);
+      } else {
+        state.trackers[userTrackerIndex].characters[characterIndex].tracker[trackerItemIndex] = action.payload.trackerItem;
+      }
     }
   }
 });
