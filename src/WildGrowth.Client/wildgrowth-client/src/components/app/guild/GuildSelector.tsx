@@ -26,7 +26,7 @@ const GuildSelector = () => {
         placeholder={'Select a guild...'}
         actions={(
           <Box
-            className="clickable icon-hover-shadow mb-[0.25rem]"
+            className="clickable icon-hover-shadow mb-[0.1rem]"
             onClick={handleRegisterGuildDialog}>
             <SettingsIcon
               fontSize="small"/>

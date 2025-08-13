@@ -1,4 +1,5 @@
-﻿import * as yup from 'yup';
+﻿import UpsertCharacterOptionsModel from "@/core/models/roster/UpsertCharacterOptionsModel.ts";
+import * as yup from 'yup';
 
 type CharacterFormModel = {
   id?: string;
@@ -31,3 +32,15 @@ export const characterFormModelSchema = yup
       .matches(/^\d+(\.\d+)?$/, 'The iLvl must be a valid number')
   })
   .required();
+
+export const createCharacterOptions: UpsertCharacterOptionsModel = {
+  isClassEditable: true,
+  isNameEditable: true,
+  isiLvlEditable: true
+};
+
+export const updateCharacterOptions: UpsertCharacterOptionsModel = {
+  isClassEditable: false,
+  isNameEditable: false,
+  isiLvlEditable: true
+};

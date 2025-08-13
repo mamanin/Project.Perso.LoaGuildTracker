@@ -2,10 +2,10 @@ import CustomSvgIcon from "@/components/shared/CustomSvgIcon.tsx";
 import EditableSelect from "@/components/shared/form/EditableSelect.tsx";
 import EditableTypography from "@/components/shared/form/EditableTypography.tsx";
 import FormCard from "@/components/shared/form/FormCard.tsx";
-import useUpsertCharacter from "@/core/hooks/app/character/upsertCharacterHook";
+import useCreateCharacter from "@/core/hooks/app/character/createCharacterHook";
+import useUpdateCharacter from "@/core/hooks/app/character/updateCharacterHook";
 import CharacterDisplayModel from '@/core/models/roster/CharacterDisplayModel.ts';
-import CharacterFormModel, { characterFormModelSchema, initialCharacterFormModel } from "@/core/models/roster/CharacterFormModel";
-import { upsertCharacterOptions } from "@/core/options/upsertCharacterOptions.ts";
+import CharacterFormModel, { characterFormModelSchema, createCharacterOptions, initialCharacterFormModel, updateCharacterOptions } from "@/core/models/roster/CharacterFormModel";
 import { configStateSelector } from '@/core/stores/selectors/configStateSelector.ts';
 import { RootState } from "@/core/stores/store.ts";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -91,11 +91,12 @@ const useUpsertCharacterCard = (cardState: "create" | "update", currentCharacter
     resolver: yupResolver(characterFormModelSchema)
   });
 
-  const { upsert } = useUpsertCharacter(cardState, reset);
+  const { create } = useCreateCharacter(reset);
+  const { update } = useUpdateCharacter();
 
   const formOptions = ({
-    "create": upsertCharacterOptions.createCharacterOptions,
-    "update": upsertCharacterOptions.updateCharacterOptions
+    "create": createCharacterOptions,
+    "update": updateCharacterOptions
   })[cardState];
 
   const classDisplay = useWatch({
@@ -109,7 +110,12 @@ const useUpsertCharacterCard = (cardState: "create" | "update", currentCharacter
   });
 
   const onSubmit: FormSubmitHandler<CharacterFormModel> = (values) =>
-    formState.isValid ? upsert(values.data) : undefined;
+    formState.isValid
+      ? ({
+        "create": create,
+        "update": update
+      })[cardState](values.data)
+      : undefined;
 
   return {
     classes,

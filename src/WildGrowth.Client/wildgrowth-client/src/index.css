@@ -96,7 +96,6 @@ input[type=number] {
   -3px -3px 15px -6px #000000;
 }
 
-/* TODO: fix + small/big icon */
 .icon-hover-shadow {
   position: relative;
 }
@@ -104,28 +103,24 @@ input[type=number] {
 .icon-hover-shadow:hover::before {
   position: absolute;
   content: "";
-  background-color: #3d3d3d;
-  transform: translate(
-    calc((1.5rem - 2.5rem) / 2),
-    calc((1.5rem - 2.5rem) / 2 + 0.07rem)
-  );
-  width: 2.5rem;
-  height: 2.5rem;
   z-index: -1;
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #3d3d3d;
+}
+
+.icon-hover-shadow:has(.MuiSvgIcon-fontSizeLarge):hover::before {
+  width: 3rem;
+  height: 3rem;
 }
 
 .icon-hover-shadow:has(.MuiSvgIcon-fontSizeSmall):hover::before {
-  /*
-    1.25rem : icon size (20px)
-    2rem : shadow size (32px)
-  */
-  transform: translate(
-    0,
-    calc((1.25rem - 2rem) / 2)
-  ) !important;
-  width: 2rem !important;
-  height: 2rem !important;
+  width: 1.75rem;
+  height: 1.75rem;
 }
 
 .flex-5 {

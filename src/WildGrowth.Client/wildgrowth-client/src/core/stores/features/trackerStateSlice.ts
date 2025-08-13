@@ -29,7 +29,7 @@ export const trackerStateSlice = createSlice({
       const userTrackerIndex = state.trackers.findIndex(
         tracker => tracker.userId === action.payload.userId
       );
-      
+
       if (userTrackerIndex === -1)
         return;
 
