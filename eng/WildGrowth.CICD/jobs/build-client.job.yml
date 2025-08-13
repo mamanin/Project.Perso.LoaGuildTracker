@@ -24,6 +24,18 @@ jobs:
         displayName: "Install dependencies"
         workingDirectory: "${{ parameters.clientPath }}"
 
+      # Check for package updates
+      - script: |
+          $output = npm run packages-check 2>&1
+          if ($output -match "→") {
+            Write-Host "##vso[task.logissue type=warning]Outdated packages detected! Consider updating dependencies."
+          } else {
+            Write-Host "All packages are up to date."
+          }
+          Write-Host $output
+        displayName: "Check for package updates"
+        workingDirectory: "${{ parameters.clientPath }}"
+
       # Run ESLint for code quality checks
       - script: npm run lint
         displayName: "Run ESLint"
