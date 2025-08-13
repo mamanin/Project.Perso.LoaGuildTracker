@@ -31,6 +31,7 @@ const FormSelectField = <TFieldValues extends FieldValues, TOptions, >(props: Fo
            fieldState: { error }
          }) => (
           <Select
+            name={props.name}
             displayEmpty
             size={props.size ?? 'medium'}
             disabled={props.disabled}

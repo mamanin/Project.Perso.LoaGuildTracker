@@ -7,10 +7,13 @@ import { createElement, FunctionComponent, ReactElement } from 'react';
 export type TrackerPieSelectorBuilderOptionsItem = Record<string, never>;
 
 const build = (cell: TableCellModel<CharacterTrackerDisplayModel>, options: CharacterTrackerOptionsModel, _: TrackerPieSelectorBuilderOptionsItem) =>
-  createElement(TrackerPieSelectorManager, {
-    cell: cell,
-    options: options
-  }) as ReactElement<object, FunctionComponent<object>>;
+  createElement(
+    TrackerPieSelectorManager,
+    {
+      cell: cell,
+      options: options
+    }
+  ) as ReactElement<object, FunctionComponent<object>>;
 
 export const trackerPieSelectorBuilder = {
   build

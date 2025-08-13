@@ -14,7 +14,7 @@ const ConfigurationProvider = (props: ConfigurationProviderProps) => {
 
   return isSuccess
     ? props.children
-    : <>Error...</>; // TODO: unavailable page
+    : <></>; // TODO: unavailable page
 };
 
 const useConfigurationProvider = () => {

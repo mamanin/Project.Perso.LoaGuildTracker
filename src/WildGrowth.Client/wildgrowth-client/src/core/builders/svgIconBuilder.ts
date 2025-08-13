@@ -7,10 +7,13 @@ export type SvgIconBuilderOptionsItem = {
 }
 
 const build = <TItem extends object>(cell: TableCellModel<TItem>, options: SvgIconBuilderOptionsItem) =>
-  createElement(CustomSvgIcon, {
-    url: cell.item[cell.key] as string,
-    ...options
-  }) as ReactElement<object, FunctionComponent<object>>;
+  createElement(
+    CustomSvgIcon,
+    {
+      url: cell.item[cell.key] as string,
+      ...options
+    }
+  ) as ReactElement<object, FunctionComponent<object>>;
 
 export const svgIconBuilder = {
   build

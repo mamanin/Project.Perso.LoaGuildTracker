@@ -28,6 +28,7 @@ const FormTextField = <TFieldValues extends FieldValues, >(props: FormTextFieldP
            fieldState: { error }
          }) => (
           <TextField
+            name={props.name}
             id={props.isDefaultFocus ? 'focus-on-update' : undefined}
             placeholder={props.placeholder ?? 'Edit...'}
             size={props.size ?? 'medium'}
