@@ -1,18 +1,17 @@
+import BodyTableRow from "@/components/shared/table/BodyTableRow.tsx";
+import HeaderTableCell from "@/components/shared/table/HeaderTableCell.tsx";
 import TableContentModel from "@/core/models/common/table/TableContentModel.ts";
 import TableOptionModel from '@/core/models/common/table/TableOptionModel.ts';
-import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Theme, Typography } from '@mui/material';
-import { SxProps } from "@mui/system";
-import { ReactElement } from "react";
+import TableStartColumnModel from "@/core/models/common/table/TableStartColumnModel.ts";
+import { Table, TableBody, TableContainer, TableHead, TableRow } from '@mui/material';
 
 type DataTableProps<TData extends object, TStart, TOptions> = {
   options: TableOptionModel<TData>;
   content: TableContentModel<TData, TStart, TOptions>[];
   hideOverflow?: boolean;
-  startHeaderCell?: ReactElement;
-  startBodyCell?: (item: TStart, bodyDataLength: number) => ReactElement;
+  startCol?: TableStartColumnModel<TStart>;
 }
 
-// TODO: split components
 const DataTable = <TData extends object, TStart, TOptions>(props: DataTableProps<TData, TStart, TOptions>) => {
   return props.content.length && (
     <TableContainer
@@ -24,23 +23,14 @@ const DataTable = <TData extends object, TStart, TOptions>(props: DataTableProps
         <TableHead>
           <TableRow>
             {
-              props.startHeaderCell && (props.startHeaderCell)
+              props.startCol && (props.startCol.header)
             }
             {
-              props.options._columns.map((col) => (
-                !col._options.isHidden && (
-                  <TableCell
-                    key={`${col._key as string}-header-cell`}
-                    sx={{
-                      ...col._options.cells,
-                      ...col._options.headerCells
-                    } as SxProps<Theme>}>
-                    <Typography
-                      variant="subtitle2">
-                      {col._label}
-                    </Typography>
-                  </TableCell>
-                )
+              props.options._columns.map((col) => !col._options.isHidden && (
+                <HeaderTableCell
+                  key={`${col._key as string}-header-cell`}
+                  options={props.options}
+                  col={col}/>
               ))
             }
           </TableRow>
@@ -49,39 +39,21 @@ const DataTable = <TData extends object, TStart, TOptions>(props: DataTableProps
           props.content.map((body) => (
             <TableBody key={body.key}>
               {
-                props.startBodyCell && body.start && (
+                props.startCol && body.start && (
                   <TableRow>
                     {
-                      props.startBodyCell(body.start, body.data.length)
+                      props.startCol.body(body.start, body.data.length)
                     }
                   </TableRow>
                 )
               }
               {
                 body.data.map((row) => (
-                  <TableRow key={row[props.options._idRow] as string}>
-                    {
-                      props.options._columns.map((col) => (
-                        !col._options.isHidden && (
-                          <TableCell
-                            key={`${col._key as string}-${row[props.options._idRow]}-body-cell`}
-                            sx={{
-                              ...col._options.cells,
-                              ...col._options.bodyCells
-                            } as SxProps<Theme>}>
-                            {
-                              col._layoutBuilder({
-                                  key: col._key,
-                                  item: row
-                                },
-                                body.options
-                              )
-                            }
-                          </TableCell>
-                        )
-                      ))
-                    }
-                  </TableRow>
+                  <BodyTableRow
+                    key={row[props.options._idRow] as string}
+                    options={props.options}
+                    row={row}
+                    bodyOptions={body.options}/>
                 ))
               }
             </TableBody>

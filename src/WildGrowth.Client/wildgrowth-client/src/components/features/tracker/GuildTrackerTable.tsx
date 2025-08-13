@@ -19,29 +19,34 @@ const GuildTrackerTable = () => {
       options={getGuildTrackerTableOption(raidsColumns)}
       content={trackerData}
       hideOverflow={isSelecting}
-      startHeaderCell={
-        <TableCell
-          sx={{
-            ...startCol._options.cells
-          }}/>
-      }
-      startBodyCell={
-        (item, bodyDataLength) => (
-          <TableCell
-            rowSpan={bodyDataLength + 1}
-            sx={{
-              ...startCol._options.cells,
-              ...startCol._options.bodyCells,
-              backgroundColor: `#${112233 * bodyDataLength} !important`
-            } as SxProps<Theme>}>
-            {
-              startCol._layoutBuilder({
-                key: startCol._key,
-                item: item
-              })
-            }
-          </TableCell>
-        )
+      startCol={
+        {
+          header: (
+            <TableCell
+              sx={{
+                ...startCol._options.cells,
+                ...startCol._options.headerCells
+              } as SxProps<Theme>}>
+              {startCol._label}
+            </TableCell>
+          ),
+          body: (item, height) => (
+            <TableCell
+              rowSpan={height + 1}
+              sx={{
+                ...startCol._options.cells,
+                ...startCol._options.bodyCells,
+                backgroundColor: `#${112233 * height} !important`
+              } as SxProps<Theme>}>
+              {
+                startCol._layoutBuilder({
+                  key: startCol._key,
+                  item: item
+                })
+              }
+            </TableCell>
+          )
+        }
       }/>
   );
 };
