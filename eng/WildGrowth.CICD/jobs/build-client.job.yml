@@ -26,19 +26,12 @@ jobs:
 
       # Check for package updates
       - script: |
-          set +e  # Don't fail on non-zero exit codes
           output=$(npm run packages-check 2>&1)
-          exit_code=$?
-          
-          echo "Package check output:"
           echo "$output"
-          
+
           if echo "$output" | grep -q "→"; then
             echo "##vso[task.logissue type=warning]Outdated packages detected! Consider updating dependencies."
             echo "##vso[task.complete result=SucceededWithIssues;]Package updates available"
-          elif [ $exit_code -ne 0 ]; then
-            echo "##vso[task.logissue type=warning]Package check command failed but continuing pipeline execution."
-            echo "##vso[task.complete result=SucceededWithIssues;]Package check completed with issues"
           else
             echo "All packages are up to date."
           fi
