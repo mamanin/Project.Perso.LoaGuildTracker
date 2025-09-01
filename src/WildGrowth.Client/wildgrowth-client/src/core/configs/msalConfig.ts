@@ -1,4 +1,4 @@
-import { Configuration, LogLevel } from '@azure/msal-browser';
+import { Configuration, LogLevel, BrowserCacheLocation } from '@azure/msal-browser';
 
 const b2cPolicies = {
   names: {
@@ -20,7 +20,7 @@ const config: Configuration = {
     redirectUri: document.location.origin
   },
   cache: {
-    cacheLocation: 'localStorage'
+    cacheLocation: BrowserCacheLocation.LocalStorage
   },
   system: {
     loggerOptions: {
