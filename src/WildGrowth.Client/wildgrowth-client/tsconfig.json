@@ -1,9 +1,4 @@
 {
-  "compilerOptions": {
-    "lib": [
-      "WebWorker"
-    ]
-  },
   "files": [],
   "references": [
     {

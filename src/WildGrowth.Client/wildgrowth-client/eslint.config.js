@@ -13,16 +13,17 @@ export default [
   {
     files: ['**/*.{js,jsx,ts,tsx}'],
     languageOptions: {
-      ecmaVersion: 2020,
+      ecmaVersion: 2025,
       globals: {
         ...globals.browser
       },
       parser: typescriptParser,
       parserOptions: {
-        ecmaVersion: 2020,
+        ecmaVersion: 2025,
         sourceType: 'module',
         ecmaFeatures: {
-          jsx: true
+          jsx: true,
+          typescript: true
         }
       }
     },
@@ -35,7 +36,7 @@ export default [
     rules: {
       ...js.configs.recommended.rules,
       ...typescript.configs.recommended.rules,
-      'react-compiler/react-compiler': 'error',
+      'react-hooks/react-compiler': 'error',
       'react-refresh/only-export-components': [
         'warn',
         {allowConstantExport: true}
