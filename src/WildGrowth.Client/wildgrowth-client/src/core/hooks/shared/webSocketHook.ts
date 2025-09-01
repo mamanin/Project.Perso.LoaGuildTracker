@@ -5,7 +5,7 @@ import { useState } from "react";
 
 const useWebSocket = () => {
   const [, setWs] = useState<WebPubSubClient | undefined>(undefined);
-  
+
   const onConnected = (e: OnConnectedArgs) =>
     console.log(`Connected to WebPubSub '${consoleUtil.logSecret(e.connectionId)}'`);
   const onDisconnected = (e: OnDisconnectedArgs) =>
