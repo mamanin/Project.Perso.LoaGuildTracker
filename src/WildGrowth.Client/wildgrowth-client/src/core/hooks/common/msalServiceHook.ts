@@ -25,7 +25,6 @@ const useMsalService = () => {
       const authResult = await instance.acquireTokenSilent(loginRequest);
       return authResult.accessToken;
     } catch (error) {
-      console.log(`Failed to acquire token silently: ${error}`);
       await logout();
       throw new Error(`Failed to acquire token silently: ${error}`);
     }
