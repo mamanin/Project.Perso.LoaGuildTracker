@@ -5,8 +5,7 @@ interface ImportMetaEnv {
   readonly VITE_AUTH_CLIENT_ID: string;
   readonly VITE_AUTH_DOMAIN: string;
   readonly VITE_AUTH_AUTHORITY: string;
-  // TODO: rename
-  readonly VITE_AUTH_POLICY_SIGNUP_SIGNIN: string;
+  readonly VITE_AUTH_DISCORD_POLICY: string;
   readonly VITE_AUTH_BASE_SCOPE_URL: string;
 }
 

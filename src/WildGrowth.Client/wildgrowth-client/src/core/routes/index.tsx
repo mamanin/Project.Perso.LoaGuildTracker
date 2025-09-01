@@ -3,7 +3,7 @@ import { RouteModel } from "@/core/models/common/RouteModel.ts";
 import AppRoutes from "@/core/routes/features/AppRoutes.tsx";
 import AuthRoutes from "@/core/routes/features/AuthRoutes.tsx";
 import { ReactNode } from 'react';
-import { Route } from 'react-router-dom';
+import { Route } from 'react-router';
 
 const generateRoute = (routes: RouteModel[]): ReactNode =>
   routes.map((route, index) => (

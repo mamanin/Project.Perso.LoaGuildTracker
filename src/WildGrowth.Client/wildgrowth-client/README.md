@@ -29,8 +29,8 @@ Example content of `.env.local`:
 VITE_API_URL=https://localhost:7049/api
 VITE_AUTH_CLIENT_ID=your_client_id
 VITE_AUTH_DOMAIN=your_auth_domain.b2clogin.com
-VITE_AUTH_AUTHORITY=https://your_auth_domain.b2clogin.com/your_auth_domain.onmicrosoft.com/$VITE_AUTH_POLICY_SIGNUP_SIGNIN
-VITE_AUTH_POLICY_SIGNUP_SIGNIN=B2C_1_SignUpSignIn
+VITE_AUTH_AUTHORITY=https://your_auth_domain.b2clogin.com/your_auth_domain.onmicrosoft.com/$VITE_AUTH_DISCORD_POLICY
+VITE_AUTH_DISCORD_POLICY=B2C_1_SignUpSignIn
 VITE_AUTH_BASE_SCOPE_URL=https://your_auth_domain.onmicrosoft.com/api
 ```
 
@@ -41,7 +41,7 @@ VITE_AUTH_BASE_SCOPE_URL=https://your_auth_domain.onmicrosoft.com/api
 * `VITE_AUTH_DOMAIN`: The domain for Azure AD B2C authentication.
 * `VITE_AUTH_AUTHORITY`: The full authority URL for Azure AD B2C, often constructed using the domain and sign-up/sign-in
   policy.
-* `VITE_AUTH_POLICY_SIGNUP_SIGNIN`: The name of the Azure AD B2C user flow (policy) for sign-up and sign-in.
+* `VITE_AUTH_DISCORD_POLICY`: The name of the Azure AD B2C user flow (policy) for sign-up and sign-in.
 * `VITE_AUTH_BASE_SCOPE_URL`: The base URL for API scopes used in authentication.
 
 **Note:** Ensure your `.env.local` file has the correct values for your development environment. The values shown above

@@ -34,7 +34,7 @@ export default defineConfig(({ mode }) => {
         output: {
           manualChunks: {
             // React and core React ecosystem
-            'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+            'react-vendor': ['react', 'react-dom', 'react-router'],
 
             // Redux and state management
             'redux-vendor': ['@reduxjs/toolkit', 'react-redux'],

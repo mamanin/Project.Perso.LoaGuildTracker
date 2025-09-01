@@ -27,7 +27,7 @@ param b2cAuthenticationName string
 param b2cAuthenticationFrontendClientId string
 
 @description('The B2C authentication sign up sign in policy ID')
-param b2cAuthenticationSignUpSignInPolicyId string
+param b2cAuthenticationDiscordPolicy string
 
 @description('The name of the resource group to deploy to')
 var location = resourceGroup().location
@@ -136,8 +136,8 @@ module containerAppFrontend './modules/containerapp.module.bicep' = {
         value: '${b2cAuthenticationName}.b2clogin.com'
       }
       {
-        name: 'WILDGROWTH_APP_AUTH_POLICY_SIGNUP_SIGNIN'
-        value: b2cAuthenticationSignUpSignInPolicyId
+        name: 'WILDGROWTH_APP_AUTH_DISCORD_POLICY'
+        value: b2cAuthenticationDiscordPolicy
       }
       {
         name: 'WILDGROWTH_APP_AUTH_BASE_SCOPE_URL'
@@ -145,7 +145,7 @@ module containerAppFrontend './modules/containerapp.module.bicep' = {
       }
       {
         name: 'WILDGROWTH_APP_AUTH_AUTHORITY'
-        value: 'https://${b2cAuthenticationName}.b2clogin.com/${b2cAuthenticationName}.onmicrosoft.com/${b2cAuthenticationSignUpSignInPolicyId}'
+        value: 'https://${b2cAuthenticationName}.b2clogin.com/${b2cAuthenticationName}.onmicrosoft.com/${b2cAuthenticationDiscordPolicy}'
       }
     ]
   }

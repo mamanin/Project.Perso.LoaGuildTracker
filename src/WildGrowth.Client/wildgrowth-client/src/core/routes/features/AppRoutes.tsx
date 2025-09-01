@@ -4,7 +4,7 @@ import PreferencesPage from '@/views/app/PreferencesPage';
 import RosterPage from '@/views/app/RosterPage';
 import TrackerPage from '@/views/app/TrackerPage';
 import { Group, GroupOutlined, ManageAccounts, ManageAccountsOutlined, TrackChanges, TrackChangesOutlined } from '@mui/icons-material';
-import { Navigate } from 'react-router-dom';
+import { Navigate } from 'react-router';
 
 const AppRoutes: RouteModel[] = [
   {

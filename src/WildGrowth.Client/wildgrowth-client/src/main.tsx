@@ -10,6 +10,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { Provider } from 'react-redux';
 import App from "./App.tsx";
+import { routesConfig } from "./core/configs/routesConfig.ts";
 import './index.css';
 
 const root = createRoot(
@@ -32,9 +33,8 @@ const initializeApp = () => {
       msalInstance.addEventCallback(
         (event) => ({
           [EventType.LOGIN_FAILURE]: () => {
-            // TODO: redirect to login page
-            // redirectTo(routesConfig.authRoutes["login"].path);
             console.error('Login failed:', event.error);
+            window.location.href = routesConfig.authRoutes["login"].path;
           },
           [EventType.LOGIN_SUCCESS]: () =>
             msalInstance.setActiveAccount((event.payload as AuthenticationResult).account)

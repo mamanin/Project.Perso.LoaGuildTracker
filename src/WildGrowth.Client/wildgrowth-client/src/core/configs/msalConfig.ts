@@ -1,8 +1,8 @@
-import { Configuration, LogLevel } from '@azure/msal-browser';
+import { BrowserCacheLocation, Configuration, LogLevel } from '@azure/msal-browser';
 
 const b2cPolicies = {
   names: {
-    signUpSignIn: import.meta.env.VITE_AUTH_POLICY_SIGNUP_SIGNIN
+    signUpSignIn: import.meta.env.VITE_AUTH_DISCORD_POLICY
   },
   authorities: {
     signUpSignIn: {
@@ -20,7 +20,7 @@ const config: Configuration = {
     redirectUri: document.location.origin
   },
   cache: {
-    cacheLocation: 'localStorage'
+    cacheLocation: BrowserCacheLocation.LocalStorage
   },
   system: {
     loggerOptions: {
