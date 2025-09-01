@@ -1,4 +1,4 @@
-import { Configuration, LogLevel, BrowserCacheLocation } from '@azure/msal-browser';
+import { BrowserCacheLocation, Configuration, LogLevel } from '@azure/msal-browser';
 
 const b2cPolicies = {
   names: {

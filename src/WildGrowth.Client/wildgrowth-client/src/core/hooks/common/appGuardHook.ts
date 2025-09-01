@@ -5,30 +5,25 @@ import { InteractionStatus } from "@azure/msal-browser";
 import { useAccount, useIsAuthenticated, useMsal } from "@azure/msal-react";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
+import { matchPath, useLocation, useNavigate } from "react-router";
 
 const useAppGuard = () => {
-  const { fetch: getUser } = useFetchUser();
+  const { inProgress } = useMsal();
   const isAuthenticated = useIsAuthenticated();
   const account = useAccount();
-  const { inProgress } = useMsal();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
 
+  const { fetch: getUser } = useFetchUser();
   const { user } = useSelector((state: RootState) => state.userState);
   const [canRender, setCanRender] = useState<boolean>(false);
 
-  // TODO: remove this shit and fix react router
-  const [shouldRedirect, setShouldRedirect] = useState<string | null>(null);
-  useEffect(() => {
-    if (shouldRedirect) {
-      window.location.href = shouldRedirect;
-    }
-  }, [shouldRedirect]);
-
   const inLocation = (path: string) =>
-    window.location.href.includes(path);
+    matchPath(path, pathname) !== null;
 
   const redirectTo = (path: string) => {
     console.log(`Redirecting to ${path}...`);
-    setShouldRedirect(path);
+    navigate(path, { replace: true });
   };
 
   const startRendering = () => {
