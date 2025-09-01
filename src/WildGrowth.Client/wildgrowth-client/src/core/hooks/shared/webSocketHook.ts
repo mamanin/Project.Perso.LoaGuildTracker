@@ -1,14 +1,15 @@
 import PubSubConnexionModel from "@/core/models/common/pubsub/PubSubConnexionModel.ts";
+import consoleUtil from "@/core/utils/consoleUtil.ts";
 import { OnConnectedArgs, OnDisconnectedArgs, OnGroupDataMessageArgs, WebPubSubClient } from "@azure/web-pubsub-client";
 import { useState } from "react";
 
 const useWebSocket = () => {
   const [, setWs] = useState<WebPubSubClient | undefined>(undefined);
-
+  
   const onConnected = (e: OnConnectedArgs) =>
-    console.log(`Connected to WebPubSub '${e.connectionId}'`);
+    console.log(`Connected to WebPubSub '${consoleUtil.logSecret(e.connectionId)}'`);
   const onDisconnected = (e: OnDisconnectedArgs) =>
-    console.log(`Disconnected to WebPubSub '${e.connectionId}', message: '${e.message}'`);
+    console.log(`Disconnected to WebPubSub '${consoleUtil.logSecret(e.connectionId)}', message: '${e.message}'`);
 
   const handleWebSocket = (client: WebPubSubClient | undefined) =>
     setWs(current => {
