@@ -98,4 +98,4 @@ stages:
           overrideParameters: >-
             -version "$(appVersion)"
             -b2cName "$(b2cAuthenticationName)"
-            -signUpSignInPolicyId "$(b2cAuthenticationSignUpSignInPolicyId)"
+            -signUpSignInPolicyId "$(b2cAuthenticationDiscordPolicy)"

@@ -92,4 +92,4 @@ stages:
             -version "$(appVersion)"
             -b2cAuthenticationName "$(b2cAuthenticationName)"
             -b2cAuthenticationFrontendClientId "$(b2cAuthenticationFrontendClientId)"
-            -b2cAuthenticationSignUpSignInPolicyId "$(b2cAuthenticationSignUpSignInPolicyId)"
+            -b2cAuthenticationDiscordPolicy "$(b2cAuthenticationDiscordPolicy)"

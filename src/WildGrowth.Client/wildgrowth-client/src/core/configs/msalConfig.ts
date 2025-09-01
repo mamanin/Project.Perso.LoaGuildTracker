@@ -2,7 +2,7 @@ import { BrowserCacheLocation, Configuration, LogLevel } from '@azure/msal-brows
 
 const b2cPolicies = {
   names: {
-    signUpSignIn: import.meta.env.VITE_AUTH_POLICY_SIGNUP_SIGNIN
+    signUpSignIn: import.meta.env.VITE_AUTH_DISCORD_POLICY
   },
   authorities: {
     signUpSignIn: {
