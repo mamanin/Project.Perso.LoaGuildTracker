@@ -5,31 +5,31 @@ import { InteractionStatus } from "@azure/msal-browser";
 import { useAccount, useIsAuthenticated, useMsal } from "@azure/msal-react";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import { matchPath, useLocation, useNavigate } from "react-router";
 
 const useAppGuard = () => {
   const { inProgress } = useMsal();
   const isAuthenticated = useIsAuthenticated();
   const account = useAccount();
-  const { pathname } = useLocation();
-  const navigate = useNavigate();
 
   const { fetch: getUser } = useFetchUser();
   const { user } = useSelector((state: RootState) => state.userState);
   const [canRender, setCanRender] = useState<boolean>(false);
+  const [redirectPath, setRedirectPath] = useState<string | undefined>(undefined);
 
   const inLocation = (path: string) =>
-    matchPath(path, pathname) !== null;
-
-  const redirectTo = (path: string) => {
-    console.log(`Redirecting to ${path}...`);
-    navigate(path, { replace: true });
-  };
+    window.location.href.includes(path);
 
   const startRendering = () => {
     console.log('Starting app rendering...');
     setCanRender(true);
   };
+
+  useEffect(() => {
+    if (!redirectPath)
+      return;
+
+    window.location.href = redirectPath;
+  }, [redirectPath]);
 
   useEffect(() => {
     if (inProgress !== InteractionStatus.None) {
@@ -39,7 +39,7 @@ const useAppGuard = () => {
 
     if (!isAuthenticated) {
       if (!inLocation(routesConfig.authRoutes.base.path)) {
-        redirectTo(routesConfig.authRoutes["login"].path);
+        setRedirectPath(routesConfig.authRoutes["login"].path);
         return;
       }
 
@@ -51,7 +51,7 @@ const useAppGuard = () => {
       return;
 
     if (!inLocation(routesConfig.appRoutes.base.path)) {
-      redirectTo(routesConfig.appRoutes["guild-tracker"].path);
+      setRedirectPath(routesConfig.appRoutes["guild-tracker"].path);
       return;
     }
 
