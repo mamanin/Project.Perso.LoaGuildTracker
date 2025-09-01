@@ -6,7 +6,7 @@ import sizeConfig from '@/core/configs/sizeConfig.ts';
 import { RootState } from '@/core/stores/store';
 import { Box } from '@mui/material';
 import { useSelector } from 'react-redux';
-import { Outlet } from 'react-router-dom';
+import { Outlet } from 'react-router';
 
 const MainLayout = () => {
   const { isSidebarCollapsed } = useSelector((state: RootState) => state.appState);
