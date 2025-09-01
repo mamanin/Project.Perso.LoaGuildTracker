@@ -1,4 +1,3 @@
-import constantsConfig from "@/core/configs/constantsConfig.ts";
 import useMsalService from "@/core/hooks/common/msalServiceHook.ts";
 import axios, { AxiosError, type AxiosRequestConfig } from "axios";
 import { useEffect } from "react";
@@ -11,7 +10,7 @@ const useAxios = () => {
 
     axios.interceptors.request.use(
       async (config) => {
-        const token = localStorage.getItem(constantsConfig.localStorage.tokenKey);
+        const token = await acquireToken();
 
         if (token)
           config.headers.Authorization = `Bearer ${token}`;
@@ -33,8 +32,6 @@ const useAxios = () => {
 
           try {
             const token = await acquireToken();
-
-            console.log("token refreshed", token);
 
             if (originalRequest.headers)
               originalRequest.headers.Authorization = `Bearer ${token}`;
