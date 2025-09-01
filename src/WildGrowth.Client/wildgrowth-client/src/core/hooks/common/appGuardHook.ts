@@ -1,6 +1,5 @@
 import { routesConfig } from "@/core/configs/routesConfig.ts";
 import useFetchUser from "@/core/hooks/app/user/fetchUserHook.ts";
-import useMsalService from "@/core/hooks/common/msalServiceHook.ts";
 import { RootState } from "@/core/stores/store.ts";
 import { InteractionStatus } from "@azure/msal-browser";
 import { useAccount, useIsAuthenticated, useMsal } from "@azure/msal-react";
@@ -9,13 +8,13 @@ import { useSelector } from "react-redux";
 
 const useAppGuard = () => {
   const { fetch: getUser } = useFetchUser();
-  const { acquireToken, initializeAccount } = useMsalService();
-  const { accounts, instance, inProgress } = useMsal();
   const isAuthenticated = useIsAuthenticated();
   const account = useAccount();
+  const { inProgress } = useMsal();
 
   const { user } = useSelector((state: RootState) => state.userState);
   const [canRender, setCanRender] = useState<boolean>(false);
+
   // TODO: remove this shit and fix react router
   const [shouldRedirect, setShouldRedirect] = useState<string | null>(null);
   useEffect(() => {
@@ -24,7 +23,8 @@ const useAppGuard = () => {
     }
   }, [shouldRedirect]);
 
-  const inLocation = (path: string) => window.location.href.includes(path);
+  const inLocation = (path: string) =>
+    window.location.href.includes(path);
 
   const redirectTo = (path: string) => {
     console.log(`Redirecting to ${path}...`);
@@ -36,52 +36,36 @@ const useAppGuard = () => {
     setCanRender(true);
   };
 
-  const stopRendering = () => {
-    console.log('Stopping app rendering...');
-    setCanRender(false);
-  };
-
   useEffect(() => {
     if (inProgress !== InteractionStatus.None) {
       console.log('Waiting for authentication...');
       return;
     }
 
-    if (isAuthenticated) {
-      initializeAccount();
-      return;
-    }
+    if (!isAuthenticated) {
+      if (!inLocation(routesConfig.authRoutes.base.path)) {
+        redirectTo(routesConfig.authRoutes["login"].path);
+        return;
+      }
 
-    console.log("isAuthenticated", isAuthenticated);
-    console.log("instance", instance);
-    console.log("accounts", accounts);
-
-    if (inLocation(routesConfig.authRoutes["login"].path)) {
       startRendering();
       return;
     }
 
-    redirectTo(routesConfig.authRoutes["login"].path);
-
-    return () => stopRendering();
-  }, [inProgress, isAuthenticated, accounts, instance]);
-
-  useEffect(() => {
     if (!account)
-      return;
-
-    acquireToken()
-      .then(() => getUser());
-  }, [account, acquireToken, getUser]);
-
-  useEffect(() => {
-    if (!user)
       return;
 
     if (!inLocation(routesConfig.appRoutes.base.path)) {
       redirectTo(routesConfig.appRoutes["guild-tracker"].path);
       return;
     }
+
+    getUser();
+  }, [inProgress, isAuthenticated, account]);
+
+  useEffect(() => {
+    if (!user)
+      return;
 
     startRendering();
   }, [user]);
