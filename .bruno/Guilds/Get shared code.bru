@@ -1,0 +1,15 @@
+meta {
+  name: Get shared code
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{app-baseUrl}}/guilds/{{guildId}}/code
+  body: none
+  auth: inherit
+}
+
+vars:pre-request {
+  guildId: 
+}
