@@ -28,7 +28,7 @@ public class GuildSharedCodeRepository : IGuildSharedCodeRepository
     public async Task<GuildSharedCode?> GetByCodeAsync(Guid sharedCode, CancellationToken cancellationToken = default)
         => await _guildSharedCodes
             .AsQueryable()
-            .Where(nameof(GuildSharedCode.SharedCode), sharedCode.ToString(), typeof(Guid))
+            .Where(nameof(GuildSharedCode.RowKey), sharedCode.ToString())
             .SingleOrDefaultAsync(cancellationToken);
 
     /// <inheritdoc />

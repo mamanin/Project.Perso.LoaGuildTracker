@@ -43,7 +43,9 @@ public class TableQuery<TEntity> : IAsyncEnumerable<TEntity>
     /// <summary>
     ///     Adds a filter to the query with an optional <see cref="QueryClauseType"/>.
     /// </summary>
-    /// <param name="name"></param>
+    /// <param name="name">
+    ///     It is mandatory to filter on the <see cref="TableEntity.PartitionKey"/> or on the <see cref="TableEntity.RowKey"/> for faster requests.
+    /// </param>
     /// <param name="value"></param>
     /// <param name="type"></param>
     /// <param name="comparisonType"></param>
