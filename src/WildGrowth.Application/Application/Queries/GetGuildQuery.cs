@@ -31,7 +31,6 @@ public class GetGuildQueryValidator : AbstractValidator<GetGuildQuery>
             .SetValidator(injectableClaimRequestValidator);
 
         RuleFor(x => x.GuildId)
-            .NotNull()
             .NotEmpty();
     }
 }

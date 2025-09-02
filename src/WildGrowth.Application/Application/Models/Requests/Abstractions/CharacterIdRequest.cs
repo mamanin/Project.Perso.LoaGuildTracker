@@ -18,7 +18,6 @@ public class CharacterIdRequestValidator : AbstractValidator<CharacterIdRequest>
     public CharacterIdRequestValidator()
     {
         RuleFor(x => x.CharacterId)
-            .NotNull()
             .NotEmpty();
     }
 }

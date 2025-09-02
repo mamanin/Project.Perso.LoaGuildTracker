@@ -27,7 +27,6 @@ public class GetUserCharactersByGuildQueryValidator : AbstractValidator<GetUserC
             .SetValidator(injectableClaimRequestValidator);
 
         RuleFor(x => x.GuildId)
-            .NotNull()
             .NotEmpty();
     }
 }

@@ -31,11 +31,9 @@ public class RemoveCharacterFromGuildCommandValidator : AbstractValidator<Remove
             .SetValidator(injectableClaimRequestValidator);
 
         RuleFor(x => x.GuildId)
-            .NotNull()
             .NotEmpty();
 
         RuleFor(x => x.CharacterId)
-            .NotNull()
             .NotEmpty();
     }
 }
