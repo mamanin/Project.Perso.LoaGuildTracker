@@ -58,6 +58,7 @@ const useGuildsDialog = (isOpen: boolean) => {
     if (!isOpen)
       return;
 
+    // TODO: fetch guild details
     setSelectedGuildDetails(currentGuild
       ? {
         id: currentGuild.value,

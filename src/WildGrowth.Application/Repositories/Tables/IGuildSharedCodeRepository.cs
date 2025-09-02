@@ -9,20 +9,20 @@ namespace WildGrowth.Repositories.Tables;
 public interface IGuildSharedCodeRepository
 {
     /// <summary>
+    ///     Gets a <see cref="GuildSharedCode"/> by its <see cref="Guild.GuildId"/>.
+    /// </summary>
+    /// <param name="guildId"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    Task<GuildSharedCode?> GetAsync(Guid guildId, CancellationToken cancellationToken = default);
+
+    /// <summary>
     ///     Gets a <see cref="GuildSharedCode"/> by its <see cref="GuildSharedCode.SharedCode"/>.
     /// </summary>
     /// <param name="sharedCode"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
     Task<GuildSharedCode?> GetByCodeAsync(Guid sharedCode, CancellationToken cancellationToken = default);
-
-    /// <summary>
-    ///     Gets a <see cref="GuildSharedCode"/> by its <see cref="Guild.GuildId"/>.
-    /// </summary>
-    /// <param name="guildId"></param>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
-    Task<GuildSharedCode?> GetCodeAsync(Guid guildId, CancellationToken cancellationToken = default);
 
     /// <summary>
     ///     Creates a new <see cref="GuildSharedCode"/>.

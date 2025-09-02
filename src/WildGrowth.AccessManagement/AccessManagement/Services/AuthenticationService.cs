@@ -37,7 +37,7 @@ public class AuthenticationService : IAuthenticationService
     /// <inheritdoc />
     public async Task<bool> HasAccessAsync(Guid userId, string? path, IEnumerable<string> permissions, ActionType actionType, CancellationToken cancellationToken = default)
     {
-        var userAccessRoles = await _userAccessRoleRepository.GetUserAccessRolesAsync(
+        var userAccessRoles = await _userAccessRoleRepository.ListAsync(
             userId,
             RegexUtil
                 .PathRegex()

@@ -18,17 +18,17 @@ public class GuildSharedCodeRepository : IGuildSharedCodeRepository
     }
 
     /// <inheritdoc />
+    public async Task<GuildSharedCode?> GetAsync(Guid guildId, CancellationToken cancellationToken = default)
+        => await _guildSharedCodes
+            .AsQueryable()
+            .Where(nameof(GuildSharedCode.PartitionKey), guildId.ToString())
+            .SingleOrDefaultAsync(cancellationToken);
+
+    /// <inheritdoc />
     public async Task<GuildSharedCode?> GetByCodeAsync(Guid sharedCode, CancellationToken cancellationToken = default)
         => await _guildSharedCodes
             .AsQueryable()
             .Where(nameof(GuildSharedCode.SharedCode), sharedCode.ToString(), typeof(Guid))
-            .SingleOrDefaultAsync(cancellationToken);
-
-    /// <inheritdoc />
-    public async Task<GuildSharedCode?> GetCodeAsync(Guid guildId, CancellationToken cancellationToken = default)
-        => await _guildSharedCodes
-            .AsQueryable()
-            .Where(nameof(GuildSharedCode.PartitionKey), guildId.ToString())
             .SingleOrDefaultAsync(cancellationToken);
 
     /// <inheritdoc />

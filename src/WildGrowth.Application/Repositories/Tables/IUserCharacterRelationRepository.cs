@@ -22,7 +22,7 @@ public interface IUserCharacterRelationRepository
     /// <param name="userId"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<UserCharacterRelation[]> GetByUserIdAsync(Guid userId, CancellationToken cancellationToken = default);
+    Task<UserCharacterRelation[]> ListByUserIdAsync(Guid userId, CancellationToken cancellationToken = default);
 
     /// <summary>
     ///     Creates a new <see cref="UserCharacterRelation"/>.

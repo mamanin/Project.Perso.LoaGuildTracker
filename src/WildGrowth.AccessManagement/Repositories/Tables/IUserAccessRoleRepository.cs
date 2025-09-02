@@ -15,7 +15,7 @@ public interface IUserAccessRoleRepository
     /// <param name="paths"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<UserAccessRole[]> GetUserAccessRolesAsync(Guid userId, IEnumerable<string> paths, CancellationToken cancellationToken = default);
+    Task<UserAccessRole[]> ListAsync(Guid userId, IEnumerable<string> paths, CancellationToken cancellationToken = default);
 
     /// <summary>
     ///     Gets a list of <see cref="UserAccessRole"/> by its <see cref="UserAccessRole.UserId"/> starting with a given list
@@ -25,7 +25,7 @@ public interface IUserAccessRoleRepository
     /// <param name="paths"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<UserAccessRole[]> GetUserAccessRolesWithBaseAsync(Guid userId, IEnumerable<string> paths, CancellationToken cancellationToken = default);
+    Task<UserAccessRole[]> ListWithOriginAsync(Guid userId, IEnumerable<string> paths, CancellationToken cancellationToken = default);
 
     /// <summary>
     ///     Creates multiple <see cref="UserAccessRole"/>.

@@ -57,17 +57,17 @@ public class GetTrackersByGuildQueryHandler : IQueryHandler<GetTrackersByGuildQu
     public async Task<IEnumerable<UserTrackerResponse>> HandleAsync(GetTrackersByGuildQuery query, CancellationToken cancellationToken = default)
     {
         var usersRelationTask = _userGuildRelationRepository
-            .GetByGuildAsync(query.GuildId, cancellationToken);
+            .ListByGuildAsync(query.GuildId, cancellationToken);
 
         var charactersRelationTask = _guildCharacterRelationRepository
-            .GetByGuildIdAsync(query.GuildId, cancellationToken);
+            .ListByGuildIdAsync(query.GuildId, cancellationToken);
 
         await Task.WhenAll(usersRelationTask, charactersRelationTask);
 
         var usersRelation = await usersRelationTask;
         var charactersRelation = await charactersRelationTask;
 
-        var charactersDetails = await _characterRepository.GetManyAsync<CharacterTrackerResponse>(
+        var charactersDetails = await _characterRepository.ListAsync<CharacterTrackerResponse>(
             charactersRelation.Select(x => x.CharacterId),
             cancellationToken
         );

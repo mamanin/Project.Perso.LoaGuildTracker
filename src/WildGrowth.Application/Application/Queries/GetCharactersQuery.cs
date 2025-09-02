@@ -43,10 +43,10 @@ public class GetCharactersQueryHandler : IQueryHandler<GetCharactersQuery, IEnum
     /// <inheritdoc />
     public async Task<IEnumerable<CharacterResponse>> HandleAsync(GetCharactersQuery query, CancellationToken cancellationToken = default)
     {
-        var relations = await _userCharacterRepository.GetByUserIdAsync(query.UserId, cancellationToken);
+        var relations = await _userCharacterRepository.ListByUserIdAsync(query.UserId, cancellationToken);
 
         return relations.Length is not 0
-            ? await _characterRepository.GetManyAsync<CharacterResponse>(
+            ? await _characterRepository.ListAsync<CharacterResponse>(
                 relations.Select(x => x.CharacterId),
                 cancellationToken)
             : [];

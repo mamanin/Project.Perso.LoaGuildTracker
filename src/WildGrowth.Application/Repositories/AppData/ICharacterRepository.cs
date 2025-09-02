@@ -31,7 +31,7 @@ public interface ICharacterRepository
     /// <param name="cancellationToken"></param>
     /// <typeparam name="T"></typeparam>
     /// <returns></returns>
-    Task<T[]> GetManyAsync<T>(IEnumerable<Guid> ids, CancellationToken cancellationToken = default);
+    Task<T[]> ListAsync<T>(IEnumerable<Guid> ids, CancellationToken cancellationToken = default);
 
     /// <summary>
     ///     Add a <see cref="Character"/> entities.

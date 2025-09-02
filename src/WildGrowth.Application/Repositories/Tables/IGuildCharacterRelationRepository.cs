@@ -22,7 +22,7 @@ public interface IGuildCharacterRelationRepository
     /// <param name="guildId"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<GuildCharacterRelation[]> GetByGuildIdAsync(Guid guildId, CancellationToken cancellationToken = default);
+    Task<GuildCharacterRelation[]> ListByGuildIdAsync(Guid guildId, CancellationToken cancellationToken = default);
 
     /// <summary>
     ///     Get all <see cref="GuildCharacterRelation"/> for a given character.
@@ -30,7 +30,7 @@ public interface IGuildCharacterRelationRepository
     /// <param name="characterId"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<GuildCharacterRelation[]> GetByCharacterIdAsync(Guid characterId, CancellationToken cancellationToken = default);
+    Task<GuildCharacterRelation[]> ListByCharacterIdAsync(Guid characterId, CancellationToken cancellationToken = default);
 
     /// <summary>
     ///     Get all <see cref="GuildCharacterRelation"/> for a given user in a guild.
@@ -39,7 +39,7 @@ public interface IGuildCharacterRelationRepository
     /// <param name="userId"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<Dictionary<Guid, string>> GetDictionaryByUserIdAsync(Guid guildId, Guid userId, CancellationToken cancellationToken = default);
+    Task<Dictionary<Guid, string>> ListByUserIdAsync(Guid guildId, Guid userId, CancellationToken cancellationToken = default);
 
     /// <summary>
     ///     Create a new <see cref="GuildCharacterRelation"/>.

@@ -27,7 +27,7 @@ public class CharacterTrackerUpdatedEventHandler : INotificationHandler<Characte
     public async Task HandleAsync(CharacterTrackerUpdatedEvent notification, CancellationToken cancellationToken = default)
     {
         var relations = await _guildCharacterRelationRepository
-            .GetByCharacterIdAsync(notification.CharacterId, cancellationToken);
+            .ListByCharacterIdAsync(notification.CharacterId, cancellationToken);
 
         var tasks = relations.Select(x =>
             _webPubSubService.PublishToChannelAsync(
