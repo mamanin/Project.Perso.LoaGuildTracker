@@ -245,7 +245,7 @@ module cosmosContainers './modules/cosmos.containers.module.bicep' = {
           indexingMode: 'consistent'
           automatic: true
           includedPaths: [
-            { path: '/\$type/?' }
+            { path: '/\'$type\'/?' }
             { path: '/DocumentId/?' }
           ]
           excludedPaths: [
@@ -261,7 +261,7 @@ module cosmosContainers './modules/cosmos.containers.module.bicep' = {
           indexingMode: 'consistent'
           automatic: true
           includedPaths: [
-            { path: '/\$type/?' }
+            { path: '/\'$type\'/?' }
             { path: '/Type/?' }
           ]
           excludedPaths: [
