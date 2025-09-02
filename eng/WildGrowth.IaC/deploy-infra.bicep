@@ -241,11 +241,33 @@ module cosmosContainers './modules/cosmos.containers.module.bicep' = {
         name: 'AppData'
         partitionKey: '/DocumentId'
         maxThroughput: 1000
+        indexingPolicy: {
+          indexingMode: 'consistent'
+          automatic: true
+          includedPaths: [
+            { path: '/\$type/?' }
+            { path: '/DocumentId/?' }
+          ]
+          excludedPaths: [
+            { path: '/*' }
+          ]
+        }
       }
       {
         name: 'Configurations'
         partitionKey: '/Type'
         maxThroughput: 1000
+        indexingPolicy: {
+          indexingMode: 'consistent'
+          automatic: true
+          includedPaths: [
+            { path: '/\$type/?' }
+            { path: '/Type/?' }
+          ]
+          excludedPaths: [
+            { path: '/*' }
+          ]
+        }
       }
     ]
   }
