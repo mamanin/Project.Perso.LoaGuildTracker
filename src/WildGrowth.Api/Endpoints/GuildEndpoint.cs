@@ -234,6 +234,31 @@ public class GuildEndpoint : IEndpoint
 
         guilds
             .MapPost(
+                "/{GuildId:guid}/code",
+                async (
+                    [AsParameters] RefreshGuildSharedCodeCommand query,
+                    ICommandBus bus,
+                    CancellationToken cancellationToken = default
+                ) =>
+                {
+                    await bus.InvokeAsync<RefreshGuildSharedCodeCommand, Unit>(
+                        query,
+                        cancellationToken
+                    );
+
+                    return Results.Created();
+                })
+            .Authorize(Permissions.GuildCode)
+            .Validate<RefreshGuildSharedCodeCommand>()
+            .Produces(StatusCodes.Status201Created)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .WithName(nameof(RefreshGuildSharedCodeCommand))
+            .WithSummary("Refresh guild shared code.")
+            .WithDescription("Refresh a guild shared code for the given identifier.");
+
+        guilds
+            .MapPost(
                 "/{GuildId:guid}/register",
                 async (
                     [AsParameters] RegisterCharacterToGuildCommand command,

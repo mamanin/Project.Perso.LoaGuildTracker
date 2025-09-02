@@ -15,6 +15,8 @@ public static class RolesPermissionsConfiguration
     public static readonly IReadOnlyDictionary<string, IReadOnlyDictionary<string, IReadOnlyCollection<ActionType>>> RolesPermissionsDefinition =
         new Dictionary<string, IReadOnlyDictionary<string, IReadOnlyCollection<ActionType>>>
         {
+            #region Core Roles
+
             {
                 Roles.ConfigurationReader, new Dictionary<string, IReadOnlyCollection<ActionType>>
                 {
@@ -26,6 +28,27 @@ public static class RolesPermissionsConfiguration
                     }
                 }
             },
+
+            #endregion
+
+            #region User Roles
+
+            {
+                Roles.UserDefault, new Dictionary<string, IReadOnlyCollection<ActionType>>
+                {
+                    {
+                        Permissions.UserSelf, [ActionType.Create, ActionType.Update]
+                    },
+                    {
+                        Permissions.UserPreferencesRaids, [ActionType.Update]
+                    }
+                }
+            },
+
+            #endregion
+
+            #region Character Roles
+
             {
                 Roles.CharacterDefault, new Dictionary<string, IReadOnlyCollection<ActionType>>
                 {
@@ -37,28 +60,6 @@ public static class RolesPermissionsConfiguration
                     },
                     {
                         Permissions.CharacterPreferencesTracker, [ActionType.List]
-                    }
-                }
-            },
-            {
-                Roles.GuildDefault, new Dictionary<string, IReadOnlyCollection<ActionType>>
-                {
-                    {
-                        Permissions.Guild, [ActionType.List, ActionType.Create]
-                    },
-                    {
-                        Permissions.GuildRegister, [ActionType.Create]
-                    }
-                }
-            },
-            {
-                Roles.UserDefault, new Dictionary<string, IReadOnlyCollection<ActionType>>
-                {
-                    {
-                        Permissions.UserSelf, [ActionType.Create, ActionType.Update]
-                    },
-                    {
-                        Permissions.UserPreferencesRaids, [ActionType.Update]
                     }
                 }
             },
@@ -76,14 +77,38 @@ public static class RolesPermissionsConfiguration
                     }
                 }
             },
+
+            #endregion
+
+            #region Guild Roles
+
+            {
+                Roles.GuildDefault, new Dictionary<string, IReadOnlyCollection<ActionType>>
+                {
+                    {
+                        Permissions.Guild, [ActionType.List, ActionType.Create]
+                    },
+                    {
+                        Permissions.GuildRegister, [ActionType.Create]
+                    }
+                }
+            },
+            {
+                Roles.GuildOwner, new Dictionary<string, IReadOnlyCollection<ActionType>>
+                {
+                    {
+                        Permissions.GuildCode, [ActionType.Get, ActionType.Update]
+                    },
+                    {
+                        Permissions.GuildCharacter, [ActionType.Delete]
+                    }
+                }
+            },
             {
                 Roles.GuildMember, new Dictionary<string, IReadOnlyCollection<ActionType>>
                 {
                     {
                         Permissions.Guild, [ActionType.Get]
-                    },
-                    {
-                        Permissions.GuildCode, [ActionType.Get]
                     },
                     {
                         Permissions.GuildCharacter, [ActionType.List]
@@ -106,14 +131,8 @@ public static class RolesPermissionsConfiguration
                         Permissions.GuildCharacter, [ActionType.Delete]
                     }
                 }
-            },
-            {
-                Roles.GuildOwner, new Dictionary<string, IReadOnlyCollection<ActionType>>
-                {
-                    {
-                        Permissions.GuildCharacter, [ActionType.Delete]
-                    }
-                }
             }
+
+            #endregion
         }.ToFrozenDictionary();
 }
