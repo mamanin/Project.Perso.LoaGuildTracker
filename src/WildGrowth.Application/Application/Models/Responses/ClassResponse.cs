@@ -15,5 +15,14 @@ public class ClassResponse
     public required ClassRolesType Role { get; init; }
     public required string ImageUrl { get; init; }
     public required string IconUrl { get; init; }
-    public required List<Link> Links { get; init; } = null!;
+    public required IEnumerable<LinkResponse> Links { get; init; } = [];
+    
+    /// <summary>
+    ///     Response for the <see cref="Link"/> entity.
+    /// </summary>
+    public class LinkResponse
+    {
+        public required string Site { get; init; }
+        public required string Url { get; init; }
+    }
 }
