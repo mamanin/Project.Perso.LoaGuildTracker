@@ -62,6 +62,7 @@ public class RegisterCharacterToGuildCommandHandler : ICommandHandler<RegisterCh
     /// <inheritdoc />
     public async Task<Unit> HandleAsync(RegisterCharacterToGuildCommand command, CancellationToken cancellationToken = default)
     {
+        // TODO: try this in validator
         var relation = await _userCharacterRelationRepository
             .GetAsync(command.UserId, command.Body.CharacterId, cancellationToken);
 

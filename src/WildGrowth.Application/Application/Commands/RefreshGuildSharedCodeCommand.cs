@@ -8,7 +8,6 @@ using WildGrowth.Repositories.Tables;
 
 namespace WildGrowth.Application.Commands;
 
-// TODO: endpoint
 /// <summary>
 ///     Refresh the current <see cref="Guild"/> <see cref="GuildSharedCode.SharedCode"/>
 /// </summary>
