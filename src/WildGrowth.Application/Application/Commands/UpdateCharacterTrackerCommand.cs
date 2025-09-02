@@ -39,7 +39,6 @@ public class UpdateCharacterTrackerCommandValidator : AbstractValidator<UpdateCh
     public UpdateCharacterTrackerCommandValidator(UpdateCharacterTrackerRequestValidator updateCharacterTrackerRequestValidator)
     {
         RuleFor(x => x.CharacterId)
-            .NotNull()
             .NotEmpty();
 
         RuleFor(x => x.Body)

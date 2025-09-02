@@ -18,7 +18,6 @@ public class RegisterToGuildRequestValidator : AbstractValidator<RegisterToGuild
     public RegisterToGuildRequestValidator()
     {
         RuleFor(x => x.SharedCode)
-            .NotNull()
             .NotEmpty();
     }
 }

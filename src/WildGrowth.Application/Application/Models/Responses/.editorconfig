@@ -1,0 +1,14 @@
+﻿# This file is used to configure code analysis rules for the current "src/Services.Installations.Application/Application/Models/Responses" directory and its subdirectories.
+
+# CA1034: Nested types should not be visible
+# https://docs.microsoft.com/en-us/dotnet/fundamentals/code-analysis/quality-rules/ca1034
+# 🚨 Reason for disabling: 🚨
+#    - This way we can "lock" the used classes in a response to the response itself.
+#    - It lower the chances of a possible regression in the future.
+#    - It makes the response more self-contained and easier to understand.
+#    - We don't need to have 50 models with random names, just because there is an extra property in on of the responses.
+#    - It fits nicely with the used libraries that we are using in the project:
+#       - EfCore: No include errors because we have modified an endpoint but not the other endpoints that use the same model.
+#       - Mapperly: We have implemented a mapper for each response, so this "lock" the nested types to the response itself.
+[*.cs]
+dotnet_diagnostic.CA1034.severity = none

@@ -28,7 +28,6 @@ public class GetGuildPubSubTokenQueryValidator : AbstractValidator<GetGuildPubSu
             .SetValidator(injectableClaimRequestValidator);
 
         RuleFor(x => x.GuildId)
-            .NotNull()
             .NotEmpty();
     }
 }

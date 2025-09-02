@@ -25,7 +25,6 @@ public class RefreshGuildSharedCodeCommandValidator : AbstractValidator<RefreshG
     public RefreshGuildSharedCodeCommandValidator()
     {
         RuleFor(x => x.GuildId)
-            .NotNull()
             .NotEmpty();
     }
 }

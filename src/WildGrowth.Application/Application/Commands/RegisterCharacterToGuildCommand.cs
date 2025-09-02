@@ -35,7 +35,6 @@ public class RegisterCharacterToGuildCommandValidator : AbstractValidator<Regist
             .SetValidator(injectableClaimRequestValidator);
 
         RuleFor(x => x.GuildId)
-            .NotNull()
             .NotEmpty();
 
         RuleFor(x => x.Body)

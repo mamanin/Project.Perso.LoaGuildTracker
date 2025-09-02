@@ -26,7 +26,6 @@ public class GetTrackersByGuildQueryValidator : AbstractValidator<GetTrackersByG
     public GetTrackersByGuildQueryValidator()
     {
         RuleFor(x => x.GuildId)
-            .NotNull()
             .NotEmpty();
     }
 }

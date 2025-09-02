@@ -21,6 +21,13 @@ public partial class RaidMapper
     [MapProperty(nameof(Raid.GatesPersistence), nameof(RaidResponse.Gates), Use = nameof(MapGates))]
     public static partial RaidResponse MapToRaidResponse(Raid raid);
 
+    /// <summary>
+    ///     Map a <see cref="Gate"/> entity to a <see cref="RaidResponse.GateResponse"/>.
+    /// </summary>
+    /// <param name="raid"></param>
+    /// <returns></returns>
+    private static partial RaidResponse.GateResponse MapToGateResponse(Gate raid);
+
     #region ToolMethods
 
     /// <summary>
@@ -28,8 +35,11 @@ public partial class RaidMapper
     /// </summary>
     /// <param name="gates"></param>
     /// <returns></returns>
-    protected static IReadOnlyDictionary<string, List<Gate>> MapGates(ICollection<StringValueEntity<ICollection<Gate>>> gates)
-        => gates.ToDictionary(i => i.Key, i => i.Value.ToList());
+    protected static IReadOnlyDictionary<string, IEnumerable<RaidResponse.GateResponse>> MapGates(ICollection<StringValueEntity<ICollection<Gate>>> gates)
+        => gates.ToDictionary(
+            i => i.Key,
+            i => i.Value.Select(MapToGateResponse)
+        );
 
     #endregion
 }

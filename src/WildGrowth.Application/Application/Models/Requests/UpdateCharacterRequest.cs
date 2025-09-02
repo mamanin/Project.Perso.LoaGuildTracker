@@ -18,7 +18,6 @@ public class UpdateCharacterRequestValidator : AbstractValidator<UpdateCharacter
     public UpdateCharacterRequestValidator()
     {
         RuleFor(x => x.ILvl)
-            .NotNull()
             .NotEmpty();
     }
 }

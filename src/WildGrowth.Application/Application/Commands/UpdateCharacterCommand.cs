@@ -38,7 +38,6 @@ public class UpdateCharacterCommandValidator : AbstractValidator<UpdateCharacter
     public UpdateCharacterCommandValidator(UpdateCharacterRequestValidator updateCharacterRequestValidator)
     {
         RuleFor(x => x.CharacterId)
-            .NotNull()
             .NotEmpty();
 
         RuleFor(x => x.Body)

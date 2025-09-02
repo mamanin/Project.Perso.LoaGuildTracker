@@ -28,7 +28,6 @@ public class GetGuildSharedCodeQueryValidator : AbstractValidator<GetGuildShared
     public GetGuildSharedCodeQueryValidator()
     {
         RuleFor(x => x.GuildId)
-            .NotNull()
             .NotEmpty();
     }
 }
