@@ -22,21 +22,21 @@ public class GuildCharacterRelationRepository : IGuildCharacterRelationRepositor
         => await _guildCharacterRelations.FindAsync(guildId.ToString(), characterId.ToString(), cancellationToken);
 
     /// <inheritdoc />
-    public async Task<GuildCharacterRelation[]> GetByGuildIdAsync(Guid guildId, CancellationToken cancellationToken = default)
+    public async Task<GuildCharacterRelation[]> ListByGuildIdAsync(Guid guildId, CancellationToken cancellationToken = default)
         => await _guildCharacterRelations
             .AsQueryable()
             .Where(nameof(GuildCharacterRelation.PartitionKey), guildId.ToString())
             .ToArrayAsync(cancellationToken);
 
     /// <inheritdoc />
-    public async Task<GuildCharacterRelation[]> GetByCharacterIdAsync(Guid characterId, CancellationToken cancellationToken = default)
+    public async Task<GuildCharacterRelation[]> ListByCharacterIdAsync(Guid characterId, CancellationToken cancellationToken = default)
         => await _guildCharacterRelations
             .AsQueryable()
             .Where(nameof(GuildCharacterRelation.RowKey), characterId.ToString())
             .ToArrayAsync(cancellationToken);
 
     /// <inheritdoc />
-    public async Task<Dictionary<Guid, string>> GetDictionaryByUserIdAsync(Guid guildId, Guid userId, CancellationToken cancellationToken = default)
+    public async Task<Dictionary<Guid, string>> ListByUserIdAsync(Guid guildId, Guid userId, CancellationToken cancellationToken = default)
         => await _guildCharacterRelations
             .AsQueryable()
             .Where(nameof(GuildCharacterRelation.PartitionKey), guildId.ToString())

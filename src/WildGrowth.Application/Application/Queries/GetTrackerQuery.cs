@@ -45,9 +45,9 @@ public class GetTrackerQueryHandler : IQueryHandler<GetTrackerQuery, UserTracker
     public async Task<UserTrackerResponse> HandleAsync(GetTrackerQuery query, CancellationToken cancellationToken = default)
     {
         var charactersRelation = await _userCharacterRelationRepository
-            .GetByUserIdAsync(query.UserId, cancellationToken);
+            .ListByUserIdAsync(query.UserId, cancellationToken);
 
-        var charactersDetails = await _characterRepository.GetManyAsync<CharacterTrackerResponse>(
+        var charactersDetails = await _characterRepository.ListAsync<CharacterTrackerResponse>(
             charactersRelation.Select(x => x.CharacterId),
             cancellationToken
         );

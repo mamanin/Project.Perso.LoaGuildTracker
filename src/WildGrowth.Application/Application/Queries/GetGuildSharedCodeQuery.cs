@@ -52,7 +52,8 @@ public class GetGuildSharedCodeQueryHandler : IQueryHandler<GetGuildSharedCodeQu
     /// <inheritdoc />
     public async Task<GuildSharedCodeResponse> HandleAsync(GetGuildSharedCodeQuery query, CancellationToken cancellationToken = default)
     {
-        var result = await _guildSharedCodeRepository.GetCodeAsync(query.GuildId, cancellationToken);
+        var result = await _guildSharedCodeRepository
+            .GetAsync(query.GuildId, cancellationToken);
 
         if (result is null)
             throw new NotFoundException(nameof(GuildSharedCode), query.GuildId);

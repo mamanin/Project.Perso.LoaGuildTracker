@@ -2,7 +2,6 @@
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using WildGrowth.Application.Commands;
-using WildGrowth.Core.Mediator;
 using WildGrowth.Core.Mediator.Buses;
 using WildGrowth.Core.Mediator.Models;
 using WildGrowth.Options;

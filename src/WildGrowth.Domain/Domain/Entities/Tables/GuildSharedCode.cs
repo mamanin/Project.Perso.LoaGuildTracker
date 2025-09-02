@@ -17,30 +17,23 @@ public record GuildSharedCode : NotifyingTableEntity
     }
 
     /// <summary>
-    ///     Name of the guild.
-    /// </summary>
-    public required string GuildName
-    {
-        get => RowKey;
-        init => RowKey = value;
-    }
-
-    /// <summary>
     ///     Identifier of the character.
     /// </summary>
-    public required Guid SharedCode { get; set; } // TODO: SharedCode to RK
+    public required Guid SharedCode
+    {
+        get => Guid.Parse(RowKey);
+        init => RowKey = value.ToString();
+    }
 
     /// <summary>
     ///     Create a new <see cref="GuildSharedCode"/>.
     /// </summary>
     /// <param name="guildId"></param>
-    /// <param name="guildName"></param>
     /// <returns></returns>
-    public static GuildSharedCode Create(Guid guildId, string guildName)
+    public static GuildSharedCode Create(Guid guildId)
         => new()
         {
             GuildId = guildId,
-            GuildName = guildName,
             SharedCode = Guid.NewGuid()
         };
 }

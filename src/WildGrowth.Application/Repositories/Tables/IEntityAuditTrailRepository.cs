@@ -8,7 +8,7 @@ namespace WildGrowth.Repositories.Tables;
 public interface IEntityAuditTrailRepository
 {
     /// <summary>
-    ///     Lists all audit trails since a specified date and time asynchronously.
+    ///     Lists all <see cref="EntityAuditTrail"/> since a specified date and time asynchronously.
     /// </summary>
     /// <param name="entityType"></param>
     /// <param name="dateTime"></param>

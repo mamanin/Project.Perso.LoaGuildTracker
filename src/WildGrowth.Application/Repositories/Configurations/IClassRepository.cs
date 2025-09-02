@@ -17,7 +17,7 @@ public interface IClassRepository
     Task<bool> ExistsAsync(string classType, CancellationToken cancellationToken = default);
 
     /// <summary>
-    ///     Get all <see cref="Class"/> entities.
+    ///     List all <see cref="Class"/> entities.
     /// </summary>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>

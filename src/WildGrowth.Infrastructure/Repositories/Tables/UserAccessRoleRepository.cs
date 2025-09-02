@@ -21,7 +21,7 @@ public class UserAccessRoleRepository : IUserAccessRoleRepository
     }
 
     /// <inheritdoc />
-    public async Task<UserAccessRole[]> GetUserAccessRolesAsync(Guid userId, IEnumerable<string> paths, CancellationToken cancellationToken = default)
+    public async Task<UserAccessRole[]> ListAsync(Guid userId, IEnumerable<string> paths, CancellationToken cancellationToken = default)
         => await _userAccessRoles
             .AsQueryable()
             .Where(nameof(UserAccessRole.PartitionKey), userId.ToString())
@@ -29,7 +29,7 @@ public class UserAccessRoleRepository : IUserAccessRoleRepository
             .ToArrayAsync(cancellationToken);
 
     /// <inheritdoc />
-    public async Task<UserAccessRole[]> GetUserAccessRolesWithBaseAsync(Guid userId, IEnumerable<string> paths, CancellationToken cancellationToken = default)
+    public async Task<UserAccessRole[]> ListWithOriginAsync(Guid userId, IEnumerable<string> paths, CancellationToken cancellationToken = default)
         => await _userAccessRoles
             .AsQueryable()
             .Where(nameof(UserAccessRole.PartitionKey), userId.ToString())

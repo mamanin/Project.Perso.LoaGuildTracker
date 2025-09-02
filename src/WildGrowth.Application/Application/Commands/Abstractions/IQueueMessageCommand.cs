@@ -1,5 +1,4 @@
-﻿using System.Text.Json.Serialization;
-using WildGrowth.Application.Behaviors;
+﻿using WildGrowth.Application.Behaviors;
 using WildGrowth.Core.Mediator;
 
 namespace WildGrowth.Application.Commands.Abstractions;

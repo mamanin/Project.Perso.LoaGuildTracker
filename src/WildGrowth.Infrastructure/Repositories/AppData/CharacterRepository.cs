@@ -35,7 +35,7 @@ public class CharacterRepository : ICharacterRepository
             .SingleOrDefaultAsync(cancellationToken);
 
     /// <inheritdoc />
-    public async Task<T[]> GetManyAsync<T>(IEnumerable<Guid> ids, CancellationToken cancellationToken = default)
+    public async Task<T[]> ListAsync<T>(IEnumerable<Guid> ids, CancellationToken cancellationToken = default)
         => await _characters
             .AsNoTracking()
             .Where(x => ids.Select(id => $"{DocumentType.CharacterDocument}|{id}").Contains(x.Id))

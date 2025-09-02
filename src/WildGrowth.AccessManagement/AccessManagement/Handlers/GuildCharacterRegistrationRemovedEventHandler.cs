@@ -24,7 +24,7 @@ public class GuildCharacterRegistrationRemovedEventHandler : INotificationHandle
     /// <inheritdoc />
     public async Task HandleAsync(GuildCharacterRegistrationRemovedEvent notification, CancellationToken cancellationToken = default)
     {
-        var result = await _userAccessRoleRepository.GetUserAccessRolesWithBaseAsync(
+        var result = await _userAccessRoleRepository.ListWithOriginAsync(
             notification.UserId,
             _userAccessRoleFactory.GetRelatedPaths(notification),
             cancellationToken

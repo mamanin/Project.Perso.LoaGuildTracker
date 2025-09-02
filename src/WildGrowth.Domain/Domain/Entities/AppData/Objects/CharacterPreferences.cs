@@ -18,7 +18,7 @@ public class CharacterPreferences
     /// <returns></returns>
     public ICollection<TrackerItem> CopyResetTracker()
         => ResetTracker
-            .Select(x => x with {})
+            .Select(x => x with { })
             .ToList();
 
     /// <summary>

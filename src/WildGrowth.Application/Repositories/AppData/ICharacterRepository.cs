@@ -25,13 +25,13 @@ public interface ICharacterRepository
     Task<T?> GetAsync<T>(Guid id, CancellationToken cancellationToken = default);
 
     /// <summary>
-    ///     Get all <see cref="Character"/> where the <see cref="Character.CharacterId"/> is contains in the given list.
+    ///     List all <see cref="Character"/> where the <see cref="Character.CharacterId"/> is contains in the given list.
     /// </summary>
     /// <param name="ids"></param>
     /// <param name="cancellationToken"></param>
     /// <typeparam name="T"></typeparam>
     /// <returns></returns>
-    Task<T[]> GetManyAsync<T>(IEnumerable<Guid> ids, CancellationToken cancellationToken = default);
+    Task<T[]> ListAsync<T>(IEnumerable<Guid> ids, CancellationToken cancellationToken = default);
 
     /// <summary>
     ///     Add a <see cref="Character"/> entities.

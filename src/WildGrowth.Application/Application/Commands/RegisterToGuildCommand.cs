@@ -4,8 +4,6 @@ using WildGrowth.Application.Models.Exceptions;
 using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Application.Models.Responses;
-using WildGrowth.Core.Mapper;
-using WildGrowth.Core.Mapper.Extensions;
 using WildGrowth.Core.Mediator;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.Tables;
@@ -45,31 +43,37 @@ public class RegisterToGuildCommandValidator : AbstractValidator<RegisterToGuild
 /// </summary>
 public class RegisterToGuildCommandHandler : ICommandHandler<RegisterToGuildCommand, GuildResponse>
 {
-    private readonly IGuildSharedCodeRepository _guildSharedCodeRepository;
-    private readonly IMapperProvider _mapperProvider;
-    private readonly IUserGuildRelationRepository _userGuildRelationRepository;
     private readonly IUserRepository _userRepository;
+    private readonly IGuildRepository _guildRepository;
+    private readonly IGuildSharedCodeRepository _guildSharedCodeRepository;
+    private readonly IUserGuildRelationRepository _userGuildRelationRepository;
 
     public RegisterToGuildCommandHandler(
-        IGuildSharedCodeRepository guildSharedCodeRepository,
         IUserRepository userRepository,
-        IUserGuildRelationRepository userGuildRelationRepository,
-        IMapperProvider mapperProvider)
+        IGuildRepository guildRepository,
+        IGuildSharedCodeRepository guildSharedCodeRepository,
+        IUserGuildRelationRepository userGuildRelationRepository)
     {
-        _guildSharedCodeRepository = guildSharedCodeRepository ?? throw new ArgumentNullException(nameof(guildSharedCodeRepository));
         _userRepository = userRepository ?? throw new ArgumentNullException(nameof(userRepository));
+        _guildRepository = guildRepository ?? throw new ArgumentNullException(nameof(guildRepository));
+        _guildSharedCodeRepository = guildSharedCodeRepository ?? throw new ArgumentNullException(nameof(guildSharedCodeRepository));
         _userGuildRelationRepository = userGuildRelationRepository ?? throw new ArgumentNullException(nameof(userGuildRelationRepository));
-        _mapperProvider = mapperProvider ?? throw new ArgumentNullException(nameof(mapperProvider));
     }
 
     /// <inheritdoc />
     public async Task<GuildResponse> HandleAsync(RegisterToGuildCommand command, CancellationToken cancellationToken = default)
     {
-        var guild = await _guildSharedCodeRepository
+        var code = await _guildSharedCodeRepository
             .GetByCodeAsync(command.Body.SharedCode, cancellationToken);
 
-        if (guild is null)
+        if (code is null)
             throw new NotFoundException($"Unable to find a {nameof(Guild)} with the code {command.Body.SharedCode}");
+
+        var guild = await _guildRepository
+            .GetAsync<GuildResponse>(code.GuildId, cancellationToken);
+
+        if (guild is null)
+            throw new NotFoundException(nameof(Guild), code.GuildId);
 
         var user = await _userRepository
             .GetEntityAsync(command.UserId, cancellationToken);
@@ -80,13 +84,12 @@ public class RegisterToGuildCommandHandler : ICommandHandler<RegisterToGuildComm
         _userGuildRelationRepository.Create(
             UserGuildRelation.Create(
                 user.UserId,
-                guild.GuildId,
+                guild.Id,
                 user.Pseudo,
-                guild.GuildName,
+                guild.Name,
                 0)
         );
 
-        return guild
-            .MapTo<GuildResponse>(_mapperProvider);
+        return guild;
     }
 }
