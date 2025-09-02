@@ -1,4 +1,5 @@
-﻿using WildGrowth.Core.TableSet.Abstractions;
+﻿using Azure.Data.Tables;
+using WildGrowth.Core.TableSet.Abstractions;
 using WildGrowth.Core.TableSet.Extensions;
 using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Persistence;
@@ -32,6 +33,17 @@ public class GuildSharedCodeRepository : IGuildSharedCodeRepository
             .SingleOrDefaultAsync(cancellationToken);
 
     /// <inheritdoc />
+    public async Task<GuildSharedCode[]> ListAsync(Guid guildId, CancellationToken cancellationToken = default)
+        => await _guildSharedCodes
+            .AsQueryable()
+            .Where(nameof(GuildSharedCode.PartitionKey), guildId.ToString())
+            .ToArrayAsync(cancellationToken);
+
+    /// <inheritdoc />
     public void Create(GuildSharedCode guildSharedCode)
         => _guildSharedCodes.Create(guildSharedCode);
+
+    /// <inheritdoc />
+    public void RemoveMany(IEnumerable<GuildSharedCode> guildSharedCodes)
+        => _guildSharedCodes.RegisterActions(TableTransactionActionType.Delete, guildSharedCodes);
 }

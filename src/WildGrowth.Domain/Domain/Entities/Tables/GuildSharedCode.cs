@@ -26,21 +26,14 @@ public record GuildSharedCode : NotifyingTableEntity
     }
 
     /// <summary>
-    ///     Name of the guild.
-    /// </summary>
-    public required string GuildName { get; init; }
-
-    /// <summary>
     ///     Create a new <see cref="GuildSharedCode"/>.
     /// </summary>
     /// <param name="guildId"></param>
-    /// <param name="guildName"></param>
     /// <returns></returns>
-    public static GuildSharedCode Create(Guid guildId, string guildName)
+    public static GuildSharedCode Create(Guid guildId)
         => new()
         {
             GuildId = guildId,
-            SharedCode = Guid.NewGuid(),
-            GuildName = guildName
+            SharedCode = Guid.NewGuid()
         };
 }

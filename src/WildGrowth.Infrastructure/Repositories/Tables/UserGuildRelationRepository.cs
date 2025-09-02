@@ -18,6 +18,14 @@ public class UserGuildRelationRepository : IUserGuildRelationRepository
     }
 
     /// <inheritdoc />
+    public async Task<UserGuildRelation?> FindAsync(Guid userId, Guid guildId, CancellationToken cancellationToken = default)
+        => await _userGuildRelations
+            .AsQueryable()
+            .Where(nameof(UserGuildRelation.PartitionKey), userId.ToString())
+            .Where(nameof(UserGuildRelation.RowKey), guildId.ToString())
+            .SingleOrDefaultAsync(cancellationToken);
+
+    /// <inheritdoc />
     public async Task<UserGuildRelation[]> ListByGuildAsync(Guid guildId, CancellationToken cancellationToken = default)
         => await _userGuildRelations
             .AsQueryable()

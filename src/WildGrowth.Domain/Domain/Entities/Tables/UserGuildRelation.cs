@@ -37,6 +37,11 @@ public record UserGuildRelation : NotifyingTableEntity
     public required string GuildName { get; init; }
 
     /// <summary>
+    ///     Color of the user in the guild tracker display.
+    /// </summary>
+    public string? Color { get; init; }
+
+    /// <summary>
     ///     Order of the user in the guild tracker display.
     /// </summary>
     public required int Order { get; init; }

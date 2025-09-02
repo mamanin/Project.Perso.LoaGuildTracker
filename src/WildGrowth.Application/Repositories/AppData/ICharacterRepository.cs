@@ -25,7 +25,7 @@ public interface ICharacterRepository
     Task<T?> GetAsync<T>(Guid id, CancellationToken cancellationToken = default);
 
     /// <summary>
-    ///     Get all <see cref="Character"/> where the <see cref="Character.CharacterId"/> is contains in the given list.
+    ///     List all <see cref="Character"/> where the <see cref="Character.CharacterId"/> is contains in the given list.
     /// </summary>
     /// <param name="ids"></param>
     /// <param name="cancellationToken"></param>

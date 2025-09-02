@@ -62,7 +62,8 @@ public class RemoveCharacterFromGuildCommandHandler : ICommandHandler<RemoveChar
         if (relation is null)
             return Unit.Value;
 
-        _guildCharacterRelationRepository.Remove(relation.Delete());
+        _guildCharacterRelationRepository
+            .Remove(relation.Delete());
 
         return Unit.Value;
     }

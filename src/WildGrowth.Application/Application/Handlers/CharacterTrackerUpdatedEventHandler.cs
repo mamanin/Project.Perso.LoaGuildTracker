@@ -1,6 +1,5 @@
 ﻿using WildGrowth.BusinessEvents;
 using WildGrowth.Core.Mediator;
-using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Events;
 using WildGrowth.Repositories.Tables;
 using WildGrowth.Services;

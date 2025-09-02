@@ -9,7 +9,16 @@ namespace WildGrowth.Repositories.Tables;
 public interface IUserGuildRelationRepository
 {
     /// <summary>
-    ///     Get all <see cref="GuildCharacterRelation"/> for a given guild.
+    ///     Get a <see cref="UserGuildRelation"/> by its composite key.
+    /// </summary>
+    /// <param name="userId"></param>
+    /// <param name="guildId"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    Task<UserGuildRelation?> FindAsync(Guid userId, Guid guildId, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    ///     List all <see cref="GuildCharacterRelation"/> for a given guild.
     /// </summary>
     /// <param name="guildId"></param>
     /// <param name="cancellationToken"></param>

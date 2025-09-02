@@ -17,7 +17,7 @@ public interface IUserCharacterRelationRepository
     Task<UserCharacterRelation?> GetAsync(Guid userId, Guid characterId, CancellationToken cancellationToken = default);
 
     /// <summary>
-    ///     Get all <see cref="UserCharacterRelation"/> for a given user.
+    ///     List all <see cref="UserCharacterRelation"/> for a given user.
     /// </summary>
     /// <param name="userId"></param>
     /// <param name="cancellationToken"></param>

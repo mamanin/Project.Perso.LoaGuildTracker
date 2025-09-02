@@ -1,5 +1,4 @@
 ﻿using FluentValidation;
-using Microsoft.Extensions.Logging;
 using WildGrowth.Application.Commands.Abstractions;
 using WildGrowth.Application.Models.Exceptions;
 using WildGrowth.BusinessEvents;

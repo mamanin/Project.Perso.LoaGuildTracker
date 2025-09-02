@@ -1,5 +1,4 @@
 ﻿using WildGrowth.Core.Mediator;
-using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Domain.Events;
 using WildGrowth.Repositories.Tables;
@@ -36,9 +35,7 @@ public class GuildCreatedEventHandler : INotificationHandler<GuildCreatedEvent>
         );
 
         _guildSharedCodeRepository.Create(
-            GuildSharedCode.Create(
-                notification.GuildId,
-                notification.GuildName)
+            GuildSharedCode.Create(notification.GuildId)
         );
 
         return Task.CompletedTask;

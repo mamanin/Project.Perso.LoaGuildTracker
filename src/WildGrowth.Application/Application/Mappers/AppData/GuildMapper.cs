@@ -2,7 +2,6 @@
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Core.Mapper.Attributes;
 using WildGrowth.Domain.Entities.AppData;
-using WildGrowth.Domain.Entities.Tables;
 
 namespace WildGrowth.Application.Mappers.AppData;
 
@@ -18,5 +17,6 @@ public partial class GuildMapper
     /// <param name="guild"></param>
     /// <returns></returns>
     [MapProperty(nameof(Guild.GuildId), nameof(GuildResponse.Id))]
+    [MapperIgnoreTarget(nameof(GuildResponse.UserColor))]
     public static partial GuildResponse MapToGuildResponse(Guild guild);
 }

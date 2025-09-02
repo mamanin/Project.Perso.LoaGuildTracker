@@ -1,6 +1,5 @@
 ﻿using System.Security.Claims;
 using FluentValidation;
-using Microsoft.AspNetCore.Mvc.ModelBinding;
 using WildGrowth.Core.Mediator;
 
 namespace WildGrowth.Application.Models.Requests.Abstractions;
