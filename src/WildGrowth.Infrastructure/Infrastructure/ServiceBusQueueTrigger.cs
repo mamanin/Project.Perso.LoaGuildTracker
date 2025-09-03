@@ -1,28 +1,30 @@
-﻿using WildGrowth.Core.Mediator;
+﻿using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
+using WildGrowth.Core.Mediator;
 using WildGrowth.Extensions;
 using WildGrowth.Services.Abstractions;
 
-namespace WildGrowth.BackgroundServices.Abstractions;
+namespace WildGrowth.Infrastructure;
 
 /// <summary>
 ///     Background service that listens to a service bus queue for commands of type <typeparamref name="TCommand"/> and processes them.
 /// </summary>
 /// <typeparam name="TCommand"></typeparam>
 /// <typeparam name="TResult"></typeparam>
-public abstract class ServiceBusQueueBackgroundService<TCommand, TResult> : BackgroundService
+public abstract class ServiceBusQueueTrigger<TCommand, TResult> : BackgroundService
     where TCommand : ICommand<TResult>
 {
     /// <summary>
     ///     Name of the background service, used for logging and identification purposes.
     /// </summary>
-    protected abstract string BackgroundServiceName { get; }
+    protected abstract string QueueTriggerName { get; }
 
-    private readonly ILogger<ServiceBusQueueBackgroundService<TCommand, TResult>> _logger;
-    private readonly IServiceBusQueueListenerService _queueListenerService;
+    private readonly ILogger<ServiceBusQueueTrigger<TCommand, TResult>> _logger;
+    private readonly IQueueListenerService _queueListenerService;
 
-    protected ServiceBusQueueBackgroundService(
-        ILogger<ServiceBusQueueBackgroundService<TCommand, TResult>> logger,
-        IServiceBusQueueListenerService queueListenerService)
+    protected ServiceBusQueueTrigger(
+        ILogger<ServiceBusQueueTrigger<TCommand, TResult>> logger,
+        IQueueListenerService queueListenerService)
     {
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
         _queueListenerService = queueListenerService ?? throw new ArgumentNullException(nameof(queueListenerService));
@@ -31,7 +33,7 @@ public abstract class ServiceBusQueueBackgroundService<TCommand, TResult> : Back
     /// <inheritdoc />
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        _logger.InfoBackgroundServiceStarting(DateTime.Now, BackgroundServiceName);
+        _logger.InfoBackgroundServiceStarting(DateTime.Now, QueueTriggerName);
 
         try
         {
@@ -39,7 +41,7 @@ public abstract class ServiceBusQueueBackgroundService<TCommand, TResult> : Back
         }
         catch (Exception e)
         {
-            _logger.ErrorBackgroundServiceFailed(DateTime.Now, BackgroundServiceName, e.Message);
+            _logger.ErrorBackgroundServiceFailed(DateTime.Now, QueueTriggerName, e.Message);
             throw;
         }
     }
@@ -47,7 +49,7 @@ public abstract class ServiceBusQueueBackgroundService<TCommand, TResult> : Back
     /// <inheritdoc />
     public override async Task StopAsync(CancellationToken cancellationToken)
     {
-        _logger.InfoBackgroundServiceEnded(DateTime.Now, BackgroundServiceName);
+        _logger.InfoBackgroundServiceEnded(DateTime.Now, QueueTriggerName);
 
         try
         {
@@ -55,7 +57,7 @@ public abstract class ServiceBusQueueBackgroundService<TCommand, TResult> : Back
         }
         catch (Exception e)
         {
-            _logger.ErrorBackgroundServiceFailed(DateTime.Now, BackgroundServiceName, e.Message);
+            _logger.ErrorBackgroundServiceFailed(DateTime.Now, QueueTriggerName, e.Message);
             throw;
         }
 

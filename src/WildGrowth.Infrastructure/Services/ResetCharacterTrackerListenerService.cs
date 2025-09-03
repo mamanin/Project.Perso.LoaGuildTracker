@@ -12,10 +12,10 @@ namespace WildGrowth.Services;
 /// <summary>
 ///     Service that listens to a Service Bus queue and processes <see cref="ResetCharacterTrackerCommand"/>.
 /// </summary>
-public class ResetCharacterTrackerQueueListenerService : ServiceBusQueueListenerService<ResetCharacterTrackerCommand, Unit>
+public class ResetCharacterTrackerQueueListenerService : QueueListenerService<ResetCharacterTrackerCommand, Unit>
 {
     /// <inheritdoc />
-    protected override string QueueListenerServiceName => nameof(ResetCharacterTrackerQueueListenerService);
+    protected override string QueueListenerName => nameof(ResetCharacterTrackerQueueListenerService);
 
     public ResetCharacterTrackerQueueListenerService(
         ILogger<ResetCharacterTrackerQueueListenerService> logger,

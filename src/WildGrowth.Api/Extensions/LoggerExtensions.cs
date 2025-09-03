@@ -104,36 +104,4 @@ public static partial class LoggerExtensions
         EventName = nameof(InfoJobEnded)
     )]
     public static partial void InfoJobEnded(this ILogger logger, DateTime dateTime, string jobName);
-
-    [LoggerMessage(
-        206006,
-        LogLevel.Information,
-        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Background service {BackgroundServiceName} is starting",
-        EventName = nameof(InfoBackgroundServiceStarting)
-    )]
-    public static partial void InfoBackgroundServiceStarting(this ILogger logger, DateTime dateTime, string backgroundServiceName);
-
-    [LoggerMessage(
-        206007,
-        LogLevel.Information,
-        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Background service {BackgroundServiceName} has ended successfully",
-        EventName = nameof(InfoBackgroundServiceEnded)
-    )]
-    public static partial void InfoBackgroundServiceEnded(this ILogger logger, DateTime dateTime, string backgroundServiceName);
-
-    [LoggerMessage(
-        406001,
-        LogLevel.Error,
-        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Error occurred while executing job {JobName}: {ErrorMessage}",
-        EventName = nameof(ErrorJobFailed)
-    )]
-    public static partial void ErrorJobFailed(this ILogger logger, DateTime dateTime, string jobName, string errorMessage);
-
-    [LoggerMessage(
-        406002,
-        LogLevel.Error,
-        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Error occurred while executing background service {BackgroundServiceName}: {ErrorMessage}",
-        EventName = nameof(ErrorBackgroundServiceFailed)
-    )]
-    public static partial void ErrorBackgroundServiceFailed(this ILogger logger, DateTime dateTime, string backgroundServiceName, string errorMessage);
 }
