@@ -111,4 +111,36 @@ public static partial class LoggerExtensions
         string listenerServiceName,
         string messageType,
         Exception exception);
+
+    [LoggerMessage(
+        202002,
+        LogLevel.Information,
+        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Background service {BackgroundServiceName} is starting",
+        EventName = nameof(InfoBackgroundServiceStarting)
+    )]
+    public static partial void InfoBackgroundServiceStarting(this ILogger logger, DateTime dateTime, string backgroundServiceName);
+
+    [LoggerMessage(
+        202007,
+        LogLevel.Information,
+        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Background service {BackgroundServiceName} has ended successfully",
+        EventName = nameof(InfoBackgroundServiceEnded)
+    )]
+    public static partial void InfoBackgroundServiceEnded(this ILogger logger, DateTime dateTime, string backgroundServiceName);
+
+    [LoggerMessage(
+        402001,
+        LogLevel.Error,
+        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Error occurred while executing job {JobName}: {ErrorMessage}",
+        EventName = nameof(ErrorJobFailed)
+    )]
+    public static partial void ErrorJobFailed(this ILogger logger, DateTime dateTime, string jobName, string errorMessage);
+
+    [LoggerMessage(
+        402002,
+        LogLevel.Error,
+        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Error occurred while executing background service {BackgroundServiceName}: {ErrorMessage}",
+        EventName = nameof(ErrorBackgroundServiceFailed)
+    )]
+    public static partial void ErrorBackgroundServiceFailed(this ILogger logger, DateTime dateTime, string backgroundServiceName, string errorMessage);
 }

@@ -16,7 +16,7 @@ public class ClassResponse
     public required string ImageUrl { get; init; }
     public required string IconUrl { get; init; }
     public required IEnumerable<LinkResponse> Links { get; init; } = [];
-    
+
     /// <summary>
     ///     Response for the <see cref="Link"/> entity.
     /// </summary>

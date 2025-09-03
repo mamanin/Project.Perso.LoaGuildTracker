@@ -10,7 +10,7 @@ namespace WildGrowth.Services.Abstractions;
 /// <summary>
 ///     Interface for a service that listens to a Service Bus queue and processes <see cref="ICommand{TResult}"/>.
 /// </summary>
-public interface IServiceBusQueueListenerService : IAsyncDisposable
+public interface IQueueListenerService : IAsyncDisposable
 {
     /// <summary>
     ///     Starts listening to the Service Bus queue and processes incoming messages.
@@ -32,22 +32,22 @@ public interface IServiceBusQueueListenerService : IAsyncDisposable
 /// </summary>
 /// <typeparam name="TCommand"></typeparam>
 /// <typeparam name="TResult"></typeparam>
-public abstract class ServiceBusQueueListenerService<TCommand, TResult> : IServiceBusQueueListenerService
+public abstract class QueueListenerService<TCommand, TResult> : IQueueListenerService
     where TCommand : ICommand<TResult>
 {
     /// <summary>
     ///     Name of the Service Bus queue listener service, used for logging and identification purposes.
     /// </summary>
-    protected abstract string QueueListenerServiceName { get; }
+    protected abstract string QueueListenerName { get; }
 
     private bool _disposed;
 
-    private readonly ILogger<ServiceBusQueueListenerService<TCommand, TResult>> _logger;
+    private readonly ILogger<QueueListenerService<TCommand, TResult>> _logger;
     private readonly IServiceProvider _serviceProvider;
     private readonly ServiceBusProcessor _processor;
 
-    protected ServiceBusQueueListenerService(
-        ILogger<ServiceBusQueueListenerService<TCommand, TResult>> logger,
+    protected QueueListenerService(
+        ILogger<QueueListenerService<TCommand, TResult>> logger,
         IServiceProvider serviceProvider,
         ServiceBusClient serviceBusClient,
         string queueName)
@@ -84,7 +84,7 @@ public abstract class ServiceBusQueueListenerService<TCommand, TResult> : IServi
     /// <param name="args"></param>
     private async Task ProcessMessageAsync(ProcessMessageEventArgs args)
     {
-        _logger.InfoProcessingQueueMessageStarting(DateTime.Now, QueueListenerServiceName, typeof(TCommand).Name, args.Message.MessageId);
+        _logger.InfoProcessingQueueMessageStarting(DateTime.Now, QueueListenerName, typeof(TCommand).Name, args.Message.MessageId);
 
         var command = args.Message.Body.ToObjectFromJson<TCommand>();
 
@@ -95,7 +95,7 @@ public abstract class ServiceBusQueueListenerService<TCommand, TResult> : IServi
 
         await ProcessAsync(command, bus);
 
-        _logger.InfoProcessingQueueMessageEnded(DateTime.Now, QueueListenerServiceName, typeof(TCommand).Name, args.Message.MessageId);
+        _logger.InfoProcessingQueueMessageEnded(DateTime.Now, QueueListenerName, typeof(TCommand).Name, args.Message.MessageId);
     }
 
     /// <summary>
@@ -105,7 +105,7 @@ public abstract class ServiceBusQueueListenerService<TCommand, TResult> : IServi
     /// <returns></returns>
     private Task ProcessErrorAsync(ProcessErrorEventArgs args)
     {
-        _logger.ErrorProcessingQueueMessageFailed(DateTime.Now, QueueListenerServiceName, typeof(TCommand).Name, args.Exception);
+        _logger.ErrorProcessingQueueMessageFailed(DateTime.Now, QueueListenerName, typeof(TCommand).Name, args.Exception);
 
         return Task.CompletedTask;
     }

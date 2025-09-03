@@ -9,7 +9,7 @@ using Quartz;
 using WildGrowth.AccessManagement.Factory;
 using WildGrowth.AccessManagement.Services;
 using WildGrowth.Application.Behaviors;
-using WildGrowth.BackgroundServices;
+using WildGrowth.Constants;
 using WildGrowth.Core.Mapper.Extensions;
 using WildGrowth.Core.Mediator.Extensions;
 using WildGrowth.Core.TableSet.Extensions;
@@ -17,6 +17,7 @@ using WildGrowth.Infrastructure;
 using WildGrowth.Jobs;
 using WildGrowth.Options;
 using WildGrowth.Persistence;
+using WildGrowth.QueueTriggers;
 using WildGrowth.Repositories.AppData;
 using WildGrowth.Repositories.Configurations;
 using WildGrowth.Repositories.Configurations.Proxies;
@@ -198,7 +199,7 @@ public static class ServiceCollectionExtensions
         });
 
         // Add background services
-        services.AddHostedService<ResetCharacterTrackerQueueBackgroundService>();
+        services.AddHostedService<ResetCharacterTrackerQueueTrigger>();
 
         // Add repositories
         services.AddScoped<IUserRepository, UserRepository>();
@@ -217,9 +218,9 @@ public static class ServiceCollectionExtensions
 
         // Add services
         services.AddScoped<IWebPubSubService, WebPubSubService>();
-        services.AddScoped<IResetCharacterTrackerQueueSenderService, ResetCharacterTrackerQueueSenderService>();
+        services.AddScoped<IResetCharacterTrackerSenderService, ResetCharacterTrackerSenderService>();
         services.AddScoped<IAuthenticationService, AuthenticationService>();
-        services.AddSingleton<IServiceBusQueueListenerService, ResetCharacterTrackerQueueListenerService>();
+        services.AddKeyedSingleton<IQueueListenerService, ResetCharacterTrackerQueueListenerService>(QueueListenerKeys.ResetCharacterTrackerQueueListener);
 
         // Add factories
         services.AddScoped<IUserAccessRoleFactory, UserAccessRoleFactory>();
