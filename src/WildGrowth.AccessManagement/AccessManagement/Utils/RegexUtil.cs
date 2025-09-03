@@ -5,7 +5,7 @@ namespace WildGrowth.AccessManagement.Utils;
 /// <summary>
 ///     Utility class for regex.
 /// </summary>
-public partial class RegexUtil
+public abstract partial record RegexUtil
 {
     /// <summary>
     ///     Regex to extract path from the given string.
