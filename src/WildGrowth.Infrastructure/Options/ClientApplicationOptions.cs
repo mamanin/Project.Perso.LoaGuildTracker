@@ -13,7 +13,7 @@ public class ClientApplicationOptions : ISettingOptions
     /// <summary>
     ///     Allow CORS for the client app.
     /// </summary>
-    public const string AllowCorsClientApp = "AllowCorsClientApp";
+    public const string AllowCorsClientApp = nameof(AllowCorsClientApp);
 
     /// <summary>
     ///     The client app URL.

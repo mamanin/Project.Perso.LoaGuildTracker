@@ -9,6 +9,7 @@ using Quartz;
 using WildGrowth.AccessManagement.Factory;
 using WildGrowth.AccessManagement.Services;
 using WildGrowth.Application.Behaviors;
+using WildGrowth.Constants;
 using WildGrowth.Core.Mapper.Extensions;
 using WildGrowth.Core.Mediator.Extensions;
 using WildGrowth.Core.TableSet.Extensions;
@@ -219,7 +220,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IWebPubSubService, WebPubSubService>();
         services.AddScoped<IResetCharacterTrackerSenderService, ResetCharacterTrackerSenderService>();
         services.AddScoped<IAuthenticationService, AuthenticationService>();
-        services.AddSingleton<IQueueListenerService, ResetCharacterTrackerQueueListenerService>();
+        services.AddKeyedSingleton<IQueueListenerService, ResetCharacterTrackerQueueListenerService>(QueueListenerKeys.ResetCharacterTrackerQueueListener);
 
         // Add factories
         services.AddScoped<IUserAccessRoleFactory, UserAccessRoleFactory>();

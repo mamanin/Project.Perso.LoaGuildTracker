@@ -1,4 +1,5 @@
 ﻿using WildGrowth.Application.Commands;
+using WildGrowth.Constants;
 using WildGrowth.Core.Mediator.Models;
 using WildGrowth.Infrastructure;
 using WildGrowth.Services.Abstractions;
@@ -15,6 +16,7 @@ public class ResetCharacterTrackerQueueTrigger : ServiceBusQueueTrigger<ResetCha
 
     public ResetCharacterTrackerQueueTrigger(
         ILogger<ResetCharacterTrackerQueueTrigger> logger,
+        [FromKeyedServices(QueueListenerKeys.ResetCharacterTrackerQueueListener)]
         IQueueListenerService queueListenerService)
         : base(logger, queueListenerService) { }
 }
