@@ -1231,7 +1231,7 @@
           "tracker": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/TrackerItem"
+              "$ref": "#/components/schemas/TrackerItemResponse"
             }
           }
         }
@@ -1272,7 +1272,7 @@
           "links": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/Link"
+              "$ref": "#/components/schemas/LinkResponse"
             }
           }
         }
@@ -1346,7 +1346,7 @@
           }
         }
       },
-      "Gate": {
+      "GateResponse": {
         "required": [
           "iLvlMin"
         ],
@@ -1397,7 +1397,7 @@
           }
         }
       },
-      "Link": {
+      "LinkResponse": {
         "required": [
           "site",
           "url"
@@ -1449,7 +1449,7 @@
           }
         }
       },
-      "RaidPreference": {
+      "RaidPreferenceResponse": {
         "required": [
           "raidType"
         ],
@@ -1494,7 +1494,7 @@
             "additionalProperties": {
               "type": "array",
               "items": {
-                "$ref": "#/components/schemas/Gate"
+                "$ref": "#/components/schemas/GateResponse"
               }
             }
           }
@@ -1521,7 +1521,7 @@
           }
         }
       },
-      "TrackerItem": {
+      "TrackerItemResponse": {
         "required": [
           "raidType"
         ],
@@ -1593,7 +1593,7 @@
           }
         }
       },
-      "UserPreferences": {
+      "UserPreferencesResponse": {
         "required": [
           "raidPreferences"
         ],
@@ -1602,7 +1602,7 @@
           "raidPreferences": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/RaidPreference"
+              "$ref": "#/components/schemas/RaidPreferenceResponse"
             }
           }
         }
@@ -1623,7 +1623,7 @@
             "type": "string"
           },
           "preferences": {
-            "$ref": "#/components/schemas/UserPreferences"
+            "$ref": "#/components/schemas/UserPreferencesResponse"
           }
         }
       },
