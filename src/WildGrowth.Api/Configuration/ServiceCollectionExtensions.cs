@@ -98,6 +98,10 @@ public static class ServiceCollectionExtensions
             var storageOptions = configuration
                 .GetRequiredSection<TableStorageOptions>();
 
+            builder.AddTableServiceClient(
+                storageOptions.Endpoint.GetRequiredUri()
+            );
+
             builder.AddTableSetServiceClient(
                 storageOptions.Endpoint.GetRequiredUri(),
                 credentials
