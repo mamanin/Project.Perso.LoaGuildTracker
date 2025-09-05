@@ -73,10 +73,6 @@ public abstract class PersistentJob : IJob
     ///             <term>Hourly (e.g., <c>0 0 * * * ?</c>)</term>
     ///             <description>"yyyy-MM-dd-HH" - Locks for each hour</description>
     ///         </item>
-    ///         <item>
-    ///             <term>Every 15 minutes (e.g., <c>0 0/15 * * * ?</c>)</term>
-    ///             <description>"yyyy-MM-dd-HH-mm" - Locks for each minute</description>
-    ///         </item>
     ///     </list>
     ///     </para>
     /// </example>
