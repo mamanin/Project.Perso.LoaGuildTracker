@@ -39,9 +39,9 @@ public abstract class ServiceBusQueueTrigger<TCommand, TResult> : BackgroundServ
         {
             await _queueListenerService.StartListeningAsync(stoppingToken);
         }
-        catch (Exception e)
+        catch (Exception ex)
         {
-            _logger.ErrorBackgroundServiceFailed(DateTime.Now, QueueTriggerName, e.Message);
+            _logger.ErrorBackgroundServiceFailed(DateTime.Now, QueueTriggerName, ex.Message);
             throw;
         }
     }
@@ -55,9 +55,9 @@ public abstract class ServiceBusQueueTrigger<TCommand, TResult> : BackgroundServ
         {
             await _queueListenerService.StopListeningAsync(cancellationToken);
         }
-        catch (Exception e)
+        catch (Exception ex)
         {
-            _logger.ErrorBackgroundServiceFailed(DateTime.Now, QueueTriggerName, e.Message);
+            _logger.ErrorBackgroundServiceFailed(DateTime.Now, QueueTriggerName, ex.Message);
             throw;
         }
 

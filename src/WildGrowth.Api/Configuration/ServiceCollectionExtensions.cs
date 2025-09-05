@@ -184,7 +184,7 @@ public static class ServiceCollectionExtensions
 
         services.AddQuartz(config =>
         {
-            var weeklyTrackersResetJobKey = new JobKey(WeeklyTrackersResetJob.JobName);
+            var weeklyTrackersResetJobKey = new JobKey(nameof(WeeklyTrackersResetJob));
 
             config.AddJob<WeeklyTrackersResetJob>(opts => opts
                 .WithIdentity(weeklyTrackersResetJobKey)
@@ -192,7 +192,7 @@ public static class ServiceCollectionExtensions
 
             config.AddTrigger(opts => opts
                     .ForJob(weeklyTrackersResetJobKey)
-                    .WithIdentity($"{WeeklyTrackersResetJob.JobName}Trigger")
+                    .WithIdentity($"{weeklyTrackersResetJobKey.Name}Trigger")
                     .WithCronSchedule(WeeklyTrackersResetJob.CronSchedule)
                 // .WithCronSchedule("0 */5 * * * ?") // For testing purposes, runs every 5 minutes
             );

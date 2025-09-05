@@ -88,20 +88,4 @@ public static partial class LoggerExtensions
         EventName = nameof(InfoApplicationReady)
     )]
     public static partial void InfoApplicationReady(this ILogger logger, DateTime dateTime);
-
-    [LoggerMessage(
-        206004,
-        LogLevel.Information,
-        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Job {JobName} is starting",
-        EventName = nameof(InfoJobStarting)
-    )]
-    public static partial void InfoJobStarting(this ILogger logger, DateTime dateTime, string jobName);
-
-    [LoggerMessage(
-        206005,
-        LogLevel.Information,
-        "[{DateTime:yyyy-MM-dd HH:mm:ss}] Job {JobName} has ended successfully",
-        EventName = nameof(InfoJobEnded)
-    )]
-    public static partial void InfoJobEnded(this ILogger logger, DateTime dateTime, string jobName);
 }
