@@ -11,7 +11,6 @@
 // =======================================================================
 
 import { RbacRoleType } from '../../types/rbac.role.type.bicep'
-import { rabcRoles } from '../../constants/rbac.role.constants.bicep'
 
 @description('The name of the Cosmos DB account')
 param name string
