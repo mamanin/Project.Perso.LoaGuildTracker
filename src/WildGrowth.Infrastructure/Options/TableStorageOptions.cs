@@ -53,4 +53,10 @@ public class TableStorageOptions : ISettingOptions
     /// </summary>
     [Required]
     public required string EntityAuditTrailsTableName { get; init; }
+
+    /// <summary>
+    ///     Name of the table where <see cref="JobExecutionLock"/> are stored.
+    /// </summary>
+    [Required]
+    public required string JobExecutionLocksTableName { get; init; }
 }

@@ -184,6 +184,7 @@ module storageAccountTables './modules/storageaccount.tables.module.bicep' = {
       'UserGuildRegistrations'
       'GuildSharedCodes'
       'EntityAuditTrails'
+      'JobExecutionLocks'
     ]
   }
 }

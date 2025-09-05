@@ -98,6 +98,10 @@ public static class ServiceCollectionExtensions
             var storageOptions = configuration
                 .GetRequiredSection<TableStorageOptions>();
 
+            builder.AddTableServiceClient(
+                storageOptions.Endpoint.GetRequiredUri()
+            );
+
             builder.AddTableSetServiceClient(
                 storageOptions.Endpoint.GetRequiredUri(),
                 credentials
@@ -184,7 +188,7 @@ public static class ServiceCollectionExtensions
 
         services.AddQuartz(config =>
         {
-            var weeklyTrackersResetJobKey = new JobKey(WeeklyTrackersResetJob.JobName);
+            var weeklyTrackersResetJobKey = new JobKey(nameof(WeeklyTrackersResetJob));
 
             config.AddJob<WeeklyTrackersResetJob>(opts => opts
                 .WithIdentity(weeklyTrackersResetJobKey)
@@ -192,7 +196,7 @@ public static class ServiceCollectionExtensions
 
             config.AddTrigger(opts => opts
                     .ForJob(weeklyTrackersResetJobKey)
-                    .WithIdentity($"{WeeklyTrackersResetJob.JobName}Trigger")
+                    .WithIdentity($"{weeklyTrackersResetJobKey.Name}Trigger")
                     .WithCronSchedule(WeeklyTrackersResetJob.CronSchedule)
                 // .WithCronSchedule("0 */5 * * * ?") // For testing purposes, runs every 5 minutes
             );
@@ -215,6 +219,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IGuildCharacterRelationRepository, GuildCharacterRelationRepository>();
         services.AddScoped<IGuildSharedCodeRepository, GuildSharedCodeRepository>();
         services.AddScoped<IEntityAuditTrailRepository, EntityAuditTrailRepository>();
+        services.AddScoped<IJobExecutionLockRepository, JobExecutionLockRepository>();
 
         // Add services
         services.AddScoped<IWebPubSubService, WebPubSubService>();

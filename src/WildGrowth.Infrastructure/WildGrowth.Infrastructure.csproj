@@ -6,6 +6,7 @@
         <PackageReference Include="Microsoft.EntityFrameworkCore.Cosmos"/>
         <PackageReference Include="Microsoft.Extensions.Caching.Hybrid"/>
         <PackageReference Include="Microsoft.Extensions.Logging"/>
+        <PackageReference Include="Quartz"/>
         <PackageReference Include="Riok.Mapperly"/>
         <PackageReference Include="System.Linq.Async"/>
     </ItemGroup>
