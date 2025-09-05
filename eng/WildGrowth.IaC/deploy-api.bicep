@@ -344,6 +344,10 @@ module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bice
         name: 'TableStorage:EntityAuditTrailsTableName'
         value: 'EntityAuditTrails'
       }
+      {
+        name: 'TableStorage:JobExecutionLocksTableName'
+        value: 'JobExecutionLocks'
+      }
 
       // CosmosDB settings
       {

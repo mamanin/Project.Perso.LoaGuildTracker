@@ -215,6 +215,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IGuildCharacterRelationRepository, GuildCharacterRelationRepository>();
         services.AddScoped<IGuildSharedCodeRepository, GuildSharedCodeRepository>();
         services.AddScoped<IEntityAuditTrailRepository, EntityAuditTrailRepository>();
+        services.AddScoped<IJobExecutionLockRepository, JobExecutionLockRepository>();
 
         // Add services
         services.AddScoped<IWebPubSubService, WebPubSubService>();
