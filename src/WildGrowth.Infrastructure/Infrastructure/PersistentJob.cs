@@ -59,19 +59,19 @@ public abstract class PersistentJob : IJob
     ///         </listheader>
     ///         <item>
     ///             <term>Daily (e.g., <c>0 0 12 * * ?</c>)</term>
-    ///             <description>"yyyy-MM-dd" - Locks for the entire day</description>
+    ///             <description><c>yyyy-MM-dd</c> - Locks for the entire day</description>
     ///         </item>
     ///         <item>
     ///             <term>Weekly (e.g., <c>0 0 12 ? * SUN</c>)</term>
-    ///             <description>"yyyy-'W'ww" - Locks for the entire week</description>
+    ///             <description><c>yyyy-'W'ww</c> - Locks for the entire week</description>
     ///         </item>
     ///         <item>
     ///             <term>Monthly (e.g., <c>0 0 12 1 * ?</c>)</term>
-    ///             <description>"yyyy-MM" - Locks for the entire month</description>
+    ///             <description><c>yyyy-MM</c> - Locks for the entire month</description>
     ///         </item>
     ///         <item>
     ///             <term>Hourly (e.g., <c>0 0 * * * ?</c>)</term>
-    ///             <description>"yyyy-MM-dd-HH" - Locks for each hour</description>
+    ///             <description><c>yyyy-MM-dd-HH</c> - Locks for each hour</description>
     ///         </item>
     ///     </list>
     ///     </para>
