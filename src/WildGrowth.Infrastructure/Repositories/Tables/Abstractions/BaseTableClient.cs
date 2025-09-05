@@ -14,7 +14,7 @@ public abstract class BaseTableClient
     {
         _client = serviceClient.GetTableClient(tableName) ?? throw new ArgumentNullException(nameof(serviceClient));
     }
-    
+
     /// <summary>
     ///     Attempt to add a new <see cref="TEntity"/> to the table.
     ///     Returns false if an entity with the same PartitionKey and RowKey already exists.
