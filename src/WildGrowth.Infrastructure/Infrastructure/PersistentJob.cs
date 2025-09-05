@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
 using Quartz;
 using WildGrowth.Domain.Entities.Tables;
+using WildGrowth.Domain.Entities.Tables.Abstractions;
 using WildGrowth.Extensions;
 using WildGrowth.Repositories.Tables;
 
@@ -32,11 +33,11 @@ public abstract class PersistentJob : IJob
     protected abstract string JobName { get; }
 
     /// <summary>
-    ///     The date format string used to create a unique lock key for job execution.
+    ///     The transformation function to format the job's fire time for persistent locking.
     /// </summary>
     /// <remarks>
     ///     <para>
-    ///     This format is applied to the job's <see cref="IJobExecutionContext.FireTimeUtc"/> to generate the 
+    ///     This transformation is applied to the job's <see cref="IJobExecutionContext.FireTimeUtc"/> to generate the 
     ///     <see cref="JobExecutionLock.FormattedFireTimeUtc"/> property, which serves as the RowKey in Azure Table Storage
     ///     to prevent multiple instances of the same job from running simultaneously.
     ///     </para>
@@ -58,16 +59,12 @@ public abstract class PersistentJob : IJob
     ///             <description>Recommended Format</description>
     ///         </listheader>
     ///         <item>
-    ///             <term>Daily (e.g., <c>0 0 12 * * ?</c>)</term>
-    ///             <description><c>yyyy-MM-dd</c> - Locks for the entire day</description>
-    ///         </item>
-    ///         <item>
-    ///             <term>Weekly (e.g., <c>0 0 12 ? * SUN</c>)</term>
-    ///             <description><c>yyyy-'W'ww</c> - Locks for the entire week</description>
-    ///         </item>
-    ///         <item>
     ///             <term>Monthly (e.g., <c>0 0 12 1 * ?</c>)</term>
     ///             <description><c>yyyy-MM</c> - Locks for the entire month</description>
+    ///         </item>
+    ///         <item>
+    ///             <term>Daily (e.g., <c>0 0 12 * * ?</c>)</term>
+    ///             <description><c>yyyy-MM-dd</c> - Locks for the entire day</description>
     ///         </item>
     ///         <item>
     ///             <term>Hourly (e.g., <c>0 0 * * * ?</c>)</term>
@@ -78,7 +75,7 @@ public abstract class PersistentJob : IJob
     /// </example>
     /// <seealso cref="JobExecutionLock.Create"/>
     /// <seealso cref="JobExecutionLock.FormattedFireTimeUtc"/>
-    protected abstract string PersistentDateFormat { get; }
+    protected abstract DateFormatTransformer PersistentDateFormat { get; }
 
     protected PersistentJob(
         ILogger<PersistentJob> logger,

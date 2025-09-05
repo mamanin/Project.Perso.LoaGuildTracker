@@ -1,7 +1,9 @@
-﻿using Quartz;
+﻿using System.Globalization;
+using Quartz;
 using WildGrowth.Application.Commands;
 using WildGrowth.Core.Mediator.Buses;
 using WildGrowth.Core.Mediator.Models;
+using WildGrowth.Domain.Entities.Tables.Abstractions;
 using WildGrowth.Infrastructure;
 using WildGrowth.Repositories.Tables;
 
@@ -34,7 +36,8 @@ public class WeeklyTrackersResetJob : PersistentJob
     public static string CronSchedule => "0 0 11 ? * WED";
 
     /// <inheritdoc />
-    protected override string PersistentDateFormat => "yyyy-'W'ww";
+    protected override DateFormatTransformer PersistentDateFormat => 
+        date => $"{date:yyyy}-W{ISOWeek.GetWeekOfYear(date.UtcDateTime)}";
 
     public WeeklyTrackersResetJob(
         ILogger<WeeklyTrackersResetJob> logger,

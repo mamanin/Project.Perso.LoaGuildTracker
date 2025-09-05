@@ -66,11 +66,11 @@ public class JobExecutionLock : BaseTableEntity
     /// </param>
     /// <param name="fireInstanceId"></param>
     /// <returns></returns>
-    public static JobExecutionLock Create(string jobName, DateTimeOffset fireTimeUtc, string dateFormat, string fireInstanceId)
+    public static JobExecutionLock Create(string jobName, DateTimeOffset fireTimeUtc, DateFormatTransformer dateFormat, string fireInstanceId)
         => new()
         {
             JobName = jobName,
-            FormattedFireTimeUtc = fireTimeUtc.ToString(dateFormat),
+            FormattedFireTimeUtc = dateFormat(fireTimeUtc),
             FireTimeUtc = fireTimeUtc,
             FireInstanceId = fireInstanceId,
             StartTimeUtc = DateTimeOffset.Now,
