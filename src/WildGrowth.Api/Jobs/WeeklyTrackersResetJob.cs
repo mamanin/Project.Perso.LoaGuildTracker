@@ -18,7 +18,7 @@ public class WeeklyTrackersResetJob : PersistentJob
     protected override string JobName => nameof(WeeklyTrackersResetJob);
 
     /// <summary>
-    ///     Trigger cron expression for the job.
+    ///     Trigger cron expression for the job (<c>Every Wednesday at 11:00 AM UTC</c>).
     /// </summary>
     /// <remarks>
     ///     Expression explanation:
