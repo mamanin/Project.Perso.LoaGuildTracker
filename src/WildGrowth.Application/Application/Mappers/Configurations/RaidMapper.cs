@@ -35,7 +35,7 @@ public partial class RaidMapper
     /// </summary>
     /// <param name="gates"></param>
     /// <returns></returns>
-    protected static IReadOnlyDictionary<string, IEnumerable<RaidResponse.GateResponse>> MapGates(ICollection<StringValueEntity<ICollection<Gate>>> gates)
+    protected static IReadOnlyDictionary<string, IEnumerable<RaidResponse.GateResponse>> MapGates(FlattenDictionary<string, ICollection<Gate>> gates)
         => gates.ToDictionary(
             i => i.Key,
             i => i.Value.Select(MapToGateResponse)
