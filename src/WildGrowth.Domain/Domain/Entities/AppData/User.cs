@@ -47,7 +47,7 @@ public record User : DocumentEntity
         var user = new User
         {
             UserId = userId,
-            Pseudo = pseudo.CapitalizeFirstLetter(),
+            Pseudo = pseudo,
             Preferences = new UserPreferences
             {
                 RaidPreferences = []

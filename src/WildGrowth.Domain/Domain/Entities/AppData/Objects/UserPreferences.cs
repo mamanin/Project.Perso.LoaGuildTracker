@@ -8,7 +8,7 @@ public class UserPreferences
     /// <summary>
     ///     Raid preferences for the user.
     /// </summary>
-    public required ICollection<RaidPreference> RaidPreferences { get; init; }
+    public required ICollection<RaidPreference> RaidPreferences { get; init; } = [];
 
     /// <summary>
     ///     Update the user's raid preferences.
