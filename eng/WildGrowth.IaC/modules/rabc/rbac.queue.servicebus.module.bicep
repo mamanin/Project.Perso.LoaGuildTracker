@@ -13,7 +13,10 @@
 import { RbacRoleType } from '../../types/rbac.role.type.bicep'
 
 @description('The name of the Service Bus namespace')
-param name string
+param serviceBusName string
+
+@description('The name of the Service Bus queue')
+param queueName string
 
 @description('The principal ID to assign the role to')
 param principalId string
@@ -22,12 +25,17 @@ param principalId string
 param roles RbacRoleType[]
 
 resource serviceBus 'Microsoft.ServiceBus/namespaces@2024-01-01' existing = {
-  name: name
+  name: serviceBusName
+}
+
+resource queue 'Microsoft.ServiceBus/namespaces/queues@2024-01-01' existing = {
+  parent: serviceBus
+  name: queueName
 }
 
 resource roleAssignments 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for role in roles: {
-  name: guid(serviceBus.id, principalId, role.id)
-  scope: serviceBus
+  name: guid(queue.id, principalId, role.id)
+  scope: queue
   properties: {
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', role.id)
     principalId: principalId

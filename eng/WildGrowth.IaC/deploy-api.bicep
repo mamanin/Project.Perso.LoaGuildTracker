@@ -179,10 +179,11 @@ module backendKeyVaultRoleAssignment './modules/rabc/rbac.keyvault.module.bicep'
   }
 }
 
-module backendServiceBusRoleAssignment './modules/rabc/rbac.servicebus.module.bicep' = {
+module backendServiceBusRoleAssignment './modules/rabc/rbac.queue.servicebus.module.bicep' = {
   name: 'backendServiceBusRoleAssignmentDeploy'
   params: {
-    name: serviceBus.name
+    serviceBusName: serviceBus.name
+    queueName: 'characters-tracker-reset'
     principalId: backendIdentity.outputs.principalId
     roles: [
       rabcRoles.servicebus['Azure Service Bus Data Sender']
