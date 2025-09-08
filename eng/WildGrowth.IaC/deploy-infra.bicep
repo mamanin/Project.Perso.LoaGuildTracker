@@ -264,6 +264,7 @@ module cosmosContainers './modules/cosmos.containers.module.bicep' = {
           includedPaths: [
             { path: '/\'$type\'/?' }
             { path: '/Type/?' }
+            { path: '/Order/?' }
           ]
           excludedPaths: [
             { path: '/*' }
