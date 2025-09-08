@@ -198,7 +198,7 @@ public static class ServiceCollectionExtensions
                     .ForJob(weeklyTrackersResetJobKey)
                     .WithIdentity($"{weeklyTrackersResetJobKey.Name}Trigger")
                     .WithCronSchedule(WeeklyTrackersResetJob.CronSchedule)
-                    // .WithCronSchedule("0 */5 * * * ?") // For testing purposes, runs every 5 minutes
+                // .WithCronSchedule("0 */5 * * * ?") // For testing purposes, runs every 5 minutes
             );
         });
 

@@ -36,8 +36,7 @@ public class WeeklyTrackersResetJob : PersistentJob
     public static string CronSchedule => "0 0 11 ? * WED";
 
     /// <inheritdoc />
-    protected override DateFormatTransformer PersistentDateFormat => 
-        date => $"{date:yyyy}-W{ISOWeek.GetWeekOfYear(date.UtcDateTime)}";
+    protected override DateFormatTransformer PersistentDateFormat => date => $"{date:yyyy}-W{ISOWeek.GetWeekOfYear(date.UtcDateTime)}";
 
     public WeeklyTrackersResetJob(
         ILogger<WeeklyTrackersResetJob> logger,
