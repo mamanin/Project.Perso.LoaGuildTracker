@@ -9,6 +9,15 @@ namespace WildGrowth.Repositories.Tables;
 public interface IUserGuildRelationRepository
 {
     /// <summary>
+    ///     Check if a <see cref="UserGuildRelation"/> exists by its composite key.
+    /// </summary>
+    /// <param name="userId"></param>
+    /// <param name="guildId"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    Task<bool> ExistsAsync(Guid userId, Guid guildId, CancellationToken cancellationToken = default);
+
+    /// <summary>
     ///     Get a <see cref="UserGuildRelation"/> by its composite key.
     /// </summary>
     /// <param name="userId"></param>
