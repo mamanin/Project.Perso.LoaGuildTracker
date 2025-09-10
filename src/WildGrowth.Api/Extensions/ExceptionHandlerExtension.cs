@@ -63,10 +63,10 @@ public class ExceptionHandlerExtension : IExceptionHandler
         => ex switch
         {
             NotFoundException nfe => ProblemDetailsResultsExtension.NotFound(nfe.Message),
+            ConflictException ce => ProblemDetailsResultsExtension.Conflict(ce.Message),
             ForbiddenException => ProblemDetailsResultsExtension.Forbidden(),
             ValidationException ve => ProblemDetailsResultsExtension.BadRequest(ve.Message),
-            BadHttpRequestException bre => ProblemDetailsResultsExtension.BadGatewayResponse(bre.Message),
-            _ => ProblemDetailsResultsExtension.ServerError(
-                "Something unexpected prevent the application to handle your request.")
+            BadHttpRequestException bre => ProblemDetailsResultsExtension.BadGateway(bre.Message),
+            _ => ProblemDetailsResultsExtension.ServerError("Something unexpected prevent the application to handle your request.")
         };
 }

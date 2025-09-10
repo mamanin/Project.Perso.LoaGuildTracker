@@ -21,7 +21,8 @@ public static class ProblemDetailsResultsExtension
                 StatusCodes.Status500InternalServerError,
                 "https://datatracker.ietf.org/html/rfc7231#section-6.5.4",
                 "InternalServerError",
-                detail));
+                detail)
+        );
 
     /// <summary>
     ///     Build a not found response result.
@@ -34,20 +35,35 @@ public static class ProblemDetailsResultsExtension
                 StatusCodes.Status404NotFound,
                 "https://www.rfc-editor.org/rfc/rfc7231#section-6.5.4",
                 "NotFound",
-                detail));
+                detail)
+        );
+
+    /// <summary>
+    ///     Build a conflict response result.
+    /// </summary>
+    /// <returns></returns>
+    public static ProblemHttpResult Conflict(string message)
+        => TypedResults.Problem(
+            BuildProblemDetails(
+                StatusCodes.Status409Conflict,
+                "https://www.rfc-editor.org/rfc/rfc7231#section-6.5.8",
+                "Conflict",
+                message)
+        );
 
     /// <summary>
     ///     Build a <see cref="ProblemDetails"/> object for BadRequest purpose.
     /// </summary>
     /// <param name="message"></param>
     /// <returns></returns>
-    public static ProblemHttpResult BadGatewayResponse(string message)
+    public static ProblemHttpResult BadGateway(string message)
         => TypedResults.Problem(
             BuildProblemDetails(
                 StatusCodes.Status502BadGateway,
                 "https://www.rfc-editor.org/rfc/rfc7231#section-6.6.3",
                 "BadGateway",
-                message));
+                message)
+        );
 
     /// <summary>
     ///     Build a unauthorized response result.
@@ -59,7 +75,8 @@ public static class ProblemDetailsResultsExtension
                 StatusCodes.Status401Unauthorized,
                 "https://www.rfc-editor.org/rfc/rfc7231#section-3.1",
                 "Unauthorized",
-                "You are not authorized to perform this action."));
+                "You are not authorized to perform this action.")
+        );
 
     /// <summary>
     ///     Build a forbidden response result.
@@ -71,7 +88,8 @@ public static class ProblemDetailsResultsExtension
                 StatusCodes.Status403Forbidden,
                 "https://www.rfc-editor.org/rfc/rfc7231#section-6.5.3",
                 "Forbidden",
-                "You must provide authentication to perform this action."));
+                "You must provide authentication to perform this action.")
+        );
 
     /// <summary>
     ///     Build a bad request response result from the given <see cref="ValidationResult"/>.
@@ -115,7 +133,8 @@ public static class ProblemDetailsResultsExtension
             StatusCodes.Status400BadRequest,
             "https://datatracker.ietf.org/html/rfc7231#section-6.5.1",
             "BadRequest",
-            message);
+            message
+        );
 
     /// <summary>
     ///     Build a generic <see cref="ProblemDetails"/> from the given parameters.
