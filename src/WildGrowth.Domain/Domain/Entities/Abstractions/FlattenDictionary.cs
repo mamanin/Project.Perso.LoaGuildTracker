@@ -3,7 +3,7 @@
 namespace WildGrowth.Domain.Entities.Abstractions;
 
 /// <summary>
-///     Key value entity.
+///     Flatten dictionary entity.
 /// </summary>
 /// <remarks>
 ///     Ef core does not support <see cref="Dictionary{TKey,TValue}"/> so we must use a custom dictionary flattened.

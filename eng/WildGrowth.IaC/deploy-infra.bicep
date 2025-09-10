@@ -248,6 +248,7 @@ module cosmosContainers './modules/cosmos.containers.module.bicep' = {
           includedPaths: [
             { path: '/\'$type\'/?' }
             { path: '/DocumentId/?' }
+            { path: '/ILvl/?' }
           ]
           excludedPaths: [
             { path: '/*' }
