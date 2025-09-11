@@ -210,7 +210,7 @@ module backendWebPubSubRoleAssignment './modules/rabc/rbac.webpubsub.module.bice
     name: webPubSub.name
     principalId: backendIdentity.outputs.principalId
     roles: [
-      rabcRoles.webpubsub['SignalR/Web PubSub Contributor']
+      rabcRoles.webpubsub['Web PubSub Service Owner']
     ]
   }
 }
