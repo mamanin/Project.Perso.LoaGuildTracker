@@ -1,23 +1,22 @@
-FROM golang:1.25-alpine AS builder
-
-RUN apk add --no-cache git ca-certificates tzdata
+FROM golang:1.25.1-alpine3.22 AS builder
+ENV CGO_ENABLED=0 \
+    GOOS=linux \
+    GOARCH=amd64
 WORKDIR /app
-
 COPY go.mod go.sum ./
 RUN go mod download
 
 COPY . .
-RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o bot ./cmd/bot/main.go
+RUN go build -ldflags="-s -w" -o bot ./cmd/bot
 
-FROM alpine:latest
-
-RUN apk --no-cache add ca-certificates tzdata
-RUN addgroup -g 1001 -S appgroup && \
+FROM alpine:3.22
+RUN apk --no-cache add ca-certificates && \
+    addgroup -g 1001 -S appgroup && \
     adduser -u 1001 -S appuser -G appgroup
-
 WORKDIR /app
 COPY --from=builder /app/bot .
 RUN chown -R appuser:appgroup /app
-USER appuser
 
+USER appuser
+EXPOSE 8080
 CMD ["./bot"]

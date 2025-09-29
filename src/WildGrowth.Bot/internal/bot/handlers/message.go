@@ -26,7 +26,7 @@ func HandleMessage(s *discordgo.Session, m *discordgo.MessageCreate, cfg *config
 	args := parts[1:]
 	_ = args // Currently unused, but can be used for commands with arguments
 
-	log.Debug("Received command: %s from user: %s#%s with args %s", command, m.Author.Username, m.Author.Discriminator)
+	log.Debug("Received command: %s from user: %s#%s", command, m.Author.Username, m.Author.Discriminator)
 
 	switch strings.ToLower(command) {
 	case "ping":

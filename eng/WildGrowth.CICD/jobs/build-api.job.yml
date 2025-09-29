@@ -1,5 +1,4 @@
 # Build API Job Template
-# Reusable job template for building and testing the WildGrowth API
 
 parameters:
   # Build configuration (Debug/Release)

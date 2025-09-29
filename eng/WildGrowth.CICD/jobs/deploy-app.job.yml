@@ -1,5 +1,4 @@
 # Deploy API Job Template
-# Handles building and publishing Docker container images for the WildGrowth API
 
 parameters:
   # Root directory for Docker build context

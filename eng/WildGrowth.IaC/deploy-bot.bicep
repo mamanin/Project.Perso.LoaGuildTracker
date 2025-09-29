@@ -144,11 +144,19 @@ module containerAppBot './modules/containerapp.module.bicep' = {
     containerServer: containerRegistry.properties.loginServer
     containerImage: '/wildgrowth/bot:${version}'
     applicationPort: 8080
-    // Jobs and queue subscriptions require at least 1 replica to be running
+    // Bot requires at least 1 replica to function properly
     minReplicas: 1
     env: [
       {
-        name: 'AppConfig__Endpoint'
+        name: 'AZURE_TENANT_ID'
+        value: subscription().tenantId
+      }
+      {
+        name: 'AZURE_CLIENT_ID'
+        value: botIdentity.outputs.clientId
+      }
+      {
+        name: 'AZURE_APP_CONFIG_ENDPOINT'
         value: appConfig.properties.endpoint
       }
     ]

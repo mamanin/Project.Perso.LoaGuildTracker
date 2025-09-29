@@ -1,5 +1,4 @@
 # Deploy Infrastructure Job Template
-# Handles the deployment of Azure resources using Bicep templates
 
 parameters:
   # Unique identifier for this deployment

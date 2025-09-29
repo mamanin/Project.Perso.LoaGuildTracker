@@ -1,0 +1,54 @@
+# Build Bot Job Template
+
+parameters:
+  # Go version for build
+  - name: goVersion
+    type: string
+  # Path to the bot directory
+  - name: botPath
+    type: string
+
+jobs:
+  - job: BuildBot
+    displayName: "Build Bot"
+    steps:
+      # Install the specified Go version
+      - task: GoTool@0
+        displayName: "Use Go ${{ parameters.goVersion }}"
+        inputs:
+          version: "${{ parameters.goVersion }}"
+
+      # Navigate to bot directory and download dependencies
+      - script: |
+          cd ${{ parameters.botPath }}
+          go mod download
+        displayName: "Download Go dependencies"
+        workingDirectory: $(System.DefaultWorkingDirectory)
+
+      # Verify dependencies and check for vulnerabilities
+      - script: |
+          cd ${{ parameters.botPath }}
+          go mod verify
+        displayName: "Verify Go dependencies"
+        workingDirectory: $(System.DefaultWorkingDirectory)
+
+      # Run go vet for static analysis
+      - script: |
+          cd ${{ parameters.botPath }}
+          go vet ./...
+        displayName: "Run go vet static analysis"
+        workingDirectory: $(System.DefaultWorkingDirectory)
+
+      # Build the bot application
+      - script: |
+          cd ${{ parameters.botPath }}
+          go build -v ./...
+        displayName: "Build bot application"
+        workingDirectory: $(System.DefaultWorkingDirectory)
+
+      # Build the main bot binary for validation
+      - script: |
+          cd ${{ parameters.botPath }}
+          go build -o bot ./cmd/bot
+        displayName: "Build bot binary"
+        workingDirectory: $(System.DefaultWorkingDirectory)

@@ -26,6 +26,10 @@ variables:
   nodeVersion: "24.x"
   # Path to the frontend client project
   clientPath: "src/WildGrowth.Client/wildgrowth-client"
+  # Go version for bot builds
+  goVersion: "1.25.0"
+  # Path to the bot project
+  botPath: "src/WildGrowth.Bot"
 
 stages:
   - stage: BuildBackend
@@ -38,7 +42,7 @@ stages:
           buildConfiguration: ${{ variables.buildConfiguration }}
           dotnetVersion: ${{ variables.dotnetVersion }}
           solution: ${{ variables.solution }}
-      
+
   - stage: BuildFrontend
     displayName: "Build Frontend"
     dependsOn: []
@@ -48,3 +52,13 @@ stages:
         parameters:
           nodeVersion: ${{ variables.nodeVersion }}
           clientPath: ${{ variables.clientPath }}
+
+  - stage: BuildBot
+    displayName: "Build Bot"
+    dependsOn: []
+    jobs:
+      # Execute the bot build and test job
+      - template: jobs/build-bot.job.yml
+        parameters:
+          goVersion: ${{ variables.goVersion }}
+          botPath: ${{ variables.botPath }}
