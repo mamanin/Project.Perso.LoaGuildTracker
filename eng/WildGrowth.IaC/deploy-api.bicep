@@ -57,18 +57,18 @@ resource cosmosDb 'Microsoft.DocumentDB/databaseAccounts@2024-11-15' existing = 
 }
 
 resource database 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases@2024-11-15' existing = {
-  name: 'WildGrowth'
   parent: cosmosDb
+  name: 'WildGrowth'
 }
 
 resource configurationsContainer 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers@2024-11-15' existing = {
-  name: 'Configurations'
   parent: database
+  name: 'Configurations'
 }
 
 resource appDataContainer 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers@2024-11-15' existing = {
-  name: 'AppData'
   parent: database
+  name: 'AppData'
 }
 
 resource keyVault 'Microsoft.KeyVault/vaults@2024-11-01' existing = {
@@ -179,8 +179,8 @@ module backendKeyVaultRoleAssignment './modules/rabc/rbac.keyvault.module.bicep'
   }
 }
 
-module backendServiceBusRoleAssignment './modules/rabc/rbac.queue.servicebus.module.bicep' = {
-  name: 'backendServiceBusRoleAssignmentDeploy'
+module backendCharacterTrackerResetServiceBusRoleAssignment './modules/rabc/rbac.queue.servicebus.module.bicep' = {
+  name: 'backendCharacterTrackerResetServiceBusRoleAssignmentDeploy'
   params: {
     serviceBusName: serviceBus.name
     queueName: 'characters-tracker-reset'
@@ -188,6 +188,43 @@ module backendServiceBusRoleAssignment './modules/rabc/rbac.queue.servicebus.mod
     roles: [
       rabcRoles.servicebus['Azure Service Bus Data Sender']
       rabcRoles.servicebus['Azure Service Bus Data Receiver']
+    ]
+  }
+}
+
+module backendEventManagerServiceBusRoleAssignment './modules/rabc/rbac.queue.servicebus.module.bicep' = {
+  name: 'backendEventManagerServiceBusRoleAssignmentDeploy'
+  params: {
+    serviceBusName: serviceBus.name
+    queueName: 'event-manager'
+    principalId: backendIdentity.outputs.principalId
+    roles: [
+      rabcRoles.servicebus['Azure Service Bus Data Sender']
+      rabcRoles.servicebus['Azure Service Bus Data Receiver']
+    ]
+  }
+}
+
+module backendEventCommandServiceBusRoleAssignment './modules/rabc/rbac.queue.servicebus.module.bicep' = {
+  name: 'backendEventCommandServiceBusRoleAssignmentDeploy'
+  params: {
+    serviceBusName: serviceBus.name
+    queueName: 'event-command'
+    principalId: backendIdentity.outputs.principalId
+    roles: [
+      rabcRoles.servicebus['Azure Service Bus Data Receiver']
+    ]
+  }
+}
+
+module backendEventNotifyServiceBusRoleAssignment './modules/rabc/rbac.queue.servicebus.module.bicep' = {
+  name: 'backendEventNotifyServiceBusRoleAssignmentDeploy'
+  params: {
+    serviceBusName: serviceBus.name
+    queueName: 'event-notify'
+    principalId: backendIdentity.outputs.principalId
+    roles: [
+      rabcRoles.servicebus['Azure Service Bus Data Sender']
     ]
   }
 }
@@ -264,6 +301,7 @@ module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bice
   name: 'appConfigBackendConfigurationsDeploy'
   params: {
     appConfigName: appConfig.name
+    keysPrefix: 'Api'
     tags: tags
     configurations: [
       // ApplicationInsights settings

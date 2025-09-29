@@ -37,10 +37,10 @@ param sku string = 'Standard'
 resource appConfig 'Microsoft.AppConfiguration/configurationStores@2024-05-01' = {
   name: BuildResourceName(prefix, 'cfg', number)
   location: location
-  tags: tags
   sku: {
     name: sku
   }
+  tags: tags
 }
 
 @description('The resource ID of the App Configuration service')

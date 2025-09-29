@@ -26,8 +26,8 @@ resource appConfig 'Microsoft.AppConfiguration/configurationStores@2024-05-01' e
 }
 
 resource roleAssignments 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for role in roles: {
-  name: guid(appConfig.id, principalId, role.id)
   scope: appConfig
+  name: guid(appConfig.id, principalId, role.id)
   properties: {
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', role.id)
     principalId: principalId

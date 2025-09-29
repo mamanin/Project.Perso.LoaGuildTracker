@@ -76,13 +76,13 @@ var containerAppName = BuildResourceName(prefix, 'aca', number)
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   name: containerAppName
   location: location
-  tags: tags
   identity: {
     type: 'UserAssigned'
     userAssignedIdentities: {
       '${managedIdentityId}': {}
     }
   }
+  tags: tags
   properties: {
     managedEnvironmentId: containerAppEnvironmentId
     configuration: {

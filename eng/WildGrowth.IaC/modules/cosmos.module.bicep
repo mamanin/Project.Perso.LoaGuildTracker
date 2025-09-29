@@ -29,8 +29,8 @@ param tags object = {}
 resource cosmosDbAccount 'Microsoft.DocumentDB/databaseAccounts@2024-11-15' = {
   name: BuildResourceName(prefix, 'cdb', number)
   location: location
-  tags: tags
   kind: 'GlobalDocumentDB'
+  tags: tags
   properties: {
     databaseAccountOfferType: 'Standard'
     locations: [

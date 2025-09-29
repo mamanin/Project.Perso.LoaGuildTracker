@@ -27,14 +27,14 @@ resource cosmosDbAccount 'Microsoft.DocumentDB/databaseAccounts@2024-11-15' exis
 }
 
 resource database 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases@2024-11-15' existing = {
-  name: databaseName
   parent: cosmosDbAccount
+  name: databaseName
 }
 
 @batchSize(1)
 resource container 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers@2024-11-15' = [for container in containers: {
-  name: container.name
   parent: database
+  name: container.name
   properties: {
     resource: {
       id: container.name

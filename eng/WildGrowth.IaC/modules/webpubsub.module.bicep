@@ -36,15 +36,15 @@ param sku string = 'Standard_S1'
 resource webPubSub 'Microsoft.SignalRService/webPubSub@2024-03-01' = {
   name: BuildResourceName(prefix, 'wps', number)
   location: location
-  tags: tags
-  kind: 'WebPubSub'
   sku: {
     name: sku
     capacity: 1
   }
+  kind: 'WebPubSub'
   identity: {
     type: 'SystemAssigned'
   }
+  tags: tags
 }
 
 @description('The resource ID of the Web PubSub service')

@@ -15,6 +15,9 @@ import { AppConfigKeyValueType } from '../types/appconfig.keyvalue.type.bicep'
 @description('The name of the App Configuration service')
 param appConfigName string
 
+@description('The prefix to apply to all keys')
+param keysPrefix string
+
 @description('Resource tags')
 param tags object = {}
 
@@ -33,8 +36,8 @@ resource appConfig 'Microsoft.AppConfiguration/configurationStores@2024-05-01' e
 
 @batchSize(50)
 resource configEntries 'Microsoft.AppConfiguration/configurationStores/keyValues@2024-05-01' = [for item in concat(configurations, [sentinel]): {
-  name: item.name
   parent: appConfig
+  name: '${keysPrefix}:${item.name}'
   properties: {
     value: item.value
     contentType: item.?contentType ?? 'text/plain'

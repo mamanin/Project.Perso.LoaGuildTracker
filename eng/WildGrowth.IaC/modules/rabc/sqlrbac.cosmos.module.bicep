@@ -27,20 +27,6 @@ param principalId string
 @description('The roles to assign to the principal')
 param roles RbacRoleType[]
 
-resource cosmosDbAccount 'Microsoft.DocumentDB/databaseAccounts@2024-11-15' existing = {
-  name: accountName
-}
-
-resource database 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases@2024-11-15' existing = if (!empty(databaseName)) {
-  name: databaseName
-  parent: cosmosDbAccount
-}
-
-resource container 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers@2024-11-15' existing = if (!empty(containerName)) {
-  name: containerName
-  parent: database
-}
-
 @description('The scope of the role assignment. If a container name is provided, the scope is at container level. If a database name is provided, the scope is at database level. Otherwise, the scope is at account level.')
 var scope = !empty(containerName)
   ? '${cosmosDbAccount.id}/dbs/${database.name}/colls/${container.name}'
@@ -48,9 +34,23 @@ var scope = !empty(containerName)
     ? '${cosmosDbAccount.id}/dbs/${database.name}' 
     : cosmosDbAccount.id)
 
-resource roleAssignmentsDatabase 'Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments@2024-11-15' = [for role in roles: {
-  name: guid(scope, principalId, role.id)
+resource cosmosDbAccount 'Microsoft.DocumentDB/databaseAccounts@2024-11-15' existing = {
+  name: accountName
+}
+
+resource database 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases@2024-11-15' existing = if (!empty(databaseName)) {
   parent: cosmosDbAccount
+  name: databaseName
+}
+
+resource container 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers@2024-11-15' existing = if (!empty(containerName)) {
+  parent: database
+  name: containerName
+}
+
+resource roleAssignmentsDatabase 'Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments@2024-11-15' = [for role in roles: {
+  parent: cosmosDbAccount
+  name: guid(scope, principalId, role.id)
   properties: {
     roleDefinitionId: resourceId('Microsoft.DocumentDB/databaseAccounts/sqlRoleDefinitions', accountName, role.id)
     principalId: principalId

@@ -26,8 +26,8 @@ resource cosmosDbAccount 'Microsoft.DocumentDB/databaseAccounts@2024-11-15' exis
 }
 
 resource roleAssignments 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for role in roles: {
-  name: guid(cosmosDbAccount.id, principalId, role.id)
   scope: cosmosDbAccount
+  name: guid(cosmosDbAccount.id, principalId, role.id)
   properties: {
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', role.id)
     principalId: principalId

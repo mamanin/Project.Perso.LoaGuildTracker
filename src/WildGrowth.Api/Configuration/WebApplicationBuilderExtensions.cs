@@ -1,5 +1,6 @@
 ﻿using Azure.Identity;
 using Microsoft.AspNetCore.DataProtection;
+using Microsoft.Extensions.Configuration.AzureAppConfiguration;
 using WildGrowth.Extensions;
 using WildGrowth.Options;
 using DataProtectionOptions = WildGrowth.Options.DataProtectionOptions;
@@ -11,6 +12,11 @@ namespace WildGrowth.Configuration;
 /// </summary>
 public static class WebApplicationBuilderExtensions
 {
+    /// <summary>
+    ///     The configuration key prefix to load from Azure App Configuration.
+    /// </summary>
+    private const string ConfigurationKey = "Api";
+
     /// <summary>
     ///     Set up the services to let the application running as intended.
     /// </summary>
@@ -26,7 +32,9 @@ public static class WebApplicationBuilderExtensions
         // Add Azure App Configuration
         builder.Configuration.AddAzureAppConfiguration(options => options
             .Connect(builder.Configuration.GetRequiredUri($"{AppConfigOptions.OptionsKey}:{nameof(AppConfigOptions.Endpoint)}"), credentials)
-            .ConfigureRefresh(ro => ro.Register($"{SettingsOptions.OptionsKey}:{nameof(SettingsOptions.Sentinel)}", true))
+            .ConfigureRefresh(ro => ro.Register($"{ConfigurationKey}:{SettingsOptions.OptionsKey}:{nameof(SettingsOptions.Sentinel)}", true))
+            .Select(KeyFilter.Any, $"{ConfigurationKey}:")
+            .TrimKeyPrefix($"{ConfigurationKey}:")
             .ConfigureKeyVault(kv => kv.SetCredential(credentials))
         );
 

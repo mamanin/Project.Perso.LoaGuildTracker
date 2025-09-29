@@ -21,14 +21,14 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2024-01-01' existing 
 }
 
 resource tableService 'Microsoft.Storage/storageAccounts/tableServices@2024-01-01' = {
-  name: 'default'
   parent: storageAccount
+  name: 'default'
 }
 
 resource tables 'Microsoft.Storage/storageAccounts/tableServices/tables@2024-01-01' = [
   for tableName in tableNames: {
-    name: tableName
     parent: tableService
+    name: tableName
   }
 ]
 

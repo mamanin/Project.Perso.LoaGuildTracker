@@ -25,8 +25,8 @@ resource cosmosDbAccount 'Microsoft.DocumentDB/databaseAccounts@2024-11-15' exis
 }
 
 resource database 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases@2024-11-15' = {
-  name: databaseName
   parent: cosmosDbAccount
+  name: databaseName
   properties: {
     resource: {
       id: databaseName

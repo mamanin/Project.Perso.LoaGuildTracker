@@ -23,6 +23,9 @@ param backendClientId string
 @description('The client id of the Azure B2C user flow used by the frontend')
 param frontendClientId string
 
+@description('The Discord bot token for the WildGrowth bot')
+param discordToken string
+
 @description('The name of the resource group to deploy to')
 var location = resourceGroup().location
 
@@ -118,6 +121,10 @@ module keyVaultSecrets './modules/keyvault.secrets.module.bicep' = {
       {
         name: 'AppInsights--ConnectionString'
         value: appInsights.outputs.connectionString
+      }
+      {
+        name: 'Discord--Token'
+        value: discordToken
       }
     ]
   }
@@ -310,6 +317,15 @@ module serviceBusQueues './modules/servicebus.queues.module.bicep' = {
     queues: [
       {
         name: 'characters-tracker-reset'
+      }
+      {
+        name: 'event-notify'
+      }
+      {
+        name: 'event-command'
+      }
+      {
+        name: 'event-manager'
       }
     ]
   }

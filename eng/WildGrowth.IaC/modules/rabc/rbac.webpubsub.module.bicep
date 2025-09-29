@@ -26,8 +26,8 @@ resource webPubSub 'Microsoft.SignalRService/webPubSub@2024-03-01' existing = {
 }
 
 resource roleAssignments 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for role in roles: {
-  name: guid(webPubSub.id, principalId, role.id)
   scope: webPubSub
+  name: guid(webPubSub.id, principalId, role.id)
   properties: {
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', role.id)
     principalId: principalId

@@ -34,8 +34,8 @@ resource queue 'Microsoft.ServiceBus/namespaces/queues@2024-01-01' existing = {
 }
 
 resource roleAssignments 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for role in roles: {
-  name: guid(queue.id, principalId, role.id)
   scope: queue
+  name: guid(queue.id, principalId, role.id)
   properties: {
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', role.id)
     principalId: principalId

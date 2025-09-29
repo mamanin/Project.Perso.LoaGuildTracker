@@ -37,10 +37,10 @@ param sku string = 'Basic'
 resource containerRegistry 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
   name: BuildResourceName(prefix, 'acr', number)
   location: location
-  tags: tags
   sku: {
     name: sku
   }
+  tags: tags
 }
 
 @description('The resource ID of the Container Registry')

@@ -52,11 +52,11 @@ param blobPublicAccess bool = false
 resource storageAccount 'Microsoft.Storage/storageAccounts@2024-01-01' = {
   name: BuildResourceName(prefix, 'sto', number)
   location: location
-  tags: tags
   sku: {
     name: skuName
   }
   kind: kind
+  tags: tags
   properties: {
     accessTier: 'Hot'
     allowBlobPublicAccess: blobPublicAccess

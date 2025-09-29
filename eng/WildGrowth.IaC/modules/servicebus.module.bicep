@@ -37,11 +37,11 @@ param sku string = 'Basic'
 resource serviceBusNamespace 'Microsoft.ServiceBus/namespaces@2024-01-01' = {
   name: BuildResourceName(prefix, 'sbn', number)
   location: location
-  tags: tags
   sku: {
     name: sku
     tier: sku
   }
+  tags: tags
 }
 
 @description('The resource ID of the Service Bus namespace')

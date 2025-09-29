@@ -24,6 +24,6 @@ resource serviceBus 'Microsoft.ServiceBus/namespaces@2024-01-01' existing = {
 }
 
 resource serviceBusQueues 'Microsoft.ServiceBus/namespaces/queues@2024-01-01' = [for queue in queues: {
-  name: queue.name
   parent: serviceBus
+  name: queue.name
 }]

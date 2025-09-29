@@ -23,16 +23,15 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2024-01-01' existing 
 }
 
 resource blobService 'Microsoft.Storage/storageAccounts/blobServices@2024-01-01' = {
-  name: 'default'
   parent: storageAccount
+  name: 'default'
 }
 
 resource blobContainers 'Microsoft.Storage/storageAccounts/blobServices/containers@2024-01-01' = [for container in containers: {
-  name: container.name
   parent: blobService
+  name: container.name
   properties: {
     publicAccess: container.publicAccess
-    metadata: {}
   }
 }]
 

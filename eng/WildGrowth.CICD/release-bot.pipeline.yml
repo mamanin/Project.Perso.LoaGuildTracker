@@ -1,0 +1,89 @@
+# WildGrowth Client Release Pipeline
+# Handles building and deploying the WildGrowth Bot components to production environments
+
+trigger: none
+
+parameters:
+  #The major version of the application
+  - name: majorVersion
+    displayName: "Major Version {X.0.0}"
+    type: string
+    default: "1"
+  # The minor version of the application
+  - name: minorVersion
+    displayName: "Minor Version {0.Y.0}"
+    type: string
+    default: "0"
+  # The patch version of the application
+  - name: patchVersion
+    displayName: "Patch Version {0.0.Z}"
+    type: string
+    default: "0"
+  # The version suffix for pre-release versions
+  - name: versionSuffix
+    displayName: "Version Suffix {X.Y.Z-(e.g.: alpha, beta, rc1)}"
+    type: string
+    default: " "
+
+pool:
+  vmImage: "ubuntu-22.04"
+
+variables:
+  # Shared secrets and configuration values
+  - group: loawdg
+
+  # Main solution file path
+  - name: botProjectPath
+    value: "src/WildGrowth.Bot"
+
+  # Azure region for deployment
+  - name: location
+    value: "France Central"
+  # Infrastructure as Code template
+  - name: bicepFilePath
+    value: "eng/WildGrowth.IaC/deploy-bot.bicep"
+  # Unique deployment identifier
+  - name: deploymentName
+    value: "ReleaseBot-$(Build.BuildId)"
+
+  # Base version without suffix (X.Y.Z)
+  - name: baseVersion
+    value: "${{ parameters.majorVersion }}.${{ parameters.minorVersion }}.${{ parameters.patchVersion }}"
+  # Full application version (with or without suffix)
+  - name: appVersion
+    ${{ if eq(trim(parameters.versionSuffix), '') }}:
+      value: "$(baseVersion)"
+    ${{ else }}:
+      value: "$(baseVersion)-${{ trim(parameters.versionSuffix) }}"
+
+stages:
+  # Build and package the application
+  - stage: BuildAndPublish
+    displayName: "Build and Publish Docker Image"
+    jobs:
+      # Create and publish the container image of the frontend application
+      - template: jobs/deploy-app.job.yml
+        parameters:
+          buildContext: "$(Build.SourcesDirectory)/src/WildGrowth.Bot"
+          dockerfilePath: "src/WildGrowth.Bot/Dockerfile"
+          repository: "wildgrowth/bot"
+          containerRegistryConnection: $(acrServiceConnectionName)
+          tags: |
+            $(appVersion)
+            latest
+
+  # Deploy the backend infrastructure
+  - stage: DeployBotInfrastructure
+    displayName: "Deploy Bot Infrastructure"
+    jobs:
+      # Deploy the Bicep template for the bot infrastructure
+      - template: jobs/deploy-infra.job.yml
+        parameters:
+          deploymentName: $(deploymentName)
+          subscriptionId: $(subscriptionId)
+          resourceGroupName: $(resourceGroupName)
+          location: $(location)
+          bicepFilePath: $(bicepFilePath)
+          azureSubscription: $(armServiceConnectionName)
+          overrideParameters: >-
+            -version "$(appVersion)"

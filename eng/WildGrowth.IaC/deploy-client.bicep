@@ -156,6 +156,7 @@ module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bice
   name: 'appConfigBackendConfigurationsDeploy'
   params: {
     appConfigName: appConfig.name
+    keysPrefix: 'Api'
     tags: tags
     configurations: [
       // Register the client app with the backend to set cors

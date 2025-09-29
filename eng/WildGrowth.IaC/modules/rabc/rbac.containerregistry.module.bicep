@@ -26,8 +26,8 @@ resource containerRegistry 'Microsoft.ContainerRegistry/registries@2023-07-01' e
   name: name
 }
 resource roleAssignments 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for role in roles: {
-  name: guid(containerRegistry.id, principalId, role.id)
   scope: containerRegistry
+  name: guid(containerRegistry.id, principalId, role.id)
   properties: {
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', role.id)
     principalId: principalId

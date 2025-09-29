@@ -38,3 +38,4 @@ stages:
             -tenantId "$(b2cAuthenticationTenantId)"
             -backendClientId "$(b2cAuthenticationBackendClientId)"
             -frontendClientId "$(b2cAuthenticationFrontendClientId)"
+            -discordToken "$(discordToken)"
