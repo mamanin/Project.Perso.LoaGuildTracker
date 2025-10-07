@@ -19,11 +19,11 @@ param serviceBusName string
 @minLength(1)
 param queues ServiceBusQueueType[]
 
-resource serviceBus 'Microsoft.ServiceBus/namespaces@2024-01-01' existing = {
+resource serviceBus 'Microsoft.ServiceBus/namespaces@2025-05-01-preview' existing = {
   name: serviceBusName
 }
 
-resource serviceBusQueues 'Microsoft.ServiceBus/namespaces/queues@2024-01-01' = [for queue in queues: {
+resource serviceBusQueues 'Microsoft.ServiceBus/namespaces/queues@2025-05-01-preview' = [for queue in queues: {
   parent: serviceBus
   name: queue.name
 }]

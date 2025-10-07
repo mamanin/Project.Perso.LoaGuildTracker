@@ -4,13 +4,13 @@ import (
 	"strings"
 	"wildgrowth/bot/internal/commands"
 	"wildgrowth/bot/internal/config"
-	"wildgrowth/bot/pkg/logger"
+	"wildgrowth/bot/internal/observability"
 
 	"github.com/bwmarrin/discordgo"
 )
 
 // HandleMessage handles incoming Discord messages
-func HandleMessage(s *discordgo.Session, m *discordgo.MessageCreate, cfg *config.Config, log *logger.Logger) {
+func HandleMessage(s *discordgo.Session, m *discordgo.MessageCreate, cfg *config.Config, log *observability.LogSink) {
 	if !isAllowedMessage(s, m, cfg) {
 		return
 	}
@@ -32,7 +32,7 @@ func HandleMessage(s *discordgo.Session, m *discordgo.MessageCreate, cfg *config
 	case "ping":
 		commands.PingCommand(s, m, log)
 	default:
-		// Command not recognized - we could add a help message here later
+		// TODO: implement help command or unknown command response
 		return
 	}
 }

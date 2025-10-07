@@ -30,7 +30,7 @@ var sentinel = {
   value: guid(uniqueString(resourceGroup().id, deployment().name))
 }
 
-resource appConfig 'Microsoft.AppConfiguration/configurationStores@2024-05-01' existing = {
+resource appConfig 'Microsoft.AppConfiguration/configurationStores@2025-02-01-preview' existing = {
   name: appConfigName
 }
 

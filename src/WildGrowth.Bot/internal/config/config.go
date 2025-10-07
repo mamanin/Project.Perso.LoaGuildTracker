@@ -10,7 +10,17 @@ import (
 	"wildgrowth/bot/internal/azure"
 )
 
-const AppConfigEndpointKey = "AZURE_APP_CONFIG_ENDPOINT"
+const (
+	AppConfigEndpointKey = "AZURE_APP_CONFIG_ENDPOINT"
+	AppConfigPrefix      = "Bot:"
+
+	DiscordTokenKey     = "Discord:Token"
+	DiscordBotPrefixKey = "Discord:BotPrefix"
+
+	ServiceBusEndpointKey              = "ServiceBus:Endpoint"
+	ServiceBusEventNotifyQueueNameKey  = "ServiceBus:EventNotifyQueueName"
+	ServiceBusEventCommandQueueNameKey = "ServiceBus:EventCommandQueueName"
+)
 
 // Config holds the entire configuration for the application
 type Config struct {
@@ -43,12 +53,12 @@ func Load(ctx context.Context, credential *azure.IdentityCredentials) (*Config, 
 		return nil, fmt.Errorf("environment variable %s is required but not set", AppConfigEndpointKey)
 	}
 
-	configService, err := azure.NewConfigService(credential.Default, appConfigEndpoint)
+	configService, err := azure.NewConfigService(credential, appConfigEndpoint)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create Azure App Configuration service: %w", err)
 	}
 
-	configMap, err := configService.GetConfigurationsByPrefix(ctx, "Bot:")
+	configMap, err := configService.GetConfigurationsByPrefix(ctx, AppConfigPrefix)
 	if err != nil {
 		return nil, fmt.Errorf("failed to retrieve configurations from Azure App Configuration: %w", err)
 	}
@@ -82,8 +92,8 @@ func mapToConfig(configMap map[string]string) (*Config, error) {
 // mapToDiscordConfig maps the Discord configuration from the config map
 func mapToDiscordConfig(configMap map[string]string) (DiscordConfig, error) {
 	fields := map[string]configField{
-		"token":     {key: "Discord:Token"},
-		"botPrefix": {key: "Discord:BotPrefix"},
+		"token":     {key: DiscordTokenKey},
+		"botPrefix": {key: DiscordBotPrefixKey},
 	}
 
 	values, err := validateAndExtractFields(configMap, fields)
@@ -100,9 +110,9 @@ func mapToDiscordConfig(configMap map[string]string) (DiscordConfig, error) {
 // mapToServiceBusConfig maps the Service Bus configuration from the config map
 func mapToServiceBusConfig(configMap map[string]string) (ServiceBusConfig, error) {
 	fields := map[string]configField{
-		"endpoint":              {key: "ServiceBus:Endpoint"},
-		"eventNotifyQueueName":  {key: "ServiceBus:EventNotifyQueueName"},
-		"eventCommandQueueName": {key: "ServiceBus:EventCommandQueueName"},
+		"endpoint":              {key: ServiceBusEndpointKey},
+		"eventNotifyQueueName":  {key: ServiceBusEventNotifyQueueNameKey},
+		"eventCommandQueueName": {key: ServiceBusEventCommandQueueNameKey},
 	}
 
 	values, err := validateAndExtractFields(configMap, fields)

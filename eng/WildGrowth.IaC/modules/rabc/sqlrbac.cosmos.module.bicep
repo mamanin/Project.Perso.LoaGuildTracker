@@ -34,16 +34,16 @@ var scope = !empty(containerName)
     ? '${cosmosDbAccount.id}/dbs/${database.name}' 
     : cosmosDbAccount.id)
 
-resource cosmosDbAccount 'Microsoft.DocumentDB/databaseAccounts@2024-11-15' existing = {
+resource cosmosDbAccount 'Microsoft.DocumentDB/databaseAccounts@2025-05-01-preview' existing = {
   name: accountName
 }
 
-resource database 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases@2024-11-15' existing = if (!empty(databaseName)) {
+resource database 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases@2025-05-01-preview' existing = if (!empty(databaseName)) {
   parent: cosmosDbAccount
   name: databaseName
 }
 
-resource container 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers@2024-11-15' existing = if (!empty(containerName)) {
+resource container 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers@2025-05-01-preview' existing = if (!empty(containerName)) {
   parent: database
   name: containerName
 }

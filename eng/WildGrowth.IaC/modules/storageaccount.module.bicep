@@ -49,7 +49,7 @@ param kind string = 'StorageV2'
 @description('Indicates whether to allow blob public access')
 param blobPublicAccess bool = false
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2024-01-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2025-01-01' = {
   name: BuildResourceName(prefix, 'sto', number)
   location: location
   sku: {

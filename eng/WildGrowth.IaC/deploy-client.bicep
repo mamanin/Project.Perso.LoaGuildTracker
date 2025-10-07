@@ -46,15 +46,15 @@ var tags = {
 // Retrieving existing resources
 // -----------------------------------------------------------------------
 
-resource appConfig 'Microsoft.AppConfiguration/configurationStores@2024-05-01' existing = {
+resource appConfig 'Microsoft.AppConfiguration/configurationStores@2025-02-01-preview' existing = {
   name: BuildResourceName(prefix, 'cfg', '001')
 }
 
-resource containerRegistry 'Microsoft.ContainerRegistry/registries@2023-07-01' existing = {
+resource containerRegistry 'Microsoft.ContainerRegistry/registries@2025-05-01-preview' existing = {
   name: BuildResourceName(prefix, 'acr', '001')
 }
 
-resource webPubSub 'Microsoft.SignalRService/webPubSub@2024-03-01' existing = {
+resource webPubSub 'Microsoft.SignalRService/webPubSub@2025-01-01-preview' existing = {
   name: BuildResourceName(prefix, 'wps', '001')
 }
 
@@ -62,7 +62,7 @@ resource containerAppEnvironment 'Microsoft.App/managedEnvironments@2024-03-01' 
   name: BuildResourceName(prefix, 'ace', '001')
 }
 
-resource containerAppBackend 'Microsoft.App/containerApps@2024-03-01' existing = {
+resource containerAppBackend 'Microsoft.App/containerApps@2025-02-02-preview' existing = {
   name: BuildResourceName(prefix, 'aca', '001')
 }
 

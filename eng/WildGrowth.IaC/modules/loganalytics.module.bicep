@@ -39,7 +39,7 @@ param sku string = 'PerGB2018'
 @description('The number of days to retain logs')
 param retentionInDays int = 30
 
-resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
+resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2025-02-01' = {
   name: BuildResourceName(prefix, 'law', number)
   location: location
   tags: tags

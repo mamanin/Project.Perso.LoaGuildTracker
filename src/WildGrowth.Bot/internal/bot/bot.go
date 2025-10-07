@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"wildgrowth/bot/internal/bot/handlers"
 	"wildgrowth/bot/internal/config"
-	"wildgrowth/bot/pkg/logger"
+	"wildgrowth/bot/internal/observability"
 
 	"github.com/bwmarrin/discordgo"
 )
@@ -13,19 +13,11 @@ import (
 type Bot struct {
 	session *discordgo.Session
 	config  *config.Config
-	logger  *logger.Logger
+	logger  *observability.LogSink
 }
 
-// New creates a new Bot instance with the provided configuration
-func New(cfg *config.Config, log *logger.Logger) (*Bot, error) {
-	if cfg == nil {
-		return nil, fmt.Errorf("config cannot be nil")
-	}
-
-	if cfg.Discord.Token == "" {
-		return nil, fmt.Errorf("discord token is required")
-	}
-
+// NewBot creates a new Bot instance with the provided configuration
+func NewBot(cfg *config.Config, log *observability.LogSink) (*Bot, error) {
 	session, err := discordgo.New("Bot " + cfg.Discord.Token)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create Discord session: %w", err)

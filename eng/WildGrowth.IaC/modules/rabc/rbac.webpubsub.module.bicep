@@ -21,7 +21,7 @@ param principalId string
 @description('The roles to assign to the principal')
 param roles RbacRoleType[]
 
-resource webPubSub 'Microsoft.SignalRService/webPubSub@2024-03-01' existing = {
+resource webPubSub 'Microsoft.SignalRService/webPubSub@2025-01-01-preview' existing = {
   name: name
 }
 

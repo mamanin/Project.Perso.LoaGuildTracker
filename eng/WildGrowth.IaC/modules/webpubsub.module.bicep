@@ -33,7 +33,7 @@ param tags object = {}
 ])
 param sku string = 'Standard_S1'
 
-resource webPubSub 'Microsoft.SignalRService/webPubSub@2024-03-01' = {
+resource webPubSub 'Microsoft.SignalRService/webPubSub@2025-01-01-preview' = {
   name: BuildResourceName(prefix, 'wps', number)
   location: location
   sku: {

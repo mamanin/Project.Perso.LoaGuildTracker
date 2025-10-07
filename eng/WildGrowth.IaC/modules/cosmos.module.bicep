@@ -26,7 +26,7 @@ param location string = resourceGroup().location
 @description('Resource tags')
 param tags object = {}
 
-resource cosmosDbAccount 'Microsoft.DocumentDB/databaseAccounts@2024-11-15' = {
+resource cosmosDbAccount 'Microsoft.DocumentDB/databaseAccounts@2025-05-01-preview' = {
   name: BuildResourceName(prefix, 'cdb', number)
   location: location
   kind: 'GlobalDocumentDB'

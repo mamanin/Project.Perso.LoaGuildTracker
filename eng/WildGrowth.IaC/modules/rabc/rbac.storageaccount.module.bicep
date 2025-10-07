@@ -21,7 +21,7 @@ param principalId string
 @description('The roles to assign to the principal')
 param roles RbacRoleType[]
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2024-01-01' existing = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2025-01-01' existing = {
   name: name
 }
 

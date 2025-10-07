@@ -73,7 +73,7 @@ param applicationPort int
 
 var containerAppName = BuildResourceName(prefix, 'aca', number)
 
-resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
+resource containerApp 'Microsoft.App/containerApps@2025-02-02-preview' = {
   name: containerAppName
   location: location
   identity: {
@@ -113,11 +113,14 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
             initialDelaySeconds: 30
             periodSeconds: prob.period
             timeoutSeconds: 1
-            httpGet: {
+            tcpSocket: prob.scheme == 'TCP' ? {
+              port: prob.?port ?? applicationPort
+            } : null
+            httpGet: prob.scheme == 'HTTP' ? {
               port: applicationPort
-              path: prob.path
-              scheme: 'HTTP'
-            }
+              path: prob.?path ?? '/'
+              scheme: prob.scheme
+            } : null
           }]
         }
       ]

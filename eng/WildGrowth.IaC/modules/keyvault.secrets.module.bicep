@@ -22,12 +22,12 @@ param secrets KeyValueType[]
 @description('Resource tags')
 param tags object = {}
 
-resource keyVault 'Microsoft.KeyVault/vaults@2024-11-01' existing = {
+resource keyVault 'Microsoft.KeyVault/vaults@2024-12-01-preview' existing = {
   name: keyVaultName
 }
 
 @batchSize(1)
-resource keyVaultSecret 'Microsoft.KeyVault/vaults/secrets@2024-11-01' = [for secret in secrets: {
+resource keyVaultSecret 'Microsoft.KeyVault/vaults/secrets@2024-12-01-preview' = [for secret in secrets: {
   parent: keyVault
   name: secret.name
   tags: tags

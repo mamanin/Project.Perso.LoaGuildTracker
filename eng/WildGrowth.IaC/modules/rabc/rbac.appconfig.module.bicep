@@ -21,7 +21,7 @@ param principalId string
 @description('The roles to assign to the principal')
 param roles RbacRoleType[]
 
-resource appConfig 'Microsoft.AppConfiguration/configurationStores@2024-05-01' existing = {
+resource appConfig 'Microsoft.AppConfiguration/configurationStores@2025-02-01-preview' existing = {
   name: name
 }
 

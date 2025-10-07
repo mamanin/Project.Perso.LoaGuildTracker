@@ -34,7 +34,7 @@ param tags object = {}
 ])
 param sku string = 'Basic'
 
-resource serviceBusNamespace 'Microsoft.ServiceBus/namespaces@2024-01-01' = {
+resource serviceBusNamespace 'Microsoft.ServiceBus/namespaces@2025-05-01-preview' = {
   name: BuildResourceName(prefix, 'sbn', number)
   location: location
   sku: {

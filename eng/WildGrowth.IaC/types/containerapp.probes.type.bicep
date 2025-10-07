@@ -4,8 +4,14 @@ type ContainerAppProbesType = {
   @description('Type of the probe')
   type: 'StartUp' | 'Liveness' | 'Readiness'
 
-  @description('Path for the probe')
-  path: string
+  @description('Probe scheme - determines probe type')
+  scheme: 'HTTP' | 'TCP'
+
+  @description('Port for TCP probe')
+  port: int?
+  
+  @description('Path for HTTP probe')
+  path: string?
 
   @description('Period in seconds between probe checks')
   period: int

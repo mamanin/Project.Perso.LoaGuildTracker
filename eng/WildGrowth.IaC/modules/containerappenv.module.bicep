@@ -29,11 +29,18 @@ param tags object = {}
 @description('Log Analytics workspace name')
 param logAnalyticsWorkspaceName string
 
-resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2023-09-01' existing = {
+@description('Enable OpenTelemetry endpoints')
+param enableOTelEndpoints bool = false
+
+@description('Application Insights Connection String (optional, required if OpenTelemetry is enabled)')
+@secure()
+param appInsightsConnectionString string = ''
+
+resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2025-02-01' existing = {
   name: logAnalyticsWorkspaceName
 }
 
-resource containerAppEnvironment 'Microsoft.App/managedEnvironments@2024-03-01' = {
+resource containerAppEnvironment 'Microsoft.App/managedEnvironments@2025-02-02-preview' = {
   name: BuildResourceName(prefix, 'ace', number)
   location: location
   tags: tags
@@ -52,6 +59,23 @@ resource containerAppEnvironment 'Microsoft.App/managedEnvironments@2024-03-01' 
         workloadProfileType: 'Consumption'
       }
     ]
+    appInsightsConfiguration: {
+      connectionString: appInsightsConnectionString
+    }
+    openTelemetryConfiguration: enableOTelEndpoints
+      ? {
+          tracesConfiguration: {
+            destinations: [
+              'appInsights'
+            ]
+          }
+          logsConfiguration: {
+            destinations: [
+              'appInsights'
+            ]
+          }
+        }
+      : null
   }
 }
 

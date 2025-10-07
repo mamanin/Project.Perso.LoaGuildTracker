@@ -21,7 +21,7 @@ param principalId string
 @description('The roles to assign to the principal')
 param roles RbacRoleType[]
 
-resource keyVault 'Microsoft.KeyVault/vaults@2024-11-01' existing = {
+resource keyVault 'Microsoft.KeyVault/vaults@2024-12-01-preview' existing = {
   name: name
 }
 

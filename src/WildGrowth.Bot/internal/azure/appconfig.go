@@ -6,7 +6,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
 	"github.com/Azure/azure-sdk-for-go/sdk/data/azappconfig"
 )
 
@@ -17,8 +16,8 @@ type ConfigService struct {
 }
 
 // NewConfigService creates a new instance of ConfigService
-func NewConfigService(credentials *azidentity.DefaultAzureCredential, endpoint string) (*ConfigService, error) {
-	client, err := azappconfig.NewClient(endpoint, credentials, nil)
+func NewConfigService(credentials *IdentityCredentials, endpoint string) (*ConfigService, error) {
+	client, err := azappconfig.NewClient(endpoint, credentials.credential, nil)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create App Configuration client: %w", err)
 	}
@@ -60,16 +59,16 @@ func (cs *ConfigService) GetConfigurationsByPrefix(ctx context.Context, prefix s
 // processSettingsPage processes a page of settings and adds them to the results map
 func (cs *ConfigService) processSettingsPage(ctx context.Context, settings []azappconfig.Setting, prefix string, results map[string]string) error {
 	for _, setting := range settings {
-		if err := cs.processSingleSetting(ctx, setting, prefix, results); err != nil {
+		if err := cs.processSetting(ctx, setting, prefix, results); err != nil {
 			return err
 		}
 	}
 	return nil
 }
 
-// processSingleSetting processes a single setting and adds it to the results map
-func (cs *ConfigService) processSingleSetting(ctx context.Context, setting azappconfig.Setting, prefix string, results map[string]string) error {
-	if setting.Key == nil || setting.Value == nil {
+// processSetting processes a single setting and adds it to the results map
+func (cs *ConfigService) processSetting(ctx context.Context, setting azappconfig.Setting, prefix string, results map[string]string) error {
+	if setting.Key == nil {
 		return nil
 	}
 

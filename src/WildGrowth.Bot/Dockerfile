@@ -1,4 +1,4 @@
-FROM golang:1.25.1-alpine3.22 AS builder
+FROM golang:1.25.1-alpine AS builder
 ENV CGO_ENABLED=0 \
     GOOS=linux \
     GOARCH=amd64
@@ -18,5 +18,5 @@ COPY --from=builder /app/bot .
 RUN chown -R appuser:appgroup /app
 
 USER appuser
-EXPOSE 8080
+EXPOSE 8080 8081
 CMD ["./bot"]

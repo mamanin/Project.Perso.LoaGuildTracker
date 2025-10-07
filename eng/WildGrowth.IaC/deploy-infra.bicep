@@ -160,6 +160,8 @@ module containerAppEnvironment './modules/containerappenv.module.bicep' = {
     location: location
     tags: tags
     logAnalyticsWorkspaceName: logAnalytics.outputs.name
+    enableOTelEndpoints: true
+    appInsightsConnectionString: appInsights.outputs.connectionString
   }
 }
 

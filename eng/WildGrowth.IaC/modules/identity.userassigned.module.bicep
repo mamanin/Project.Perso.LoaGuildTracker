@@ -26,7 +26,7 @@ param location string = resourceGroup().location
 @description('Resource tags')
 param tags object = {}
 
-resource apiIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
+resource apiIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2025-01-31-preview' = {
   name: BuildResourceName(prefix, 'uai', number)
   location: location
   tags: tags

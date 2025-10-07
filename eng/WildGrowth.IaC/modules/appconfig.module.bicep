@@ -34,7 +34,7 @@ param tags object = {}
 ])
 param sku string = 'Standard'
 
-resource appConfig 'Microsoft.AppConfiguration/configurationStores@2024-05-01' = {
+resource appConfig 'Microsoft.AppConfiguration/configurationStores@2025-02-01-preview' = {
   name: BuildResourceName(prefix, 'cfg', number)
   location: location
   sku: {

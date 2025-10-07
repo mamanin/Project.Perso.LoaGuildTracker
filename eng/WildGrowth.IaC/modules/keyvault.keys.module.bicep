@@ -20,11 +20,11 @@ param keys KeyVaultKeyType[] = []
 @description('Resource tags')
 param tags object = {}
 
-resource keyVault 'Microsoft.KeyVault/vaults@2024-11-01' existing = {
+resource keyVault 'Microsoft.KeyVault/vaults@2024-12-01-preview' existing = {
   name: keyVaultName
 }
 
-resource keyVaultKey 'Microsoft.KeyVault/vaults/keys@2024-11-01' = [for key in keys: {
+resource keyVaultKey 'Microsoft.KeyVault/vaults/keys@2024-12-01-preview' = [for key in keys: {
   parent: keyVault
   name: key.name
   tags: tags

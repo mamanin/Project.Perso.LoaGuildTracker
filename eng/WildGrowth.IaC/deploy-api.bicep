@@ -44,46 +44,46 @@ var tags = {
 // Retrieving existing resources
 // -----------------------------------------------------------------------
 
-resource appConfig 'Microsoft.AppConfiguration/configurationStores@2024-05-01' existing = {
+resource appConfig 'Microsoft.AppConfiguration/configurationStores@2025-02-01-preview' existing = {
   name: BuildResourceName(prefix, 'cfg', '001')
 }
 
-resource containerRegistry 'Microsoft.ContainerRegistry/registries@2023-07-01' existing = {
+resource containerRegistry 'Microsoft.ContainerRegistry/registries@2025-05-01-preview' existing = {
   name: BuildResourceName(prefix, 'acr', '001')
 }
 
-resource cosmosDb 'Microsoft.DocumentDB/databaseAccounts@2024-11-15' existing = {
+resource cosmosDb 'Microsoft.DocumentDB/databaseAccounts@2025-05-01-preview' existing = {
   name: BuildResourceName(prefix, 'cdb', '001')
 }
 
-resource database 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases@2024-11-15' existing = {
+resource database 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases@2025-05-01-preview' existing = {
   parent: cosmosDb
   name: 'WildGrowth'
 }
 
-resource configurationsContainer 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers@2024-11-15' existing = {
+resource configurationsContainer 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers@2025-05-01-preview' existing = {
   parent: database
   name: 'Configurations'
 }
 
-resource appDataContainer 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers@2024-11-15' existing = {
+resource appDataContainer 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers@2025-05-01-preview' existing = {
   parent: database
   name: 'AppData'
 }
 
-resource keyVault 'Microsoft.KeyVault/vaults@2024-11-01' existing = {
+resource keyVault 'Microsoft.KeyVault/vaults@2024-12-01-preview' existing = {
   name: BuildResourceName(prefix, 'kvt', '001')
 }
 
-resource serviceBus 'Microsoft.ServiceBus/namespaces@2024-01-01' existing = {
+resource serviceBus 'Microsoft.ServiceBus/namespaces@2025-05-01-preview' existing = {
   name: BuildResourceName(prefix, 'sbn', '001')
 }
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2024-01-01' existing = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2025-01-01' existing = {
   name: BuildResourceName(prefix, 'sto', '001')
 }
 
-resource webPubSub 'Microsoft.SignalRService/webPubSub@2024-03-01' existing = {
+resource webPubSub 'Microsoft.SignalRService/webPubSub@2025-01-01-preview' existing = {
   name: BuildResourceName(prefix, 'wps', '001')
 }
 
@@ -284,11 +284,13 @@ module containerAppBackend './modules/containerapp.module.bicep' = {
     probes: [
       {
         type: 'StartUp'
+        scheme: 'HTTP'
         path: '/healthz/startup'
         period: 5
       }
       {
         type: 'Liveness'
+        scheme: 'HTTP'
         path: '/healthz/liveness'
         period: 90
       }

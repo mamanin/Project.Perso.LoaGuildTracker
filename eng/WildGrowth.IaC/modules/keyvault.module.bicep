@@ -33,7 +33,7 @@ param tags object = {}
 ])
 param skuName string = 'standard'
 
-resource keyVault 'Microsoft.KeyVault/vaults@2024-11-01' = {
+resource keyVault 'Microsoft.KeyVault/vaults@2024-12-01-preview' = {
   name: BuildResourceName(prefix, 'kvt', number)
   location: location
   tags: tags

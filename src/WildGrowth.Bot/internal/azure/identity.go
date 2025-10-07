@@ -8,7 +8,7 @@ import (
 
 // IdentityCredentials provides Azure identity credentials
 type IdentityCredentials struct {
-	Default *azidentity.DefaultAzureCredential
+	credential *azidentity.DefaultAzureCredential
 }
 
 // NewIdentityCredentials retrieves Azure identity credentials using DefaultAzureCredential
@@ -19,6 +19,6 @@ func NewIdentityCredentials() (*IdentityCredentials, error) {
 	}
 
 	return &IdentityCredentials{
-		Default: credentials,
+		credential: credentials,
 	}, nil
 }

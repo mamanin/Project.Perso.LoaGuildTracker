@@ -1,4 +1,4 @@
-FROM node:24-alpine3.21 AS build
+FROM node:24-alpine AS build
 WORKDIR /app
 COPY src/WildGrowth.Client/wildgrowth-client/package*.json ./
 RUN npm install

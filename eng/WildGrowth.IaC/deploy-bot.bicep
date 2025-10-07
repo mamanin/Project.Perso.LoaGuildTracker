@@ -37,19 +37,19 @@ var tags = {
 // Retrieving existing resources
 // -----------------------------------------------------------------------
 
-resource appConfig 'Microsoft.AppConfiguration/configurationStores@2024-05-01' existing = {
+resource appConfig 'Microsoft.AppConfiguration/configurationStores@2025-02-01-preview' existing = {
   name: BuildResourceName(prefix, 'cfg', '001')
 }
 
-resource containerRegistry 'Microsoft.ContainerRegistry/registries@2023-07-01' existing = {
+resource containerRegistry 'Microsoft.ContainerRegistry/registries@2025-05-01-preview' existing = {
   name: BuildResourceName(prefix, 'acr', '001')
 }
 
-resource keyVault 'Microsoft.KeyVault/vaults@2024-11-01' existing = {
+resource keyVault 'Microsoft.KeyVault/vaults@2024-12-01-preview' existing = {
   name: BuildResourceName(prefix, 'kvt', '001')
 }
 
-resource serviceBus 'Microsoft.ServiceBus/namespaces@2024-01-01' existing = {
+resource serviceBus 'Microsoft.ServiceBus/namespaces@2025-05-01-preview' existing = {
   name: BuildResourceName(prefix, 'sbn', '001')
 }
 
@@ -144,8 +144,11 @@ module containerAppBot './modules/containerapp.module.bicep' = {
     containerServer: containerRegistry.properties.loginServer
     containerImage: '/wildgrowth/bot:${version}'
     applicationPort: 8080
-    // Bot requires at least 1 replica to function properly
+    // Bot requires at 1 replica to function properly 
+    // - if less the bot will not respond to events 
+    // - if more it will respond multiple times
     minReplicas: 1
+    maxReplicas: 1
     env: [
       {
         name: 'AZURE_TENANT_ID'
@@ -158,6 +161,41 @@ module containerAppBot './modules/containerapp.module.bicep' = {
       {
         name: 'AZURE_APP_CONFIG_ENDPOINT'
         value: appConfig.properties.endpoint
+      }
+
+      // OpenTelemetry settings
+      // OTEL_EXPORTER_OTLP_ENDPOINT and OTEL_EXPORTER_OTLP_PROTOCOL are added automatically by the container environment
+      // https://learn.microsoft.com/en-us/azure/container-apps/opentelemetry-agents?tabs=bicep%2Carm-example#environment-variables
+      // But we still need to override OTEL_EXPORTER_OTLP_ENDPOINT to remove the `http://` prefix for the go.opentelemetry.io library to work correctly 
+      {
+        name: 'OTEL_EXPORTER_OTLP_ENDPOINT'
+        value: 'k8se-otel.k8se-apps.svc.cluster.local:4317'
+      }
+      {
+        name: 'OTEL_ENABLED'
+        value: 'true'
+      }
+      {
+        name: 'OTEL_SERVICE_NAME'
+        value: 'wildgrowth-bot'
+      }
+      {
+        name: 'OTEL_SERVICE_VERSION'
+        value: version
+      }
+    ]
+    probes: [
+      {
+        type: 'StartUp'
+        scheme: 'TCP'
+        port: 8080
+        period: 10
+      }
+      {
+        type: 'Liveness'
+        scheme: 'TCP'
+        port: 8081
+        period: 30
       }
     ]
   }
@@ -194,6 +232,16 @@ module appConfigBotConfigurations './modules/appconfig.keyvalues.module.bicep' =
       {
         name: 'ServiceBus:EventNotifyQueueName'
         value: 'event-notify'
+      }
+
+      // Health probe settings
+      {
+        name: 'Health:StartupPort'
+        value: '8080'
+      }
+      {
+        name: 'Health:LivenessPort'
+        value: '8081'
       }
     ]
   }

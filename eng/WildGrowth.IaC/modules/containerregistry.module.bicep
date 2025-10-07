@@ -34,7 +34,7 @@ param tags object = {}
 ])
 param sku string = 'Basic'
 
-resource containerRegistry 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
+resource containerRegistry 'Microsoft.ContainerRegistry/registries@2025-05-01-preview' = {
   name: BuildResourceName(prefix, 'acr', number)
   location: location
   sku: {
