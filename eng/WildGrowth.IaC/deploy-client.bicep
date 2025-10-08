@@ -148,6 +148,14 @@ module containerAppFrontend './modules/containerapp.module.bicep' = {
         value: 'https://${b2cAuthenticationName}.b2clogin.com/${b2cAuthenticationName}.onmicrosoft.com/${b2cAuthenticationDiscordPolicy}'
       }
     ]
+    probes: [
+      {
+        type: 'Liveness'
+        scheme: 'HTTP'
+        path: '/healthz/liveness'
+        period: 90
+      }
+    ]
   }
 }
 
