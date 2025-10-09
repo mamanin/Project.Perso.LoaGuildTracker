@@ -1,22 +1,22 @@
-package bot
+package discord
 
 import (
 	"fmt"
-	"wildgrowth/bot/internal/bot/handlers"
 	"wildgrowth/bot/internal/config"
+	"wildgrowth/bot/internal/discord/handlers"
 	"wildgrowth/bot/internal/observability"
 
 	"github.com/bwmarrin/discordgo"
 )
 
-// Bot represents the Discord bot instance
+// Bot represents the Discord bot instance.
 type Bot struct {
 	session *discordgo.Session
 	config  *config.Config
 	logger  *observability.LogSink
 }
 
-// NewBot creates a new Bot instance with the provided configuration
+// NewBot creates a new Bot instance with the provided configuration.
 func NewBot(cfg *config.Config, log *observability.LogSink) (*Bot, error) {
 	session, err := discordgo.New("Bot " + cfg.Discord.Token)
 	if err != nil {
@@ -34,7 +34,7 @@ func NewBot(cfg *config.Config, log *observability.LogSink) (*Bot, error) {
 	}, nil
 }
 
-// Start starts the bot and opens the websocket connection
+// Start starts the bot and opens the websocket connection.
 func (b *Bot) Start() error {
 	b.session.AddHandler(func(s *discordgo.Session, m *discordgo.MessageCreate) {
 		handlers.HandleMessage(s, m, b.config, b.logger)
@@ -48,7 +48,7 @@ func (b *Bot) Start() error {
 	return nil
 }
 
-// Stop gracefully stops the bot
+// Stop gracefully stops the bot.
 func (b *Bot) Stop() error {
 	if b.session == nil {
 		return nil
@@ -62,7 +62,7 @@ func (b *Bot) Stop() error {
 	return nil
 }
 
-// Session returns the Discord session for advanced usage
+// Session returns the Discord session for advanced usage.
 func (b *Bot) Session() *discordgo.Session {
 	return b.session
 }

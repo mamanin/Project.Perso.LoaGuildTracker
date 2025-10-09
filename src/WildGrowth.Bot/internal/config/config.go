@@ -1,7 +1,6 @@
 package config
 
 import (
-	"context"
 	"errors"
 	"fmt"
 	"os"
@@ -22,48 +21,48 @@ const (
 	ServiceBusEventCommandQueueNameKey = "ServiceBus:EventCommandQueueName"
 )
 
-// Config holds the entire configuration for the application
+// Config holds the entire configuration for the application.
 type Config struct {
 	Discord    DiscordConfig
 	ServiceBus ServiceBusConfig
 }
 
-// DiscordConfig holds the configuration for Discord
+// DiscordConfig holds the configuration for Discord.
 type DiscordConfig struct {
 	Token     string
 	BotPrefix string
 }
 
-// ServiceBusConfig holds the configuration for Azure Service Bus
+// ServiceBusConfig holds the configuration for Azure Service Bus.
 type ServiceBusConfig struct {
 	Endpoint              string
 	EventNotifyQueueName  string
 	EventCommandQueueName string
 }
 
-// configField represents a configuration field names
+// configField represents a configuration field names.
 type configField struct {
 	key string
 }
 
-// Load loads configuration from environment variables and Azure App Configuration
-func Load(ctx context.Context, credential *azure.IdentityCredentials) (*Config, error) {
-	appConfigEndpoint := strings.TrimSpace(os.Getenv(AppConfigEndpointKey))
-	if appConfigEndpoint == "" {
+// Load loads configuration from environment variables and Azure App Configuration.
+func Load(cred azure.IdentityCredentials) (*Config, error) {
+	endpoint := strings.TrimSpace(os.Getenv(AppConfigEndpointKey))
+	if endpoint == "" {
 		return nil, fmt.Errorf("environment variable %s is required but not set", AppConfigEndpointKey)
 	}
 
-	configService, err := azure.NewConfigService(credential, appConfigEndpoint)
+	s, err := azure.NewConfigService(cred, endpoint)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create Azure App Configuration service: %w", err)
 	}
 
-	configMap, err := configService.GetConfigurationsByPrefix(ctx, AppConfigPrefix)
+	c, err := s.GetConfigByPrefix(AppConfigPrefix)
 	if err != nil {
 		return nil, fmt.Errorf("failed to retrieve configurations from Azure App Configuration: %w", err)
 	}
 
-	config, err := mapToConfig(configMap)
+	config, err := mapToConfig(c)
 	if err != nil {
 		return nil, fmt.Errorf("failed to parse configuration: %w", err)
 	}
@@ -71,32 +70,32 @@ func Load(ctx context.Context, credential *azure.IdentityCredentials) (*Config, 
 	return config, nil
 }
 
-// mapToConfig maps the configuration map to the Config struct
-func mapToConfig(configMap map[string]string) (*Config, error) {
-	discordConfig, err := mapToDiscordConfig(configMap)
+// mapToConfig maps the configuration map to the Config struct.
+func mapToConfig(c map[string]string) (*Config, error) {
+	dc, err := mapToDiscordConfig(c)
 	if err != nil {
 		return nil, fmt.Errorf("failed to map Discord configuration: %w", err)
 	}
 
-	serviceBusConfig, err := mapToServiceBusConfig(configMap)
+	sbc, err := mapToServiceBusConfig(c)
 	if err != nil {
 		return nil, fmt.Errorf("failed to map ServiceBus configuration: %w", err)
 	}
 
 	return &Config{
-		Discord:    discordConfig,
-		ServiceBus: serviceBusConfig,
+		Discord:    dc,
+		ServiceBus: sbc,
 	}, nil
 }
 
-// mapToDiscordConfig maps the Discord configuration from the config map
-func mapToDiscordConfig(configMap map[string]string) (DiscordConfig, error) {
-	fields := map[string]configField{
+// mapToDiscordConfig maps the Discord configuration from the config map.
+func mapToDiscordConfig(c map[string]string) (DiscordConfig, error) {
+	cf := map[string]configField{
 		"token":     {key: DiscordTokenKey},
 		"botPrefix": {key: DiscordBotPrefixKey},
 	}
 
-	values, err := validateAndExtractFields(configMap, fields)
+	values, err := validateAndExtractFields(c, cf)
 	if err != nil {
 		return DiscordConfig{}, err
 	}
@@ -107,15 +106,15 @@ func mapToDiscordConfig(configMap map[string]string) (DiscordConfig, error) {
 	}, nil
 }
 
-// mapToServiceBusConfig maps the Service Bus configuration from the config map
-func mapToServiceBusConfig(configMap map[string]string) (ServiceBusConfig, error) {
-	fields := map[string]configField{
+// mapToServiceBusConfig maps the Service Bus configuration from the config map.
+func mapToServiceBusConfig(c map[string]string) (ServiceBusConfig, error) {
+	cf := map[string]configField{
 		"endpoint":              {key: ServiceBusEndpointKey},
 		"eventNotifyQueueName":  {key: ServiceBusEventNotifyQueueNameKey},
 		"eventCommandQueueName": {key: ServiceBusEventCommandQueueNameKey},
 	}
 
-	values, err := validateAndExtractFields(configMap, fields)
+	values, err := validateAndExtractFields(c, cf)
 	if err != nil {
 		return ServiceBusConfig{}, err
 	}
@@ -127,13 +126,13 @@ func mapToServiceBusConfig(configMap map[string]string) (ServiceBusConfig, error
 	}, nil
 }
 
-// validateAndExtractFields validates and extracts configuration values
-func validateAndExtractFields(configMap map[string]string, fields map[string]configField) (map[string]string, error) {
+// validateAndExtractFields validates and extracts configuration values.
+func validateAndExtractFields(c map[string]string, cf map[string]configField) (map[string]string, error) {
 	var validationErrors []error
-	values := make(map[string]string)
+	values := make(map[string]string, len(cf))
 
-	for fieldName, field := range fields {
-		value, exists := configMap[field.key]
+	for name, field := range cf {
+		value, exists := c[field.key]
 
 		if !exists || strings.TrimSpace(value) == "" {
 			validationErrors = append(validationErrors,
@@ -142,7 +141,7 @@ func validateAndExtractFields(configMap map[string]string, fields map[string]con
 			continue
 		}
 
-		values[fieldName] = value
+		values[name] = value
 	}
 
 	if len(validationErrors) > 0 {

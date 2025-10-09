@@ -283,7 +283,7 @@ module containerAppBackend './modules/containerapp.module.bicep' = {
     ]
     probes: [
       {
-        type: 'StartUp'
+        type: 'Startup'
         scheme: 'HTTP'
         path: '/healthz/startup'
         period: 5

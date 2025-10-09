@@ -186,7 +186,7 @@ module containerAppBot './modules/containerapp.module.bicep' = {
     ]
     probes: [
       {
-        type: 'StartUp'
+        type: 'Startup'
         scheme: 'TCP'
         port: 8080
         period: 10

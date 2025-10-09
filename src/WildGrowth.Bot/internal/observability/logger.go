@@ -10,7 +10,6 @@ import (
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc"
 	"go.opentelemetry.io/otel/log"
-	"go.opentelemetry.io/otel/log/global"
 	sdklog "go.opentelemetry.io/otel/sdk/log"
 	"go.opentelemetry.io/otel/sdk/resource"
 	semconv "go.opentelemetry.io/otel/semconv/v1.37.0"
@@ -33,8 +32,7 @@ type LogSink struct {
 
 // logConfig holds configuration for the OpenTelemetry logger.
 type logConfig struct {
-	// otelEnabled indicates whether OpenTelemetry logging is enabled (used for local testing).
-	otelEnabled    bool
+	otelEnabled    bool // otelEnabled indicates whether OpenTelemetry logging is enabled (used for local testing).
 	endpoint       string
 	serviceName    string
 	serviceVersion string
@@ -42,15 +40,15 @@ type logConfig struct {
 
 // NewOtelLogger initializes an OpenTelemetry logger for logs only, using environment variables.
 func NewOtelLogger(ctx context.Context) (*LogSink, error) {
-	config, err := loadConfig()
+	cfg, err := loadConfig()
 	if err != nil {
 		return nil, fmt.Errorf("failed to load config file: %w", err)
 	}
 
 	res, err := resource.New(ctx,
 		resource.WithAttributes(
-			attribute.String("service.name", config.serviceName),
-			attribute.String("service.version", config.serviceVersion),
+			attribute.String("service.name", cfg.serviceName),
+			attribute.String("service.version", cfg.serviceVersion),
 		),
 	)
 	if err != nil {
@@ -58,7 +56,7 @@ func NewOtelLogger(ctx context.Context) (*LogSink, error) {
 	}
 
 	exporter, err := otlploggrpc.New(ctx,
-		otlploggrpc.WithEndpoint(config.endpoint),
+		otlploggrpc.WithEndpoint(cfg.endpoint),
 		otlploggrpc.WithInsecure(),
 	)
 	if err != nil {
@@ -70,30 +68,29 @@ func NewOtelLogger(ctx context.Context) (*LogSink, error) {
 		sdklog.WithResource(res),
 	)
 
-	logger := provider.Logger(config.serviceName)
+	logger := provider.Logger(cfg.serviceName)
 	logger.Enabled(ctx, log.EnabledParameters{Severity: log.SeverityInfo})
 
-	global.SetLoggerProvider(provider)
-
 	return &LogSink{
-		config:   config,
+		config:   cfg,
 		provider: provider,
 		logger:   logger,
 		ctx:      ctx,
 	}, nil
 }
 
+// loadConfig loads otel configuration from environment variables.
 func loadConfig() (logConfig, error) {
-	endpoint := os.Getenv(OtelExporterOtelEndpointKey)
-	serviceName := os.Getenv(OtelServiceNameKey)
-	serviceVersion := os.Getenv(OtelServiceVersionKey)
-	otelEnabled := os.Getenv(OtelEnabled)
+	endpoint := strings.TrimSpace(os.Getenv(OtelExporterOtelEndpointKey))
+	serviceName := strings.TrimSpace(os.Getenv(OtelServiceNameKey))
+	serviceVersion := strings.TrimSpace(os.Getenv(OtelServiceVersionKey))
+	otelEnabled := strings.TrimSpace(os.Getenv(OtelEnabled))
 
-	if strings.TrimSpace(endpoint) == "" {
+	if len(endpoint) == 0 {
 		return logConfig{}, fmt.Errorf("environment variable %s is required but not set", OtelExporterOtelEndpointKey)
 	}
 
-	if strings.TrimSpace(serviceName) == "" {
+	if len(serviceName) == 0 {
 		return logConfig{}, fmt.Errorf("environment variable %s is required but not set", OtelServiceNameKey)
 	}
 
@@ -127,22 +124,27 @@ func (ls *LogSink) emit(severity log.Severity, err error, format string, args ..
 	ls.logger.Emit(ls.ctx, record)
 }
 
+// Debug logs a debug-level message.
 func (ls *LogSink) Debug(format string, args ...interface{}) {
 	ls.emit(log.SeverityDebug, nil, format, args...)
 }
 
+// Info logs an info-level message.
 func (ls *LogSink) Info(format string, args ...interface{}) {
 	ls.emit(log.SeverityInfo, nil, format, args...)
 }
 
+// Warn logs a warning-level message.
 func (ls *LogSink) Warn(format string, args ...interface{}) {
 	ls.emit(log.SeverityWarn, nil, format, args...)
 }
 
+// Error logs an error-level message along with an error.
 func (ls *LogSink) Error(err error, format string, args ...interface{}) {
 	ls.emit(log.SeverityError, err, format, args...)
 }
 
+// Fatal logs a fatal-level message along with an error and exits the application.
 func (ls *LogSink) Fatal(err error, format string, args ...interface{}) {
 	ls.emit(log.SeverityFatal, err, format, args...)
 	os.Exit(1)

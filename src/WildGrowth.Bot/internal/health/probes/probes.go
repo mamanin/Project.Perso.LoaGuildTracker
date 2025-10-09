@@ -10,19 +10,17 @@ import (
 	"wildgrowth/bot/internal/observability"
 )
 
-// ProbeStatus represents the current status of a probe
+// ProbeStatus represents the current status of a probe.
 type ProbeStatus int
 
 const (
-	// ProbeStatusNotReady indicates the probe is not ready to serve traffic
-	ProbeStatusNotReady ProbeStatus = iota
-	// ProbeStatusReady indicates the probe is ready and healthy
-	ProbeStatusReady
-	// ProbeStatusFailed indicates the probe has failed
-	ProbeStatusFailed
+	_                   ProbeStatus = iota
+	ProbeStatusNotReady             // ProbeStatusNotReady indicates the probe is not ready to serve traffic.
+	ProbeStatusReady                // ProbeStatusReady indicates the probe is ready and healthy.
+	ProbeStatusFailed               // ProbeStatusFailed indicates the probe has failed.
 )
 
-// String returns a string representation of the probe status
+// String returns a string representation of the probe status.
 func (s ProbeStatus) String() string {
 	switch s {
 	case ProbeStatusNotReady:
@@ -36,17 +34,17 @@ func (s ProbeStatus) String() string {
 	}
 }
 
-// HealthProbe defines the common interface for all health probes
+// HealthProbe defines the common interface for all health probes.
 type HealthProbe interface {
+	Name() string
+	Status() ProbeStatus
 	Start(ctx context.Context) error
 	Stop() error
-	Name() string
-	GetStatus() ProbeStatus
-	MarkReady()
-	MarkFailed()
+	SetReady()
+	SetFailed()
 }
 
-// Probe represents a generic health check probe
+// Probe represents a generic health check probe.
 type Probe struct {
 	HealthProbe
 
@@ -58,41 +56,49 @@ type Probe struct {
 	logger   *observability.LogSink
 }
 
-// NewProbe creates a new probe instance
-func NewProbe(name string, port int, logger *observability.LogSink) *Probe {
+// NewProbe creates a new probe instance.
+func NewProbe(name string, port int, log *observability.LogSink) *Probe {
 	return &Probe{
 		name:   name,
 		port:   port,
 		status: ProbeStatusNotReady,
-		logger: logger,
+		logger: log,
 	}
 }
 
-// SetStatus updates the probe status thread-safely
-func (p *Probe) SetStatus(status ProbeStatus) {
-	p.mu.Lock()
-	defer p.mu.Unlock()
-
-	oldStatus := p.status
-	p.status = status
-
-	if oldStatus == status {
-		return
-	}
-
-	p.logger.Info("Probe %s status changed from %s to %s", p.name, oldStatus.String(), status.String())
+// Name returns the probe name.
+func (p *Probe) Name() string {
+	return p.name
 }
 
-// GetStatus returns the current probe status thread-safely
-func (p *Probe) GetStatus() ProbeStatus {
+// Status returns the current probe status thread-safely.
+func (p *Probe) Status() ProbeStatus {
 	p.mu.RLock()
 	defer p.mu.RUnlock()
 
 	return p.status
 }
 
-// Start begins listening on the probe's TCP port and handles incoming connections
+// SetStatus updates the probe status thread-safely.
+func (p *Probe) SetStatus(s ProbeStatus) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+
+	oldStatus := p.status
+
+	if oldStatus == s {
+		return
+	}
+
+	p.status = s
+	p.logger.Info("Probe %s status changed from %s to %s", p.name, oldStatus.String(), s.String())
+}
+
+// Start begins listening on the probe's TCP port and handles incoming connections.
 func (p *Probe) Start(ctx context.Context) error {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+
 	addr := fmt.Sprintf(":%d", p.port)
 	listener, err := net.Listen("tcp", addr)
 	if err != nil {
@@ -100,23 +106,30 @@ func (p *Probe) Start(ctx context.Context) error {
 	}
 
 	p.listener = listener
-	p.logger.Info("%s probe started on port %d", p.name, p.port)
+
+	p.logger.Info("Started probe: %s on port : %d", p.name, p.port)
 	go p.acceptConnections(ctx)
 
 	return nil
 }
 
-// Stop gracefully stops the probe
+// Stop gracefully stops the probe.
 func (p *Probe) Stop() error {
-	if p.listener == nil {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+
+	listener := p.listener
+	p.listener = nil
+
+	if listener == nil {
 		return nil
 	}
 
-	p.logger.Info("Stopping %s probe", p.name)
-	return p.listener.Close()
+	p.logger.Info("Stopped probe: %s", p.name)
+	return listener.Close()
 }
 
-// acceptConnections handles incoming probe connections
+// acceptConnections handles incoming probe connections.
 func (p *Probe) acceptConnections(ctx context.Context) {
 	for {
 		select {
@@ -152,7 +165,7 @@ func (p *Probe) acceptConnections(ctx context.Context) {
 	}
 }
 
-// handleConnection processes a single probe connection
+// handleConnection processes a single probe connection.
 func (p *Probe) handleConnection(conn net.Conn) {
 	defer func(conn net.Conn) {
 		err := conn.Close()
@@ -167,7 +180,7 @@ func (p *Probe) handleConnection(conn net.Conn) {
 	}
 
 	var response string
-	switch p.GetStatus() {
+	switch p.Status() {
 	case ProbeStatusReady:
 		response = "OK\n"
 	case ProbeStatusNotReady:
@@ -185,9 +198,4 @@ func (p *Probe) handleConnection(conn net.Conn) {
 	}
 
 	p.logger.Info("%s probe responding with status: %s", p.name, response)
-}
-
-// Name returns the probe name
-func (p *Probe) Name() string {
-	return p.name
 }

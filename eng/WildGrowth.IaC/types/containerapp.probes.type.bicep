@@ -2,7 +2,7 @@
 @export()
 type ContainerAppProbesType = {
   @description('Type of the probe')
-  type: 'StartUp' | 'Liveness' | 'Readiness'
+  type: 'Startup' | 'Liveness' | 'Readiness'
 
   @description('Probe scheme - determines probe type')
   scheme: 'HTTP' | 'TCP'
