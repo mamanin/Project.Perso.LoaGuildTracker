@@ -24,7 +24,7 @@ jobs:
         workingDirectory: "${{ parameters.clientPath }}"
 
       # Run biome linter for code quality checks
-      - script: npm run lint check
+      - script: npm run lint-check
         displayName: "Run biome linter"
         workingDirectory: "${{ parameters.clientPath }}"
 
