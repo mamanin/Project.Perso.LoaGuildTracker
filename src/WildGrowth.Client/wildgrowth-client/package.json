@@ -6,7 +6,7 @@
 	"scripts": {
 		"dev": "vite",
 		"build": "tsc -b && vite build",
-		"lint run": "biome check --write",
+		"lint apply": "biome check --write",
 		"lint check": "biome check",
 		"packages-check": "npx npm-check-updates"
 	},
