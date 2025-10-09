@@ -17,7 +17,10 @@
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"recommended": true
+			"recommended": true,
+			"nursery": {
+				"useSortedClasses": "error"
+			}
 		},
 		"domains": {
 			"react": "all"
@@ -26,7 +29,8 @@
 	"javascript": {
 		"formatter": {
 			"quoteStyle": "single",
-			"trailingCommas": "all"
+			"trailingCommas": "all",
+			"operatorLinebreak": "before"
 		}
 	},
 	"overrides": [
@@ -38,6 +42,18 @@
 			"javascript": {
 				"formatter": {
 					"expand": "never"
+				}
+			}
+		},
+		{
+			"includes": [
+				"**/*.ts"
+			],
+			"linter": {
+				"rules": {
+					"suspicious": {
+						"noThenProperty": "off"
+					}
 				}
 			}
 		}
