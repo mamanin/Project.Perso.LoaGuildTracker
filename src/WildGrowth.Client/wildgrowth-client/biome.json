@@ -1,36 +1,42 @@
 {
 	"$schema": "https://biomejs.dev/schemas/2.2.5/schema.json",
-	"vcs": {
-		"enabled": true,
-		"clientKind": "git",
-		"useIgnoreFile": true,
-		"defaultBranch": "main"
+	"assist": {
+		"actions": {
+			"source": {
+				"organizeImports": "on",
+				"recommended": true,
+				"useSortedAttributes": "on",
+				"useSortedKeys": "on",
+				"useSortedProperties": "on"
+			}
+		},
+		"enabled": true
 	},
 	"files": {
 		"ignoreUnknown": false
 	},
 	"formatter": {
+		"expand": "always",
 		"indentStyle": "tab",
-		"lineWidth": 120,
-		"expand": "always"
-	},
-	"linter": {
-		"enabled": true,
-		"rules": {
-			"recommended": true,
-			"nursery": {
-				"useSortedClasses": "error"
-			}
-		},
-		"domains": {
-			"react": "all"
-		}
+		"lineWidth": 100
 	},
 	"javascript": {
 		"formatter": {
+			"operatorLinebreak": "before",
 			"quoteStyle": "single",
-			"trailingCommas": "all",
-			"operatorLinebreak": "before"
+			"trailingCommas": "all"
+		}
+	},
+	"linter": {
+		"domains": {
+			"react": "all"
+		},
+		"enabled": true,
+		"rules": {
+			"nursery": {
+				"useSortedClasses": "error"
+			},
+			"recommended": true
 		}
 	},
 	"overrides": [
@@ -58,13 +64,10 @@
 			}
 		}
 	],
-	"assist": {
+	"vcs": {
+		"clientKind": "git",
+		"defaultBranch": "main",
 		"enabled": true,
-		"actions": {
-			"source": {
-				"recommended": true,
-				"organizeImports": "on"
-			}
-		}
+		"useIgnoreFile": true
 	}
 }
