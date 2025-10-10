@@ -14,8 +14,7 @@ const EntityChip = (props: EntityChipProps) => {
 	return (
 		<Box
 			className={'default-shadow flex w-full flex-row items-center gap-3 rounded px-6 py-3'}
-			sx={{ backgroundColor: colorConfig.app.backgroundColor }}
-		>
+			sx={{ backgroundColor: colorConfig.app.backgroundColor }}>
 			{props.prepends && props.prepends}
 
 			<Box className={'flex w-full flex-col gap-1'}>

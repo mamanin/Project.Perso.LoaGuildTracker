@@ -29,7 +29,7 @@ const initializeApp = () => {
 			}
 
 			msalInstance.addEventCallback(
-				(event) =>
+				event =>
 					(
 						({
 							[EventType.LOGIN_FAILURE]: () => {
@@ -45,7 +45,7 @@ const initializeApp = () => {
 
 			renderApp();
 		})
-		.catch((error) => {
+		.catch(error => {
 			console.error('MSAL initialization failed:', error);
 		});
 };

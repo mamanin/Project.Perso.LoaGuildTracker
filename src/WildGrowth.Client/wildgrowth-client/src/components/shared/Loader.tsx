@@ -12,8 +12,7 @@ const Loader = (props: LoaderProps) => {
 			}
 			sx={
 				{ default: undefined, full: { height: `${props.size ?? 40}px` } }[props.width ?? 'default']
-			}
-		>
+			}>
 			<CircularProgress size={props.size ?? 40} />
 		</Box>
 	);

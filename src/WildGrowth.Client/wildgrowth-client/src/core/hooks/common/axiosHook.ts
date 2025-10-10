@@ -9,20 +9,20 @@ const useAxios = () => {
 		axios.defaults.baseURL = import.meta.env.VITE_API_URL;
 
 		axios.interceptors.request.use(
-			async (config) => {
+			async config => {
 				const token = await acquireToken();
 
 				if (token) config.headers.Authorization = `Bearer ${token}`;
 
 				return config;
 			},
-			(error) => {
+			error => {
 				return Promise.reject(error);
 			},
 		);
 
 		axios.interceptors.response.use(
-			(response) => response,
+			response => response,
 			async (error: AxiosError) => {
 				const originalRequest = error.config as AxiosRequestConfig & {
 					_retry?: boolean;

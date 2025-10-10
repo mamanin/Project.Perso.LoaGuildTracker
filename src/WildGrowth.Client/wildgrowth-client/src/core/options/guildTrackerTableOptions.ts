@@ -33,18 +33,18 @@ export const guildTrackerTableConfig = {
 } as const satisfies TableConfigModelSatisfier;
 
 export const startCol: TableColumnModel<TrackerBodyTableItemModel> = new TableColumnModel(
-	nameof<TrackerBodyTableItemModel>((x) => x.pseudo) as keyof TrackerBodyTableItemModel,
+	nameof<TrackerBodyTableItemModel>(x => x.pseudo) as keyof TrackerBodyTableItemModel,
 	'',
-	(cell) =>
+	cell =>
 		labelBuilder.build<TrackerBodyTableItemModel>(cell, tableConfig.cell['label-vertical'].builder),
 	guildTrackerTableConfig.cell['label-pseudo'].style,
 );
 
 const cols: TableColumnModel<CharacterTrackerDisplayModel>[] = [
 	new TableColumnModel(
-		nameof<CharacterTrackerDisplayModel>((x) => x.name) as keyof CharacterTrackerDisplayModel,
+		nameof<CharacterTrackerDisplayModel>(x => x.name) as keyof CharacterTrackerDisplayModel,
 		'',
-		(cell) =>
+		cell =>
 			labelBuilder.build<CharacterTrackerDisplayModel>(
 				cell,
 				tableConfig.cell['label-default'].builder,
@@ -52,9 +52,9 @@ const cols: TableColumnModel<CharacterTrackerDisplayModel>[] = [
 		guildTrackerTableConfig.cell['label-character'].style,
 	),
 	new TableColumnModel(
-		nameof<CharacterTrackerDisplayModel>((x) => x.icon) as keyof CharacterTrackerDisplayModel,
+		nameof<CharacterTrackerDisplayModel>(x => x.icon) as keyof CharacterTrackerDisplayModel,
 		'',
-		(cell) =>
+		cell =>
 			svgIconBuilder.build<CharacterTrackerDisplayModel>(
 				cell,
 				tableConfig.cell['icon-default'].builder,
@@ -62,9 +62,9 @@ const cols: TableColumnModel<CharacterTrackerDisplayModel>[] = [
 		tableConfig.cell['icon-default'].style,
 	),
 	new TableColumnModel(
-		nameof<CharacterTrackerDisplayModel>((x) => x.iLvl) as keyof CharacterTrackerDisplayModel,
+		nameof<CharacterTrackerDisplayModel>(x => x.iLvl) as keyof CharacterTrackerDisplayModel,
 		'',
-		(cell) =>
+		cell =>
 			labelBuilder.build<CharacterTrackerDisplayModel>(cell, tableConfig.cell['label-fit'].builder),
 		tableConfig.cell['label-fit'].style,
 	),
@@ -74,7 +74,7 @@ const getGuildTrackerTableOption = (
 	raidsColumns: TableColumnModel<CharacterTrackerDisplayModel>[],
 ) =>
 	new TableOptionModel<CharacterTrackerDisplayModel>(
-		nameof<CharacterTrackerDisplayModel>((x) => x.id) as keyof CharacterTrackerDisplayModel,
+		nameof<CharacterTrackerDisplayModel>(x => x.id) as keyof CharacterTrackerDisplayModel,
 		[
 			...cols,
 			...raidsColumns,

@@ -58,7 +58,7 @@ const useTrackerItemManager = (
 
 	useEffect(() => {
 		setTrackerItem(
-			cell.item.tracker.find((x) => x.raidType === cell.key) ?? {
+			cell.item.tracker.find(x => x.raidType === cell.key) ?? {
 				progress: ProgressEnum.NO,
 				raidType: cell.key,
 			},

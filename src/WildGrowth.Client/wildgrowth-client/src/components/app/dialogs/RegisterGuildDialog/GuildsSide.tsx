@@ -9,8 +9,7 @@ const GuildsSide = (props: GuildsSideProps) => {
 	return (
 		<Box
 			className={'hidden-auto-scroll flex-1'}
-			sx={{ minWidth: sizeConfig.dialogs.guild.panel.width }}
-		>
+			sx={{ minWidth: sizeConfig.dialogs.guild.panel.width }}>
 			{{ create: <GuildForm />, update: <GuildManagement /> }[props.dialogState]}
 		</Box>
 	);

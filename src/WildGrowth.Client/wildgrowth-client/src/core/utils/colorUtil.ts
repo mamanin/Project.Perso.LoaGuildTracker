@@ -13,7 +13,7 @@ export const pickTextColorBasedOnBgColor = (
 		r / 255,
 		g / 255,
 		b / 255,
-	].map((col) => (col <= 0.03928 ? col / 12.92 : ((col + 0.055) / 1.055) ** 2.4));
+	].map(col => (col <= 0.03928 ? col / 12.92 : ((col + 0.055) / 1.055) ** 2.4));
 
 	return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] > 0.179 ? darkColor : lightColor;
 };

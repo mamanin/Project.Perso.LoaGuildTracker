@@ -11,7 +11,7 @@ const Sidebar = () => {
 
 	return (
 		<Drawer
-			className="expand"
+			className='expand'
 			sx={{
 				'& .MuiDrawer-paper': {
 					backgroundColor: colorConfig.app.backgroundColor,
@@ -29,12 +29,9 @@ const Sidebar = () => {
 				flexShrink: 0,
 				width: !isSidebarCollapsed ? sizeConfig.sidebar.width : sizeConfig.sidebar.collapsed.width,
 			}}
-			variant="permanent"
-		>
+			variant='permanent'>
 			<List className={'flex flex-col gap-1.5 px-2'}>
-				{AppRoutes.map(
-					(route) => !route.isHidden && <SidebarItem item={route} key={route.state} />,
-				)}
+				{AppRoutes.map(route => !route.isHidden && <SidebarItem item={route} key={route.state} />)}
 			</List>
 		</Drawer>
 	);

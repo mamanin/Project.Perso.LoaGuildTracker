@@ -25,8 +25,7 @@ const TrackerChip = (props: TrackerLabelProps) => {
 		<TrackerPieSelectorOptimizer
 			{...props}
 			selectorOptions={selectorOptions}
-			selectorRef={selectorRef}
-		>
+			selectorRef={selectorRef}>
 			{(isEditing, trackerItem, progressOptions, enableEditingHandler) =>
 				progressOptions && (
 					<Box
@@ -45,13 +44,11 @@ const TrackerChip = (props: TrackerLabelProps) => {
 							backgroundColor: progressOptions.color,
 							outline: isEditing ? `0.065rem solid ${colorConfig.colors.white}` : 'none',
 							zIndex: isEditing ? zIndexConfig.pieSelector.button.zIndex : 1,
-						}}
-					>
+						}}>
 						<Typography
 							className={'overflow-hidden text-ellipsis'}
 							sx={{ color: pickTextColorBasedOnBgColor(progressOptions.color, '#fff', '#000') }}
-							variant="caption"
-						>
+							variant='caption'>
 							{trackerItem.mode ?? ''} {progressOptions.label}{' '}
 							{trackerItem.gate ? `G${trackerItem.gate}` : ''}
 						</Typography>

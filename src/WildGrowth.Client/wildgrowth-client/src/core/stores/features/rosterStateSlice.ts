@@ -22,7 +22,7 @@ export const rosterStateSlice = createSlice({
 			state.roster = action.payload;
 		},
 		updateCharacterInRosterState: (state, action: PayloadAction<CharacterDisplayModel>) => {
-			state.roster = state.roster.map((x) => (x.id === action.payload.id ? action.payload : x));
+			state.roster = state.roster.map(x => (x.id === action.payload.id ? action.payload : x));
 		},
 	},
 });

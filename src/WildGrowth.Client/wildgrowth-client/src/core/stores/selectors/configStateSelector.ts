@@ -13,7 +13,7 @@ const getClassDetails = createSelector(
 	[
 		(state: { classes: ClassModel[]; classType: string }) => state,
 	],
-	({ classes, classType }): ClassModel | undefined => classes.find((c) => c.type === classType),
+	({ classes, classType }): ClassModel | undefined => classes.find(c => c.type === classType),
 );
 
 const getClassImage = createSelector(
@@ -36,7 +36,7 @@ const getClassesOptions = createSelector(
 	],
 	({ classes }): SelectOptionsModel<string>[] =>
 		classes
-			.map((c) => ({
+			.map(c => ({
 				label: c.label,
 				value: c.type,
 			}))
@@ -47,7 +47,7 @@ const getRaidDetails = createSelector(
 	[
 		(state: { raids: RaidModel[]; raidType: string }) => state,
 	],
-	({ raids, raidType }): RaidModel | undefined => raids.find((c) => c.type === raidType),
+	({ raids, raidType }): RaidModel | undefined => raids.find(c => c.type === raidType),
 );
 
 const getTrackerRaidsColumns = createSelector(

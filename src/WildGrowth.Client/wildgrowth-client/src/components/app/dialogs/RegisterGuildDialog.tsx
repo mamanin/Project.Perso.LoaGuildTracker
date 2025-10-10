@@ -23,8 +23,7 @@ const RegisterGuildDialog = forwardRef((_, ref: ForwardedRef<GuildDialogRef | un
 			hideTitle
 			state={isOpen}
 			stateAction={setIsOpen}
-			width={sizeConfig.dialogs.guild.width}
-		>
+			width={sizeConfig.dialogs.guild.width}>
 			<GuildDetailsModelContext value={selectedGuildDetails}>
 				{isOpen && (
 					<Box className={'flex h-full flex-wrap gap-x-8 gap-y-4 overflow-hidden'}>

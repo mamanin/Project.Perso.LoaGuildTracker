@@ -13,15 +13,13 @@ const SnackBar = () => {
 			autoHideDuration={2000}
 			className={'min-w-[16rem]'}
 			onClose={handleClose}
-			open={snackbar.isOpen}
-		>
+			open={snackbar.isOpen}>
 			<MuiAlert
 				className={'w-full'}
 				elevation={6}
 				onClose={handleClose}
 				severity={snackbar.type}
-				variant="filled"
-			>
+				variant='filled'>
 				{snackbar.label}
 			</MuiAlert>
 		</Snackbar>

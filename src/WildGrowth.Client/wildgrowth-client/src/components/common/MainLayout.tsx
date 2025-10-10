@@ -18,20 +18,19 @@ const MainLayout = () => {
 
 				<Box
 					className={'flex-shrink-0'}
-					component="nav"
+					component='nav'
 					sx={{
 						marginTop: sizeConfig.navbar.height,
 						width: !isSidebarCollapsed
 							? sizeConfig.sidebar.width
 							: sizeConfig.sidebar.collapsed.width,
-					}}
-				>
+					}}>
 					<Sidebar />
 				</Box>
 
 				<Box
 					className={'flex-grow-1'}
-					component="main"
+					component='main'
 					sx={{
 						backgroundColor: colorConfig.app.backgroundColor,
 						height: `calc(100% - ${sizeConfig.navbar.height})`,
@@ -39,8 +38,7 @@ const MainLayout = () => {
 						width: `calc(100% - ${
 							!isSidebarCollapsed ? sizeConfig.sidebar.width : sizeConfig.sidebar.collapsed.width
 						})`,
-					}}
-				>
+					}}>
 					<Outlet />
 				</Box>
 			</Box>

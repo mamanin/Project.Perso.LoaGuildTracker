@@ -23,7 +23,7 @@ const useCustomSvgIcon = (url?: string) => {
 		if (!url) return;
 
 		fetch(url)
-			.then((response) => response.text())
+			.then(response => response.text())
 			.then(setSvgIcon);
 	}, [url]);
 

@@ -10,7 +10,7 @@ const useFetchUser = () => {
 	const { isPending, mutate } = useMutation({
 		mutationFn: userService.get,
 		onError: () => snackbarError(`Unable to retrieve the current user.`),
-		onSuccess: (result) => dispatch(setUser(result)),
+		onSuccess: result => dispatch(setUser(result)),
 	});
 
 	return {

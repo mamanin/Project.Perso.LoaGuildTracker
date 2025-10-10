@@ -11,9 +11,8 @@ type HeaderTableCellProps<TData extends object> = {
 const HeaderTableCell = <TData extends object>(props: HeaderTableCellProps<TData>) => {
 	return (
 		<TableCell
-			sx={{ ...props.col._options.cells, ...props.col._options.headerCells } as SxProps<Theme>}
-		>
-			<Typography variant="subtitle2">{props.col._label}</Typography>
+			sx={{ ...props.col._options.cells, ...props.col._options.headerCells } as SxProps<Theme>}>
+			<Typography variant='subtitle2'>{props.col._label}</Typography>
 		</TableCell>
 	);
 };

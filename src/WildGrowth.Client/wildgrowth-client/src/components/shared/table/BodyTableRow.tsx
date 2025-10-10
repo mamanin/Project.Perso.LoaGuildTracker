@@ -14,7 +14,7 @@ const BodyTableRow = <TData extends object, TOptions>(
 	return (
 		<TableRow>
 			{props.options._columns.map(
-				(col) =>
+				col =>
 					!col._options.isHidden && (
 						<BodyTableCell
 							bodyOptions={props.bodyOptions}

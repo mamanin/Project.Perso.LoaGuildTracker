@@ -36,7 +36,7 @@ const FormCard = <TFieldValues extends FieldValues>(props: FormCardProps<TFieldV
 
 	return (
 		<>
-			<Form className="form-card" control={props.control} onSubmit={save}>
+			<Form className='form-card' control={props.control} onSubmit={save}>
 				<Box
 					className={
 						'relative h-full rounded-xl bg-center bg-cover bg-no-repeat px-3 py-2'
@@ -54,8 +54,7 @@ const FormCard = <TFieldValues extends FieldValues>(props: FormCardProps<TFieldV
 								: undefined,
 						minHeight: sizeConfig.cards.character.minHeight,
 						zIndex: isEditing ? zIndexConfig.card.zIndex : 1,
-					}}
-				>
+					}}>
 					{props.cardState === 'create' && !props.background && (
 						<ControlPointIcon
 							className={'-translate-y-1/2 -translate-x-1/2 absolute top-1/2 left-1/2'}
@@ -66,10 +65,10 @@ const FormCard = <TFieldValues extends FieldValues>(props: FormCardProps<TFieldV
 					{props.children(isEditing)}
 
 					{isEditing ? (
-						<Box className="absolute right-3 bottom-2 flex flex-row gap-1">
+						<Box className='absolute right-3 bottom-2 flex flex-row gap-1'>
 							<CloseIcon className={'clickable svg-shadow'} onClick={cancel} />
 
-							<Button className="contents" type="submit">
+							<Button className='contents' type='submit'>
 								<CheckIcon
 									className={`svg-shadow${props.formState.isValid ? 'clickable' : 'disable'}`}
 								/>
@@ -78,8 +77,8 @@ const FormCard = <TFieldValues extends FieldValues>(props: FormCardProps<TFieldV
 					) : (
 						props.cardState === 'update' && (
 							<EditIcon
-								className="hidden-child svg-shadow absolute right-3 bottom-2"
-								fontSize="small"
+								className='hidden-child svg-shadow absolute right-3 bottom-2'
+								fontSize='small'
 							/>
 						)
 					)}
@@ -104,7 +103,7 @@ const useItemCard = <TFieldValues extends FieldValues>(
 		setTimeout(() => document.getElementById('focus-on-update')?.focus(), 200);
 	};
 
-	const save: FormSubmitHandler<TFieldValues> = (payload) => {
+	const save: FormSubmitHandler<TFieldValues> = payload => {
 		setIsEditing(false);
 		saveChanges(payload);
 	};

@@ -18,12 +18,11 @@ const CharactersSide = (props: CharactersSideProps) => {
 	return (
 		<Box
 			className={'hidden-auto-scroll flex h-full flex-1 flex-col gap-2'}
-			sx={{ minWidth: sizeConfig.dialogs.guild.panel.width }}
-		>
+			sx={{ minWidth: sizeConfig.dialogs.guild.panel.width }}>
 			{isLoading ? (
 				<Loader />
 			) : (
-				roster?.map((character) => (
+				roster?.map(character => (
 					<CharacterRegistrationChip
 						character={character}
 						key={character.id}
@@ -56,10 +55,8 @@ const useRegisterGuildDialogCharactersSide = (dialogState: 'create' | 'update') 
 	};
 
 	const registrationsHandler = (handlerState: 'add' | 'remove', id: string) =>
-		setRegistrations((prev) =>
-			({ add: () => [...prev, id], remove: () => prev.filter((cid) => cid !== id) })[
-				handlerState
-			](),
+		setRegistrations(prev =>
+			({ add: () => [...prev, id], remove: () => prev.filter(cid => cid !== id) })[handlerState](),
 		);
 
 	return {

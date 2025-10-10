@@ -32,8 +32,7 @@ const GuildTrackerTable = () => {
 									...startCol._options.bodyCells,
 									backgroundColor: `#${112233 * height} !important`,
 								} as SxProps<Theme>
-							}
-						>
+							}>
 							{startCol._layoutBuilder({ item: item, key: startCol._key })}
 						</TableCell>
 					),
@@ -41,8 +40,7 @@ const GuildTrackerTable = () => {
 						<TableCell
 							sx={
 								{ ...startCol._options.cells, ...startCol._options.headerCells } as SxProps<Theme>
-							}
-						>
+							}>
 							{startCol._label}
 						</TableCell>
 					),

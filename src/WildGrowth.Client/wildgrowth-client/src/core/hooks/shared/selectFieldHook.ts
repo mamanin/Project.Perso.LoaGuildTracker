@@ -8,7 +8,7 @@ const useSelectField = <TItem>(
 	const [current, setCurrent] = useState<SelectOptionsModel<TItem> | undefined>(undefined);
 
 	useEffect(() => {
-		setCurrent(options?.find((x) => x.value === value));
+		setCurrent(options?.find(x => x.value === value));
 	}, [
 		value,
 		options,

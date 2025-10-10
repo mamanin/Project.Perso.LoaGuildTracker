@@ -36,11 +36,11 @@ const FormSelectField = <TFieldValues extends FieldValues, TOptions>(
 			name={props.name}
 			render={({ field: { onChange, value }, fieldState: { error } }) => (
 				<Select
-					defaultValue=""
+					defaultValue=''
 					disabled={props.disabled}
 					displayEmpty
 					endAdornment={
-						<InputAdornment position="end" sx={{ position: 'absolute', right: '30px' }}>
+						<InputAdornment position='end' sx={{ position: 'absolute', right: '30px' }}>
 							{props.actions && value && props.actions}
 						</InputAdornment>
 					}
@@ -57,15 +57,14 @@ const FormSelectField = <TFieldValues extends FieldValues, TOptions>(
 						input: { className: `${props.variant ? `MuiInputBase-input-${props.variant}` : ''}` },
 					}}
 					sx={{ minWidth: '10rem', ...props.style }}
-					value={value}
-				>
-					<MenuItem disabled sx={{ display: 'none' }} value="" />
-					{props.options.map((option) => (
+					value={value}>
+					<MenuItem disabled sx={{ display: 'none' }} value='' />
+					{props.options.map(option => (
 						<MenuItem key={option.value as string | number} value={option.value as string | number}>
 							<Typography className={'ellipsis'}>{option.label}</Typography>
 						</MenuItem>
 					))}
-					{props.additionalItems?.map((item) => item)}
+					{props.additionalItems?.map(item => item)}
 				</Select>
 			)}
 		/>

@@ -13,13 +13,12 @@ const RosterView = () => {
 		<Box
 			className={'flex h-fit w-full flex-row flex-wrap gap-2'}
 			id={containerId}
-			sx={{ '& > .form-card': { width: `calc((100%/${itemsPerRow}) - 0.5rem)` } }}
-		>
-			{roster.map((character) => (
-				<UpsertCharacterCard cardState="update" characterDetails={character} key={character.id} />
+			sx={{ '& > .form-card': { width: `calc((100%/${itemsPerRow}) - 0.5rem)` } }}>
+			{roster.map(character => (
+				<UpsertCharacterCard cardState='update' characterDetails={character} key={character.id} />
 			))}
 
-			<UpsertCharacterCard cardState="create" />
+			<UpsertCharacterCard cardState='create' />
 		</Box>
 	);
 };

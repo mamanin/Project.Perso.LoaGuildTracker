@@ -24,10 +24,9 @@ const GuildSelector = () => {
 				<FormSelectField<{ guildId?: string }, string>
 					actions={
 						<Box
-							className="clickable icon-hover-shadow mb-[0.1rem]"
-							onClick={handleRegisterGuildDialog}
-						>
-							<SettingsIcon fontSize="small" />
+							className='clickable icon-hover-shadow mb-[0.1rem]'
+							onClick={handleRegisterGuildDialog}>
+							<SettingsIcon fontSize='small' />
 						</Box>
 					}
 					additionalItems={[

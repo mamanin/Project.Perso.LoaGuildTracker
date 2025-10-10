@@ -42,8 +42,7 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
 			cardState={props.cardState}
 			control={control}
 			formState={formState}
-			saveChanges={onSubmit}
-		>
+			saveChanges={onSubmit}>
 			{(isEditing: boolean) =>
 				control && (
 					<Box className={'flex h-full flex-col justify-end'}>
@@ -58,8 +57,8 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
 							isEditing={formOptions.isClassEditable && isEditing}
 							name={'classType'}
 							options={configStateSelector.getClassesOptions({ classes })}
-							placeholder="Class"
-							variant="h4"
+							placeholder='Class'
+							variant='h4'
 						/>
 
 						<EditableTypography<CharacterFormModel>
@@ -68,8 +67,8 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
 							isDefaultFocus={props.cardState === 'create'}
 							isEditing={formOptions.isNameEditable && isEditing}
 							name={'name'}
-							placeholder="Name"
-							variant="h1"
+							placeholder='Name'
+							variant='h1'
 						/>
 
 						<Box className={'w-3/5'}>
@@ -79,9 +78,9 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
 								isDefaultFocus={props.cardState === 'update'}
 								isEditing={formOptions.isiLvlEditable && isEditing}
 								name={'iLvl'}
-								placeholder="iLvl"
-								type="number"
-								variant="h5"
+								placeholder='iLvl'
+								type='number'
+								variant='h5'
 							/>
 						</Box>
 					</Box>
@@ -116,7 +115,7 @@ const useUpsertCharacterCard = (
 		name: 'classType',
 	});
 
-	const onSubmit: FormSubmitHandler<CharacterFormModel> = (values) =>
+	const onSubmit: FormSubmitHandler<CharacterFormModel> = values =>
 		formState.isValid ? { create: create, update: update }[cardState](values.data) : undefined;
 
 	return { classDisplay, classes, control, formOptions, formState, onSubmit, reset };

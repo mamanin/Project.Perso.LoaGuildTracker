@@ -15,10 +15,9 @@ const Navbar = () => {
 	return (
 		<AppBar
 			className={'flex flex-row items-center gap-8 px-5'}
-			position="fixed"
-			sx={{ backgroundColor: colorConfig.app.backgroundColor, height: sizeConfig.navbar.height }}
-		>
-			<Box className="clickable icon-hover-shadow" onClick={swapSidebarCollapsed}>
+			position='fixed'
+			sx={{ backgroundColor: colorConfig.app.backgroundColor, height: sizeConfig.navbar.height }}>
+			<Box className='clickable icon-hover-shadow' onClick={swapSidebarCollapsed}>
 				<Menu sx={{ color: colorConfig.colors.white }} />
 			</Box>
 
@@ -36,7 +35,7 @@ const Navbar = () => {
 			<Box className={'flex-5'} />
 
 			{instance.getActiveAccount() && (
-				<Box className="clickable icon-hover-shadow" onClick={logout}>
+				<Box className='clickable icon-hover-shadow' onClick={logout}>
 					<Logout sx={{ color: colorConfig.colors.white }} />
 				</Box>
 			)}

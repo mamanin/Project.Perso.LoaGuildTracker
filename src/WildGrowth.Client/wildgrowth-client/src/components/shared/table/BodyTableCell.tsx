@@ -15,8 +15,7 @@ const BodyTableCell = <TData extends object, TOptions>(
 ) => {
 	return (
 		<TableCell
-			sx={{ ...props.col._options.cells, ...props.col._options.bodyCells } as SxProps<Theme>}
-		>
+			sx={{ ...props.col._options.cells, ...props.col._options.bodyCells } as SxProps<Theme>}>
 			{props.col._layoutBuilder({ item: props.row, key: props.col._key }, props.bodyOptions)}
 		</TableCell>
 	);

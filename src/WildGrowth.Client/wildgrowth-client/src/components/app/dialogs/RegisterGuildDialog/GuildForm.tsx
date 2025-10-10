@@ -15,25 +15,25 @@ const GuildForm = () => {
 
 	return (
 		<Form control={control} onSubmit={onSubmit}>
-			<Box className="flex flex-col gap-4">
+			<Box className='flex flex-col gap-4'>
 				<Box className={'flex flex-col gap-3'}>
-					<Typography variant="h2">Create a guild</Typography>
+					<Typography variant='h2'>Create a guild</Typography>
 
 					<FormTextField<CreateOrRegisterToGuildFormModel>
 						control={control}
 						disabled={state === 'register'}
 						fullwidth
-						name="name"
+						name='name'
 						placeholder={'Name of the guild...'}
 					/>
 
-					<Typography variant="h2">Join a guild</Typography>
+					<Typography variant='h2'>Join a guild</Typography>
 
 					<FormTextField<CreateOrRegisterToGuildFormModel>
 						control={control}
 						disabled={state === 'create'}
 						fullwidth
-						name="sharedCode"
+						name='sharedCode'
 						placeholder={'Shared code...'}
 					/>
 				</Box>
@@ -42,11 +42,10 @@ const GuildForm = () => {
 
 				{state !== 'init' && (
 					<Button
-						className="w-[100px] self-end align-bottom"
+						className='w-[100px] self-end align-bottom'
 						disabled={!formState.isValid || isPending}
-						type="submit"
-						variant="outlined"
-					>
+						type='submit'
+						variant='outlined'>
 						{{ create: 'Create', init: undefined, register: 'Register' }[state]}
 					</Button>
 				)}
@@ -65,13 +64,13 @@ const useRegisterGuildDialogGuildForm = () => {
 
 	const state = useWatch({ control, name: 'state' });
 
-	useFieldTrigger('name', control, (data) => setValue('state', data !== '' ? 'create' : 'init'));
+	useFieldTrigger('name', control, data => setValue('state', data !== '' ? 'create' : 'init'));
 
-	useFieldTrigger('sharedCode', control, (data) =>
+	useFieldTrigger('sharedCode', control, data =>
 		setValue('state', data !== '' ? 'register' : 'init'),
 	);
 
-	const onSubmit: FormSubmitHandler<CreateOrRegisterToGuildFormModel> = (values) =>
+	const onSubmit: FormSubmitHandler<CreateOrRegisterToGuildFormModel> = values =>
 		formState.isValid ? createOrRegister(values.data) : undefined;
 
 	return { control, formState, isPending, onSubmit, state };

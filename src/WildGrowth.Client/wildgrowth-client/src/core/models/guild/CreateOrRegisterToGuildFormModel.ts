@@ -25,7 +25,7 @@ export const createOrRegisterToGuildFormModelSchema = yup
 			.default('')
 			.when('state', {
 				is: (state: string) => state === 'create',
-				otherwise: (schema) =>
+				otherwise: schema =>
 					schema.oneOf([
 						'',
 					]),
@@ -36,7 +36,7 @@ export const createOrRegisterToGuildFormModelSchema = yup
 			.default('')
 			.when('state', {
 				is: (state: string) => state === 'register',
-				otherwise: (schema) =>
+				otherwise: schema =>
 					schema.oneOf([
 						'',
 					]),
@@ -49,7 +49,7 @@ export const createOrRegisterToGuildFormModelSchema = yup
 				'register',
 				'init',
 			])
-			.test((value) => value !== 'init')
+			.test(value => value !== 'init')
 			.required(),
 	})
 	.required();

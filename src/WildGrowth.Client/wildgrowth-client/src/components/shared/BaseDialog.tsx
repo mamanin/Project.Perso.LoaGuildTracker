@@ -39,7 +39,7 @@ const BaseDialog = (props: BaseDialogProps) => {
 			fullWidth
 			onClose={() => props.stateAction(false)}
 			open={props.state}
-			scroll="paper"
+			scroll='paper'
 			sx={{
 				'& .MuiPaper-root': {
 					height: props.height ? `${props.height} !important` : undefined,
@@ -48,42 +48,38 @@ const BaseDialog = (props: BaseDialogProps) => {
 					minHeight: '300px',
 					width: props.width ? `${props.width} !important` : undefined,
 				},
-			}}
-		>
+			}}>
 			{props.state && (
 				<>
 					{!props.hideTitle && (
-						<DialogTitle className="flex flex-col gap-2" variant="h1">
+						<DialogTitle className='flex flex-col gap-2' variant='h1'>
 							{props.title}
 						</DialogTitle>
 					)}
 
 					<DialogContent
-						className={`pb-3${props.isContentScrollable ? 'hidden-auto-scroll' : 'h-full overflow-hidden'}`}
-					>
-						{props.desc && <DialogContentText className="mb-1">{props.desc}</DialogContentText>}
+						className={`pb-3${props.isContentScrollable ? 'hidden-auto-scroll' : 'h-full overflow-hidden'}`}>
+						{props.desc && <DialogContentText className='mb-1'>{props.desc}</DialogContentText>}
 
 						{props.children}
 					</DialogContent>
 
 					{!props.hideActions && (
-						<DialogActions className="px-6 pb-4">
+						<DialogActions className='px-6 pb-4'>
 							{!!props.resultAction && (
-								<Box className="flex flex-row gap-2">
+								<Box className='flex flex-row gap-2'>
 									{!props.hideSecondary ? (
 										<Typography
-											className="clickable"
+											className='clickable'
 											onClick={() => props.stateAction(false)}
-											variant="subtitle1"
-										>
+											variant='subtitle1'>
 											Cancel
 										</Typography>
 									) : undefined}
 									<Button
 										disabled={props.isDisabled}
 										onClick={props.resultAction}
-										variant="outlined"
-									>
+										variant='outlined'>
 										{props.resultTxt !== undefined ? props.resultTxt : 'Save'}
 									</Button>
 								</Box>

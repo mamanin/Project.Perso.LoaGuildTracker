@@ -24,7 +24,7 @@ function App() {
 
 					<Route
 						element={<Navigate replace to={routesConfig.appRoutes['guild-tracker'].path} />}
-						path="*"
+						path='*'
 					/>
 				</Routes>
 			</BrowserRouter>

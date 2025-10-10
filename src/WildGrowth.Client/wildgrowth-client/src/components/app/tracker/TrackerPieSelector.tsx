@@ -39,7 +39,7 @@ const TrackerPieSelectorOptimizer = (props: TrackerPieSelectorOptimizerProps) =>
 		props.children(
 			false,
 			props.trackerItem,
-			props.selectorOptions.find((item) => item.value === props.trackerItem.progress),
+			props.selectorOptions.find(item => item.value === props.trackerItem.progress),
 		)
 	) : (
 		<TrackerPieSelector {...props} />
@@ -79,10 +79,9 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
 							clipPath: 'rect(0 100% 100% 50%)',
 							transform: `translate(-50%, -50%) rotate(${index * (360 / options.length)}deg)`,
 							zIndex: zIndexConfig.pieSelector.zIndex,
-						}}
-					>
+						}}>
 						<Box
-							className="pointer-events-auto absolute h-[100%] w-[100%]"
+							className='pointer-events-auto absolute h-[100%] w-[100%]'
 							onClick={() => handleTrackerChange(item.value)}
 							sx={{
 								'&:hover': { backgroundColor: colorConfig.app.backgroundColorLight },
@@ -90,19 +89,16 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
 								borderRadius: '100%',
 								clipPath: 'rect(0 50% 100% 0)',
 								transform: `rotate(${360 / options.length}deg)`,
-							}}
-						></Box>
+							}}></Box>
 						<Box
-							className="absolute top-[10%] left-[10%] h-[80%] w-[80%] text-center"
-							sx={{ transform: `rotate(${360 / options.length - 360 / options.length / 2}deg)` }}
-						>
+							className='absolute top-[10%] left-[10%] h-[80%] w-[80%] text-center'
+							sx={{ transform: `rotate(${360 / options.length - 360 / options.length / 2}deg)` }}>
 							<Typography
 								sx={{
 									color: item.labelColor ?? colorConfig.colors.white,
 									transform: `rotate(-${(360 / options.length) - (360 / options.length / 2) + index * (360 / options.length)}deg)`,
 								}}
-								variant="subtitle2"
-							>
+								variant='subtitle2'>
 								{item.label}
 							</Typography>
 						</Box>
@@ -137,7 +133,7 @@ const useTrackerPieSelector = (
 	});
 
 	const progressOptions = selectorOptions.find(
-		(item) => item.value === (itemSetup.progress ?? trackerItem.progress),
+		item => item.value === (itemSetup.progress ?? trackerItem.progress),
 	);
 
 	const setEditModeHandler = (value: boolean) => {
@@ -146,7 +142,7 @@ const useTrackerPieSelector = (
 	};
 
 	const handleTrackerChange = (value: string | number) =>
-		setItemSetup((prevState) => ({
+		setItemSetup(prevState => ({
 			...prevState,
 			[TrackerPieSelectorStepsEnum[step].toLowerCase()]: value,
 			hasChanged: true,
@@ -162,13 +158,11 @@ const useTrackerPieSelector = (
 	};
 
 	const goToModesHandler = () =>
-		setPieOptionHandler(
-			Object.keys(raidDetails.gates).map((mode) => ({ label: mode, value: mode })),
-		);
+		setPieOptionHandler(Object.keys(raidDetails.gates).map(mode => ({ label: mode, value: mode })));
 
 	const goToGatesHandler = () =>
 		setPieOptionHandler(
-			raidDetails.gates[itemSetup.mode as string].map((item) => ({
+			raidDetails.gates[itemSetup.mode as string].map(item => ({
 				label: `G${item.number}`,
 				value: item.number,
 			})),
@@ -180,7 +174,7 @@ const useTrackerPieSelector = (
 	};
 
 	const enableEditingHandler = () => {
-		setItemSetup((prev) => ({ ...prev, ...resetTrackerItemSetupModel }));
+		setItemSetup(prev => ({ ...prev, ...resetTrackerItemSetupModel }));
 
 		setEditModeHandler(true);
 	};
@@ -197,7 +191,7 @@ const useTrackerPieSelector = (
 
 	useEffect(
 		() =>
-			setStep((prev) =>
+			setStep(prev =>
 				itemSetup.hasChanged
 					? prev === progressOptions?.lastStep
 						? TrackerPieSelectorStepsEnum.SAVE

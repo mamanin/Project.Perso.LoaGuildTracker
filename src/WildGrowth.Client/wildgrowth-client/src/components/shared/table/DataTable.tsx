@@ -17,13 +17,13 @@ const DataTable = <TData extends object, TStart, TOptions>(
 ) => {
 	return (
 		props.content.length && (
-			<TableContainer className="h-fit w-full" sx={{ ...props.options._options.container }}>
+			<TableContainer className='h-fit w-full' sx={{ ...props.options._options.container }}>
 				<Table stickyHeader>
 					<TableHead>
 						<TableRow>
 							{props.startCol?.header}
 							{props.options._columns.map(
-								(col) =>
+								col =>
 									!col._options.isHidden && (
 										<HeaderTableCell
 											col={col}
@@ -34,12 +34,12 @@ const DataTable = <TData extends object, TStart, TOptions>(
 							)}
 						</TableRow>
 					</TableHead>
-					{props.content.map((body) => (
+					{props.content.map(body => (
 						<TableBody key={body.key}>
 							{props.startCol && body.start && (
 								<TableRow>{props.startCol.body(body.start, body.data.length)}</TableRow>
 							)}
-							{body.data.map((row) => (
+							{body.data.map(row => (
 								<BodyTableRow
 									bodyOptions={body.options}
 									key={row[props.options._idRow] as string}

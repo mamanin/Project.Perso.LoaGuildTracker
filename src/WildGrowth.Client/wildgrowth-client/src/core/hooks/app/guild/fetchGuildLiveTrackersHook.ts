@@ -23,7 +23,7 @@ const useFetchGuildLiveTrackers = (guildId?: string) => {
 	useEffect(() => {
 		if (!isSuccess) return;
 
-		startConnection(data, (e) => liveTrackerEvent(e.message.data as PubSubEventModel));
+		startConnection(data, e => liveTrackerEvent(e.message.data as PubSubEventModel));
 	}, [
 		isSuccess,
 		data,

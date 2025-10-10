@@ -24,14 +24,13 @@ const SidebarItem = ({ item }: SidebarItemProps) => {
 					paddingX: !isSidebarCollapsed ? '1rem' : '',
 					paddingY: '0.5rem',
 				}}
-				to={item.path}
-			>
+				to={item.path}>
 				{!isSidebarCollapsed ? (
 					<Box className={'flex gap-3'}>
 						<ListItemIcon sx={{ color: colorConfig.colors.white, minWidth: '2.2rem' }}>
 							{pageView === item.state ? item.sidebarProps.iconSelected : item.sidebarProps.icon}
 						</ListItemIcon>
-						<Typography variant="body1">{item.sidebarProps.displayText}</Typography>
+						<Typography variant='body1'>{item.sidebarProps.displayText}</Typography>
 					</Box>
 				) : (
 					<ListItemIcon className={'min-w-0'} sx={{ color: colorConfig.colors.white }}>

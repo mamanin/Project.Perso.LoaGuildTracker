@@ -14,7 +14,7 @@ const useCreateOrRegisterToGuild = () => {
 				init: () => Promise.resolve({} as GuildDetailsModel), // No action needed for initial state
 				register: () => guildService.registerToGuild(form),
 			})[form.state](),
-		onSuccess: (guild) =>
+		onSuccess: guild =>
 			registerGuild({
 				label: guild.name,
 				value: guild.id,

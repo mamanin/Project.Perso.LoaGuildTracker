@@ -47,8 +47,11 @@
 	"javascript": {
 		"formatter": {
 			"quoteStyle": "single",
+			"jsxQuoteStyle": "single",
 			"trailingCommas": "all",
-			"operatorLinebreak": "before"
+			"operatorLinebreak": "before",
+			"arrowParentheses": "asNeeded",
+			"bracketSameLine": true
 		},
 		"assist": {
 			"enabled": true

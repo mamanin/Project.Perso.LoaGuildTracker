@@ -29,20 +29,20 @@ export const trackerStateSlice = createSlice({
 			if (state.trackers.length === 0) return;
 
 			const userTrackerIndex = state.trackers.findIndex(
-				(tracker) => tracker.userId === action.payload.userId,
+				tracker => tracker.userId === action.payload.userId,
 			);
 
 			if (userTrackerIndex === -1) return;
 
 			const characterIndex = state.trackers[userTrackerIndex].characters.findIndex(
-				(character) => character.id === action.payload.characterId,
+				character => character.id === action.payload.characterId,
 			);
 
 			if (characterIndex === -1) return;
 
 			const trackerItemIndex = state.trackers[userTrackerIndex].characters[
 				characterIndex
-			].tracker.findIndex((item) => item.raidType === action.payload.trackerItem.raidType);
+			].tracker.findIndex(item => item.raidType === action.payload.trackerItem.raidType);
 
 			if (trackerItemIndex === -1) {
 				state.trackers[userTrackerIndex].characters[characterIndex].tracker.push(

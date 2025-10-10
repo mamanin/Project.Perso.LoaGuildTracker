@@ -14,7 +14,7 @@ const useUpdateCharacter = () => {
 				id: character.id as string,
 			}),
 		onError: (_, character) => snackbarError(`Unable to update character ${character.name}.`),
-		onSuccess: (result) => {
+		onSuccess: result => {
 			updateCharacter(result);
 			snackbarSuccess(`${result.name} updated successfully.`);
 		},

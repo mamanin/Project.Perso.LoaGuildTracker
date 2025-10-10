@@ -19,7 +19,7 @@ const useWebSocket = () => {
 		);
 
 	const handleWebSocket = (client: WebPubSubClient | undefined) =>
-		setWs((current) => {
+		setWs(current => {
 			if (current) current.stop();
 
 			return client;

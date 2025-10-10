@@ -33,15 +33,14 @@ const EditableSelect = <TFieldValues extends FieldValues, TOptions>(
 				width: `calc(1.8rem + 1ch + ${
 					valueLabel.length > 0 ? valueLabel.length : props.placeholder?.length
 				}ch) !important`,
-			}}
-		>
+			}}>
 			<FormSelectField<TFieldValues, TOptions>
 				control={props.control}
 				disabled={props.disabled}
 				name={props.name}
 				options={props.options}
 				placeholder={props.placeholder}
-				size="small"
+				size='small'
 				valueLabel={valueLabel}
 				variant={props.variant}
 			/>

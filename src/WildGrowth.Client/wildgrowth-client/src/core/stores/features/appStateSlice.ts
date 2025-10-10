@@ -19,10 +19,10 @@ export const appStateSlice = createSlice({
 	initialState,
 	name: 'appState',
 	reducers: {
-		closeSnackbarState: (state) => {
+		closeSnackbarState: state => {
 			state.snackbar.isOpen = false;
 		},
-		setIsSidebarCollapsedState: (state) => {
+		setIsSidebarCollapsedState: state => {
 			state.isSidebarCollapsed = !state.isSidebarCollapsed;
 		},
 		setPageViewState: (state, action: PayloadAction<string>) => {

@@ -11,7 +11,7 @@ const useCreateCharacter = (reset: UseFormReset<CharacterFormModel>) => {
 	const { isPending, mutate } = useMutation({
 		mutationFn: (character: CharacterFormModel) => characterService.createCharacter(character),
 		onError: (_, character) => snackbarError(`Unable to create character ${character.name}.`),
-		onSuccess: (result) => {
+		onSuccess: result => {
 			reset();
 			addCharacter(result);
 			snackbarSuccess(`${result.name} created successfully.`);
