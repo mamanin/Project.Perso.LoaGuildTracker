@@ -12,7 +12,7 @@ const TrackerPage = () => {
 
 	return (
 		<Box className={'h-full w-full p-3'} sx={{ overflow: disableScroll ? 'visible' : 'auto' }}>
-			{isLoading ? <Loader /> : canRenderTable ? <GuildTrackerTable /> : <></>}
+			{isLoading ? <Loader /> : canRenderTable ? <GuildTrackerTable /> : undefined}
 		</Box>
 	);
 };

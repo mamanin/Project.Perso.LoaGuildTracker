@@ -5,6 +5,7 @@ import type PubSubEventModel from '@/core/models/common/pubsub/PubSubEventModel.
 import type CharacterTrackerUpdatedEventModel from '@/core/models/tracker/CharacterTrackerUpdatedEventModel.ts';
 import type TrackerItemModel from '@/core/models/tracker/TrackerItemModel.ts';
 import type UserTrackerModel from '@/core/models/tracker/UserTrackerModel.ts';
+import type UserModel from '@/core/models/user/UserModel.ts';
 import {
 	setTrackersState,
 	updateCharacterTrackerItemState,
@@ -22,7 +23,7 @@ const useTrackerHandler = () => {
 				trackers
 					.reduce<UserTrackerModel[]>(
 						(acc, item) =>
-							item.userId === user!.id
+							item.userId === (user as UserModel).id
 								? [
 										item,
 										...acc,
@@ -42,7 +43,7 @@ const useTrackerHandler = () => {
 			updateCharacterTrackerItemState({
 				characterId: characterId,
 				trackerItem: trackerItem,
-				userId: user!.id,
+				userId: (user as UserModel).id,
 			}),
 		);
 

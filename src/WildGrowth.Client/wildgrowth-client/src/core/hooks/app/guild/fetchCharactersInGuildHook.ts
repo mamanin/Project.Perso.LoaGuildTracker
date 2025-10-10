@@ -4,7 +4,7 @@ import { guildService } from '@/core/services/guildService';
 const useFetchCharacterGuildRegistrations = (guildId: string | undefined) => {
 	const { isLoading, data } = useQuery({
 		enabled: !!guildId,
-		queryFn: () => guildService.getGuildUserCharacters(guildId!),
+		queryFn: () => guildService.getGuildUserCharacters(guildId as string),
 		queryKey: [
 			'character-guild-registrations',
 			guildId,

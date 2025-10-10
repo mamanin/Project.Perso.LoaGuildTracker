@@ -1,4 +1,5 @@
-﻿import useMsalService from '@/core/hooks/common/msalServiceHook.ts';
+﻿import { Box } from '@mui/material';
+import useMsalService from '@/core/hooks/common/msalServiceHook.ts';
 
 const LoginPage = () => {
 	const { login } = useMsalService();
@@ -6,7 +7,7 @@ const LoginPage = () => {
 	return (
 		<>
 			LoginPage
-			<div onClick={login}>Sign in</div>
+			<Box onClick={login}>Sign in</Box>
 		</>
 	);
 };

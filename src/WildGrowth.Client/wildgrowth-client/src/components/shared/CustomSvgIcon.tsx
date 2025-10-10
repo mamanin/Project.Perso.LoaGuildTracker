@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/security/noDangerouslySetInnerHtml: Could not find another way to create an icon from the retrieved svg file */
 import { SvgIcon } from '@mui/material';
 import { useEffect, useState } from 'react';
 

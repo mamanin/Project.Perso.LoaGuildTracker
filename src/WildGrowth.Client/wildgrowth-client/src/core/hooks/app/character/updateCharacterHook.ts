@@ -11,7 +11,7 @@ const useUpdateCharacter = () => {
 		mutationFn: (character: CharacterFormModel) =>
 			characterService.updateCharacter({
 				character: character,
-				id: character.id!,
+				id: character.id as string,
 			}),
 		onError: (_, character) => snackbarError(`Unable to update character ${character.name}.`),
 		onSuccess: (result) => {

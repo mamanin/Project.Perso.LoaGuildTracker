@@ -28,7 +28,8 @@
 				"useSortedClasses": "error"
 			},
 			"complexity": {
-				"useLiteralKeys": "off"
+				"useLiteralKeys": "off",
+				"noImportantStyles": "off"
 			},
 			"correctness": {
 				"useExhaustiveDependencies": "off"

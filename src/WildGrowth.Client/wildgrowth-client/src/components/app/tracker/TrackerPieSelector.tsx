@@ -72,7 +72,7 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
 				&& options.map((item, index) => (
 					<Box
 						className={'pointer-events-none fixed h-[180px] w-[180px]'}
-						key={index}
+						key={item.label}
 						sx={{
 							...centerPoint,
 							borderRadius: '100%',
@@ -168,7 +168,7 @@ const useTrackerPieSelector = (
 
 	const goToGatesHandler = () =>
 		setPieOptionHandler(
-			raidDetails.gates[itemSetup.mode!].map((item) => ({
+			raidDetails.gates[itemSetup.mode as string].map((item) => ({
 				label: `G${item.number}`,
 				value: item.number,
 			})),

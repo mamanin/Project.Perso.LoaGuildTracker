@@ -9,7 +9,7 @@ const useFetchGuildTracker = (guildId?: string) => {
 	const { isLoading, data, isSuccess } = useQuery({
 		enabled: !!guildId,
 		gcTime: 0,
-		queryFn: () => guildService.getGuildTrackers(guildId!),
+		queryFn: () => guildService.getGuildTrackers(guildId as string),
 		queryKey: [
 			'guild-tracker',
 			guildId,

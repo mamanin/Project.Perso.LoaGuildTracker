@@ -11,7 +11,7 @@ const useFetchGuildLiveTrackers = (guildId?: string) => {
 
 	const { isLoading, data, isSuccess } = useQuery({
 		enabled: !!guildId,
-		queryFn: () => guildService.getGuildLiveTrackersConnexion(guildId!),
+		queryFn: () => guildService.getGuildLiveTrackersConnexion(guildId as string),
 		queryKey: [
 			'roster',
 			guildId,

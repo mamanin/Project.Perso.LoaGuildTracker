@@ -7,9 +7,9 @@ type ConfigurationProviderProps = { children: ReactElement };
 const ConfigurationProvider = (props: ConfigurationProviderProps) => {
 	const { isLoading, isSuccess } = useConfigurationProvider();
 
-	if (isLoading) return <></>;
+	if (isLoading) return undefined;
 
-	return isSuccess ? props.children : <></>; // TODO: unavailable page
+	return isSuccess ? props.children : undefined; // TODO: unavailable page
 };
 
 const useConfigurationProvider = () => {

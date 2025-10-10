@@ -59,9 +59,7 @@ const BaseDialog = (props: BaseDialogProps) => {
 					)}
 
 					<DialogContent
-						className={
-							'pb-3' + (props.isContentScrollable ? 'hidden-auto-scroll' : 'h-full overflow-hidden')
-						}
+						className={`pb-3${props.isContentScrollable ? 'hidden-auto-scroll' : 'h-full overflow-hidden'}`}
 					>
 						{props.desc && <DialogContentText className="mb-1">{props.desc}</DialogContentText>}
 

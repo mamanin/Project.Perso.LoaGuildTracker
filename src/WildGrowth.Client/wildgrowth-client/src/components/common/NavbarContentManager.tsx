@@ -6,7 +6,7 @@ const NavbarContentManager = () => {
 
 	if (hasFeature('navbar:guild-selector')) return <GuildSelector />;
 
-	return <></>;
+	return undefined;
 };
 
 export default NavbarContentManager;
