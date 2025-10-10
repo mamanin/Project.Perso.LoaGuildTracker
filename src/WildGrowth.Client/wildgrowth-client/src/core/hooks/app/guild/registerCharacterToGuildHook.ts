@@ -1,17 +1,17 @@
-﻿import { guildService } from "@/core/services/guildService.ts";
-import { useMutation } from "@tanstack/react-query";
+﻿import { useMutation } from '@tanstack/react-query';
+import { guildService } from '@/core/services/guildService.ts';
 
 const useRegisterCharacterToGuild = (onSuccess: () => void) => {
-  const { isPending, mutate } = useMutation({
-    mutationFn: guildService.registerCharacterToGuild,
-    onSuccess: onSuccess,
-    onError: () => undefined  // TODO: snackbar error
-  });
+	const { isPending, mutate } = useMutation({
+		mutationFn: guildService.registerCharacterToGuild,
+		onError: () => undefined, // TODO: snackbar error
+		onSuccess: onSuccess,
+	});
 
-  return {
-    isPending,
-    registerCharacterToGuild: mutate
-  };
+	return {
+		isPending,
+		registerCharacterToGuild: mutate,
+	};
 };
 
 export default useRegisterCharacterToGuild;

@@ -1,17 +1,11 @@
-import * as yup from "yup";
+import * as yup from 'yup';
 
 type RegisterToGuildFormModel = {
-  sharedCode: string;
-}
+	sharedCode: string;
+};
 
 export default RegisterToGuildFormModel;
 
-export const registerToGuildFormModelSchema = yup
-  .object()
-  .shape({
-    sharedCode: yup
-      .string()
-      .trim()
-      .uuid("The shared code must be a valid UUID")
-      .required()
-  });
+export const registerToGuildFormModelSchema = yup.object().shape({
+	sharedCode: yup.string().trim().uuid('The shared code must be a valid UUID').required(),
+});

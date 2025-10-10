@@ -1,17 +1,17 @@
-﻿import GuildDetailsModelContext from "@/components/app/contexts/GuildDetailsModelContext.tsx";
-import EntityChip from "@/components/shared/EntityChip.tsx";
-import { useContext } from "react";
+﻿import { useContext } from 'react';
+import GuildDetailsModelContext from '@/components/app/contexts/GuildDetailsModelContext.tsx';
+import EntityChip from '@/components/shared/EntityChip.tsx';
 
 const GuildManagement = () => {
-  const guildDetailsContext = useContext(GuildDetailsModelContext);
+	const guildDetailsContext = useContext(GuildDetailsModelContext);
 
-  return guildDetailsContext && (
-    <>
-      <EntityChip
-        label={guildDetailsContext.name}
-        variant={'h2'}/>
-    </>
-  );
+	return (
+		guildDetailsContext && (
+			<>
+				<EntityChip label={guildDetailsContext.name} variant={'h2'} />
+			</>
+		)
+	);
 };
 
 export default GuildManagement;

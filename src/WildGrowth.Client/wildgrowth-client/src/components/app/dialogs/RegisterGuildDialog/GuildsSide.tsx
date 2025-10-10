@@ -1,27 +1,19 @@
-﻿import GuildForm from "@/components/app/dialogs/RegisterGuildDialog/GuildForm.tsx";
-import GuildManagement from "@/components/app/dialogs/RegisterGuildDialog/GuildManagement.tsx";
-import sizeConfig from "@/core/configs/sizeConfig.ts";
-import { Box } from "@mui/material";
+﻿import { Box } from '@mui/material';
+import GuildForm from '@/components/app/dialogs/RegisterGuildDialog/GuildForm.tsx';
+import GuildManagement from '@/components/app/dialogs/RegisterGuildDialog/GuildManagement.tsx';
+import sizeConfig from '@/core/configs/sizeConfig.ts';
 
-type GuildsSideProps = {
-  dialogState: "create" | "update";
-}
+type GuildsSideProps = { dialogState: 'create' | 'update' };
 
 const GuildsSide = (props: GuildsSideProps) => {
-  return (
-    <Box
-      className={"hidden-auto-scroll flex-1"}
-      sx={{
-        minWidth: sizeConfig.dialogs.guild.panel.width
-      }}>
-      {
-        ({
-          "create": (<GuildForm/>),
-          "update": (<GuildManagement/>)
-        })[props.dialogState]
-      }
-    </Box>
-  );
+	return (
+		<Box
+			className={'hidden-auto-scroll flex-1'}
+			sx={{ minWidth: sizeConfig.dialogs.guild.panel.width }}
+		>
+			{{ create: <GuildForm />, update: <GuildManagement /> }[props.dialogState]}
+		</Box>
+	);
 };
 
 export default GuildsSide;

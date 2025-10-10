@@ -1,5 +1,5 @@
 ﻿interface DialogRef {
-  openDialog: () => void;
+	openDialog: () => void;
 }
 
 export default DialogRef;

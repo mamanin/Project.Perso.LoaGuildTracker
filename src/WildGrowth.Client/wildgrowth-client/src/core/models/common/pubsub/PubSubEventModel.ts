@@ -1,5 +1,5 @@
 interface PubSubEventModel {
-  eventName: string;
+	eventName: string;
 }
 
 export default PubSubEventModel;

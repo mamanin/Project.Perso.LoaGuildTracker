@@ -1,73 +1,77 @@
-import { routesConfig } from "@/core/configs/routesConfig.ts";
-import useFetchUser from "@/core/hooks/app/user/fetchUserHook.ts";
-import { RootState } from "@/core/stores/store.ts";
-import { InteractionStatus } from "@azure/msal-browser";
-import { useAccount, useIsAuthenticated, useMsal } from "@azure/msal-react";
-import { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+import { InteractionStatus } from '@azure/msal-browser';
+import { useAccount, useIsAuthenticated, useMsal } from '@azure/msal-react';
+import { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
+import { routesConfig } from '@/core/configs/routesConfig.ts';
+import useFetchUser from '@/core/hooks/app/user/fetchUserHook.ts';
+import type { RootState } from '@/core/stores/store.ts';
 
 const useAppGuard = () => {
-  const { inProgress } = useMsal();
-  const isAuthenticated = useIsAuthenticated();
-  const account = useAccount();
+	const { inProgress } = useMsal();
+	const isAuthenticated = useIsAuthenticated();
+	const account = useAccount();
 
-  const { fetch: getUser } = useFetchUser();
-  const { user } = useSelector((state: RootState) => state.userState);
-  const [canRender, setCanRender] = useState<boolean>(false);
-  const [redirectPath, setRedirectPath] = useState<string | undefined>(undefined);
+	const { fetch: getUser } = useFetchUser();
+	const { user } = useSelector((state: RootState) => state.userState);
+	const [canRender, setCanRender] = useState<boolean>(false);
+	const [redirectPath, setRedirectPath] = useState<string | undefined>(undefined);
 
-  const inLocation = (path: string) =>
-    window.location.href.includes(path);
+	const inLocation = (path: string) => window.location.href.includes(path);
 
-  const startRendering = () => {
-    console.log('Starting app rendering...');
-    setCanRender(true);
-  };
+	const startRendering = () => {
+		console.log('Starting app rendering...');
+		setCanRender(true);
+	};
 
-  useEffect(() => {
-    if (!redirectPath)
-      return;
+	useEffect(() => {
+		if (!redirectPath) return;
 
-    window.location.href = redirectPath;
-  }, [redirectPath]);
+		window.location.href = redirectPath;
+	}, [
+		redirectPath,
+	]);
 
-  useEffect(() => {
-    if (inProgress !== InteractionStatus.None) {
-      console.log('Waiting for authentication...');
-      return;
-    }
+	useEffect(() => {
+		if (inProgress !== InteractionStatus.None) {
+			console.log('Waiting for authentication...');
+			return;
+		}
 
-    if (!isAuthenticated) {
-      if (!inLocation(routesConfig.authRoutes.base.path)) {
-        setRedirectPath(routesConfig.authRoutes["login"].path);
-        return;
-      }
+		if (!isAuthenticated) {
+			if (!inLocation(routesConfig.authRoutes.base.path)) {
+				setRedirectPath(routesConfig.authRoutes['login'].path);
+				return;
+			}
 
-      startRendering();
-      return;
-    }
+			startRendering();
+			return;
+		}
 
-    if (!account)
-      return;
+		if (!account) return;
 
-    if (!inLocation(routesConfig.appRoutes.base.path)) {
-      setRedirectPath(routesConfig.appRoutes["guild-tracker"].path);
-      return;
-    }
+		if (!inLocation(routesConfig.appRoutes.base.path)) {
+			setRedirectPath(routesConfig.appRoutes['guild-tracker'].path);
+			return;
+		}
 
-    getUser();
-  }, [inProgress, isAuthenticated, account]);
+		getUser();
+	}, [
+		inProgress,
+		isAuthenticated,
+		account,
+	]);
 
-  useEffect(() => {
-    if (!user)
-      return;
+	useEffect(() => {
+		if (!user) return;
 
-    startRendering();
-  }, [user]);
+		startRendering();
+	}, [
+		user,
+	]);
 
-  return {
-    canRender
-  };
+	return {
+		canRender,
+	};
 };
 
 export default useAppGuard;

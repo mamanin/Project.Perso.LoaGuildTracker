@@ -1,48 +1,51 @@
+import {
+	Group,
+	GroupOutlined,
+	ManageAccounts,
+	ManageAccountsOutlined,
+	TrackChanges,
+	TrackChangesOutlined,
+} from '@mui/icons-material';
+import { Navigate } from 'react-router';
 import { routesConfig } from '@/core/configs/routesConfig';
-import { RouteModel } from '@/core/models/common/RouteModel';
+import type { RouteModel } from '@/core/models/common/RouteModel';
 import PreferencesPage from '@/views/app/PreferencesPage';
 import RosterPage from '@/views/app/RosterPage';
 import TrackerPage from '@/views/app/TrackerPage';
-import { Group, GroupOutlined, ManageAccounts, ManageAccountsOutlined, TrackChanges, TrackChangesOutlined } from '@mui/icons-material';
-import { Navigate } from 'react-router';
 
 const AppRoutes: RouteModel[] = [
-  {
-    index: true,
-    path: routesConfig.appRoutes["guild-tracker"].path,
-    element: <TrackerPage/>,
-    state: "guild-tracker",
-    sidebarProps: {
-      displayText: 'Tracker',
-      icon: <TrackChangesOutlined/>,
-      iconSelected: <TrackChanges/>
-    }
-  },
-  {
-    path: routesConfig.appRoutes["user-roster"].path,
-    element: <RosterPage/>,
-    state: "user-roster",
-    sidebarProps: {
-      displayText: 'Roster',
-      icon: <GroupOutlined/>,
-      iconSelected: <Group/>
-    }
-  },
-  {
-    path: routesConfig.appRoutes["user-preferences"].path,
-    element: <PreferencesPage/>,
-    state: "user-preferences",
-    sidebarProps: {
-      displayText: 'Preferences',
-      icon: <ManageAccountsOutlined/>,
-      iconSelected: <ManageAccounts/>
-    }
-  },
-  {
-    path: `/app`,
-    element: <Navigate to={routesConfig.appRoutes["guild-tracker"].path} replace/>,
-    state: "app-redirect"
-  }
+	{
+		element: <TrackerPage />,
+		index: true,
+		path: routesConfig.appRoutes['guild-tracker'].path,
+		sidebarProps: {
+			displayText: 'Tracker',
+			icon: <TrackChangesOutlined />,
+			iconSelected: <TrackChanges />,
+		},
+		state: 'guild-tracker',
+	},
+	{
+		element: <RosterPage />,
+		path: routesConfig.appRoutes['user-roster'].path,
+		sidebarProps: { displayText: 'Roster', icon: <GroupOutlined />, iconSelected: <Group /> },
+		state: 'user-roster',
+	},
+	{
+		element: <PreferencesPage />,
+		path: routesConfig.appRoutes['user-preferences'].path,
+		sidebarProps: {
+			displayText: 'Preferences',
+			icon: <ManageAccountsOutlined />,
+			iconSelected: <ManageAccounts />,
+		},
+		state: 'user-preferences',
+	},
+	{
+		element: <Navigate replace to={routesConfig.appRoutes['guild-tracker'].path} />,
+		path: `/app`,
+		state: 'app-redirect',
+	},
 ];
 
 export default AppRoutes;
