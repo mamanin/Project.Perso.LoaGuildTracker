@@ -21,7 +21,7 @@ const DataTable = <TData extends object, TStart, TOptions>(
 				<Table stickyHeader>
 					<TableHead>
 						<TableRow>
-							{props.startCol && props.startCol.header}
+							{props.startCol?.header}
 							{props.options._columns.map(
 								(col) =>
 									!col._options.isHidden && (

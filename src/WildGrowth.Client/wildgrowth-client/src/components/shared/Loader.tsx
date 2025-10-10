@@ -6,7 +6,7 @@ const Loader = (props: LoaderProps) => {
 	return (
 		<Box
 			className={
-				{ default: 'w-full h-full max-h-[300px] flex items-center justify-center', full: 'w-fit' }[
+				{ default: 'flex h-full max-h-[300px] w-full items-center justify-center', full: 'w-fit' }[
 					props.width ?? 'default'
 				]
 			}

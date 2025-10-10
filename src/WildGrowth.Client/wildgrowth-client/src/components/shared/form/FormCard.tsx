@@ -39,8 +39,8 @@ const FormCard = <TFieldValues extends FieldValues>(props: FormCardProps<TFieldV
 			<Form className="form-card" control={props.control} onSubmit={save}>
 				<Box
 					className={
-						'relative px-3 py-2 bg-cover bg-center bg-no-repeat rounded-xl h-full'
-						+ (!isEditing ? ' clickable' : '')
+						'relative h-full rounded-xl bg-center bg-cover bg-no-repeat px-3 py-2'
+						+ (!isEditing ? 'clickable' : '')
 					}
 					onClick={() => (!isEditing ? edit() : undefined)}
 					sx={{
@@ -58,7 +58,7 @@ const FormCard = <TFieldValues extends FieldValues>(props: FormCardProps<TFieldV
 				>
 					{props.cardState === 'create' && !props.background && (
 						<ControlPointIcon
-							className={'absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2'}
+							className={'-translate-y-1/2 -translate-x-1/2 absolute top-1/2 left-1/2'}
 							sx={{ color: colorConfig.app.backgroundColorLighter, fontSize: 55 }}
 						/>
 					)}
@@ -71,14 +71,14 @@ const FormCard = <TFieldValues extends FieldValues>(props: FormCardProps<TFieldV
 
 							<Button className="contents" type="submit">
 								<CheckIcon
-									className={'svg-shadow' + (props.formState.isValid ? ' clickable' : ' disable')}
+									className={`svg-shadow${props.formState.isValid ? 'clickable' : 'disable'}`}
 								/>
 							</Button>
 						</Box>
 					) : (
 						props.cardState === 'update' && (
 							<EditIcon
-								className="hidden-child absolute right-3 bottom-2 svg-shadow"
+								className="hidden-child svg-shadow absolute right-3 bottom-2"
 								fontSize="small"
 							/>
 						)

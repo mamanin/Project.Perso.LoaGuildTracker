@@ -71,7 +71,7 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
 				&& centerPoint
 				&& options.map((item, index) => (
 					<Box
-						className={'fixed pointer-events-none w-[180px] h-[180px]'}
+						className={'pointer-events-none fixed h-[180px] w-[180px]'}
 						key={index}
 						sx={{
 							...centerPoint,
@@ -82,7 +82,7 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
 						}}
 					>
 						<Box
-							className="absolute pointer-events-auto w-[100%] h-[100%]"
+							className="pointer-events-auto absolute h-[100%] w-[100%]"
 							onClick={() => handleTrackerChange(item.value)}
 							sx={{
 								'&:hover': { backgroundColor: colorConfig.app.backgroundColorLight },
@@ -93,7 +93,7 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
 							}}
 						></Box>
 						<Box
-							className="absolute w-[80%] h-[80%] top-[10%] left-[10%] text-center"
+							className="absolute top-[10%] left-[10%] h-[80%] w-[80%] text-center"
 							sx={{ transform: `rotate(${360 / options.length - 360 / options.length / 2}deg)` }}
 						>
 							<Typography

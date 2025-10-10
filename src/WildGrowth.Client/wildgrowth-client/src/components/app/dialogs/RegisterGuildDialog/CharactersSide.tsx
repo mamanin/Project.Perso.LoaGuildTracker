@@ -17,14 +17,13 @@ const CharactersSide = (props: CharactersSideProps) => {
 
 	return (
 		<Box
-			className={'h-full hidden-auto-scroll flex-1 flex flex-col gap-2'}
+			className={'hidden-auto-scroll flex h-full flex-1 flex-col gap-2'}
 			sx={{ minWidth: sizeConfig.dialogs.guild.panel.width }}
 		>
 			{isLoading ? (
 				<Loader />
 			) : (
-				roster
-				&& roster.map((character) => (
+				roster?.map((character) => (
 					<CharacterRegistrationChip
 						character={character}
 						key={character.id}

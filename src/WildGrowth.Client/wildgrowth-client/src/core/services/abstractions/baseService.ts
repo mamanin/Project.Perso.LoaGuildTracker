@@ -38,7 +38,7 @@ const putRequest = async <TResponse, TData>(
 const deleteRequest = async <TResponse>(
 	url: string,
 	config?: AxiosRequestConfig,
-): Promise<TResponse | void> =>
+): Promise<TResponse | undefined> =>
 	await axios
 		.delete<TResponse>(url, config)
 		.then((response: AxiosResponse<TResponse>) => response.data)

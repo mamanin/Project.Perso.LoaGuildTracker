@@ -2,7 +2,7 @@
 
 const useRenderCardList = (minWidth: number) => {
 	const [itemsPerRow, setItemsPerRow] = useState<number>(0);
-	const containerId = useId() + '-container';
+	const containerId = `${useId()}-container`;
 
 	const renderItemsPerRow = () => {
 		const containerWidth = document.getElementById(containerId)?.clientWidth ?? 0;

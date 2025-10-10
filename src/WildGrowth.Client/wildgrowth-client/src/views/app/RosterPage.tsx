@@ -9,7 +9,7 @@ const RosterPage = () => {
 	const { isLoading: isTrackerLoading } = useFetchRosterTracker();
 
 	return (
-		<Box className={'w-full h-full p-3 overflow-auto flex flex-col gap-8'}>
+		<Box className={'flex h-full w-full flex-col gap-8 overflow-auto p-3'}>
 			{!isRosterLoading && <RosterView />}
 			{!isTrackerLoading && <RosterTrackerTable />}
 		</Box>

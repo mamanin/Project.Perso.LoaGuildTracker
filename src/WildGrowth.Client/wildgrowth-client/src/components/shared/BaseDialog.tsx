@@ -60,8 +60,7 @@ const BaseDialog = (props: BaseDialogProps) => {
 
 					<DialogContent
 						className={
-							'pb-3 '
-							+ (props.isContentScrollable ? 'hidden-auto-scroll ' : 'overflow-hidden h-full')
+							'pb-3' + (props.isContentScrollable ? 'hidden-auto-scroll' : 'h-full overflow-hidden')
 						}
 					>
 						{props.desc && <DialogContentText className="mb-1">{props.desc}</DialogContentText>}
@@ -70,7 +69,7 @@ const BaseDialog = (props: BaseDialogProps) => {
 					</DialogContent>
 
 					{!props.hideActions && (
-						<DialogActions className="pb-4 px-6">
+						<DialogActions className="px-6 pb-4">
 							{!!props.resultAction && (
 								<Box className="flex flex-row gap-2">
 									{!props.hideSecondary ? (
@@ -87,7 +86,7 @@ const BaseDialog = (props: BaseDialogProps) => {
 										onClick={props.resultAction}
 										variant="outlined"
 									>
-										{props.resultTxt != undefined ? props.resultTxt : 'Save'}
+										{props.resultTxt !== undefined ? props.resultTxt : 'Save'}
 									</Button>
 								</Box>
 							)}

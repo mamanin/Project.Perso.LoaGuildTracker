@@ -31,9 +31,9 @@ const TrackerChip = (props: TrackerLabelProps) => {
 				progressOptions && (
 					<Box
 						className={
-							'relative whitespace-nowrap px-2 py-[0.03rem] rounded-xl w-full min-w-[5rem] flex justify-center '
-							+ (props.options.isEditable && !isEditing ? 'clickable ' : '')
-							+ (!isEditing ? '' : 'max-w-[5rem] ')
+							'relative flex w-full min-w-[5rem] justify-center whitespace-nowrap rounded-xl px-2 py-[0.03rem]'
+							+ (props.options.isEditable && !isEditing ? 'clickable' : '')
+							+ (!isEditing ? '' : 'max-w-[5rem]')
 						}
 						onClick={() =>
 							props.options.isEditable && !isEditing && enableEditingHandler
@@ -53,7 +53,7 @@ const TrackerChip = (props: TrackerLabelProps) => {
 							variant="caption"
 						>
 							{trackerItem.mode ?? ''} {progressOptions.label}{' '}
-							{trackerItem.gate ? 'G' + trackerItem.gate : ''}
+							{trackerItem.gate ? `G${trackerItem.gate}` : ''}
 						</Typography>
 					</Box>
 				)

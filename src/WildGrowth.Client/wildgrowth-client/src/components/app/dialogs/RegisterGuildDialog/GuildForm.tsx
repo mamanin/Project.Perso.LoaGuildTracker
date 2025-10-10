@@ -42,7 +42,7 @@ const GuildForm = () => {
 
 				{state !== 'init' && (
 					<Button
-						className="self-end w-[100px] align-bottom"
+						className="w-[100px] self-end align-bottom"
 						disabled={!formState.isValid || isPending}
 						type="submit"
 						variant="outlined"

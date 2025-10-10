@@ -27,7 +27,7 @@ const RegisterGuildDialog = forwardRef((_, ref: ForwardedRef<GuildDialogRef | un
 		>
 			<GuildDetailsModelContext value={selectedGuildDetails}>
 				{isOpen && (
-					<Box className={'h-full flex flex-wrap gap-x-8 gap-y-4 overflow-hidden'}>
+					<Box className={'flex h-full flex-wrap gap-x-8 gap-y-4 overflow-hidden'}>
 						<GuildsSide dialogState={dialogState} />
 
 						<CharactersSide dialogState={dialogState} />

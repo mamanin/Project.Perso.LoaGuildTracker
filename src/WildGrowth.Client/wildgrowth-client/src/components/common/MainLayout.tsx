@@ -13,7 +13,7 @@ const MainLayout = () => {
 
 	return (
 		<ConfigurationProvider>
-			<Box className={'flex overflow-hidden h-screen'}>
+			<Box className={'flex h-screen overflow-hidden'}>
 				<Navbar />
 
 				<Box

@@ -13,12 +13,12 @@ type EntityChipProps = {
 const EntityChip = (props: EntityChipProps) => {
 	return (
 		<Box
-			className={'flex flex-row gap-3 w-full default-shadow px-6 py-3 rounded items-center'}
+			className={'default-shadow flex w-full flex-row items-center gap-3 rounded px-6 py-3'}
 			sx={{ backgroundColor: colorConfig.app.backgroundColor }}
 		>
 			{props.prepends && props.prepends}
 
-			<Box className={'flex flex-col gap-1 w-full'}>
+			<Box className={'flex w-full flex-col gap-1'}>
 				{props.toolTip && (
 					<Typography color={'red'} variant={'caption'}>
 						{props.toolTip}

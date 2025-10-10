@@ -14,7 +14,7 @@ const Navbar = () => {
 
 	return (
 		<AppBar
-			className={'flex flex-row items-center px-5 gap-8'}
+			className={'flex flex-row items-center gap-8 px-5'}
 			position="fixed"
 			sx={{ backgroundColor: colorConfig.app.backgroundColor, height: sizeConfig.navbar.height }}
 		>

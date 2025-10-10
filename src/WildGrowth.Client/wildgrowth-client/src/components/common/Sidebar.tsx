@@ -31,7 +31,7 @@ const Sidebar = () => {
 			}}
 			variant="permanent"
 		>
-			<List className={'flex flex-col px-2 gap-1.5'}>
+			<List className={'flex flex-col gap-1.5 px-2'}>
 				{AppRoutes.map(
 					(route, index) => !route.isHidden && <SidebarItem item={route} key={index} />,
 				)}

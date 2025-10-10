@@ -46,7 +46,7 @@ const UpsertCharacterCard = (props: UpsertCharacterCardProps) => {
 		>
 			{(isEditing: boolean) =>
 				control && (
-					<Box className={'flex flex-col justify-end h-full'}>
+					<Box className={'flex h-full flex-col justify-end'}>
 						{icon && (
 							<Box className={'flex-1 pl-1.5'} sx={{ paddingTop: !isEditing ? '0.375rem' : 0 }}>
 								<CustomSvgIcon url={icon} />
