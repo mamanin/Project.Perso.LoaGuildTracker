@@ -6,11 +6,11 @@
 	"scripts": {
 		"dev": "vite",
 		"build": "tsc -b && vite build",
-    "lint-ci": "biome ci --reporter=summary",
-    "lint-check": "biome check",
-    "lint-apply": "biome check --write",
-    "packages-check": "npx npm-check-updates",
-    "packages-up": "npx npm-check-updates -u && npm install"
+		"lint-ci": "biome ci --reporter=summary",
+		"lint-check": "biome check",
+		"lint-apply": "biome check --write",
+		"packages-check": "npx npm-check-updates",
+		"packages-up": "npx npm-check-updates -u && npm install"
 	},
 	"dependencies": {
 		"@azure/msal-browser": "^4.25.0",

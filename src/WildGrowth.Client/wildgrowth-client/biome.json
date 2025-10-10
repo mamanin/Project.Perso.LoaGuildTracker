@@ -6,16 +6,18 @@
 		"useIgnoreFile": true,
 		"defaultBranch": "main"
 	},
-  "files": {
-    "ignoreUnknown": false,
-    "includes": [
-      "src/**/*",
-      "public/**/*"
-    ]
-  },
+	"files": {
+		"ignoreUnknown": true,
+		"includes": [
+			"**/*",
+			"!package*.json",
+			"!vite.config.ts",
+			"!vite-env.d.ts"
+		]
+	},
 	"formatter": {
 		"indentStyle": "tab",
-    "lineWidth": 100,
+		"lineWidth": 100,
 		"expand": "always"
 	},
 	"linter": {
@@ -30,11 +32,19 @@
 			"react": "all"
 		}
 	},
+	"css": {
+		"assist": {
+			"enabled": true
+		}
+	},
 	"javascript": {
 		"formatter": {
 			"quoteStyle": "single",
 			"trailingCommas": "all",
 			"operatorLinebreak": "before"
+		},
+		"assist": {
+			"enabled": true
 		}
 	},
 	"overrides": [
@@ -63,11 +73,14 @@
 		}
 	],
 	"assist": {
-		"enabled": true,
+		"enabled": false,
 		"actions": {
 			"source": {
 				"recommended": true,
-				"organizeImports": "on"
+				"organizeImports": "on",
+				"useSortedAttributes": "on",
+				"useSortedKeys": "on",
+				"useSortedProperties": "on"
 			}
 		}
 	}
