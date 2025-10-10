@@ -6,12 +6,16 @@
 		"useIgnoreFile": true,
 		"defaultBranch": "main"
 	},
-	"files": {
-		"ignoreUnknown": false
-	},
+  "files": {
+    "ignoreUnknown": false,
+    "includes": [
+      "src/**/*",
+      "public/**/*"
+    ]
+  },
 	"formatter": {
 		"indentStyle": "tab",
-		"lineWidth": 120,
+    "lineWidth": 100,
 		"expand": "always"
 	},
 	"linter": {
