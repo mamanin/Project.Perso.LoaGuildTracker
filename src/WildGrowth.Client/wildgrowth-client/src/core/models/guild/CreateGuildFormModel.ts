@@ -6,6 +6,12 @@ type CreateGuildFormModel = {
 
 export default CreateGuildFormModel;
 
-export const createGuildFormModelSchema = yup.object().shape({
-	name: yup.string().trim().min(5, 'The guild name must be at least 5 characters long').required(),
-});
+export const createGuildFormModelSchema: yup.ObjectSchema<CreateGuildFormModel> = yup
+	.object()
+	.shape({
+		name: yup
+			.string()
+			.trim()
+			.min(5, 'The guild name must be at least 5 characters long')
+			.required(),
+	});

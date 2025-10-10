@@ -6,6 +6,8 @@ type RegisterToGuildFormModel = {
 
 export default RegisterToGuildFormModel;
 
-export const registerToGuildFormModelSchema = yup.object().shape({
-	sharedCode: yup.string().trim().uuid('The shared code must be a valid UUID').required(),
-});
+export const registerToGuildFormModelSchema: yup.ObjectSchema<RegisterToGuildFormModel> = yup
+	.object()
+	.shape({
+		sharedCode: yup.string().trim().uuid('The shared code must be a valid UUID').required(),
+	});

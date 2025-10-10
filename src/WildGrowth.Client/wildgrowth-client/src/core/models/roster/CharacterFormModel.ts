@@ -16,10 +16,11 @@ export const initialCharacterFormModel: CharacterFormModel = {
 	name: '',
 };
 
-export const characterFormModelSchema = yup
+export const characterFormModelSchema: yup.ObjectSchema<CharacterFormModel> = yup
 	.object()
 	.shape({
 		classType: yup.string().required(),
+		id: yup.string().optional(),
 		iLvl: yup
 			.string()
 			.required()
