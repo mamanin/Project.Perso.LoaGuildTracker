@@ -26,6 +26,12 @@
 			"recommended": true,
 			"nursery": {
 				"useSortedClasses": "error"
+			},
+			"complexity": {
+				"useLiteralKeys": "off"
+			},
+			"correctness": {
+				"useExhaustiveDependencies": "off"
 			}
 		},
 		"domains": {

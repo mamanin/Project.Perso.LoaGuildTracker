@@ -9,6 +9,7 @@
 		"lint-ci": "biome ci --reporter=summary",
 		"lint-check": "biome check",
 		"lint-apply": "biome check --write",
+		"lint-apply-unsafe": "biome check --write --unsafe",
 		"packages-check": "npx npm-check-updates",
 		"packages-up": "npx npm-check-updates -u && npm install"
 	},
