@@ -22,8 +22,7 @@ const useTrackerHandler = () => {
       setTrackersState(
         trackers
           .reduce<UserTrackerModel[]>((acc, item) => {
-            // Put current user first
-            item.userId === (user as UserModel).id ? acc.unshift(item) : acc.push(item);
+            item.userId === (user as UserModel).id ? acc.unshift(item) : acc.push(item); // Put current user first
             return acc;
           }, [])
           .map(toUserTrackerDisplayModel),
