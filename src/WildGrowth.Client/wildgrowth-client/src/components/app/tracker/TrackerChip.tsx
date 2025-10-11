@@ -1,6 +1,6 @@
 ﻿import { Box, Typography } from '@mui/material';
 import { useRef } from 'react';
-import TrackerPieSelectorOptimizer from '@/components/app/tracker/TrackerPieSelector.tsx';
+import TrackerSelector from '@/components/app/tracker/TrackerSelector.tsx';
 import colorConfig from '@/core/configs/colorConfig.ts';
 import zIndexConfig from '@/core/configs/zIndexConfig.ts';
 import type RaidModel from '@/core/models/config/RaidModel.ts';
@@ -10,22 +10,19 @@ import trackerProgressOptions from '@/core/options/trackerProgressOptions.ts';
 import trackerResetProgressOptions from '@/core/options/trackerResetProgressOptions.ts';
 import { pickTextColorBasedOnBgColor } from '@/core/utils/colorUtil.ts';
 
-type TrackerLabelProps = {
+type TrackerChipProps = {
   options: CharacterTrackerOptionsModel;
   raidDetails: RaidModel;
   trackerItem: TrackerItemModel;
   saveChanges: (value: TrackerItemModel) => void;
 };
 
-const TrackerChip = (props: TrackerLabelProps) => {
+const TrackerChip = (props: TrackerChipProps) => {
   const selectorRef = useRef<HTMLDivElement | null>(null);
   const { selectorOptions } = useTrackerChip(props.options);
 
   return (
-    <TrackerPieSelectorOptimizer
-      {...props}
-      selectorOptions={selectorOptions}
-      selectorRef={selectorRef}>
+    <TrackerSelector {...props} selectorOptions={selectorOptions} selectorRef={selectorRef}>
       {(isEditing, trackerItem, progressOptions, enableEditingHandler) =>
         progressOptions && (
           <Box
@@ -55,7 +52,7 @@ const TrackerChip = (props: TrackerLabelProps) => {
           </Box>
         )
       }
-    </TrackerPieSelectorOptimizer>
+    </TrackerSelector>
   );
 };
 

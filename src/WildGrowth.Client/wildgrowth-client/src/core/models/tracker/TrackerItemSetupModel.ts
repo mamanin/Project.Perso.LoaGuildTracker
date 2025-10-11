@@ -6,7 +6,7 @@ type TrackerItemSetupModel = TrackerItemModel & {
 
 export default TrackerItemSetupModel;
 
-export const resetTrackerItemSetupModel = {
+export const initialTrackerItemSetupModel = {
   gate: undefined,
   hasChanged: false,
   mode: undefined,

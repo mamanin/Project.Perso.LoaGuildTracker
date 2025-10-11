@@ -12,12 +12,12 @@ import type TrackerItemModel from '@/core/models/tracker/TrackerItemModel.ts';
 import { configStateSelector } from '@/core/stores/selectors/configStateSelector.ts';
 import type { RootState } from '@/core/stores/store.ts';
 
-type TrackerPieSelectorManagerProps = {
+type TrackerSelectorProps = {
   cell: TableCellModel<CharacterTrackerDisplayModel>;
   options: CharacterTrackerOptionsModel;
 };
 
-const TrackerPieSelectorManager = (props: TrackerPieSelectorManagerProps) => {
+const TrackerSelectorManager = (props: TrackerSelectorProps) => {
   const { currentRaid } = useCurrentRaidManager(props.cell);
   const { trackerItem, update } = useTrackerItemManager(props.cell, props.options);
 
@@ -68,4 +68,4 @@ const useTrackerItemManager = (
   return { trackerItem, update };
 };
 
-export default TrackerPieSelectorManager;
+export default TrackerSelectorManager;

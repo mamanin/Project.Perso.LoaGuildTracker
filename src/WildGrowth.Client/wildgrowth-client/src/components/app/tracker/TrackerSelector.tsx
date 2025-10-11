@@ -11,7 +11,7 @@ import type PieOptionModel from '@/core/models/tracker/PieOptonModel.ts';
 import type ProgressOptionModel from '@/core/models/tracker/ProgressOptionModel.ts';
 import type TrackerItemModel from '@/core/models/tracker/TrackerItemModel.ts';
 import type TrackerItemSetupModel from '@/core/models/tracker/TrackerItemSetupModel.ts';
-import { resetTrackerItemSetupModel } from '@/core/models/tracker/TrackerItemSetupModel.ts';
+import { initialTrackerItemSetupModel } from '@/core/models/tracker/TrackerItemSetupModel.ts';
 import TrackerPieSelectorStepsEnum from '@/core/models/tracker/TrackerPieSelectorStepsEnum.ts';
 import { setSelectorState } from '@/core/stores/features/trackerStateSlice.ts';
 
@@ -30,11 +30,9 @@ type TrackerPieSelectorProps = {
   ) => ReactElement | undefined;
 };
 
-type TrackerPieSelectorOptimizerProps = TrackerPieSelectorProps & {
-  options: CharacterTrackerOptionsModel;
-};
+type TrackerSelectorProps = TrackerPieSelectorProps & { options: CharacterTrackerOptionsModel };
 
-const TrackerPieSelectorOptimizer = (props: TrackerPieSelectorOptimizerProps) =>
+const TrackerSelector = (props: TrackerSelectorProps) =>
   !props.options.isEditable ? (
     props.children(
       false,
@@ -157,31 +155,14 @@ const useTrackerPieSelector = (
     setOptions(options);
   };
 
-  const goToModesHandler = () =>
-    setPieOptionHandler(Object.keys(raidDetails.gates).map(mode => ({ label: mode, value: mode })));
-
-  const goToGatesHandler = () =>
-    setPieOptionHandler(
-      raidDetails.gates[itemSetup.mode as string].map(item => ({
-        label: `G${item.number}`,
-        value: item.number,
-      })),
-    );
+  const enableEditingHandler = () => {
+    setItemSetup(prev => ({ ...prev, ...initialTrackerItemSetupModel }));
+    setEditModeHandler(true);
+  };
 
   const resetSelector = () => {
     setEditModeHandler(false);
     setStep(TrackerPieSelectorStepsEnum.PROGRESS);
-  };
-
-  const enableEditingHandler = () => {
-    setItemSetup(prev => ({ ...prev, ...resetTrackerItemSetupModel }));
-
-    setEditModeHandler(true);
-  };
-
-  const saveChangesHandler = () => {
-    resetSelector();
-    saveChanges(itemSetup);
   };
 
   const closeSelector = () => {
@@ -205,9 +186,21 @@ const useTrackerPieSelector = (
     () =>
       ({
         [TrackerPieSelectorStepsEnum.PROGRESS]: () => setPieOptionHandler(selectorOptions),
-        [TrackerPieSelectorStepsEnum.MODE]: goToModesHandler,
-        [TrackerPieSelectorStepsEnum.GATE]: goToGatesHandler,
-        [TrackerPieSelectorStepsEnum.SAVE]: saveChangesHandler,
+        [TrackerPieSelectorStepsEnum.MODE]: () =>
+          setPieOptionHandler(
+            Object.keys(raidDetails.gates).map(mode => ({ label: mode, value: mode })),
+          ),
+        [TrackerPieSelectorStepsEnum.GATE]: () =>
+          setPieOptionHandler(
+            raidDetails.gates[itemSetup.mode as string].map(item => ({
+              label: `G${item.number}`,
+              value: item.number,
+            })),
+          ),
+        [TrackerPieSelectorStepsEnum.SAVE]: () => {
+          resetSelector();
+          saveChanges(itemSetup);
+        },
       })[step](),
     [step, selectorOptions],
   );
@@ -223,4 +216,4 @@ const useTrackerPieSelector = (
   };
 };
 
-export default TrackerPieSelectorOptimizer;
+export default TrackerSelector;
