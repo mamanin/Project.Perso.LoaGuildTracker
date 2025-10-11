@@ -87,7 +87,8 @@ const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
                 borderRadius: '100%',
                 clipPath: 'rect(0 50% 100% 0)',
                 transform: `rotate(${360 / options.length}deg)`,
-              }}></Box>
+              }}
+            />
             <Box
               className='absolute top-[10%] left-[10%] h-[80%] w-[80%] text-center'
               sx={{ transform: `rotate(${360 / options.length - 360 / options.length / 2}deg)` }}>

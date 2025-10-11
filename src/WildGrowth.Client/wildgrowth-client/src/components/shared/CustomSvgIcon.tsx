@@ -10,7 +10,7 @@ const CustomSvgIcon = (props: CustomSvgIconProps) => {
   return (
     svgIcon && (
       <SvgIcon fontSize={props.size ?? 'medium'}>
-        <g dangerouslySetInnerHTML={{ __html: svgIcon }}></g>
+        <g dangerouslySetInnerHTML={{ __html: svgIcon }} />
       </SvgIcon>
     )
   );
