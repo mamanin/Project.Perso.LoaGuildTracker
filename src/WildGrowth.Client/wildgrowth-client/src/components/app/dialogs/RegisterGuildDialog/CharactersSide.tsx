@@ -12,59 +12,59 @@ import type { RootState } from '@/core/stores/store.ts';
 type CharactersSideProps = { dialogState: 'create' | 'update' };
 
 const CharactersSide = (props: CharactersSideProps) => {
-	const { isLoading, roster, getRegistrationState, registrationsHandler } =
-		useRegisterGuildDialogCharactersSide(props.dialogState);
+  const { isLoading, roster, getRegistrationState, registrationsHandler } =
+    useRegisterGuildDialogCharactersSide(props.dialogState);
 
-	return (
-		<Box
-			className={'hidden-auto-scroll flex h-full flex-1 flex-col gap-2'}
-			sx={{ minWidth: sizeConfig.dialogs.guild.panel.width }}>
-			{isLoading ? (
-				<Loader />
-			) : (
-				roster?.map(character => (
-					<CharacterRegistrationChip
-						character={character}
-						key={character.id}
-						registrationState={getRegistrationState(character.id)}
-						registrationsHandler={registrationsHandler}
-					/>
-				))
-			)}
-		</Box>
-	);
+  return (
+    <Box
+      className={'hidden-auto-scroll flex h-full flex-1 flex-col gap-2'}
+      sx={{ minWidth: sizeConfig.dialogs.guild.panel.width }}>
+      {isLoading ? (
+        <Loader />
+      ) : (
+        roster?.map(character => (
+          <CharacterRegistrationChip
+            character={character}
+            key={character.id}
+            registrationState={getRegistrationState(character.id)}
+            registrationsHandler={registrationsHandler}
+          />
+        ))
+      )}
+    </Box>
+  );
 };
 
 const useRegisterGuildDialogCharactersSide = (dialogState: 'create' | 'update') => {
-	const guildDetailsModel = useContext(GuildDetailsModelContext);
-	const { roster } = useSelector((state: RootState) => state.rosterState);
+  const guildDetailsModel = useContext(GuildDetailsModelContext);
+  const { roster } = useSelector((state: RootState) => state.rosterState);
 
-	const { isLoading: isRosterLoading } = useFetchRoster();
-	const { isLoading: isRegistrationsLoading, data } = useFetchCharacterGuildRegistrations(
-		guildDetailsModel?.id,
-	);
+  const { isLoading: isRosterLoading } = useFetchRoster();
+  const { isLoading: isRegistrationsLoading, data } = useFetchCharacterGuildRegistrations(
+    guildDetailsModel?.id,
+  );
 
-	const [registrations, setRegistrations] = useState<string[]>([]);
+  const [registrations, setRegistrations] = useState<string[]>([]);
 
-	useEffect(() => setRegistrations(Object.entries(data ?? {}).map(([key]) => key)), [data]);
+  useEffect(() => setRegistrations(Object.entries(data ?? {}).map(([key]) => key)), [data]);
 
-	const getRegistrationState = (characterId: string) => {
-		if (dialogState === 'create') return 'hidden';
+  const getRegistrationState = (characterId: string) => {
+    if (dialogState === 'create') return 'hidden';
 
-		return registrations.includes(characterId) ? 'registered' : 'unregistered';
-	};
+    return registrations.includes(characterId) ? 'registered' : 'unregistered';
+  };
 
-	const registrationsHandler = (handlerState: 'add' | 'remove', id: string) =>
-		setRegistrations(prev =>
-			({ add: () => [...prev, id], remove: () => prev.filter(cid => cid !== id) })[handlerState](),
-		);
+  const registrationsHandler = (handlerState: 'add' | 'remove', id: string) =>
+    setRegistrations(prev =>
+      ({ add: () => [...prev, id], remove: () => prev.filter(cid => cid !== id) })[handlerState](),
+    );
 
-	return {
-		getRegistrationState,
-		isLoading: isRosterLoading || isRegistrationsLoading,
-		registrationsHandler,
-		roster,
-	};
+  return {
+    getRegistrationState,
+    isLoading: isRosterLoading || isRegistrationsLoading,
+    registrationsHandler,
+    roster,
+  };
 };
 
 export default CharactersSide;

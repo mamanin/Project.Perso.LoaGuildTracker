@@ -6,35 +6,35 @@ import { setRaidsState } from '@/core/stores/features/configStateSlice';
 import { snackbarError } from '@/core/utils/snackbarUtil';
 
 const useFetchRaids = () => {
-	const dispatch = useDispatch();
+  const dispatch = useDispatch();
 
-	const { isLoading, data, isSuccess } = useQuery({
-		queryFn: configService.getRaids,
-		queryKey: [
-			'config-raids',
-		],
-	});
+  const { isLoading, data, isSuccess } = useQuery({
+    queryFn: configService.getRaids,
+    queryKey: [
+      'config-raids',
+    ],
+  });
 
-	useEffect(() => {
-		if (isLoading) return;
+  useEffect(() => {
+    if (isLoading) return;
 
-		if (!isSuccess) {
-			snackbarError(`Unable to retrieve the raid configurations.`);
-			return;
-		}
+    if (!isSuccess) {
+      snackbarError(`Unable to retrieve the raid configurations.`);
+      return;
+    }
 
-		dispatch(setRaidsState(data));
-	}, [
-		data,
-		dispatch,
-		isLoading,
-		isSuccess,
-	]);
+    dispatch(setRaidsState(data));
+  }, [
+    data,
+    dispatch,
+    isLoading,
+    isSuccess,
+  ]);
 
-	return {
-		isLoading,
-		isSuccess,
-	};
+  return {
+    isLoading,
+    isSuccess,
+  };
 };
 
 export default useFetchRaids;

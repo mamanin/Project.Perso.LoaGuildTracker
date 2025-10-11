@@ -10,73 +10,73 @@ import type CharacterTrackerOptionsModel from '@/core/models/tracker/CharacterTr
 import type { RootState } from '@/core/stores/store.ts';
 
 const getClassDetails = createSelector(
-	[
-		(state: { classes: ClassModel[]; classType: string }) => state,
-	],
-	({ classes, classType }): ClassModel | undefined => classes.find(c => c.type === classType),
+  [
+    (state: { classes: ClassModel[]; classType: string }) => state,
+  ],
+  ({ classes, classType }): ClassModel | undefined => classes.find(c => c.type === classType),
 );
 
 const getClassImage = createSelector(
-	[
-		(state: { classes: ClassModel[]; classType: string }) => getClassDetails(state),
-	],
-	(item): string => item?.imageUrl ?? '',
+  [
+    (state: { classes: ClassModel[]; classType: string }) => getClassDetails(state),
+  ],
+  (item): string => item?.imageUrl ?? '',
 );
 
 const getClassIcon = createSelector(
-	[
-		(state: { classes: ClassModel[]; classType: string }) => getClassDetails(state),
-	],
-	(item): string => item?.iconUrl ?? '',
+  [
+    (state: { classes: ClassModel[]; classType: string }) => getClassDetails(state),
+  ],
+  (item): string => item?.iconUrl ?? '',
 );
 
 const getClassesOptions = createSelector(
-	[
-		(state: { classes: ClassModel[] }) => state,
-	],
-	({ classes }): SelectOptionsModel<string>[] =>
-		classes
-			.map(c => ({
-				label: c.label,
-				value: c.type,
-			}))
-			.sort((a, b) => a.label.localeCompare(b.label)),
+  [
+    (state: { classes: ClassModel[] }) => state,
+  ],
+  ({ classes }): SelectOptionsModel<string>[] =>
+    classes
+      .map(c => ({
+        label: c.label,
+        value: c.type,
+      }))
+      .sort((a, b) => a.label.localeCompare(b.label)),
 );
 
 const getRaidDetails = createSelector(
-	[
-		(state: { raids: RaidModel[]; raidType: string }) => state,
-	],
-	({ raids, raidType }): RaidModel | undefined => raids.find(c => c.type === raidType),
+  [
+    (state: { raids: RaidModel[]; raidType: string }) => state,
+  ],
+  ({ raids, raidType }): RaidModel | undefined => raids.find(c => c.type === raidType),
 );
 
 const getTrackerRaidsColumns = createSelector(
-	[
-		(state: RootState) => state.configState.raids,
-	],
-	(raids): TableColumnModel<CharacterTrackerDisplayModel>[] =>
-		raids
-			.map(
-				(raid: RaidModel) =>
-					new TableColumnModel(
-						raid.type as keyof CharacterTrackerDisplayModel,
-						raid.label,
-						(cell, options) =>
-							trackerPieSelectorBuilder.build(cell, options as CharacterTrackerOptionsModel, {}),
-						{
-							order: raid.order,
-							...tableConfig.cell['tracker-default'].style,
-						},
-					),
-			)
-			.sort((a, b) => a._options.order - b._options.order),
+  [
+    (state: RootState) => state.configState.raids,
+  ],
+  (raids): TableColumnModel<CharacterTrackerDisplayModel>[] =>
+    raids
+      .map(
+        (raid: RaidModel) =>
+          new TableColumnModel(
+            raid.type as keyof CharacterTrackerDisplayModel,
+            raid.label,
+            (cell, options) =>
+              trackerPieSelectorBuilder.build(cell, options as CharacterTrackerOptionsModel, {}),
+            {
+              order: raid.order,
+              ...tableConfig.cell['tracker-default'].style,
+            },
+          ),
+      )
+      .sort((a, b) => a._options.order - b._options.order),
 );
 
 export const configStateSelector = {
-	getClassDetails,
-	getClassesOptions,
-	getClassIcon,
-	getClassImage,
-	getRaidDetails,
-	getTrackerRaidsColumns,
+  getClassDetails,
+  getClassesOptions,
+  getClassIcon,
+  getClassImage,
+  getRaidDetails,
+  getTrackerRaidsColumns,
 };

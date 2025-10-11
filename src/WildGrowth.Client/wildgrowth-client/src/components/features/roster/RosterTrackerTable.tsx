@@ -6,23 +6,23 @@ import { trackerStateSelector } from '@/core/stores/selectors/trackerStateSelect
 import type { RootState } from '@/core/stores/store.ts';
 
 const RosterTrackerTable = () => {
-	const { isSelecting } = useSelector((state: RootState) => state.trackerState);
-	const raidsColumns = useSelector((state: RootState) =>
-		configStateSelector.getTrackerRaidsColumns(state),
-	);
-	const trackerData = useSelector((state: RootState) =>
-		trackerStateSelector.getRosterTrackerData(state),
-	);
+  const { isSelecting } = useSelector((state: RootState) => state.trackerState);
+  const raidsColumns = useSelector((state: RootState) =>
+    configStateSelector.getTrackerRaidsColumns(state),
+  );
+  const trackerData = useSelector((state: RootState) =>
+    trackerStateSelector.getRosterTrackerData(state),
+  );
 
-	return (
-		trackerData && (
-			<DataTable
-				content={trackerData}
-				hideOverflow={isSelecting}
-				options={getRosterTrackerTableOption(raidsColumns)}
-			/>
-		)
-	);
+  return (
+    trackerData && (
+      <DataTable
+        content={trackerData}
+        hideOverflow={isSelecting}
+        options={getRosterTrackerTableOption(raidsColumns)}
+      />
+    )
+  );
 };
 
 export default RosterTrackerTable;

@@ -4,24 +4,24 @@ import { createElement } from 'react';
 import type TableCellModel from '@/core/models/common/table/TableCellModel.ts';
 
 export type LabelBuilderOptionsItem = {
-	variant?: TypographyVariant;
-	style?: SxProps<Theme>;
+  variant?: TypographyVariant;
+  style?: SxProps<Theme>;
 };
 
 const build = <TItem extends object>(
-	cell: TableCellModel<TItem>,
-	options: LabelBuilderOptionsItem,
+  cell: TableCellModel<TItem>,
+  options: LabelBuilderOptionsItem,
 ) =>
-	createElement(
-		Typography,
-		{
-			className: 'overflow-hidden text-ellipsis',
-			sx: options.style,
-			variant: options.variant,
-		},
-		cell.item[cell.key] as string,
-	);
+  createElement(
+    Typography,
+    {
+      className: 'overflow-hidden text-ellipsis',
+      sx: options.style,
+      variant: options.variant,
+    },
+    cell.item[cell.key] as string,
+  );
 
 export const labelBuilder = {
-	build,
+  build,
 };

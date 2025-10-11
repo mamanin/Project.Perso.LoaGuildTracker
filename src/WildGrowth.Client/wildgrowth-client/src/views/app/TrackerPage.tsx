@@ -8,29 +8,29 @@ import useFetchGuildTracker from '@/core/hooks/app/guild/fetchGuildTrackerHook.t
 import type { RootState } from '@/core/stores/store.ts';
 
 const TrackerPage = () => {
-	const { isLoading, disableScroll, canRenderTable } = useTrackerPage();
+  const { isLoading, disableScroll, canRenderTable } = useTrackerPage();
 
-	return (
-		<Box className={'h-full w-full p-3'} sx={{ overflow: disableScroll ? 'visible' : 'auto' }}>
-			{isLoading ? <Loader /> : canRenderTable ? <GuildTrackerTable /> : undefined}
-		</Box>
-	);
+  return (
+    <Box className={'h-full w-full p-3'} sx={{ overflow: disableScroll ? 'visible' : 'auto' }}>
+      {isLoading ? <Loader /> : canRenderTable ? <GuildTrackerTable /> : undefined}
+    </Box>
+  );
 };
 
 const useTrackerPage = () => {
-	const { guildId } = useSelector((state: RootState) => state.guildState);
-	const { isSelecting } = useSelector((state: RootState) => state.trackerState);
-	const { trackers } = useSelector((state: RootState) => state.trackerState);
+  const { guildId } = useSelector((state: RootState) => state.guildState);
+  const { isSelecting } = useSelector((state: RootState) => state.trackerState);
+  const { trackers } = useSelector((state: RootState) => state.trackerState);
 
-	const { isLoading } = useFetchGuildTracker(guildId);
-	const { closeConnection } = useFetchGuildLiveTrackers(guildId);
+  const { isLoading } = useFetchGuildTracker(guildId);
+  const { closeConnection } = useFetchGuildLiveTrackers(guildId);
 
-	useEffect(() => {
-		// Close the WebSocket connection when the component unmounts
-		return () => closeConnection();
-	}, [closeConnection]);
+  useEffect(() => {
+    // Close the WebSocket connection when the component unmounts
+    return () => closeConnection();
+  }, [closeConnection]);
 
-	return { canRenderTable: guildId && trackers.length > 0, disableScroll: isSelecting, isLoading };
+  return { canRenderTable: guildId && trackers.length > 0, disableScroll: isSelecting, isLoading };
 };
 
 export default TrackerPage;

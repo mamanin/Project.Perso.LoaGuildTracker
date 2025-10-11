@@ -6,28 +6,28 @@ import { setGuildOptionsState } from '@/core/stores/features/guildStateSlice';
 import { ToSelectOptionsModel } from '@/core/utils/mapperUtil';
 
 const useFetchGuilds = () => {
-	const dispatch = useDispatch();
+  const dispatch = useDispatch();
 
-	const { isLoading, data, isSuccess } = useQuery({
-		queryFn: guildService.getGuilds,
-		queryKey: [
-			'guilds',
-		],
-	});
+  const { isLoading, data, isSuccess } = useQuery({
+    queryFn: guildService.getGuilds,
+    queryKey: [
+      'guilds',
+    ],
+  });
 
-	useEffect(() => {
-		if (!isSuccess) return;
+  useEffect(() => {
+    if (!isSuccess) return;
 
-		dispatch(setGuildOptionsState(ToSelectOptionsModel(data)));
-	}, [
-		data,
-		dispatch,
-		isSuccess,
-	]);
+    dispatch(setGuildOptionsState(ToSelectOptionsModel(data)));
+  }, [
+    data,
+    dispatch,
+    isSuccess,
+  ]);
 
-	return {
-		isLoading,
-	};
+  return {
+    isLoading,
+  };
 };
 
 export default useFetchGuilds;

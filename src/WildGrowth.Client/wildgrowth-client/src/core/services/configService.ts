@@ -6,18 +6,18 @@ import { baseService } from '@/core/services/abstractions/baseService.ts';
 const baseServicePath = '/configs';
 
 const getClasses = async () => {
-	return await baseService.getRequest<ConfigurationListModel<ClassModel>>(
-		`${baseServicePath}/classes`,
-	);
+  return await baseService.getRequest<ConfigurationListModel<ClassModel>>(
+    `${baseServicePath}/classes`,
+  );
 };
 
 const getRaids = async () => {
-	return await baseService.getRequest<ConfigurationListModel<RaidModel>>(
-		`${baseServicePath}/raids`,
-	);
+  return await baseService.getRequest<ConfigurationListModel<RaidModel>>(
+    `${baseServicePath}/raids`,
+  );
 };
 
 export const configService = {
-	getClasses,
-	getRaids,
+  getClasses,
+  getRaids,
 };

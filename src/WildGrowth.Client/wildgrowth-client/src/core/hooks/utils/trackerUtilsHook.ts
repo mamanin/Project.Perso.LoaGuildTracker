@@ -7,27 +7,27 @@ import { configStateSelector } from '@/core/stores/selectors/configStateSelector
 import type { RootState } from '@/core/stores/store.ts';
 
 const useTrackerUtils = () => {
-	const { classes } = useSelector((state: RootState) => state.configState);
+  const { classes } = useSelector((state: RootState) => state.configState);
 
-	const toCharacterTrackerDisplayModel = (
-		character: CharacterTrackerModel,
-	): CharacterTrackerDisplayModel => ({
-		...character,
-		icon: configStateSelector.getClassIcon({
-			classes: classes,
-			classType: character.classType,
-		}),
-	});
+  const toCharacterTrackerDisplayModel = (
+    character: CharacterTrackerModel,
+  ): CharacterTrackerDisplayModel => ({
+    ...character,
+    icon: configStateSelector.getClassIcon({
+      classes: classes,
+      classType: character.classType,
+    }),
+  });
 
-	const toUserTrackerDisplayModel = (userTracker: UserTrackerModel): UserTrackerDisplayModel => ({
-		...userTracker,
-		characters: userTracker.characters.map(toCharacterTrackerDisplayModel),
-	});
+  const toUserTrackerDisplayModel = (userTracker: UserTrackerModel): UserTrackerDisplayModel => ({
+    ...userTracker,
+    characters: userTracker.characters.map(toCharacterTrackerDisplayModel),
+  });
 
-	return {
-		toCharacterTrackerDisplayModel,
-		toUserTrackerDisplayModel,
-	};
+  return {
+    toCharacterTrackerDisplayModel,
+    toUserTrackerDisplayModel,
+  };
 };
 
 export default useTrackerUtils;

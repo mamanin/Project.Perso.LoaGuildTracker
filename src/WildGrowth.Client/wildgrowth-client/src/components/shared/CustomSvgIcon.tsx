@@ -5,29 +5,29 @@ import { useEffect, useState } from 'react';
 type CustomSvgIconProps = { url?: string; size?: 'small' | 'medium' | 'large' };
 
 const CustomSvgIcon = (props: CustomSvgIconProps) => {
-	const { svgIcon } = useCustomSvgIcon(props.url);
+  const { svgIcon } = useCustomSvgIcon(props.url);
 
-	return (
-		svgIcon && (
-			<SvgIcon fontSize={props.size ?? 'medium'}>
-				<g dangerouslySetInnerHTML={{ __html: svgIcon }}></g>
-			</SvgIcon>
-		)
-	);
+  return (
+    svgIcon && (
+      <SvgIcon fontSize={props.size ?? 'medium'}>
+        <g dangerouslySetInnerHTML={{ __html: svgIcon }}></g>
+      </SvgIcon>
+    )
+  );
 };
 
 const useCustomSvgIcon = (url?: string) => {
-	const [svgIcon, setSvgIcon] = useState<string | null>(null);
+  const [svgIcon, setSvgIcon] = useState<string | null>(null);
 
-	useEffect(() => {
-		if (!url) return;
+  useEffect(() => {
+    if (!url) return;
 
-		fetch(url)
-			.then(response => response.text())
-			.then(setSvgIcon);
-	}, [url]);
+    fetch(url)
+      .then(response => response.text())
+      .then(setSvgIcon);
+  }, [url]);
 
-	return { svgIcon };
+  return { svgIcon };
 };
 
 export default CustomSvgIcon;

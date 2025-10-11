@@ -1,5 +1,5 @@
 type PubSubConnexionModel = {
-	url: string;
+  url: string;
 };
 
 export default PubSubConnexionModel;

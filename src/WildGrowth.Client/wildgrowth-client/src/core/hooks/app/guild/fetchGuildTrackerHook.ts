@@ -4,34 +4,34 @@ import { guildService } from '@/core/services/guildService';
 import useTrackerHandler from '@/core/stores/handlers/trackerHandler';
 
 const useFetchGuildTracker = (guildId?: string) => {
-	const { setTrackers, clearGuildTracker } = useTrackerHandler();
+  const { setTrackers, clearGuildTracker } = useTrackerHandler();
 
-	const { isLoading, data, isSuccess } = useQuery({
-		enabled: !!guildId,
-		gcTime: 0,
-		queryFn: () => guildService.getGuildTrackers(guildId as string),
-		queryKey: [
-			'guild-tracker',
-			guildId,
-		],
-	});
+  const { isLoading, data, isSuccess } = useQuery({
+    enabled: !!guildId,
+    gcTime: 0,
+    queryFn: () => guildService.getGuildTrackers(guildId as string),
+    queryKey: [
+      'guild-tracker',
+      guildId,
+    ],
+  });
 
-	useEffect(() => {
-		if (!isSuccess) return;
+  useEffect(() => {
+    if (!isSuccess) return;
 
-		setTrackers(data);
+    setTrackers(data);
 
-		return () => {
-			clearGuildTracker();
-		};
-	}, [
-		isSuccess,
-		data,
-	]);
+    return () => {
+      clearGuildTracker();
+    };
+  }, [
+    isSuccess,
+    data,
+  ]);
 
-	return {
-		isLoading,
-	};
+  return {
+    isLoading,
+  };
 };
 
 export default useFetchGuildTracker;

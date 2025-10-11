@@ -6,14 +6,14 @@ import AppRoutes from '@/core/routes/features/AppRoutes.tsx';
 import AuthRoutes from '@/core/routes/features/AuthRoutes.tsx';
 
 const generateRoute = (routes: RouteModel[]): ReactNode =>
-	routes.map(route => (
-		<Route
-			element={<PageWrapper state={route.state}>{route.element}</PageWrapper>}
-			index
-			key={route.state}
-			path={route.path}
-		/>
-	));
+  routes.map(route => (
+    <Route
+      element={<PageWrapper state={route.state}>{route.element}</PageWrapper>}
+      index
+      key={route.state}
+      path={route.path}
+    />
+  ));
 
 export const authRoutes: ReactNode = generateRoute(AuthRoutes);
 export const appRoutes: ReactNode = generateRoute(AppRoutes);

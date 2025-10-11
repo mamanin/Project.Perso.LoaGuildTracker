@@ -6,22 +6,22 @@ import useRosterHandler from '@/core/stores/handlers/rosterHandler.ts';
 import { snackbarError, snackbarSuccess } from '@/core/utils/snackbarUtil.ts';
 
 const useCreateCharacter = (reset: UseFormReset<CharacterFormModel>) => {
-	const { addCharacter } = useRosterHandler();
+  const { addCharacter } = useRosterHandler();
 
-	const { isPending, mutate } = useMutation({
-		mutationFn: (character: CharacterFormModel) => characterService.createCharacter(character),
-		onError: (_, character) => snackbarError(`Unable to create character ${character.name}.`),
-		onSuccess: result => {
-			reset();
-			addCharacter(result);
-			snackbarSuccess(`${result.name} created successfully.`);
-		},
-	});
+  const { isPending, mutate } = useMutation({
+    mutationFn: (character: CharacterFormModel) => characterService.createCharacter(character),
+    onError: (_, character) => snackbarError(`Unable to create character ${character.name}.`),
+    onSuccess: result => {
+      reset();
+      addCharacter(result);
+      snackbarSuccess(`${result.name} created successfully.`);
+    },
+  });
 
-	return {
-		create: mutate,
-		isPending,
-	};
+  return {
+    create: mutate,
+    isPending,
+  };
 };
 
 export default useCreateCharacter;

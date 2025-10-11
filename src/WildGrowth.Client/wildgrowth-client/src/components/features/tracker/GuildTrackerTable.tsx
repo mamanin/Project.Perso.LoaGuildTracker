@@ -8,46 +8,46 @@ import { trackerStateSelector } from '@/core/stores/selectors/trackerStateSelect
 import type { RootState } from '@/core/stores/store.ts';
 
 const GuildTrackerTable = () => {
-	const { isSelecting } = useSelector((state: RootState) => state.trackerState);
-	const raidsColumns = useSelector((state: RootState) =>
-		configStateSelector.getTrackerRaidsColumns(state),
-	);
-	const trackerData = useSelector((state: RootState) =>
-		trackerStateSelector.getGuildTrackerData(state),
-	);
+  const { isSelecting } = useSelector((state: RootState) => state.trackerState);
+  const raidsColumns = useSelector((state: RootState) =>
+    configStateSelector.getTrackerRaidsColumns(state),
+  );
+  const trackerData = useSelector((state: RootState) =>
+    trackerStateSelector.getGuildTrackerData(state),
+  );
 
-	return (
-		trackerData && (
-			<DataTable
-				content={trackerData}
-				hideOverflow={isSelecting}
-				options={getGuildTrackerTableOption(raidsColumns)}
-				startCol={{
-					body: (item, height) => (
-						<TableCell
-							rowSpan={height + 1}
-							sx={
-								{
-									...startCol._options.cells,
-									...startCol._options.bodyCells,
-									backgroundColor: `#${112233 * height} !important`,
-								} as SxProps<Theme>
-							}>
-							{startCol._layoutBuilder({ item: item, key: startCol._key })}
-						</TableCell>
-					),
-					header: (
-						<TableCell
-							sx={
-								{ ...startCol._options.cells, ...startCol._options.headerCells } as SxProps<Theme>
-							}>
-							{startCol._label}
-						</TableCell>
-					),
-				}}
-			/>
-		)
-	);
+  return (
+    trackerData && (
+      <DataTable
+        content={trackerData}
+        hideOverflow={isSelecting}
+        options={getGuildTrackerTableOption(raidsColumns)}
+        startCol={{
+          body: (item, height) => (
+            <TableCell
+              rowSpan={height + 1}
+              sx={
+                {
+                  ...startCol._options.cells,
+                  ...startCol._options.bodyCells,
+                  backgroundColor: `#${112233 * height} !important`,
+                } as SxProps<Theme>
+              }>
+              {startCol._layoutBuilder({ item: item, key: startCol._key })}
+            </TableCell>
+          ),
+          header: (
+            <TableCell
+              sx={
+                { ...startCol._options.cells, ...startCol._options.headerCells } as SxProps<Theme>
+              }>
+              {startCol._label}
+            </TableCell>
+          ),
+        }}
+      />
+    )
+  );
 };
 
 export default GuildTrackerTable;

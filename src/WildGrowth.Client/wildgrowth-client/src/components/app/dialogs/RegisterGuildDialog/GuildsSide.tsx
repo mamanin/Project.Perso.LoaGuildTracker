@@ -6,13 +6,13 @@ import sizeConfig from '@/core/configs/sizeConfig.ts';
 type GuildsSideProps = { dialogState: 'create' | 'update' };
 
 const GuildsSide = (props: GuildsSideProps) => {
-	return (
-		<Box
-			className={'hidden-auto-scroll flex-1'}
-			sx={{ minWidth: sizeConfig.dialogs.guild.panel.width }}>
-			{{ create: <GuildForm />, update: <GuildManagement /> }[props.dialogState]}
-		</Box>
-	);
+  return (
+    <Box
+      className={'hidden-auto-scroll flex-1'}
+      sx={{ minWidth: sizeConfig.dialogs.guild.panel.width }}>
+      {{ create: <GuildForm />, update: <GuildManagement /> }[props.dialogState]}
+    </Box>
+  );
 };
 
 export default GuildsSide;

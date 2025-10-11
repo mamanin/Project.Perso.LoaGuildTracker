@@ -1,97 +1,98 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.2.5/schema.json",
-	"vcs": {
-		"enabled": true,
-		"clientKind": "git",
-		"useIgnoreFile": true,
-		"defaultBranch": "main"
-	},
-	"files": {
-		"ignoreUnknown": true,
-		"includes": [
-			"**/*",
-			"!package*.json",
-			"!vite.config.ts",
-			"!vite-env.d.ts"
-		]
-	},
-	"formatter": {
-		"indentStyle": "tab",
-		"lineWidth": 100,
-		"expand": "always"
-	},
-	"linter": {
-		"enabled": true,
-		"rules": {
-			"recommended": true,
-			"nursery": {
-				"useSortedClasses": "error"
-			},
-			"complexity": {
-				"useLiteralKeys": "off",
-				"noImportantStyles": "off"
-			},
-			"correctness": {
-				"useExhaustiveDependencies": "off"
-			}
-		},
-		"domains": {
-			"react": "all"
-		}
-	},
-	"css": {
-		"assist": {
-			"enabled": true
-		}
-	},
-	"javascript": {
-		"formatter": {
-			"quoteStyle": "single",
-			"jsxQuoteStyle": "single",
-			"trailingCommas": "all",
-			"operatorLinebreak": "before",
-			"arrowParentheses": "asNeeded",
-			"bracketSameLine": true
-		},
-		"assist": {
-			"enabled": true
-		}
-	},
-	"overrides": [
-		{
-			"includes": [
-				"**/*.tsx",
-				"**/*.jsx"
-			],
-			"javascript": {
-				"formatter": {
-					"expand": "never"
-				}
-			}
-		},
-		{
-			"includes": [
-				"**/*.ts"
-			],
-			"linter": {
-				"rules": {
-					"suspicious": {
-						"noThenProperty": "off"
-					}
-				}
-			}
-		}
-	],
-	"assist": {
-		"enabled": false,
-		"actions": {
-			"source": {
-				"recommended": true,
-				"organizeImports": "on",
-				"useSortedAttributes": "on",
-				"useSortedKeys": "on",
-				"useSortedProperties": "on"
-			}
-		}
-	}
+  "$schema": "https://biomejs.dev/schemas/2.2.5/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true,
+    "defaultBranch": "main"
+  },
+  "files": {
+    "ignoreUnknown": true,
+    "includes": [
+      "**/*",
+      "!package*.json",
+      "!vite.config.ts",
+      "!vite-env.d.ts"
+    ]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100,
+    "expand": "always"
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": true,
+      "nursery": {
+        "useSortedClasses": "error"
+      },
+      "complexity": {
+        "useLiteralKeys": "off",
+        "noImportantStyles": "off"
+      },
+      "correctness": {
+        "useExhaustiveDependencies": "off"
+      }
+    },
+    "domains": {
+      "react": "all"
+    }
+  },
+  "css": {
+    "assist": {
+      "enabled": true
+    }
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "jsxQuoteStyle": "single",
+      "trailingCommas": "all",
+      "operatorLinebreak": "before",
+      "arrowParentheses": "asNeeded",
+      "bracketSameLine": true
+    },
+    "assist": {
+      "enabled": true
+    }
+  },
+  "overrides": [
+    {
+      "includes": [
+        "**/*.tsx",
+        "**/*.jsx"
+      ],
+      "javascript": {
+        "formatter": {
+          "expand": "never"
+        }
+      }
+    },
+    {
+      "includes": [
+        "**/*.ts"
+      ],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noThenProperty": "off"
+          }
+        }
+      }
+    }
+  ],
+  "assist": {
+    "enabled": false,
+    "actions": {
+      "source": {
+        "recommended": true,
+        "organizeImports": "on",
+        "useSortedAttributes": "on",
+        "useSortedKeys": "on",
+        "useSortedProperties": "on"
+      }
+    }
+  }
 }

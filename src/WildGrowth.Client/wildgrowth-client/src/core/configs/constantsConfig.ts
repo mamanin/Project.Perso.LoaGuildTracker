@@ -1,8 +1,8 @@
 ﻿const constantsConfig = {
-	localStorage: {
-		guildKey: 'guild',
-		tokenKey: 'token',
-	},
+  localStorage: {
+    guildKey: 'guild',
+    tokenKey: 'token',
+  },
 };
 
 export default constantsConfig;

@@ -13,59 +13,59 @@ import { configStateSelector } from '@/core/stores/selectors/configStateSelector
 import type { RootState } from '@/core/stores/store.ts';
 
 type TrackerPieSelectorManagerProps = {
-	cell: TableCellModel<CharacterTrackerDisplayModel>;
-	options: CharacterTrackerOptionsModel;
+  cell: TableCellModel<CharacterTrackerDisplayModel>;
+  options: CharacterTrackerOptionsModel;
 };
 
 const TrackerPieSelectorManager = (props: TrackerPieSelectorManagerProps) => {
-	const { currentRaid } = useCurrentRaidManager(props.cell);
-	const { trackerItem, update } = useTrackerItemManager(props.cell, props.options);
+  const { currentRaid } = useCurrentRaidManager(props.cell);
+  const { trackerItem, update } = useTrackerItemManager(props.cell, props.options);
 
-	return (
-		trackerItem
-		&& currentRaid && (
-			<Box className={'flex w-full justify-center'}>
-				<TrackerChip
-					options={props.options}
-					raidDetails={currentRaid}
-					saveChanges={update}
-					trackerItem={trackerItem}
-				/>
-			</Box>
-		)
-	);
+  return (
+    trackerItem
+    && currentRaid && (
+      <Box className={'flex w-full justify-center'}>
+        <TrackerChip
+          options={props.options}
+          raidDetails={currentRaid}
+          saveChanges={update}
+          trackerItem={trackerItem}
+        />
+      </Box>
+    )
+  );
 };
 
 const useCurrentRaidManager = (cell: TableCellModel<CharacterTrackerDisplayModel>) => {
-	const { raids } = useSelector((state: RootState) => state.configState);
-	const [currentRaid, setCurrentRaid] = useState<RaidModel | undefined>(undefined);
+  const { raids } = useSelector((state: RootState) => state.configState);
+  const [currentRaid, setCurrentRaid] = useState<RaidModel | undefined>(undefined);
 
-	useEffect(() => {
-		setCurrentRaid(configStateSelector.getRaidDetails({ raids: raids, raidType: cell.key }));
+  useEffect(() => {
+    setCurrentRaid(configStateSelector.getRaidDetails({ raids: raids, raidType: cell.key }));
 
-		return () => setCurrentRaid(undefined);
-	}, [cell.key, raids]);
+    return () => setCurrentRaid(undefined);
+  }, [cell.key, raids]);
 
-	return { currentRaid };
+  return { currentRaid };
 };
 
 const useTrackerItemManager = (
-	cell: TableCellModel<CharacterTrackerDisplayModel>,
-	options: CharacterTrackerOptionsModel,
+  cell: TableCellModel<CharacterTrackerDisplayModel>,
+  options: CharacterTrackerOptionsModel,
 ) => {
-	const [trackerItem, setTrackerItem] = useState<TrackerItemModel | undefined>(undefined);
-	const { update } = useUpdateCharacterTracker(cell.item.id, options.targetedTracker);
+  const [trackerItem, setTrackerItem] = useState<TrackerItemModel | undefined>(undefined);
+  const { update } = useUpdateCharacterTracker(cell.item.id, options.targetedTracker);
 
-	useEffect(() => {
-		setTrackerItem(
-			cell.item.tracker.find(x => x.raidType === cell.key) ?? {
-				progress: ProgressEnum.NO,
-				raidType: cell.key,
-			},
-		);
-	}, [cell.item, cell.key]);
+  useEffect(() => {
+    setTrackerItem(
+      cell.item.tracker.find(x => x.raidType === cell.key) ?? {
+        progress: ProgressEnum.NO,
+        raidType: cell.key,
+      },
+    );
+  }, [cell.item, cell.key]);
 
-	return { trackerItem, update };
+  return { trackerItem, update };
 };
 
 export default TrackerPieSelectorManager;

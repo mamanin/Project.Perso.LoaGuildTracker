@@ -7,14 +7,14 @@ import trackerStateSlice from '@/core/stores/features/trackerStateSlice';
 import userStateSlice from '@/core/stores/features/userStateSlice';
 
 export const store = configureStore({
-	reducer: {
-		appState: appStateSlice,
-		configState: configStateSlice,
-		guildState: guildStateSlice,
-		rosterState: rosterStateSlice,
-		trackerState: trackerStateSlice,
-		userState: userStateSlice,
-	},
+  reducer: {
+    appState: appStateSlice,
+    configState: configStateSlice,
+    guildState: guildStateSlice,
+    rosterState: rosterStateSlice,
+    trackerState: trackerStateSlice,
+    userState: userStateSlice,
+  },
 });
 
 export type RootState = ReturnType<typeof store.getState>;

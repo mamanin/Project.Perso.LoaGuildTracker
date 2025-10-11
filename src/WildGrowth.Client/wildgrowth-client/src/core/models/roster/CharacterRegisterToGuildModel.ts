@@ -1,5 +1,5 @@
 type CharacterRegisterToGuildModel = {
-	characterId: string;
+  characterId: string;
 };
 
 export default CharacterRegisterToGuildModel;

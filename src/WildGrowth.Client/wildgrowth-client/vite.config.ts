@@ -24,7 +24,7 @@ export default defineConfig(({ mode }) => {
       }
     },
     server: {
-      port: parseInt(env.VITE_PORT)
+      port: parseInt(env.VITE_PORT, 10)
     },
     build: {
       outDir: 'dist',

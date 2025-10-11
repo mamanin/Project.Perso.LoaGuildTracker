@@ -19,53 +19,53 @@ const msalInstance = new PublicClientApplication(msalConfig.config);
 const queryClient = new QueryClient();
 
 const initializeApp = () => {
-	msalInstance
-		.initialize()
-		.then(() => {
-			msalInstance.enableAccountStorageEvents();
+  msalInstance
+    .initialize()
+    .then(() => {
+      msalInstance.enableAccountStorageEvents();
 
-			if (!msalInstance.getActiveAccount() && msalInstance.getAllAccounts().length > 0) {
-				msalInstance.setActiveAccount(msalInstance.getActiveAccount());
-			}
+      if (!msalInstance.getActiveAccount() && msalInstance.getAllAccounts().length > 0) {
+        msalInstance.setActiveAccount(msalInstance.getActiveAccount());
+      }
 
-			msalInstance.addEventCallback(
-				event =>
-					(
-						({
-							[EventType.LOGIN_FAILURE]: () => {
-								console.error('Login failed:', event.error);
-								window.location.href = routesConfig.authRoutes['login'].path;
-							},
-							[EventType.LOGIN_SUCCESS]: () =>
-								msalInstance.setActiveAccount((event.payload as AuthenticationResult).account),
-						}) as Record<EventType, () => void>
-					)[event.eventType](),
-				[EventType.LOGIN_FAILURE, EventType.LOGIN_SUCCESS],
-			);
+      msalInstance.addEventCallback(
+        event =>
+          (
+            ({
+              [EventType.LOGIN_FAILURE]: () => {
+                console.error('Login failed:', event.error);
+                window.location.href = routesConfig.authRoutes['login'].path;
+              },
+              [EventType.LOGIN_SUCCESS]: () =>
+                msalInstance.setActiveAccount((event.payload as AuthenticationResult).account),
+            }) as Record<EventType, () => void>
+          )[event.eventType](),
+        [EventType.LOGIN_FAILURE, EventType.LOGIN_SUCCESS],
+      );
 
-			renderApp();
-		})
-		.catch(error => {
-			console.error('MSAL initialization failed:', error);
-		});
+      renderApp();
+    })
+    .catch(error => {
+      console.error('MSAL initialization failed:', error);
+    });
 };
 
 const renderApp = () => {
-	root.render(
-		<StrictMode>
-			<MsalProvider instance={msalInstance}>
-				<QueryClientProvider client={queryClient}>
-					<Provider store={store}>
-						<ThemeProvider theme={muiThemeConfig}>
-							<CssBaseline />
-							<SnackBar />
-							<App />
-						</ThemeProvider>
-					</Provider>
-				</QueryClientProvider>
-			</MsalProvider>
-		</StrictMode>,
-	);
+  root.render(
+    <StrictMode>
+      <MsalProvider instance={msalInstance}>
+        <QueryClientProvider client={queryClient}>
+          <Provider store={store}>
+            <ThemeProvider theme={muiThemeConfig}>
+              <CssBaseline />
+              <SnackBar />
+              <App />
+            </ThemeProvider>
+          </Provider>
+        </QueryClientProvider>
+      </MsalProvider>
+    </StrictMode>,
+  );
 };
 
 initializeApp();

@@ -6,21 +6,21 @@ import useRenderCardList from '@/core/hooks/shared/renderCardListHook.ts';
 import type { RootState } from '@/core/stores/store.ts';
 
 const RosterView = () => {
-	const { roster } = useSelector((state: RootState) => state.rosterState);
-	const { containerId, itemsPerRow } = useRenderCardList(sizeConfig.cards.character.minWidth);
+  const { roster } = useSelector((state: RootState) => state.rosterState);
+  const { containerId, itemsPerRow } = useRenderCardList(sizeConfig.cards.character.minWidth);
 
-	return (
-		<Box
-			className={'flex h-fit w-full flex-row flex-wrap gap-2'}
-			id={containerId}
-			sx={{ '& > .form-card': { width: `calc((100%/${itemsPerRow}) - 0.5rem)` } }}>
-			{roster.map(character => (
-				<UpsertCharacterCard cardState='update' characterDetails={character} key={character.id} />
-			))}
+  return (
+    <Box
+      className={'flex h-fit w-full flex-row flex-wrap gap-2'}
+      id={containerId}
+      sx={{ '& > .form-card': { width: `calc((100%/${itemsPerRow}) - 0.5rem)` } }}>
+      {roster.map(character => (
+        <UpsertCharacterCard cardState='update' characterDetails={character} key={character.id} />
+      ))}
 
-			<UpsertCharacterCard cardState='create' />
-		</Box>
-	);
+      <UpsertCharacterCard cardState='create' />
+    </Box>
+  );
 };
 
 export default RosterView;

@@ -3,8 +3,8 @@ import type PubSubEventModel from '@/core/models/common/pubsub/PubSubEventModel.
 import type CharacterTrackerUpdatedModel from '@/core/models/tracker/CharacterTrackerUpdatedModel.ts';
 
 type CharacterTrackerUpdatedEventModel = CharacterTrackerUpdatedModel &
-	PubSubEventModel & {
-		eventName: PubSubEventEnum.CharacterTrackerUpdated;
-	};
+  PubSubEventModel & {
+    eventName: PubSubEventEnum.CharacterTrackerUpdated;
+  };
 
 export default CharacterTrackerUpdatedEventModel;

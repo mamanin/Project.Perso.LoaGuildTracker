@@ -3,13 +3,13 @@ import ResetTrackerTable from '@/components/features/preferences/ResetTrackerTab
 import useFetchResetTracker from '@/core/hooks/app/preferences/fetchResetTrackerHook.ts';
 
 const PreferencesPage = () => {
-	const { isLoading: isTrackerLoading } = useFetchResetTracker();
+  const { isLoading: isTrackerLoading } = useFetchResetTracker();
 
-	return (
-		<Box className={'flex h-full w-full flex-col gap-8 overflow-auto p-3'}>
-			{!isTrackerLoading && <ResetTrackerTable />}
-		</Box>
-	);
+  return (
+    <Box className={'flex h-full w-full flex-col gap-8 overflow-auto p-3'}>
+      {!isTrackerLoading && <ResetTrackerTable />}
+    </Box>
+  );
 };
 
 export default PreferencesPage;

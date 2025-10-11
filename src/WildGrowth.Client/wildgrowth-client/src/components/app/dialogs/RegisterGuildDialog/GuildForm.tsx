@@ -6,74 +6,74 @@ import useCreateOrRegisterToGuild from '@/core/hooks/app/guild/createOrRegisterT
 import useFieldTrigger from '@/core/hooks/common/fieldTriggerHook.ts';
 import type CreateOrRegisterToGuildFormModel from '@/core/models/guild/CreateOrRegisterToGuildFormModel.ts';
 import {
-	createOrRegisterToGuildFormModelSchema,
-	initialCreateOrRegisterToGuildFormModel,
+  createOrRegisterToGuildFormModelSchema,
+  initialCreateOrRegisterToGuildFormModel,
 } from '@/core/models/guild/CreateOrRegisterToGuildFormModel.ts';
 
 const GuildForm = () => {
-	const { state, control, formState, onSubmit, isPending } = useRegisterGuildDialogGuildForm();
+  const { state, control, formState, onSubmit, isPending } = useRegisterGuildDialogGuildForm();
 
-	return (
-		<Form control={control} onSubmit={onSubmit}>
-			<Box className='flex flex-col gap-4'>
-				<Box className={'flex flex-col gap-3'}>
-					<Typography variant='h2'>Create a guild</Typography>
+  return (
+    <Form control={control} onSubmit={onSubmit}>
+      <Box className='flex flex-col gap-4'>
+        <Box className={'flex flex-col gap-3'}>
+          <Typography variant='h2'>Create a guild</Typography>
 
-					<FormTextField<CreateOrRegisterToGuildFormModel>
-						control={control}
-						disabled={state === 'register'}
-						fullwidth
-						name='name'
-						placeholder={'Name of the guild...'}
-					/>
+          <FormTextField<CreateOrRegisterToGuildFormModel>
+            control={control}
+            disabled={state === 'register'}
+            fullwidth
+            name='name'
+            placeholder={'Name of the guild...'}
+          />
 
-					<Typography variant='h2'>Join a guild</Typography>
+          <Typography variant='h2'>Join a guild</Typography>
 
-					<FormTextField<CreateOrRegisterToGuildFormModel>
-						control={control}
-						disabled={state === 'create'}
-						fullwidth
-						name='sharedCode'
-						placeholder={'Shared code...'}
-					/>
-				</Box>
+          <FormTextField<CreateOrRegisterToGuildFormModel>
+            control={control}
+            disabled={state === 'create'}
+            fullwidth
+            name='sharedCode'
+            placeholder={'Shared code...'}
+          />
+        </Box>
 
-				<Box className={'flex-1'} />
+        <Box className={'flex-1'} />
 
-				{state !== 'init' && (
-					<Button
-						className='w-[100px] self-end align-bottom'
-						disabled={!formState.isValid || isPending}
-						type='submit'
-						variant='outlined'>
-						{{ create: 'Create', init: undefined, register: 'Register' }[state]}
-					</Button>
-				)}
-			</Box>
-		</Form>
-	);
+        {state !== 'init' && (
+          <Button
+            className='w-[100px] self-end align-bottom'
+            disabled={!formState.isValid || isPending}
+            type='submit'
+            variant='outlined'>
+            {{ create: 'Create', init: undefined, register: 'Register' }[state]}
+          </Button>
+        )}
+      </Box>
+    </Form>
+  );
 };
 
 const useRegisterGuildDialogGuildForm = () => {
-	const { isPending, createOrRegister } = useCreateOrRegisterToGuild();
+  const { isPending, createOrRegister } = useCreateOrRegisterToGuild();
 
-	const { control, formState, setValue } = useForm<CreateOrRegisterToGuildFormModel>({
-		defaultValues: initialCreateOrRegisterToGuildFormModel,
-		resolver: yupResolver(createOrRegisterToGuildFormModelSchema),
-	});
+  const { control, formState, setValue } = useForm<CreateOrRegisterToGuildFormModel>({
+    defaultValues: initialCreateOrRegisterToGuildFormModel,
+    resolver: yupResolver(createOrRegisterToGuildFormModelSchema),
+  });
 
-	const state = useWatch({ control, name: 'state' });
+  const state = useWatch({ control, name: 'state' });
 
-	useFieldTrigger('name', control, data => setValue('state', data !== '' ? 'create' : 'init'));
+  useFieldTrigger('name', control, data => setValue('state', data !== '' ? 'create' : 'init'));
 
-	useFieldTrigger('sharedCode', control, data =>
-		setValue('state', data !== '' ? 'register' : 'init'),
-	);
+  useFieldTrigger('sharedCode', control, data =>
+    setValue('state', data !== '' ? 'register' : 'init'),
+  );
 
-	const onSubmit: FormSubmitHandler<CreateOrRegisterToGuildFormModel> = values =>
-		formState.isValid ? createOrRegister(values.data) : undefined;
+  const onSubmit: FormSubmitHandler<CreateOrRegisterToGuildFormModel> = values =>
+    formState.isValid ? createOrRegister(values.data) : undefined;
 
-	return { control, formState, isPending, onSubmit, state };
+  return { control, formState, isPending, onSubmit, state };
 };
 
 export default GuildForm;

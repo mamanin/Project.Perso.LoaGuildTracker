@@ -13,54 +13,54 @@ import useGuildHandler from '@/core/stores/handlers/guildHandler.ts';
 import type { RootState } from '@/core/stores/store.ts';
 
 const GuildSelector = () => {
-	const { dialogRef: registerGuildDialog, handleDialog: handleRegisterGuildDialog } =
-		useDialogParent<GuildDialogRef>();
-	const { isLoading, guildOptions, valueLabel, control } = useGuildSelector();
+  const { dialogRef: registerGuildDialog, handleDialog: handleRegisterGuildDialog } =
+    useDialogParent<GuildDialogRef>();
+  const { isLoading, guildOptions, valueLabel, control } = useGuildSelector();
 
-	return (
-		!isLoading
-		&& guildOptions && (
-			<>
-				<FormSelectField<{ guildId?: string }, string>
-					actions={
-						<Box
-							className='clickable icon-hover-shadow mb-[0.1rem]'
-							onClick={handleRegisterGuildDialog}>
-							<SettingsIcon fontSize='small' />
-						</Box>
-					}
-					additionalItems={[
-						<MenuItem key={'addGuild'} onClick={handleRegisterGuildDialog}>
-							+
-						</MenuItem>,
-					]}
-					control={control}
-					name={'guildId'}
-					options={guildOptions}
-					placeholder={'Select a guild...'}
-					style={{ width: '16rem' }}
-					valueLabel={valueLabel}
-				/>
+  return (
+    !isLoading
+    && guildOptions && (
+      <>
+        <FormSelectField<{ guildId?: string }, string>
+          actions={
+            <Box
+              className='clickable icon-hover-shadow mb-[0.1rem]'
+              onClick={handleRegisterGuildDialog}>
+              <SettingsIcon fontSize='small' />
+            </Box>
+          }
+          additionalItems={[
+            <MenuItem key={'addGuild'} onClick={handleRegisterGuildDialog}>
+              +
+            </MenuItem>,
+          ]}
+          control={control}
+          name={'guildId'}
+          options={guildOptions}
+          placeholder={'Select a guild...'}
+          style={{ width: '16rem' }}
+          valueLabel={valueLabel}
+        />
 
-				<RegisterGuildDialog ref={registerGuildDialog} />
-			</>
-		)
-	);
+        <RegisterGuildDialog ref={registerGuildDialog} />
+      </>
+    )
+  );
 };
 
 const useGuildSelector = () => {
-	const { guildId, guildOptions } = useSelector((state: RootState) => state.guildState);
+  const { guildId, guildOptions } = useSelector((state: RootState) => state.guildState);
 
-	const { control } = useForm<{ guildId?: string }>({ defaultValues: { guildId: guildId } });
+  const { control } = useForm<{ guildId?: string }>({ defaultValues: { guildId: guildId } });
 
-	const { isLoading } = useFetchGuilds();
-	const { selectGuild } = useGuildHandler();
+  const { isLoading } = useFetchGuilds();
+  const { selectGuild } = useGuildHandler();
 
-	const { current: currentGuild } = useSelectField<string>(guildId, guildOptions);
+  const { current: currentGuild } = useSelectField<string>(guildId, guildOptions);
 
-	useFieldTrigger('guildId', control, selectGuild);
+  useFieldTrigger('guildId', control, selectGuild);
 
-	return { control, guildOptions, isLoading, selectGuild, valueLabel: currentGuild?.label ?? '' };
+  return { control, guildOptions, isLoading, selectGuild, valueLabel: currentGuild?.label ?? '' };
 };
 
 export default GuildSelector;

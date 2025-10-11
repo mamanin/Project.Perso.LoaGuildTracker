@@ -9,77 +9,77 @@ import type CharacterTrackerDisplayModel from '@/core/models/tracker/CharacterTr
 import type TrackerBodyTableItemModel from '@/core/models/tracker/TrackerBodyTableItemModel.ts';
 
 export const guildTrackerTableConfig = {
-	cell: {
-		'label-character': {
-			style: {
-				cells: {
-					...tableConfig.cell['label-left-fixed'].style.cells,
-					left: '1.75rem',
-					paddingLeft: '0.5rem',
-				},
-			},
-		},
-		'label-pseudo': {
-			style: {
-				cells: {
-					...tableConfig.cell['label-left-fixed'].style.cells,
-					...tableConfig.cell['label-vertical'].style.cells,
-					border: 'none !important',
-					width: '1.75rem',
-				},
-			},
-		},
-	},
+  cell: {
+    'label-character': {
+      style: {
+        cells: {
+          ...tableConfig.cell['label-left-fixed'].style.cells,
+          left: '1.75rem',
+          paddingLeft: '0.5rem',
+        },
+      },
+    },
+    'label-pseudo': {
+      style: {
+        cells: {
+          ...tableConfig.cell['label-left-fixed'].style.cells,
+          ...tableConfig.cell['label-vertical'].style.cells,
+          border: 'none !important',
+          width: '1.75rem',
+        },
+      },
+    },
+  },
 } as const satisfies TableConfigModelSatisfier;
 
 export const startCol: TableColumnModel<TrackerBodyTableItemModel> = new TableColumnModel(
-	nameof<TrackerBodyTableItemModel>(x => x.pseudo) as keyof TrackerBodyTableItemModel,
-	'',
-	cell =>
-		labelBuilder.build<TrackerBodyTableItemModel>(cell, tableConfig.cell['label-vertical'].builder),
-	guildTrackerTableConfig.cell['label-pseudo'].style,
+  nameof<TrackerBodyTableItemModel>(x => x.pseudo) as keyof TrackerBodyTableItemModel,
+  '',
+  cell =>
+    labelBuilder.build<TrackerBodyTableItemModel>(cell, tableConfig.cell['label-vertical'].builder),
+  guildTrackerTableConfig.cell['label-pseudo'].style,
 );
 
 const cols: TableColumnModel<CharacterTrackerDisplayModel>[] = [
-	new TableColumnModel(
-		nameof<CharacterTrackerDisplayModel>(x => x.name) as keyof CharacterTrackerDisplayModel,
-		'',
-		cell =>
-			labelBuilder.build<CharacterTrackerDisplayModel>(
-				cell,
-				tableConfig.cell['label-default'].builder,
-			),
-		guildTrackerTableConfig.cell['label-character'].style,
-	),
-	new TableColumnModel(
-		nameof<CharacterTrackerDisplayModel>(x => x.icon) as keyof CharacterTrackerDisplayModel,
-		'',
-		cell =>
-			svgIconBuilder.build<CharacterTrackerDisplayModel>(
-				cell,
-				tableConfig.cell['icon-default'].builder,
-			),
-		tableConfig.cell['icon-default'].style,
-	),
-	new TableColumnModel(
-		nameof<CharacterTrackerDisplayModel>(x => x.iLvl) as keyof CharacterTrackerDisplayModel,
-		'',
-		cell =>
-			labelBuilder.build<CharacterTrackerDisplayModel>(cell, tableConfig.cell['label-fit'].builder),
-		tableConfig.cell['label-fit'].style,
-	),
+  new TableColumnModel(
+    nameof<CharacterTrackerDisplayModel>(x => x.name) as keyof CharacterTrackerDisplayModel,
+    '',
+    cell =>
+      labelBuilder.build<CharacterTrackerDisplayModel>(
+        cell,
+        tableConfig.cell['label-default'].builder,
+      ),
+    guildTrackerTableConfig.cell['label-character'].style,
+  ),
+  new TableColumnModel(
+    nameof<CharacterTrackerDisplayModel>(x => x.icon) as keyof CharacterTrackerDisplayModel,
+    '',
+    cell =>
+      svgIconBuilder.build<CharacterTrackerDisplayModel>(
+        cell,
+        tableConfig.cell['icon-default'].builder,
+      ),
+    tableConfig.cell['icon-default'].style,
+  ),
+  new TableColumnModel(
+    nameof<CharacterTrackerDisplayModel>(x => x.iLvl) as keyof CharacterTrackerDisplayModel,
+    '',
+    cell =>
+      labelBuilder.build<CharacterTrackerDisplayModel>(cell, tableConfig.cell['label-fit'].builder),
+    tableConfig.cell['label-fit'].style,
+  ),
 ];
 
 const getGuildTrackerTableOption = (
-	raidsColumns: TableColumnModel<CharacterTrackerDisplayModel>[],
+  raidsColumns: TableColumnModel<CharacterTrackerDisplayModel>[],
 ) =>
-	new TableOptionModel<CharacterTrackerDisplayModel>(
-		nameof<CharacterTrackerDisplayModel>(x => x.id) as keyof CharacterTrackerDisplayModel,
-		[
-			...cols,
-			...raidsColumns,
-		],
-		tableConfig.table['table-default'].style,
-	);
+  new TableOptionModel<CharacterTrackerDisplayModel>(
+    nameof<CharacterTrackerDisplayModel>(x => x.id) as keyof CharacterTrackerDisplayModel,
+    [
+      ...cols,
+      ...raidsColumns,
+    ],
+    tableConfig.table['table-default'].style,
+  );
 
 export default getGuildTrackerTableOption;

@@ -7,51 +7,51 @@ import { baseService } from '@/core/services/abstractions/baseService.ts';
 const baseServicePath = '/characters';
 
 const getRoster = async () => {
-	return await baseService.getRequest<CharacterModel[]>(baseServicePath);
+  return await baseService.getRequest<CharacterModel[]>(baseServicePath);
 };
 
 const getRosterTracker = async () => {
-	return await baseService.getRequest<UserTrackerModel>(`${baseServicePath}/trackers`);
+  return await baseService.getRequest<UserTrackerModel>(`${baseServicePath}/trackers`);
 };
 
 const getResetTracker = async () => {
-	return await baseService.getRequest<UserTrackerModel>(`${baseServicePath}/preferences/trackers`);
+  return await baseService.getRequest<UserTrackerModel>(`${baseServicePath}/preferences/trackers`);
 };
 
 const createCharacter = async (character: CharacterFormModel) => {
-	return await baseService.postRequest<CharacterModel, CharacterFormModel>(
-		baseServicePath,
-		character,
-	);
+  return await baseService.postRequest<CharacterModel, CharacterFormModel>(
+    baseServicePath,
+    character,
+  );
 };
 
 const updateCharacter = async (props: { id: string; character: CharacterFormModel }) => {
-	return await baseService.putRequest<CharacterModel, CharacterFormModel>(
-		`${baseServicePath}/${props.id}`,
-		props.character,
-	);
+  return await baseService.putRequest<CharacterModel, CharacterFormModel>(
+    `${baseServicePath}/${props.id}`,
+    props.character,
+  );
 };
 
 const updateCharacterTracker = async (id: string, trackerItem: TrackerItemModel) => {
-	return await baseService.putRequest<never, TrackerItemModel>(
-		`${baseServicePath}/${id}/tracker`,
-		trackerItem,
-	);
+  return await baseService.putRequest<never, TrackerItemModel>(
+    `${baseServicePath}/${id}/tracker`,
+    trackerItem,
+  );
 };
 
 const updateCharacterResetTracker = async (id: string, trackerItem: TrackerItemModel) => {
-	return await baseService.putRequest<never, TrackerItemModel>(
-		`${baseServicePath}/${id}/preferences/tracker`,
-		trackerItem,
-	);
+  return await baseService.putRequest<never, TrackerItemModel>(
+    `${baseServicePath}/${id}/preferences/tracker`,
+    trackerItem,
+  );
 };
 
 export const characterService = {
-	createCharacter,
-	getResetTracker,
-	getRoster,
-	getRosterTracker,
-	updateCharacter,
-	updateCharacterResetTracker,
-	updateCharacterTracker,
+  createCharacter,
+  getResetTracker,
+  getRoster,
+  getRosterTracker,
+  updateCharacter,
+  updateCharacterResetTracker,
+  updateCharacterTracker,
 };

@@ -1,5 +1,5 @@
 enum PubSubEventEnum {
-	CharacterTrackerUpdated = 'CharacterTrackerUpdated',
+  CharacterTrackerUpdated = 'CharacterTrackerUpdated',
 }
 
 export default PubSubEventEnum;

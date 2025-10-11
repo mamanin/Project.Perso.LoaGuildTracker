@@ -13,52 +13,52 @@ import type GuildDialogRef from '@/core/models/guild/GuildDialogRef.ts';
 import type { RootState } from '@/core/stores/store.ts';
 
 const RegisterGuildDialog = forwardRef((_, ref: ForwardedRef<GuildDialogRef | undefined>) => {
-	const { isOpen, setIsOpen } = useDialog(ref);
-	const { dialogState, selectedGuildDetails } = useGuildsDialog(isOpen);
+  const { isOpen, setIsOpen } = useDialog(ref);
+  const { dialogState, selectedGuildDetails } = useGuildsDialog(isOpen);
 
-	return (
-		<BaseDialog
-			height={sizeConfig.dialogs.guild.height}
-			hideActions
-			hideTitle
-			state={isOpen}
-			stateAction={setIsOpen}
-			width={sizeConfig.dialogs.guild.width}>
-			<GuildDetailsModelContext value={selectedGuildDetails}>
-				{isOpen && (
-					<Box className={'flex h-full flex-wrap gap-x-8 gap-y-4 overflow-hidden'}>
-						<GuildsSide dialogState={dialogState} />
+  return (
+    <BaseDialog
+      height={sizeConfig.dialogs.guild.height}
+      hideActions
+      hideTitle
+      state={isOpen}
+      stateAction={setIsOpen}
+      width={sizeConfig.dialogs.guild.width}>
+      <GuildDetailsModelContext value={selectedGuildDetails}>
+        {isOpen && (
+          <Box className={'flex h-full flex-wrap gap-x-8 gap-y-4 overflow-hidden'}>
+            <GuildsSide dialogState={dialogState} />
 
-						<CharactersSide dialogState={dialogState} />
-					</Box>
-				)}
-			</GuildDetailsModelContext>
-		</BaseDialog>
-	);
+            <CharactersSide dialogState={dialogState} />
+          </Box>
+        )}
+      </GuildDetailsModelContext>
+    </BaseDialog>
+  );
 });
 
 const useGuildsDialog = (isOpen: boolean) => {
-	const { guildId, guildOptions } = useSelector((state: RootState) => state.guildState);
+  const { guildId, guildOptions } = useSelector((state: RootState) => state.guildState);
 
-	const [dialogState, setDialogState] = useState<'create' | 'update'>('create');
-	const [selectedGuildDetails, setSelectedGuildDetails] = useState<GuildDetailsModel | undefined>(
-		undefined,
-	);
+  const [dialogState, setDialogState] = useState<'create' | 'update'>('create');
+  const [selectedGuildDetails, setSelectedGuildDetails] = useState<GuildDetailsModel | undefined>(
+    undefined,
+  );
 
-	const { current: currentGuild } = useSelectField<string>(guildId, guildOptions);
+  const { current: currentGuild } = useSelectField<string>(guildId, guildOptions);
 
-	useEffect(() => setDialogState(currentGuild ? 'update' : 'create'), [currentGuild]);
+  useEffect(() => setDialogState(currentGuild ? 'update' : 'create'), [currentGuild]);
 
-	useEffect(() => {
-		if (!isOpen) return;
+  useEffect(() => {
+    if (!isOpen) return;
 
-		// TODO: fetch guild details
-		setSelectedGuildDetails(
-			currentGuild ? { id: currentGuild.value, name: currentGuild.label } : undefined,
-		);
-	}, [isOpen, currentGuild]);
+    // TODO: fetch guild details
+    setSelectedGuildDetails(
+      currentGuild ? { id: currentGuild.value, name: currentGuild.label } : undefined,
+    );
+  }, [isOpen, currentGuild]);
 
-	return { dialogState, selectedGuildDetails };
+  return { dialogState, selectedGuildDetails };
 };
 
 export default RegisterGuildDialog;

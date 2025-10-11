@@ -4,34 +4,34 @@ import { characterService } from '@/core/services/characterService';
 import useTrackerHandler from '@/core/stores/handlers/trackerHandler';
 
 const useFetchResetTracker = () => {
-	const { setTrackers, clearGuildTracker } = useTrackerHandler();
+  const { setTrackers, clearGuildTracker } = useTrackerHandler();
 
-	const { isLoading, data, isSuccess } = useQuery({
-		gcTime: 0,
-		queryFn: characterService.getResetTracker,
-		queryKey: [
-			'roster-reset-tracker',
-		],
-	});
+  const { isLoading, data, isSuccess } = useQuery({
+    gcTime: 0,
+    queryFn: characterService.getResetTracker,
+    queryKey: [
+      'roster-reset-tracker',
+    ],
+  });
 
-	useEffect(() => {
-		if (!isSuccess) return;
+  useEffect(() => {
+    if (!isSuccess) return;
 
-		setTrackers([
-			data,
-		]);
+    setTrackers([
+      data,
+    ]);
 
-		return () => {
-			clearGuildTracker();
-		};
-	}, [
-		isSuccess,
-		data,
-	]);
+    return () => {
+      clearGuildTracker();
+    };
+  }, [
+    isSuccess,
+    data,
+  ]);
 
-	return {
-		isLoading,
-	};
+  return {
+    isLoading,
+  };
 };
 
 export default useFetchResetTracker;
