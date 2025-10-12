@@ -1,10 +1,10 @@
-import { routesConfig } from "@/core/configs/routesConfig.ts";
-import useFetchUser from "@/core/hooks/app/user/fetchUserHook.ts";
-import { RootState } from "@/core/stores/store.ts";
-import { InteractionStatus } from "@azure/msal-browser";
-import { useAccount, useIsAuthenticated, useMsal } from "@azure/msal-react";
-import { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+import { InteractionStatus } from '@azure/msal-browser';
+import { useAccount, useIsAuthenticated, useMsal } from '@azure/msal-react';
+import { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
+import { routesConfig } from '@/core/configs/routesConfig.ts';
+import useFetchUser from '@/core/hooks/app/user/fetchUserHook.ts';
+import type { RootState } from '@/core/stores/store.ts';
 
 const useAppGuard = () => {
   const { inProgress } = useMsal();
@@ -16,8 +16,7 @@ const useAppGuard = () => {
   const [canRender, setCanRender] = useState<boolean>(false);
   const [redirectPath, setRedirectPath] = useState<string | undefined>(undefined);
 
-  const inLocation = (path: string) =>
-    window.location.href.includes(path);
+  const inLocation = (path: string) => window.location.href.includes(path);
 
   const startRendering = () => {
     console.log('Starting app rendering...');
@@ -25,11 +24,12 @@ const useAppGuard = () => {
   };
 
   useEffect(() => {
-    if (!redirectPath)
-      return;
+    if (!redirectPath) return;
 
     window.location.href = redirectPath;
-  }, [redirectPath]);
+  }, [
+    redirectPath,
+  ]);
 
   useEffect(() => {
     if (inProgress !== InteractionStatus.None) {
@@ -39,7 +39,7 @@ const useAppGuard = () => {
 
     if (!isAuthenticated) {
       if (!inLocation(routesConfig.authRoutes.base.path)) {
-        setRedirectPath(routesConfig.authRoutes["login"].path);
+        setRedirectPath(routesConfig.authRoutes['login'].path);
         return;
       }
 
@@ -47,26 +47,30 @@ const useAppGuard = () => {
       return;
     }
 
-    if (!account)
-      return;
+    if (!account) return;
 
     if (!inLocation(routesConfig.appRoutes.base.path)) {
-      setRedirectPath(routesConfig.appRoutes["guild-tracker"].path);
+      setRedirectPath(routesConfig.appRoutes['guild-tracker'].path);
       return;
     }
 
     getUser();
-  }, [inProgress, isAuthenticated, account]);
+  }, [
+    inProgress,
+    isAuthenticated,
+    account,
+  ]);
 
   useEffect(() => {
-    if (!user)
-      return;
+    if (!user) return;
 
     startRendering();
-  }, [user]);
+  }, [
+    user,
+  ]);
 
   return {
-    canRender
+    canRender,
   };
 };
 

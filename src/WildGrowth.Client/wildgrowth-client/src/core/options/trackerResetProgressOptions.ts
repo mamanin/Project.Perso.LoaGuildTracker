@@ -1,30 +1,30 @@
-﻿import colorConfig from "@/core/configs/colorConfig.ts";
-import ProgressEnum from "@/core/models/tracker/ProgressEnum.ts";
-import ProgressOptionModel from "@/core/models/tracker/ProgressOptionModel.ts";
-import TrackerPieSelectorStepsEnum from "@/core/models/tracker/TrackerPieSelectorStepsEnum.ts";
+﻿import colorConfig from '@/core/configs/colorConfig.ts';
+import ProgressEnum from '@/core/models/tracker/ProgressEnum.ts';
+import type ProgressOptionModel from '@/core/models/tracker/ProgressOptionModel.ts';
+import TrackerPieSelectorStepsEnum from '@/core/models/tracker/TrackerPieSelectorStepsEnum.ts';
 
 const trackerResetProgressOptions: ProgressOptionModel[] = [
   {
-    label: 'Prog',
-    value: ProgressEnum.PROG,
     color: colorConfig.tracker.prog,
+    label: 'Prog',
     labelColor: colorConfig.tracker.label.prog,
-    lastStep: TrackerPieSelectorStepsEnum.GATE
+    lastStep: TrackerPieSelectorStepsEnum.GATE,
+    value: ProgressEnum.PROG,
   },
   {
-    label: 'To Do',
-    value: ProgressEnum.TO_DO,
     color: colorConfig.tracker.todo,
+    label: 'To Do',
     labelColor: colorConfig.tracker.label.todo,
-    lastStep: TrackerPieSelectorStepsEnum.MODE
+    lastStep: TrackerPieSelectorStepsEnum.MODE,
+    value: ProgressEnum.TO_DO,
   },
   {
-    label: 'No',
-    value: ProgressEnum.NO,
     color: colorConfig.tracker.default,
+    label: 'No',
     labelColor: colorConfig.tracker.label.default,
-    lastStep: TrackerPieSelectorStepsEnum.PROGRESS
-  }
+    lastStep: TrackerPieSelectorStepsEnum.PROGRESS,
+    value: ProgressEnum.NO,
+  },
 ];
 
 export default trackerResetProgressOptions;

@@ -1,8 +1,8 @@
-﻿import CharacterFormModel from "@/core/models/roster/CharacterFormModel";
-import { characterService } from "@/core/services/characterService";
-import useRosterHandler from "@/core/stores/handlers/rosterHandler";
-import { snackbarError, snackbarSuccess } from "@/core/utils/snackbarUtil";
-import { useMutation } from "@tanstack/react-query";
+﻿import { useMutation } from '@tanstack/react-query';
+import type CharacterFormModel from '@/core/models/roster/CharacterFormModel';
+import { characterService } from '@/core/services/characterService';
+import useRosterHandler from '@/core/stores/handlers/rosterHandler';
+import { snackbarError, snackbarSuccess } from '@/core/utils/snackbarUtil';
 
 const useUpdateCharacter = () => {
   const { updateCharacter } = useRosterHandler();
@@ -10,20 +10,19 @@ const useUpdateCharacter = () => {
   const { isPending, mutate } = useMutation({
     mutationFn: (character: CharacterFormModel) =>
       characterService.updateCharacter({
-        id: character.id!,
-        character: character
+        character: character,
+        id: character.id as string,
       }),
-    onSuccess: (result) => {
+    onError: (_, character) => snackbarError(`Unable to update character ${character.name}.`),
+    onSuccess: result => {
       updateCharacter(result);
       snackbarSuccess(`${result.name} updated successfully.`);
     },
-    onError: (_, character) =>
-      snackbarError(`Unable to update character ${character.name}.`)
   });
 
   return {
     isPending,
-    update: mutate
+    update: mutate,
   };
 };
 

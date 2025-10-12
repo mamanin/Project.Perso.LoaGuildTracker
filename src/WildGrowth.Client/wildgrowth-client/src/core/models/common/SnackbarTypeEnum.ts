@@ -2,7 +2,7 @@ enum SnackbarTypeEnum {
   Error = 'error',
   Information = 'info',
   Success = 'success',
-  Warning = 'warning'
+  Warning = 'warning',
 }
 
 export default SnackbarTypeEnum;

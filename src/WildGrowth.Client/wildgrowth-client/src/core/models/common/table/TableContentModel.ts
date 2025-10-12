@@ -3,6 +3,6 @@ type TableContentModel<TData extends object, TStart, TOptions> = {
   data: TData[];
   start?: TStart;
   options?: TOptions;
-}
+};
 
 export default TableContentModel;

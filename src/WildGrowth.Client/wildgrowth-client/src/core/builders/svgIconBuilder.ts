@@ -1,20 +1,20 @@
-import CustomSvgIcon from "@/components/shared/CustomSvgIcon.tsx";
-import TableCellModel from "@/core/models/common/table/TableCellModel.ts";
-import { createElement, FunctionComponent, ReactElement } from 'react';
+import { createElement, type FunctionComponent, type ReactElement } from 'react';
+import CustomSvgIcon from '@/components/shared/CustomSvgIcon.tsx';
+import type TableCellModel from '@/core/models/common/table/TableCellModel.ts';
 
 export type SvgIconBuilderOptionsItem = {
-  size?: "small" | "medium";
-}
+  size?: 'small' | 'medium';
+};
 
-const build = <TItem extends object>(cell: TableCellModel<TItem>, options: SvgIconBuilderOptionsItem) =>
-  createElement(
-    CustomSvgIcon,
-    {
-      url: cell.item[cell.key] as string,
-      ...options
-    }
-  ) as ReactElement<object, FunctionComponent<object>>;
+const build = <TItem extends object>(
+  cell: TableCellModel<TItem>,
+  options: SvgIconBuilderOptionsItem,
+) =>
+  createElement(CustomSvgIcon, {
+    url: cell.item[cell.key] as string,
+    ...options,
+  }) as ReactElement<object, FunctionComponent<object>>;
 
 export const svgIconBuilder = {
-  build
+  build,
 };

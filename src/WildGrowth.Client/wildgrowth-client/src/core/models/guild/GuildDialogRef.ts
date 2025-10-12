@@ -1,4 +1,4 @@
-﻿import DialogRef from "@/core/models/common/DialogRef.ts";
+﻿import type DialogRef from '@/core/models/common/DialogRef.ts';
 
 type GuildDialogRef = DialogRef;
 

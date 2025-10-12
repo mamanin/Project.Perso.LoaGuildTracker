@@ -1,16 +1,16 @@
-﻿import { guildService } from "@/core/services/guildService";
-import { useMutation } from "@tanstack/react-query";
+﻿import { useMutation } from '@tanstack/react-query';
+import { guildService } from '@/core/services/guildService';
 
 const useRemoveCharacterFromGuild = (onSuccess: () => void) => {
   const { isPending, mutate } = useMutation({
     mutationFn: guildService.removeCharacterFromGuild,
+    onError: () => undefined, // TODO: snackbar error
     onSuccess: onSuccess,
-    onError: () => undefined  // TODO: snackbar error
   });
 
   return {
     isPending,
-    removeCharacterFromGuild: mutate
+    removeCharacterFromGuild: mutate,
   };
 };
 

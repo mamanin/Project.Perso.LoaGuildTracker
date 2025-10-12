@@ -1,24 +1,22 @@
-import { msalConfig } from "@/core/configs/msalConfig";
-import { useAccount, useMsal } from "@azure/msal-react";
+import { useAccount, useMsal } from '@azure/msal-react';
+import { msalConfig } from '@/core/configs/msalConfig';
 
 const useMsalService = () => {
   const { instance } = useMsal();
   const account = useAccount();
 
-  const loginRequest = ({
-    scopes: msalConfig.scopes
-  });
+  const loginRequest = {
+    scopes: msalConfig.scopes,
+  };
 
-  const logoutRequest = ({
+  const logoutRequest = {
     account: account,
-    postLogoutRedirectUri: document.location.origin
-  });
+    postLogoutRedirectUri: document.location.origin,
+  };
 
-  const login = async () =>
-    await instance.loginRedirect(loginRequest);
+  const login = async () => await instance.loginRedirect(loginRequest);
 
-  const logout = async () =>
-    await instance.logoutRedirect(logoutRequest);
+  const logout = async () => await instance.logoutRedirect(logoutRequest);
 
   const acquireToken = async () => {
     try {
@@ -31,9 +29,9 @@ const useMsalService = () => {
   };
 
   return {
-    login,
     acquireToken,
-    logout
+    login,
+    logout,
   };
 };
 

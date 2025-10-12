@@ -9,7 +9,7 @@ type RaidModel = {
       gold: number;
       iLvlMin: string;
     }[];
-  }
-}
+  };
+};
 
 export default RaidModel;

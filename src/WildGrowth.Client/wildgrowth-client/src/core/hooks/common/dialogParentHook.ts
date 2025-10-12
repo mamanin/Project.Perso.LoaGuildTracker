@@ -1,12 +1,12 @@
-﻿import DialogRef from "@/core/models/common/DialogRef.ts";
-import React, { useRef } from "react";
+﻿import type React from 'react';
+import { useRef } from 'react';
+import type DialogRef from '@/core/models/common/DialogRef.ts';
 
 const useDialogParent = <TRef extends DialogRef>() => {
   const dialogRef = useRef<TRef>(null);
 
   const handleDialog = (e: React.MouseEvent<HTMLElement>) => {
-    if (!dialogRef.current)
-      return;
+    if (!dialogRef.current) return;
 
     e.stopPropagation();
     dialogRef.current.openDialog();
@@ -14,7 +14,7 @@ const useDialogParent = <TRef extends DialogRef>() => {
 
   return {
     dialogRef,
-    handleDialog
+    handleDialog,
   };
 };
 

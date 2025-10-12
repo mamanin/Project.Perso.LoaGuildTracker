@@ -1,6 +1,6 @@
 ﻿type RouteConfigModel = {
-  path: string,
-  features?: string[]
+  path: string;
+  features?: string[];
 };
 
 type RouteConfigModelSatisfier = {

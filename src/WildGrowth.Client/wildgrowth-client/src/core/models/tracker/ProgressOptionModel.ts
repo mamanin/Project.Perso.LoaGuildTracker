@@ -1,5 +1,5 @@
-import ProgressEnum from "@/core/models/tracker/ProgressEnum.ts";
-import TrackerPieSelectorStepsEnum from "@/core/models/tracker/TrackerPieSelectorStepsEnum.ts";
+import type ProgressEnum from '@/core/models/tracker/ProgressEnum.ts';
+import type TrackerPieSelectorStepsEnum from '@/core/models/tracker/TrackerPieSelectorStepsEnum.ts';
 
 type ProgressOptionModel = {
   label: string;
@@ -7,6 +7,6 @@ type ProgressOptionModel = {
   color: string;
   labelColor: string;
   lastStep: TrackerPieSelectorStepsEnum;
-}
+};
 
 export default ProgressOptionModel;

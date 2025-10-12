@@ -1,28 +1,18 @@
-import GuildTrackerTable from "@/components/features/tracker/GuildTrackerTable.tsx";
-import Loader from "@/components/shared/Loader.tsx";
-import useFetchGuildLiveTrackers from "@/core/hooks/app/guild/fetchGuildLiveTrackersHook.ts";
-import useFetchGuildTracker from "@/core/hooks/app/guild/fetchGuildTrackerHook.ts";
-import { RootState } from "@/core/stores/store.ts";
 import { Box } from '@mui/material';
-import { useEffect } from "react";
-import { useSelector } from "react-redux";
+import { useEffect } from 'react';
+import { useSelector } from 'react-redux';
+import GuildTrackerTable from '@/components/features/tracker/GuildTrackerTable.tsx';
+import Loader from '@/components/shared/Loader.tsx';
+import useFetchGuildLiveTrackers from '@/core/hooks/app/guild/fetchGuildLiveTrackersHook.ts';
+import useFetchGuildTracker from '@/core/hooks/app/guild/fetchGuildTrackerHook.ts';
+import type { RootState } from '@/core/stores/store.ts';
 
 const TrackerPage = () => {
   const { isLoading, disableScroll, canRenderTable } = useTrackerPage();
 
   return (
-    <Box
-      className={'w-full h-full p-3'}
-      sx={{
-        overflow: disableScroll ? 'visible' : 'auto'
-      }}>
-      {
-        isLoading
-          ? <Loader/>
-          : canRenderTable
-            ? <GuildTrackerTable/>
-            : <></>
-      }
+    <Box className={'h-full w-full p-3'} sx={{ overflow: disableScroll ? 'visible' : 'auto' }}>
+      {isLoading ? <Loader /> : canRenderTable ? <GuildTrackerTable /> : undefined}
     </Box>
   );
 };
@@ -40,11 +30,7 @@ const useTrackerPage = () => {
     return () => closeConnection();
   }, [closeConnection]);
 
-  return {
-    isLoading,
-    disableScroll: isSelecting,
-    canRenderTable: (guildId && trackers.length > 0)
-  };
+  return { canRenderTable: guildId && trackers.length > 0, disableScroll: isSelecting, isLoading };
 };
 
 export default TrackerPage;

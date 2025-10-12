@@ -4,10 +4,8 @@ import { Outlet } from 'react-router';
 // TODO: create a layout for authentication pages => center block
 const AuthLayout = () => {
   return (
-    <Box
-      component="main"
-      className={'w-full h-full p-3'}>
-      <Outlet/>
+    <Box className={'h-full w-full p-3'} component='main'>
+      <Outlet />
     </Box>
   );
 };

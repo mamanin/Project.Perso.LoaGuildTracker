@@ -1,4 +1,4 @@
-import TrackerItemModel from "@/core/models/tracker/TrackerItemModel.ts";
+import type TrackerItemModel from '@/core/models/tracker/TrackerItemModel.ts';
 
 type CharacterTrackerModel = {
   id: string;
@@ -6,6 +6,6 @@ type CharacterTrackerModel = {
   name: string;
   iLvl: string;
   tracker: TrackerItemModel[];
-}
+};
 
 export default CharacterTrackerModel;

@@ -1,12 +1,16 @@
-import useTrackerUtils from "@/core/hooks/utils/trackerUtilsHook.ts";
-import PubSubEventEnum from "@/core/models/common/pubsub/PubSubEventEnum.ts";
-import PubSubEventModel from "@/core/models/common/pubsub/PubSubEventModel.ts";
-import CharacterTrackerUpdatedEventModel from "@/core/models/tracker/CharacterTrackerUpdatedEventModel.ts";
-import TrackerItemModel from "@/core/models/tracker/TrackerItemModel.ts";
-import UserTrackerModel from "@/core/models/tracker/UserTrackerModel.ts";
-import { setTrackersState, updateCharacterTrackerItemState } from "@/core/stores/features/trackerStateSlice.ts";
-import { RootState } from "@/core/stores/store.ts";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch, useSelector } from 'react-redux';
+import useTrackerUtils from '@/core/hooks/utils/trackerUtilsHook.ts';
+import PubSubEventEnum from '@/core/models/common/pubsub/PubSubEventEnum.ts';
+import type PubSubEventModel from '@/core/models/common/pubsub/PubSubEventModel.ts';
+import type CharacterTrackerUpdatedEventModel from '@/core/models/tracker/CharacterTrackerUpdatedEventModel.ts';
+import type TrackerItemModel from '@/core/models/tracker/TrackerItemModel.ts';
+import type UserTrackerModel from '@/core/models/tracker/UserTrackerModel.ts';
+import type UserModel from '@/core/models/user/UserModel.ts';
+import {
+  setTrackersState,
+  updateCharacterTrackerItemState,
+} from '@/core/stores/features/trackerStateSlice.ts';
+import type { RootState } from '@/core/stores/store.ts';
 
 const useTrackerHandler = () => {
   const { user } = useSelector((state: RootState) => state.userState);
@@ -14,40 +18,44 @@ const useTrackerHandler = () => {
   const { toUserTrackerDisplayModel } = useTrackerUtils();
 
   const setTrackers = (trackers: UserTrackerModel[]) =>
-    dispatch(setTrackersState(trackers
-      .reduce<UserTrackerModel[]>(
-        (acc, item) =>
-          item.userId === user!.id
-            ? [item, ...acc]
-            : [...acc, item],
-        [])
-      .map(toUserTrackerDisplayModel)
-    ));
+    dispatch(
+      setTrackersState(
+        trackers
+          .reduce<UserTrackerModel[]>((acc, item) => {
+            item.userId === (user as UserModel).id ? acc.unshift(item) : acc.push(item); // Put current user first
+            return acc;
+          }, [])
+          .map(toUserTrackerDisplayModel),
+      ),
+    );
 
   const updateCharacterTrackerItem = async (characterId: string, trackerItem: TrackerItemModel) =>
-    dispatch(updateCharacterTrackerItemState({
-      userId: user!.id,
-      characterId: characterId,
-      trackerItem: trackerItem
-    }));
+    dispatch(
+      updateCharacterTrackerItemState({
+        characterId: characterId,
+        trackerItem: trackerItem,
+        userId: (user as UserModel).id,
+      }),
+    );
 
-  const clearGuildTracker = () =>
-    dispatch(setTrackersState([]));
+  const clearGuildTracker = () => dispatch(setTrackersState([]));
 
   const liveTrackerEvent = (data: PubSubEventModel) => {
     console.log('Event received:', data.eventName);
 
-    return ({
-      [PubSubEventEnum.CharacterTrackerUpdated]: dispatch(updateCharacterTrackerItemState(data as CharacterTrackerUpdatedEventModel))
+    return {
+      [PubSubEventEnum.CharacterTrackerUpdated]: dispatch(
+        updateCharacterTrackerItemState(data as CharacterTrackerUpdatedEventModel),
+      ),
       // TODO: add events
-    })[data.eventName];
+    }[data.eventName];
   };
 
   return {
+    clearGuildTracker,
+    liveTrackerEvent,
     setTrackers,
     updateCharacterTrackerItem,
-    clearGuildTracker,
-    liveTrackerEvent
   };
 };
 

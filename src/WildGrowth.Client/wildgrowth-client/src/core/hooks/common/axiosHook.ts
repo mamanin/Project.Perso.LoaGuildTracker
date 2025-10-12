@@ -1,6 +1,6 @@
-import useMsalService from "@/core/hooks/common/msalServiceHook.ts";
-import axios, { AxiosError, type AxiosRequestConfig } from "axios";
-import { useEffect } from "react";
+import axios, { type AxiosError, type AxiosRequestConfig } from 'axios';
+import { useEffect } from 'react';
+import useMsalService from '@/core/hooks/common/msalServiceHook.ts';
 
 const useAxios = () => {
   const { acquireToken, logout } = useMsalService();
@@ -9,23 +9,24 @@ const useAxios = () => {
     axios.defaults.baseURL = import.meta.env.VITE_API_URL;
 
     axios.interceptors.request.use(
-      async (config) => {
+      async config => {
         const token = await acquireToken();
 
-        if (token)
-          config.headers.Authorization = `Bearer ${token}`;
+        if (token) config.headers.Authorization = `Bearer ${token}`;
 
         return config;
       },
-      (error) => {
+      error => {
         return Promise.reject(error);
-      }
+      },
     );
 
     axios.interceptors.response.use(
-      (response) => response,
+      response => response,
       async (error: AxiosError) => {
-        const originalRequest = error.config as AxiosRequestConfig & { _retry?: boolean };
+        const originalRequest = error.config as AxiosRequestConfig & {
+          _retry?: boolean;
+        };
 
         if (error.response?.status === 401 && !originalRequest._retry) {
           originalRequest._retry = true;
@@ -33,8 +34,7 @@ const useAxios = () => {
           try {
             const token = await acquireToken();
 
-            if (originalRequest.headers)
-              originalRequest.headers.Authorization = `Bearer ${token}`;
+            if (originalRequest.headers) originalRequest.headers.Authorization = `Bearer ${token}`;
 
             return axios(originalRequest);
           } catch (refreshError) {
@@ -42,13 +42,15 @@ const useAxios = () => {
           }
         }
 
-        if (originalRequest._retry)
-          await logout();
+        if (originalRequest._retry) await logout();
 
         return Promise.reject(error);
-      }
+      },
     );
-  }, [acquireToken, logout]);
+  }, [
+    acquireToken,
+    logout,
+  ]);
 };
 
 export default useAxios;

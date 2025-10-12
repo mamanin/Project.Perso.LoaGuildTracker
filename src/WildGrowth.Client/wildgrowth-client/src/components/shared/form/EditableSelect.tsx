@@ -1,8 +1,8 @@
-import FormSelectField from "@/components/shared/form/FormSelectField.tsx";
-import useSelectField from "@/core/hooks/shared/selectFieldHook.ts";
-import SelectOptionsModel from '@/core/models/common/SelectOptionsModel.ts';
-import { Box, Typography, TypographyVariant } from '@mui/material';
-import { Control, FieldValues, Path, useController } from "react-hook-form";
+import { Box, Typography, type TypographyVariant } from '@mui/material';
+import { type Control, type FieldValues, type Path, useController } from 'react-hook-form';
+import FormSelectField from '@/components/shared/form/FormSelectField.tsx';
+import useSelectField from '@/core/hooks/shared/selectFieldHook.ts';
+import type SelectOptionsModel from '@/core/models/common/SelectOptionsModel.ts';
 
 type EditableSelectProps<TFieldValues extends FieldValues, TOptions> = {
   name: Path<TFieldValues>;
@@ -13,10 +13,16 @@ type EditableSelectProps<TFieldValues extends FieldValues, TOptions> = {
   placeholder?: string;
   disabled?: boolean;
   variant?: TypographyVariant;
-}
+};
 
-const EditableSelect = <TFieldValues extends FieldValues, TOptions, >(props: EditableSelectProps<TFieldValues, TOptions>) => {
-  const { valueLabel } = useEditableSelect<TFieldValues, TOptions>(props.name, props.control, props.options);
+const EditableSelect = <TFieldValues extends FieldValues, TOptions>(
+  props: EditableSelectProps<TFieldValues, TOptions>,
+) => {
+  const { valueLabel } = useEditableSelect<TFieldValues, TOptions>(
+    props.name,
+    props.control,
+    props.options,
+  );
 
   return props.isEditing ? (
     <Box
@@ -25,42 +31,37 @@ const EditableSelect = <TFieldValues extends FieldValues, TOptions, >(props: Edi
         maxWidth: '100%',
         minWidth: '3.7rem',
         width: `calc(1.8rem + 1ch + ${
-          (valueLabel.length > 0 ? valueLabel.length : props.placeholder?.length)
-        }ch) !important`
+          valueLabel.length > 0 ? valueLabel.length : props.placeholder?.length
+        }ch) !important`,
       }}>
       <FormSelectField<TFieldValues, TOptions>
-        name={props.name}
         control={props.control}
-        options={props.options}
-        valueLabel={valueLabel}
-        placeholder={props.placeholder}
-        size="small"
         disabled={props.disabled}
-        variant={props.variant}/>
+        name={props.name}
+        options={props.options}
+        placeholder={props.placeholder}
+        size='small'
+        valueLabel={valueLabel}
+        variant={props.variant}
+      />
     </Box>
   ) : (
-    <Typography
-      variant={props.variant}
-      className={'ellipsis'}>
+    <Typography className={'ellipsis'} variant={props.variant}>
       {valueLabel}
     </Typography>
   );
 };
 
-const useEditableSelect = <TFieldValues extends FieldValues, TOptions, >(
+const useEditableSelect = <TFieldValues extends FieldValues, TOptions>(
   name: Path<TFieldValues>,
   control: Control<TFieldValues, void, TFieldValues>,
-  options: SelectOptionsModel<TOptions>[]) => {
-  const { field } = useController({
-    name: name,
-    control: control
-  });
+  options: SelectOptionsModel<TOptions>[],
+) => {
+  const { field } = useController({ control: control, name: name });
 
   const { current: currentGuild } = useSelectField<TOptions>(field.value, options);
 
-  return {
-    valueLabel: currentGuild?.label ?? ''
-  };
+  return { valueLabel: currentGuild?.label ?? '' };
 };
 
 export default EditableSelect;

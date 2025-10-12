@@ -1,30 +1,36 @@
-﻿import { characterService } from "@/core/services/characterService";
-import useTrackerHandler from "@/core/stores/handlers/trackerHandler.ts";
-import { useQuery } from "@tanstack/react-query";
-import { useEffect } from "react";
+﻿import { useQuery } from '@tanstack/react-query';
+import { useEffect } from 'react';
+import { characterService } from '@/core/services/characterService';
+import useTrackerHandler from '@/core/stores/handlers/trackerHandler.ts';
 
 const useFetchRosterTracker = () => {
   const { setTrackers, clearGuildTracker } = useTrackerHandler();
 
   const { isLoading, data, isSuccess } = useQuery({
-    queryKey: ['roster-tracker'],
+    gcTime: 0,
     queryFn: characterService.getRosterTracker,
-    gcTime: 0
+    queryKey: [
+      'roster-tracker',
+    ],
   });
 
   useEffect(() => {
-    if (!isSuccess)
-      return;
+    if (!isSuccess) return;
 
-    setTrackers([data]);
+    setTrackers([
+      data,
+    ]);
 
     return () => {
       clearGuildTracker();
     };
-  }, [isSuccess, data]);
+  }, [
+    isSuccess,
+    data,
+  ]);
 
   return {
-    isLoading
+    isLoading,
   };
 };
 

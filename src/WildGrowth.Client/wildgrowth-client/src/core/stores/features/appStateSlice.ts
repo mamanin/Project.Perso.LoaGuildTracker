@@ -1,5 +1,5 @@
-import SnackbarStateModel from "@/core/models/common/SnackbarStateModel.ts";
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import type SnackbarStateModel from '@/core/models/common/SnackbarStateModel.ts';
 
 type appState = {
   pageView: string;
@@ -8,37 +8,37 @@ type appState = {
 };
 
 const initialState: appState = {
-  pageView: "guild-tracker",
   isSidebarCollapsed: true,
+  pageView: 'guild-tracker',
   snackbar: {
-    isOpen: false
-  }
+    isOpen: false,
+  },
 };
 
 export const appStateSlice = createSlice({
-  name: 'appState',
   initialState,
+  name: 'appState',
   reducers: {
+    closeSnackbarState: state => {
+      state.snackbar.isOpen = false;
+    },
+    setIsSidebarCollapsedState: state => {
+      state.isSidebarCollapsed = !state.isSidebarCollapsed;
+    },
     setPageViewState: (state, action: PayloadAction<string>) => {
       state.pageView = action.payload;
-    },
-    setIsSidebarCollapsedState: (state) => {
-      state.isSidebarCollapsed = !state.isSidebarCollapsed;
     },
     setSnackbarState: (state, action: PayloadAction<SnackbarStateModel>) => {
       state.snackbar = action.payload;
     },
-    closeSnackbarState: (state) => {
-      state.snackbar.isOpen = false;
-    }
-  }
+  },
 });
 
 export const {
   setPageViewState,
   setIsSidebarCollapsedState,
   setSnackbarState,
-  closeSnackbarState
+  closeSnackbarState,
 } = appStateSlice.actions;
 
 export default appStateSlice.reducer;

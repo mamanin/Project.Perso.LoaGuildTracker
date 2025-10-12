@@ -1,6 +1,6 @@
-import colorConfig from "@/core/configs/colorConfig.ts";
-import { Box, Typography, TypographyVariant } from "@mui/material";
-import { ReactElement } from "react";
+import { Box, Typography, type TypographyVariant } from '@mui/material';
+import type { ReactElement } from 'react';
+import colorConfig from '@/core/configs/colorConfig.ts';
 
 type EntityChipProps = {
   label: string;
@@ -8,31 +8,23 @@ type EntityChipProps = {
   variant?: TypographyVariant;
   prepends?: ReactElement;
   actions?: ReactElement;
-}
+};
 
 const EntityChip = (props: EntityChipProps) => {
   return (
     <Box
-      className={"flex flex-row gap-3 w-full default-shadow px-6 py-3 rounded items-center"}
-      sx={{
-        backgroundColor: colorConfig.app.backgroundColor
-      }}>
+      className={'default-shadow flex w-full flex-row items-center gap-3 rounded px-6 py-3'}
+      sx={{ backgroundColor: colorConfig.app.backgroundColor }}>
       {props.prepends && props.prepends}
 
-      <Box className={"flex flex-col gap-1 w-full"}>
-        {
-          props.toolTip && (
-            <Typography
-              variant={"caption"}
-              color={"red"}>
-              {props.toolTip}
-            </Typography>
-          )
-        }
+      <Box className={'flex w-full flex-col gap-1'}>
+        {props.toolTip && (
+          <Typography color={'red'} variant={'caption'}>
+            {props.toolTip}
+          </Typography>
+        )}
 
-        <Typography
-          variant={props.variant}
-          className={'w-full overflow-hidden text-ellipsis'}>
+        <Typography className={'w-full overflow-hidden text-ellipsis'} variant={props.variant}>
           {props.label}
         </Typography>
       </Box>

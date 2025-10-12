@@ -1,13 +1,13 @@
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 export type RouteModel = {
-  element: ReactNode,
-  state: string,
-  index?: boolean,
-  path?: string,
-  isHidden?: boolean,
+  element: ReactNode;
+  state: string;
+  index?: boolean;
+  path?: string;
+  isHidden?: boolean;
   sidebarProps?: {
-    displayText: string,
+    displayText: string;
     icon?: ReactNode;
     iconSelected?: ReactNode;
   };

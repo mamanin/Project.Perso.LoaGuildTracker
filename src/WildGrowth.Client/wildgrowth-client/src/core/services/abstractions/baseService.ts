@@ -1,6 +1,9 @@
 import axios, { type AxiosRequestConfig, type AxiosResponse } from 'axios';
 
-const getRequest = async <TResponse>(url: string, config?: AxiosRequestConfig): Promise<TResponse> =>
+const getRequest = async <TResponse>(
+  url: string,
+  config?: AxiosRequestConfig,
+): Promise<TResponse> =>
   await axios
     .get<TResponse>(url, config)
     .then((response: AxiosResponse<TResponse>) => response.data)
@@ -8,7 +11,11 @@ const getRequest = async <TResponse>(url: string, config?: AxiosRequestConfig): 
       throw err;
     });
 
-const postRequest = async <TResponse, TData>(url: string, data?: TData, config?: AxiosRequestConfig): Promise<TResponse> =>
+const postRequest = async <TResponse, TData>(
+  url: string,
+  data?: TData,
+  config?: AxiosRequestConfig,
+): Promise<TResponse> =>
   await axios
     .post<TResponse>(url, data, config)
     .then((response: AxiosResponse<TResponse>) => response.data)
@@ -16,7 +23,11 @@ const postRequest = async <TResponse, TData>(url: string, data?: TData, config?:
       throw err;
     });
 
-const putRequest = async <TResponse, TData>(url: string, data: TData, config?: AxiosRequestConfig): Promise<TResponse> =>
+const putRequest = async <TResponse, TData>(
+  url: string,
+  data: TData,
+  config?: AxiosRequestConfig,
+): Promise<TResponse> =>
   await axios
     .put<TResponse>(url, data, config)
     .then((response: AxiosResponse<TResponse>) => response.data)
@@ -24,7 +35,10 @@ const putRequest = async <TResponse, TData>(url: string, data: TData, config?: A
       throw err;
     });
 
-const deleteRequest = async <TResponse>(url: string, config?: AxiosRequestConfig): Promise<TResponse | void> =>
+const deleteRequest = async <TResponse>(
+  url: string,
+  config?: AxiosRequestConfig,
+): Promise<TResponse | undefined> =>
   await axios
     .delete<TResponse>(url, config)
     .then((response: AxiosResponse<TResponse>) => response.data)
@@ -33,8 +47,8 @@ const deleteRequest = async <TResponse>(url: string, config?: AxiosRequestConfig
     });
 
 export const baseService = {
+  deleteRequest,
   getRequest,
   postRequest,
   putRequest,
-  deleteRequest
 };

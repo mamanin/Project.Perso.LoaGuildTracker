@@ -1,8 +1,8 @@
-import GuildOptionsModel from "@/core/models/guild/GuildOptionsModel.ts";
-import { setGuildIdState, setGuildOptionsState } from "@/core/stores/features/guildStateSlice.ts";
-import useTrackerHandler from "@/core/stores/handlers/trackerHandler.ts";
-import { RootState } from "@/core/stores/store.ts";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch, useSelector } from 'react-redux';
+import type GuildOptionsModel from '@/core/models/guild/GuildOptionsModel.ts';
+import { setGuildIdState, setGuildOptionsState } from '@/core/stores/features/guildStateSlice.ts';
+import useTrackerHandler from '@/core/stores/handlers/trackerHandler.ts';
+import type { RootState } from '@/core/stores/store.ts';
 
 const useGuildHandler = () => {
   const { clearGuildTracker } = useTrackerHandler();
@@ -15,13 +15,18 @@ const useGuildHandler = () => {
   };
 
   const registerGuild = (guild: GuildOptionsModel) => {
-    dispatch(setGuildOptionsState([...guildOptions ?? [], guild]));
+    dispatch(
+      setGuildOptionsState([
+        ...(guildOptions ?? []),
+        guild,
+      ]),
+    );
     selectGuild(guild.value);
   };
 
   return {
+    registerGuild,
     selectGuild,
-    registerGuild
   };
 };
 

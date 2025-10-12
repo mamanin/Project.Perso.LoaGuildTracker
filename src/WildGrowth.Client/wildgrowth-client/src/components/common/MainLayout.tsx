@@ -1,46 +1,45 @@
-import ConfigurationProvider from "@/components/common/ConfigurationProvider.tsx";
-import Navbar from "@/components/common/Navbar.tsx";
-import Sidebar from "@/components/common/Sidebar.tsx";
-import colorConfig from '@/core/configs/colorConfig.ts';
-import sizeConfig from '@/core/configs/sizeConfig.ts';
-import { RootState } from '@/core/stores/store';
 import { Box } from '@mui/material';
 import { useSelector } from 'react-redux';
 import { Outlet } from 'react-router';
+import ConfigurationProvider from '@/components/common/ConfigurationProvider.tsx';
+import Navbar from '@/components/common/Navbar.tsx';
+import Sidebar from '@/components/common/Sidebar.tsx';
+import colorConfig from '@/core/configs/colorConfig.ts';
+import sizeConfig from '@/core/configs/sizeConfig.ts';
+import type { RootState } from '@/core/stores/store';
 
 const MainLayout = () => {
   const { isSidebarCollapsed } = useSelector((state: RootState) => state.appState);
 
   return (
     <ConfigurationProvider>
-      <Box
-        className={'flex overflow-hidden h-screen'}>
-        <Navbar/>
+      <Box className={'flex h-screen overflow-hidden'}>
+        <Navbar />
 
         <Box
-          component="nav"
           className={'flex-shrink-0'}
+          component='nav'
           sx={{
             marginTop: sizeConfig.navbar.height,
-            width: !isSidebarCollapsed ? sizeConfig.sidebar.width : sizeConfig.sidebar.collapsed.width
+            width: !isSidebarCollapsed
+              ? sizeConfig.sidebar.width
+              : sizeConfig.sidebar.collapsed.width,
           }}>
-          <Sidebar/>
+          <Sidebar />
         </Box>
 
         <Box
-          component="main"
           className={'flex-grow-1'}
+          component='main'
           sx={{
-            marginTop: sizeConfig.navbar.height,
+            backgroundColor: colorConfig.app.backgroundColor,
             height: `calc(100% - ${sizeConfig.navbar.height})`,
+            marginTop: sizeConfig.navbar.height,
             width: `calc(100% - ${
-              !isSidebarCollapsed
-                ? sizeConfig.sidebar.width
-                : sizeConfig.sidebar.collapsed.width
+              !isSidebarCollapsed ? sizeConfig.sidebar.width : sizeConfig.sidebar.collapsed.width
             })`,
-            backgroundColor: colorConfig.app.backgroundColor
           }}>
-          <Outlet/>
+          <Outlet />
         </Box>
       </Box>
     </ConfigurationProvider>

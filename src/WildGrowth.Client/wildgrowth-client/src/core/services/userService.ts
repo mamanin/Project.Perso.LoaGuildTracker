@@ -1,5 +1,5 @@
-import UserModel from "@/core/models/user/UserModel.ts";
-import { baseService } from "@/core/services/abstractions/baseService.ts";
+import type UserModel from '@/core/models/user/UserModel.ts';
+import { baseService } from '@/core/services/abstractions/baseService.ts';
 
 const baseServicePath = '/users';
 
@@ -8,5 +8,5 @@ const get = async () => {
 };
 
 export const userService = {
-  get
+  get,
 };

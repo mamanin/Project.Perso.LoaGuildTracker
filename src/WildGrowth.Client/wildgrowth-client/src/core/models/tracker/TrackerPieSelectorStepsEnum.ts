@@ -2,7 +2,7 @@ enum TrackerPieSelectorStepsEnum {
   PROGRESS,
   MODE,
   GATE,
-  SAVE
+  SAVE,
 }
 
 export default TrackerPieSelectorStepsEnum;

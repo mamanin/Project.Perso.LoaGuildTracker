@@ -1,19 +1,27 @@
-﻿import { useEffect } from "react";
-import { Control, FieldValues, Path, PathValue, useWatch } from "react-hook-form";
+﻿import { useEffect } from 'react';
+import {
+  type Control,
+  type FieldValues,
+  type Path,
+  type PathValue,
+  useWatch,
+} from 'react-hook-form';
 
-const useFieldTrigger = <TFieldValues extends FieldValues, >(
+const useFieldTrigger = <TFieldValues extends FieldValues>(
   name: Path<TFieldValues>,
   control: Control<TFieldValues, void, TFieldValues>,
-  action: (data: PathValue<TFieldValues, Path<TFieldValues>>) => void
+  action: (data: PathValue<TFieldValues, Path<TFieldValues>>) => void,
 ) => {
   const selectedGuild = useWatch({
+    control: control,
     name: name,
-    control: control
   });
 
   useEffect(
     () => action(selectedGuild),
-    [selectedGuild]
+    [
+      selectedGuild,
+    ],
   );
 };
 

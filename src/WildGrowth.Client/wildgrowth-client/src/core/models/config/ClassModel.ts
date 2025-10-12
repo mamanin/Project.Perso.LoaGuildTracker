@@ -9,6 +9,6 @@ type ClassModel = {
     site: string;
     url: string;
   }[];
-}
+};
 
 export default ClassModel;

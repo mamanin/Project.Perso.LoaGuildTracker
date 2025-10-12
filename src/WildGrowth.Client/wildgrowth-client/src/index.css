@@ -1,11 +1,13 @@
 @import "tailwindcss" important;
 
 /* App style */
-body, html, #root {
-  margin: 0;
+body,
+html,
+#root {
   height: 100vh;
-  background-color: #0f0f0f;
+  margin: 0;
   color: white;
+  background-color: #0f0f0f;
 }
 
 /* Fonts */
@@ -65,12 +67,12 @@ body, html, #root {
 /* Chrome, Safari, Edge, Opera */
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
-  -webkit-appearance: none;
   margin: 0;
+  -webkit-appearance: none;
 }
 
 /* Firefox */
-input[type=number] {
+input[type="number"] {
   appearance: textfield;
 }
 
@@ -80,8 +82,8 @@ input[type=number] {
 }
 
 .disable {
-  opacity: 0.4;
   pointer-events: none;
+  opacity: 0.4;
 }
 
 .ellipsis {
@@ -92,8 +94,9 @@ input[type=number] {
 }
 
 .default-shadow {
-  box-shadow: 3px 3px 15px -6px #000000,
-  -3px -3px 15px -6px #000000;
+  box-shadow:
+    3px 3px 15px -6px #000000,
+    -3px -3px 15px -6px #000000;
 }
 
 .icon-hover-shadow {
@@ -102,15 +105,15 @@ input[type=number] {
 
 .icon-hover-shadow:hover::before {
   position: absolute;
-  content: "";
+  top: 50%;
+  left: 50%;
   z-index: -1;
   width: 2.25rem;
   height: 2.25rem;
-  border-radius: 50%;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  content: "";
   background-color: #3d3d3d;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
 }
 
 .icon-hover-shadow:has(.MuiSvgIcon-fontSizeLarge):hover::before {
