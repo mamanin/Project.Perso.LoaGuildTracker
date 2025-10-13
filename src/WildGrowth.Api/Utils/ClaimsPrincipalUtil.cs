@@ -30,9 +30,8 @@ public static class ClaimsPrincipalUtil
             .FirstOrDefault(x => x.Type.Contains(claimType, StringComparison.InvariantCulture))
             ?.Value;
 
-        if (string.IsNullOrWhiteSpace(claim))
-            throw new InvalidOperationException($"The endpoint requires authorization to be able to retrieve the {claimType}.");
-
-        return claim;
+        return string.IsNullOrWhiteSpace(claim)
+            ? throw new InvalidOperationException($"The endpoint requires authorization to be able to retrieve the {claimType}.")
+            : claim;
     }
 }
