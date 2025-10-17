@@ -42,16 +42,16 @@ func (sbs *Sender) SendMessage(ctx context.Context, message messaging.Event) err
 		return fmt.Errorf("failed to marshal message to JSON: %w", err)
 	}
 
-	return sendMessage(ctx, sbs.sender, c)
+	m := &azservicebus.Message{
+		Body: c,
+	}
+
+	return sendMessage(ctx, sbs.sender, m)
 }
 
 // sendMessage sends a message to the specified queue.
-func sendMessage(ctx context.Context, sender *azservicebus.Sender, content []byte) error {
-	m := &azservicebus.Message{
-		Body: content,
-	}
-
-	if err := sender.SendMessage(ctx, m, nil); err != nil {
+func sendMessage(ctx context.Context, s *azservicebus.Sender, m *azservicebus.Message) error {
+	if err := s.SendMessage(ctx, m, nil); err != nil {
 		return fmt.Errorf("failed to send message to queue: %w", err)
 	}
 

@@ -223,7 +223,7 @@ module appConfigBotConfigurations './modules/appconfig.keyvalues.module.bicep' =
       // ServiceBus settings
       {
         name: 'ServiceBus:Endpoint'
-        value: serviceBus.properties.serviceBusEndpoint
+        value: '${serviceBus.name}.servicebus.windows.net'
       }
       {
         name: 'ServiceBus:EventCommandQueueName'

@@ -7,7 +7,7 @@ type Event interface {
 
 // EventMessage is a generic event message structure
 type EventMessage[T any] struct {
-	EventName       string          `json:"type"`
+	EventName       string          `json:"event_name"`
 	DiscordMetadata DiscordMetadata `json:"discord_metadata"`
 	UserMetadata    UserMetadata    `json:"user_metadata"`
 	Payload         T               `json:"payload"`

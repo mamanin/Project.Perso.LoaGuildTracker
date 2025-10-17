@@ -29,16 +29,16 @@ func HandleMessage(s *discordgo.Session, m *discordgo.MessageCreate, prefix stri
 
 	log.Debug("Received '%s' command from user: '%s'", command, m.Author.Username)
 
-	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	timeoutCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 
 	switch strings.ToLower(command) {
 	case commands.PingCommandName:
 		commands.PingCommand(s, m, log)
 	case commands.RegisterCommandName:
-		commands.RegisterCommand(ctx, s, m, sbs, log, args)
+		commands.RegisterCommand(timeoutCtx, s, m, sbs, log, args)
 	case commands.RegisterChannelCommandName:
-		commands.RegisterChannelCommand(ctx, s, m, sbs, log)
+		commands.RegisterChannelCommand(timeoutCtx, s, m, sbs, log)
 	default:
 		// TODO: implement help command or unknown command response
 		return

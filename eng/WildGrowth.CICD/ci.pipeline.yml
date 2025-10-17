@@ -27,7 +27,7 @@ variables:
   # Path to the frontend client project
   clientPath: "src/WildGrowth.Client/wildgrowth-client"
   # Go version for bot builds
-  goVersion: "1.25.0"
+  goVersion: "1.25.3"
   # Path to the bot project
   botPath: "src/WildGrowth.Bot"
 

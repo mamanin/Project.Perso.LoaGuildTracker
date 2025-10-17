@@ -197,5 +197,5 @@ func (p *Probe) handleConnection(conn net.Conn) {
 		return
 	}
 
-	p.logger.Info("'%s' probe responding with status: %s", p.name, response)
+	p.logger.Debug("'%s' probe responding with status: %s", p.name, response)
 }
