@@ -18,7 +18,7 @@ type LivenessProbe struct {
 }
 
 // NewLivenessProbe creates a new liveness probe.
-func NewLivenessProbe(hc bothealth.BotHealth, log *observability.LogSink) *LivenessProbe {
+func NewLivenessProbe(hc bothealth.BotHealth, log observability.Logger) HealthProbe {
 	return &LivenessProbe{
 		Probe:         NewProbe("Liveness", 8081, log),
 		healthChecker: hc,

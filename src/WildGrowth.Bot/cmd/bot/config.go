@@ -1,20 +1,22 @@
-package config
+package main
 
 import (
 	"errors"
 	"fmt"
 	"os"
 	"strings"
+	"wildgrowth/bot/internal/discord"
 
 	"wildgrowth/bot/internal/azure"
+	"wildgrowth/bot/internal/azure/servicebus"
 )
 
 const (
 	AppConfigEndpointKey = "AZURE_APP_CONFIG_ENDPOINT"
 	AppConfigPrefix      = "Bot:"
 
-	DiscordTokenKey     = "Discord:Token"
-	DiscordBotPrefixKey = "Discord:BotPrefix"
+	DiscordTokenKey  = "Discord:Token"
+	DiscordPrefixKey = "Discord:Prefix"
 
 	ServiceBusEndpointKey              = "ServiceBus:Endpoint"
 	ServiceBusEventNotifyQueueNameKey  = "ServiceBus:EventNotifyQueueName"
@@ -23,21 +25,8 @@ const (
 
 // Config holds the entire configuration for the application.
 type Config struct {
-	Discord    DiscordConfig
-	ServiceBus ServiceBusConfig
-}
-
-// DiscordConfig holds the configuration for Discord.
-type DiscordConfig struct {
-	Token     string
-	BotPrefix string
-}
-
-// ServiceBusConfig holds the configuration for Azure Service Bus.
-type ServiceBusConfig struct {
-	Endpoint              string
-	EventNotifyQueueName  string
-	EventCommandQueueName string
+	Bot        discord.Config
+	ServiceBus servicebus.Config
 }
 
 // configField represents a configuration field names.
@@ -45,8 +34,8 @@ type configField struct {
 	key string
 }
 
-// Load loads configuration from environment variables and Azure App Configuration.
-func Load(cred azure.IdentityCredentials) (*Config, error) {
+// LoadConfig loads configuration from environment variables and Azure App Configuration.
+func LoadConfig(cred azure.IdentityCredentials) (*Config, error) {
 	endpoint := strings.TrimSpace(os.Getenv(AppConfigEndpointKey))
 	if endpoint == "" {
 		return nil, fmt.Errorf("environment variable %s is required but not set", AppConfigEndpointKey)
@@ -83,31 +72,31 @@ func mapToConfig(c map[string]string) (*Config, error) {
 	}
 
 	return &Config{
-		Discord:    dc,
+		Bot:        dc,
 		ServiceBus: sbc,
 	}, nil
 }
 
 // mapToDiscordConfig maps the Discord configuration from the config map.
-func mapToDiscordConfig(c map[string]string) (DiscordConfig, error) {
+func mapToDiscordConfig(c map[string]string) (discord.Config, error) {
 	cf := map[string]configField{
-		"token":     {key: DiscordTokenKey},
-		"botPrefix": {key: DiscordBotPrefixKey},
+		"token":  {key: DiscordTokenKey},
+		"prefix": {key: DiscordPrefixKey},
 	}
 
 	values, err := validateAndExtractFields(c, cf)
 	if err != nil {
-		return DiscordConfig{}, err
+		return discord.Config{}, err
 	}
 
-	return DiscordConfig{
-		Token:     values["token"],
-		BotPrefix: values["botPrefix"],
+	return discord.Config{
+		Token:  values["token"],
+		Prefix: values["prefix"],
 	}, nil
 }
 
 // mapToServiceBusConfig maps the Service Bus configuration from the config map.
-func mapToServiceBusConfig(c map[string]string) (ServiceBusConfig, error) {
+func mapToServiceBusConfig(c map[string]string) (servicebus.Config, error) {
 	cf := map[string]configField{
 		"endpoint":              {key: ServiceBusEndpointKey},
 		"eventNotifyQueueName":  {key: ServiceBusEventNotifyQueueNameKey},
@@ -116,10 +105,10 @@ func mapToServiceBusConfig(c map[string]string) (ServiceBusConfig, error) {
 
 	values, err := validateAndExtractFields(c, cf)
 	if err != nil {
-		return ServiceBusConfig{}, err
+		return servicebus.Config{}, err
 	}
 
-	return ServiceBusConfig{
+	return servicebus.Config{
 		Endpoint:              values["endpoint"],
 		EventNotifyQueueName:  values["eventNotifyQueueName"],
 		EventCommandQueueName: values["eventCommandQueueName"],

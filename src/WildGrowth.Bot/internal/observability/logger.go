@@ -22,8 +22,17 @@ const (
 	OtelEnabled                 = "OTEL_ENABLED"
 )
 
-// LogSink represents a logging sink with OpenTelemetry integration.
-type LogSink struct {
+// Logger defines the logging interface with various severity levels.
+type Logger interface {
+	Debug(format string, args ...interface{})
+	Info(format string, args ...interface{})
+	Warn(format string, args ...interface{})
+	Error(err error, format string, args ...interface{})
+	Fatal(err error, format string, args ...interface{})
+}
+
+// logSink represents a logging sink with OpenTelemetry integration.
+type logSink struct {
 	config   logConfig
 	provider log.LoggerProvider
 	logger   log.Logger
@@ -39,7 +48,7 @@ type logConfig struct {
 }
 
 // NewOtelLogger initializes an OpenTelemetry logger for logs only, using environment variables.
-func NewOtelLogger(ctx context.Context) (*LogSink, error) {
+func NewOtelLogger(ctx context.Context) (Logger, error) {
 	cfg, err := loadConfig()
 	if err != nil {
 		return nil, fmt.Errorf("failed to load config file: %w", err)
@@ -71,7 +80,7 @@ func NewOtelLogger(ctx context.Context) (*LogSink, error) {
 	logger := provider.Logger(cfg.serviceName)
 	logger.Enabled(ctx, log.EnabledParameters{Severity: log.SeverityInfo})
 
-	return &LogSink{
+	return &logSink{
 		config:   cfg,
 		provider: provider,
 		logger:   logger,
@@ -103,7 +112,7 @@ func loadConfig() (logConfig, error) {
 }
 
 // emit logs a message with the specified severity level.
-func (ls *LogSink) emit(severity log.Severity, err error, format string, args ...interface{}) {
+func (ls *logSink) emit(ctx context.Context, severity log.Severity, err error, format string, args ...interface{}) {
 	var record log.Record
 
 	message := fmt.Sprintf(format, args...)
@@ -121,31 +130,46 @@ func (ls *LogSink) emit(severity log.Severity, err error, format string, args ..
 		return
 	}
 
-	ls.logger.Emit(ls.ctx, record)
+	ls.logger.Emit(ctx, record)
 }
 
 // Debug logs a debug-level message.
-func (ls *LogSink) Debug(format string, args ...interface{}) {
-	ls.emit(log.SeverityDebug, nil, format, args...)
+func (ls *logSink) Debug(format string, args ...interface{}) {
+	timeoutCtx, cancel := context.WithTimeout(ls.ctx, 3*time.Second)
+	defer cancel()
+
+	ls.emit(timeoutCtx, log.SeverityDebug, nil, format, args...)
 }
 
 // Info logs an info-level message.
-func (ls *LogSink) Info(format string, args ...interface{}) {
-	ls.emit(log.SeverityInfo, nil, format, args...)
+func (ls *logSink) Info(format string, args ...interface{}) {
+	timeoutCtx, cancel := context.WithTimeout(ls.ctx, 3*time.Second)
+	defer cancel()
+
+	ls.emit(timeoutCtx, log.SeverityInfo, nil, format, args...)
 }
 
 // Warn logs a warning-level message.
-func (ls *LogSink) Warn(format string, args ...interface{}) {
-	ls.emit(log.SeverityWarn, nil, format, args...)
+func (ls *logSink) Warn(format string, args ...interface{}) {
+	timeoutCtx, cancel := context.WithTimeout(ls.ctx, 3*time.Second)
+	defer cancel()
+
+	ls.emit(timeoutCtx, log.SeverityWarn, nil, format, args...)
 }
 
 // Error logs an error-level message along with an error.
-func (ls *LogSink) Error(err error, format string, args ...interface{}) {
-	ls.emit(log.SeverityError, err, format, args...)
+func (ls *logSink) Error(err error, format string, args ...interface{}) {
+	timeoutCtx, cancel := context.WithTimeout(ls.ctx, 5*time.Second)
+	defer cancel()
+
+	ls.emit(timeoutCtx, log.SeverityError, err, format, args...)
 }
 
 // Fatal logs a fatal-level message along with an error and exits the application.
-func (ls *LogSink) Fatal(err error, format string, args ...interface{}) {
-	ls.emit(log.SeverityFatal, err, format, args...)
+func (ls *logSink) Fatal(err error, format string, args ...interface{}) {
+	timeoutCtx, cancel := context.WithTimeout(ls.ctx, 5*time.Second)
+	defer cancel()
+
+	ls.emit(timeoutCtx, log.SeverityFatal, err, format, args...)
 	os.Exit(1)
 }

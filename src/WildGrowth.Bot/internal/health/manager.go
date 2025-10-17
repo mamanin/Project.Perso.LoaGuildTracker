@@ -15,14 +15,14 @@ import (
 // Manager manages all health probes in a centralized way.
 type Manager struct {
 	probes map[string]probes.HealthProbe
-	logger *observability.LogSink
+	logger observability.Logger
 	mu     sync.RWMutex
 	ctx    context.Context
 	cancel context.CancelFunc
 }
 
 // NewManager initializes all health probes.
-func NewManager(s *discordgo.Session, log *observability.LogSink) (*Manager, error) {
+func NewManager(s *discordgo.Session, log observability.Logger) (*Manager, error) {
 	log.Info("Initializing health checks...")
 
 	startup := createStartupProbe(log)
@@ -43,12 +43,12 @@ func NewManager(s *discordgo.Session, log *observability.LogSink) (*Manager, err
 }
 
 // createStartupProbe creates and returns a startup probe.
-func createStartupProbe(log *observability.LogSink) probes.HealthProbe {
+func createStartupProbe(log observability.Logger) probes.HealthProbe {
 	return probes.NewStartupProbe(log)
 }
 
 // createLivenessProbe creates and returns a liveness probe.
-func createLivenessProbe(s *discordgo.Session, log *observability.LogSink) probes.HealthProbe {
+func createLivenessProbe(s *discordgo.Session, log observability.Logger) probes.HealthProbe {
 	healthChecker := bothealth.NewBotHealthChecker(s)
 	return probes.NewLivenessProbe(healthChecker, log)
 }

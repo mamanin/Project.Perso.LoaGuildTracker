@@ -53,11 +53,11 @@ type Probe struct {
 	status   ProbeStatus
 	mu       sync.RWMutex
 	listener net.Listener
-	logger   *observability.LogSink
+	logger   observability.Logger
 }
 
 // NewProbe creates a new probe instance.
-func NewProbe(name string, port int, log *observability.LogSink) *Probe {
+func NewProbe(name string, port int, log observability.Logger) *Probe {
 	return &Probe{
 		name:   name,
 		port:   port,
@@ -91,7 +91,7 @@ func (p *Probe) SetStatus(s ProbeStatus) {
 	}
 
 	p.status = s
-	p.logger.Info("Probe %s status changed from %s to %s", p.name, oldStatus.String(), s.String())
+	p.logger.Info("Probe '%s' status changed from '%s' to '%s'", p.name, oldStatus.String(), s.String())
 }
 
 // Start begins listening on the probe's TCP port and handles incoming connections.
@@ -107,7 +107,7 @@ func (p *Probe) Start(ctx context.Context) error {
 
 	p.listener = listener
 
-	p.logger.Info("Started probe: %s on port : %d", p.name, p.port)
+	p.logger.Info("Started probe: '%s' on port : '%d'", p.name, p.port)
 	go p.acceptConnections(ctx)
 
 	return nil
@@ -125,7 +125,7 @@ func (p *Probe) Stop() error {
 		return nil
 	}
 
-	p.logger.Info("Stopped probe: %s", p.name)
+	p.logger.Info("Stopped probe: '%s'", p.name)
 	return listener.Close()
 }
 
@@ -155,7 +155,7 @@ func (p *Probe) acceptConnections(ctx context.Context) {
 				case <-ctx.Done():
 					return
 				default:
-					p.logger.Error(err, "%s probe failed to accept connection: %v", p.name, err)
+					p.logger.Error(err, "'%s' probe failed to accept connection: %v", p.name, err)
 					continue
 				}
 			}
@@ -170,7 +170,7 @@ func (p *Probe) handleConnection(conn net.Conn) {
 	defer func(conn net.Conn) {
 		err := conn.Close()
 		if err != nil {
-			p.logger.Error(err, "%s probe failed to close connection: %v", p.name, err)
+			p.logger.Error(err, "'%s' probe failed to close connection: %v", p.name, err)
 		}
 	}(conn)
 
@@ -193,9 +193,9 @@ func (p *Probe) handleConnection(conn net.Conn) {
 
 	_, err = conn.Write([]byte(response))
 	if err != nil {
-		p.logger.Error(err, "%s probe failed to write response: %v", p.name, err)
+		p.logger.Error(err, "'%s' probe failed to write response: %v", p.name, err)
 		return
 	}
 
-	p.logger.Info("%s probe responding with status: %s", p.name, response)
+	p.logger.Info("'%s' probe responding with status: %s", p.name, response)
 }

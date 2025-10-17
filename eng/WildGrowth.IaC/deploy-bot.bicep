@@ -216,7 +216,7 @@ module appConfigBotConfigurations './modules/appconfig.keyvalues.module.bicep' =
         contentType: 'application/vnd.microsoft.appconfig.keyvaultref+json;charset=utf-8'
       }
       {
-        name: 'Discord:BotPrefix'
+        name: 'Discord:Prefix'
         value: '!'
       }
 

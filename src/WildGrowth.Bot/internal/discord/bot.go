@@ -2,23 +2,30 @@ package discord
 
 import (
 	"fmt"
-	"wildgrowth/bot/internal/config"
+	"wildgrowth/bot/internal/azure/servicebus"
 	"wildgrowth/bot/internal/discord/handlers"
 	"wildgrowth/bot/internal/observability"
 
 	"github.com/bwmarrin/discordgo"
 )
 
+// Config holds the configuration for Discord.
+type Config struct {
+	Token  string
+	Prefix string
+}
+
 // Bot represents the Discord bot instance.
 type Bot struct {
+	config  Config
 	session *discordgo.Session
-	config  *config.Config
-	logger  *observability.LogSink
+	sender  *servicebus.Sender // sender for the command queue
+	logger  observability.Logger
 }
 
 // NewBot creates a new Bot instance with the provided configuration.
-func NewBot(cfg *config.Config, log *observability.LogSink) (*Bot, error) {
-	session, err := discordgo.New("Bot " + cfg.Discord.Token)
+func NewBot(cfg Config, sbs *servicebus.Sender, log observability.Logger) (*Bot, error) {
+	session, err := discordgo.New("Bot " + cfg.Token)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create Discord session: %w", err)
 	}
@@ -28,8 +35,9 @@ func NewBot(cfg *config.Config, log *observability.LogSink) (*Bot, error) {
 		discordgo.IntentsMessageContent
 
 	return &Bot{
-		session: session,
 		config:  cfg,
+		session: session,
+		sender:  sbs,
 		logger:  log,
 	}, nil
 }
@@ -37,7 +45,7 @@ func NewBot(cfg *config.Config, log *observability.LogSink) (*Bot, error) {
 // Start starts the bot and opens the websocket connection.
 func (b *Bot) Start() error {
 	b.session.AddHandler(func(s *discordgo.Session, m *discordgo.MessageCreate) {
-		handlers.HandleMessage(s, m, b.config, b.logger)
+		handlers.HandleMessage(s, m, b.config.Prefix, b.sender, b.logger)
 	})
 
 	if err := b.session.Open(); err != nil {

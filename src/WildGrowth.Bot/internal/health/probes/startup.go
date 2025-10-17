@@ -11,7 +11,7 @@ type StartupProbe struct {
 }
 
 // NewStartupProbe creates a new startup probe.
-func NewStartupProbe(log *observability.LogSink) *StartupProbe {
+func NewStartupProbe(log observability.Logger) HealthProbe {
 	return &StartupProbe{
 		Probe: NewProbe("Startup", 8080, log),
 	}

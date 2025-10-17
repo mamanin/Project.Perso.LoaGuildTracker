@@ -1,21 +1,23 @@
 package handlers
 
 import (
+	"context"
 	"strings"
+	"time"
+	"wildgrowth/bot/internal/azure/servicebus"
 	"wildgrowth/bot/internal/commands"
-	"wildgrowth/bot/internal/config"
 	"wildgrowth/bot/internal/observability"
 
 	"github.com/bwmarrin/discordgo"
 )
 
 // HandleMessage handles incoming Discord messages.
-func HandleMessage(s *discordgo.Session, m *discordgo.MessageCreate, cfg *config.Config, log *observability.LogSink) {
-	if !isAllowedMessage(s, m, cfg) {
+func HandleMessage(s *discordgo.Session, m *discordgo.MessageCreate, prefix string, sbs *servicebus.Sender, log observability.Logger) {
+	if !isAllowedMessage(s, m, prefix) {
 		return
 	}
 
-	content := strings.TrimPrefix(m.Content, cfg.Discord.BotPrefix)
+	content := strings.TrimPrefix(m.Content, prefix)
 	parts := strings.Fields(content)
 
 	if len(parts) == 0 {
@@ -24,13 +26,19 @@ func HandleMessage(s *discordgo.Session, m *discordgo.MessageCreate, cfg *config
 
 	command := strings.ToLower(parts[0])
 	args := parts[1:]
-	_ = args // Currently unused, but can be used for commands with arguments
 
-	log.Debug("Received %s command from user: %s", command, m.Author.Username)
+	log.Debug("Received '%s' command from user: '%s'", command, m.Author.Username)
+
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
 
 	switch strings.ToLower(command) {
 	case commands.PingCommandName:
 		commands.PingCommand(s, m, log)
+	case commands.RegisterCommandName:
+		commands.RegisterCommand(ctx, s, m, sbs, log, args)
+	case commands.RegisterChannelCommandName:
+		commands.RegisterChannelCommand(ctx, s, m, sbs, log)
 	default:
 		// TODO: implement help command or unknown command response
 		return
@@ -38,7 +46,7 @@ func HandleMessage(s *discordgo.Session, m *discordgo.MessageCreate, cfg *config
 }
 
 // isAllowedMessage checks if the message should be processed.
-func isAllowedMessage(s *discordgo.Session, m *discordgo.MessageCreate, cfg *config.Config) bool {
+func isAllowedMessage(s *discordgo.Session, m *discordgo.MessageCreate, prefix string) bool {
 	if m.Author.ID == s.State.User.ID {
 		return false
 	}
@@ -47,7 +55,7 @@ func isAllowedMessage(s *discordgo.Session, m *discordgo.MessageCreate, cfg *con
 		return false
 	}
 
-	if !strings.HasPrefix(m.Content, cfg.Discord.BotPrefix) {
+	if !strings.HasPrefix(m.Content, prefix) {
 		return false
 	}
 
