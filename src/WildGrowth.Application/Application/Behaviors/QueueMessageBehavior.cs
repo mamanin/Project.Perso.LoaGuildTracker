@@ -5,7 +5,7 @@ using WildGrowth.Core.Mediator.Behaviors.Abstractions;
 namespace WildGrowth.Application.Behaviors;
 
 /// <summary>
-///     Queue message behavior for commands.
+///     Behavior for validating queue message commands.
 /// </summary>
 /// <typeparam name="TCommand"></typeparam>
 /// <typeparam name="TResult"></typeparam>

@@ -1,5 +1,6 @@
 ﻿using WildGrowth.Domain.Entities.Abstractions;
 using WildGrowth.Domain.Entities.Abstractions.Types;
+using WildGrowth.Domain.Entities.AppData.Objects;
 using WildGrowth.Domain.Events;
 
 namespace WildGrowth.Domain.Entities.AppData;
@@ -35,6 +36,11 @@ public record Guild : DocumentEntity
     public Guid Owner { get; init; }
 
     /// <summary>
+    ///     Guild Discord metadata for routing messages.
+    /// </summary>
+    public DiscordRelation? DiscordRelation { get; set; }
+
+    /// <summary>
     ///     Create a new <see cref="Guild"/>.
     /// </summary>
     /// <param name="userId"></param>
@@ -59,5 +65,19 @@ public record Guild : DocumentEntity
         });
 
         return guild;
+    }
+
+    /// <summary>
+    ///     Register the Discord server and channel for the <see cref="Guid"/>.
+    /// </summary>
+    /// <param name="serverId"></param>
+    /// <param name="channelId"></param>
+    public void RegisterDiscordServer(string serverId, string channelId)
+    {
+        DiscordRelation = new DiscordRelation
+        {
+            ServerId = serverId,
+            ChannelId = channelId
+        };
     }
 }

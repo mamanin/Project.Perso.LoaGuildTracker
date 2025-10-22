@@ -1,6 +1,7 @@
 ﻿using System.Text.Json;
 using Azure.Messaging.ServiceBus;
 using Microsoft.Extensions.Options;
+using WildGrowth.BusinessEvents;
 using WildGrowth.BusinessEvents.Abstractions;
 using WildGrowth.Options;
 using WildGrowth.Services.Abstractions;
@@ -18,8 +19,11 @@ public class ResetCharacterTrackerSenderService : QueueSenderService, IResetChar
         : base(serviceBusClient, options.Value.CharactersTrackerResetQueueName) { }
 
     /// <inheritdoc />
-    public Task SendMessagesAsync<T>(IEnumerable<T> messages, int numberPerBatch = 1, int batchDelay = 0, CancellationToken cancellationToken = default)
-        where T : BusinessEvent
+    public Task SendMessagesAsync(
+        IEnumerable<ResetCharacterTrackerBusinessEvent> messages,
+        int numberPerBatch = 1,
+        int batchDelay = 0,
+        CancellationToken cancellationToken = default)
         => base.SendMessagesAsync(
             messages.Select((message, index) => new ServiceBusMessage(JsonSerializer.Serialize(message))
             {

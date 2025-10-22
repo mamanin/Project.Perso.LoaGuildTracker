@@ -16,10 +16,6 @@ const (
 func PingCommand(s *discordgo.Session, m *discordgo.MessageCreate, log observability.Logger) {
 	content := fmt.Sprintf("%s Pong! <@%s>", constants.Emoji['🏓'], m.Author.ID)
 
-	if m.Author.Username == "j3max2" {
-		content = fmt.Sprintf("%s Fuck you <@%s>", constants.Emoji['🖕'], m.Author.ID)
-	}
-
 	_, err := s.ChannelMessageSend(m.ChannelID, content)
 	if err != nil {
 		log.Error(err, "Failed to send %s message: %v", PingCommandName, err)

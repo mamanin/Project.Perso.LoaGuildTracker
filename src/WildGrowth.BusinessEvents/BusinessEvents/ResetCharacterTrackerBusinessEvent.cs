@@ -5,22 +5,15 @@ using WildGrowth.Domain.Entities.AppData;
 namespace WildGrowth.BusinessEvents;
 
 /// <summary>
-///     Event that is published during the reset of a <see cref="Character.Tracker"/>.
+///     Event that is published to reset a <see cref="Character"/>'s tracker.
 /// </summary>
-public interface IResetCharacterTrackerEvent
-{
-    /// <summary>
-    ///     Identifier of the character.
-    /// </summary>
-    Guid CharacterId { get; set; }
-}
-
-/// <inheritdoc cref="IResetCharacterTrackerEvent" />
-public class ResetCharacterTrackerBusinessEvent : BusinessEvent, IResetCharacterTrackerEvent
+public class ResetCharacterTrackerBusinessEvent : BusinessEvent
 {
     /// <inheritdoc />
     public override string EventName => EventNames.ResetCharacterTracker;
 
-    /// <inheritdoc />
+    /// <summary>
+    ///     Identifier of the character.
+    /// </summary>
     public required Guid CharacterId { get; set; }
 }

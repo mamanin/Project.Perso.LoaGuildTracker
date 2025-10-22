@@ -322,9 +322,11 @@ module serviceBusQueues './modules/servicebus.queues.module.bicep' = {
       }
       {
         name: 'event-notify'
+        maxDeliveryCount: 1
       }
       {
         name: 'event-command'
+        maxDeliveryCount: 1
       }
       {
         name: 'event-manager'

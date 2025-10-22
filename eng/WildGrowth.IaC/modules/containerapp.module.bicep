@@ -31,6 +31,9 @@ param tags object = {}
 @description('The user assigned identity to use for the Container App')
 param managedIdentityId string
 
+@description('The active revisions mode for the Container App')
+param activeRevisionsMode 'Single' | 'Multiple' = 'Multiple'
+
 @description('The Container App Environment ID')
 param containerAppEnvironmentId string
 
@@ -86,6 +89,7 @@ resource containerApp 'Microsoft.App/containerApps@2025-02-02-preview' = {
   properties: {
     managedEnvironmentId: containerAppEnvironmentId
     configuration: {
+      activeRevisionsMode: activeRevisionsMode
       ingress: {
         external: true
         targetPort: applicationPort

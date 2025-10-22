@@ -21,6 +21,7 @@ public class BehaviorConfiguration
     /// <remarks>
     ///     ⚠️ When registering a behavior type, keep in mind that the behaviors will be executed in the order they are
     ///     registered. The first registered behavior will be executed first, followed by the second, and so on. ⚠️
+    ///     This also means that the last registered behavior will be the first to execute its "after" logic.
     /// </remarks>
     public BehaviorConfiguration RegisterBehavior(Type behaviorType)
     {

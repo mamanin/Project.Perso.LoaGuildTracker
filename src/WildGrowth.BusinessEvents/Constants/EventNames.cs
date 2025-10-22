@@ -10,4 +10,8 @@ public static class EventNames
     public const string GuildCharacterTrackerReset = nameof(GuildCharacterTrackerReset);
     public const string GuildCharacterRegistrationCreated = nameof(GuildCharacterRegistrationCreated);
     public const string GuildCharacterRegistrationRemoved = nameof(GuildCharacterRegistrationRemoved);
+
+    // Discord related event names
+    public const string DiscordServerRegistrationCreated = nameof(DiscordServerRegistrationCreated);
+    public const string Error = nameof(Error);
 }

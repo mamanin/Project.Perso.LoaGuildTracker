@@ -8,7 +8,7 @@ using WildGrowth.Repositories.Tables;
 namespace WildGrowth.Application.Behaviors;
 
 /// <summary>
-///     Entity audit trail behavior for commands.
+///     Behavior for handling entity audit trail commands.
 /// </summary>
 /// <typeparam name="TCommand"></typeparam>
 /// <typeparam name="TResult"></typeparam>

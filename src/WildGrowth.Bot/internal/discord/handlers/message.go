@@ -35,8 +35,8 @@ func HandleMessage(s *discordgo.Session, m *discordgo.MessageCreate, prefix stri
 	switch strings.ToLower(command) {
 	case commands.PingCommandName:
 		commands.PingCommand(s, m, log)
-	case commands.RegisterCommandName:
-		commands.RegisterCommand(timeoutCtx, s, m, sbs, log, args)
+	case commands.RegisterServerCommandName:
+		commands.RegisterServerCommand(timeoutCtx, s, m, sbs, log, args)
 	case commands.RegisterChannelCommandName:
 		commands.RegisterChannelCommand(timeoutCtx, s, m, sbs, log)
 	default:

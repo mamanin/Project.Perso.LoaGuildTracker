@@ -16,6 +16,15 @@ public class QueueSenderService
     }
 
     /// <summary>
+    ///     Sends a single <see cref="BusinessEvent"/> to the queue.
+    /// </summary>
+    /// <param name="message"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    protected Task SendMessageAsync(ServiceBusMessage message, CancellationToken cancellationToken = default)
+        => SendMessagesAsync([message], cancellationToken);
+
+    /// <summary>
     ///     Sends a collection of <see cref="BusinessEvent"/>s to the queue.
     /// </summary>
     /// <param name="messages"></param>

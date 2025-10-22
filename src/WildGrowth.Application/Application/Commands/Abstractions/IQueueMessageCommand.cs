@@ -16,5 +16,5 @@ public interface IQueueMessageCommand<out TResult> : ICommand<TResult>
     /// <summary>
     ///     Name of the event that this command represents.
     /// </summary>
-    public string EventName { get; }
+    string EventName { get; }
 }

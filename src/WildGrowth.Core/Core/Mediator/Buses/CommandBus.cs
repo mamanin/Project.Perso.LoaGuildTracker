@@ -1,6 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-using WildGrowth.Core.Mediator.Behaviors.Abstractions;
-using WildGrowth.Core.Mediator.Buses.Abstractions;
+﻿using WildGrowth.Core.Mediator.Buses.Executors;
 
 namespace WildGrowth.Core.Mediator.Buses;
 
@@ -37,16 +35,15 @@ public class CommandBus : ICommandBus
     public Task<TResult> InvokeAsync<TCommand, TResult>(TCommand command, CancellationToken cancellationToken = default)
         where TCommand : ICommand<TResult>
     {
-        return _serviceProvider
-            .GetServices<IPipelineBehavior<TCommand, TResult>>()
-            .Aggregate(
-                (RequestHandlerDelegate<TResult>)Handler,
-                (next, pipeline) => ct => pipeline.HandleAsync(command, next, ct))
-            (cancellationToken);
+        return Executor(cancellationToken);
 
-        Task<TResult> Handler(CancellationToken ct = default)
-            => _serviceProvider
-                .GetRequiredService<ICommandHandler<TCommand, TResult>>()
-                .HandleAsync(command, ct);
+        Task<TResult> Executor(CancellationToken ct = default)
+        {
+            var executorType = typeof(CommandHandlerExecutor<,>).MakeGenericType(command.GetType(), typeof(TResult));
+            var executor = (CommandHandlerExecutor<TResult>)
+                (Activator.CreateInstance(executorType) ?? throw new InvalidOperationException($"Could not create wrapper for type {command.GetType()}"));
+
+            return executor.Handle(command, _serviceProvider, ct);
+        }
     }
 }

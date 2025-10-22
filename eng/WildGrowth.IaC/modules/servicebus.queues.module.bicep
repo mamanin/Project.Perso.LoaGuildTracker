@@ -26,4 +26,7 @@ resource serviceBus 'Microsoft.ServiceBus/namespaces@2025-05-01-preview' existin
 resource serviceBusQueues 'Microsoft.ServiceBus/namespaces/queues@2025-05-01-preview' = [for queue in queues: {
   parent: serviceBus
   name: queue.name
+  properties:{
+    maxDeliveryCount: queue.?maxDeliveryCount ?? 3
+  }
 }]

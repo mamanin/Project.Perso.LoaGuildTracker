@@ -1,7 +1,7 @@
 ﻿using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.AppData.Objects;
 
-namespace WildGrowth.BusinessEvents.Objects;
+namespace WildGrowth.BusinessEvents.Payloads;
 
 /// <summary>
 ///     Payload for <see cref="Character"/> details.

@@ -141,6 +141,9 @@ module containerAppBot './modules/containerapp.module.bicep' = {
     tags: tags
     managedIdentityId: botIdentity.outputs.id
     containerAppEnvironmentId: containerAppEnvironment.id
+    // Bot requires single active revision to function properly
+    // - multiple revisions would lead to multiple instances responding to the same messages
+    activeRevisionsMode: 'Single'
     containerServer: containerRegistry.properties.loginServer
     containerImage: '/wildgrowth/bot:${version}'
     applicationPort: 8080

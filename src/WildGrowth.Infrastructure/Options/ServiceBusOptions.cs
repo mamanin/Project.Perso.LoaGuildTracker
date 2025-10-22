@@ -22,4 +22,16 @@ public class ServiceBusOptions : ISettingOptions
     /// </summary>
     [Required]
     public required string CharactersTrackerResetQueueName { get; init; }
+
+    /// <summary>
+    ///     Name of the queue for the event notification messages.
+    /// </summary>
+    [Required]
+    public required string EventNotificationQueueName { get; init; }
+
+    /// <summary>
+    ///     Name of the queue for the event command messages.
+    /// </summary>
+    [Required]
+    public required string EventCommandQueueName { get; init; }
 }

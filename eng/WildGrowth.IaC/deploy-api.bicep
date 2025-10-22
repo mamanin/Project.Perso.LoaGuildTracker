@@ -355,6 +355,14 @@ module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bice
         name: 'ServiceBus:CharactersTrackerResetQueueName'
         value: 'characters-tracker-reset'
       }
+      {
+        name: 'ServiceBus:EventNotificationQueueName'
+        value: 'event-notify'
+      }
+      {
+        name: 'ServiceBus:EventCommandQueueName'
+        value: 'event-command'
+      }
 
       // TableStorage settings
       {

@@ -39,6 +39,7 @@ public class QueryBus : IQueryBus
     {
         return _serviceProvider
             .GetServices<IPipelineBehavior<TQuery, TResult>>()
+            .Reverse()
             .Aggregate(
                 (RequestHandlerDelegate<TResult>)Handler,
                 (next, pipeline) => ct => pipeline.HandleAsync(query, next, ct))

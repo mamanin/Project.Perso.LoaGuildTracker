@@ -63,23 +63,23 @@ public class RegisterToGuildCommandHandler : ICommandHandler<RegisterToGuildComm
     /// <inheritdoc />
     public async Task<GuildResponse> HandleAsync(RegisterToGuildCommand command, CancellationToken cancellationToken = default)
     {
-        var code = await _guildSharedCodeRepository
+        var guildSharedCode = await _guildSharedCodeRepository
             .GetByCodeAsync(command.Body.SharedCode, cancellationToken);
 
-        if (code is null)
+        if (guildSharedCode is null)
             throw new NotFoundException(nameof(GuildSharedCode), command.Body.SharedCode);
 
         var relationExists = await _userGuildRelationRepository
-            .ExistsAsync(command.UserId, code.GuildId, cancellationToken);
+            .ExistsAsync(command.UserId, guildSharedCode.GuildId, cancellationToken);
 
         if (relationExists)
             throw new ConflictException(nameof(UserGuildRelation), $"UserId: {command.UserId}, SharedCode: {command.Body.SharedCode}");
 
         var guild = await _guildRepository
-            .GetAsync<GuildResponse>(code.GuildId, cancellationToken);
+            .GetAsync<GuildResponse>(guildSharedCode.GuildId, cancellationToken);
 
         if (guild is null)
-            throw new NotFoundException(nameof(Guild), code.GuildId);
+            throw new NotFoundException(nameof(Guild), guildSharedCode.GuildId);
 
         var user = await _userRepository
             .GetEntityAsync(command.UserId, cancellationToken);

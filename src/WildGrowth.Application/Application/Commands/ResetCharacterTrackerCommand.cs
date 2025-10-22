@@ -1,7 +1,6 @@
 ﻿using FluentValidation;
 using WildGrowth.Application.Commands.Abstractions;
 using WildGrowth.Application.Models.Exceptions;
-using WildGrowth.BusinessEvents;
 using WildGrowth.Constants;
 using WildGrowth.Core.Mediator;
 using WildGrowth.Core.Mediator.Models;
@@ -13,12 +12,14 @@ namespace WildGrowth.Application.Commands;
 /// <summary>
 ///     Command to reset the <see cref="Character"/> tracker.
 /// </summary>
-public class ResetCharacterTrackerCommand : IQueueMessageCommand<Unit>, IResetCharacterTrackerEvent
+public class ResetCharacterTrackerCommand : IQueueMessageCommand<Unit>
 {
     /// <inheritdoc />
     public string EventName => EventNames.ResetCharacterTracker;
 
-    /// <inheritdoc />
+    /// <summary>
+    ///     Identifier of the character.
+    /// </summary>
     public Guid CharacterId { get; set; }
 }
 

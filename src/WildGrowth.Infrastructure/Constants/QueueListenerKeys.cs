@@ -8,4 +8,5 @@ namespace WildGrowth.Constants;
 public static class QueueListenerKeys
 {
     public const string ResetCharacterTrackerQueueListener = nameof(ResetCharacterTrackerQueueListener);
+    public const string EventCommandQueueListener = nameof(EventCommandQueueListener);
 }

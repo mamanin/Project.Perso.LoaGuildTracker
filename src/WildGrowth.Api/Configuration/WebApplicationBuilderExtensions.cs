@@ -1,6 +1,5 @@
 ﻿using Azure.Identity;
 using Microsoft.AspNetCore.DataProtection;
-using Microsoft.Extensions.Configuration.AzureAppConfiguration;
 using WildGrowth.Extensions;
 using WildGrowth.Options;
 using DataProtectionOptions = WildGrowth.Options.DataProtectionOptions;

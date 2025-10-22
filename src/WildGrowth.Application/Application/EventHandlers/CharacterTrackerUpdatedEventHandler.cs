@@ -4,7 +4,7 @@ using WildGrowth.Domain.Events;
 using WildGrowth.Repositories.Tables;
 using WildGrowth.Services;
 
-namespace WildGrowth.Application.Handlers;
+namespace WildGrowth.Application.EventHandlers;
 
 /// <summary>
 ///     Handler for <see cref="CharacterTrackerUpdatedEvent"/>.

@@ -1,11 +1,11 @@
 ﻿using WildGrowth.BusinessEvents;
-using WildGrowth.BusinessEvents.Objects;
+using WildGrowth.BusinessEvents.Payloads;
 using WildGrowth.Core.Mediator;
 using WildGrowth.Domain.Events;
 using WildGrowth.Repositories.AppData;
 using WildGrowth.Services;
 
-namespace WildGrowth.Application.Handlers;
+namespace WildGrowth.Application.EventHandlers;
 
 /// <summary>
 ///     Handler for <see cref="GuildCharacterRegistrationRemovedEvent"/>.

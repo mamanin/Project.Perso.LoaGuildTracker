@@ -1,9 +1,9 @@
 ﻿package messaging
 
 const (
-	RegisterEventName        = "RegisterServer"  // RegisterEventName is the event name for discord server registration
-	RegisterChannelEventName = "RegisterChannel" // RegisterChannelEventName is the event name for discord channel registration
-	ErrorEventName           = "Error"           // ErrorEventName is the event name for error events
+	RegisterDiscordServerEventName  = "RegisterDiscordServer"  // RegisterDiscordServerEventName is the event name for discord server registration
+	RegisterDiscordChannelEventName = "RegisterDiscordChannel" // RegisterDiscordChannelEventName is the event name for discord channel registration
+	ErrorEventName                  = "Error"                  // ErrorEventName is the event name for error events
 )
 
 const (

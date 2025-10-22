@@ -169,9 +169,11 @@ public static class ServiceCollectionExtensions
 
             config
                 .Behavior
-                .RegisterBehavior(typeof(EntityAuditTrailBehavior<,>))
+                .RegisterBehavior(typeof(TransactionalOutboxBehavior<,>))
+                .RegisterBehavior(typeof(DiscordEnvelopeBehavior<,>))
+                .RegisterBehavior(typeof(DiscordAccessManagementBehavior<,>))
                 .RegisterBehavior(typeof(QueueMessageBehavior<,>))
-                .RegisterBehavior(typeof(TransactionalOutboxBehavior<,>));
+                .RegisterBehavior(typeof(EntityAuditTrailBehavior<,>));
 
             config
                 .Policies
@@ -203,6 +205,7 @@ public static class ServiceCollectionExtensions
         });
 
         // Add background services
+        services.AddHostedService<EventCommandQueueTrigger>();
         services.AddHostedService<ResetCharacterTrackerQueueTrigger>();
 
         // Add repositories
@@ -223,8 +226,10 @@ public static class ServiceCollectionExtensions
 
         // Add services
         services.AddScoped<IWebPubSubService, WebPubSubService>();
+        services.AddScoped<IEventNotificationSenderService, EventNotificationSenderService>();
         services.AddScoped<IResetCharacterTrackerSenderService, ResetCharacterTrackerSenderService>();
         services.AddScoped<IAuthenticationService, AuthenticationService>();
+        services.AddKeyedSingleton<IQueueListenerService, EventCommandListenerService>(QueueListenerKeys.EventCommandQueueListener);
         services.AddKeyedSingleton<IQueueListenerService, ResetCharacterTrackerQueueListenerService>(QueueListenerKeys.ResetCharacterTrackerQueueListener);
 
         // Add factories

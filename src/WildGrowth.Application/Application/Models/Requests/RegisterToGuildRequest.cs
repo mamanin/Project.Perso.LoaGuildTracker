@@ -11,7 +11,7 @@ public class RegisterToGuildRequest
 }
 
 /// <summary>
-///     Validator for the <see cref="RegisterCharacterToGuildRequest"/>.
+///     Validator for the <see cref="RegisterToGuildRequest"/>.
 /// </summary>
 public class RegisterToGuildRequestValidator : AbstractValidator<RegisterToGuildRequest>
 {

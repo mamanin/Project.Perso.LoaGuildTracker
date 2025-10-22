@@ -1,22 +1,23 @@
 ﻿using FluentValidation;
-using WildGrowth.Application.Models.Requests.Abstractions;
 
 namespace WildGrowth.Application.Models.Requests;
 
 /// <summary>
 ///     The request to register a character to a guild.
 /// </summary>
-public class RegisterCharacterToGuildRequest : CharacterIdRequest;
+public class RegisterCharacterToGuildRequest
+{
+    public Guid CharacterId { get; init; }
+}
 
 /// <summary>
 ///     Validator for the <see cref="RegisterCharacterToGuildRequest"/>.
 /// </summary>
 public class RegisterCharacterToGuildRequestValidator : AbstractValidator<RegisterCharacterToGuildRequest>
 {
-    public RegisterCharacterToGuildRequestValidator(
-        CharacterIdRequestValidator characterIdRequestValidator)
+    public RegisterCharacterToGuildRequestValidator()
     {
-        RuleFor(x => x as CharacterIdRequest)
-            .SetValidator(characterIdRequestValidator);
+        RuleFor(x => x.CharacterId)
+            .NotEmpty();
     }
 }

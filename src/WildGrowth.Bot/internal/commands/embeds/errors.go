@@ -56,15 +56,14 @@ var errorPayloads = map[ErrorMessageType]ErrorMessagePayload{
 }
 
 // NewEmbedError creates a standardized error embed message for Discord.
-func NewEmbedError(e ErrorMessageType, desc *string, fields ...*discordgo.MessageEmbedField) *discordgo.MessageEmbed {
-	if desc == nil {
-		epd := errorPayloads[e].Desc
-		desc = &epd
+func NewEmbedError(e ErrorMessageType, desc string, fields ...*discordgo.MessageEmbedField) *discordgo.MessageEmbed {
+	if desc == "" {
+		desc = errorPayloads[e].Desc
 	}
 
 	return &discordgo.MessageEmbed{
 		Title:       fmt.Sprintf("%s %s", errorPayloads[e].Emoji, errorPayloads[e].Title),
-		Description: *desc,
+		Description: desc,
 		Color:       0xed4245,
 		Fields:      fields,
 	}

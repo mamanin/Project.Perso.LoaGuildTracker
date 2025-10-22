@@ -3,7 +3,7 @@ using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Domain.Events;
 using WildGrowth.Repositories.Tables;
 
-namespace WildGrowth.Application.Handlers;
+namespace WildGrowth.Application.EventHandlers;
 
 /// <summary>
 ///     Handler for <see cref="CharacterCreatedEvent"/>.

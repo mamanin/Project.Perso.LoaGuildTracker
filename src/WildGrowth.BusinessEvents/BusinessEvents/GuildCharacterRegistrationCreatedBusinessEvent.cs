@@ -1,5 +1,5 @@
 ﻿using WildGrowth.BusinessEvents.Abstractions;
-using WildGrowth.BusinessEvents.Objects;
+using WildGrowth.BusinessEvents.Payloads;
 using WildGrowth.Constants;
 using WildGrowth.Domain.Entities.AppData;
 
