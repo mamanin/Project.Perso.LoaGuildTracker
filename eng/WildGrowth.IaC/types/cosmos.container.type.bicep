@@ -7,9 +7,6 @@ type CosmosContainerType = {
   @description('Partition key for the container')
   partitionKey: string
   
-  @description('Max throughput for the container')
-  maxThroughput: int
-  
   @description('Indexing policy for the container')
   indexingPolicy: IndexingPolicy?
 }

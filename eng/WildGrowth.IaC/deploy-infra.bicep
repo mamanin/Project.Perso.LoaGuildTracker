@@ -250,7 +250,6 @@ module cosmosContainers './modules/cosmos.containers.module.bicep' = {
       {
         name: 'AppData'
         partitionKey: '/DocumentId'
-        maxThroughput: 1000
         indexingPolicy: {
           indexingMode: 'consistent'
           automatic: true
@@ -267,7 +266,6 @@ module cosmosContainers './modules/cosmos.containers.module.bicep' = {
       {
         name: 'Configurations'
         partitionKey: '/Type'
-        maxThroughput: 1000
         indexingPolicy: {
           indexingMode: 'consistent'
           automatic: true
