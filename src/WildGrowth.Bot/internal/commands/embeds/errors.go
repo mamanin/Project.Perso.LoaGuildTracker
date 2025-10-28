@@ -55,7 +55,7 @@ var errorPayloads = map[ErrorMessageType]ErrorMessagePayload{
 	},
 }
 
-// NewEmbedError creates a standardized error embed message for Discord.
+// NewEmbedError creates a standardized error embed message for discord.
 func NewEmbedError(e ErrorMessageType, desc string, fields ...*discordgo.MessageEmbedField) *discordgo.MessageEmbed {
 	if desc == "" {
 		desc = errorPayloads[e].Desc

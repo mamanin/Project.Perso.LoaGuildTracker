@@ -13,19 +13,19 @@ type BotHealth interface {
 	IsHealthy() bool
 }
 
-// BotHealthChecker checks the health of a Discord bot.
+// BotHealthChecker checks the health of a discord bot.
 type BotHealthChecker struct {
 	session *discordgo.Session
 }
 
-// NewBotHealthChecker creates a new Discord bot health checker.
+// NewBotHealthChecker creates a new discord bot health checker.
 func NewBotHealthChecker(s *discordgo.Session) *BotHealthChecker {
 	return &BotHealthChecker{
 		session: s,
 	}
 }
 
-// IsHealthy checks if the Discord bot is healthy.
+// IsHealthy checks if the discord bot is healthy.
 func (hc *BotHealthChecker) IsHealthy() bool {
 	if hc.session == nil {
 		return false

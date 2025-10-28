@@ -1,6 +1,6 @@
 ﻿package constants
 
-// Emoji contains a mapping of emoji Unicode characters to their Discord representations.
+// Emoji contains a mapping of emoji Unicode characters to their discord representations.
 var Emoji = map[rune]string{
 	'🔗': ":broken_chain:",
 	'🏓': ":ping_pong:",

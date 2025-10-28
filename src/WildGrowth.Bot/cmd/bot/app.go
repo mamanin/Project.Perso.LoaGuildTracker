@@ -9,28 +9,30 @@ import (
 	"wildgrowth/bot/internal/discord"
 	"wildgrowth/bot/internal/health"
 	"wildgrowth/bot/internal/health/probes"
+	"wildgrowth/bot/internal/messaging"
 	"wildgrowth/bot/internal/observability"
 )
 
 // App represents the entire application with all its dependencies.
 type App struct {
-	logger    observability.Logger
-	bot       *discord.Bot
-	sbClient  *servicebus.Client
-	sbSender  *servicebus.Sender
-	healthMgr *health.Manager
+	logger observability.Logger
+	bot    *discord.Bot
+	sbc    *servicebus.Client
+	sbp    *messaging.Publisher
+	sbs    *messaging.Subscriber
+	hm     *health.Manager
 }
 
 // NewApp creates and initializes a new App instance with all dependencies.
 func NewApp(ctx context.Context) (*App, error) {
 	log, err := observability.NewOtelLogger(ctx)
 	if err != nil {
-		return nil, fmt.Errorf("failed to initialize OpenTelemetry logger: %w", err)
+		return nil, fmt.Errorf("failed to initialize open telemetry logger: %w", err)
 	}
 
 	cred, err := azure.NewIdentityCredentials()
 	if err != nil {
-		return nil, fmt.Errorf("failed to get Azure credentials: %w", err)
+		return nil, fmt.Errorf("failed to get azure credentials: %w", err)
 	}
 
 	cfg, err := LoadConfig(cred)
@@ -41,11 +43,11 @@ func NewApp(ctx context.Context) (*App, error) {
 	app := &App{logger: log}
 
 	if err := app.initializeServiceBus(cred, cfg.ServiceBus); err != nil {
-		return nil, fmt.Errorf("failed to initialize Service Bus: %w", err)
+		return nil, fmt.Errorf("failed to initialize service bus: %w", err)
 	}
 
 	if err := app.initializeBot(cfg.Bot); err != nil {
-		return nil, fmt.Errorf("failed to initialize Discord bot: %w", err)
+		return nil, fmt.Errorf("failed to initialize discord bot: %w", err)
 	}
 
 	if err := app.initializeHealthManager(); err != nil {
@@ -59,26 +61,31 @@ func NewApp(ctx context.Context) (*App, error) {
 func (a *App) initializeServiceBus(cred azure.IdentityCredentials, cfg servicebus.Config) error {
 	var err error
 
-	a.sbClient, err = servicebus.NewClient(cred, cfg, a.logger)
+	a.sbc, err = servicebus.NewClient(cred, cfg, a.logger)
 	if err != nil {
-		return fmt.Errorf("failed to create Service Bus client: %w", err)
+		return fmt.Errorf("failed to create service bus client: %w", err)
 	}
 
-	a.sbSender, err = servicebus.NewSender(a.sbClient, cfg.EventCommandQueueName)
+	a.sbp, err = messaging.NewPublisher(a.sbc, cfg.EventCommandQueueName)
 	if err != nil {
-		return fmt.Errorf("failed to create Service Bus sender: %w", err)
+		return fmt.Errorf("failed to create queue sender: %w", err)
+	}
+
+	a.sbs, err = messaging.NewSubscriber(a.sbc, a.logger, cfg.EventNotifyQueueName)
+	if err != nil {
+		return fmt.Errorf("failed to create queue subscriber: %w", err)
 	}
 
 	return nil
 }
 
-// initializeBot sets up the Discord bot.
+// initializeBot sets up the discord bot.
 func (a *App) initializeBot(cfg discord.Config) error {
 	var err error
 
-	a.bot, err = discord.NewBot(cfg, a.sbSender, a.logger)
+	a.bot, err = discord.NewBot(cfg, a.sbp, a.sbs, a.logger)
 	if err != nil {
-		return fmt.Errorf("failed to create Discord bot: %w", err)
+		return fmt.Errorf("failed to create discord bot: %w", err)
 	}
 
 	return nil
@@ -88,7 +95,7 @@ func (a *App) initializeBot(cfg discord.Config) error {
 func (a *App) initializeHealthManager() error {
 	var err error
 
-	a.healthMgr, err = health.NewManager(a.bot.Session(), a.logger)
+	a.hm, err = health.NewManager(a.bot.Session(), a.logger)
 	if err != nil {
 		return fmt.Errorf("failed to create health manager: %w", err)
 	}
@@ -97,20 +104,27 @@ func (a *App) initializeHealthManager() error {
 }
 
 // Start starts all application services.
-func (a *App) Start() error {
-	if err := a.healthMgr.StartProbes(); err != nil {
+func (a *App) Start(ctx context.Context) error {
+	if err := a.hm.StartProbes(); err != nil {
 		return fmt.Errorf("failed to start health probes: %w", err)
 	}
 
 	if err := a.bot.Start(); err != nil {
-		if markErr := a.healthMgr.MarkProbeAs("Startup", probes.ProbeStatusFailed); markErr != nil {
-			a.logger.Error(markErr, "Unable to mark Startup probe as failed: %v", markErr)
+		if markErr := a.hm.MarkProbeAs(probes.StartupProbeName, probes.ProbeStatusFailed); markErr != nil {
+			a.logger.Error(markErr, "Unable to mark startup probe as failed: %v", markErr)
 		}
-		return fmt.Errorf("failed to start Discord bot: %w", err)
+
+		bToCtx, bCancel := context.WithTimeout(ctx, 10*time.Second)
+		defer bCancel()
+
+		if stpErr := a.bot.Stop(bToCtx); stpErr != nil {
+			a.logger.Error(stpErr, "Error during bot shutdown after failed start: %v", stpErr)
+		}
+		return fmt.Errorf("failed to start discord bot: %w", err)
 	}
 
-	if err := a.healthMgr.MarkProbeAs("Startup", probes.ProbeStatusReady); err != nil {
-		a.logger.Error(err, "Unable to mark Startup probe as ready: %v", err)
+	if err := a.hm.MarkProbeAs(probes.StartupProbeName, probes.ProbeStatusReady); err != nil {
+		a.logger.Error(err, "Unable to mark startup probe as ready: %v", err)
 	}
 
 	a.logger.Info("Application started successfully")
@@ -121,26 +135,29 @@ func (a *App) Start() error {
 func (a *App) Stop(ctx context.Context) {
 	a.logger.Info("Shutting down application...")
 
-	if err := a.healthMgr.StopProbes(); err != nil {
+	if err := a.hm.StopProbes(); err != nil {
 		a.logger.Error(err, "Error stopping health manager: %v", err)
 	}
 
-	if err := a.bot.Stop(); err != nil {
+	bToCtx, bCancel := context.WithTimeout(ctx, 10*time.Second)
+	defer bCancel()
+
+	if err := a.bot.Stop(bToCtx); err != nil {
 		a.logger.Error(err, "Error during bot shutdown: %v", err)
 	}
 
 	sToCtx, sCancel := context.WithTimeout(ctx, 5*time.Second)
 	defer sCancel()
 
-	if err := a.sbSender.Close(sToCtx); err != nil {
-		a.logger.Error(err, "Error closing Service Bus sender: %v", err)
+	if err := a.sbp.Close(sToCtx); err != nil {
+		a.logger.Error(err, "Error closing service bus sender: %v", err)
 	}
 
 	cToCtx, cCancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cCancel()
 
-	if err := a.sbClient.Close(cToCtx); err != nil {
-		a.logger.Error(err, "Error closing Service Bus client: %v", err)
+	if err := a.sbc.Close(cToCtx); err != nil {
+		a.logger.Error(err, "Error closing service bus client: %v", err)
 	}
 
 	a.logger.Info("Application shutdown complete")

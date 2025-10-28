@@ -5,6 +5,10 @@ import (
 	"wildgrowth/bot/internal/observability"
 )
 
+const (
+	StartupProbeName = "Startup"
+)
+
 // StartupProbe represents a probe that checks if the application has started successfully.
 type StartupProbe struct {
 	*Probe
@@ -13,7 +17,7 @@ type StartupProbe struct {
 // NewStartupProbe creates a new startup probe.
 func NewStartupProbe(log observability.Logger) HealthProbe {
 	return &StartupProbe{
-		Probe: NewProbe("Startup", 8080, log),
+		Probe: NewProbe(StartupProbeName, 8080, log),
 	}
 }
 

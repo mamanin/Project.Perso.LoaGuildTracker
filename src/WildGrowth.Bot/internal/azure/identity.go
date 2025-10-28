@@ -14,7 +14,7 @@ type IdentityCredentials azcore.TokenCredential
 func NewIdentityCredentials() (IdentityCredentials, error) {
 	credentials, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
-		return nil, fmt.Errorf("failed to create Azure credentials: %w", err)
+		return nil, fmt.Errorf("failed to create azure credentials: %w", err)
 	}
 
 	return credentials, nil

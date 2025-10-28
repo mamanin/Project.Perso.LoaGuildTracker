@@ -34,7 +34,7 @@ type configField struct {
 	key string
 }
 
-// LoadConfig loads configuration from environment variables and Azure App Configuration.
+// LoadConfig loads configuration from environment variables and azure app configuration.
 func LoadConfig(cred azure.IdentityCredentials) (*Config, error) {
 	endpoint := strings.TrimSpace(os.Getenv(AppConfigEndpointKey))
 	if endpoint == "" {
@@ -43,12 +43,12 @@ func LoadConfig(cred azure.IdentityCredentials) (*Config, error) {
 
 	s, err := azure.NewConfigService(cred, endpoint)
 	if err != nil {
-		return nil, fmt.Errorf("failed to create Azure App Configuration service: %w", err)
+		return nil, fmt.Errorf("failed to create azure app configuration service: %w", err)
 	}
 
 	c, err := s.GetConfigByPrefix(AppConfigPrefix)
 	if err != nil {
-		return nil, fmt.Errorf("failed to retrieve configurations from Azure App Configuration: %w", err)
+		return nil, fmt.Errorf("failed to retrieve configurations from azure app configuration: %w", err)
 	}
 
 	config, err := mapToConfig(c)
@@ -63,12 +63,12 @@ func LoadConfig(cred azure.IdentityCredentials) (*Config, error) {
 func mapToConfig(c map[string]string) (*Config, error) {
 	dc, err := mapToDiscordConfig(c)
 	if err != nil {
-		return nil, fmt.Errorf("failed to map Discord configuration: %w", err)
+		return nil, fmt.Errorf("failed to map discord configuration: %w", err)
 	}
 
 	sbc, err := mapToServiceBusConfig(c)
 	if err != nil {
-		return nil, fmt.Errorf("failed to map ServiceBus configuration: %w", err)
+		return nil, fmt.Errorf("failed to map service bus configuration: %w", err)
 	}
 
 	return &Config{

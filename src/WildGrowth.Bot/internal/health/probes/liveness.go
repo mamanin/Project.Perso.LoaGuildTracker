@@ -8,6 +8,10 @@ import (
 	"wildgrowth/bot/internal/observability"
 )
 
+const (
+	LivenessProbeName = "Liveness"
+)
+
 // LivenessProbe represents a probe that continuously checks if the application is alive and healthy.
 type LivenessProbe struct {
 	*Probe
@@ -20,7 +24,7 @@ type LivenessProbe struct {
 // NewLivenessProbe creates a new liveness probe.
 func NewLivenessProbe(hc bothealth.BotHealth, log observability.Logger) HealthProbe {
 	return &LivenessProbe{
-		Probe:         NewProbe("Liveness", 8081, log),
+		Probe:         NewProbe(LivenessProbeName, 8081, log),
 		healthChecker: hc,
 		checkInterval: 3 * time.Second, // Initial check interval
 		stopChan:      make(chan struct{}, 1),

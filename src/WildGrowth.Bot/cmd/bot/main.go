@@ -9,7 +9,7 @@ import (
 	"github.com/joho/godotenv"
 )
 
-// main is the entry point for the WildGrowth Discord Bot application.
+// main is the entry point for the WildGrowth discord Bot application.
 func main() {
 	_ = godotenv.Load(".env.local") // For local development
 
@@ -21,7 +21,7 @@ func main() {
 		panic("Failed to initialize application: " + err.Error())
 	}
 
-	if err := app.Start(); err != nil {
+	if err := app.Start(ctx); err != nil {
 		panic("Failed to start application: " + err.Error())
 	}
 

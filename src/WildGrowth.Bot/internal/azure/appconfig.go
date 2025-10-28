@@ -19,7 +19,7 @@ type ConfigService struct {
 func NewConfigService(cred IdentityCredentials, endpoint string) (*ConfigService, error) {
 	client, err := azappconfig.NewClient(endpoint, cred, nil)
 	if err != nil {
-		return nil, fmt.Errorf("failed to create App Configuration client: %w", err)
+		return nil, fmt.Errorf("failed to create app configuration client: %w", err)
 	}
 
 	keyVault := NewKeyVaultService(cred)
@@ -32,7 +32,7 @@ func NewConfigService(cred IdentityCredentials, endpoint string) (*ConfigService
 
 // GetConfigByPrefix retrieves all configuration settings with keys starting with the specified prefix.
 func (cs *ConfigService) GetConfigByPrefix(prefix string) (map[string]string, error) {
-	timeoutCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	toCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 
 	keyFilter := prefix + "*"
@@ -44,7 +44,7 @@ func (cs *ConfigService) GetConfigByPrefix(prefix string) (map[string]string, er
 	pager := cs.client.NewListSettingsPager(selector, nil)
 
 	for pager.More() {
-		page, err := pager.NextPage(timeoutCtx)
+		page, err := pager.NextPage(toCtx)
 		if err != nil {
 			return nil, fmt.Errorf("failed to get configurations with prefix '%s': %w", prefix, err)
 		}
@@ -90,7 +90,7 @@ func (cs *ConfigService) resolveValueIfNeeded(key, value string) (string, error)
 
 	value, err := cs.keyVault.ResolveSecret(s)
 	if err != nil {
-		return "", fmt.Errorf("failed to resolve Key Vault reference for key '%s': %w", key, err)
+		return "", fmt.Errorf("failed to resolve key vault reference for key '%s': %w", key, err)
 	}
 
 	return value, nil

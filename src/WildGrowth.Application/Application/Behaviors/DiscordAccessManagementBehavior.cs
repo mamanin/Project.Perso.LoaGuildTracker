@@ -11,7 +11,7 @@ public class DiscordAccessManagementBehavior<TCommand, TResult> : PipelineBehavi
     protected override ValueTask BeforeAsync(TCommand request, CancellationToken cancellationToken = default)
     {
         //TODO: implement access management
-        var pseudo = request.UserMetadata.UserName;
+        var pseudo = request.UserMetadata.Name;
         Console.WriteLine(pseudo);
         return base.BeforeAsync(request, cancellationToken);
     }

@@ -69,7 +69,7 @@ func NewOtelLogger(ctx context.Context) (Logger, error) {
 		otlploggrpc.WithInsecure(),
 	)
 	if err != nil {
-		return nil, fmt.Errorf("failed to create OTLP log exporter: %w", err)
+		return nil, fmt.Errorf("failed to create otpl log exporter: %w", err)
 	}
 
 	provider := sdklog.NewLoggerProvider(
@@ -135,41 +135,41 @@ func (ls *logSink) emit(ctx context.Context, severity log.Severity, err error, f
 
 // Debug logs a debug-level message.
 func (ls *logSink) Debug(format string, args ...interface{}) {
-	timeoutCtx, cancel := context.WithTimeout(ls.ctx, 3*time.Second)
+	toCtx, cancel := context.WithTimeout(ls.ctx, 3*time.Second)
 	defer cancel()
 
-	ls.emit(timeoutCtx, log.SeverityDebug, nil, format, args...)
+	ls.emit(toCtx, log.SeverityDebug, nil, format, args...)
 }
 
 // Info logs an info-level message.
 func (ls *logSink) Info(format string, args ...interface{}) {
-	timeoutCtx, cancel := context.WithTimeout(ls.ctx, 3*time.Second)
+	toCtx, cancel := context.WithTimeout(ls.ctx, 3*time.Second)
 	defer cancel()
 
-	ls.emit(timeoutCtx, log.SeverityInfo, nil, format, args...)
+	ls.emit(toCtx, log.SeverityInfo, nil, format, args...)
 }
 
 // Warn logs a warning-level message.
 func (ls *logSink) Warn(format string, args ...interface{}) {
-	timeoutCtx, cancel := context.WithTimeout(ls.ctx, 3*time.Second)
+	toCtx, cancel := context.WithTimeout(ls.ctx, 3*time.Second)
 	defer cancel()
 
-	ls.emit(timeoutCtx, log.SeverityWarn, nil, format, args...)
+	ls.emit(toCtx, log.SeverityWarn, nil, format, args...)
 }
 
 // Error logs an error-level message along with an error.
 func (ls *logSink) Error(err error, format string, args ...interface{}) {
-	timeoutCtx, cancel := context.WithTimeout(ls.ctx, 5*time.Second)
+	toCtx, cancel := context.WithTimeout(ls.ctx, 5*time.Second)
 	defer cancel()
 
-	ls.emit(timeoutCtx, log.SeverityError, err, format, args...)
+	ls.emit(toCtx, log.SeverityError, err, format, args...)
 }
 
 // Fatal logs a fatal-level message along with an error and exits the application.
 func (ls *logSink) Fatal(err error, format string, args ...interface{}) {
-	timeoutCtx, cancel := context.WithTimeout(ls.ctx, 5*time.Second)
+	toCtx, cancel := context.WithTimeout(ls.ctx, 5*time.Second)
 	defer cancel()
 
-	ls.emit(timeoutCtx, log.SeverityFatal, err, format, args...)
+	ls.emit(toCtx, log.SeverityFatal, err, format, args...)
 	os.Exit(1)
 }

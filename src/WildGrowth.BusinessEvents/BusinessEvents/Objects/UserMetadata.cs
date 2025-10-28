@@ -6,7 +6,12 @@
 public struct UserMetadata
 {
     /// <summary>
-    ///     User ID of the user who triggered the event.
+    ///     Identifier of the user.
     /// </summary>
-    public string? UserName { get; init; }
+    public string? Id { get; init; }
+
+    /// <summary>
+    ///     Name of the user.
+    /// </summary>
+    public string? Name { get; init; }
 }

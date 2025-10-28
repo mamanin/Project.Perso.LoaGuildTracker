@@ -16,9 +16,6 @@ type Config struct {
 	EventCommandQueueName string
 }
 
-// Message represents a message to be sent to Azure Service Bus.
-type Message interface{}
-
 // Client provides methods to interact with Azure Service Bus.
 type Client struct {
 	client *azservicebus.Client
@@ -29,7 +26,7 @@ type Client struct {
 func NewClient(cred azure.IdentityCredentials, cfg Config, log observability.Logger) (*Client, error) {
 	client, err := azservicebus.NewClient(cfg.Endpoint, cred, nil)
 	if err != nil {
-		return nil, fmt.Errorf("failed to create Service Bus client: %w", err)
+		return nil, fmt.Errorf("failed to create service bus client: %w", err)
 	}
 
 	return &Client{
@@ -39,9 +36,9 @@ func NewClient(cred azure.IdentityCredentials, cfg Config, log observability.Log
 }
 
 // Close closes the Service Bus client and releases resources.
-func (sbs *Client) Close(ctx context.Context) error {
-	if sbs.client != nil {
-		return sbs.client.Close(ctx)
+func (sbc *Client) Close(ctx context.Context) error {
+	if sbc.client != nil {
+		return sbc.client.Close(ctx)
 	}
 
 	return nil

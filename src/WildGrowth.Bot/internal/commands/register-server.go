@@ -3,7 +3,6 @@
 import (
 	"context"
 	"fmt"
-	"wildgrowth/bot/internal/azure/servicebus"
 	"wildgrowth/bot/internal/commands/constants"
 	"wildgrowth/bot/internal/commands/embeds"
 	"wildgrowth/bot/internal/messaging"
@@ -17,17 +16,18 @@ const (
 	RegisterServerCommandName = "register-server"
 )
 
+// RegisterServerPayload defines the payload for the register server command.
 type RegisterServerPayload struct {
 	SharedCode uuid.UUID `json:"SharedCode"`
 }
 
-func RegisterServerCommand(ctx context.Context, s *discordgo.Session, m *discordgo.MessageCreate, sbs *servicebus.Sender, log observability.Logger, args []string) {
+// RegisterServerCommand handles the registration of a server using a shared code.
+func RegisterServerCommand(ctx context.Context, s *discordgo.Session, m *discordgo.MessageCreate, p *messaging.Publisher, log observability.Logger, args []string) {
 	sharedCode, err := uuid.Parse(args[0])
 	if err != nil {
 		log.Info("Invalid command send by user: '%s'", m.Author.Username)
 
-		_, err = s.ChannelMessageSendEmbed(m.ChannelID, newHelperMessage())
-		if err != nil {
+		if _, err = s.ChannelMessageSendEmbed(m.ChannelID, newHelperMessage()); err != nil {
 			log.Error(err, "Failed to send error message for %s: %v", embeds.BadRequestError, err)
 		}
 		return
@@ -38,11 +38,10 @@ func RegisterServerCommand(ctx context.Context, s *discordgo.Session, m *discord
 		log.Error(err, "Failed to send %s message: %v", RegisterServerCommandName, err)
 	}
 
-	if err = sbs.SendMessage(ctx, newCommandEvent(m, sharedCode, ms)); err != nil {
+	if err = p.SendMessage(ctx, newCommandEvent(m, sharedCode, ms)); err != nil {
 		log.Error(err, "Failed to send %s message to queue: %v", RegisterServerCommandName, err)
 
-		_, err = s.ChannelMessageEditEmbed(m.ChannelID, ms.ID, embeds.NewEmbedError(embeds.InternalServerError, ""))
-		if err != nil {
+		if _, err = s.ChannelMessageEditEmbed(m.ChannelID, ms.ID, embeds.NewEmbedError(embeds.InternalServerError, "")); err != nil {
 			log.Error(err, "Failed to update message to error for %s: %v", RegisterServerCommandName, err)
 		}
 		return
@@ -51,6 +50,7 @@ func RegisterServerCommand(ctx context.Context, s *discordgo.Session, m *discord
 	log.Info("Completed '%s' command from user: '%s'", RegisterServerCommandName, m.Author.Username)
 }
 
+// newHelperMessage creates an embed message to help users with the correct command usage.
 func newHelperMessage() *discordgo.MessageEmbed {
 	return embeds.NewEmbedError(
 		embeds.BadRequestError,
@@ -66,6 +66,7 @@ func newHelperMessage() *discordgo.MessageEmbed {
 	)
 }
 
+// newInProgressMessage creates an embed message indicating that the server registration is in progress.
 func newInProgressMessage() *discordgo.MessageEmbed {
 	return &discordgo.MessageEmbed{
 		Title: fmt.Sprintf("%s Server registration in progress...", constants.Emoji['⏳']),
@@ -73,16 +74,20 @@ func newInProgressMessage() *discordgo.MessageEmbed {
 	}
 }
 
+// newCommandEvent constructs a new event message for registering a server.
 func newCommandEvent(m *discordgo.MessageCreate, sharedCode uuid.UUID, ms *discordgo.Message) *messaging.EventMessage[RegisterServerPayload] {
 	return &messaging.EventMessage[RegisterServerPayload]{
-		EventName: messaging.RegisterDiscordServerEventName,
-		DiscordMetadata: messaging.DiscordMetadata{
-			ServerId:  m.GuildID,
-			ChannelId: m.ChannelID,
-			MessageId: ms.ID,
-		},
-		UserMetadata: messaging.UserMetadata{
-			UserName: m.Author.Username,
+		MessageEnvelope: messaging.MessageEnvelope{
+			EventName: messaging.RegisterDiscordServerEventName,
+			DiscordMetadata: messaging.DiscordMetadata{
+				ServerId:  m.GuildID,
+				ChannelId: m.ChannelID,
+				MessageId: ms.ID,
+			},
+			UserMetadata: messaging.UserMetadata{
+				Id:   m.Author.ID,
+				Name: m.Author.Username,
+			},
 		},
 		Payload: RegisterServerPayload{
 			SharedCode: sharedCode,
