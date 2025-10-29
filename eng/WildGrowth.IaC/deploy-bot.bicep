@@ -195,10 +195,10 @@ module containerAppBot './modules/containerapp.module.bicep' = {
         period: 10
       }
       {
-        type: 'Liveness'
+        type: 'Readiness'
         scheme: 'TCP'
         port: 8081
-        period: 30
+        period: 300
       }
     ]
   }

@@ -137,8 +137,13 @@ func (p *Probe) acceptConnections(ctx context.Context) {
 			p.logger.Info("%s probe context cancelled, stopping accept loop", p.name)
 			return
 		default:
+			if p.status != ProbeStatusReady {
+				time.Sleep(200 * time.Millisecond) // Avoid tight loop
+				continue
+			}
+
 			if tcpListener, ok := p.listener.(*net.TCPListener); ok {
-				err := tcpListener.SetDeadline(time.Now().Add(1 * time.Second))
+				err := tcpListener.SetDeadline(time.Now().Add(750 * time.Millisecond))
 				if err != nil {
 					p.logger.Warn("Failed to set deadline on tcp listener")
 				}
@@ -148,7 +153,7 @@ func (p *Probe) acceptConnections(ctx context.Context) {
 			if err != nil {
 				var netErr net.Error
 				if errors.As(err, &netErr) && netErr.Timeout() {
-					continue
+					continue // No incoming connection, continue
 				}
 
 				select {
@@ -174,28 +179,9 @@ func (p *Probe) handleConnection(conn net.Conn) {
 		}
 	}(conn)
 
-	err := conn.SetDeadline(time.Now().Add(5 * time.Second))
-	if err != nil {
-		return
+	if err := conn.SetDeadline(time.Now().Add(500 * time.Millisecond)); err != nil {
+		p.logger.Warn("Failed to set deadline on tcp connection")
 	}
 
-	var response string
-	switch p.Status() {
-	case ProbeStatusReady:
-		response = "OK\n"
-	case ProbeStatusNotReady:
-		response = "NOT_READY\n"
-	case ProbeStatusFailed:
-		response = "FAILED\n"
-	default:
-		response = "UNKNOWN\n"
-	}
-
-	_, err = conn.Write([]byte(response))
-	if err != nil {
-		p.logger.Error(err, "'%s' probe failed to write response: %v", p.name, err)
-		return
-	}
-
-	p.logger.Debug("'%s' probe responding with status: %s", p.name, response)
+	p.logger.Debug("'%s' probe responding with status: %s", p.name, p.Status().String())
 }

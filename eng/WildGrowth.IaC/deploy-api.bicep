@@ -262,6 +262,9 @@ module containerAppBackend './modules/containerapp.module.bicep' = {
     tags: tags
     managedIdentityId: backendIdentity.outputs.id
     containerAppEnvironmentId: containerAppEnvironment.id
+    // Api requires single active revision to function properly
+    // - multiple revisions would lead to multiple instances receiving messages from queues with different states
+    activeRevisionsMode: 'Single'
     containerServer: containerRegistry.properties.loginServer
     containerImage: '/wildgrowth/api:${version}'
     applicationPort: 8080
@@ -292,7 +295,7 @@ module containerAppBackend './modules/containerapp.module.bicep' = {
         type: 'Liveness'
         scheme: 'HTTP'
         path: '/healthz/liveness'
-        period: 90
+        period: 300
       }
     ]
   }

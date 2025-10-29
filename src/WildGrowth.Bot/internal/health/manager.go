@@ -26,14 +26,14 @@ func NewManager(s *discordgo.Session, log observability.Logger) (*Manager, error
 	log.Info("Initializing health checks...")
 
 	startup := createStartupProbe(log)
-	liveness := createLivenessProbe(s, log)
+	readiness := createReadinessProbe(s, log)
 
 	ctx, cancel := context.WithCancel(context.Background())
 
 	return &Manager{
 		probes: map[string]probes.HealthProbe{
-			startup.Name():  startup,
-			liveness.Name(): liveness,
+			startup.Name():   startup,
+			readiness.Name(): readiness,
 		},
 		logger: log,
 		mu:     sync.RWMutex{},
@@ -47,10 +47,10 @@ func createStartupProbe(log observability.Logger) probes.HealthProbe {
 	return probes.NewStartupProbe(log)
 }
 
-// createLivenessProbe creates and returns a liveness probe.
-func createLivenessProbe(s *discordgo.Session, log observability.Logger) probes.HealthProbe {
+// createReadinessProbe creates and returns a readiness probe.
+func createReadinessProbe(s *discordgo.Session, log observability.Logger) probes.HealthProbe {
 	healthChecker := bothealth.NewBotHealthChecker(s)
-	return probes.NewLivenessProbe(healthChecker, log)
+	return probes.NewReadinessProbe(healthChecker, log)
 }
 
 // StartProbes starts all health probes.

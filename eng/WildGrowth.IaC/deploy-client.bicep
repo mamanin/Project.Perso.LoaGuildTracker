@@ -115,6 +115,8 @@ module containerAppFrontend './modules/containerapp.module.bicep' = {
     tags: tags
     managedIdentityId: frontendIdentity.outputs.id
     containerAppEnvironmentId: containerAppEnvironment.id
+    // Client has a single active revision to match api behavior
+    activeRevisionsMode: 'Single'
     containerServer: containerRegistry.properties.loginServer
     containerImage: '/wildgrowth/client:${version}'
     applicationPort: 80
@@ -153,7 +155,7 @@ module containerAppFrontend './modules/containerapp.module.bicep' = {
         type: 'Liveness'
         scheme: 'HTTP'
         path: '/healthz/liveness'
-        period: 90
+        period: 300
       }
     ]
   }

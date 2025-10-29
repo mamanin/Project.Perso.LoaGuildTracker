@@ -45,6 +45,7 @@ type logConfig struct {
 	endpoint       string
 	serviceName    string
 	serviceVersion string
+	minLevel       log.Severity
 }
 
 // NewOtelLogger initializes an OpenTelemetry logger for logs only, using environment variables.
@@ -78,7 +79,7 @@ func NewOtelLogger(ctx context.Context) (Logger, error) {
 	)
 
 	logger := provider.Logger(cfg.serviceName)
-	logger.Enabled(ctx, log.EnabledParameters{Severity: log.SeverityInfo})
+	cfg.minLevel = log.SeverityInfo
 
 	return &logSink{
 		config:   cfg,
@@ -127,6 +128,10 @@ func (ls *logSink) emit(ctx context.Context, severity log.Severity, err error, f
 
 	if !ls.config.otelEnabled {
 		fmt.Printf("%s -> %s\n", severity.String(), timedMessage)
+		return
+	}
+
+	if ls.config.minLevel > severity {
 		return
 	}
 

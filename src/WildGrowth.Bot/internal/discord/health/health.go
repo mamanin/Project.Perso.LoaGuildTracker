@@ -4,10 +4,6 @@ import (
 	"github.com/bwmarrin/discordgo"
 )
 
-// TODO: refacto with a session package
-// => as the IdentityCredentials override the session from discord package
-// => then implement the isHealthy method based on the overridden session
-
 // BotHealth defines the interface for checking application health.
 type BotHealth interface {
 	IsHealthy() bool

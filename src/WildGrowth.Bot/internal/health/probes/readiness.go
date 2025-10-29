@@ -9,11 +9,11 @@ import (
 )
 
 const (
-	LivenessProbeName = "Liveness"
+	ReadinessProbeName = "Readiness"
 )
 
-// LivenessProbe represents a probe that continuously checks if the application is alive and healthy.
-type LivenessProbe struct {
+// ReadinessProbe represents a probe that continuously checks if the application is ready to serve traffic.
+type ReadinessProbe struct {
 	*Probe
 
 	healthChecker bothealth.BotHealth
@@ -21,18 +21,18 @@ type LivenessProbe struct {
 	stopChan      chan struct{}
 }
 
-// NewLivenessProbe creates a new liveness probe.
-func NewLivenessProbe(hc bothealth.BotHealth, log observability.Logger) HealthProbe {
-	return &LivenessProbe{
-		Probe:         NewProbe(LivenessProbeName, 8081, log),
+// NewReadinessProbe creates a new readiness probe.
+func NewReadinessProbe(hc bothealth.BotHealth, log observability.Logger) HealthProbe {
+	return &ReadinessProbe{
+		Probe:         NewProbe(ReadinessProbeName, 8081, log),
 		healthChecker: hc,
 		checkInterval: 3 * time.Second, // Initial check interval
 		stopChan:      make(chan struct{}, 1),
 	}
 }
 
-// Start begins the liveness probe and starts the health checking routine.
-func (lp *LivenessProbe) Start(ctx context.Context) error {
+// Start begins the readiness probe and starts the health checking routine.
+func (lp *ReadinessProbe) Start(ctx context.Context) error {
 	if err := lp.Probe.Start(ctx); err != nil {
 		return err
 	}
@@ -41,14 +41,14 @@ func (lp *LivenessProbe) Start(ctx context.Context) error {
 	return nil
 }
 
-// Stop gracefully stops the liveness probe.
-func (lp *LivenessProbe) Stop() error {
+// Stop gracefully stops the readiness probe.
+func (lp *ReadinessProbe) Stop() error {
 	close(lp.stopChan)
 	return lp.Probe.Stop()
 }
 
 // healthCheckRoutine continuously checks the health of the application.
-func (lp *LivenessProbe) healthCheckRoutine(ctx context.Context) {
+func (lp *ReadinessProbe) healthCheckRoutine(ctx context.Context) {
 	ticker := time.NewTicker(lp.checkInterval)
 	defer ticker.Stop()
 
@@ -65,7 +65,7 @@ func (lp *LivenessProbe) healthCheckRoutine(ctx context.Context) {
 }
 
 // performHealthCheck performs a single health check.
-func (lp *LivenessProbe) performHealthCheck() {
+func (lp *ReadinessProbe) performHealthCheck() {
 	if ok := lp.healthChecker.IsHealthy(); !ok {
 		lp.SetFailed()
 		return
@@ -74,13 +74,13 @@ func (lp *LivenessProbe) performHealthCheck() {
 	lp.SetReady()
 }
 
-// SetReady marks the liveness probe as ready and sets the check interval to 30 seconds.
-func (lp *LivenessProbe) SetReady() {
-	lp.checkInterval = 30 * time.Second
+// SetReady marks the readiness probe as ready and sets the check interval to 1 minute.
+func (lp *ReadinessProbe) SetReady() {
+	lp.checkInterval = 1 * time.Minute
 	lp.SetStatus(ProbeStatusReady)
 }
 
-// SetFailed marks the liveness probe as failed.
-func (lp *LivenessProbe) SetFailed() {
+// SetFailed marks the readiness probe as failed.
+func (lp *ReadinessProbe) SetFailed() {
 	lp.SetStatus(ProbeStatusFailed)
 }

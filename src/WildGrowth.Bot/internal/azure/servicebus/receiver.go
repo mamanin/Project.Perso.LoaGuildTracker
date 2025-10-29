@@ -76,8 +76,7 @@ func (r *Receiver) receiverRoutine(mChan chan *azservicebus.ReceivedMessage) {
 			m, err := r.receiver.ReceiveMessages(toCtx, 100, nil)
 			cancel()
 
-			if err != nil { // No messages, wait and retry
-				time.Sleep(time.Second * 1)
+			if err != nil { // No messages, retry
 				continue
 			}
 
