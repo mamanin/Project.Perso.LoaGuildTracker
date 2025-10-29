@@ -27,7 +27,7 @@ func HandleCommand(s *discordgo.Session, m *discordgo.MessageCreate, prefix stri
 	command := strings.ToLower(parts[0])
 	args := parts[1:]
 
-	log.Debug("Received '%s' command from user: '%s'", command, m.Author.Username)
+	log.Debug("Received command '%s' from user: '%s'", command, m.Author.Username)
 
 	toCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()

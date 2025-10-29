@@ -24,11 +24,11 @@ const (
 
 // Logger defines the logging interface with various severity levels.
 type Logger interface {
-	Debug(format string, args ...interface{})
-	Info(format string, args ...interface{})
-	Warn(format string, args ...interface{})
-	Error(err error, format string, args ...interface{})
-	Fatal(err error, format string, args ...interface{})
+	Debug(format string, args ...any)
+	Info(format string, args ...any)
+	Warn(format string, args ...any)
+	Error(err error, format string, args ...any)
+	Fatal(err error, format string, args ...any)
 }
 
 // logSink represents a logging sink with OpenTelemetry integration.
@@ -112,7 +112,7 @@ func loadConfig() (logConfig, error) {
 }
 
 // emit logs a message with the specified severity level.
-func (ls *logSink) emit(ctx context.Context, severity log.Severity, err error, format string, args ...interface{}) {
+func (ls *logSink) emit(ctx context.Context, severity log.Severity, err error, format string, args ...any) {
 	var record log.Record
 
 	message := fmt.Sprintf(format, args...)
@@ -134,7 +134,7 @@ func (ls *logSink) emit(ctx context.Context, severity log.Severity, err error, f
 }
 
 // Debug logs a debug-level message.
-func (ls *logSink) Debug(format string, args ...interface{}) {
+func (ls *logSink) Debug(format string, args ...any) {
 	toCtx, cancel := context.WithTimeout(ls.ctx, 3*time.Second)
 	defer cancel()
 
@@ -142,7 +142,7 @@ func (ls *logSink) Debug(format string, args ...interface{}) {
 }
 
 // Info logs an info-level message.
-func (ls *logSink) Info(format string, args ...interface{}) {
+func (ls *logSink) Info(format string, args ...any) {
 	toCtx, cancel := context.WithTimeout(ls.ctx, 3*time.Second)
 	defer cancel()
 
@@ -150,7 +150,7 @@ func (ls *logSink) Info(format string, args ...interface{}) {
 }
 
 // Warn logs a warning-level message.
-func (ls *logSink) Warn(format string, args ...interface{}) {
+func (ls *logSink) Warn(format string, args ...any) {
 	toCtx, cancel := context.WithTimeout(ls.ctx, 3*time.Second)
 	defer cancel()
 
@@ -158,7 +158,7 @@ func (ls *logSink) Warn(format string, args ...interface{}) {
 }
 
 // Error logs an error-level message along with an error.
-func (ls *logSink) Error(err error, format string, args ...interface{}) {
+func (ls *logSink) Error(err error, format string, args ...any) {
 	toCtx, cancel := context.WithTimeout(ls.ctx, 5*time.Second)
 	defer cancel()
 
@@ -166,7 +166,7 @@ func (ls *logSink) Error(err error, format string, args ...interface{}) {
 }
 
 // Fatal logs a fatal-level message along with an error and exits the application.
-func (ls *logSink) Fatal(err error, format string, args ...interface{}) {
+func (ls *logSink) Fatal(err error, format string, args ...any) {
 	toCtx, cancel := context.WithTimeout(ls.ctx, 5*time.Second)
 	defer cancel()
 

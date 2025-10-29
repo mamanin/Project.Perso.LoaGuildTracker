@@ -2,8 +2,7 @@
 
 import (
 	"fmt"
-	"wildgrowth/bot/internal/commands/constants"
-	"wildgrowth/bot/internal/messaging"
+	"wildgrowth/bot/internal/messaging/constants"
 
 	"github.com/bwmarrin/discordgo"
 )
@@ -33,25 +32,25 @@ var errorPayloads = map[ErrorMessageType]ErrorMessagePayload{
 		Title: "Bad Request",
 		Emoji: constants.Emoji['🔗'],
 		Color: 0xffa500,
-		Desc:  messaging.BadRequestErrorDefaultMessage,
+		Desc:  "The command was malformed. Check your input and try again.",
 	},
 	ForbiddenError: {
 		Title: "Forbidden",
 		Emoji: constants.Emoji['🔒'],
 		Color: 0xff4500,
-		Desc:  messaging.ForbiddenErrorDefaultMessage,
+		Desc:  "You do not have permission to perform this action.",
 	},
 	NotFoundError: {
 		Title: "Not Found",
 		Emoji: constants.Emoji['❓'],
 		Color: 0xffd700,
-		Desc:  messaging.NotFoundErrorDefaultMessage,
+		Desc:  "The requested resource could not be found.",
 	},
 	InternalServerError: {
 		Title: "Internal Server Error",
 		Emoji: constants.Emoji['💥'],
 		Color: 0xed4245,
-		Desc:  messaging.InternalServerErrorDefaultMessage,
+		Desc:  "An internal error occurred while processing your command. Please try again later.",
 	},
 }
 

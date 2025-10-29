@@ -3,9 +3,9 @@
 import (
 	"context"
 	"fmt"
-	"wildgrowth/bot/internal/commands/constants"
-	"wildgrowth/bot/internal/commands/embeds"
 	"wildgrowth/bot/internal/messaging"
+	"wildgrowth/bot/internal/messaging/constants"
+	"wildgrowth/bot/internal/messaging/embeds"
 	"wildgrowth/bot/internal/observability"
 
 	"github.com/bwmarrin/discordgo"
@@ -78,7 +78,7 @@ func newInProgressMessage() *discordgo.MessageEmbed {
 func newCommandEvent(m *discordgo.MessageCreate, sharedCode uuid.UUID, ms *discordgo.Message) *messaging.EventMessage[RegisterServerPayload] {
 	return &messaging.EventMessage[RegisterServerPayload]{
 		MessageEnvelope: messaging.MessageEnvelope{
-			EventName: messaging.RegisterDiscordServerEventName,
+			EventName: constants.RegisterDiscordServerEventName,
 			DiscordMetadata: messaging.DiscordMetadata{
 				ServerId:  m.GuildID,
 				ChannelId: m.ChannelID,

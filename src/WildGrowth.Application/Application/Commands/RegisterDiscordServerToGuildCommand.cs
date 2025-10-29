@@ -60,7 +60,7 @@ public class RegisterDiscordServerToGuildCommandHandler : ICommandHandler<Regist
             .GetByCodeAsync(command.Payload.SharedCode, cancellationToken);
 
         if (guildSharedCode is null)
-            return DiscordResult.Failure(DiscordErrorCodes.InvalidSharedCode);
+            return DiscordResult.Failure(DiscordErrorCodes.SharedCodeNotFound);
 
         var guild = await _guildRepository
             .GetEntityAsync(guildSharedCode.GuildId, cancellationToken);

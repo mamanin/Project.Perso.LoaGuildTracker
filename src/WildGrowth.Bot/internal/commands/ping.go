@@ -2,7 +2,7 @@
 
 import (
 	"fmt"
-	"wildgrowth/bot/internal/commands/constants"
+	"wildgrowth/bot/internal/messaging/constants"
 	"wildgrowth/bot/internal/observability"
 
 	"github.com/bwmarrin/discordgo"

@@ -10,15 +10,15 @@ import (
 
 // EventHandler is an interface for handling messages from the event notify queue.
 type EventHandler interface {
-	Handle(*MessageEnvelope) error
+	Handle(*EventMessage[any]) error
 }
 
 // notificationEventHandler is a function type that implements the EventHandler interface.
-type notificationEventHandler func(msg *MessageEnvelope) error
+type notificationEventHandler func(e *EventMessage[any]) error
 
 // Handle executes the handler function.
-func (h notificationEventHandler) Handle(msg *MessageEnvelope) error {
-	return h(msg)
+func (h notificationEventHandler) Handle(e *EventMessage[any]) error {
+	return h(e)
 }
 
 // Subscriber is responsible for receiving messages from the event notify queue.
@@ -53,7 +53,7 @@ func NewSubscriber(client *servicebus.Client, log observability.Logger, queueNam
 }
 
 // AddHandler adds a message handler to the Subscriber.
-func (s *Subscriber) AddHandler(handler func(msg *MessageEnvelope) error) {
+func (s *Subscriber) AddHandler(handler func(e *EventMessage[any]) error) {
 	s.msgHandler = notificationEventHandler(handler)
 }
 
@@ -67,8 +67,8 @@ func (s *Subscriber) Start() error {
 		return fmt.Errorf("message handler is not set")
 	}
 
-	go s.handleRoutine()
 	s.receiver.Start(s.msgChan)
+	go s.handleRoutine()
 	return nil
 }
 
@@ -108,16 +108,16 @@ func (s *Subscriber) handleRoutine() {
 
 // handleMessage processes a single message.
 func (s *Subscriber) handleMessage(msg *servicebus.ReceivedMessage) {
-	var envelope MessageEnvelope
+	var e EventMessage[any]
 
-	if err := json.Unmarshal(msg.Body, &envelope); err != nil {
+	if err := json.Unmarshal(msg.Body, &e); err != nil {
 		s.logger.Error(err, "Failed to unmarshal received message: %v", err)
 
 		s.receiver.UnlockMessage(servicebus.Abandoned, msg)
 		return
 	}
 
-	if err := s.msgHandler.Handle(&envelope); err != nil {
+	if err := s.msgHandler.Handle(&e); err != nil {
 		s.logger.Error(err, "Failed to handle message: %v", err)
 
 		s.receiver.UnlockMessage(servicebus.Abandoned, msg)

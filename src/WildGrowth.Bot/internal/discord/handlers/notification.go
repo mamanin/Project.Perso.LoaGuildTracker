@@ -10,13 +10,25 @@ import (
 )
 
 // HandleNotification handles event notifications.
-func HandleNotification(s *discordgo.Session, m *messaging.MessageEnvelope, log observability.Logger) error {
-	log.Info("Received event notification: %s", m.Name())
+func HandleNotification(s *discordgo.Session, e *messaging.EventMessage[any], log observability.Logger) error {
+	log.Info("Received notification %s", e.Name())
 
-	switch m.Name() {
-	case notifications.TestNotificationName:
-		return notifications.TestNotification(s, m, log)
+	switch e.Name() {
+	case notifications.ErrorNotificationName:
+		return handleTypedNotification[notifications.ErrorPayload](e, func(m *messaging.EventMessage[notifications.ErrorPayload]) error {
+			return notifications.ErrorNotification(s, m, log)
+		})
 	default:
-		return fmt.Errorf("unknown notification name: %s", m.Name())
+		return fmt.Errorf("unknown notification name: %s", e.Name())
 	}
+}
+
+// handleTypedNotification casts the payload of the event message to the specified type.
+func handleTypedNotification[T any](e *messaging.EventMessage[any], handler func(m *messaging.EventMessage[T]) error) error {
+	m, ok := messaging.WithTypedPayload[T](e)
+	if !ok {
+		return fmt.Errorf("failed to cast payload for notification %s", e.Name())
+	}
+
+	return handler(m)
 }

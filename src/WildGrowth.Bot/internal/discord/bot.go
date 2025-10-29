@@ -20,8 +20,8 @@ type Config struct {
 type Bot struct {
 	config     Config
 	session    *discordgo.Session
-	publisher  *messaging.Publisher  // publisher for the command queue
-	subscriber *messaging.Subscriber // subscriber for the event notify queue
+	publisher  *messaging.Publisher  // publisher for the command queue.
+	subscriber *messaging.Subscriber // subscriber for the event notify queue.
 	logger     observability.Logger
 }
 
@@ -51,8 +51,8 @@ func (b *Bot) Start() error {
 		handlers.HandleCommand(s, m, b.config.Prefix, b.publisher, b.logger)
 	})
 
-	b.subscriber.AddHandler(func(msg *messaging.MessageEnvelope) error {
-		return handlers.HandleNotification(b.session, msg, b.logger)
+	b.subscriber.AddHandler(func(e *messaging.EventMessage[any]) error {
+		return handlers.HandleNotification(b.session, e, b.logger)
 	})
 
 	if err := b.session.Open(); err != nil {
