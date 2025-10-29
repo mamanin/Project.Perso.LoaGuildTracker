@@ -289,13 +289,13 @@ module containerAppBackend './modules/containerapp.module.bicep' = {
         type: 'Startup'
         scheme: 'HTTP'
         path: '/healthz/startup'
-        period: 5
+        period: 10
       }
       {
         type: 'Liveness'
         scheme: 'HTTP'
         path: '/healthz/liveness'
-        period: 300
+        period: 60
       }
     ]
   }

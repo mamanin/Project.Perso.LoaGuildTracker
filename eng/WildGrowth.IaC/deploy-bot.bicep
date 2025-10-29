@@ -198,7 +198,7 @@ module containerAppBot './modules/containerapp.module.bicep' = {
         type: 'Readiness'
         scheme: 'TCP'
         port: 8081
-        period: 300
+        period: 120
       }
     ]
   }
