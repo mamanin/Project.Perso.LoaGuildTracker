@@ -155,7 +155,7 @@ module containerAppFrontend './modules/containerapp.module.bicep' = {
         type: 'Liveness'
         scheme: 'HTTP'
         path: '/healthz/liveness'
-        period: 300
+        period: 60
       }
     ]
   }
