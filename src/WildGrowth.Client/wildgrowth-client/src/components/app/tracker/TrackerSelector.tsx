@@ -1,5 +1,5 @@
 import { Box, Typography } from '@mui/material';
-import { type ReactElement, type RefObject, useEffect, useState } from 'react';
+import { type ReactElement, type RefObject, useEffect, useEffectEvent, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import ClickHandler from '@/components/shared/ClickHandler.tsx';
 import colorConfig from '@/core/configs/colorConfig.ts';
@@ -183,25 +183,33 @@ const useTrackerPieSelector = (
     [itemSetup, progressOptions?.lastStep],
   );
 
+  const setProgress = useEffectEvent((opts: ProgressOptionModel[]) => setPieOptionHandler(opts));
+
+  const setMode = useEffectEvent(() =>
+    setPieOptionHandler(Object.keys(raidDetails.gates).map(mode => ({ label: mode, value: mode }))),
+  );
+
+  const setGate = useEffectEvent(() =>
+    setPieOptionHandler(
+      raidDetails.gates[itemSetup.mode as string].map(item => ({
+        label: `G${item.number}`,
+        value: item.number,
+      })),
+    ),
+  );
+
+  const saveItem = useEffectEvent(() => {
+    resetSelector();
+    saveChanges(itemSetup);
+  });
+
   useEffect(
     () =>
       ({
-        [TrackerPieSelectorStepsEnum.PROGRESS]: () => setPieOptionHandler(selectorOptions),
-        [TrackerPieSelectorStepsEnum.MODE]: () =>
-          setPieOptionHandler(
-            Object.keys(raidDetails.gates).map(mode => ({ label: mode, value: mode })),
-          ),
-        [TrackerPieSelectorStepsEnum.GATE]: () =>
-          setPieOptionHandler(
-            raidDetails.gates[itemSetup.mode as string].map(item => ({
-              label: `G${item.number}`,
-              value: item.number,
-            })),
-          ),
-        [TrackerPieSelectorStepsEnum.SAVE]: () => {
-          resetSelector();
-          saveChanges(itemSetup);
-        },
+        [TrackerPieSelectorStepsEnum.PROGRESS]: () => setProgress(selectorOptions),
+        [TrackerPieSelectorStepsEnum.MODE]: setMode,
+        [TrackerPieSelectorStepsEnum.GATE]: setGate,
+        [TrackerPieSelectorStepsEnum.SAVE]: saveItem,
       })[step](),
     [step, selectorOptions],
   );

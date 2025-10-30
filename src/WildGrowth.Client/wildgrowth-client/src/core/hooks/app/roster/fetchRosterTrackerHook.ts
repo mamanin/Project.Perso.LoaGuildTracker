@@ -27,6 +27,8 @@ const useFetchRosterTracker = () => {
   }, [
     isSuccess,
     data,
+    setTrackers,
+    clearGuildTracker,
   ]);
 
   return {

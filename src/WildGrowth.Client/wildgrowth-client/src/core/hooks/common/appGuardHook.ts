@@ -1,6 +1,6 @@
 import { InteractionStatus } from '@azure/msal-browser';
 import { useAccount, useIsAuthenticated, useMsal } from '@azure/msal-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useEffectEvent, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { routesConfig } from '@/core/configs/routesConfig.ts';
 import useFetchUser from '@/core/hooks/app/user/fetchUserHook.ts';
@@ -16,12 +16,12 @@ const useAppGuard = () => {
   const [canRender, setCanRender] = useState<boolean>(false);
   const [redirectPath, setRedirectPath] = useState<string | undefined>(undefined);
 
-  const inLocation = (path: string) => window.location.href.includes(path);
+  const inLocation = useEffectEvent((path: string) => window.location.href.includes(path));
 
-  const startRendering = () => {
+  const startRendering = useEffectEvent(() => {
     console.log('Starting app rendering...');
     setCanRender(true);
-  };
+  });
 
   useEffect(() => {
     if (!redirectPath) return;
@@ -59,6 +59,7 @@ const useAppGuard = () => {
     inProgress,
     isAuthenticated,
     account,
+    getUser,
   ]);
 
   useEffect(() => {

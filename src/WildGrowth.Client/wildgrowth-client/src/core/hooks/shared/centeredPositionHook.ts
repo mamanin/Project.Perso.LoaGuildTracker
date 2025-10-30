@@ -7,7 +7,7 @@ const useCenteredPosition = (
   const [centerPoint, setCenterPoint] = useState<CSSProperties | undefined>(undefined);
 
   useEffect(() => {
-    if (!htmlItemRef.current) return;
+    if (!htmlItemRef.current || !isDisplayed) return;
 
     const rect = htmlItemRef.current.getBoundingClientRect();
 

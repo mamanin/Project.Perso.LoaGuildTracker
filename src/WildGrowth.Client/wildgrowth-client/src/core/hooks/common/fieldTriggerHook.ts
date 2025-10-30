@@ -1,4 +1,4 @@
-﻿import { useEffect } from 'react';
+﻿import { useEffect, useEffectEvent } from 'react';
 import {
   type Control,
   type FieldValues,
@@ -17,8 +17,12 @@ const useFieldTrigger = <TFieldValues extends FieldValues>(
     name: name,
   });
 
+  const handleAction = useEffectEvent((data: PathValue<TFieldValues, Path<TFieldValues>>) =>
+    action(data),
+  );
+
   useEffect(
-    () => action(selectedGuild),
+    () => handleAction(selectedGuild),
     [
       selectedGuild,
     ],

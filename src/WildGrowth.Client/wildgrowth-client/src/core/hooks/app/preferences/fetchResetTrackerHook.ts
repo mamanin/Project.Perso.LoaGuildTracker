@@ -27,6 +27,8 @@ const useFetchResetTracker = () => {
   }, [
     isSuccess,
     data,
+    setTrackers,
+    clearGuildTracker,
   ]);
 
   return {

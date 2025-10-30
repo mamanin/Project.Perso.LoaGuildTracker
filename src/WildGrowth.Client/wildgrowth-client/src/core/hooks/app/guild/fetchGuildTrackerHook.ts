@@ -27,6 +27,8 @@ const useFetchGuildTracker = (guildId?: string) => {
   }, [
     isSuccess,
     data,
+    setTrackers,
+    clearGuildTracker,
   ]);
 
   return {
