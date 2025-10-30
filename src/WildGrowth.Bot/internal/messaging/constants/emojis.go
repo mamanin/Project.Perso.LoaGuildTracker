@@ -12,4 +12,5 @@ var Emoji = map[rune]string{
 	'💥': ":boom:",
 	'💡': ":bulb:",
 	'📜': ":scroll:",
+	'✅': ":white_check_mark:",
 }

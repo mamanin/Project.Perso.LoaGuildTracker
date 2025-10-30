@@ -14,6 +14,10 @@ func HandleNotification(s *discordgo.Session, e *messaging.EventMessage[any], lo
 	log.Info("Received notification %s", e.Name())
 
 	switch e.Name() {
+	case notifications.ServerRegisteredNotificationName:
+		return handleTypedNotification[notifications.ServerRegisteredPayload](e, func(m *messaging.EventMessage[notifications.ServerRegisteredPayload]) error {
+			return notifications.ServerRegisteredNotification(s, m, log)
+		})
 	case notifications.ErrorNotificationName:
 		return handleTypedNotification[notifications.ErrorPayload](e, func(m *messaging.EventMessage[notifications.ErrorPayload]) error {
 			return notifications.ErrorNotification(s, m, log)

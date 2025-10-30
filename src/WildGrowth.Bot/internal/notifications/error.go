@@ -29,7 +29,7 @@ type ErrorPayload struct {
 	ErrorCode ErrorCode `json:"ErrorCode"`
 }
 
-// ErrorNotification sends an error notification to the specified Discord channel/message.
+// ErrorNotification handles the error notification based on the provided error code.
 func ErrorNotification(s *discordgo.Session, m *messaging.EventMessage[ErrorPayload], log observability.Logger) error {
 	var embed *discordgo.MessageEmbed
 	switch m.Payload.ErrorCode {
