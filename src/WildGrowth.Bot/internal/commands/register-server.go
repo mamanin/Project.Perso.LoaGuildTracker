@@ -24,7 +24,7 @@ type RegisterServerPayload struct {
 // RegisterServerCommand handles the registration of a server using a shared code.
 func RegisterServerCommand(ctx context.Context, s *discordgo.Session, m *discordgo.MessageCreate, p *messaging.Publisher, log observability.Logger, args []string) {
 	sharedCode, err := uuid.Parse(args[0])
-	if err != nil {
+	if err != nil || sharedCode == uuid.Nil {
 		log.Info("Invalid command send by user: '%s'", m.Author.Username)
 
 		if _, err = s.ChannelMessageSendEmbed(m.ChannelID, newHelperMessage()); err != nil {
@@ -61,7 +61,7 @@ func newHelperMessage() *discordgo.MessageEmbed {
 		},
 		&discordgo.MessageEmbedField{
 			Name:  fmt.Sprintf("%s Command example :", constants.Emoji['💡']),
-			Value: "!register 00000000-0000-0000-0000-000000000000",
+			Value: fmt.Sprintf("!%s %s", RegisterServerCommandName, uuid.Nil),
 		},
 	)
 }
