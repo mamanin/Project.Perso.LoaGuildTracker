@@ -30,8 +30,7 @@ public class RegisterToGuildCommandValidator : AbstractValidator<RegisterToGuild
         InjectableClaimRequestValidator injectableClaimRequestValidator,
         RegisterToGuildRequestValidator registerToGuildRequestValidator)
     {
-        RuleFor(x => x as InjectableClaimRequest)
-            .SetValidator(injectableClaimRequestValidator);
+        Include(injectableClaimRequestValidator);
 
         RuleFor(x => x.Body)
             .SetValidator(registerToGuildRequestValidator);

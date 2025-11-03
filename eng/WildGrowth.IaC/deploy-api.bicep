@@ -393,6 +393,10 @@ module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bice
         value: 'GuildSharedCodes'
       }
       {
+        name: 'TableStorage:EntityDiscordTableName'
+        value: 'EntityDiscordRegistrations'
+      }
+      {
         name: 'TableStorage:EntityAuditTrailsTableName'
         value: 'EntityAuditTrails'
       }

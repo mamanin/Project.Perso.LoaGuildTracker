@@ -20,8 +20,7 @@ public class GetTrackerQueryValidator : AbstractValidator<GetTrackerQuery>
     public GetTrackerQueryValidator(
         InjectableClaimRequestValidator injectableClaimRequestValidator)
     {
-        RuleFor(x => x as InjectableClaimRequest)
-            .SetValidator(injectableClaimRequestValidator);
+        Include(injectableClaimRequestValidator);
     }
 }
 

@@ -20,8 +20,7 @@ public class GetTrackerResetPreferencesQueryValidator : AbstractValidator<GetTra
     public GetTrackerResetPreferencesQueryValidator(
         InjectableClaimRequestValidator injectableClaimRequestValidator)
     {
-        RuleFor(x => x as InjectableClaimRequest)
-            .SetValidator(injectableClaimRequestValidator);
+        Include(injectableClaimRequestValidator);
     }
 }
 

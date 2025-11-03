@@ -1,5 +1,4 @@
-﻿using Azure.Data.Tables;
-using WildGrowth.Core.TableSet.Abstractions;
+﻿using WildGrowth.Core.TableSet.Abstractions;
 using WildGrowth.Core.TableSet.Extensions;
 using WildGrowth.Core.TableSet.Models.Types;
 using WildGrowth.Domain.Entities.Tables;
@@ -36,5 +35,5 @@ public class EntityAuditTrailRepository : IEntityAuditTrailRepository
 
     /// <inheritdoc />
     public void RemoveMany(IEnumerable<EntityAuditTrail> entityAuditTrails)
-        => _entityAuditTrails.RegisterActions(TableTransactionActionType.Delete, entityAuditTrails);
+        => _entityAuditTrails.RemoveMany(entityAuditTrails);
 }

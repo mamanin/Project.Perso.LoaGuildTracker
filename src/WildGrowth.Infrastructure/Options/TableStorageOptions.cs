@@ -19,43 +19,49 @@ public class TableStorageOptions : ISettingOptions
     public required string Endpoint { get; init; }
 
     /// <summary>
-    ///     Name of the table where <see cref="UserAccessRole"/> are stored.
+    ///     Name of the table where <see cref="UserAccessRole"/>s are stored.
     /// </summary>
     [Required]
     public required string UserAccessRolesTableName { get; init; }
 
     /// <summary>
-    ///     Name of the table where <see cref="GuildCharacterRelation"/> are stored.
+    ///     Name of the table where <see cref="GuildCharacterRelation"/>s are stored.
     /// </summary>
     [Required]
     public required string GuildCharacterTableName { get; init; }
 
     /// <summary>
-    ///     Name of the table where <see cref="UserCharacterRelation"/> are stored.
+    ///     Name of the table where <see cref="UserCharacterRelation"/>s are stored.
     /// </summary>
     [Required]
     public required string UserCharacterTableName { get; init; }
 
     /// <summary>
-    ///     Name of the table where <see cref="UserGuildRelation"/> are stored.
+    ///     Name of the table where <see cref="UserGuildRelation"/>s are stored.
     /// </summary>
     [Required]
     public required string UserGuildTableName { get; init; }
 
     /// <summary>
-    ///     Name of the table where <see cref="GuildSharedCode"/> are stored.
+    ///     Name of the table where <see cref="GuildSharedCode"/>s are stored.
     /// </summary>
     [Required]
     public required string GuildSharedCodesTableName { get; init; }
 
     /// <summary>
-    ///     Name of the table where <see cref="EntityAuditTrail"/> are stored.
+    ///     Name of the table where <see cref="EntityAuditTrail"/>s are stored.
     /// </summary>
     [Required]
     public required string EntityAuditTrailsTableName { get; init; }
 
     /// <summary>
-    ///     Name of the table where <see cref="JobExecutionLock"/> are stored.
+    ///     Name of the table where <see cref="EntityDiscordRelation"/>s are stored.
+    /// </summary>
+    [Required]
+    public required string EntityDiscordTableName { get; init; }
+
+    /// <summary>
+    ///     Name of the table where <see cref="JobExecutionLock"/>s are stored.
     /// </summary>
     [Required]
     public required string JobExecutionLocksTableName { get; init; }

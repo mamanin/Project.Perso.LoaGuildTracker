@@ -14,5 +14,5 @@ public interface IEventNotificationSenderService
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
     Task SendMessageAsync<T>(T message, CancellationToken cancellationToken = default)
-            where T : NotificationEvent;
+        where T : NotificationEvent;
 }

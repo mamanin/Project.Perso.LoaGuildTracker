@@ -27,8 +27,7 @@ public class RemoveCharacterFromGuildCommandValidator : AbstractValidator<Remove
     public RemoveCharacterFromGuildCommandValidator(
         InjectableClaimRequestValidator injectableClaimRequestValidator)
     {
-        RuleFor(x => x as InjectableClaimRequest)
-            .SetValidator(injectableClaimRequestValidator);
+        Include(injectableClaimRequestValidator);
 
         RuleFor(x => x.GuildId)
             .NotEmpty();

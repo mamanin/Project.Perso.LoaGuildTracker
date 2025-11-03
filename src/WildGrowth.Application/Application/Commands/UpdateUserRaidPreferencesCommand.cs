@@ -38,8 +38,7 @@ public class UpdateUserRaidPreferencesCommandValidator : AbstractValidator<Updat
         InjectableClaimRequestValidator injectableClaimRequestValidator,
         UpdateUserRaidPreferencesRequestValidator updateUserRaidPreferencesRequestValidator)
     {
-        RuleFor(x => x as InjectableClaimRequest)
-            .SetValidator(injectableClaimRequestValidator);
+        Include(injectableClaimRequestValidator);
 
         RuleFor(x => x.Body)
             .SetValidator(updateUserRaidPreferencesRequestValidator);

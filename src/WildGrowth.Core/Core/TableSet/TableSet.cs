@@ -120,34 +120,44 @@ public sealed class TableSet<T> : TableClient, ITableSet<T> where T : class, ITa
 
     /// <inheritdoc />
     public void Create(T entity)
-        => RegisterAction(TableTransactionActionType.Add, entity);
+        => CreateMany([entity]);
+
+    /// <inheritdoc />
+    public void CreateMany(IEnumerable<T> entities)
+        => RegisterActions(TableTransactionActionType.Add, entities);
 
     /// <inheritdoc />
     public void Upsert(T entity)
-        => RegisterAction(TableTransactionActionType.UpsertReplace, entity);
+        => UpsertMany([entity]);
+
+    /// <inheritdoc />
+    public void UpsertMany(IEnumerable<T> entities)
+        => RegisterActions(TableTransactionActionType.UpsertReplace, entities);
 
     /// <inheritdoc />
     public void Update(T entity)
-        => RegisterAction(TableTransactionActionType.UpdateReplace, entity);
+        => UpdateMany([entity]);
+
+    /// <inheritdoc />
+    public void UpdateMany(IEnumerable<T> entities)
+        => RegisterActions(TableTransactionActionType.UpdateReplace, entities);
 
     /// <inheritdoc />
     public void Remove(T entity)
-        => RegisterAction(TableTransactionActionType.Delete, entity);
+        => RemoveMany([entity]);
 
     /// <inheritdoc />
-    public void RegisterAction(TableTransactionActionType actionType, T entity)
-        => RegisterAction(new TableTransactionAction(actionType, entity));
+    public void RemoveMany(IEnumerable<T> entities)
+        => RegisterActions(TableTransactionActionType.Delete, entities);
 
     /// <summary>
     ///     Registers actions to be executed in a transaction.
     /// </summary>
-    /// <param name="transactionActions"></param>
-    private void RegisterActions(IEnumerable<TableTransactionAction> transactionActions)
-        => _transactionActions.AddRange(transactionActions);
-
-    /// <inheritdoc />
+    /// <param name="actionType"></param>
+    /// <param name="entities"></param>
+    /// <returns></returns>
     public void RegisterActions(TableTransactionActionType actionType, IEnumerable<T> entities)
-        => RegisterActions(entities.Select(entity => new TableTransactionAction(actionType, entity)));
+        => _transactionActions.AddRange(entities.Select(entity => new TableTransactionAction(actionType, entity)));
 
     #endregion
 }

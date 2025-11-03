@@ -56,6 +56,13 @@ public interface ITableSet<T> : ITableSet where T : class, ITableEntity
     void Create(T entity);
 
     /// <summary>
+    ///     Creates many entities.
+    /// </summary>
+    /// <param name="entities"></param>
+    /// <returns></returns>
+    void CreateMany(IEnumerable<T> entities);
+
+    /// <summary>
     ///     Upsert an entity.
     /// </summary>
     /// <param name="entity"></param>
@@ -63,10 +70,24 @@ public interface ITableSet<T> : ITableSet where T : class, ITableEntity
     void Upsert(T entity);
 
     /// <summary>
+    ///     Upsert many entities.
+    /// </summary>
+    /// <param name="entities"></param>
+    /// <returns></returns>
+    void UpsertMany(IEnumerable<T> entities);
+
+    /// <summary>
     ///     Updates an entity.
     /// </summary>
     /// <param name="entity"></param>
     void Update(T entity);
+
+    /// <summary>
+    ///     Update many entities.
+    /// </summary>
+    /// <param name="entities"></param>
+    /// <returns></returns>
+    void UpdateMany(IEnumerable<T> entities);
 
     /// <summary>
     ///     Removes an entity.
@@ -76,17 +97,9 @@ public interface ITableSet<T> : ITableSet where T : class, ITableEntity
     void Remove(T entity);
 
     /// <summary>
-    ///     Registers an action to be executed in a transaction.
+    ///     Remove many entities.
     /// </summary>
-    /// <param name="actionType"></param>
-    /// <param name="entity"></param>
-    public void RegisterAction(TableTransactionActionType actionType, T entity);
-
-    /// <summary>
-    ///     Registers actions to be executed in a transaction.
-    /// </summary>
-    /// <param name="actionType"></param>
     /// <param name="entities"></param>
     /// <returns></returns>
-    void RegisterActions(TableTransactionActionType actionType, IEnumerable<T> entities);
+    void RemoveMany(IEnumerable<T> entities);
 }

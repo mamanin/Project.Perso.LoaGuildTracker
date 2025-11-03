@@ -62,6 +62,9 @@ public class TableContext : StorageAccountContext, ITransactionalOutboxHandler, 
     public ITableSet<EntityAuditTrail> EntityAuditTrails => Set<EntityAuditTrail>(_options.Value.EntityAuditTrailsTableName);
 
     /// <inheritdoc />
+    public ITableSet<EntityDiscordRelation> EntityDiscordRelations => Set<EntityDiscordRelation>(_options.Value.EntityDiscordTableName);
+
+    /// <inheritdoc />
     public async Task PublishEventsAsync(CancellationToken cancellationToken = default)
     {
         foreach (var tableSet in TablesSets)

@@ -79,5 +79,11 @@ public record Guild : DocumentEntity
             ServerId = serverId,
             ChannelId = channelId
         };
+
+        DomainEvents.Add(new GuildDiscordRegistrationCreatedEvent
+        {
+            GuildId = GuildId,
+            ServerId = DiscordRelation.ServerId
+        });
     }
 }

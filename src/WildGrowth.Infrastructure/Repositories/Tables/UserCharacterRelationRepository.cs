@@ -19,7 +19,8 @@ public class UserCharacterRelationRepository : IUserCharacterRelationRepository
 
     /// <inheritdoc />
     public async Task<UserCharacterRelation?> GetAsync(Guid userId, Guid characterId, CancellationToken cancellationToken = default)
-        => await _userCharacterRelations.FindAsync(userId.ToString(), characterId.ToString(), cancellationToken);
+        => await _userCharacterRelations
+            .FindAsync(userId.ToString(), characterId.ToString(), cancellationToken);
 
     /// <inheritdoc />
     public async Task<UserCharacterRelation[]> ListByUserIdAsync(Guid userId, CancellationToken cancellationToken = default)

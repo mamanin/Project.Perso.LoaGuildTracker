@@ -12,4 +12,10 @@ public class UserCreatedEvent : DomainEvent
     ///     Identifier of the user.
     /// </summary>
     public required Guid UserId { get; init; }
+
+    /// <summary>
+    ///     Pseudo of the user.
+    /// </summary>
+    /// <remarks>This is the pseudo retrieved in the Discord token.</remarks>
+    public required string Pseudo { get; init; }
 }

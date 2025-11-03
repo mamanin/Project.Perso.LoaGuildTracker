@@ -4,15 +4,16 @@ using WildGrowth.Core.Mediator.Behaviors.Abstractions;
 
 namespace WildGrowth.Application.Behaviors;
 
+/// <summary>
+///     Behavior for managing access control for Discord envelope commands.
+/// </summary>
+/// <typeparam name="TCommand"></typeparam>
+/// <typeparam name="TResult"></typeparam>
 public class DiscordAccessManagementBehavior<TCommand, TResult> : PipelineBehavior<TCommand, TResult>
     where TCommand : IDiscordEnvelopeCommand<TResult>
     where TResult : DiscordResult
 {
+    /// <inheritdoc />
     protected override ValueTask BeforeAsync(TCommand request, CancellationToken cancellationToken = default)
-    {
-        //TODO: implement access management
-        var pseudo = request.UserMetadata.Name;
-        Console.WriteLine(pseudo);
-        return base.BeforeAsync(request, cancellationToken);
-    }
+        => ValueTask.CompletedTask;
 }

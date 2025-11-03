@@ -1,5 +1,4 @@
-﻿using Azure.Data.Tables;
-using WildGrowth.Core.TableSet.Abstractions;
+﻿using WildGrowth.Core.TableSet.Abstractions;
 using WildGrowth.Core.TableSet.Extensions;
 using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Persistence;
@@ -45,5 +44,5 @@ public class GuildSharedCodeRepository : IGuildSharedCodeRepository
 
     /// <inheritdoc />
     public void RemoveMany(IEnumerable<GuildSharedCode> guildSharedCodes)
-        => _guildSharedCodes.RegisterActions(TableTransactionActionType.Delete, guildSharedCodes);
+        => _guildSharedCodes.RemoveMany(guildSharedCodes);
 }

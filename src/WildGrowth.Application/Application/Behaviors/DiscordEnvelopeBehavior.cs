@@ -28,7 +28,7 @@ public class DiscordEnvelopeBehavior<TCommand, TResult> : PipelineBehavior<TComm
     /// <inheritdoc />
     protected override async ValueTask AfterAsync(TCommand request, TResult result, CancellationToken cancellationToken = default)
         => await _eventNotificationSenderService.SendMessageAsync(
-            DiscordEnvelopeBusinessEvent.Create(request.DiscordMetadata, request.UserMetadata, result),
+            DiscordEnvelopeBusinessEvent.Create(request.DiscordMetadata.GetMetadata(), request.UserMetadata.GetMetadata(), result),
             cancellationToken
         );
 
@@ -38,11 +38,19 @@ public class DiscordEnvelopeBehavior<TCommand, TResult> : PipelineBehavior<TComm
             exception switch
             {
                 DiscordException de
-                    => DiscordEnvelopeBusinessEvent.CreateFromErrorCode(request.DiscordMetadata, request.UserMetadata, de.ErrorCode),
+                    => DiscordEnvelopeBusinessEvent.CreateFromErrorCode(
+                        request.DiscordMetadata.GetMetadata(),
+                        request.UserMetadata.GetMetadata(),
+                        de.ErrorCode
+                    ),
                 ValidationException
-                    => DiscordEnvelopeBusinessEvent.CreateFromErrorCode(request.DiscordMetadata, request.UserMetadata, DiscordErrorCodes.InvalidArgument),
+                    => DiscordEnvelopeBusinessEvent.CreateFromErrorCode(
+                        request.DiscordMetadata.GetMetadata(),
+                        request.UserMetadata.GetMetadata(),
+                        DiscordErrorCodes.InvalidArgument
+                    ),
                 _
-                    => DiscordEnvelopeBusinessEvent.CreateFromErrorCode(request.DiscordMetadata, request.UserMetadata)
+                    => DiscordEnvelopeBusinessEvent.CreateFromErrorCode(request.DiscordMetadata.GetMetadata(), request.UserMetadata.GetMetadata())
             },
             cancellationToken
         );

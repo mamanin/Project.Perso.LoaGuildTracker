@@ -1,5 +1,4 @@
-﻿using Azure.Data.Tables;
-using WildGrowth.Core.TableSet.Abstractions;
+﻿using WildGrowth.Core.TableSet.Abstractions;
 using WildGrowth.Core.TableSet.Extensions;
 using WildGrowth.Core.TableSet.Models;
 using WildGrowth.Core.TableSet.Models.Types;
@@ -41,9 +40,9 @@ public class UserAccessRoleRepository : IUserAccessRoleRepository
 
     /// <inheritdoc />
     public void CreateMany(IEnumerable<UserAccessRole> userAccessRoles)
-        => _userAccessRoles.RegisterActions(TableTransactionActionType.UpsertReplace, userAccessRoles);
+        => _userAccessRoles.UpsertMany(userAccessRoles);
 
     /// <inheritdoc />
     public void RemoveMany(IEnumerable<UserAccessRole> userAccessRoles)
-        => _userAccessRoles.RegisterActions(TableTransactionActionType.Delete, userAccessRoles);
+        => _userAccessRoles.RemoveMany(userAccessRoles);
 }

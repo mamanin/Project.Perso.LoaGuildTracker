@@ -19,7 +19,8 @@ public class GuildCharacterRelationRepository : IGuildCharacterRelationRepositor
 
     /// <inheritdoc />
     public async Task<GuildCharacterRelation?> GetAsync(Guid guildId, Guid characterId, CancellationToken cancellationToken = default)
-        => await _guildCharacterRelations.FindAsync(guildId.ToString(), characterId.ToString(), cancellationToken);
+        => await _guildCharacterRelations
+            .FindAsync(guildId.ToString(), characterId.ToString(), cancellationToken);
 
     /// <inheritdoc />
     public async Task<GuildCharacterRelation[]> ListByGuildIdAsync(Guid guildId, CancellationToken cancellationToken = default)

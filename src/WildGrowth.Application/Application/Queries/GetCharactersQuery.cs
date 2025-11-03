@@ -19,8 +19,7 @@ public class GetCharactersQueryValidator : AbstractValidator<GetCharactersQuery>
 {
     public GetCharactersQueryValidator(InjectableClaimRequestValidator injectableClaimRequestValidator)
     {
-        RuleFor(x => x as InjectableClaimRequest)
-            .SetValidator(injectableClaimRequestValidator);
+        Include(injectableClaimRequestValidator);
     }
 }
 

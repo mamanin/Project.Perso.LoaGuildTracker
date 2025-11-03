@@ -33,8 +33,7 @@ public class GetOrCreateUserCommandValidator : AbstractValidator<GetOrCreateUser
     public GetOrCreateUserCommandValidator(
         InjectableClaimRequestValidator injectableClaimRequestValidator)
     {
-        RuleFor(x => x as InjectableClaimRequest)
-            .SetValidator(injectableClaimRequestValidator);
+        Include(injectableClaimRequestValidator);
     }
 }
 

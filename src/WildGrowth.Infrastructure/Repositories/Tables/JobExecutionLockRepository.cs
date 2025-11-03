@@ -18,7 +18,7 @@ public interface IJobExecutionLockRepository
     /// <param name="entity"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    public Task<bool> TryCreateAsync(JobExecutionLock entity, CancellationToken cancellationToken = default);
+    Task<bool> TryCreateAsync(JobExecutionLock entity, CancellationToken cancellationToken = default);
 
     /// <summary>
     ///     Update an existing <see cref="JobExecutionLock"/> in the table.
@@ -26,7 +26,7 @@ public interface IJobExecutionLockRepository
     /// <param name="entity"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    public Task UpdateAsync(JobExecutionLock entity, CancellationToken cancellationToken = default);
+    Task UpdateAsync(JobExecutionLock entity, CancellationToken cancellationToken = default);
 }
 
 /// <summary>

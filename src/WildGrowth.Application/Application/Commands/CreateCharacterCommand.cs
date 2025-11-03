@@ -29,8 +29,7 @@ public class CreateCharacterCommandValidator : AbstractValidator<CreateCharacter
         InjectableClaimRequestValidator injectableClaimRequestValidator,
         CreateCharacterRequestValidator characterValidator)
     {
-        RuleFor(x => x as InjectableClaimRequest)
-            .SetValidator(injectableClaimRequestValidator);
+        Include(injectableClaimRequestValidator);
 
         RuleFor(x => x.Body)
             .SetValidator(characterValidator);

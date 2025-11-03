@@ -171,8 +171,8 @@ public static class ServiceCollectionExtensions
                 .Behavior
                 .RegisterBehavior(typeof(TransactionalOutboxBehavior<,>))
                 .RegisterBehavior(typeof(DiscordEnvelopeBehavior<,>))
-                .RegisterBehavior(typeof(DiscordAccessManagementBehavior<,>))
                 .RegisterBehavior(typeof(QueueMessageBehavior<,>))
+                .RegisterBehavior(typeof(DiscordAccessManagementBehavior<,>))
                 .RegisterBehavior(typeof(EntityAuditTrailBehavior<,>));
 
             config
@@ -221,6 +221,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IUserGuildRelationRepository, UserGuildRelationRepository>();
         services.AddScoped<IGuildCharacterRelationRepository, GuildCharacterRelationRepository>();
         services.AddScoped<IGuildSharedCodeRepository, GuildSharedCodeRepository>();
+        services.AddScoped<IEntityDiscordRelationRepository, EntityDiscordRelationRepository>();
         services.AddScoped<IEntityAuditTrailRepository, EntityAuditTrailRepository>();
         services.AddScoped<IJobExecutionLockRepository, JobExecutionLockRepository>();
 

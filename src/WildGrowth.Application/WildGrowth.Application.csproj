@@ -11,6 +11,7 @@
     </ItemGroup>
 
     <ItemGroup>
+        <ProjectReference Include="..\WildGrowth.AccessManagement\WildGrowth.AccessManagement.csproj"/>
         <ProjectReference Include="..\WildGrowth.BusinessEvents\WildGrowth.BusinessEvents.csproj"/>
         <ProjectReference Include="..\WildGrowth.Core\WildGrowth.Core.csproj"/>
         <ProjectReference Include="..\WildGrowth.Domain\WildGrowth.Domain.csproj"/>

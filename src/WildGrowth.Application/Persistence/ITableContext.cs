@@ -37,4 +37,9 @@ public interface ITableContext
     ///     <see cref="ITableSet{T}"/> for the <see cref="EntityAuditTrail"/> entities.
     /// </summary>
     ITableSet<EntityAuditTrail> EntityAuditTrails { get; }
+
+    /// <summary>
+    ///     <see cref="ITableSet{T}"/> for the <see cref="EntityDiscordRelation"/> entities.
+    /// </summary>
+    ITableSet<EntityDiscordRelation> EntityDiscordRelations { get; }
 }
