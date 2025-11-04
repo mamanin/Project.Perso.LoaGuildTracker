@@ -393,6 +393,10 @@ module appConfigBackendConfigurations './modules/appconfig.keyvalues.module.bice
         value: 'GuildSharedCodes'
       }
       {
+        name: 'TableStorage:GuildEventTableName'
+        value: 'GuildEventRegistrations'
+      }
+      {
         name: 'TableStorage:EntityDiscordTableName'
         value: 'EntityDiscordRegistrations'
       }

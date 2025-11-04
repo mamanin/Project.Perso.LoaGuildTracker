@@ -24,6 +24,11 @@ public interface ITableContext
     ITableSet<UserCharacterRelation> UserCharacterRelations { get; }
 
     /// <summary>
+    ///     <see cref="ITableSet{T}"/> for the <see cref="GuildEventRelation"/> entities.
+    /// </summary>
+    ITableSet<GuildEventRelation> GuildEventRelations  { get; }
+
+    /// <summary>
     ///     <see cref="ITableSet{T}"/> for the <see cref="GuildSharedCode"/> entities.
     /// </summary>
     ITableSet<GuildSharedCode> GuildSharedCodes { get; }

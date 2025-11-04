@@ -36,6 +36,11 @@ public static class Roles
     public const string GuildCharacterOwner = nameof(GuildCharacterOwner);
 
     /// <summary>
+    ///     Role for guild event owner.
+    /// </summary>
+    public const string GuildEventOwner = nameof(GuildEventOwner);
+
+    /// <summary>
     ///     Role for guild member.
     /// </summary>
     public const string GuildMember = nameof(GuildMember);

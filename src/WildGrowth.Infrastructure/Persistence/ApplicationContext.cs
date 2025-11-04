@@ -46,6 +46,9 @@ public class ApplicationContext : DbContext, ITransactionalOutboxHandler, IAppli
     public DbSet<Guild> Guilds => Set<Guild>();
 
     /// <inheritdoc />
+    public DbSet<Event> Events => Set<Event>();
+
+    /// <inheritdoc />
     public DbSet<Raid> Raids => Set<Raid>();
 
     /// <inheritdoc />

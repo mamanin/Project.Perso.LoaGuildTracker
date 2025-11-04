@@ -45,6 +45,7 @@ resource container 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases/container
         kind: 'Hash'
       }
       indexingPolicy: container.?indexingPolicy ?? {}
+      defaultTtl: container.?defaultTtl ?? -1
     }
   }
 }]

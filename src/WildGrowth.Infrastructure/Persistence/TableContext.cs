@@ -53,6 +53,9 @@ public class TableContext : StorageAccountContext, ITransactionalOutboxHandler, 
     public ITableSet<UserCharacterRelation> UserCharacterRelations => Set<UserCharacterRelation>(_options.Value.UserCharacterTableName);
 
     /// <inheritdoc />
+    public ITableSet<GuildEventRelation> GuildEventRelations => Set<GuildEventRelation>(_options.Value.GuildEventTableName);
+
+    /// <inheritdoc />
     public ITableSet<GuildSharedCode> GuildSharedCodes => Set<GuildSharedCode>(_options.Value.GuildSharedCodesTableName);
 
     /// <inheritdoc />

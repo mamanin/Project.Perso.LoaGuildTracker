@@ -9,6 +9,9 @@ type CosmosContainerType = {
   
   @description('Indexing policy for the container')
   indexingPolicy: IndexingPolicy?
+
+  @description('Default time to live (TTL) for items in the container in seconds.')
+  defaultTtl: int?
 }
 
 @description('Azure Cosmos DB Indexing Policy')

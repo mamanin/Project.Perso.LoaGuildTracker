@@ -3,7 +3,7 @@
 namespace WildGrowth.Repositories.AppData;
 
 /// <summary>
-///     Interface for the <see cref="Character"/> entity.
+///     Interface for the <see cref="Character"/> entity repository.
 /// </summary>
 public interface ICharacterRepository
 {
@@ -34,7 +34,7 @@ public interface ICharacterRepository
     Task<T[]> ListAsync<T>(IEnumerable<Guid> ids, CancellationToken cancellationToken = default);
 
     /// <summary>
-    ///     Add a <see cref="Character"/> entities.
+    ///     Create a <see cref="Character"/> entity.
     /// </summary>
     /// <param name="character"></param>
     /// <param name="cancellationToken"></param>

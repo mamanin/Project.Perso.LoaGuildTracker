@@ -212,6 +212,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<ICharacterRepository, CharacterRepository>();
         services.AddScoped<IGuildRepository, GuildRepository>();
+        services.AddScoped<IEventRepository, EventRepository>();
 
         services.AddScoped<IRaidRepository, RaidRepositoryProxy>();
         services.AddScoped<IClassRepository, ClassRepositoryProxy>();

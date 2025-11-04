@@ -191,6 +191,7 @@ module storageAccountTables './modules/storageaccount.tables.module.bicep' = {
       'GuildCharacterRegistrations'
       'UserCharacterRegistrations'
       'UserGuildRegistrations'
+      'GuildEventRegistrations'
       'EntityDiscordRegistrations'
       'GuildSharedCodes'
       'EntityAuditTrails'

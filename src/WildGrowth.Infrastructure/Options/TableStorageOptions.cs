@@ -43,6 +43,12 @@ public class TableStorageOptions : ISettingOptions
     public required string UserGuildTableName { get; init; }
 
     /// <summary>
+    ///     Name of the table where <see cref="GuildEventRelation"/>s are stored.
+    /// </summary>
+    [Required]
+    public required string GuildEventTableName { get; init; }
+
+    /// <summary>
     ///     Name of the table where <see cref="GuildSharedCode"/>s are stored.
     /// </summary>
     [Required]

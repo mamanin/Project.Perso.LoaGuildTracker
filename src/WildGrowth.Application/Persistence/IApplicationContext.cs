@@ -25,6 +25,11 @@ public interface IApplicationContext
     DbSet<Guild> Guilds { get; }
 
     /// <summary>
+    ///     <see cref="Event"/> DbSet.
+    /// </summary>
+    DbSet<Event> Events { get; }
+
+    /// <summary>
     ///     <see cref="Raid"/> DbSet.
     /// </summary>
     DbSet<Raid> Raids { get; }

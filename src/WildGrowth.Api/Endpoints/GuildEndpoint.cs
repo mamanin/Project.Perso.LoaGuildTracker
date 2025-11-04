@@ -284,6 +284,31 @@ public class GuildEndpoint : IEndpoint
             .WithDescription("Register the given character to the given guild.");
 
         guilds
+            .MapPost(
+                "/{GuildId:guid}/events",
+                async (
+                    [AsParameters] CreateGuildEventCommand command,
+                    ICommandBus bus,
+                    CancellationToken cancellationToken = default
+                ) =>
+                {
+                    var result = await bus.InvokeAsync<CreateGuildEventCommand, EventResponse>(
+                        command,
+                        cancellationToken
+                    );
+
+                    return Results.Created(string.Empty, result);
+                })
+            .Authorize(Permissions.GuildEvent)
+            .Validate<CreateGuildEventCommand>()
+            .Produces<EventResponse>(StatusCodes.Status201Created)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .WithName(nameof(CreateGuildEventCommand))
+            .WithSummary("Create guild event.")
+            .WithDescription("Create a new event for the given guild.");
+
+        guilds
             .MapDelete(
                 "/{GuildId:guid}/characters/{CharacterId:guid}",
                 async (

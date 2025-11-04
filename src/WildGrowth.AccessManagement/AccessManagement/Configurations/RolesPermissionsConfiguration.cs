@@ -101,6 +101,9 @@ public static class RolesPermissionsConfiguration
                     },
                     {
                         Permissions.GuildCharacter, [ActionType.Delete]
+                    },
+                    {
+                        Permissions.GuildEvent, [ActionType.Create, ActionType.Update, ActionType.Delete]
                     }
                 }
             },
@@ -112,6 +115,9 @@ public static class RolesPermissionsConfiguration
                     },
                     {
                         Permissions.GuildCharacter, [ActionType.List]
+                    },
+                    {
+                        Permissions.GuildEvent, [ActionType.List]
                     },
                     {
                         Permissions.GuildTracker, [ActionType.List]

@@ -3,7 +3,7 @@
 namespace WildGrowth.Repositories.AppData;
 
 /// <summary>
-///     Interface for the <see cref="Guild"/> entity.
+///     Interface for the <see cref="Guild"/> entity repository.
 /// </summary>
 public interface IGuildRepository
 {
@@ -25,7 +25,7 @@ public interface IGuildRepository
     Task<T?> GetAsync<T>(Guid id, CancellationToken cancellationToken = default);
 
     /// <summary>
-    ///     Add a <see cref="Guild"/> entities.
+    ///     Create a <see cref="Guild"/> entity.
     /// </summary>
     /// <param name="guild"></param>
     /// <param name="cancellationToken"></param>

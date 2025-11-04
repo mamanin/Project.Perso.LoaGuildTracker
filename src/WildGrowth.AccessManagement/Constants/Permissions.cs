@@ -26,4 +26,5 @@ public static class Permissions
     public const string GuildPubSubToken = "guild:pubsub:token";
     public const string GuildCharacter = "guild:character";
     public const string GuildCharacterRegister = "guild:character:register";
+    public const string GuildEvent = "guild:event";
 }

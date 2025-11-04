@@ -99,9 +99,6 @@ public static class ConfigurationExtensions
             .GetSection(T.OptionsKey)
             .Get<T>();
 
-        if (section is null)
-            throw new ArgumentException($"The section \"{T.OptionsKey}\" is missing.");
-
-        return section;
+        return section ?? throw new ArgumentException($"The section \"{T.OptionsKey}\" is missing.");
     }
 }
