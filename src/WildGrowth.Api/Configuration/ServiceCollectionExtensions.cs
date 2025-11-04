@@ -221,6 +221,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IUserCharacterRelationRepository, UserCharacterRelationRepository>();
         services.AddScoped<IUserGuildRelationRepository, UserGuildRelationRepository>();
         services.AddScoped<IGuildCharacterRelationRepository, GuildCharacterRelationRepository>();
+        services.AddScoped<IGuildEventRelationRepository, GuildEventRelationRepository>();
         services.AddScoped<IGuildSharedCodeRepository, GuildSharedCodeRepository>();
         services.AddScoped<IEntityDiscordRelationRepository, EntityDiscordRelationRepository>();
         services.AddScoped<IEntityAuditTrailRepository, EntityAuditTrailRepository>();
