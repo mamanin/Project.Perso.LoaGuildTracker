@@ -21,6 +21,7 @@ public class GuildEndpoint : IEndpoint
     {
         var guilds = endpoints
             .MapGroup("guilds")
+            .WithTags("Guilds")
             .RequireAuthorization();
 
         guilds

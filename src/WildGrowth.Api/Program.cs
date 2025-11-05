@@ -21,11 +21,9 @@ app
     .MapGroup("api")
     .MapAllEndpoints();
 
-// Configure the HTTP request pipeline.
+// Configure local development tools
 if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-}
+    app.AddLocalConfiguration(app.Configuration);
 
 app.ConfigureMiddlewares();
 

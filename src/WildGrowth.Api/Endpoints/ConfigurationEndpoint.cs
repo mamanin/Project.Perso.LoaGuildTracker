@@ -18,6 +18,7 @@ public class ConfigurationEndpoint : IEndpoint
     {
         var configs = endpoints
             .MapGroup("configs")
+            .WithTags("Configurations")
             .RequireAuthorization();
 
         configs

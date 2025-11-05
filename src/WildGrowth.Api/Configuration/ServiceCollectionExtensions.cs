@@ -9,6 +9,7 @@ using Quartz;
 using WildGrowth.AccessManagement.Factory;
 using WildGrowth.AccessManagement.Services;
 using WildGrowth.Application.Behaviors;
+using WildGrowth.Configuration.Transformer;
 using WildGrowth.Constants;
 using WildGrowth.Core.Mapper.Extensions;
 using WildGrowth.Core.Mediator.Extensions;
@@ -33,15 +34,15 @@ namespace WildGrowth.Configuration;
 public static class ServiceCollectionExtensions
 {
     /// <summary>
-    ///     Set up the services to let the application running as intended.
+    ///     Configure the services to let the application running as intended.
     /// </summary>
     /// <param name="services"></param>
-    /// <param name="builderEnvironment"></param>
+    /// <param name="environment"></param>
     /// <param name="configuration"></param>
     /// <param name="credentials"></param>
     public static void AddApplicationServices(
         this IServiceCollection services,
-        IWebHostEnvironment builderEnvironment,
+        IWebHostEnvironment environment,
         IConfiguration configuration,
         TokenCredential credentials)
     {
@@ -52,7 +53,10 @@ public static class ServiceCollectionExtensions
         services.AddEndpointsApiExplorer();
 
         // Add API documentation
-        services.AddOpenApi("spec"); // /openapi/spec.json
+        services.AddOpenApi(options =>
+        {
+            options.AddDocumentTransformer<BearerSecuritySchemeTransformer>();
+        });
 
         // Request context for user information and others
         services.AddHttpContextAccessor();
@@ -81,7 +85,7 @@ public static class ServiceCollectionExtensions
             options.AddPolicy(
                 ClientApplicationOptions.AllowCorsClientApp,
                 policy => policy
-                    .WithOrigins(builderEnvironment.IsDevelopment() ? ["*"] : applicationOptions.Endpoint)
+                    .WithOrigins(environment.IsDevelopment() ? ["*"] : applicationOptions.Endpoint)
                     .AllowAnyHeader()
                     .AllowAnyMethod()
             );
