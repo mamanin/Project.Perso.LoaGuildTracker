@@ -10,7 +10,8 @@ Where:
   - `✨ feat` for new features
   - `🐞 fix` for fixes
   - `🍒 pick` for picking changes from other branches
-  - `🧹 chore` for maintenance tasks and refactoring
+  - `♻️ refacto` for refactoring
+  - `🧹 chore` for maintenance tasks
   - `🧪 test` for adding or updating tests
   - `📝 docs` for documentation changes
 - `[scope]` is an optional component that specifies the area of the codebase affected
