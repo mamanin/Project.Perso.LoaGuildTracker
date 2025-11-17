@@ -19,6 +19,7 @@ type ErrorCode int
 const (
 	_                   ErrorCode = iota
 	InvalidArgument               = 400000 // InvalidArgument indicates that the provided argument is invalid.
+	UnauthorizedAccess            = 401000 // UnauthorizedAccess indicates that access is unauthorized.
 	GuildNotFound                 = 404001 // GuildNotFound indicates that the specified guild was not found.
 	SharedCodeNotFound            = 404002 // SharedCodeNotFound indicates that the provided shared code does not exist.
 	InternalServerError           = 500000 // InternalServerError indicates that an unexpected error occurred on the server.
@@ -35,6 +36,8 @@ func ErrorNotification(s *discordgo.Session, m *messaging.EventMessage[ErrorPayl
 	switch m.Payload.ErrorCode {
 	case InvalidArgument:
 		embed = embeds.NewEmbedError(embeds.BadRequestError, "")
+	case UnauthorizedAccess:
+		embed = embeds.NewEmbedError(embeds.UnauthorizedError, "")
 	case GuildNotFound:
 		embed = embeds.NewEmbedError(embeds.NotFoundError, "The specified guild was not found.")
 	case SharedCodeNotFound:
@@ -49,6 +52,6 @@ func ErrorNotification(s *discordgo.Session, m *messaging.EventMessage[ErrorPayl
 		return fmt.Errorf("error sending embed for notification %s : %w", ErrorNotificationName, err)
 	}
 
-	log.Info("Completed notification '%s'", ErrorNotificationName)
+	log.Info("Completed notification '%s' with code '%d'", ErrorNotificationName, m.Payload.ErrorCode)
 	return nil
 }

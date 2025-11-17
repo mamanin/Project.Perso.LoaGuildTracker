@@ -13,6 +13,7 @@ type ErrorMessageType int
 const (
 	_                   ErrorMessageType = iota
 	BadRequestError                      // 400 Bad Request
+	UnauthorizedError                    // 401 Unauthorized
 	ForbiddenError                       // 403 Forbidden
 	NotFoundError                        // 404 Not Found
 	InternalServerError                  // 500 Internal Server Error
@@ -31,25 +32,31 @@ var errorPayloads = map[ErrorMessageType]ErrorMessagePayload{
 	BadRequestError: {
 		Title: "Bad Request",
 		Emoji: constants.Emoji['🔗'],
-		Color: 0xffa500,
+		Color: 0xa84300,
 		Desc:  "The command was malformed. Check your input and try again.",
+	},
+	UnauthorizedError: {
+		Title: "Unauthorized",
+		Emoji: constants.Emoji['🔒'],
+		Color: 0xed4245,
+		Desc:  "You need to have an registered account to perform this action.",
 	},
 	ForbiddenError: {
 		Title: "Forbidden",
-		Emoji: constants.Emoji['🔒'],
-		Color: 0xff4500,
+		Emoji: constants.Emoji['🛑'],
+		Color: 0xed4245,
 		Desc:  "You do not have permission to perform this action.",
 	},
 	NotFoundError: {
 		Title: "Not Found",
 		Emoji: constants.Emoji['❓'],
-		Color: 0xffd700,
+		Color: 0xed4245,
 		Desc:  "The requested resource could not be found.",
 	},
 	InternalServerError: {
 		Title: "Internal Server Error",
 		Emoji: constants.Emoji['💥'],
-		Color: 0xed4245,
+		Color: 0x992d22,
 		Desc:  "An internal error occurred while processing your command. Please try again later.",
 	},
 }
@@ -63,7 +70,7 @@ func NewEmbedError(e ErrorMessageType, desc string, fields ...*discordgo.Message
 	return &discordgo.MessageEmbed{
 		Title:       fmt.Sprintf("%s %s", errorPayloads[e].Emoji, errorPayloads[e].Title),
 		Description: desc,
-		Color:       0xed4245,
+		Color:       errorPayloads[e].Color,
 		Fields:      fields,
 	}
 }

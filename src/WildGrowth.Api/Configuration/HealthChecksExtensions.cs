@@ -9,7 +9,7 @@ namespace WildGrowth.Configuration;
 public static class HealthChecksExtensions
 {
     // Group name for health checks
-    private const string HealthCheckName = "healthz";
+    public const string HealthCheckName = "healthz";
 
     // Tags for health checks
     private const string HealthCheckStartupName = "startup";
@@ -19,7 +19,7 @@ public static class HealthChecksExtensions
     private const string HealthCheckSelfName = "self";
 
     /// <summary>
-    ///     Add health checks services corresponding to the application dependancies.
+    ///     Add health checks services corresponding to the application dependencies.
     /// </summary>
     /// <param name="services"></param>
     public static void AddApplicationHealthChecks(this IServiceCollection services)

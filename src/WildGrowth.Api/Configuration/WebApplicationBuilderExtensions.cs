@@ -1,5 +1,6 @@
 ﻿using Azure.Identity;
 using Microsoft.AspNetCore.DataProtection;
+using WildGrowth.Configuration.Extensions;
 using WildGrowth.Extensions;
 using WildGrowth.Options;
 using DataProtectionOptions = WildGrowth.Options.DataProtectionOptions;
@@ -55,7 +56,7 @@ public static class WebApplicationBuilderExtensions
         builder.Services.AddApplicationOptions(builder.Configuration);
 
         // Add monitoring through OpenTelemetry
-        builder.AddOpenTelemetry(builder.Configuration);
+        builder.AddOpenTelemetry(builder.Configuration, typeof(ApiTargetAssembly).Assembly);
 
         // Add all application specific services
         builder.Services.AddApplicationServices(builder.Environment, builder.Configuration, credentials);

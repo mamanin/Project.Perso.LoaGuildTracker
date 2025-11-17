@@ -1,4 +1,6 @@
+using WildGrowth;
 using WildGrowth.Configuration;
+using WildGrowth.Configuration.Extensions;
 using WildGrowth.Endpoints.Abstractions;
 using WildGrowth.Extensions;
 
@@ -10,19 +12,22 @@ using var loggerBuilder = LoggerFactory.Create(loggingBuilder => loggingBuilder.
 var logger = loggerBuilder.CreateLogger("Startup");
 logger.InfoApplicationStarting(DateTime.Now);
 
+if (builder.Environment.IsAspire())
+    builder.AddAspireServiceDefaults();
+
 // Configure application services
 builder.ConfigureApplication();
 
 var app = builder.Build();
 logger.InfoApplicationConfigurationDone(DateTime.Now);
 
-// Map all endpoints 
+// Map all endpoints
 app
     .MapGroup("api")
     .MapAllEndpoints();
 
 // Configure local development tools
-if (app.Environment.IsDevelopment())
+if (app.Environment.IsLocal())
     app.AddLocalConfiguration(app.Configuration);
 
 app.ConfigureMiddlewares();

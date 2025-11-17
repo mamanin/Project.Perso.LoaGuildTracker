@@ -759,5 +759,5 @@ fabric.properties
 
 # Dev configurations
 # ⚠ Only for static configurations, do not include sensitive information
-appsettings.Development.json
+appsettings.*.json
 .env.local

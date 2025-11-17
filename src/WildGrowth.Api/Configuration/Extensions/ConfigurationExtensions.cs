@@ -1,6 +1,6 @@
 ﻿using WildGrowth.Options.Abstractions;
 
-namespace WildGrowth.Configuration;
+namespace WildGrowth.Configuration.Extensions;
 
 /// <summary>
 ///     Extensions to handle application properties.
@@ -29,19 +29,16 @@ public static class ConfigurationExtensions
         => configuration.GetRequiredString(value).ToUri();
 
     /// <summary>
-    ///     Try to transfrom the given value into a <see cref="Uri"/>.
+    ///     Try to transform the given value into a <see cref="Uri"/>.
     ///     If the value is not in the expected format, throw a <see cref="ArgumentException"/>.
     /// </summary>
     /// <param name="value">The value to convert.</param>
     /// <returns></returns>
     /// <exception cref="ArgumentException"></exception>
     private static Uri ToUri(this string value)
-    {
-        if (!Uri.TryCreate(value[^1] == '/' ? value : $"{value}/", UriKind.RelativeOrAbsolute, out var uri))
-            throw new ArgumentException($"The parameter \"{value}\" was not in the expected uri format");
-
-        return uri;
-    }
+        => !Uri.TryCreate(value[^1] == '/' ? value : $"{value}/", UriKind.RelativeOrAbsolute, out var uri)
+            ? throw new ArgumentException($"The parameter \"{value}\" was not in the expected uri format")
+            : uri;
 
     /// <summary>
     ///     Retrieve the string property corresponding to the given key or null if the key does not exist.
@@ -66,10 +63,7 @@ public static class ConfigurationExtensions
     {
         var value = configuration.GetValue<string>(key);
 
-        if (value is null)
-            throw new ArgumentException($"The parameter \"{key}\" is missing.");
-
-        return value;
+        return value ?? throw new ArgumentException($"The parameter \"{key}\" is missing.");
     }
 
     /// <summary>

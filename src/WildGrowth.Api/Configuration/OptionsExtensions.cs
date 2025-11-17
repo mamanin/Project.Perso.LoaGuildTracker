@@ -27,12 +27,6 @@ public static class OptionsExtensions
             .ValidateOnStart();
 
         services
-            .AddOptions<ApplicationInsightsOptions>()
-            .Bind(configuration.GetSection(ApplicationInsightsOptions.OptionsKey))
-            .ValidateDataAnnotations()
-            .ValidateOnStart();
-
-        services
             .AddOptions<ClientApplicationOptions>()
             .Bind(configuration.GetSection(ClientApplicationOptions.OptionsKey))
             .ValidateDataAnnotations()

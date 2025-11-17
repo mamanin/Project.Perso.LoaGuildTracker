@@ -24,7 +24,10 @@ RUN dotnet restore "src/WildGrowth.Api/WildGrowth.Api.csproj"
 
 COPY . .
 WORKDIR "/src/src/WildGrowth.Api"
-RUN dotnet build "WildGrowth.Api.csproj" -c "$BUILD_CONFIGURATION" -o /app/build /p:AssemblyVersion="$ASSEMBLY_VERSION"
+RUN dotnet build "WildGrowth.Api.csproj" \
+    -c "$BUILD_CONFIGURATION" \
+    -o /app/build \
+    /p:AssemblyVersion="$ASSEMBLY_VERSION"
 
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release

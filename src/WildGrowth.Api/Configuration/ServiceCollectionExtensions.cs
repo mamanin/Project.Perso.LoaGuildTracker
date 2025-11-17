@@ -9,6 +9,7 @@ using Quartz;
 using WildGrowth.AccessManagement.Factory;
 using WildGrowth.AccessManagement.Services;
 using WildGrowth.Application.Behaviors;
+using WildGrowth.Configuration.Extensions;
 using WildGrowth.Configuration.Transformer;
 using WildGrowth.Constants;
 using WildGrowth.Core.Mapper.Extensions;
@@ -85,7 +86,7 @@ public static class ServiceCollectionExtensions
             options.AddPolicy(
                 ClientApplicationOptions.AllowCorsClientApp,
                 policy => policy
-                    .WithOrigins(environment.IsDevelopment() ? ["*"] : applicationOptions.Endpoint)
+                    .WithOrigins(environment.IsLocal() ? ["*"] : applicationOptions.Endpoint)
                     .AllowAnyHeader()
                     .AllowAnyMethod()
             );
@@ -125,8 +126,10 @@ public static class ServiceCollectionExtensions
             var serviceBusOptions = configuration
                 .GetRequiredSection<ServiceBusOptions>();
 
-            builder.AddServiceBusClientWithNamespace(
-                serviceBusOptions.Endpoint
+            builder.ApplyConditionalAzureRegistrations(
+                environment.IsAspire(),
+                b => b.AddLocalServiceBusClient(configuration),
+                b => b.AddServiceBusClientWithNamespace(serviceBusOptions.Endpoint)
             );
         });
 
