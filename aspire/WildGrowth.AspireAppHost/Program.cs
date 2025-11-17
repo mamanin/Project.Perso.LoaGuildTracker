@@ -26,9 +26,8 @@ var api = builder
     .WithHttpHealthCheck("/healthz/liveness")
     .WithExternalHttpEndpoints();
 
-// TODO: use CommunityToolkit for Go
 _ = builder
-    .AddDockerfile("wildgrowth-bot", "../../src/WildGrowth.Bot")
+    .AddGolangApp("wildgrowth-bot", "../../src/WildGrowth.Bot/cmd/bot")
     .WithReference(serviceBus)
     .WaitFor(serviceBus)
     .WithOtlpExporter(OtlpProtocol.Grpc)

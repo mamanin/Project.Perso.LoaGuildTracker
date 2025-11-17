@@ -18,7 +18,7 @@ public static class BotConfiguration
     /// <param name="builder"></param>
     /// <param name="configuration"></param>
     /// <returns></returns>
-    public static IResourceBuilder<ContainerResource> ConfigureDefaultEnvironment(this IResourceBuilder<ContainerResource> builder, IConfiguration configuration)
+    public static IResourceBuilder<GolangAppExecutableResource> ConfigureDefaultEnvironment(this IResourceBuilder<GolangAppExecutableResource> builder, IConfiguration configuration)
         => builder
             .WithEnvironment("Environment", "Aspire")
             .WithEnvironment("AZURE_TENANT_ID", configuration["Azure:TenantId"])
