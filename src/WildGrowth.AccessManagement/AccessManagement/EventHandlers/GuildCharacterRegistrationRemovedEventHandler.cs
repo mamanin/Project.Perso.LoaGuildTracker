@@ -3,17 +3,17 @@ using WildGrowth.Core.Mediator;
 using WildGrowth.Domain.Events;
 using WildGrowth.Repositories.Tables;
 
-namespace WildGrowth.AccessManagement.Handlers;
+namespace WildGrowth.AccessManagement.EventHandlers;
 
 /// <summary>
-///     Handler for <see cref="GuildCreatedEvent"/>.
+///     Handler for <see cref="GuildCharacterRegistrationRemovedEvent"/>.
 /// </summary>
-public class GuildCreatedEventHandler : INotificationHandler<GuildCreatedEvent>
+public class GuildCharacterRegistrationRemovedEventHandler : INotificationHandler<GuildCharacterRegistrationRemovedEvent>
 {
     private readonly IUserAccessRoleFactory _userAccessRoleFactory;
     private readonly IUserAccessRoleRepository _userAccessRoleRepository;
 
-    public GuildCreatedEventHandler(
+    public GuildCharacterRegistrationRemovedEventHandler(
         IUserAccessRoleFactory userAccessRoleFactory,
         IUserAccessRoleRepository userAccessRoleRepository)
     {
@@ -22,12 +22,14 @@ public class GuildCreatedEventHandler : INotificationHandler<GuildCreatedEvent>
     }
 
     /// <inheritdoc />
-    public Task HandleAsync(GuildCreatedEvent notification, CancellationToken cancellationToken = default)
+    public async Task HandleAsync(GuildCharacterRegistrationRemovedEvent notification, CancellationToken cancellationToken = default)
     {
-        _userAccessRoleRepository.CreateMany(
-            _userAccessRoleFactory.Create(notification)
+        var result = await _userAccessRoleRepository.ListWithOriginAsync(
+            notification.UserId,
+            _userAccessRoleFactory.GetRelatedPaths(notification),
+            cancellationToken
         );
 
-        return Task.CompletedTask;
+        _userAccessRoleRepository.RemoveMany(result);
     }
 }
