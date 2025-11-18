@@ -19,6 +19,7 @@ public class UserEndpoint : IEndpoint
     {
         var users = endpoints
             .MapGroup("users")
+            .WithTags("Users")
             .RequireAuthorization();
 
         users

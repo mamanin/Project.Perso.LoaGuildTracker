@@ -70,7 +70,7 @@ public class RegisterDiscordServerToGuildCommandHandler : ICommandHandler<Regist
     public async Task<DiscordResult> HandleAsync(RegisterDiscordServerToGuildCommand command, CancellationToken cancellationToken = default)
     {
         var user = await _entityDiscordRelationRepository
-            .GetAsync(nameof(User), command.UserMetadata.Name!, cancellationToken);
+            .GetAsync(nameof(User), command.UserMetadata.Name, cancellationToken);
 
         if (user is null)
             return DiscordResult.Failure(DiscordErrorCodes.UnauthorizedAccess);

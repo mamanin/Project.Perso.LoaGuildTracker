@@ -12,6 +12,7 @@ import (
 )
 
 const (
+	EnvironmentKey       = "Environment"
 	AppConfigEndpointKey = "AZURE_APP_CONFIG_ENDPOINT"
 	AppConfigPrefix      = "Bot:"
 
@@ -21,12 +22,15 @@ const (
 	ServiceBusEndpointKey              = "ServiceBus:Endpoint"
 	ServiceBusEventNotifyQueueNameKey  = "ServiceBus:EventNotifyQueueName"
 	ServiceBusEventCommandQueueNameKey = "ServiceBus:EventCommandQueueName"
+
+	DevDiscordPrefixKey = "DISCORD_PREFIX"
 )
 
 // Config holds the entire configuration for the application.
 type Config struct {
-	Bot        discord.Config
-	ServiceBus servicebus.Config
+	Environment string
+	Bot         discord.Config
+	ServiceBus  servicebus.Config
 }
 
 // configField represents a configuration field names.
@@ -51,16 +55,20 @@ func LoadConfig(cred azure.IdentityCredentials) (*Config, error) {
 		return nil, fmt.Errorf("failed to retrieve configurations from azure app configuration: %w", err)
 	}
 
-	config, err := mapToConfig(c)
+	config, err := mapToConfig(strings.TrimSpace(os.Getenv(EnvironmentKey)), c)
 	if err != nil {
 		return nil, fmt.Errorf("failed to parse configuration: %w", err)
+	}
+
+	if config.HasAspireHost() {
+		config.overrideConfig()
 	}
 
 	return config, nil
 }
 
 // mapToConfig maps the configuration map to the Config struct.
-func mapToConfig(c map[string]string) (*Config, error) {
+func mapToConfig(env string, c map[string]string) (*Config, error) {
 	dc, err := mapToDiscordConfig(c)
 	if err != nil {
 		return nil, fmt.Errorf("failed to map discord configuration: %w", err)
@@ -72,8 +80,9 @@ func mapToConfig(c map[string]string) (*Config, error) {
 	}
 
 	return &Config{
-		Bot:        dc,
-		ServiceBus: sbc,
+		Environment: env,
+		Bot:         dc,
+		ServiceBus:  sbc,
 	}, nil
 }
 
@@ -138,4 +147,17 @@ func validateAndExtractFields(c map[string]string, cf map[string]configField) (m
 	}
 
 	return values, nil
+}
+
+// overrideConfig overrides certain configuration values for development environment.
+func (c *Config) overrideConfig() {
+	devPrefix := strings.TrimSpace(os.Getenv(DevDiscordPrefixKey))
+	if devPrefix != "" {
+		c.Bot.Prefix = devPrefix
+	}
+}
+
+// HasAspireHost checks if the configuration is set for Aspire environment.
+func (c *Config) HasAspireHost() bool {
+	return strings.EqualFold(c.Environment, "Aspire")
 }

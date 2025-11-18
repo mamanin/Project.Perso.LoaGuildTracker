@@ -1,8 +1,10 @@
 ﻿using System.Reflection;
+using Azure.Monitor.OpenTelemetry.AspNetCore;
 using Azure.Monitor.OpenTelemetry.Exporter;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
+using WildGrowth.Configuration.Extensions;
 using WildGrowth.Options;
 
 namespace WildGrowth.Configuration;
@@ -25,14 +27,14 @@ public static class OpenTelemetryExtensions
     /// </summary>
     /// <param name="builder"></param>
     /// <param name="configuration"></param>
-    public static void AddOpenTelemetry(this WebApplicationBuilder builder, IConfiguration configuration)
+    /// <param name="targetAssembly"></param>
+    public static void AddOpenTelemetry(this WebApplicationBuilder builder, IConfiguration configuration, Assembly targetAssembly)
     {
         var resourceBuilder = ResourceBuilder
             .CreateDefault()
             .AddService(
                 builder.Environment.ApplicationName,
-                serviceVersion: Assembly.GetAssembly(typeof(ApiTargetAssembly))?.GetName().Version?.ToString(),
-                serviceInstanceId: Environment.MachineName
+                serviceVersion: targetAssembly.GetName().Version?.ToString()
             );
 
         var appInsightsOptions = configuration
@@ -66,11 +68,19 @@ public static class OpenTelemetryExtensions
                 {
                     c.SetResourceBuilder(resourceBuilder);
                     c.SetSampler(new AlwaysOnSampler());
-                    c.AddAspNetCoreInstrumentation();
+                    c.AddAspNetCoreInstrumentation(t =>
+                        // Exclude health check requests from tracing
+                        t.Filter = context => context.Request.Path.HasValue && context.Request.Path.Value.Contains(HealthChecksExtensions.HealthCheckName)
+                    );
                     c.AddHttpClientInstrumentation();
                     c.AddEntityFrameworkCoreInstrumentation();
                     c.AddAzureMonitorTraceExporter(config => config.ConnectionString = appInsightsOptions.ConnectionString);
                 }
             );
+
+        builder.ApplyConditionalRegistrations(
+            builder.Environment.IsAspire(),
+            b => b.Services.AddLocalOptlExporter(configuration)
+        );
     }
 }

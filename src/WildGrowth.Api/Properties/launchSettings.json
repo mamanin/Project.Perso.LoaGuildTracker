@@ -1,49 +1,43 @@
 {
+  "$schema": "https://json.schemastore.org/launchsettings.json",
   "profiles": {
     "http": {
       "commandName": "Project",
-      "launchBrowser": true,
-      "launchUrl": "openapi/spec.json",
-      "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development",
-        "AZURE_TENANT_ID": "52fc29ad-5ed7-408c-8d8a-b3391f9e9d7b"
-      },
+      "launchBrowser": false,
+      "launchUrl": "scalar",
       "dotnetRunMessages": true,
       "applicationUrl": "http://localhost:5041"
     },
     "https": {
       "commandName": "Project",
-      "launchBrowser": true,
-      "launchUrl": "openapi/spec.json",
-      "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development",
-        "AZURE_TENANT_ID": "52fc29ad-5ed7-408c-8d8a-b3391f9e9d7b"
-      },
+      "launchBrowser": false,
+      "launchUrl": "scalar",
       "dotnetRunMessages": true,
       "applicationUrl": "https://localhost:7049;http://localhost:5041"
     },
+    "https-stand-alone": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "scalar",
+      "dotnetRunMessages": true,
+      "applicationUrl": "https://localhost:7049;http://localhost:5041",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    },
     "IIS Express": {
       "commandName": "IISExpress",
-      "launchBrowser": true,
-      "launchUrl": "openapi/spec.json",
-      "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development",
-        "AZURE_TENANT_ID": "52fc29ad-5ed7-408c-8d8a-b3391f9e9d7b"
-      }
+      "launchBrowser": false,
+      "launchUrl": "scalar"
     },
     "Container (Dockerfile)": {
       "commandName": "Docker",
-      "launchBrowser": true,
-      "launchUrl": "{Scheme}://{ServiceHost}:{ServicePort}/openapi/spec.json",
-      "environmentVariables": {
-        "ASPNETCORE_HTTPS_PORTS": "8081",
-        "ASPNETCORE_HTTP_PORTS": "8080"
-      },
+      "launchBrowser": false,
+      "launchUrl": "{Scheme}://{ServiceHost}:{ServicePort}/scalar",
       "publishAllPorts": true,
       "useSSL": true
     }
   },
-  "$schema": "https://json.schemastore.org/launchsettings.json",
   "iisSettings": {
     "windowsAuthentication": false,
     "anonymousAuthentication": true,

@@ -7,6 +7,7 @@ var Emoji = map[rune]string{
 	'⏳': ":hourglass_flowing_sand:",
 	'🔑': ":key:",
 	'🔒': ":lock:",
+	'🛑': ":no_entry:",
 	'❓': ":question:",
 	'🖕': ":middle_finger:",
 	'💥': ":boom:",

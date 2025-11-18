@@ -21,6 +21,7 @@ public class CharacterEndpoint : IEndpoint
     {
         var characters = endpoints
             .MapGroup("characters")
+            .WithTags("Characters")
             .RequireAuthorization();
 
         characters

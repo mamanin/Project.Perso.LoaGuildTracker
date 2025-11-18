@@ -42,7 +42,7 @@ func NewApp(ctx context.Context) (*App, error) {
 
 	app := &App{logger: log}
 
-	if err := app.initializeServiceBus(cred, cfg.ServiceBus); err != nil {
+	if err := app.initializeServiceBus(cred, cfg.HasAspireHost(), cfg.ServiceBus); err != nil {
 		return nil, fmt.Errorf("failed to initialize service bus: %w", err)
 	}
 
@@ -58,12 +58,19 @@ func NewApp(ctx context.Context) (*App, error) {
 }
 
 // initializeServiceBus sets up the Service Bus client and sender.
-func (a *App) initializeServiceBus(cred azure.IdentityCredentials, cfg servicebus.Config) error {
+func (a *App) initializeServiceBus(cred azure.IdentityCredentials, ah bool, cfg servicebus.Config) error {
 	var err error
 
-	a.sbc, err = servicebus.NewClient(cred, cfg, a.logger)
-	if err != nil {
-		return fmt.Errorf("failed to create service bus client: %w", err)
+	if ah {
+		a.sbc, err = servicebus.NewLocalClient(a.logger)
+		if err != nil {
+			return fmt.Errorf("failed to create local service bus client: %w", err)
+		}
+	} else {
+		a.sbc, err = servicebus.NewClient(cred, cfg, a.logger)
+		if err != nil {
+			return fmt.Errorf("failed to create service bus client: %w", err)
+		}
 	}
 
 	a.sbp, err = messaging.NewPublisher(a.sbc, cfg.EventCommandQueueName)
