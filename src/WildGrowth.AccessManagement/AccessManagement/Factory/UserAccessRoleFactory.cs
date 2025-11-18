@@ -15,7 +15,7 @@ public interface IUserAccessRoleFactory
     /// </summary>
     /// <param name="event"></param>
     /// <returns></returns>
-    UserAccessRole[] Create(DomainEvent @event);
+    UserAccessRole[] Build(DomainEvent @event);
 
     /// <summary>
     ///     Create <see cref="UserAccessRole"/> from <see cref="DomainEvent"/> for removing.
@@ -31,7 +31,7 @@ public interface IUserAccessRoleFactory
 public class UserAccessRoleFactory : IUserAccessRoleFactory
 {
     /// <inheritdoc />
-    public UserAccessRole[] Create(DomainEvent @event)
+    public UserAccessRole[] Build(DomainEvent @event)
         => @event switch
         {
             UserCreatedEvent e =>

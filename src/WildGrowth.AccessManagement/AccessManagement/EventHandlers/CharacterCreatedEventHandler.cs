@@ -25,7 +25,7 @@ public class CharacterCreatedEventHandler : INotificationHandler<CharacterCreate
     public Task HandleAsync(CharacterCreatedEvent notification, CancellationToken cancellationToken = default)
     {
         _userAccessRoleRepository.CreateMany(
-            _userAccessRoleFactory.Create(notification)
+            _userAccessRoleFactory.Build(notification)
         );
 
         return Task.CompletedTask;

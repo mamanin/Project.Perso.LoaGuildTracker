@@ -25,7 +25,7 @@ public class GuildRegistrationCreatedEventHandler : INotificationHandler<GuildRe
     public Task HandleAsync(GuildRegistrationCreatedEvent notification, CancellationToken cancellationToken = default)
     {
         _userAccessRoleRepository.CreateMany(
-            _userAccessRoleFactory.Create(notification)
+            _userAccessRoleFactory.Build(notification)
         );
 
         return Task.CompletedTask;
