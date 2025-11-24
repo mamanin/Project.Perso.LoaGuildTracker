@@ -176,10 +176,11 @@ public static class ServiceCollectionExtensions
 
             config
                 .Behavior
-                .RegisterBehavior(typeof(TransactionalOutboxBehavior<,>))
                 .RegisterBehavior(typeof(DiscordEnvelopeBehavior<,>))
-                .RegisterBehavior(typeof(QueueMessageBehavior<,>))
+                .RegisterBehavior(typeof(TransactionalOutboxBehavior<,>))
+                .RegisterBehavior(typeof(DiscordEntityRelationsBehavior<,>))
                 .RegisterBehavior(typeof(DiscordAccessManagementBehavior<,>))
+                .RegisterBehavior(typeof(QueueMessageBehavior<,>))
                 .RegisterBehavior(typeof(EntityAuditTrailBehavior<,>));
 
             config

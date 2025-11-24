@@ -17,9 +17,9 @@
         <PackageReference Include="Aspire.Hosting.Azure.ServiceBus"/>
         <PackageReference Include="Aspire.Hosting.Azure.Storage"/>
         <PackageReference Include="Aspire.Hosting.Azure.WebPubSub"/>
-        <PackageReference Include="Azure.Messaging.ServiceBus" />
-        <PackageReference Include="CommunityToolkit.Aspire.Hosting.Golang" />
-        <PackageReference Include="CommunityToolkit.Aspire.Hosting.NodeJS.Extensions" />
+        <PackageReference Include="Azure.Messaging.ServiceBus"/>
+        <PackageReference Include="CommunityToolkit.Aspire.Hosting.Golang"/>
+        <PackageReference Include="CommunityToolkit.Aspire.Hosting.NodeJS.Extensions"/>
     </ItemGroup>
 
     <ItemGroup>

@@ -11,6 +11,7 @@ namespace WildGrowth.Application.Commands.Abstractions;
 public static class DiscordCommandNames
 {
     public const string RegisterDiscordServer = nameof(RegisterDiscordServer);
+    public const string RegisterDiscordChannel = nameof(RegisterDiscordChannel);
 }
 
 /// <summary>
@@ -21,21 +22,26 @@ public static class DiscordCommandNames
     typeof(RegisterDiscordServerToGuildCommand),
     typeDiscriminator: DiscordCommandNames.RegisterDiscordServer)
 ]
+[JsonDerivedType(
+    typeof(RegisterDiscordChannelToGuildCommand),
+    typeDiscriminator: DiscordCommandNames.RegisterDiscordChannel)
+]
 public abstract class DiscordCommand : IDiscordEnvelopeCommand<DiscordResult>
 {
     /// <inheritdoc />
     public abstract string EventName { get; }
 
-    // TODO: think about how to implement path injection for access options
-    // Easier way would be to only get the userId and the guildId from the table and the rest (eventId ...) if possible send from the command directly by using disc message metadata
     /// <inheritdoc />
-    public abstract AccessCommandOptions? AccessOption { get; }
+    public abstract AccessOptionsObject AccessOption { get; }
 
     /// <inheritdoc />
-    public DiscordCommandMetadata DiscordMetadata { get; init; }
+    public DiscordMetadataObject DiscordMetadata { get; init; }
 
     /// <inheritdoc />
-    public UserCommandMetadata UserMetadata { get; init; }
+    public UserMetadataObject UserMetadata { get; init; }
+
+    /// <inheritdoc />
+    public virtual EntityRelationsObject EntityRelations { get; init; } = new();
 }
 
 /// <summary>
@@ -44,13 +50,17 @@ public abstract class DiscordCommand : IDiscordEnvelopeCommand<DiscordResult>
 public class DiscordCommandValidator : AbstractValidator<DiscordCommand>
 {
     public DiscordCommandValidator(
-        DiscordCommandMetadataValidator discordCommandMetadataValidator,
-        UserCommandMetadataValidator userCommandMetadataValidator)
+        DiscordMetadataObjectValidator discordMetadataObjectValidator,
+        UserMetadataObjectValidator userMetadataObjectValidator,
+        EntityRelationsObjectValidator entityRelationsObjectValidator)
     {
         RuleFor(x => x.DiscordMetadata)
-            .SetValidator(discordCommandMetadataValidator);
+            .SetValidator(discordMetadataObjectValidator);
 
         RuleFor(x => x.UserMetadata)
-            .SetValidator(userCommandMetadataValidator);
+            .SetValidator(userMetadataObjectValidator);
+
+        RuleFor(x => x.EntityRelations)
+            .SetValidator(entityRelationsObjectValidator);
     }
 }

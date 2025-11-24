@@ -1,5 +1,5 @@
 ﻿using System.Collections.Frozen;
-using WildGrowth.AccessManagement.Types;
+using WildGrowth.AccessManagement.Models;
 
 namespace WildGrowth.AccessManagement.Configurations;
 

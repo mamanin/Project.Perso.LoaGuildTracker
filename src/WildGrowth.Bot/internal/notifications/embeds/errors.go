@@ -2,7 +2,7 @@
 
 import (
 	"fmt"
-	"wildgrowth/bot/internal/messaging/constants"
+	"wildgrowth/bot/internal/messaging"
 
 	"github.com/bwmarrin/discordgo"
 )
@@ -16,6 +16,7 @@ const (
 	UnauthorizedError                    // 401 Unauthorized
 	ForbiddenError                       // 403 Forbidden
 	NotFoundError                        // 404 Not Found
+	ConflictError                        // 409 Conflict
 	InternalServerError                  // 500 Internal Server Error
 )
 
@@ -31,31 +32,37 @@ type ErrorMessagePayload struct {
 var errorPayloads = map[ErrorMessageType]ErrorMessagePayload{
 	BadRequestError: {
 		Title: "Bad Request",
-		Emoji: constants.Emoji['🔗'],
+		Emoji: messaging.Emoji['🔗'],
 		Color: 0xa84300,
-		Desc:  "The command was malformed. Check your input and try again.",
+		Desc:  "The command was malformed, check your input and try again.",
 	},
 	UnauthorizedError: {
 		Title: "Unauthorized",
-		Emoji: constants.Emoji['🔒'],
+		Emoji: messaging.Emoji['🔒'],
 		Color: 0xed4245,
 		Desc:  "You need to have an registered account to perform this action.",
 	},
 	ForbiddenError: {
 		Title: "Forbidden",
-		Emoji: constants.Emoji['🛑'],
+		Emoji: messaging.Emoji['🛑'],
 		Color: 0xed4245,
 		Desc:  "You do not have permission to perform this action.",
 	},
 	NotFoundError: {
 		Title: "Not Found",
-		Emoji: constants.Emoji['❓'],
+		Emoji: messaging.Emoji['❓'],
 		Color: 0xed4245,
 		Desc:  "The requested resource could not be found.",
 	},
+	ConflictError: {
+		Title: "Conflict",
+		Emoji: messaging.Emoji['🥈'],
+		Color: 0xed4245,
+		Desc:  "The request could not be completed due to a conflict with the current state of the resource.",
+	},
 	InternalServerError: {
 		Title: "Internal Server Error",
-		Emoji: constants.Emoji['💥'],
+		Emoji: messaging.Emoji['💥'],
 		Color: 0x992d22,
 		Desc:  "An internal error occurred while processing your command. Please try again later.",
 	},

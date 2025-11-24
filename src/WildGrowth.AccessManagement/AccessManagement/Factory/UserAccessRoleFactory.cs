@@ -36,26 +36,26 @@ public class UserAccessRoleFactory : IUserAccessRoleFactory
         {
             UserCreatedEvent e =>
             [
-                UserAccessRole.Create(e.UserId, "/api/users", [Roles.UserDefault]),
-                UserAccessRole.Create(e.UserId, "/api/configs", [Roles.ConfigurationReader]),
-                UserAccessRole.Create(e.UserId, "/api/characters", [Roles.CharacterDefault]),
-                UserAccessRole.Create(e.UserId, "/api/guilds", [Roles.GuildDefault])
+                UserAccessRole.Create(e.UserId, "/wdg/users", [Roles.UserDefault]),
+                UserAccessRole.Create(e.UserId, "/wdg/configs", [Roles.ConfigurationReader]),
+                UserAccessRole.Create(e.UserId, "/wdg/characters", [Roles.CharacterDefault]),
+                UserAccessRole.Create(e.UserId, "/wdg/guilds", [Roles.GuildDefault])
             ],
             CharacterCreatedEvent e =>
             [
-                UserAccessRole.Create(e.UserId, $"/api/characters/{e.CharacterId}", [Roles.CharacterOwner])
+                UserAccessRole.Create(e.UserId, $"/wdg/characters/{e.CharacterId}", [Roles.CharacterOwner])
             ],
             GuildCreatedEvent e =>
             [
-                UserAccessRole.Create(e.UserId, $"/api/guilds/{e.GuildId}", [Roles.GuildOwner, Roles.GuildMember])
+                UserAccessRole.Create(e.UserId, $"/wdg/guilds/{e.GuildId}", [Roles.GuildOwner, Roles.GuildMember])
             ],
             GuildRegistrationCreatedEvent e =>
             [
-                UserAccessRole.Create(e.UserId, $"/api/guilds/{e.GuildId}", [Roles.GuildMember])
+                UserAccessRole.Create(e.UserId, $"/wdg/guilds/{e.GuildId}", [Roles.GuildMember])
             ],
             GuildCharacterRegistrationCreatedEvent e =>
             [
-                UserAccessRole.Create(e.UserId, $"/api/guilds/{e.GuildId}/characters/{e.CharacterId}", [Roles.GuildCharacterOwner])
+                UserAccessRole.Create(e.UserId, $"/wdg/guilds/{e.GuildId}/characters/{e.CharacterId}", [Roles.GuildCharacterOwner])
             ],
             _ => []
         };
@@ -66,7 +66,7 @@ public class UserAccessRoleFactory : IUserAccessRoleFactory
         {
             GuildCharacterRegistrationRemovedEvent e =>
             [
-                $"/api/guilds/{e.GuildId}/characters/{e.CharacterId}".Replace("/", "%2F")
+                $"/wdg/guilds/{e.GuildId}/characters/{e.CharacterId}".Replace("/", "%2F")
             ],
             _ => []
         };

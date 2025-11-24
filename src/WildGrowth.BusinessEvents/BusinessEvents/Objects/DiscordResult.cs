@@ -24,7 +24,7 @@ public class DiscordResult
     /// <remarks>
     ///     Only present if the operation resulted in success.
     /// </remarks>
-    public required DiscordResultPayload Payload { get; init; }
+    public DiscordResultPayload? Payload { get; init; }
 
     /// <summary>
     ///     Private constructor.
@@ -37,7 +37,7 @@ public class DiscordResult
     /// <param name="eventName"></param>
     /// <param name="payload"></param>
     /// <returns></returns>
-    public static DiscordResult Success(string eventName, DiscordResultPayload payload)
+    public static DiscordResult Success(string eventName, DiscordResultPayload? payload = null)
         => new()
         {
             EventName = eventName,

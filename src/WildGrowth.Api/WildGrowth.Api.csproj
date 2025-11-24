@@ -10,7 +10,7 @@
         <PackageReference Include="Azure.Extensions.AspNetCore.DataProtection.Keys"/>
         <PackageReference Include="Azure.Messaging.ServiceBus"/>
         <PackageReference Include="Azure.Messaging.WebPubSub"/>
-        <PackageReference Include="Azure.Monitor.OpenTelemetry.AspNetCore" />
+        <PackageReference Include="Azure.Monitor.OpenTelemetry.AspNetCore"/>
         <PackageReference Include="Azure.Monitor.OpenTelemetry.Exporter"/>
         <PackageReference Include="FluentValidation"/>
         <PackageReference Include="FluentValidation.DependencyInjectionExtensions"/>
@@ -49,7 +49,7 @@
             <DependentUpon>appsettings.json</DependentUpon>
         </Content>
         <Content Update="appsettings.Aspire.json">
-          <DependentUpon>appsettings.json</DependentUpon>
+            <DependentUpon>appsettings.json</DependentUpon>
         </Content>
     </ItemGroup>
 

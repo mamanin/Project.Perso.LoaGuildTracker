@@ -1,4 +1,4 @@
-﻿using WildGrowth.AccessManagement.Types;
+﻿using WildGrowth.AccessManagement.Models;
 using WildGrowth.Application.Commands;
 using WildGrowth.Application.Models.Responses;
 using WildGrowth.Application.Queries;

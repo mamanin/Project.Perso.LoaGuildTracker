@@ -1,4 +1,4 @@
-﻿namespace WildGrowth.AccessManagement.Types;
+﻿namespace WildGrowth.AccessManagement.Models;
 
 /// <summary>
 ///     Enum to define the action type.

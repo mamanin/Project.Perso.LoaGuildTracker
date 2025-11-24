@@ -6,7 +6,7 @@ namespace WildGrowth.Application.Commands.Abstractions.Objects;
 /// <summary>
 ///     User metadata for handling the <see cref="IDiscordEnvelopeCommand{TResult}" />.
 /// </summary>
-public readonly struct UserCommandMetadata
+public readonly struct UserMetadataObject
 {
     /// <summary>
     ///     Identifier of the user.
@@ -31,11 +31,11 @@ public readonly struct UserCommandMetadata
 }
 
 /// <summary>
-///     Validator for the <see cref="UserCommandMetadata"/>.
+///     Validator for the <see cref="UserMetadataObject"/>.
 /// </summary>
-public class UserCommandMetadataValidator : AbstractValidator<UserCommandMetadata>
+public class UserMetadataObjectValidator : AbstractValidator<UserMetadataObject>
 {
-    public UserCommandMetadataValidator()
+    public UserMetadataObjectValidator()
     {
         RuleFor(x => x.Id)
             .NotEmpty();

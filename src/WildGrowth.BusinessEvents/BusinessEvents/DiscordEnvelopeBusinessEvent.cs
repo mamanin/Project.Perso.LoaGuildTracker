@@ -35,7 +35,7 @@ public class DiscordEnvelopeBusinessEvent : NotificationEvent
     /// <remarks>
     ///     Only present if the operation was successful.
     /// </remarks>
-    public required DiscordResultPayload Payload { get; init; }
+    public DiscordResultPayload? Payload { get; init; }
 
     /// <summary>
     ///     Creates a new <see cref="DiscordEnvelopeBusinessEvent"/> from the given metadata and payload.
@@ -69,7 +69,7 @@ public class DiscordEnvelopeBusinessEvent : NotificationEvent
     public static DiscordEnvelopeBusinessEvent CreateFromErrorCode(
         DiscordMetadata discordMetadata,
         UserMetadata userMetadata,
-        DiscordErrorCodes errorCode = DiscordErrorCodes.InternalServerError)
+        DiscordErrorCodes errorCode)
         => new()
         {
             _eventName = EventNames.Error,

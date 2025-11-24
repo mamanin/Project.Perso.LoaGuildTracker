@@ -4,8 +4,7 @@ import (
 	"context"
 	"fmt"
 	"wildgrowth/bot/internal/messaging"
-	"wildgrowth/bot/internal/messaging/constants"
-	"wildgrowth/bot/internal/messaging/embeds"
+	"wildgrowth/bot/internal/notifications/embeds"
 	"wildgrowth/bot/internal/observability"
 
 	"github.com/bwmarrin/discordgo"
@@ -16,6 +15,13 @@ const (
 	RegisterServerCommandName = "register-server"
 )
 
+var (
+	rs registerServerHandler
+)
+
+// registerServerHandler handles the registration of a Discord server.
+type registerServerHandler struct{}
+
 // RegisterServerPayload defines the payload for the register server command.
 type RegisterServerPayload struct {
 	SharedCode uuid.UUID `json:"SharedCode"`
@@ -23,22 +29,27 @@ type RegisterServerPayload struct {
 
 // RegisterServerCommand handles the registration of a server using a shared code.
 func RegisterServerCommand(ctx context.Context, s *discordgo.Session, m *discordgo.MessageCreate, p *messaging.Publisher, log observability.Logger, args []string) {
-	sharedCode, err := uuid.Parse(args[0])
-	if err != nil || sharedCode == uuid.Nil {
-		log.Info("Invalid command send by user: '%s'", m.Author.Username)
-
-		if _, err = s.ChannelMessageSendEmbed(m.ChannelID, newHelperMessage()); err != nil {
+	if len(args) == 0 {
+		if _, err := s.ChannelMessageSendEmbed(m.ChannelID, rs.newHelperMessage()); err != nil {
 			log.Error(err, "Failed to send error message for %s: %v", embeds.BadRequestError, err)
 		}
 		return
 	}
 
-	ms, err := s.ChannelMessageSendEmbed(m.ChannelID, newInProgressMessage())
+	sc, err := uuid.Parse(args[0])
+	if err != nil || sc == uuid.Nil {
+		if _, err = s.ChannelMessageSendEmbed(m.ChannelID, rs.newHelperMessage()); err != nil {
+			log.Error(err, "Failed to send error message for %s: %v", embeds.BadRequestError, err)
+		}
+		return
+	}
+
+	ms, err := s.ChannelMessageSendEmbed(m.ChannelID, rs.newInProgressMessage())
 	if err != nil {
 		log.Error(err, "Failed to send %s message: %v", RegisterServerCommandName, err)
 	}
 
-	if err = p.SendMessage(ctx, newCommandEvent(m, sharedCode, ms)); err != nil {
+	if err = p.SendMessage(ctx, rs.newCommandEvent(m, sc, ms)); err != nil {
 		log.Error(err, "Failed to send %s message to queue: %v", RegisterServerCommandName, err)
 
 		if _, err = s.ChannelMessageEditEmbed(m.ChannelID, ms.ID, embeds.NewEmbedError(embeds.InternalServerError, "")); err != nil {
@@ -51,34 +62,34 @@ func RegisterServerCommand(ctx context.Context, s *discordgo.Session, m *discord
 }
 
 // newHelperMessage creates an embed message to help users with the correct command usage.
-func newHelperMessage() *discordgo.MessageEmbed {
+func (registerServerHandler) newHelperMessage() *discordgo.MessageEmbed {
 	return embeds.NewEmbedError(
 		embeds.BadRequestError,
 		fmt.Sprintf("!%s <shared-code>", RegisterServerCommandName),
 		&discordgo.MessageEmbedField{
-			Name:  fmt.Sprintf("%s Command usage :", constants.Emoji['📜']),
+			Name:  fmt.Sprintf("%s Command usage :", messaging.Emoji['📜']),
 			Value: fmt.Sprintf("The %s command requires a valid shared code as an argument, it must be in UUID format.", RegisterServerCommandName),
 		},
 		&discordgo.MessageEmbedField{
-			Name:  fmt.Sprintf("%s Command example :", constants.Emoji['💡']),
+			Name:  fmt.Sprintf("%s Command example :", messaging.Emoji['💡']),
 			Value: fmt.Sprintf("!%s %s", RegisterServerCommandName, uuid.Nil),
 		},
 	)
 }
 
 // newInProgressMessage creates an embed message indicating that the server registration is in progress.
-func newInProgressMessage() *discordgo.MessageEmbed {
+func (registerServerHandler) newInProgressMessage() *discordgo.MessageEmbed {
 	return &discordgo.MessageEmbed{
-		Title: fmt.Sprintf("%s Server registration in progress...", constants.Emoji['⏳']),
+		Title: fmt.Sprintf("%s Server registration in progress...", messaging.Emoji['⏳']),
 		Color: 0x3498db,
 	}
 }
 
 // newCommandEvent constructs a new event message for registering a server.
-func newCommandEvent(m *discordgo.MessageCreate, sharedCode uuid.UUID, ms *discordgo.Message) *messaging.EventMessage[RegisterServerPayload] {
+func (registerServerHandler) newCommandEvent(m *discordgo.MessageCreate, sc uuid.UUID, ms *discordgo.Message) *messaging.EventMessage[RegisterServerPayload] {
 	return &messaging.EventMessage[RegisterServerPayload]{
 		MessageEnvelope: messaging.MessageEnvelope{
-			EventName: constants.RegisterDiscordServerEventName,
+			EventName: messaging.RegisterDiscordServerEventName,
 			DiscordMetadata: messaging.DiscordMetadata{
 				ServerId:  m.GuildID,
 				ChannelId: m.ChannelID,
@@ -90,7 +101,7 @@ func newCommandEvent(m *discordgo.MessageCreate, sharedCode uuid.UUID, ms *disco
 			},
 		},
 		Payload: RegisterServerPayload{
-			SharedCode: sharedCode,
+			SharedCode: sc,
 		},
 	}
 }

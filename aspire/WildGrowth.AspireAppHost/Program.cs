@@ -9,7 +9,7 @@ var azClientSecret = builder
 // Add Service Bus
 var serviceBus = builder
     .AddAzureServiceBus("wdglocalsbn")
-    .RunAsEmulator(c => c.WithLifetime(ContainerLifetime.Persistent));
+    .RunAsEmulator(e => e.WithLifetime(ContainerLifetime.Persistent));
 
 serviceBus.AddServiceBusQueue("characters-tracker-reset");
 serviceBus.AddServiceBusQueue("event-notify");

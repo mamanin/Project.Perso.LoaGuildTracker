@@ -1,5 +1,5 @@
 ﻿using System.Collections.Frozen;
-using WildGrowth.AccessManagement.Types;
+using WildGrowth.AccessManagement.Models;
 using WildGrowth.Constants;
 
 namespace WildGrowth.AccessManagement.Configurations;
@@ -90,6 +90,9 @@ public static class RolesPermissionsConfiguration
                     },
                     {
                         Permissions.GuildRegister, [ActionType.Create]
+                    },
+                    {
+                        Permissions.GuildRegisterDiscordServer, [ActionType.Create]
                     }
                 }
             },
@@ -101,6 +104,9 @@ public static class RolesPermissionsConfiguration
                     },
                     {
                         Permissions.GuildCharacter, [ActionType.Delete]
+                    },
+                    {
+                        Permissions.GuildRegisterDiscordChannel, [ActionType.Update]
                     }
                 }
             },

@@ -1,6 +1,6 @@
 ﻿using WildGrowth.AccessManagement.Configurations;
+using WildGrowth.AccessManagement.Models;
 using WildGrowth.AccessManagement.Services;
-using WildGrowth.AccessManagement.Types;
 using WildGrowth.Application.Models.Exceptions;
 using WildGrowth.Utils;
 

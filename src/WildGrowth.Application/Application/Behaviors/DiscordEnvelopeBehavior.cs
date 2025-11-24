@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using FluentValidation;
 using WildGrowth.Application.Commands.Abstractions;
 using WildGrowth.Application.Models.Exceptions;
 using WildGrowth.BusinessEvents;
@@ -37,20 +37,21 @@ public class DiscordEnvelopeBehavior<TCommand, TResult> : PipelineBehavior<TComm
         => await _eventNotificationSenderService.SendMessageAsync(
             exception switch
             {
-                DiscordException de
-                    => DiscordEnvelopeBusinessEvent.CreateFromErrorCode(
-                        request.DiscordMetadata.GetMetadata(),
-                        request.UserMetadata.GetMetadata(),
-                        de.ErrorCode
-                    ),
-                ValidationException
-                    => DiscordEnvelopeBusinessEvent.CreateFromErrorCode(
-                        request.DiscordMetadata.GetMetadata(),
-                        request.UserMetadata.GetMetadata(),
-                        DiscordErrorCodes.InvalidArgument
-                    ),
-                _
-                    => DiscordEnvelopeBusinessEvent.CreateFromErrorCode(request.DiscordMetadata.GetMetadata(), request.UserMetadata.GetMetadata())
+                DiscordException de => DiscordEnvelopeBusinessEvent.CreateFromErrorCode(
+                    request.DiscordMetadata.GetMetadata(),
+                    request.UserMetadata.GetMetadata(),
+                    de.ErrorCode
+                ),
+                ValidationException => DiscordEnvelopeBusinessEvent.CreateFromErrorCode(
+                    request.DiscordMetadata.GetMetadata(),
+                    request.UserMetadata.GetMetadata(),
+                    DiscordErrorCodes.InvalidArgument
+                ),
+                _ => DiscordEnvelopeBusinessEvent.CreateFromErrorCode(
+                    request.DiscordMetadata.GetMetadata(),
+                    request.UserMetadata.GetMetadata(),
+                    DiscordErrorCodes.InternalServerError
+                )
             },
             cancellationToken
         );

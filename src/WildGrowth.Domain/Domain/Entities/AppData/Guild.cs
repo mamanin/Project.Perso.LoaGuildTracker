@@ -86,4 +86,16 @@ public record Guild : DocumentEntity
             ServerId = DiscordRelation.ServerId
         });
     }
+
+    /// <summary>
+    ///     Register the Discord channel for the <see cref="Guid"/>.
+    /// </summary>
+    /// <param name="channelId"></param>
+    /// <exception cref="InvalidOperationException"></exception>
+    public void RegisterDiscordChannel(string channelId)
+    {
+        ArgumentNullException.ThrowIfNull(DiscordRelation);
+
+        DiscordRelation.ChannelId = channelId;
+    }
 }

@@ -1,5 +1,5 @@
 ﻿using WildGrowth.AccessManagement.Configurations;
-using WildGrowth.AccessManagement.Types;
+using WildGrowth.AccessManagement.Models;
 using WildGrowth.AccessManagement.Utils;
 using WildGrowth.Repositories.Tables;
 
@@ -52,6 +52,7 @@ public class AuthenticationService : IAuthenticationService
                                 .Select(m => m.Value)
                         )
                     )
+                    .Replace("/api/", "/wdg/")
                     .Replace("/", "%2F"))
                 .ToArray(),
             cancellationToken

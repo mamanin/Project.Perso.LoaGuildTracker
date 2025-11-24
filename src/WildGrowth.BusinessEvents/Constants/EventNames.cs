@@ -13,5 +13,6 @@ public static class EventNames
 
     // Discord related event names
     public const string DiscordServerRegistrationCreated = nameof(DiscordServerRegistrationCreated);
+    public const string DiscordChannelRegistrationCreated = nameof(DiscordChannelRegistrationCreated);
     public const string Error = nameof(Error);
 }

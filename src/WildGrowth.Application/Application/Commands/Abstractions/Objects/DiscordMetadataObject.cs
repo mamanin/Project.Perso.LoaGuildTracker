@@ -6,7 +6,7 @@ namespace WildGrowth.Application.Commands.Abstractions.Objects;
 /// <summary>
 ///     Discord metadata for handling the <see cref="IDiscordEnvelopeCommand{TResult}" />.
 /// </summary>
-public readonly struct DiscordCommandMetadata
+public readonly struct DiscordMetadataObject
 {
     /// <summary>
     ///     The target server ID.
@@ -37,11 +37,11 @@ public readonly struct DiscordCommandMetadata
 }
 
 /// <summary>
-///     Validator for the <see cref="DiscordCommandMetadata"/>.
+///     Validator for the <see cref="DiscordMetadataObject"/>.
 /// </summary>
-public class DiscordCommandMetadataValidator : AbstractValidator<DiscordCommandMetadata>
+public class DiscordMetadataObjectValidator : AbstractValidator<DiscordMetadataObject>
 {
-    public DiscordCommandMetadataValidator()
+    public DiscordMetadataObjectValidator()
     {
         RuleFor(x => x.ServerId)
             .NotEmpty();

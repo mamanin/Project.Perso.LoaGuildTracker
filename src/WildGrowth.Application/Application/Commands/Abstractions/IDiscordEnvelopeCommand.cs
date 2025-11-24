@@ -1,4 +1,5 @@
-﻿using WildGrowth.Application.Behaviors;
+﻿using Newtonsoft.Json;
+using WildGrowth.Application.Behaviors;
 using WildGrowth.Application.Commands.Abstractions.Objects;
 using WildGrowth.BusinessEvents.Objects;
 
@@ -18,15 +19,24 @@ public interface IDiscordEnvelopeCommand<out TResult> : IQueueMessageCommand<TRe
     /// <summary>
     ///     Access options to access ressource.
     /// </summary>
-    AccessCommandOptions? AccessOption { get; }
+    AccessOptionsObject AccessOption { get; }
 
     /// <summary>
     ///     Discord metadata for routing the event.
     /// </summary>
-    DiscordCommandMetadata DiscordMetadata { get; init; }
+    DiscordMetadataObject DiscordMetadata { get; init; }
 
     /// <summary>
     ///     Metadata about the user who triggered the event.
     /// </summary>
-    UserCommandMetadata UserMetadata { get; init; }
+    UserMetadataObject UserMetadata { get; init; }
+
+    /// <summary>
+    ///     Entity relations for the command.
+    /// </summary>
+    /// <remarks>
+    ///     Injected in the <see cref="DiscordEntityRelationsBehavior{TCommand,TResult}"/>.
+    /// </remarks>
+    [JsonIgnore]
+    EntityRelationsObject EntityRelations { get; init; }
 }

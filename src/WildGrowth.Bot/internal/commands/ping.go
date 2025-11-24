@@ -2,7 +2,7 @@
 
 import (
 	"fmt"
-	"wildgrowth/bot/internal/messaging/constants"
+	"wildgrowth/bot/internal/messaging"
 	"wildgrowth/bot/internal/observability"
 
 	"github.com/bwmarrin/discordgo"
@@ -14,7 +14,7 @@ const (
 
 // PingCommand responds with "Pong!" and mentions the user who invoked the command.
 func PingCommand(s *discordgo.Session, m *discordgo.MessageCreate, log observability.Logger) {
-	content := fmt.Sprintf("%s Pong! <@%s>", constants.Emoji['🏓'], m.Author.ID)
+	content := fmt.Sprintf("%s Pong! <@%s>", messaging.Emoji['🏓'], m.Author.ID)
 
 	_, err := s.ChannelMessageSend(m.ChannelID, content)
 	if err != nil {
