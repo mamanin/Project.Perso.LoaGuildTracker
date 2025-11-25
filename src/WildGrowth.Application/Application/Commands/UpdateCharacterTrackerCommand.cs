@@ -4,9 +4,9 @@ using WildGrowth.Application.Commands.Abstractions;
 using WildGrowth.Application.Models.Exceptions;
 using WildGrowth.Application.Models.Requests;
 using WildGrowth.Core.Mapper;
-using WildGrowth.Core.Mapper.Extensions;
 using WildGrowth.Core.Mediator;
 using WildGrowth.Core.Mediator.Models;
+using WildGrowth.Domain.Entities.Abstractions.Types;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.AppData.Objects;
 using WildGrowth.Repositories.AppData;
@@ -71,9 +71,14 @@ public class UpdateCharacterTrackerCommandHandler : ICommandHandler<UpdateCharac
         if (character is null)
             throw new NotFoundException(nameof(Character), command.CharacterId);
 
-        character.UpdateTracker(
-            command.Body.MapTo<TrackerItem>(_mapperProvider)
+        var item = TrackerItem.Create(
+            command.Body.RaidType,
+            (RaidProgress)command.Body.Progress,
+            command.Body.Mode,
+            command.Body.Gate
         );
+
+        character.UpdateTracker(item);
 
         return Unit.Value;
     }

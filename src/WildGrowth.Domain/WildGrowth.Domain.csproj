@@ -1,11 +1,11 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-    <ItemGroup>
-        <PackageReference Include="Azure.Data.Tables"/>
-    </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Azure.Data.Tables"/>
+  </ItemGroup>
 
-    <ItemGroup>
-        <ProjectReference Include="..\WildGrowth.Core\WildGrowth.Core.csproj"/>
-    </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\WildGrowth.Core\WildGrowth.Core.csproj"/>
+  </ItemGroup>
 
 </Project>

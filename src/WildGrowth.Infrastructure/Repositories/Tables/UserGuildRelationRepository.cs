@@ -48,7 +48,7 @@ public class UserGuildRelationRepository : IUserGuildRelationRepository
             .ToDictionaryAsync(
                 x => x.GuildId,
                 x => x.GuildName,
-                cancellationToken
+                cancellationToken: cancellationToken
             );
 
     /// <inheritdoc />

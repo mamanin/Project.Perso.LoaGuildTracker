@@ -21,17 +21,14 @@ public class CreateCharacterRequestValidator : AbstractValidator<CreateCharacter
     public CreateCharacterRequestValidator(IClassRepository classRepository)
     {
         RuleFor(x => x.Name)
-            .NotNull()
             .NotEmpty()
             .Matches("^[a-zA-Z]+$");
 
         RuleFor(x => x.ClassType)
-            .NotNull()
             .NotEmpty()
             .MustAsync(classRepository.ExistsAsync);
 
         RuleFor(x => x.ILvl)
-            .NotNull()
             .NotEmpty()
             .Must(x => float.TryParse(x, out _));
     }

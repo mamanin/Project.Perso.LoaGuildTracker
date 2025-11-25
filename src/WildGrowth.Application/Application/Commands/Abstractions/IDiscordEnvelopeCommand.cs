@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+﻿using System.Text.Json.Serialization;
 using WildGrowth.Application.Behaviors;
 using WildGrowth.Application.Commands.Abstractions.Objects;
 using WildGrowth.BusinessEvents.Objects;

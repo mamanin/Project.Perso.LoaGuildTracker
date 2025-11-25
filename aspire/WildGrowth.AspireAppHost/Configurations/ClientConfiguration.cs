@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿using Aspire.Hosting.JavaScript;
+using Microsoft.Extensions.Configuration;
 
 namespace WildGrowth.Configurations;
 
@@ -18,7 +19,7 @@ public static class ClientConfiguration
     /// <param name="builder"></param>
     /// <param name="configuration"></param>
     /// <returns></returns>
-    public static IResourceBuilder<NodeAppResource> ConfigureDefaultEnvironment(this IResourceBuilder<NodeAppResource> builder, IConfiguration configuration)
+    public static IResourceBuilder<ViteAppResource> ConfigureDefaultEnvironment(this IResourceBuilder<ViteAppResource> builder, IConfiguration configuration)
         => builder
             .WithEnvironment("VITE_AUTH_CLIENT_ID", configuration[$"{ClientConfigurationKey}:Auth:ClientId"])
             .WithEnvironment("VITE_AUTH_DOMAIN", configuration[$"{ClientConfigurationKey}:Auth:Domain"])

@@ -1,8 +1,8 @@
 ﻿using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.OpenApi;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 
-namespace WildGrowth.Configuration.Transformer;
+namespace WildGrowth.Configuration.Transformers;
 
 /// <summary>
 ///     Transforms an OpenAPI document to include a "Bearer" security scheme if it is supported by the authentication scheme provider.
@@ -20,44 +20,34 @@ public class BearerSecuritySchemeTransformer(IAuthenticationSchemeProvider authe
     {
         var authenticationSchemes = await authenticationSchemeProvider.GetAllSchemesAsync();
 
-        if (authenticationSchemes.All(authScheme => authScheme.Name is not Microsoft.Identity.Web.Constants.Bearer))
-            return;
-
-        var securitySchema =
-            new OpenApiSecurityScheme
-            {
-                Type = SecuritySchemeType.OAuth2,
-                Scheme = Microsoft.Identity.Web.Constants.Bearer,
-                BearerFormat = "JWT",
-                Flows = new OpenApiOAuthFlows
-                {
-                    AuthorizationCode = new OpenApiOAuthFlow()
-                }
-            };
-
-        var securityRequirement = new OpenApiSecurityRequirement
+        if (authenticationSchemes.Any(authScheme => authScheme.Name == Microsoft.Identity.Web.Constants.Bearer))
         {
-            {
+            var securitySchema =
                 new OpenApiSecurityScheme
                 {
-                    Reference = new OpenApiReference
+                    Type = SecuritySchemeType.OAuth2,
+                    Scheme = Microsoft.Identity.Web.Constants.Bearer,
+                    BearerFormat = "JWT",
+                    Flows = new OpenApiOAuthFlows
                     {
-                        Id = Microsoft.Identity.Web.Constants.Bearer,
-                        Type = ReferenceType.SecurityScheme,
-                    },
-                },
-                []
-            }
-        };
-        document.SecurityRequirements.Add(securityRequirement);
-        document.Components = new OpenApiComponents
-        {
-            SecuritySchemes = new Dictionary<string, OpenApiSecurityScheme>
+                        AuthorizationCode = new OpenApiOAuthFlow()
+                    }
+                };
+
+            var securityRequirement = new OpenApiSecurityRequirement
             {
+                [new OpenApiSecuritySchemeReference(Microsoft.Identity.Web.Constants.Bearer, document)] = []
+            };
+            document.Security = [securityRequirement];
+            document.Components = new OpenApiComponents
+            {
+                SecuritySchemes = new Dictionary<string, IOpenApiSecurityScheme>
                 {
-                    Microsoft.Identity.Web.Constants.Bearer, securitySchema
+                    {
+                        Microsoft.Identity.Web.Constants.Bearer, securitySchema
+                    }
                 }
-            }
-        };
+            };
+        }
     }
 }

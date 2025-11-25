@@ -5,7 +5,6 @@ using WildGrowth.Application.Models.Exceptions;
 using WildGrowth.Application.Models.Requests;
 using WildGrowth.Application.Models.Requests.Abstractions;
 using WildGrowth.Core.Mapper;
-using WildGrowth.Core.Mapper.Extensions;
 using WildGrowth.Core.Mediator;
 using WildGrowth.Core.Mediator.Models;
 using WildGrowth.Domain.Entities.AppData;
@@ -68,9 +67,12 @@ public class UpdateUserRaidPreferencesCommandHandler : ICommandHandler<UpdateUse
         if (user is null)
             throw new NotFoundException(nameof(User), command.UserId);
 
-        user.UpdatePreferences(
-            command.Body.MapTo<RaidPreference>(_mapperProvider)
+        var preference = RaidPreference.Create(
+            command.Body.RaidType,
+            command.Body.IsHidden
         );
+
+        user.UpdatePreference(preference);
 
         return Unit.Value;
     }

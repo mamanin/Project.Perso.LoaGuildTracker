@@ -1,0 +1,24 @@
+<Solution>
+  <Folder Name="/solution-items/">
+    <File Path="Directory.Build.props"/>
+    <File Path="Directory.Packages.props"/>
+    <File Path="README.md"/>
+  </Folder>
+  <Folder Name="/aspire/">
+    <Project Path="aspire/WildGrowth.AspireAppHost/WildGrowth.AspireAppHost.csproj"/>
+    <Project Path="aspire/WildGrowth.ServiceDefaults/WildGrowth.ServiceDefaults.csproj"/>
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/WildGrowth.AccessManagement/WildGrowth.AccessManagement.csproj"/>
+    <Project Path="src/WildGrowth.Api/WildGrowth.Api.csproj"/>
+    <Project Path="src/WildGrowth.Application/WildGrowth.Application.csproj"/>
+    <Project Path="src/WildGrowth.BusinessEvents/WildGrowth.BusinessEvents.csproj"/>
+    <Project Path="src/WildGrowth.Core/WildGrowth.Core.csproj"/>
+    <Project Path="src/WildGrowth.Domain/WildGrowth.Domain.csproj"/>
+    <Project Path="src/WildGrowth.Infrastructure/WildGrowth.Infrastructure.csproj"/>
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WildGrowth.Core.Tests/WildGrowth.Core.Tests.csproj"/>
+    <Project Path="tests/WildGrowth.Tests.Tools/WildGrowth.Tests.Tools.csproj"/>
+  </Folder>
+</Solution>

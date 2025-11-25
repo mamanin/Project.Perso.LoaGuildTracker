@@ -14,10 +14,9 @@ Where:
   - `🧹 chore` for maintenance tasks
   - `🧪 test` for adding or updating tests
   - `📝 docs` for documentation changes
-- `[scope]` is an optional component that specifies the area of the codebase affected
-  - `api` for API-related changes
-  - `client` for client-side changes
-  - `bot` for bot-related changes
-  - `infra` for infrastructure-related changes
-  - `core` for mixed or general changes
+- `[scope]` component that specifies the buisness project affected by the changes, for example:
+  - `guild` for guild-related changes
+  - `tracker` for tracker-related changes
+  - `events` for event-related changes
+  - `tech` for technical changes that do not affect business logic
 - `[short description]` is a brief summary of the changes made in the pull request, it must be concise and descriptive.

@@ -1,16 +1,7 @@
 # WildGrowth API Build Pipeline
 # This pipeline builds and tests the API components when changes are made to the codebase
 
-trigger:
-  branches:
-    include:
-      - main # Run on changes to the main branch
-  paths:
-    include:
-      - "src/**"
-      - "tests/**"
-      - "Directory.Build.props"
-      - "Directory.Packages.props"
+trigger: none
 
 pool:
   vmImage: "ubuntu-22.04"
@@ -19,9 +10,9 @@ variables:
   # Release configuration for optimized builds
   buildConfiguration: "Release"
   # .NET SDK version for building the application
-  dotnetVersion: "9.0.x"
+  dotnetVersion: "10.0.x"
   # Main solution file path
-  solution: "WildGrowth.sln"
+  solution: "WildGrowth.slnx"
   # Node.js version for frontend builds
   nodeVersion: "24.x"
   # Path to the frontend client project

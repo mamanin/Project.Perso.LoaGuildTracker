@@ -45,7 +45,7 @@ public class GuildCharacterRelationRepository : IGuildCharacterRelationRepositor
             .ToDictionaryAsync(
                 x => x.CharacterId,
                 x => x.CharacterName,
-                cancellationToken
+                cancellationToken: cancellationToken
             );
 
     /// <inheritdoc />

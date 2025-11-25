@@ -514,7 +514,6 @@ dotnet_style_qualification_for_field = false : suggestion
 dotnet_style_qualification_for_method = false : suggestion
 dotnet_style_qualification_for_property = false : suggestion
 dotnet_style_require_accessibility_modifiers = for_non_interface_members : suggestion
-file_header_template = 
 fsharp_align_function_signature_to_indentation = false
 fsharp_alternative_long_member_definitions = false
 fsharp_indent_on_try_with = false
@@ -4080,6 +4079,11 @@ indent_size = 2
 [{*.http,*.rest}]
 indent_style = space
 indent_size = 0
+
+[*.{props,csproj,slnx,sln}]
+indent_style = space
+indent_size = 2
+tab_width = 2
 
 [*.{js,ts,css,scss,sass,less,tsx,jsx}]
 indent_style = space

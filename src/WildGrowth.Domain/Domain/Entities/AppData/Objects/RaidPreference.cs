@@ -16,4 +16,17 @@ public class RaidPreference
     ///     If the raid is hidden in the user interface.
     /// </summary>
     public bool IsHidden { get; init; }
+
+    /// <summary>
+    ///     Creates a new instance of <see cref="RaidPreference"/>.
+    /// </summary>
+    /// <param name="raidType"></param>
+    /// <param name="isHidden"></param>
+    /// <returns></returns>
+    public static RaidPreference Create(string raidType, bool isHidden)
+        => new()
+        {
+            RaidType = raidType,
+            IsHidden = isHidden
+        };
 }

@@ -1,20 +1,19 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-    <ItemGroup>
-        <PackageReference Include="Azure.Messaging.ServiceBus"/>
-        <PackageReference Include="Microsoft.EntityFrameworkCore"/>
-        <PackageReference Include="Microsoft.EntityFrameworkCore.Cosmos"/>
-        <PackageReference Include="Microsoft.Extensions.Caching.Hybrid"/>
-        <PackageReference Include="Microsoft.Extensions.Logging"/>
-        <PackageReference Include="Quartz"/>
-        <PackageReference Include="Riok.Mapperly"/>
-        <PackageReference Include="System.Linq.Async"/>
-    </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Azure.Messaging.ServiceBus"/>
+    <PackageReference Include="Microsoft.EntityFrameworkCore"/>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Cosmos"/>
+    <PackageReference Include="Microsoft.Extensions.Caching.Hybrid"/>
+    <PackageReference Include="Microsoft.Extensions.Logging"/>
+    <PackageReference Include="Quartz"/>
+    <PackageReference Include="Riok.Mapperly"/>
+  </ItemGroup>
 
-    <ItemGroup>
-        <ProjectReference Include="..\WildGrowth.AccessManagement\WildGrowth.AccessManagement.csproj"/>
-        <ProjectReference Include="..\WildGrowth.Application\WildGrowth.Application.csproj"/>
-        <ProjectReference Include="..\WildGrowth.Domain\WildGrowth.Domain.csproj"/>
-    </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\WildGrowth.AccessManagement\WildGrowth.AccessManagement.csproj"/>
+    <ProjectReference Include="..\WildGrowth.Application\WildGrowth.Application.csproj"/>
+    <ProjectReference Include="..\WildGrowth.Domain\WildGrowth.Domain.csproj"/>
+  </ItemGroup>
 
 </Project>

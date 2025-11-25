@@ -34,7 +34,7 @@ variables:
 
   # Main solution file path
   - name: solution
-    value: "WildGrowth.sln"
+    value: "WildGrowth.slnx"
   # Path to API project
   - name: apiProjectPath
     value: "src/WildGrowth.Api/WildGrowth.Api.csproj"

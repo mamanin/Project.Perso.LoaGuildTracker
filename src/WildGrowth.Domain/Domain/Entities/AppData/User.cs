@@ -66,6 +66,6 @@ public record User : DocumentEntity
     ///     Update the raid preferences of the <see cref="User"/>.
     /// </summary>
     /// <param name="preference"></param>
-    public void UpdatePreferences(RaidPreference preference)
+    public void UpdatePreference(RaidPreference preference)
         => Preferences.UpdateRaidPreference(preference);
 }
