@@ -16,5 +16,5 @@ public abstract class BusinessEvent
     ///     Timestamp of the event.
     /// </summary>
     [JsonPropertyName("_ts")]
-    public DateTimeOffset? Timestamp { get; private set; } = DateTimeOffset.Now;
+    public long Timestamp { get; private set; } = DateTimeOffset.Now.ToUnixTimeSeconds();
 }

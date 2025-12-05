@@ -1,0 +1,41 @@
+# WildGrowth Infrastructure CI Pipeline
+# This pipeline validates Bicep infrastructure-as-code files when changes are made
+
+trigger: none
+
+pool:
+  vmImage: "ubuntu-22.04"
+
+variables:
+  # Variable group containing shared secrets
+  - group: loawdg
+
+  # Azure deployment region
+  - name: location
+    value: "France Central"
+  # Infrastructure as Code template path
+  - name: bicepFilePath
+    value: "eng/WildGrowth.IaC/deploy-infra.bicep"
+  # Unique identifier for this deployment
+  - name: deploymentName
+    value: "ReleaseInfra-$(Build.BuildId)"
+
+
+stages:
+  - stage: ValidateInfrastructure
+    displayName: "Validate Infrastructure as Code"
+    jobs:
+      # Execute the infrastructure validation job
+      - template: jobs/build-infra.job.yml
+        parameters:
+          deploymentName: $(deploymentName)
+          subscriptionId: $(subscriptionId)
+          resourceGroupName: $(resourceGroupName)
+          location: $(location)
+          bicepFilePath: $(bicepFilePath)
+          azureSubscription: $(armServiceConnectionName)
+          overrideParameters: >-
+            -tenantId "$(b2cAuthenticationTenantId)"
+            -backendClientId "$(b2cAuthenticationBackendClientId)"
+            -frontendClientId "$(b2cAuthenticationFrontendClientId)"
+            -discordToken "$(discordToken)"

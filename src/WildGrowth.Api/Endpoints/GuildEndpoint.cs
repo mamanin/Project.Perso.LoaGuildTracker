@@ -91,11 +91,11 @@ public class GuildEndpoint : IEndpoint
                         cancellationToken
                     );
 
-                    return Results.Created(string.Empty, result);
+                    return Results.Ok(result);
                 })
             .Authorize(Permissions.GuildCode)
             .Validate<GetGuildSharedCodeQuery>()
-            .Produces<GuildSharedCodeResponse>(StatusCodes.Status201Created)
+            .Produces<GuildSharedCodeResponse>()
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status404NotFound)
@@ -194,7 +194,14 @@ public class GuildEndpoint : IEndpoint
                         cancellationToken
                     );
 
-                    return Results.Created(string.Empty, result);
+                    return Results.CreatedAtRoute(
+                        nameof(GetGuildQuery),
+                        new
+                        {
+                            GuildId = result.Id
+                        },
+                        result
+                    );
                 })
             .InjectObjectId()
             .Authorize(Permissions.Guild)
@@ -220,7 +227,14 @@ public class GuildEndpoint : IEndpoint
                         cancellationToken
                     );
 
-                    return Results.Created(string.Empty, result);
+                    return Results.CreatedAtRoute(
+                        nameof(GetGuildQuery),
+                        new
+                        {
+                            GuildId = result.Id
+                        },
+                        result
+                    );
                 })
             .InjectObjectId()
             .Authorize(Permissions.GuildRegister)
@@ -242,12 +256,19 @@ public class GuildEndpoint : IEndpoint
                     CancellationToken cancellationToken = default
                 ) =>
                 {
-                    await bus.InvokeAsync<RefreshGuildSharedCodeCommand, Unit>(
+                    var guildId = await bus.InvokeAsync<RefreshGuildSharedCodeCommand, Guid>(
                         query,
                         cancellationToken
                     );
 
-                    return Results.Created();
+
+                    return Results.CreatedAtRoute(
+                        nameof(GetGuildSharedCodeQuery),
+                        new
+                        {
+                            GuildId = guildId
+                        }
+                    );
                 })
             .Authorize(Permissions.GuildCode)
             .Validate<RefreshGuildSharedCodeCommand>()

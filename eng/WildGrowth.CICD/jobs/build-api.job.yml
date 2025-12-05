@@ -42,15 +42,12 @@ jobs:
             --no-restore
             --warnaserror
 
-      # Run unit tests with code coverage
+      # Run unit tests with xUnit v3 native runner
       - task: DotNetCoreCLI@2
         displayName: "Run unit tests"
         inputs:
-          command: "test"
+          command: "run"
           projects: "tests/**/*.csproj"
           arguments: >-
             --configuration ${{ parameters.buildConfiguration }}
             --no-build
-            --collect:"XPlat Code Coverage"
-          publishTestResults: true
-          testRunTitle: "Unit Tests"

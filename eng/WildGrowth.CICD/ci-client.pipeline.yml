@@ -1,0 +1,23 @@
+# WildGrowth Client CI Pipeline
+# This pipeline builds and tests the frontend client when changes are made to client code
+
+trigger: none
+
+pool:
+  vmImage: "ubuntu-22.04"
+
+variables:
+  # Node.js version for frontend builds
+  nodeVersion: "24.x"
+  # Path to the frontend client project
+  clientPath: "src/WildGrowth.Client/wildgrowth-client"
+
+stages:
+  - stage: BuildFrontend
+    displayName: "Build and Test Frontend"
+    jobs:
+      # Execute the frontend build and test job
+      - template: jobs/build-client.job.yml
+        parameters:
+          nodeVersion: $(nodeVersion)
+          clientPath: $(clientPath)

@@ -1,6 +1,5 @@
 ﻿using AutoFixture;
 using Azure.Data.Tables;
-using FluentAssertions;
 using WildGrowth.Core.TableSet.Extensions;
 using WildGrowth.Tests.Builders;
 
@@ -33,16 +32,8 @@ public class TransactionActionsExtensionsTests
             .ToList();
 
         // Assert
-        result
-            .Count
-            .Should()
-            .Be(transactions.Count);
-
-        result
-            .Select((x, index) => x.All(y => y.Entity == transactions[index].Entity))
-            .All(isEqual => isEqual)
-            .Should()
-            .BeTrue();
+        Assert.Equal(transactions.Count, result.Count);
+        Assert.True(result.Select((x, index) => x.All(y => y.Entity == transactions[index].Entity)).All(isEqual => isEqual));
     }
 
     #region Add
@@ -66,13 +57,8 @@ public class TransactionActionsExtensionsTests
             .Single()
             .SingleOrDefault();
 
-        transaction
-            .Should()
-            .NotBeNull();
-
-        transaction
-            .Should()
-            .Be(transactions[1]);
+        Assert.NotNull(transaction);
+        Assert.Same(transactions[1], transaction);
     }
 
     [Fact]
@@ -94,19 +80,9 @@ public class TransactionActionsExtensionsTests
             .Single()
             .SingleOrDefault();
 
-        transaction
-            .Should()
-            .NotBeNull();
-
-        transaction
-            .ActionType
-            .Should()
-            .Be(TableTransactionActionType.Add);
-
-        transaction
-            .Entity
-            .Should()
-            .Be(transactions[1].Entity);
+        Assert.NotNull(transaction);
+        Assert.Equal(TableTransactionActionType.Add, transaction.ActionType);
+        Assert.Same(transactions[1].Entity, transaction.Entity);
     }
 
     [Fact]
@@ -125,10 +101,7 @@ public class TransactionActionsExtensionsTests
             .ToList());
 
         // Assert
-        exception
-            .Message
-            .Should()
-            .Be(MergeActionNotSupportedError);
+        Assert.Equal(MergeActionNotSupportedError, exception.Message);
     }
 
     [Fact]
@@ -150,19 +123,9 @@ public class TransactionActionsExtensionsTests
             .Single()
             .SingleOrDefault();
 
-        transaction
-            .Should()
-            .NotBeNull();
-
-        transaction
-            .ActionType
-            .Should()
-            .Be(TableTransactionActionType.Add);
-
-        transaction
-            .Entity
-            .Should()
-            .Be(transactions[1].Entity);
+        Assert.NotNull(transaction);
+        Assert.Equal(TableTransactionActionType.Add, transaction.ActionType);
+        Assert.Same(transactions[1].Entity, transaction.Entity);
     }
 
     [Fact]
@@ -181,10 +144,7 @@ public class TransactionActionsExtensionsTests
             .ToList());
 
         // Assert
-        exception
-            .Message
-            .Should()
-            .Be(MergeActionNotSupportedError);
+        Assert.Equal(MergeActionNotSupportedError, exception.Message);
     }
 
     [Fact]
@@ -203,9 +163,7 @@ public class TransactionActionsExtensionsTests
         var transaction = result
             .SingleOrDefault();
 
-        transaction
-            .Should()
-            .BeNull();
+        Assert.Null(transaction);
     }
 
     #endregion
@@ -231,19 +189,9 @@ public class TransactionActionsExtensionsTests
             .Single()
             .SingleOrDefault();
 
-        transaction
-            .Should()
-            .NotBeNull();
-
-        transaction
-            .ActionType
-            .Should()
-            .Be(TableTransactionActionType.UpdateReplace);
-
-        transaction
-            .Entity
-            .Should()
-            .Be(transactions[1].Entity);
+        Assert.NotNull(transaction);
+        Assert.Equal(TableTransactionActionType.UpdateReplace, transaction.ActionType);
+        Assert.Same(transactions[1].Entity, transaction.Entity);
     }
 
     [Fact]
@@ -265,19 +213,9 @@ public class TransactionActionsExtensionsTests
             .Single()
             .SingleOrDefault();
 
-        transaction
-            .Should()
-            .NotBeNull();
-
-        transaction
-            .ActionType
-            .Should()
-            .Be(TableTransactionActionType.UpdateReplace);
-
-        transaction
-            .Entity
-            .Should()
-            .Be(transactions[1].Entity);
+        Assert.NotNull(transaction);
+        Assert.Equal(TableTransactionActionType.UpdateReplace, transaction.ActionType);
+        Assert.Same(transactions[1].Entity, transaction.Entity);
     }
 
     [Fact]
@@ -296,10 +234,7 @@ public class TransactionActionsExtensionsTests
             .ToList());
 
         // Assert
-        exception
-            .Message
-            .Should()
-            .Be(MergeActionNotSupportedError);
+        Assert.Equal(MergeActionNotSupportedError, exception.Message);
     }
 
     [Fact]
@@ -321,19 +256,9 @@ public class TransactionActionsExtensionsTests
             .Single()
             .SingleOrDefault();
 
-        transaction
-            .Should()
-            .NotBeNull();
-
-        transaction
-            .ActionType
-            .Should()
-            .Be(TableTransactionActionType.UpdateReplace);
-
-        transaction
-            .Entity
-            .Should()
-            .Be(transactions[1].Entity);
+        Assert.NotNull(transaction);
+        Assert.Equal(TableTransactionActionType.UpdateReplace, transaction.ActionType);
+        Assert.Same(transactions[1].Entity, transaction.Entity);
     }
 
     [Fact]
@@ -352,10 +277,7 @@ public class TransactionActionsExtensionsTests
             .ToList());
 
         // Assert
-        exception
-            .Message
-            .Should()
-            .Be(MergeActionNotSupportedError);
+        Assert.Equal(MergeActionNotSupportedError, exception.Message);
     }
 
     [Fact]
@@ -377,13 +299,8 @@ public class TransactionActionsExtensionsTests
             .Single()
             .SingleOrDefault();
 
-        transaction
-            .Should()
-            .NotBeNull();
-
-        transaction
-            .Should()
-            .Be(transactions[1]);
+        Assert.NotNull(transaction);
+        Assert.Same(transactions[1], transaction);
     }
 
     #endregion
@@ -409,19 +326,9 @@ public class TransactionActionsExtensionsTests
             .Single()
             .SingleOrDefault();
 
-        transaction
-            .Should()
-            .NotBeNull();
-
-        transaction
-            .ActionType
-            .Should()
-            .Be(TableTransactionActionType.UpsertReplace);
-
-        transaction
-            .Entity
-            .Should()
-            .Be(transactions[1].Entity);
+        Assert.NotNull(transaction);
+        Assert.Equal(TableTransactionActionType.UpsertReplace, transaction.ActionType);
+        Assert.Same(transactions[1].Entity, transaction.Entity);
     }
 
     [Fact]
@@ -443,13 +350,8 @@ public class TransactionActionsExtensionsTests
             .Single()
             .SingleOrDefault();
 
-        transaction
-            .Should()
-            .NotBeNull();
-
-        transaction
-            .Should()
-            .Be(transactions[1]);
+        Assert.NotNull(transaction);
+        Assert.Same(transactions[1], transaction);
     }
 
     [Fact]
@@ -468,10 +370,7 @@ public class TransactionActionsExtensionsTests
             .ToList());
 
         // Assert
-        exception
-            .Message
-            .Should()
-            .Be(MergeActionNotSupportedError);
+        Assert.Equal(MergeActionNotSupportedError, exception.Message);
     }
 
     [Fact]
@@ -493,19 +392,9 @@ public class TransactionActionsExtensionsTests
             .Single()
             .SingleOrDefault();
 
-        transaction
-            .Should()
-            .NotBeNull();
-
-        transaction
-            .ActionType
-            .Should()
-            .Be(TableTransactionActionType.UpsertReplace);
-
-        transaction
-            .Entity
-            .Should()
-            .Be(transactions[1].Entity);
+        Assert.NotNull(transaction);
+        Assert.Equal(TableTransactionActionType.UpsertReplace, transaction.ActionType);
+        Assert.Same(transactions[1].Entity, transaction.Entity);
     }
 
     [Fact]
@@ -524,10 +413,7 @@ public class TransactionActionsExtensionsTests
             .ToList());
 
         // Assert
-        exception
-            .Message
-            .Should()
-            .Be(MergeActionNotSupportedError);
+        Assert.Equal(MergeActionNotSupportedError, exception.Message);
     }
 
     [Fact]
@@ -549,19 +435,9 @@ public class TransactionActionsExtensionsTests
             .Single()
             .SingleOrDefault();
 
-        transaction
-            .Should()
-            .NotBeNull();
-
-        transaction
-            .ActionType
-            .Should()
-            .Be(TableTransactionActionType.Delete);
-
-        transaction
-            .Entity
-            .Should()
-            .Be(transactions[0].Entity);
+        Assert.NotNull(transaction);
+        Assert.Equal(TableTransactionActionType.Delete, transaction.ActionType);
+        Assert.Same(transactions[0].Entity, transaction.Entity);
     }
 
     #endregion
@@ -587,19 +463,9 @@ public class TransactionActionsExtensionsTests
             .Single()
             .SingleOrDefault();
 
-        transaction
-            .Should()
-            .NotBeNull();
-
-        transaction
-            .ActionType
-            .Should()
-            .Be(TableTransactionActionType.UpsertReplace);
-
-        transaction
-            .Entity
-            .Should()
-            .Be(transactions[1].Entity);
+        Assert.NotNull(transaction);
+        Assert.Equal(TableTransactionActionType.UpsertReplace, transaction.ActionType);
+        Assert.Same(transactions[1].Entity, transaction.Entity);
     }
 
     [Fact]
@@ -621,19 +487,9 @@ public class TransactionActionsExtensionsTests
             .Single()
             .SingleOrDefault();
 
-        transaction
-            .Should()
-            .NotBeNull();
-
-        transaction
-            .ActionType
-            .Should()
-            .Be(TableTransactionActionType.UpsertReplace);
-
-        transaction
-            .Entity
-            .Should()
-            .Be(transactions[1].Entity);
+        Assert.NotNull(transaction);
+        Assert.Equal(TableTransactionActionType.UpsertReplace, transaction.ActionType);
+        Assert.Same(transactions[1].Entity, transaction.Entity);
     }
 
     [Fact]
@@ -652,10 +508,7 @@ public class TransactionActionsExtensionsTests
             .ToList());
 
         // Assert
-        exception
-            .Message
-            .Should()
-            .Be(MergeActionNotSupportedError);
+        Assert.Equal(MergeActionNotSupportedError, exception.Message);
     }
 
     [Fact]
@@ -677,13 +530,8 @@ public class TransactionActionsExtensionsTests
             .Single()
             .SingleOrDefault();
 
-        transaction
-            .Should()
-            .NotBeNull();
-
-        transaction
-            .Should()
-            .Be(transactions[1]);
+        Assert.NotNull(transaction);
+        Assert.Same(transactions[1], transaction);
     }
 
     [Fact]
@@ -702,10 +550,7 @@ public class TransactionActionsExtensionsTests
             .ToList());
 
         // Assert
-        exception
-            .Message
-            .Should()
-            .Be(MergeActionNotSupportedError);
+        Assert.Equal(MergeActionNotSupportedError, exception.Message);
     }
 
     [Fact]
@@ -727,19 +572,9 @@ public class TransactionActionsExtensionsTests
             .Single()
             .SingleOrDefault();
 
-        transaction
-            .Should()
-            .NotBeNull();
-
-        transaction
-            .ActionType
-            .Should()
-            .Be(TableTransactionActionType.Delete);
-
-        transaction
-            .Entity
-            .Should()
-            .Be(transactions[0].Entity);
+        Assert.NotNull(transaction);
+        Assert.Equal(TableTransactionActionType.Delete, transaction.ActionType);
+        Assert.Same(transactions[0].Entity, transaction.Entity);
     }
 
     #endregion

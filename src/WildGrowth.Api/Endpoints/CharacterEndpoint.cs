@@ -116,7 +116,14 @@ public class CharacterEndpoint : IEndpoint
                         cancellationToken
                     );
 
-                    return Results.Created(string.Empty, result);
+                    return Results.CreatedAtRoute(
+                        nameof(GetCharactersQuery),
+                        new
+                        {
+                            CharacterId = result.Id
+                        },
+                        result
+                    );
                 })
             .InjectObjectId()
             .Authorize(Permissions.Character)

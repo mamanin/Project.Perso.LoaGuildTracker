@@ -25,6 +25,21 @@ stages:
   - stage: DeployInfrastructure
     displayName: "Deploy Infrastructure"
     jobs:
+      # Execute the infrastructure validation job
+      - template: jobs/build-infra.job.yml
+        parameters:
+          deploymentName: $(deploymentName)
+          subscriptionId: $(subscriptionId)
+          resourceGroupName: $(resourceGroupName)
+          location: $(location)
+          bicepFilePath: $(bicepFilePath)
+          azureSubscription: $(armServiceConnectionName)
+          overrideParameters: >-
+            -tenantId "$(b2cAuthenticationTenantId)"
+            -backendClientId "$(b2cAuthenticationBackendClientId)"
+            -frontendClientId "$(b2cAuthenticationFrontendClientId)"
+            -discordToken "$(discordToken)"
+
       # Deploy the Bicep template for the infrastructure
       - template: jobs/deploy-infra.job.yml
         parameters:

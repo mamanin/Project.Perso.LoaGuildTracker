@@ -1,0 +1,23 @@
+# WildGrowth Bot CI Pipeline
+# This pipeline builds and tests the Discord bot when changes are made to bot code
+
+trigger: none
+
+pool:
+  vmImage: "ubuntu-22.04"
+
+variables:
+  # Go version for bot builds
+  goVersion: "1.25.3"
+  # Path to the bot project
+  botPath: "src/WildGrowth.Bot"
+
+stages:
+  - stage: BuildBot
+    displayName: "Build and Test Bot"
+    jobs:
+      # Execute the bot build and test job
+      - template: jobs/build-bot.job.yml
+        parameters:
+          goVersion: $(goVersion)
+          botPath: $(botPath)

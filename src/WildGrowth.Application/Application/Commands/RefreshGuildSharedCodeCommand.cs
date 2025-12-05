@@ -11,7 +11,7 @@ namespace WildGrowth.Application.Commands;
 /// <summary>
 ///     Refresh the current <see cref="Guild"/> <see cref="GuildSharedCode.SharedCode"/>
 /// </summary>
-public class RefreshGuildSharedCodeCommand : ICommand<Unit>
+public class RefreshGuildSharedCodeCommand : ICommand<Guid>
 {
     [FromRoute(Name = nameof(GuildId))]
     public required Guid GuildId { get; init; }
@@ -32,7 +32,7 @@ public class RefreshGuildSharedCodeCommandValidator : AbstractValidator<RefreshG
 /// <summary>
 ///     Handler for the <see cref="RefreshGuildSharedCodeCommand"/>.
 /// </summary>
-public class RefreshGuildSharedCodeCommandHandler : ICommandHandler<RefreshGuildSharedCodeCommand, Unit>
+public class RefreshGuildSharedCodeCommandHandler : ICommandHandler<RefreshGuildSharedCodeCommand, Guid>
 {
     private readonly IGuildSharedCodeRepository _guildSharedCodeRepository;
 
@@ -41,7 +41,7 @@ public class RefreshGuildSharedCodeCommandHandler : ICommandHandler<RefreshGuild
         _guildSharedCodeRepository = guildSharedCodeRepository ?? throw new ArgumentNullException(nameof(guildSharedCodeRepository));
     }
 
-    public async Task<Unit> HandleAsync(RefreshGuildSharedCodeCommand command, CancellationToken cancellationToken = default)
+    public async Task<Guid> HandleAsync(RefreshGuildSharedCodeCommand command, CancellationToken cancellationToken = default)
     {
         var sharedCodes = await _guildSharedCodeRepository
             .ListAsync(command.GuildId, cancellationToken);
@@ -53,6 +53,6 @@ public class RefreshGuildSharedCodeCommandHandler : ICommandHandler<RefreshGuild
             GuildSharedCode.Create(command.GuildId)
         );
 
-        return Unit.Value;
+        return command.GuildId;
     }
 }

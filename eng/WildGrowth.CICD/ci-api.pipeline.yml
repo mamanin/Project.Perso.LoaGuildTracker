@@ -1,0 +1,26 @@
+# WildGrowth API CI Pipeline
+# This pipeline builds and tests the API/Backend components when changes are made to backend code
+
+trigger: none
+
+pool:
+  vmImage: "ubuntu-22.04"
+
+variables:
+  # Release configuration for optimized builds
+  buildConfiguration: "Release"
+  # .NET SDK version for building the application
+  dotnetVersion: "10.0.x"
+  # Main solution file path
+  solution: "WildGrowth.slnx"
+
+stages:
+  - stage: BuildBackend
+    displayName: "Build and Test Backend"
+    jobs:
+      # Execute the API build and test job
+      - template: jobs/build-api.job.yml
+        parameters:
+          buildConfiguration: $(buildConfiguration)
+          dotnetVersion: $(dotnetVersion)
+          solution: $(solution)
