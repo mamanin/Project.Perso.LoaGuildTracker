@@ -1,18 +1,42 @@
 # WildGrowth API CI Pipeline
 # This pipeline builds and tests the API/Backend components when changes are made to backend code
 
-trigger: none
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - WildGrowth.slnx
+      - Directory.Build.props
+      - Directory.Packages.props
+      - src/WildGrowth.AccessManagement/**
+      - src/WildGrowth.Api/**
+      - src/WildGrowth.Application/**
+      - src/WildGrowth.BusinessEvents/**
+      - src/WildGrowth.Core/**
+      - src/WildGrowth.Domain/**
+      - src/WildGrowth.Infrastructure/**
+      - tests/Directory.Build.targets
+      - tests/WildGrowth.Core.Tests/**
+      - tests/WildGrowth.Tests.Tools/**
 
 pool:
   vmImage: "ubuntu-22.04"
 
 variables:
+  # Shared secrets and configuration values
+  - group: loawdg
+
   # Release configuration for optimized builds
-  buildConfiguration: "Release"
+  - name: buildConfiguration
+    value: "Release"
   # .NET SDK version for building the application
-  dotnetVersion: "10.0.x"
+  - name: dotnetVersion
+    value: "10.0.x"
   # Main solution file path
-  solution: "WildGrowth.slnx"
+  - name: solution
+    value: "WildGrowth.slnx"
 
 stages:
   - stage: BuildBackend
@@ -24,3 +48,6 @@ stages:
           buildConfiguration: $(buildConfiguration)
           dotnetVersion: $(dotnetVersion)
           solution: $(solution)
+          sonarSetting:
+            serviceConnection: $(sonarServiceConnectionName)
+            organization: $(sonarOrganization)

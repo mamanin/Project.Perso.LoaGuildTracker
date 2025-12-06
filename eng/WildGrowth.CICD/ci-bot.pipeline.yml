@@ -35,5 +35,3 @@ stages:
           sonarSetting:
             serviceConnection: $(sonarServiceConnectionName)
             organization: $(sonarOrganization)
-            projectKey: $(sonarProjectKey)
-            projectName: $(sonarProjectName)

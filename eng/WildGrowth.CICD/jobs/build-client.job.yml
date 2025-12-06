@@ -10,8 +10,6 @@ parameters:
   # SonarCloud settings, it contains:
   # - serviceConnection: string
   # - organization: string
-  # - projectKey: string
-  # - projectName: string
   - name: sonarSetting
     type: object
 
@@ -30,8 +28,8 @@ jobs:
         organization: ${{ parameters.sonarSetting.organization }}
         scannerMode: 'cli'
         configMode: 'manual'
-        cliProjectKey: ${{ parameters.sonarSetting.projectKey }}
-        cliProjectName: ${{ parameters.sonarSetting.projectName }}
+        cliProjectKey: 'loawdg-sonar-client'
+        cliProjectName: 'LostArkGuild-Client'
         cliSources: ${{ parameters.clientPath }}
         extraProperties: |
           sonar.exclusions=**/node_modules/**,**/dist/**,**/build/**,**/coverage/**,**/*.config.js,**/*.config.ts,**/public/**,**/assets/fonts/**,**/assets/images/**
