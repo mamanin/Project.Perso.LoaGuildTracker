@@ -34,7 +34,7 @@ jobs:
         cliProjectName: ${{ parameters.sonarSetting.projectName }}
         cliSources: ${{ parameters.botPath }}
         extraProperties: |
-          sonar.exclusions=**/bot
+          sonar.exclusions=**/bot,**/vendor/**
 
       # Install the specified Go version
     - task: GoTool@0

@@ -7,36 +7,71 @@ parameters:
   # Path to the client project directory
   - name: clientPath
     type: string
+  # SonarCloud settings, it contains:
+  # - serviceConnection: string
+  # - organization: string
+  # - projectKey: string
+  # - projectName: string
+  - name: sonarSetting
+    type: object
 
 jobs:
   - job: BuildFrontend
     displayName: "Build Frontend"
     steps:
-      # Use specified Node.js version
-      - task: NodeTool@0
-        displayName: "Use Node.js ${{ parameters.nodeVersion }}"
-        inputs:
-          versionSpec: "${{ parameters.nodeVersion }}"
+    # Checkout the repository
+    - checkout: self
+      fetchDepth: 0
 
-      # Install dependencies using npm ci for faster, reliable builds
-      - script: npm ci
-        displayName: "Install dependencies"
-        workingDirectory: "${{ parameters.clientPath }}"
+    # Set up SonarCloud for code analysis
+    - task: SonarCloudPrepare@3
+      inputs:
+        SonarQube: ${{ parameters.sonarSetting.serviceConnection }}
+        organization: ${{ parameters.sonarSetting.organization }}
+        scannerMode: 'cli'
+        configMode: 'manual'
+        cliProjectKey: ${{ parameters.sonarSetting.projectKey }}
+        cliProjectName: ${{ parameters.sonarSetting.projectName }}
+        cliSources: ${{ parameters.clientPath }}
+        extraProperties: |
+          sonar.exclusions=**/node_modules/**,**/dist/**,**/build/**,**/coverage/**,**/*.config.js,**/*.config.ts,**/public/**,**/assets/fonts/**,**/assets/images/**
+          sonar.typescript.tsconfigPaths=**/tsconfig.json,**/tsconfig.app.json
 
-      # Run biome linter for code quality checks
-      - script: npm run lint-ci
-        displayName: "Run biome linter"
-        workingDirectory: "${{ parameters.clientPath }}"
+    # Use specified Node.js version
+    - task: NodeTool@0
+      displayName: "Use Node.js ${{ parameters.nodeVersion }}"
+      inputs:
+        versionSpec: "${{ parameters.nodeVersion }}"
 
-      # Build the frontend application
-      - script: npm run build
-        displayName: "Build frontend"
-        workingDirectory: "${{ parameters.clientPath }}"
+    # Install dependencies using npm ci for faster, reliable builds
+    - script: npm ci
+      displayName: "Install dependencies"
+      workingDirectory: "${{ parameters.clientPath }}"
 
-      # Publish build artifacts for potential deployment
-      - task: PublishPipelineArtifact@1
-        displayName: "Publish build artifacts"
-        inputs:
-          targetPath: "${{ parameters.clientPath }}/dist"
-          artifact: "frontend-build"
-          publishLocation: "pipeline"
+    # Run biome linter for code quality checks
+    - script: npm run lint-ci
+      displayName: "Run biome linter"
+      workingDirectory: "${{ parameters.clientPath }}"
+
+    # Build the frontend application
+    - script: npm run build
+      displayName: "Build frontend"
+      workingDirectory: "${{ parameters.clientPath }}"
+
+    # Publish build artifacts for potential deployment
+    - task: PublishPipelineArtifact@1
+      displayName: "Publish build artifacts"
+      inputs:
+        targetPath: "${{ parameters.clientPath }}/dist"
+        artifact: "frontend-build"
+        publishLocation: "pipeline"
+
+    # Run SonarCloud analysis
+    - task: SonarCloudAnalyze@3
+      inputs:
+        jdkversion: 'JAVA_HOME'
+
+    # Publish SonarCloud results
+    - task: SonarCloudPublish@3
+      inputs:
+        pollingTimeoutSec: '300'

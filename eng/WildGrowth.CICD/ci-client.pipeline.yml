@@ -1,16 +1,26 @@
 # WildGrowth Client CI Pipeline
 # This pipeline builds and tests the frontend client when changes are made to client code
 
-trigger: none
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - src/WildGrowth.Client/wildgrowth-client/**
 
 pool:
   vmImage: "ubuntu-22.04"
 
 variables:
+  # Shared secrets and configuration values
+  - group: loawdg
   # Node.js version for frontend builds
-  nodeVersion: "24.x"
+  - name: nodeVersion
+    value: "24.x"
   # Path to the frontend client project
-  clientPath: "src/WildGrowth.Client/wildgrowth-client"
+  - name: clientPath
+    value: "src/WildGrowth.Client/wildgrowth-client"
 
 stages:
   - stage: BuildFrontend
@@ -21,3 +31,8 @@ stages:
         parameters:
           nodeVersion: $(nodeVersion)
           clientPath: $(clientPath)
+          sonarSetting:
+            serviceConnection: $(sonarServiceConnectionName)
+            organization: $(sonarOrganization)
+            projectKey: $(sonarProjectKey)
+            projectName: $(sonarProjectName)
