@@ -7,48 +7,82 @@ parameters:
   # Path to the bot directory
   - name: botPath
     type: string
+  # SonarCloud settings, it contains:
+  # - serviceConnection: string
+  # - organization: string
+  # - projectKey: string
+  # - projectName: string
+  - name: sonarSetting
+    type: object
 
 jobs:
   - job: BuildBot
     displayName: "Build Bot"
     steps:
+    # Checkout the repository
+    - checkout: self
+      fetchDepth: 0
+
+    # Set up SonarCloud for code analysis
+    - task: SonarCloudPrepare@3
+      inputs:
+        SonarQube: ${{ parameters.sonarSetting.serviceConnection }}
+        organization: ${{ parameters.sonarSetting.organization }}
+        scannerMode: 'cli'
+        configMode: 'manual'
+        cliProjectKey: ${{ parameters.sonarSetting.projectKey }}
+        cliProjectName: ${{ parameters.sonarSetting.projectName }}
+        cliSources: ${{ parameters.botPath }}
+        extraProperties: |
+          sonar.exclusions=**/bot
+
       # Install the specified Go version
-      - task: GoTool@0
-        displayName: "Use Go ${{ parameters.goVersion }}"
-        inputs:
-          version: "${{ parameters.goVersion }}"
+    - task: GoTool@0
+      displayName: "Use Go ${{ parameters.goVersion }}"
+      inputs:
+        version: "${{ parameters.goVersion }}"
 
-      # Navigate to bot directory and download dependencies
-      - script: |
-          cd ${{ parameters.botPath }}
-          go mod download
-        displayName: "Download Go dependencies"
-        workingDirectory: $(System.DefaultWorkingDirectory)
+    # Navigate to bot directory and download dependencies
+    - script: |
+        cd ${{ parameters.botPath }}
+        go mod download
+      displayName: "Download Go dependencies"
+      workingDirectory: $(System.DefaultWorkingDirectory)
 
-      # Verify dependencies and check for vulnerabilities
-      - script: |
-          cd ${{ parameters.botPath }}
-          go mod verify
-        displayName: "Verify Go dependencies"
-        workingDirectory: $(System.DefaultWorkingDirectory)
+    # Verify dependencies and check for vulnerabilities
+    - script: |
+        cd ${{ parameters.botPath }}
+        go mod verify
+      displayName: "Verify Go dependencies"
+      workingDirectory: $(System.DefaultWorkingDirectory)
 
-      # Run go vet for static analysis
-      - script: |
-          cd ${{ parameters.botPath }}
-          go vet ./...
-        displayName: "Run go vet static analysis"
-        workingDirectory: $(System.DefaultWorkingDirectory)
+    # Run go vet for static analysis
+    - script: |
+        cd ${{ parameters.botPath }}
+        go vet ./...
+      displayName: "Run go vet static analysis"
+      workingDirectory: $(System.DefaultWorkingDirectory)
 
-      # Build the bot application
-      - script: |
-          cd ${{ parameters.botPath }}
-          go build -v ./...
-        displayName: "Build bot application"
-        workingDirectory: $(System.DefaultWorkingDirectory)
+    # Build the bot application
+    - script: |
+        cd ${{ parameters.botPath }}
+        go build -v ./...
+      displayName: "Build bot application"
+      workingDirectory: $(System.DefaultWorkingDirectory)
 
-      # Build the main bot binary for validation
-      - script: |
-          cd ${{ parameters.botPath }}
-          go build -o bot ./cmd/bot
-        displayName: "Build bot binary"
-        workingDirectory: $(System.DefaultWorkingDirectory)
+    # Build the main bot binary for validation
+    - script: |
+        cd ${{ parameters.botPath }}
+        go build -o bot ./cmd/bot
+      displayName: "Build bot binary"
+      workingDirectory: $(System.DefaultWorkingDirectory)
+
+    # Run SonarCloud analysis
+    - task: SonarCloudAnalyze@3
+      inputs:
+        jdkversion: 'JAVA_HOME'
+
+    # Publish SonarCloud results
+    - task: SonarCloudPublish@3
+      inputs:
+        pollingTimeoutSec: '300'

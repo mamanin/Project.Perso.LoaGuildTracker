@@ -1,16 +1,27 @@
 # WildGrowth Bot CI Pipeline
 # This pipeline builds and tests the Discord bot when changes are made to bot code
 
-trigger: none
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - src/WildGrowth.Bot/**
 
 pool:
   vmImage: "ubuntu-22.04"
 
 variables:
+  # Shared secrets and configuration values
+  - group: loawdg
+
   # Go version for bot builds
-  goVersion: "1.25.3"
+  - name: goVersion
+    value: "1.25.3"
   # Path to the bot project
-  botPath: "src/WildGrowth.Bot"
+  - name: botPath
+    value: "src/WildGrowth.Bot"
 
 stages:
   - stage: BuildBot
@@ -21,3 +32,8 @@ stages:
         parameters:
           goVersion: $(goVersion)
           botPath: $(botPath)
+          sonarSetting:
+            serviceConnection: $(sonarServiceConnectionName)
+            organization: $(sonarOrganization)
+            projectKey: $(sonarProjectKey)
+            projectName: $(sonarProjectName)

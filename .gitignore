@@ -114,6 +114,9 @@ _TeamCity*
 # DotCover is a Code Coverage Tool
 *.dotCover
 
+# Visual Studio Code settings
+**/.vscode/*
+
 # Visual Studio code coverage results
 *.coverage
 *.coveragexml
