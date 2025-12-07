@@ -10,16 +10,11 @@ trigger:
       - WildGrowth.slnx
       - Directory.Build.props
       - Directory.Packages.props
-      - src/WildGrowth.AccessManagement/**
-      - src/WildGrowth.Api/**
-      - src/WildGrowth.Application/**
-      - src/WildGrowth.BusinessEvents/**
-      - src/WildGrowth.Core/**
-      - src/WildGrowth.Domain/**
-      - src/WildGrowth.Infrastructure/**
-      - tests/Directory.Build.targets
-      - tests/WildGrowth.Core.Tests/**
-      - tests/WildGrowth.Tests.Tools/**
+      - src/**
+      - tests/**
+    exclude:
+      - src/WildGrowth.Client/**
+      - src/WildGrowth.Bot/**
 
 pool:
   vmImage: "ubuntu-22.04"
