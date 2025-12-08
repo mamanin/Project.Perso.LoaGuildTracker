@@ -173,13 +173,12 @@ func (p *Probe) acceptConnections(ctx context.Context) {
 // handleConnection processes a single probe connection.
 func (p *Probe) handleConnection(conn net.Conn) {
 	defer func(conn net.Conn) {
-		err := conn.Close()
-		if err != nil {
+		if err := conn.Close(); err != nil {
 			p.logger.Error(err, "'%s' probe failed to close connection: %v", p.name, err)
 		}
 	}(conn)
 
-	if err := conn.SetDeadline(time.Now().Add(500 * time.Millisecond)); err != nil {
+	if conn.SetDeadline(time.Now().Add(500*time.Millisecond)) != nil {
 		p.logger.Warn("Failed to set deadline on tcp connection")
 	}
 

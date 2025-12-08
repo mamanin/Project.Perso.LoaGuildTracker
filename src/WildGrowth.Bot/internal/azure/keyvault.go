@@ -56,7 +56,7 @@ func (kvs *KeyVaultService) ResolveSecret(s SecretRef) (string, error) {
 		return "", fmt.Errorf("failed to parse key vault uri: %w", err)
 	}
 
-	client, err := kvs.getOrCreateClient(vaultURL)
+	client, err := kvs.newClient(vaultURL)
 	if err != nil {
 		return "", fmt.Errorf("failed to create key vault client: %w", err)
 	}
@@ -72,8 +72,8 @@ func (kvs *KeyVaultService) ResolveSecret(s SecretRef) (string, error) {
 	return *resp.Value, nil
 }
 
-// getOrCreateClient gets an existing client or creates a new one for the given vault URL.
-func (kvs *KeyVaultService) getOrCreateClient(vaultURL string) (*azsecrets.Client, error) {
+// newClient gets an existing client or creates a new one for the given vault URL.
+func (kvs *KeyVaultService) newClient(vaultURL string) (*azsecrets.Client, error) {
 	if client, exists := kvs.clients[vaultURL]; exists {
 		return client, nil
 	}

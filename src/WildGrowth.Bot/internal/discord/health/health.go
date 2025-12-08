@@ -4,8 +4,8 @@ import (
 	"github.com/bwmarrin/discordgo"
 )
 
-// BotHealth defines the interface for checking application health.
-type BotHealth interface {
+// Checker defines the interface for checking application health.
+type Checker interface {
 	IsHealthy() bool
 }
 

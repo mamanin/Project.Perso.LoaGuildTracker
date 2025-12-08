@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"os"
 	"os/signal"
 	"syscall"
@@ -18,11 +19,13 @@ func main() {
 
 	app, err := NewApp(ctx)
 	if err != nil {
-		panic("Failed to initialize application: " + err.Error())
+		fmt.Printf("Failed to initialize application: %s", err.Error())
+		os.Exit(1)
 	}
 
-	if err := app.Start(ctx); err != nil {
-		panic("Failed to start application: " + err.Error())
+	if err = app.Start(ctx); err != nil {
+		fmt.Printf("Failed to initialize application: %s", err.Error())
+		os.Exit(1)
 	}
 
 	stop := make(chan os.Signal, 1)

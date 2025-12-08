@@ -50,7 +50,7 @@ func LoadConfig(cred azure.IdentityCredentials) (*Config, error) {
 		return nil, fmt.Errorf("failed to create azure app configuration service: %w", err)
 	}
 
-	c, err := s.GetConfigByPrefix(AppConfigPrefix)
+	c, err := s.ConfigByPrefix(AppConfigPrefix)
 	if err != nil {
 		return nil, fmt.Errorf("failed to retrieve configurations from azure app configuration: %w", err)
 	}

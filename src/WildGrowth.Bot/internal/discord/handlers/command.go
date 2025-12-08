@@ -40,7 +40,6 @@ func HandleCommand(s *discordgo.Session, m *discordgo.MessageCreate, prefix stri
 	case commands.RegisterChannelCommandName:
 		commands.RegisterChannelCommand(toCtx, s, m, p, log)
 	default:
-		// TODO: implement help command or unknown command response
 		return
 	}
 }

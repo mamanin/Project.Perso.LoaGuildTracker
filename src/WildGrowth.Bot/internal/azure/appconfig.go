@@ -30,8 +30,8 @@ func NewConfigService(cred IdentityCredentials, endpoint string) (*ConfigService
 	}, nil
 }
 
-// GetConfigByPrefix retrieves all configuration settings with keys starting with the specified prefix.
-func (cs *ConfigService) GetConfigByPrefix(prefix string) (map[string]string, error) {
+// ConfigByPrefix retrieves all configuration settings with keys starting with the specified prefix.
+func (cs *ConfigService) ConfigByPrefix(prefix string) (map[string]string, error) {
 	toCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 

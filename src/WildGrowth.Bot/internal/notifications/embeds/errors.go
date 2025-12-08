@@ -28,6 +28,11 @@ type ErrorMessagePayload struct {
 	Desc  string
 }
 
+// String returns a string representation of the ErrorMessagePayload.
+func (e ErrorMessagePayload) String() string {
+	return fmt.Sprintf("ErrorMessagePayload{Title: %s, Emoji: %s, Color: %d, Desc: %s}", e.Title, e.Emoji, e.Color, e.Desc)
+}
+
 // errorPayloads maps ErrorMessageType to their corresponding payloads.
 var errorPayloads = map[ErrorMessageType]ErrorMessagePayload{
 	BadRequestError: {

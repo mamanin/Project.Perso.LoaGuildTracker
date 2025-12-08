@@ -17,8 +17,6 @@ type Manager struct {
 	probes map[string]probes.HealthProbe
 	logger observability.Logger
 	mu     sync.RWMutex
-	ctx    context.Context
-	cancel context.CancelFunc
 }
 
 // NewManager initializes all health probes.
@@ -28,8 +26,6 @@ func NewManager(s *discordgo.Session, log observability.Logger) (*Manager, error
 	startup := createStartupProbe(log)
 	readiness := createReadinessProbe(s, log)
 
-	ctx, cancel := context.WithCancel(context.Background())
-
 	return &Manager{
 		probes: map[string]probes.HealthProbe{
 			startup.Name():   startup,
@@ -37,8 +33,6 @@ func NewManager(s *discordgo.Session, log observability.Logger) (*Manager, error
 		},
 		logger: log,
 		mu:     sync.RWMutex{},
-		ctx:    ctx,
-		cancel: cancel,
 	}, nil
 }
 
@@ -54,7 +48,7 @@ func createReadinessProbe(s *discordgo.Session, log observability.Logger) probes
 }
 
 // StartProbes starts all health probes.
-func (hm *Manager) StartProbes() error {
+func (hm *Manager) StartProbes(ctx context.Context) error {
 	hm.mu.RLock()
 	defer hm.mu.RUnlock()
 
@@ -63,7 +57,7 @@ func (hm *Manager) StartProbes() error {
 	var errors []error
 
 	for _, probe := range hm.probes {
-		if err := probe.Start(hm.ctx); err != nil {
+		if err := probe.Start(ctx); err != nil {
 			errors = append(errors, fmt.Errorf("failed to start probe %s: %w", probe.Name(), err))
 		}
 	}
@@ -86,8 +80,6 @@ func (hm *Manager) StopProbes() error {
 	defer hm.mu.Unlock()
 
 	hm.logger.Info("Stopping all health probes...")
-	hm.cancel()
-
 	return hm.stopAllProbes()
 }
 

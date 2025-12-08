@@ -25,7 +25,10 @@ type App struct {
 
 // NewApp creates and initializes a new App instance with all dependencies.
 func NewApp(ctx context.Context) (*App, error) {
-	log, err := observability.NewOtelLogger(ctx)
+	lToCtx, bCancel := context.WithTimeout(ctx, 10*time.Second)
+	defer bCancel()
+
+	log, err := observability.NewOtelLogger(lToCtx)
 	if err != nil {
 		return nil, fmt.Errorf("failed to initialize open telemetry logger: %w", err)
 	}
@@ -112,7 +115,7 @@ func (a *App) initializeHealthManager() error {
 
 // Start starts all application services.
 func (a *App) Start(ctx context.Context) error {
-	if err := a.hm.StartProbes(); err != nil {
+	if err := a.hm.StartProbes(ctx); err != nil {
 		return fmt.Errorf("failed to start health probes: %w", err)
 	}
 

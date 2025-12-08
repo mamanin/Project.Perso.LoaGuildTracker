@@ -36,7 +36,7 @@ func (p *Publisher) Close(ctx context.Context) error {
 }
 
 // SendMessage sends a message to the event command queue.
-func (p *Publisher) SendMessage(ctx context.Context, message Event) error {
+func (p *Publisher) SendMessage(ctx context.Context, message EventNamer) error {
 	c, err := json.Marshal(message)
 	if err != nil {
 		return fmt.Errorf("failed to marshal message to json: %w", err)

@@ -16,13 +16,13 @@ const (
 type ReadinessProbe struct {
 	*Probe
 
-	healthChecker bothealth.BotHealth
+	healthChecker bothealth.Checker
 	checkInterval time.Duration
 	stopChan      chan struct{}
 }
 
 // NewReadinessProbe creates a new readiness probe.
-func NewReadinessProbe(hc bothealth.BotHealth, log observability.Logger) HealthProbe {
+func NewReadinessProbe(hc bothealth.Checker, log observability.Logger) HealthProbe {
 	return &ReadinessProbe{
 		Probe:         NewProbe(ReadinessProbeName, 8081, log),
 		healthChecker: hc,
@@ -66,7 +66,7 @@ func (lp *ReadinessProbe) healthCheckRoutine(ctx context.Context) {
 
 // performHealthCheck performs a single health check.
 func (lp *ReadinessProbe) performHealthCheck() {
-	if ok := lp.healthChecker.IsHealthy(); !ok {
+	if !lp.healthChecker.IsHealthy() {
 		lp.SetFailed()
 		return
 	}

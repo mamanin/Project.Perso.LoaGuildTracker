@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 )
 
-// Event is the base interface for all events.
-type Event interface {
+// EventNamer is the base interface for all events.
+type EventNamer interface {
 	Name() string
 }
 
@@ -49,7 +49,7 @@ func WithTypedPayload[T any](e *EventMessage[any]) (*EventMessage[T], bool) {
 	}
 
 	var ec EventMessage[T]
-	if err := json.Unmarshal(eBytes, &ec); err != nil {
+	if json.Unmarshal(eBytes, &ec) != nil {
 		return nil, false
 	}
 
