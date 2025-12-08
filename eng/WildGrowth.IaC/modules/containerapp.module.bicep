@@ -94,6 +94,7 @@ resource containerApp 'Microsoft.App/containerApps@2025-02-02-preview' = {
         external: true
         targetPort: applicationPort
         allowInsecure: false
+        clientCertificateMode: 'require'
       }
       registries: [
         {

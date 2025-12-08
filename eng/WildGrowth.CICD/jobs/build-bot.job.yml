@@ -77,8 +77,6 @@ jobs:
 
     # Run SonarCloud analysis
     - task: SonarCloudAnalyze@3
-      inputs:
-        jdkversion: 'JAVA_HOME'
 
     # Publish SonarCloud results
     - task: SonarCloudPublish@3

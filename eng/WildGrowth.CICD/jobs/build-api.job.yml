@@ -41,7 +41,7 @@ jobs:
         projectKey: 'loawdg-sonar-api'
         projectName: 'LostArkGuild-Api'
         extraProperties: |
-          sonar.exclusions=**/src/WildGrowth.Client/wildgrowth-client/**,**/src/WildGrowth.Bot/**
+          sonar.exclusions=**/eng/**,**/wiki/**,**/src/WildGrowth.Client/wildgrowth-client/**,**/src/WildGrowth.Bot/**
           sonar.cs.vstest.reportsPaths=$(Agent.TempDirectory)/*.trx
           sonar.cs.opencover.reportsPaths=$(Agent.TempDirectory)/*/coverage.opencover.xml
 
