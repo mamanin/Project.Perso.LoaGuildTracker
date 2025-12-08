@@ -29,7 +29,7 @@ type ErrorMessagePayload struct {
 }
 
 // String returns a string representation of the ErrorMessagePayload.
-func (e ErrorMessagePayload) String() string {
+func (e *ErrorMessagePayload) Error() string {
 	return fmt.Sprintf("ErrorMessagePayload{Title: %s, Emoji: %s, Color: %d, Desc: %s}", e.Title, e.Emoji, e.Color, e.Desc)
 }
 

@@ -32,7 +32,7 @@ type ErrorPayload struct {
 }
 
 // String returns a string representation of the ErrorPayload.
-func (p ErrorPayload) String() string {
+func (p *ErrorPayload) Error() string {
 	return fmt.Sprintf("ErrorPayload{ErrorCode: %d}", p.ErrorCode)
 }
 
@@ -60,6 +60,6 @@ func ErrorNotification(s *discordgo.Session, m *messaging.EventMessage[ErrorPayl
 		return fmt.Errorf("error sending embed for notification %s : %w", ErrorNotificationName, err)
 	}
 
-	log.Info("Completed notification '%s' with code '%d'", ErrorNotificationName, m.Payload.String())
+	log.Info("Completed notification '%s' with code '%d'", ErrorNotificationName, m.Payload.Error())
 	return nil
 }

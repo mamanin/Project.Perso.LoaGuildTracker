@@ -18,7 +18,7 @@ variables:
 
   # Go version for bot builds
   - name: goVersion
-    value: "1.25.3"
+    value: "1.25.5"
   # Path to the bot project
   - name: botPath
     value: "src/WildGrowth.Bot"

@@ -1,4 +1,4 @@
-FROM golang:1.25.3-alpine AS builder
+FROM golang:1.25.5-alpine AS builder
 ENV CGO_ENABLED=0 \
     GOOS=linux \
     GOARCH=amd64
@@ -6,7 +6,8 @@ WORKDIR /app
 COPY go.mod go.sum ./
 RUN go mod download
 
-COPY . .
+COPY cmd/ ./cmd/
+COPY internal/ ./internal/
 RUN go build -ldflags="-s -w" -o bot ./cmd/bot
 
 FROM alpine:3.22
