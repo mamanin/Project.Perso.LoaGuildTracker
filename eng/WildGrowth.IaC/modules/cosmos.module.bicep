@@ -30,6 +30,9 @@ resource cosmosDbAccount 'Microsoft.DocumentDB/databaseAccounts@2025-05-01-previ
   name: BuildResourceName(prefix, 'cdb', number)
   location: location
   kind: 'GlobalDocumentDB'
+  identity: {
+    type: 'SystemAssigned'
+  }
   tags: tags
   properties: {
     databaseAccountOfferType: 'Standard'

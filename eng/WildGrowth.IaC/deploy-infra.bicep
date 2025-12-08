@@ -67,6 +67,17 @@ module appInsights './modules/appinsights.module.bicep' = {
 // Application Support Infrastructure
 // -----------------------------------------------------------------------
 
+// App Configuration for centralized application settings and feature flags
+module appConfig './modules/appconfig.module.bicep' = {
+  name: 'appConfigDeploy'
+  params: {
+    prefix: prefix
+    location: location
+    tags: tags
+    sku: 'Developer'
+  }
+}
+
 // Key Vault for storing application secrets and certificates
 module keyVault './modules/keyvault.module.bicep' = {
   name: 'keyVaultDeploy'
@@ -74,6 +85,14 @@ module keyVault './modules/keyvault.module.bicep' = {
     prefix: prefix
     location: location
     tags: tags
+    accessPolicies: [
+      {
+        objectId: subscription().subscriptionId
+        permissions: {
+          secrets: ['get', 'list']
+        }
+      }
+    ]
   }
 }
 
@@ -127,17 +146,6 @@ module keyVaultSecrets './modules/keyvault.secrets.module.bicep' = {
         value: discordToken
       }
     ]
-  }
-}
-
-// App Configuration for centralized application settings and feature flags
-module appConfig './modules/appconfig.module.bicep' = {
-  name: 'appConfigDeploy'
-  params: {
-    prefix: prefix
-    location: location
-    tags: tags
-    sku: 'Developer'
   }
 }
 

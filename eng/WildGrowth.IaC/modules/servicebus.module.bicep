@@ -41,6 +41,9 @@ resource serviceBusNamespace 'Microsoft.ServiceBus/namespaces@2025-05-01-preview
     name: sku
     tier: sku
   }
+  identity: {
+    type: 'SystemAssigned'
+  }
   tags: tags
 }
 

@@ -56,6 +56,9 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2025-01-01' = {
     name: skuName
   }
   kind: kind
+  identity: {
+    type: 'SystemAssigned'
+  }
   tags: tags
   properties: {
     accessTier: 'Hot'
@@ -63,6 +66,24 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2025-01-01' = {
     allowSharedKeyAccess: false
     supportsHttpsTrafficOnly: true
     minimumTlsVersion: 'TLS1_2'
+    encryption: {
+      services: {
+        blob: {
+          enabled: true
+        }
+        file: {
+          enabled: true
+        }
+        table: {
+          enabled: true
+        }
+        queue: {
+          enabled: true
+        }
+      }
+      requireInfrastructureEncryption: true
+      keySource: 'Microsoft.Storage'
+    }
   }
 }
 

@@ -27,6 +27,9 @@ resource cosmosDbAccount 'Microsoft.DocumentDB/databaseAccounts@2025-05-01-previ
 resource database 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases@2025-05-01-preview' = {
   parent: cosmosDbAccount
   name: databaseName
+  identity: {
+    type: 'SystemAssigned'
+  }
   properties: {
     resource: {
       id: databaseName

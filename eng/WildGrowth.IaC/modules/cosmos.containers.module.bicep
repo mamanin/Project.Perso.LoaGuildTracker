@@ -35,6 +35,9 @@ resource database 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases@2025-05-01
 resource container 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers@2025-05-01-preview' = [for container in containers: {
   parent: database
   name: container.name
+  identity: {
+    type: 'SystemAssigned'
+  }
   properties: {
     resource: {
       id: container.name

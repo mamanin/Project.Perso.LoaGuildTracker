@@ -116,6 +116,7 @@ _TeamCity*
 
 # Visual Studio Code settings
 **/.vscode/*
+/.vscode
 
 # Visual Studio code coverage results
 *.coverage

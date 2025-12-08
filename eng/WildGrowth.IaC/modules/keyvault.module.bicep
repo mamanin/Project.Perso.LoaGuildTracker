@@ -11,6 +11,7 @@
 // =======================================================================
 
 import { BuildResourceName } from '../functions/core.functions.bicep'
+import { KeyVaultAccessPolicyType } from '../types/keyvault.accesspolicy.type.bicep'
 
 @description('The naming prefix for resource naming')
 @minLength(4)
@@ -33,7 +34,10 @@ param tags object = {}
 ])
 param skuName string = 'standard'
 
-resource keyVault 'Microsoft.KeyVault/vaults@2024-12-01-preview' = {
+@description('Access policies for the Key Vault')
+param accessPolicies KeyVaultAccessPolicyType[] = []
+
+resource keyVault 'Microsoft.KeyVault/vaults@2025-05-01' = {
   name: BuildResourceName(prefix, 'kvt', number)
   location: location
   tags: tags
@@ -47,6 +51,15 @@ resource keyVault 'Microsoft.KeyVault/vaults@2024-12-01-preview' = {
     softDeleteRetentionInDays: 30
     enableSoftDelete: true
     enablePurgeProtection: true
+    accessPolicies: [for policy in accessPolicies: {
+      tenantId: subscription().tenantId
+      objectId: policy.objectId
+      permissions: {
+        keys: policy.permissions.?keys
+        secrets: policy.permissions.?secrets
+        certificates: policy.permissions.?certificates
+      }
+    }]
   }
 }
 

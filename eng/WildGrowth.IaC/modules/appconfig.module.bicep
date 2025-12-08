@@ -40,6 +40,9 @@ resource appConfig 'Microsoft.AppConfiguration/configurationStores@2025-02-01-pr
   sku: {
     name: sku
   }
+  identity: {
+    type: 'SystemAssigned'
+  }
   tags: tags
 }
 
