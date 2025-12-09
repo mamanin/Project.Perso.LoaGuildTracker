@@ -1,6 +1,7 @@
 ﻿using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Core.Mediator;
+using WildGrowth.Core.Mediator.Models;
 using WildGrowth.Domain.Entities.AppData;
 using WildGrowth.Domain.Entities.Tables;
 using WildGrowth.Repositories.Tables;

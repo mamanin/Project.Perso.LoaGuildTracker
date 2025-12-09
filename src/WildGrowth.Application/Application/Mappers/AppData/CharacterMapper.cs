@@ -3,6 +3,7 @@ using WildGrowth.Application.Models.Responses;
 using WildGrowth.BusinessEvents.Payloads;
 using WildGrowth.Core.Mapper.Attributes;
 using WildGrowth.Domain.Entities.AppData;
+using WildGrowth.Domain.Entities.AppData.Objects;
 
 namespace WildGrowth.Application.Mappers.AppData;
 
