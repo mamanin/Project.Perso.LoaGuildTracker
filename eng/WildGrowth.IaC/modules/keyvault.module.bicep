@@ -55,9 +55,9 @@ resource keyVault 'Microsoft.KeyVault/vaults@2025-05-01' = {
       tenantId: subscription().tenantId
       objectId: policy.objectId
       permissions: {
-        keys: policy.permissions.?keys
-        secrets: policy.permissions.?secrets
-        certificates: policy.permissions.?certificates
+        keys: policy.permissions.?keys ?? []
+        secrets: policy.permissions.?secrets ?? []
+        certificates: policy.permissions.?certificates ?? []
       }
     }]
   }
