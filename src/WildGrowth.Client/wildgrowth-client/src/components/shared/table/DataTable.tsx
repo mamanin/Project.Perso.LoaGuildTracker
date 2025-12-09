@@ -28,7 +28,6 @@ const DataTable = <TData extends object, TStart, TOptions>(
                     <HeaderTableCell
                       col={col}
                       key={`${col._key as string}-header-cell`}
-                      options={props.options}
                     />
                   ),
               )}

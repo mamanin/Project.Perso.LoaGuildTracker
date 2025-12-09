@@ -30,7 +30,7 @@ export const createOrRegisterToGuildFormModelSchema: yup.ObjectSchema<CreateOrRe
             schema.oneOf([
               '',
             ]),
-          then: () => createGuildFormModelSchema.fields.name as yup.StringSchema,
+          then: () => createGuildFormModelSchema.fields.name as yup.StringSchema, // NOSONAR
         }),
       sharedCode: yup
         .string()
@@ -41,7 +41,7 @@ export const createOrRegisterToGuildFormModelSchema: yup.ObjectSchema<CreateOrRe
             schema.oneOf([
               '',
             ]),
-          then: () => registerToGuildFormModelSchema.fields.sharedCode as yup.StringSchema,
+          then: () => registerToGuildFormModelSchema.fields.sharedCode as yup.StringSchema, // NOSONAR
         }),
       state: yup
         .string()

@@ -1,10 +1,8 @@
 ﻿import { TableCell, type Theme, Typography } from '@mui/material';
 import type { SxProps } from '@mui/system';
 import type TableColumnModel from '@/core/models/common/table/TableColumnModel.ts';
-import type TableOptionModel from '@/core/models/common/table/TableOptionModel.ts';
 
 type HeaderTableCellProps<TData extends object> = {
-  options: TableOptionModel<TData>;
   col: TableColumnModel<TData>;
 };
 
