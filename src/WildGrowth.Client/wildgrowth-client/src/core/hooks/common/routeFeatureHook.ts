@@ -16,7 +16,7 @@ const useRouteFeature = () => {
           retrieveFeatures(routesConfig.appRoutes).includes(feature),
         [routesConfig.authRoutes.base.path]: () =>
           retrieveFeatures(routesConfig.authRoutes).includes(feature),
-      })[`/${window.location.pathname.split('/')[1].toLowerCase()}`] ?? (() => false)
+      })[`/${globalThis.location.pathname.split('/')[1].toLowerCase()}`] ?? (() => false)
     )();
 
   return {

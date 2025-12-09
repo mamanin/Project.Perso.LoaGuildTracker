@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.3.2/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.3.8/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -16,6 +16,7 @@
     ]
   },
   "formatter": {
+    "enabled": true,
     "lineEnding": "lf",
     "indentStyle": "space",
     "indentWidth": 2,
@@ -27,11 +28,21 @@
     "rules": {
       "recommended": true,
       "nursery": {
-        "useSortedClasses": "error"
+        "useFind": "error",
+        "noEqualsToNull": "error",
+        "useSortedClasses": "error",
+        "noDuplicatedSpreadProps": "error"
+      },
+      "style": {
+        "noNestedTernary": "error",
+        "useReactFunctionComponents": "error"
       },
       "complexity": {
         "useLiteralKeys": "off",
         "noImportantStyles": "off"
+      },
+      "correctness": {
+        "noUnusedImports": "error"
       }
     },
     "domains": {

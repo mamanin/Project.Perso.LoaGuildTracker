@@ -16,7 +16,7 @@ const useAppGuard = () => {
   const [canRender, setCanRender] = useState<boolean>(false);
   const [redirectPath, setRedirectPath] = useState<string | undefined>(undefined);
 
-  const inLocation = useEffectEvent((path: string) => window.location.href.includes(path));
+  const inLocation = useEffectEvent((path: string) => globalThis.location.href.includes(path));
 
   const startRendering = useEffectEvent(() => {
     console.log('Starting app rendering...');
@@ -26,7 +26,7 @@ const useAppGuard = () => {
   useEffect(() => {
     if (!redirectPath) return;
 
-    window.location.href = redirectPath;
+    globalThis.location.href = redirectPath;
   }, [
     redirectPath,
   ]);

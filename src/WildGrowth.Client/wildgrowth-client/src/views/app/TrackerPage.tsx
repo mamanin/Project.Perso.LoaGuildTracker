@@ -2,7 +2,6 @@ import { Box } from '@mui/material';
 import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import GuildTrackerTable from '@/components/features/tracker/GuildTrackerTable.tsx';
-import Loader from '@/components/shared/Loader.tsx';
 import useFetchGuildLiveTrackers from '@/core/hooks/app/guild/fetchGuildLiveTrackersHook.ts';
 import useFetchGuildTracker from '@/core/hooks/app/guild/fetchGuildTrackerHook.ts';
 import type { RootState } from '@/core/stores/store.ts';
@@ -12,7 +11,7 @@ const TrackerPage = () => {
 
   return (
     <Box className={'h-full w-full p-3'} sx={{ overflow: disableScroll ? 'visible' : 'auto' }}>
-      {isLoading ? <Loader /> : canRenderTable ? <GuildTrackerTable /> : undefined}
+      {isLoading || !canRenderTable ? undefined : <GuildTrackerTable />}
     </Box>
   );
 };

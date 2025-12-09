@@ -5,7 +5,7 @@ import type TableOptionModel from '@/core/models/common/table/TableOptionModel.t
 type BodyTableRowProps<TData extends object, TOptions> = {
   options: TableOptionModel<TData>;
   row: TData;
-  bodyOptions?: TOptions | undefined;
+  bodyOptions?: TOptions;
 };
 
 const BodyTableRow = <TData extends object, TOptions>(
@@ -20,7 +20,6 @@ const BodyTableRow = <TData extends object, TOptions>(
               bodyOptions={props.bodyOptions}
               col={col}
               key={`${col._key as string}-${props.row[props.options._idRow]}-body-cell`}
-              options={props.options}
               row={props.row}
             />
           ),

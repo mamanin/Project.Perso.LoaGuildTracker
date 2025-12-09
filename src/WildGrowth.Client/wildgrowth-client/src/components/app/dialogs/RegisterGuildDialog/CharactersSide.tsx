@@ -55,8 +55,8 @@ const useRegisterGuildDialogCharactersSide = (dialogState: 'create' | 'update') 
   };
 
   const registrationsHandler = (handlerState: 'add' | 'remove', id: string) =>
-    setRegistrations(prev =>
-      ({ add: () => [...prev, id], remove: () => prev.filter(cid => cid !== id) })[handlerState](),
+    setRegistrations(
+      prev => ({ add: [...prev, id], remove: prev.filter(cid => cid !== id) })[handlerState],
     );
 
   return {

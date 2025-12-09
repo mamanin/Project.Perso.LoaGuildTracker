@@ -14,28 +14,28 @@ const SidebarItem = ({ item }: SidebarItemProps) => {
     item.sidebarProps
     && item.path && (
       <ListItemButton
-        className={!isSidebarCollapsed ? '' : 'flex justify-center'}
+        className={isSidebarCollapsed ? 'flex justify-center' : ''}
         component={Link}
         sx={{
           '&: hover': { backgroundColor: colorConfig.app.backgroundColorLight },
           backgroundColor:
             pageView === item.state ? colorConfig.app.backgroundColorLighter : 'unset',
           borderRadius: '0.625rem',
-          paddingX: !isSidebarCollapsed ? '1rem' : '',
+          paddingX: isSidebarCollapsed ? '' : '1rem',
           paddingY: '0.5rem',
         }}
         to={item.path}>
-        {!isSidebarCollapsed ? (
+        {isSidebarCollapsed ? (
+          <ListItemIcon className={'min-w-0'} sx={{ color: colorConfig.colors.white }}>
+            {pageView === item.state ? item.sidebarProps.iconSelected : item.sidebarProps.icon}
+          </ListItemIcon>
+        ) : (
           <Box className={'flex gap-3'}>
             <ListItemIcon sx={{ color: colorConfig.colors.white, minWidth: '2.2rem' }}>
               {pageView === item.state ? item.sidebarProps.iconSelected : item.sidebarProps.icon}
             </ListItemIcon>
             <Typography variant='body1'>{item.sidebarProps.displayText}</Typography>
           </Box>
-        ) : (
-          <ListItemIcon className={'min-w-0'} sx={{ color: colorConfig.colors.white }}>
-            {pageView === item.state ? item.sidebarProps.iconSelected : item.sidebarProps.icon}
-          </ListItemIcon>
         )}
       </ListItemButton>
     )

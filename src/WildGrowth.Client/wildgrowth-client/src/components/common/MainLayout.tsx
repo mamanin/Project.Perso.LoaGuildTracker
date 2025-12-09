@@ -21,9 +21,9 @@ const MainLayout = () => {
           component='nav'
           sx={{
             marginTop: sizeConfig.navbar.height,
-            width: !isSidebarCollapsed
-              ? sizeConfig.sidebar.width
-              : sizeConfig.sidebar.collapsed.width,
+            width: isSidebarCollapsed
+              ? sizeConfig.sidebar.collapsed.width
+              : sizeConfig.sidebar.width,
           }}>
           <Sidebar />
         </Box>
@@ -36,7 +36,7 @@ const MainLayout = () => {
             height: `calc(100% - ${sizeConfig.navbar.height})`,
             marginTop: sizeConfig.navbar.height,
             width: `calc(100% - ${
-              !isSidebarCollapsed ? sizeConfig.sidebar.width : sizeConfig.sidebar.collapsed.width
+              isSidebarCollapsed ? sizeConfig.sidebar.collapsed.width : sizeConfig.sidebar.width
             })`,
           }}>
           <Outlet />

@@ -1,13 +1,11 @@
 ﻿import { TableCell, type Theme } from '@mui/material';
 import type { SxProps } from '@mui/system';
 import type TableColumnModel from '@/core/models/common/table/TableColumnModel.ts';
-import type TableOptionModel from '@/core/models/common/table/TableOptionModel.ts';
 
 type BodyTableCellProps<TData extends object, TOptions> = {
-  options: TableOptionModel<TData>;
   row: TData;
   col: TableColumnModel<TData>;
-  bodyOptions?: TOptions | undefined;
+  bodyOptions?: TOptions;
 };
 
 const BodyTableCell = <TData extends object, TOptions>(

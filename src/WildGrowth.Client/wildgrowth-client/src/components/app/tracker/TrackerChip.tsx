@@ -28,8 +28,8 @@ const TrackerChip = (props: TrackerChipProps) => {
           <Box
             className={
               'relative flex w-full min-w-[5rem] justify-center whitespace-nowrap rounded-xl px-2 py-[0.03rem]'
-              + (props.options.isEditable && !isEditing ? 'clickable' : '')
-              + (!isEditing ? '' : 'max-w-[5rem]')
+              + (props.options.isEditable && !isEditing && 'clickable')
+              + (isEditing && 'max-w-[5rem]')
             }
             onClick={() =>
               props.options.isEditable && !isEditing && enableEditingHandler

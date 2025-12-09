@@ -15,7 +15,7 @@ const EntityChip = (props: EntityChipProps) => {
     <Box
       className={'default-shadow flex w-full flex-row items-center gap-3 rounded px-6 py-3'}
       sx={{ backgroundColor: colorConfig.app.backgroundColor }}>
-      {props.prepends && props.prepends}
+      {props.prepends}
 
       <Box className={'flex w-full flex-col gap-1'}>
         {props.toolTip && (
@@ -29,7 +29,7 @@ const EntityChip = (props: EntityChipProps) => {
         </Typography>
       </Box>
 
-      {props.actions && props.actions}
+      {props.actions}
     </Box>
   );
 };

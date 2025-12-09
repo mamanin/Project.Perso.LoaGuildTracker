@@ -34,7 +34,7 @@ const initializeApp = () => {
             ({
               [EventType.LOGIN_FAILURE]: () => {
                 console.error('Login failed:', event.error);
-                window.location.href = routesConfig.authRoutes['login'].path;
+                globalThis.location.href = routesConfig.authRoutes['login'].path;
               },
               [EventType.LOGIN_SUCCESS]: () =>
                 msalInstance.setActiveAccount((event.payload as AuthenticationResult).account),

@@ -28,15 +28,15 @@ const CharacterRegistrationChip = (props: CharacterRegistrationChipProps) => {
           hidden: undefined,
           registered: (
             <RemoveIcon
-              className={!isLoading ? 'clickable' : 'disable'}
-              onClick={() => (!isLoading ? handleRegistration('remove') : undefined)}
+              className={isLoading ? 'disable' : 'clickable'}
+              onClick={() => isLoading && handleRegistration('remove')}
               sx={{ fill: `${colorConfig.colors.red} !important` }}
             />
           ),
           unregistered: (
             <AddIcon
-              className={!isLoading ? 'clickable' : 'disable'}
-              onClick={() => (!isLoading ? handleRegistration('add') : undefined)}
+              className={isLoading ? 'disable' : 'clickable'}
+              onClick={() => isLoading && handleRegistration('add')}
               sx={{ fill: `${colorConfig.colors.green} !important` }}
             />
           ),

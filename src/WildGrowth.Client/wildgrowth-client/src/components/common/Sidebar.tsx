@@ -22,12 +22,10 @@ const Sidebar = () => {
             + '1px 6px 10px 0px rgba(0, 0, 0, 0.12)',
           boxSizing: 'border-box',
           marginTop: sizeConfig.navbar.height,
-          width: !isSidebarCollapsed
-            ? sizeConfig.sidebar.width
-            : sizeConfig.sidebar.collapsed.width,
+          width: isSidebarCollapsed ? sizeConfig.sidebar.collapsed.width : sizeConfig.sidebar.width,
         },
         flexShrink: 0,
-        width: !isSidebarCollapsed ? sizeConfig.sidebar.width : sizeConfig.sidebar.collapsed.width,
+        width: isSidebarCollapsed ? sizeConfig.sidebar.collapsed.width : sizeConfig.sidebar.width,
       }}
       variant='permanent'>
       <List className={'flex flex-col gap-1.5 px-2'}>

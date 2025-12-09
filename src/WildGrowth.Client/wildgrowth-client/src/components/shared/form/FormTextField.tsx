@@ -37,7 +37,7 @@ const FormTextField = <TFieldValues extends FieldValues>(
           placeholder={props.placeholder ?? 'Edit...'}
           size={props.size ?? 'medium'}
           slotProps={{
-            input: { className: `${props.variant ? `MuiInputBase-input-${props.variant}` : ''}` },
+            input: { className: props.variant ? `MuiInputBase-input-${props.variant}` : '' },
           }}
           sx={props.style}
           type={props.type ?? 'text'}

@@ -33,14 +33,14 @@ type TrackerPieSelectorProps = {
 type TrackerSelectorProps = TrackerPieSelectorProps & { options: CharacterTrackerOptionsModel };
 
 const TrackerSelector = (props: TrackerSelectorProps) =>
-  !props.options.isEditable ? (
+  props.options.isEditable ? (
+    <TrackerPieSelector {...props} />
+  ) : (
     props.children(
       false,
       props.trackerItem,
       props.selectorOptions.find(item => item.value === props.trackerItem.progress),
     )
-  ) : (
-    <TrackerPieSelector {...props} />
   );
 
 const TrackerPieSelector = (props: TrackerPieSelectorProps) => {
@@ -173,13 +173,11 @@ const useTrackerPieSelector = (
 
   useEffect(
     () =>
-      setStep(prev =>
-        itemSetup.hasChanged
-          ? prev === progressOptions?.lastStep
-            ? TrackerPieSelectorStepsEnum.SAVE
-            : prev + 1
-          : TrackerPieSelectorStepsEnum.PROGRESS,
-      ),
+      setStep(prev => {
+        if (!itemSetup.hasChanged) return TrackerPieSelectorStepsEnum.PROGRESS;
+
+        return prev === progressOptions?.lastStep ? TrackerPieSelectorStepsEnum.SAVE : prev + 1;
+      }),
     [itemSetup, progressOptions?.lastStep],
   );
 

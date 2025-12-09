@@ -38,13 +38,13 @@ const useAxios = () => {
 
             return axios(originalRequest);
           } catch (refreshError) {
-            return Promise.reject(refreshError);
+            throw new Error(refreshError as string);
           }
         }
 
         if (originalRequest._retry) await logout();
 
-        return Promise.reject(error);
+        throw new Error('Unauthorized access');
       },
     );
   }, [

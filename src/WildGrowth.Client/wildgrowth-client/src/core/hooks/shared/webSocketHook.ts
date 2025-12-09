@@ -9,13 +9,13 @@ import type PubSubConnexionModel from '@/core/models/common/pubsub/PubSubConnexi
 import consoleUtil from '@/core/utils/consoleUtil.ts';
 
 const useWebSocket = () => {
-  const [, setWs] = useState<WebPubSubClient | undefined>(undefined);
+  const [_, setWs] = useState<WebPubSubClient | undefined>(undefined);
 
   const onConnected = (e: OnConnectedArgs) =>
     console.log(`Connected to WebPubSub '${consoleUtil.logSecret(e.connectionId)}'`);
   const onDisconnected = (e: OnDisconnectedArgs) =>
     console.log(
-      `Disconnected to WebPubSub '${consoleUtil.logSecret(e.connectionId)}', message: '${e.message}'`,
+      `Disconnected to WebPubSub '${consoleUtil.logSecret(e.connectionId)}', message: '${e.message?.message}'`,
     );
 
   const handleWebSocket = (client: WebPubSubClient | undefined) =>

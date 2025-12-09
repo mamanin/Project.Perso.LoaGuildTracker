@@ -68,19 +68,19 @@ const BaseDialog = (props: BaseDialogProps) => {
             <DialogActions className='px-6 pb-4'>
               {!!props.resultAction && (
                 <Box className='flex flex-row gap-2'>
-                  {!props.hideSecondary ? (
+                  {props.hideSecondary && (
                     <Typography
                       className='clickable'
                       onClick={() => props.stateAction(false)}
                       variant='subtitle1'>
                       Cancel
                     </Typography>
-                  ) : undefined}
+                  )}
                   <Button
                     disabled={props.isDisabled}
                     onClick={props.resultAction}
                     variant='outlined'>
-                    {props.resultTxt !== undefined ? props.resultTxt : 'Save'}
+                    {props.resultTxt ?? 'Save'}
                   </Button>
                 </Box>
               )}

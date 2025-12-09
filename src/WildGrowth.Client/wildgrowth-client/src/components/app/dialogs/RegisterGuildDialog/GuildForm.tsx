@@ -64,10 +64,10 @@ const useRegisterGuildDialogGuildForm = () => {
 
   const state = useWatch({ control, name: 'state' });
 
-  useFieldTrigger('name', control, data => setValue('state', data !== '' ? 'create' : 'init'));
+  useFieldTrigger('name', control, data => setValue('state', data === '' ? 'init' : 'create'));
 
   useFieldTrigger('sharedCode', control, data =>
-    setValue('state', data !== '' ? 'register' : 'init'),
+    setValue('state', data === '' ? 'init' : 'register'),
   );
 
   const onSubmit: FormSubmitHandler<CreateOrRegisterToGuildFormModel> = values =>

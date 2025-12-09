@@ -54,7 +54,7 @@ const FormSelectField = <TFieldValues extends FieldValues, TOptions>(
           )}
           size={props.size ?? 'medium'}
           slotProps={{
-            input: { className: `${props.variant ? `MuiInputBase-input-${props.variant}` : ''}` },
+            input: { className: props.variant ? `MuiInputBase-input-${props.variant}` : '' },
           }}
           sx={{ minWidth: '10rem', ...props.style }}
           value={value}>

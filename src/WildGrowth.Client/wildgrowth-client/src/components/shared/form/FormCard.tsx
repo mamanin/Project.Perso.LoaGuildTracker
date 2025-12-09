@@ -40,9 +40,9 @@ const FormCard = <TFieldValues extends FieldValues>(props: FormCardProps<TFieldV
         <Box
           className={
             'relative h-full rounded-xl bg-center bg-cover bg-no-repeat px-3 py-2'
-            + (!isEditing ? 'clickable' : '')
+            + (isEditing && 'clickable')
           }
-          onClick={() => (!isEditing ? edit() : undefined)}
+          onClick={() => isEditing && edit()}
           sx={{
             '& .hidden-child': { visibility: 'hidden' },
             '&:hover .hidden-child': { visibility: 'visible !important' },
