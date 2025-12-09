@@ -6,7 +6,9 @@ namespace WildGrowth.Options;
 /// <summary>
 ///     Options for the authorization.
 /// </summary>
+#pragma warning disable S101 // Types should be named in PascalCase
 public class Adb2cOptions : ISettingOptions
+#pragma warning restore S101
 {
     /// <inheritdoc />
     public static string OptionsKey => "B2cAuthentication";

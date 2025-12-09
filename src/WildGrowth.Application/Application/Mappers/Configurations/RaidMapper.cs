@@ -11,7 +11,7 @@ namespace WildGrowth.Application.Mappers.Configurations;
 ///     Mapper for the <see cref="Raid"/> entity.
 /// </summary>
 [Projectable, Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
-public partial class RaidMapper
+public static partial class RaidMapper
 {
     /// <summary>
     ///     Map a <see cref="Raid"/> entity to a <see cref="RaidResponse"/>.

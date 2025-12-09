@@ -9,7 +9,7 @@ namespace WildGrowth.Application.Mappers.Configurations;
 ///     Mapper for the <see cref="Class"/> entity.
 /// </summary>
 [Projectable, Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
-public partial class ClassMapper
+public static partial class ClassMapper
 {
     /// <summary>
     ///     Map a <see cref="Class"/> entity to a <see cref="ClassResponse"/>.

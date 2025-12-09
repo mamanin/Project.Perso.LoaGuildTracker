@@ -9,7 +9,7 @@ namespace WildGrowth.Application.Mappers.AppData;
 ///     Mapper for the <see cref="Guild"/> entity.
 /// </summary>
 [Projectable, Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
-public partial class GuildMapper
+public static partial class GuildMapper
 {
     /// <summary>
     ///     Map a <see cref="Guild"/> to a <see cref="GuildResponse"/>.

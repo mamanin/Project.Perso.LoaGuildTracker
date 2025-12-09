@@ -3,7 +3,6 @@ using WildGrowth.Application.Models.Responses;
 using WildGrowth.BusinessEvents.Payloads;
 using WildGrowth.Core.Mapper.Attributes;
 using WildGrowth.Domain.Entities.AppData;
-using WildGrowth.Domain.Entities.AppData.Objects;
 
 namespace WildGrowth.Application.Mappers.AppData;
 
@@ -11,7 +10,7 @@ namespace WildGrowth.Application.Mappers.AppData;
 ///     Mapper for the <see cref="Character"/> entity.
 /// </summary>
 [Projectable, Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
-public partial class CharacterMapper
+public static partial class CharacterMapper
 {
     /// <summary>
     ///     Map a <see cref="Character"/> to a <see cref="CharacterResponse"/>.

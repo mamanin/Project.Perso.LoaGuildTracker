@@ -16,4 +16,6 @@ namespace WildGrowth.Core.Mediator;
 ///         triggered for <see cref="IQuery{TResult}"/>s and <see cref="ICommand{TResult}"/>s.
 ///     </para>
 /// </remarks>
+#pragma warning disable S2326 // Unused type parameters should be removed
 public interface IRequest<out TResult>;
+#pragma warning restore S2326

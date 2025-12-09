@@ -30,4 +30,6 @@ public class CharacterTrackerResponse
 /// <summary>
 ///     Response for the <see cref="Character"/> entity with reset tracker.
 /// </summary>
+#pragma warning disable S2094 // Classes should not be empty
 public class CharacterResetTrackerResponse : CharacterTrackerResponse;
+#pragma warning restore S2094

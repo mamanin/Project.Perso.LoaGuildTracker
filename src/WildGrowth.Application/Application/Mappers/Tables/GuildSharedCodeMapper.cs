@@ -9,7 +9,7 @@ namespace WildGrowth.Application.Mappers.Tables;
 ///     Mapper for the <see cref="GuildSharedCode"/> entity.
 /// </summary>
 [Projectable, Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
-public partial class GuildSharedCodeMapper
+public static partial class GuildSharedCodeMapper
 {
     /// <summary>
     ///     Map a <see cref="GuildSharedCode"/> to a <see cref="GuildSharedCodeResponse"/>.

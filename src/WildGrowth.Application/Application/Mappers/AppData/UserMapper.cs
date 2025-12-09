@@ -9,7 +9,7 @@ namespace WildGrowth.Application.Mappers.AppData;
 ///     Mapper for the <see cref="User"/> entity.
 /// </summary>
 [Projectable, Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
-public partial class UserMapper
+public static partial class UserMapper
 {
     /// <summary>
     ///     Map a <see cref="User"/> to a <see cref="UserResponse"/>.

@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Commands.Abstractions;
 using WildGrowth.Application.Models.Exceptions;
 using WildGrowth.Application.Models.Requests;
-using WildGrowth.Core.Mapper;
 using WildGrowth.Core.Mediator;
 using WildGrowth.Core.Mediator.Models;
 using WildGrowth.Domain.Entities.Abstractions.Types;
