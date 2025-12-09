@@ -4,12 +4,12 @@ import {
   type OnGroupDataMessageArgs,
   WebPubSubClient,
 } from '@azure/web-pubsub-client';
-import { useState } from 'react';
+import { useRef } from 'react';
 import type PubSubConnexionModel from '@/core/models/common/pubsub/PubSubConnexionModel.ts';
 import consoleUtil from '@/core/utils/consoleUtil.ts';
 
 const useWebSocket = () => {
-  const [_, setWs] = useState<WebPubSubClient | undefined>(undefined);
+  const wsRef = useRef<WebPubSubClient | undefined>(undefined);
 
   const onConnected = (e: OnConnectedArgs) =>
     console.log(`Connected to WebPubSub '${consoleUtil.logSecret(e.connectionId)}'`);
@@ -18,12 +18,11 @@ const useWebSocket = () => {
       `Disconnected to WebPubSub '${consoleUtil.logSecret(e.connectionId)}', message: '${e.message?.message}'`,
     );
 
-  const handleWebSocket = (client: WebPubSubClient | undefined) =>
-    setWs(current => {
-      if (current) current.stop();
+  const handleWebSocket = (client?: WebPubSubClient) => {
+    if (wsRef.current) wsRef.current.stop();
 
-      return client;
-    });
+    wsRef.current = client;
+  };
 
   const startConnection = async (
     conn: PubSubConnexionModel,
@@ -40,7 +39,7 @@ const useWebSocket = () => {
     handleWebSocket(client);
   };
 
-  const closeConnection = () => handleWebSocket(undefined);
+  const closeConnection = () => handleWebSocket();
 
   return {
     closeConnection,
