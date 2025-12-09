@@ -2,9 +2,7 @@
 import type { SxProps } from '@mui/system';
 import type TableColumnModel from '@/core/models/common/table/TableColumnModel.ts';
 
-type HeaderTableCellProps<TData extends object> = {
-  col: TableColumnModel<TData>;
-};
+type HeaderTableCellProps<TData extends object> = { col: TableColumnModel<TData> };
 
 const HeaderTableCell = <TData extends object>(props: HeaderTableCellProps<TData>) => {
   return (

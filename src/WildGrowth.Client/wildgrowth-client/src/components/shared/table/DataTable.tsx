@@ -25,10 +25,7 @@ const DataTable = <TData extends object, TStart, TOptions>(
               {props.options._columns.map(
                 col =>
                   !col._options.isHidden && (
-                    <HeaderTableCell
-                      col={col}
-                      key={`${col._key as string}-header-cell`}
-                    />
+                    <HeaderTableCell col={col} key={`${col._key as string}-header-cell`} />
                   ),
               )}
             </TableRow>
