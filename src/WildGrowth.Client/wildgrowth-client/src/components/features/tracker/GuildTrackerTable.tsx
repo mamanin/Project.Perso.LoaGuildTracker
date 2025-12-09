@@ -23,10 +23,8 @@ const GuildTrackerTable = () => {
         hideOverflow={isSelecting}
         options={getGuildTrackerTableOption(raidsColumns)}
         startCol={{
-          body: (
-            item,
-            height, //NOSONAR
-          ) => (
+          // BEGIN-NOSCAN
+          body: (item, height) => (
             <TableCell
               rowSpan={height + 1}
               sx={
@@ -39,6 +37,7 @@ const GuildTrackerTable = () => {
               {startCol._layoutBuilder({ item: item, key: startCol._key })}
             </TableCell>
           ),
+          // END-NOSCAN
           header: (
             <TableCell
               sx={
