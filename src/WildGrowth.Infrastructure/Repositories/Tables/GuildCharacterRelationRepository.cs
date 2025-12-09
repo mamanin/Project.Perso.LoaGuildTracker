@@ -49,10 +49,10 @@ public class GuildCharacterRelationRepository : IGuildCharacterRelationRepositor
             );
 
     /// <inheritdoc />
-    public void Create(GuildCharacterRelation userCharacter)
-        => _guildCharacterRelations.Create(userCharacter);
+    public void Create(GuildCharacterRelation guildCharacter)
+        => _guildCharacterRelations.Create(guildCharacter);
 
     /// <inheritdoc />
-    public void Remove(GuildCharacterRelation userCharacter)
-        => _guildCharacterRelations.Remove(userCharacter);
+    public void Remove(GuildCharacterRelation guildCharacter)
+        => _guildCharacterRelations.Remove(guildCharacter);
 }

@@ -52,36 +52,37 @@ public sealed class FilterCollection : IReadOnlyCollection<string>
 /// </summary>
 public static class FilterCollectionExtensions
 {
-    /// <summary>
-    ///     Converts the <see cref="FilterCollection"/> to a string representation.
-    /// </summary>
     /// <param name="filters"></param>
-    /// <returns></returns>
-    public static string ToQuery(this FilterCollection filters)
-        => string.Join(" ", filters);
-
-    /// <summary>
-    ///     Where clause for a filter expression with an optional <see cref="QueryClauseType"/>.
-    /// </summary>
-    /// <param name="filters"></param>
-    /// <param name="name"></param>
-    /// <param name="value"></param>
-    /// <param name="type"></param>
-    /// <param name="comparisonType"></param>
-    /// <param name="clauseType"></param>
-    public static FilterCollection Where(
-        this FilterCollection filters,
-        string name,
-        string value,
-        Type? type = null,
-        QueryFilterComparisonsType? comparisonType = QueryFilterComparisonsType.Equal,
-        QueryClauseType? clauseType = null)
+    extension(FilterCollection filters)
     {
-        if (filters.Count is not 0 && clauseType is null)
-            clauseType = QueryClauseType.And;
+        /// <summary>
+        ///     Converts the <see cref="FilterCollection"/> to a string representation.
+        /// </summary>
+        /// <returns></returns>
+        public string ToQuery()
+            => string.Join(" ", filters);
 
-        filters.RegisterFilter(CreateFilter(name, value, type, comparisonType), clauseType);
-        return filters;
+        /// <summary>
+        ///     Where clause for a filter expression with an optional <see cref="QueryClauseType"/>.
+        /// </summary>
+        /// <param name="name"></param>
+        /// <param name="value"></param>
+        /// <param name="type"></param>
+        /// <param name="comparisonType"></param>
+        /// <param name="clauseType"></param>
+        public FilterCollection Where(
+            string name,
+            string value,
+            Type? type = null,
+            QueryFilterComparisonsType? comparisonType = QueryFilterComparisonsType.Equal,
+            QueryClauseType? clauseType = null)
+        {
+            if (filters.Count is not 0 && clauseType is null)
+                clauseType = QueryClauseType.And;
+
+            filters.RegisterFilter(CreateFilter(name, value, type, comparisonType), clauseType);
+            return filters;
+        }
     }
 
     /// <summary>

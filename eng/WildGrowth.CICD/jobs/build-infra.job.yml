@@ -42,12 +42,8 @@ jobs:
         SonarQube: ${{ parameters.sonarSetting.serviceConnection }}
         organization: ${{ parameters.sonarSetting.organization }}
         scannerMode: 'cli'
-        configMode: 'manual'
-        cliProjectKey: 'loawdg-sonar-infra'
-        cliProjectName: 'LostArkGuild-Infra'
-        cliSources: ${{ parameters.infraPath }}
-        extraProperties: |
-          sonar.exclusions=**/eng/WildGrowth.Archives/**,**/eng/WildGrowth.Policies/**
+        configMode: 'file'
+        configFile: '.sonar/sonar-infra.properties'
 
     # Validate the Bicep template before deployment
     - task: AzureResourceManagerTemplateDeployment@3

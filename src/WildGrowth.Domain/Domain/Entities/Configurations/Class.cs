@@ -9,9 +9,6 @@ namespace WildGrowth.Domain.Entities.Configurations;
 /// </summary>
 public record Class : ConfigurationDocumentEntity
 {
-    // EF Private constructor.
-    private Class() { }
-
     /// <inheritdoc />
     public override DocumentType DocumentType { get; protected init; } = DocumentType.ClassDocument;
 

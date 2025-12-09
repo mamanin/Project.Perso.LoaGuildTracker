@@ -25,7 +25,7 @@ public static class BotConfiguration
             .WithEnvironment("Environment", "Aspire")
             .WithEnvironment("AZURE_TENANT_ID", configuration["Azure:TenantId"])
             .WithEnvironment("AZURE_CLIENT_ID", configuration["Azure:ClientId"])
-            .WithEnvironment("OTEL_ENABLED", "false") // TODO: enable OTEL for Aspire
+            .WithEnvironment("OTEL_ENABLED", "false")
             .WithEnvironment("OTEL_EXPORTER_OTLP_ENDPOINT", "host.docker.internal:19099")
             .WithEnvironment("AZURE_APP_CONFIG_ENDPOINT", configuration[$"{BotConfigurationKey}:AppConfigEndpoint"])
             .WithEnvironment("DISCORD_PREFIX", configuration[$"{BotConfigurationKey}:Discord:Prefix"]);

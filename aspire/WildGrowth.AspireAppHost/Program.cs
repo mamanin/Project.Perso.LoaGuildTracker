@@ -22,8 +22,6 @@ var api = builder
     .WithReference(serviceBus)
     .WaitFor(serviceBus)
     .ConfigureDefaultEnvironment(builder.Configuration)
-    .WithHttpHealthCheck("/healthz/startup")
-    .WithHttpHealthCheck("/healthz/liveness")
     .WithExternalHttpEndpoints();
 
 _ = builder
@@ -42,6 +40,6 @@ _ = builder
     .ConfigureDefaultEnvironment(builder.Configuration)
     .WithEndpoint("http", e => e.Port = 5173);
 
-builder
+await builder
     .Build()
-    .Run();
+    .RunAsync();

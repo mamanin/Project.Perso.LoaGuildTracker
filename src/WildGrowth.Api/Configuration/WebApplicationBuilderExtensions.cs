@@ -56,7 +56,7 @@ public static class WebApplicationBuilderExtensions
         builder.Services.AddApplicationOptions(builder.Configuration);
 
         // Add monitoring through OpenTelemetry
-        builder.AddOpenTelemetry(builder.Configuration, typeof(ApiTargetAssembly).Assembly);
+        builder.AddOpenTelemetry(builder.Configuration, typeof(IApiTargetAssembly).Assembly);
 
         // Add all application specific services
         builder.Services.AddApplicationServices(builder.Environment, builder.Configuration, credentials);

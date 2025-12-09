@@ -109,15 +109,6 @@ public sealed class TableSet<T> : TableClient, ITableSet<T> where T : class, ITa
 
     #region Action Methods
 
-    /// <summary>
-    ///     Registers an action to be executed in a transaction.
-    /// </summary>
-    /// <param name="transactionAction"></param>
-    /// <returns></returns>
-    /// <exception cref="NotImplementedException"></exception>
-    private void RegisterAction(TableTransactionAction transactionAction)
-        => _transactionActions.Add(transactionAction);
-
     /// <inheritdoc />
     public void Create(T entity)
         => CreateMany([entity]);

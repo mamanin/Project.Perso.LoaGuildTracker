@@ -10,9 +10,6 @@ namespace WildGrowth.Domain.Entities.Configurations;
 /// </summary>
 public record Raid : ConfigurationDocumentEntity
 {
-    // EF Private constructor.
-    private Raid() { }
-
     /// <inheritdoc />
     public override DocumentType DocumentType { get; protected init; } = DocumentType.RaidDocument;
 

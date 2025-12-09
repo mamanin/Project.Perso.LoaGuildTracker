@@ -1,5 +1,3 @@
-#See https://aka.ms/customizecontainer to learn how to customize your debug container and how Visual Studio uses this Dockerfile to build your images for faster debugging.
-
 FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble AS base
 WORKDIR /app
 EXPOSE 8080
@@ -22,7 +20,8 @@ COPY ["src/WildGrowth.Domain/WildGrowth.Domain.csproj", "src/WildGrowth.Domain/"
 COPY ["src/WildGrowth.Infrastructure/WildGrowth.Infrastructure.csproj", "src/WildGrowth.Infrastructure/"]
 RUN dotnet restore "src/WildGrowth.Api/WildGrowth.Api.csproj"
 
-COPY . .
+COPY src/ ./src/
+COPY aspire/ ./aspire/
 WORKDIR "/src/src/WildGrowth.Api"
 RUN dotnet build "WildGrowth.Api.csproj" \
     -c "$BUILD_CONFIGURATION" \
@@ -42,4 +41,6 @@ RUN dotnet publish "WildGrowth.Api.csproj" \
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
+RUN chown -R "$APP_UID:$APP_UID" /app
+USER $APP_UID
 ENTRYPOINT ["dotnet", "WildGrowth.Api.dll"]

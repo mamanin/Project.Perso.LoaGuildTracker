@@ -116,9 +116,57 @@ public readonly struct Unit : IEquatable<Unit>, IComparable<Unit>, IComparable
         => false;
 
     /// <summary>
+    ///     Determines whether the <paramref name="first"/> object is less than the <paramref name="second"/> object.
+    /// </summary>
+    /// <param name="first">The first object.</param>
+    /// <param name="second">The second object.</param>
+    /// <returns>
+    ///     <c>true</c> if the <paramref name="first"/> object is not less than the <paramref name="second"/> object;
+    ///     otherwise, <c>false</c>.
+    /// </returns>
+    public static bool operator <(Unit first, Unit second)
+        => false;
+
+    /// <summary>
+    ///     Determines whether the <paramref name="first"/> object is less than or equal to the <paramref name="second"/> object.
+    /// </summary>
+    /// <param name="first">The first object.</param>
+    /// <param name="second">The second object.</param>
+    /// <returns>
+    ///     <c>true</c> if the <paramref name="first"/> object is not less than or equal to the <paramref name="second"/> object;
+    ///     otherwise, <c>false</c>.
+    /// </returns>
+    public static bool operator <=(Unit first, Unit second)
+        => true;
+
+    /// <summary>
+    ///     Determines whether the <paramref name="first"/> object is more than the <paramref name="second"/> object.
+    /// </summary>
+    /// <param name="first">The first object.</param>
+    /// <param name="second">The second object.</param>
+    /// <returns>
+    ///     <c>true</c> if the <paramref name="first"/> object is not more than the <paramref name="second"/> object;
+    ///     otherwise, <c>false</c>.
+    /// </returns>
+    public static bool operator >(Unit first, Unit second)
+        => false;
+    
+    /// <summary>
+    ///     Determines whether the <paramref name="first"/> object is more than or equal to the <paramref name="second"/> object.
+    /// </summary>
+    /// <param name="first">The first object.</param>
+    /// <param name="second">The second object.</param>
+    /// <returns>
+    ///     <c>true</c> if the <paramref name="first"/> object is not more than or equal to the <paramref name="second"/> object;
+    ///     otherwise, <c>false</c>.
+    /// </returns>
+    public static bool operator >=(Unit first, Unit second)
+        => true;
+
+    /// <summary>
     ///     Returns a <see cref="System.String"/> that represents this instance.
     /// </summary>
     /// <returns>A <see cref="System.String"/> that represents this instance.</returns>
     public override string ToString()
-        => "()";
+        => "ø";
 }

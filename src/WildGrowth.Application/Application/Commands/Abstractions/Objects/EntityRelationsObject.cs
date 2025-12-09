@@ -16,8 +16,8 @@ public class EntityRelationsObject
     /// <summary>
     ///     Identifier of the <see cref="User"/>.
     /// </summary>
-    /// <exception cref="ArgumentNullException"></exception>
-    public Guid UserId => UserRelationId ?? throw new ArgumentNullException(nameof(UserId));
+    /// <exception cref="InvalidOperationException"></exception>
+    public Guid UserId => UserRelationId ?? throw new InvalidOperationException(nameof(@EntityRelationsObject.UserId));
 
     /// <summary>
     ///     Shadow property for the <see cref="UserId"/>.
@@ -27,8 +27,8 @@ public class EntityRelationsObject
     /// <summary>
     ///     Identifier of the <see cref="Guild"/>
     /// </summary>
-    /// <exception cref="ArgumentNullException"></exception>
-    public Guid GuildId => GuildRelationId ?? throw new ArgumentNullException(nameof(GuildId));
+    /// <exception cref="InvalidOperationException"></exception>
+    public Guid GuildId => GuildRelationId ?? throw new InvalidOperationException(nameof(@EntityRelationsObject.GuildId));
 
     /// <summary>
     ///     Shadow property for the <see cref="GuildId"/>.

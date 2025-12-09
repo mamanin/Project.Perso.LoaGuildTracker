@@ -29,9 +29,15 @@ public static class ConfigurationExtensions
         /// <returns></returns>
         /// <exception cref="ArgumentException"></exception>
         private Uri ToUri()
-            => !Uri.TryCreate(value[^1] == '/' ? value : $"{value}/", UriKind.RelativeOrAbsolute, out var uri)
+        {
+            var path = value[^1] is '/'
+                ? value
+                : $"{value}/";
+
+            return !Uri.TryCreate(path, UriKind.RelativeOrAbsolute, out var uri)
                 ? throw new ArgumentException($"The parameter \"{value}\" was not in the expected uri format")
                 : uri;
+        }
     }
 
     /// <summary>

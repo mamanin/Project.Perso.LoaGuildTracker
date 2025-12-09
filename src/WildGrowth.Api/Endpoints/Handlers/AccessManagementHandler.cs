@@ -65,31 +65,33 @@ public class AccessManagementHandler : IEndpointFilter
 /// </summary>
 public static class AccessManagementHandlerRouteHandlerBuilderExtensions
 {
-    /// <summary>
-    ///     Check if the user has the required permissions on the request.
-    /// </summary>
     /// <param name="builder"></param>
-    /// <param name="permission"></param>
-    /// <returns></returns>
-    public static RouteHandlerBuilder Authorize(this RouteHandlerBuilder builder, params string[] permission)
-        => Authorize(builder, null, permission);
-
-    /// <summary>
-    ///     Check if the user has the required permissions for the given action type.
-    /// </summary>
-    /// <param name="builder"></param>
-    /// <param name="actionType"></param>
-    /// <param name="permission"></param>
-    /// <returns></returns>
-    public static RouteHandlerBuilder Authorize(this RouteHandlerBuilder builder, ActionType? actionType, params string[] permission)
+    extension(RouteHandlerBuilder builder)
     {
-        builder.AddEndpointFilter(async (context, next) =>
+        /// <summary>
+        ///     Check if the user has the required permissions on the request.
+        /// </summary>
+        /// <param name="permission"></param>
+        /// <returns></returns>
+        public RouteHandlerBuilder Authorize(params string[] permission)
+            => Authorize(builder, null, permission);
+
+        /// <summary>
+        ///     Check if the user has the required permissions for the given action type.
+        /// </summary>
+        /// <param name="actionType"></param>
+        /// <param name="permission"></param>
+        /// <returns></returns>
+        public RouteHandlerBuilder Authorize(ActionType? actionType, params string[] permission)
         {
-            var authenticationService = context.HttpContext.RequestServices.GetRequiredService<IAuthenticationService>();
+            builder.AddEndpointFilter(async (context, next) =>
+            {
+                var authenticationService = context.HttpContext.RequestServices.GetRequiredService<IAuthenticationService>();
 
-            return await new AccessManagementHandler(authenticationService, actionType, permission).InvokeAsync(context, next);
-        });
+                return await new AccessManagementHandler(authenticationService, actionType, permission).InvokeAsync(context, next);
+            });
 
-        return builder;
+            return builder;
+        }
     }
 }

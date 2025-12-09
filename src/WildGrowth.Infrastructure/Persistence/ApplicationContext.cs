@@ -79,7 +79,7 @@ public class ApplicationContext : DbContext, ITransactionalOutboxHandler, IAppli
     {
         // Retrieve all IEntityTypeConfiguration implemented types in the current assembly
         modelBuilder
-            .ApplyConfigurationsFromAssembly(typeof(InfrastructureTargetAssembly).Assembly);
+            .ApplyConfigurationsFromAssembly(typeof(IInfrastructureTargetAssembly).Assembly);
 
         modelBuilder
             .SetEntityContainer(_cosmosOptions.DataContainerName);

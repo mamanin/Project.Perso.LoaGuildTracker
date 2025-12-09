@@ -52,14 +52,11 @@ public class UpdateCharacterTrackerCommandValidator : AbstractValidator<UpdateCh
 public class UpdateCharacterTrackerCommandHandler : ICommandHandler<UpdateCharacterTrackerCommand, Unit>
 {
     private readonly ICharacterRepository _characterRepository;
-    private readonly IMapperProvider _mapperProvider;
 
     public UpdateCharacterTrackerCommandHandler(
-        ICharacterRepository characterRepository,
-        IMapperProvider mapperProvider)
+        ICharacterRepository characterRepository)
     {
         _characterRepository = characterRepository ?? throw new ArgumentNullException(nameof(characterRepository));
-        _mapperProvider = mapperProvider ?? throw new ArgumentNullException(nameof(mapperProvider));
     }
 
     /// <inheritdoc />

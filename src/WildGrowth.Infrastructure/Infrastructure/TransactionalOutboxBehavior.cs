@@ -40,7 +40,11 @@ public class TransactionalOutboxBehavior<TCommand, TResult> : PipelineBehavior<T
         IEnumerable<ITransactionalOutboxHandler> transactionalOutboxBehaviors)
     {
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
-        _transactionalOutboxBehaviors = transactionalOutboxBehaviors.ToList() ?? throw new ArgumentNullException(nameof(transactionalOutboxBehaviors));
+
+        var behaviors = transactionalOutboxBehaviors.ToList();
+        if (behaviors.Count is 0)
+            throw new ArgumentNullException(nameof(transactionalOutboxBehaviors));
+        _transactionalOutboxBehaviors = behaviors.ToList();
     }
 
     /// <inheritdoc />

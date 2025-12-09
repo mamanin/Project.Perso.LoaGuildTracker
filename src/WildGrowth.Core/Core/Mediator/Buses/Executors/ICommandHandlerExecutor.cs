@@ -8,7 +8,7 @@ namespace WildGrowth.Core.Mediator.Buses.Executors;
 /// <summary>
 ///     Executor for handling <see cref="ICommand"/>.
 /// </summary>
-internal abstract class CommandHandlerExecutor<TResult>
+internal interface ICommandHandlerExecutor<TResult>
 {
     /// <summary>
     ///     Handles the <see cref="ICommand"/> by executing all registered <see cref="ICommandHandler{TCommand,TResult}"/>.
@@ -17,19 +17,19 @@ internal abstract class CommandHandlerExecutor<TResult>
     /// <param name="serviceProvider"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    public abstract Task<TResult> Handle(ICommand<TResult> command, IServiceProvider serviceProvider, CancellationToken cancellationToken = default);
+    Task<TResult> Handle(ICommand<TResult> command, IServiceProvider serviceProvider, CancellationToken cancellationToken = default);
 }
 
 /// <summary>
-///     Implementation of <see cref="CommandHandlerExecutor{TResult}"/> that execute <see cref="ICommandHandler{TCommand,TResult}"/>.
+///     Implementation of <see cref="ICommandHandlerExecutor{TResult}"/> that execute <see cref="ICommandHandler{TCommand,TResult}"/>.
 /// </summary>
 /// <typeparam name="TCommand"></typeparam>
 /// <typeparam name="TResult"></typeparam>
-internal class CommandHandlerExecutor<TCommand, TResult> : CommandHandlerExecutor<TResult>
+internal class CommandHandlerExecutor<TCommand, TResult> : ICommandHandlerExecutor<TResult>
     where TCommand : ICommand<TResult>
 {
     /// <inheritdoc />
-    public override Task<TResult> Handle(ICommand<TResult> command, IServiceProvider serviceProvider, CancellationToken cancellationToken = default)
+    public Task<TResult> Handle(ICommand<TResult> command, IServiceProvider serviceProvider, CancellationToken cancellationToken = default)
     {
         return serviceProvider
             .GetServices<IPipelineBehavior<TCommand, TResult>>()

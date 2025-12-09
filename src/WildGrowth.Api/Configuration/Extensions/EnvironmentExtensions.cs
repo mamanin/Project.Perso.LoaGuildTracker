@@ -5,19 +5,21 @@ namespace WildGrowth.Configuration.Extensions;
 /// </summary>
 public static class EnvironmentExtensions
 {
-    /// <summary>
-    ///     Checks if the current host environment name is "Aspire".
-    /// </summary>
     /// <param name="environment"></param>
-    /// <returns></returns>
-    public static bool IsAspire(this IHostEnvironment environment)
-        => environment.IsEnvironment("Aspire");
+    extension(IHostEnvironment environment)
+    {
+        /// <summary>
+        ///     Checks if the current host environment name is "Aspire".
+        /// </summary>
+        /// <returns></returns>
+        public bool IsAspire()
+            => environment.IsEnvironment("Aspire");
 
-    /// <summary>
-    ///     Checks if the current host environment is either "Aspire" or "Development".
-    /// </summary>
-    /// <param name="environment"></param>
-    /// <returns></returns>
-    public static bool IsLocal(this IHostEnvironment environment)
-        => environment.IsAspire() || environment.IsDevelopment();
+        /// <summary>
+        ///     Checks if the current host environment is either "Aspire" or "Development".
+        /// </summary>
+        /// <returns></returns>
+        public bool IsLocal()
+            => environment.IsAspire() || environment.IsDevelopment();
+    }
 }

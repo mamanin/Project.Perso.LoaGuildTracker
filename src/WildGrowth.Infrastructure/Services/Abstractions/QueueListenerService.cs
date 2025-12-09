@@ -121,5 +121,6 @@ public abstract class QueueListenerService<TCommand, TResult> : IQueueListenerSe
 
         await _processor.DisposeAsync();
         _disposed = true;
+        GC.SuppressFinalize(this);
     }
 }

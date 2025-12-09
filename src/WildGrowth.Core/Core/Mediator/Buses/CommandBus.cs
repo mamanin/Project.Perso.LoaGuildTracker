@@ -40,7 +40,7 @@ public class CommandBus : ICommandBus
         Task<TResult> Executor(CancellationToken ct = default)
         {
             var executorType = typeof(CommandHandlerExecutor<,>).MakeGenericType(command.GetType(), typeof(TResult));
-            var executor = (CommandHandlerExecutor<TResult>)
+            var executor = (ICommandHandlerExecutor<TResult>)
                 (Activator.CreateInstance(executorType) ?? throw new InvalidOperationException($"Could not create wrapper for type {command.GetType()}"));
 
             return executor.Handle(command, _serviceProvider, ct);

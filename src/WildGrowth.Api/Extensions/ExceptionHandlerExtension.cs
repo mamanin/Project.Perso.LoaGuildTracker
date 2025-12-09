@@ -21,7 +21,7 @@ public class ExceptionHandlerExtension : IExceptionHandler
     public async ValueTask<bool> TryHandleAsync(
         HttpContext httpContext,
         Exception exception,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken)
     {
         await SetContextResponseAsync(
             httpContext,

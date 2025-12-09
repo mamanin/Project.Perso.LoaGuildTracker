@@ -12,7 +12,7 @@ namespace WildGrowth.BusinessEvents;
 public class DiscordEnvelopeBusinessEvent : NotificationEvent
 {
     /// <inheritdoc />
-    public override string EventName => _eventName ?? throw new ArgumentNullException(nameof(_eventName));
+    public override string EventName => _eventName ?? throw new InvalidOperationException(nameof(@BusinessEvent.EventName));
 
     /// <summary>
     ///     Shadow property to hold the event name.

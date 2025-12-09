@@ -37,13 +37,9 @@ jobs:
       inputs:
         SonarQube: ${{ parameters.sonarSetting.serviceConnection }}
         organization: ${{ parameters.sonarSetting.organization }}
-        scannerMode: 'dotnet'
-        projectKey: 'loawdg-sonar-api'
-        projectName: 'LostArkGuild-Api'
-        extraProperties: |
-          sonar.exclusions=**/eng/**,**/wiki/**,**/src/WildGrowth.Client/wildgrowth-client/**,**/src/WildGrowth.Bot/**
-          sonar.cs.vstest.reportsPaths=$(Agent.TempDirectory)/*.trx
-          sonar.cs.opencover.reportsPaths=$(Agent.TempDirectory)/*/coverage.opencover.xml
+        scannerMode: 'cli'
+        configMode: 'file'
+        configFile: '.sonar/sonar-api.properties'
 
     # Restore NuGet packages
     - task: DotNetCoreCLI@2

@@ -22,7 +22,7 @@ public abstract class InjectableClaimRequest
     ///     The user id of the current user.
     /// </summary>
     /// <exception cref="ArgumentNullException"></exception>
-    public Guid UserId => Guid.Parse(SubClaim ?? throw new ArgumentNullException(nameof(SubClaim)));
+    public Guid UserId => Guid.Parse(SubClaim ?? throw new InvalidOperationException(nameof(@InjectableClaimRequest.SubClaim)));
 
     /// <summary>
     ///     The name of the user to inject from the <see cref="ClaimsPrincipal"/> present in the token.
@@ -32,8 +32,8 @@ public abstract class InjectableClaimRequest
     /// <summary>
     ///     The pseudo of the current user.
     /// </summary>
-    /// <exception cref="ArgumentNullException"></exception>
-    public string Pseudo => NameClaim ?? throw new ArgumentNullException(nameof(NameClaim));
+    /// <exception cref="InvalidOperationException"></exception>
+    public string Pseudo => NameClaim ?? throw new InvalidOperationException(nameof(@InjectableClaimRequest.NameClaim));
 
     /// <summary>
     ///     Indicates if the request should retrieve the pseudo of the user.

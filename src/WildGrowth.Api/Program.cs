@@ -36,4 +36,4 @@ app.MapFallback(() => ProblemDetailsResultsExtension.NotFound("Bad route"));
 
 // Run the application
 logger.InfoApplicationReady(DateTime.Now);
-app.Run();
+await app.RunAsync();

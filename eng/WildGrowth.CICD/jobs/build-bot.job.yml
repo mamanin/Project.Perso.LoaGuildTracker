@@ -27,12 +27,8 @@ jobs:
         SonarQube: ${{ parameters.sonarSetting.serviceConnection }}
         organization: ${{ parameters.sonarSetting.organization }}
         scannerMode: 'cli'
-        configMode: 'manual'
-        cliProjectKey: 'loawdg-sonar-bot'
-        cliProjectName: 'LostArkGuild-Bot'
-        cliSources: ${{ parameters.botPath }}
-        extraProperties: |
-          sonar.exclusions=**/bot,**/vendor/**
+        configMode: 'file'
+        configFile: '.sonar/sonar-bot.properties'
 
       # Install the specified Go version
     - task: GoTool@0

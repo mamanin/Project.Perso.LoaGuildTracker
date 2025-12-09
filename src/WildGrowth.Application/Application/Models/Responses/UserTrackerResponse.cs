@@ -34,54 +34,53 @@ public class UserTrackerResponse
 /// </summary>
 public static class UserTrackerResponseExtension
 {
-    /// <summary>
-    ///     Register the characters for the <see cref="UserTrackerResponse"/> from the given <see cref="UserCharacterRelation"/>s and <see cref="CharacterTrackerResponse"/>s.
-    /// </summary>
     /// <param name="response"></param>
-    /// <param name="characters"></param>
-    /// <param name="charactersDetails"></param>
-    /// <returns></returns>
-    public static UserTrackerResponse RegisterCharacters(
-        this UserTrackerResponse response,
-        IEnumerable<UserCharacterRelation> characters,
-        IEnumerable<CharacterTrackerResponse> charactersDetails)
+    extension(UserTrackerResponse response)
     {
-        response.CharactersIds = characters
-            .Select(x => x.CharacterId);
+        /// <summary>
+        ///     Register the characters for the <see cref="UserTrackerResponse"/> from the given <see cref="UserCharacterRelation"/>s and <see cref="CharacterTrackerResponse"/>s.
+        /// </summary>
+        /// <param name="characters"></param>
+        /// <param name="charactersDetails"></param>
+        /// <returns></returns>
+        public UserTrackerResponse RegisterCharacters(
+            IEnumerable<UserCharacterRelation> characters,
+            IEnumerable<CharacterTrackerResponse> charactersDetails)
+        {
+            response.CharactersIds = characters
+                .Select(x => x.CharacterId);
 
-        return response.RegisterCharactersDetails(charactersDetails);
-    }
+            return response.RegisterCharactersDetails(charactersDetails);
+        }
 
-    /// <summary>
-    ///     Register the characters for the <see cref="UserTrackerResponse"/> from the given <see cref="GuildCharacterRelation"/>s and <see cref="CharacterTrackerResponse"/>s.
-    /// </summary>
-    /// <param name="response"></param>
-    /// <param name="characters"></param>
-    /// <param name="charactersDetails"></param>
-    /// <returns></returns>
-    public static UserTrackerResponse RegisterCharacters(
-        this UserTrackerResponse response,
-        IEnumerable<GuildCharacterRelation> characters,
-        IEnumerable<CharacterTrackerResponse> charactersDetails)
-    {
-        response.CharactersIds = characters
-            .Where(x => x.UserId == response.UserId)
-            .Select(x => x.CharacterId);
+        /// <summary>
+        ///     Register the characters for the <see cref="UserTrackerResponse"/> from the given <see cref="GuildCharacterRelation"/>s and <see cref="CharacterTrackerResponse"/>s.
+        /// </summary>
+        /// <param name="characters"></param>
+        /// <param name="charactersDetails"></param>
+        /// <returns></returns>
+        public UserTrackerResponse RegisterCharacters(
+            IEnumerable<GuildCharacterRelation> characters,
+            IEnumerable<CharacterTrackerResponse> charactersDetails)
+        {
+            response.CharactersIds = characters
+                .Where(x => x.UserId == response.UserId)
+                .Select(x => x.CharacterId);
 
-        return response.RegisterCharactersDetails(charactersDetails);
-    }
+            return response.RegisterCharactersDetails(charactersDetails);
+        }
 
-    /// <summary>
-    ///     Register the characters details for the <see cref="UserTrackerResponse"/> from the given <see cref="CharacterTrackerResponse"/>s.
-    /// </summary>
-    /// <param name="response"></param>
-    /// <param name="charactersDetails"></param>
-    /// <returns></returns>
-    private static UserTrackerResponse RegisterCharactersDetails(this UserTrackerResponse response, IEnumerable<CharacterTrackerResponse> charactersDetails)
-    {
-        response.Characters = charactersDetails
-            .Where(x => response.CharactersIds.Any(y => y == x.Id));
+        /// <summary>
+        ///     Register the characters details for the <see cref="UserTrackerResponse"/> from the given <see cref="CharacterTrackerResponse"/>s.
+        /// </summary>
+        /// <param name="charactersDetails"></param>
+        /// <returns></returns>
+        private UserTrackerResponse RegisterCharactersDetails(IEnumerable<CharacterTrackerResponse> charactersDetails)
+        {
+            response.Characters = charactersDetails
+                .Where(x => response.CharactersIds.Any(y => y == x.Id));
 
-        return response;
+            return response;
+        }
     }
 }

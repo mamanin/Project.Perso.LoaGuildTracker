@@ -50,12 +50,11 @@ public class UpdateUserRaidPreferencesCommandValidator : AbstractValidator<Updat
 public class UpdateUserRaidPreferencesCommandHandler : ICommandHandler<UpdateUserRaidPreferencesCommand, Unit>
 {
     private readonly IUserRepository _userRepository;
-    private readonly IMapperProvider _mapperProvider;
 
-    public UpdateUserRaidPreferencesCommandHandler(IUserRepository userRepository, IMapperProvider mapperProvider)
+    public UpdateUserRaidPreferencesCommandHandler(
+        IUserRepository userRepository)
     {
         _userRepository = userRepository ?? throw new ArgumentNullException(nameof(userRepository));
-        _mapperProvider = mapperProvider ?? throw new ArgumentNullException(nameof(mapperProvider));
     }
 
     /// <inheritdoc />

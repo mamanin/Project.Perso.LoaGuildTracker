@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Mvc;
 using WildGrowth.Application.Commands.Abstractions;
 using WildGrowth.Application.Models.Exceptions;
 using WildGrowth.Application.Models.Requests;
-using WildGrowth.Core.Mapper;
 using WildGrowth.Core.Mediator;
 using WildGrowth.Core.Mediator.Models;
 using WildGrowth.Domain.Entities.Abstractions.Types;
@@ -52,14 +51,11 @@ public class UpdateCharacterResetTrackerCommandValidator : AbstractValidator<Upd
 public class UpdateCharacterResetTrackerCommandHandler : ICommandHandler<UpdateCharacterResetTrackerCommand, Unit>
 {
     private readonly ICharacterRepository _characterRepository;
-    private readonly IMapperProvider _mapperProvider;
 
     public UpdateCharacterResetTrackerCommandHandler(
-        ICharacterRepository characterRepository,
-        IMapperProvider mapperProvider)
+        ICharacterRepository characterRepository)
     {
         _characterRepository = characterRepository ?? throw new ArgumentNullException(nameof(characterRepository));
-        _mapperProvider = mapperProvider ?? throw new ArgumentNullException(nameof(mapperProvider));
     }
 
     /// <inheritdoc />

@@ -27,13 +27,8 @@ jobs:
         SonarQube: ${{ parameters.sonarSetting.serviceConnection }}
         organization: ${{ parameters.sonarSetting.organization }}
         scannerMode: 'cli'
-        configMode: 'manual'
-        cliProjectKey: 'loawdg-sonar-client'
-        cliProjectName: 'LostArkGuild-Client'
-        cliSources: ${{ parameters.clientPath }}
-        extraProperties: |
-          sonar.exclusions=**/node_modules/**,**/dist/**,**/build/**,**/coverage/**,**/*.config.js,**/*.config.ts,**/public/**,**/assets/fonts/**,**/assets/images/**
-          sonar.typescript.tsconfigPaths=**/tsconfig.json,**/tsconfig.app.json
+        configMode: 'file'
+        configFile: '.sonar/sonar-client.properties'
 
     # Use specified Node.js version
     - task: NodeTool@0

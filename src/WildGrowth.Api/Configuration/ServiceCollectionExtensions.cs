@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Azure;
 using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.Options;
+using Microsoft.OpenApi;
 using Quartz;
 using WildGrowth.AccessManagement.Factory;
 using WildGrowth.AccessManagement.Services;
@@ -47,8 +48,8 @@ public static class ServiceCollectionExtensions
         IConfiguration configuration,
         TokenCredential credentials)
     {
-        var applicationAssembly = typeof(ApplicationTargetAssembly).Assembly;
-        var accessManagementAssembly = typeof(AccessManagementTargetAssembly).Assembly;
+        var applicationAssembly = typeof(IApplicationTargetAssembly).Assembly;
+        var accessManagementAssembly = typeof(IAccessManagementTargetAssembly).Assembly;
 
         // Add endpoints API explorer
         services.AddEndpointsApiExplorer();
@@ -56,6 +57,7 @@ public static class ServiceCollectionExtensions
         // Add API documentation
         services.AddOpenApi(options =>
         {
+            options.OpenApiVersion = OpenApiSpecVersion.OpenApi3_0;
             options.AddDocumentTransformer<BearerSecuritySchemeTransformer>();
         });
 
