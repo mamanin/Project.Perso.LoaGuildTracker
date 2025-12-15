@@ -1,19 +1,26 @@
-import type { ReactNode } from 'react';
-import { Route } from 'react-router';
-import PageWrapper from '@/components/common/PageWrapper';
-import type { RouteModel } from '@/core/models/common/RouteModel.ts';
+import { createBrowserRouter, Navigate } from 'react-router';
+import AuthLayout from '@/components/common/AuthLayout.tsx';
+import GlobalLayout from '@/components/common/GlobalLayout.tsx';
+import MainLayout from '@/components/common/MainLayout.tsx';
+import { routesConfig } from '@/core/configs/routesConfig.ts';
 import AppRoutes from '@/core/routes/features/AppRoutes.tsx';
 import AuthRoutes from '@/core/routes/features/AuthRoutes.tsx';
+import AuthMiddleware from '@/core/routes/middlewares/AuthMiddleware.ts';
 
-const generateRoute = (routes: RouteModel[]): ReactNode =>
-  routes.map(route => (
-    <Route
-      element={<PageWrapper state={route.state}>{route.element}</PageWrapper>}
-      index
-      key={route.state}
-      path={route.path}
-    />
-  ));
+const routes = createBrowserRouter([
+  {
+    Component: GlobalLayout,
+    children: [
+      { Component: AuthLayout, children: [...AuthRoutes], path: '/auth' },
+      { Component: MainLayout, children: [...AppRoutes], path: '/app' },
+    ],
+    middleware: [AuthMiddleware],
+    path: '/',
+  },
+  {
+    element: <Navigate replace to={routesConfig.appRoutes['app-guild-tracker'].path} />,
+    path: '*',
+  },
+]);
 
-export const authRoutes: ReactNode = generateRoute(AuthRoutes);
-export const appRoutes: ReactNode = generateRoute(AppRoutes);
+export default routes;

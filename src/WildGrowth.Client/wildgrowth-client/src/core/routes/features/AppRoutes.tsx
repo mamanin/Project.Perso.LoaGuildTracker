@@ -1,50 +1,26 @@
-import {
-  Group,
-  GroupOutlined,
-  ManageAccounts,
-  ManageAccountsOutlined,
-  TrackChanges,
-  TrackChangesOutlined,
-} from '@mui/icons-material';
-import { Navigate } from 'react-router';
+import type { RouteObject } from 'react-router';
 import { routesConfig } from '@/core/configs/routesConfig';
-import type { RouteModel } from '@/core/models/common/RouteModel';
+import type RouteHandleModel from '@/core/models/common/RouteHandleModel.ts';
 import PreferencesPage from '@/views/app/PreferencesPage';
 import RosterPage from '@/views/app/RosterPage';
 import TrackerPage from '@/views/app/TrackerPage';
 
-const AppRoutes: RouteModel[] = [
+const AppRoutes: RouteObject[] = [
   {
     element: <TrackerPage />,
+    handle: { state: 'app-guild-tracker' } satisfies RouteHandleModel,
     index: true,
-    path: routesConfig.appRoutes['guild-tracker'].path,
-    sidebarProps: {
-      displayText: 'Tracker',
-      icon: <TrackChangesOutlined />,
-      iconSelected: <TrackChanges />,
-    },
-    state: 'guild-tracker',
+    path: routesConfig.appRoutes['app-guild-tracker'].path,
   },
   {
     element: <RosterPage />,
-    path: routesConfig.appRoutes['user-roster'].path,
-    sidebarProps: { displayText: 'Roster', icon: <GroupOutlined />, iconSelected: <Group /> },
-    state: 'user-roster',
+    handle: { state: 'app-user-roster' } satisfies RouteHandleModel,
+    path: routesConfig.appRoutes['app-user-roster'].path,
   },
   {
     element: <PreferencesPage />,
-    path: routesConfig.appRoutes['user-preferences'].path,
-    sidebarProps: {
-      displayText: 'Preferences',
-      icon: <ManageAccountsOutlined />,
-      iconSelected: <ManageAccounts />,
-    },
-    state: 'user-preferences',
-  },
-  {
-    element: <Navigate replace to={routesConfig.appRoutes['guild-tracker'].path} />,
-    path: `/app`,
-    state: 'app-redirect',
+    handle: { state: 'app-user-preferences' } satisfies RouteHandleModel,
+    path: routesConfig.appRoutes['app-user-preferences'].path,
   },
 ];
 

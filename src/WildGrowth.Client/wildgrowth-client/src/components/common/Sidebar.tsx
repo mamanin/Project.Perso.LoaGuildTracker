@@ -2,8 +2,9 @@ import { Drawer, List } from '@mui/material';
 import { useSelector } from 'react-redux';
 import SidebarItem from '@/components/common/SidebarItem.tsx';
 import colorConfig from '@/core/configs/colorConfig';
+import appNavigation from '@/core/configs/navigationConfig.tsx';
+import { routesConfig } from '@/core/configs/routesConfig.ts';
 import sizeConfig from '@/core/configs/sizeConfig';
-import AppRoutes from '@/core/routes/features/AppRoutes.tsx';
 import type { RootState } from '@/core/stores/store';
 
 const Sidebar = () => {
@@ -29,7 +30,9 @@ const Sidebar = () => {
       }}
       variant='permanent'>
       <List className={'flex flex-col gap-1.5 px-2'}>
-        {AppRoutes.map(route => !route.isHidden && <SidebarItem item={route} key={route.state} />)}
+        {appNavigation.map(route => (
+          <SidebarItem key={route.state} {...route} config={routesConfig.appRoutes} />
+        ))}
       </List>
     </Drawer>
   );

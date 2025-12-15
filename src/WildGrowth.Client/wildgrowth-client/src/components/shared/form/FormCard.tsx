@@ -57,7 +57,7 @@ const FormCard = <TFieldValues extends FieldValues>(props: FormCardProps<TFieldV
           }}>
           {props.cardState === 'create' && !props.background && (
             <ControlPointIcon
-              className={'-translate-y-1/2 -translate-x-1/2 absolute top-1/2 left-1/2'}
+              className={'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'}
               sx={{ color: colorConfig.app.backgroundColorLighter, fontSize: 55 }}
             />
           )}

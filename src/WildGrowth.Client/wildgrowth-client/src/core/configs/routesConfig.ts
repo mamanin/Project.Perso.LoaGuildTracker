@@ -10,20 +10,20 @@ const authRoutes = {
 } satisfies RouteConfigModelSatisfier;
 
 const appRoutes = {
-  base: {
-    path: '/app',
-  },
-  'guild-tracker': {
+  'app-guild-tracker': {
     features: [
       'navbar:guild-selector',
     ],
     path: '/app/guild/tracker',
   },
-  'user-preferences': {
+  'app-user-preferences': {
     path: '/app/user/preferences',
   },
-  'user-roster': {
+  'app-user-roster': {
     path: '/app/user/roster',
+  },
+  base: {
+    path: '/app',
   },
 } satisfies RouteConfigModelSatisfier;
 
