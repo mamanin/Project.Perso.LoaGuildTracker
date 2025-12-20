@@ -50,7 +50,7 @@ const useAppGuard = () => {
     if (!account) return;
 
     if (!inLocation(routesConfig.appRoutes.base.path)) {
-      setRedirectPath(routesConfig.appRoutes['guild-tracker'].path);
+      setRedirectPath(routesConfig.appRoutes['app-guild-tracker'].path);
       return;
     }
 

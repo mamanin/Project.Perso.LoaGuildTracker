@@ -12,8 +12,6 @@ const SidebarItem = (props: SidebarItemProps) => {
   const { isSidebarCollapsed, pageView } = useSelector((state: RootState) => state.appState);
   const isCurrent = pageView === props.state;
 
-  console.log(props.config[props.state]);
-
   return (
     props.config[props.state] && (
       <ListItemButton

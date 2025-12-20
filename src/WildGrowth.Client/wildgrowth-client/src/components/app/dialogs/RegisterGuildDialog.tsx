@@ -12,7 +12,7 @@ import type GuildDetailsModel from '@/core/models/guild/GuildDetailsModel.ts';
 import type GuildDialogRef from '@/core/models/guild/GuildDialogRef.ts';
 import type { RootState } from '@/core/stores/store.ts';
 
-const RegisterGuildDialog = forwardRef((_, ref: ForwardedRef<GuildDialogRef | undefined>) => {
+const RegisterGuildDialog = forwardRef((_props, ref: ForwardedRef<GuildDialogRef | undefined>) => {
   const { isOpen, setIsOpen } = useDialog(ref);
   const { dialogState, selectedGuildDetails } = useGuildsDialog(isOpen);
 
